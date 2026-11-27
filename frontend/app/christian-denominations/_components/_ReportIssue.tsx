@@ -2,6 +2,7 @@
 
 import { useId, useRef, useState, useSyncExternalStore } from "react";
 import { Check, Flag } from "lucide-react";
+import { IconButton } from "../../_components/_Button";
 import { DIALOG_BUTTON, Dialog } from "../../_components/_Dialog";
 import { createClientId, reportQuestionIssue, type IssueType } from "../../../lib/api";
 import { trackEvent } from "../../../lib/gtag";
@@ -183,22 +184,18 @@ export function ReportIssueButton({
 
   return (
     <>
-      <button
-        type="button"
-        onClick={startReport}
+      <IconButton
+        label={
+          reported
+            ? "Question already reported"
+            : `Report a problem with question ${questionIndex + 1}`
+        }
+        icon={reported ? Check : Flag}
+        size="sm"
         aria-haspopup="dialog"
-        aria-label={`Report a problem with question ${questionIndex + 1}`}
-        className={`-my-1 inline-flex min-h-5 items-center gap-1 border border-rule px-1.5 py-0.5 text-2xs font-medium transition-colors hover:border-rule-strong ${
-          reported ? "text-sage hover:text-ink" : "text-ink-muted hover:text-accent-ink"
-        }`}
-      >
-        {reported ? (
-          <Check aria-hidden="true" className="h-3 w-3" strokeWidth={2.25} />
-        ) : (
-          <Flag aria-hidden="true" className="h-3 w-3" strokeWidth={1.75} />
-        )}
-        {reported ? "Reported" : "Report"}
-      </button>
+        onClick={startReport}
+        className={reported ? "text-sage" : undefined}
+      />
 
       <Dialog
         open={open}
@@ -267,10 +264,10 @@ function ReportContext({
 }) {
   return (
     <>
-      <p className="num font-mono text-3xs uppercase tracking-[0.14em] text-ink-muted">
+      <p className="meta num">
         Q{questionIndex + 1} · {modeLabel(mode)} · {question.id}
       </p>
-      <p className="mt-2 border-l-2 border-cerulean-300 pl-2.5 text-mini italic leading-snug text-ink-soft">
+      <p className="mt-2 border-l-2 border-accent pl-4 text-body italic leading-snug text-ink-soft">
         {question.question}
       </p>
     </>
@@ -298,7 +295,7 @@ function ReportForm({
 }) {
   return (
     <>
-      <div role="radiogroup" aria-label="What is wrong?" className="mt-4 space-y-1">
+      <div role="radiogroup" aria-label="What is wrong?" className="mt-4 space-y-2">
         {ISSUE_OPTIONS.map((option, index) => {
           const selected = issueType === option.value;
           return (
@@ -309,7 +306,7 @@ function ReportForm({
               role="radio"
               aria-checked={selected}
               onClick={() => onSelectType(option.value)}
-              className={`flex w-full items-start gap-2.5 border px-2.5 py-2 text-left transition-colors ${
+              className={`flex w-full items-start gap-4 rounded-md border p-4 text-left transition-colors ${
                 selected
                   ? "border-accent bg-accent-soft"
                   : "border-rule hover:bg-muted-soft"
@@ -322,8 +319,8 @@ function ReportForm({
                 }`}
               />
               <span className="min-w-0">
-                <span className="block text-mini font-medium text-ink">{option.label}</span>
-                <span className="mt-0.5 block text-2xs leading-snug text-ink-muted">
+                <span className="block text-body font-medium text-ink">{option.label}</span>
+                <span className="mt-2 block text-body leading-snug text-ink-muted">
                   {option.hint}
                 </span>
               </span>
@@ -332,11 +329,9 @@ function ReportForm({
         })}
       </div>
 
-      <label
-        htmlFor={noteId}
-        className="mt-4 block font-mono text-3xs uppercase tracking-[0.14em] text-ink-muted"
-      >
-        Anything else? <span className="normal-case tracking-normal">(optional)</span>
+      <label htmlFor={noteId} className="meta mt-4 block">
+        Anything else?{" "}
+        <span className="normal-case tracking-normal">(optional)</span>
       </label>
       <textarea
         id={noteId}
@@ -345,11 +340,11 @@ function ReportForm({
         value={note}
         onChange={(event) => onChangeNote(event.target.value)}
         placeholder="What were you expecting instead?"
-        className="mt-1.5 w-full resize-none border border-rule-strong bg-paper-raised px-2.5 py-2 text-mini text-ink placeholder:text-ink-muted"
+        className="mt-2 w-full resize-none rounded-md border border-rule-strong bg-paper-raised p-4 text-body text-ink placeholder:text-ink-muted"
       />
-      <div className="mt-1 flex items-baseline justify-between gap-3 text-2xs text-ink-muted">
+      <div className="mt-2 flex items-baseline justify-between gap-4 text-body text-ink-muted">
         <span>No email address, no account — this note is all we get.</span>
-        <span className="num shrink-0 font-mono">
+        <span className="meta num shrink-0">
           {note.length}/{NOTE_MAX}
         </span>
       </div>
@@ -357,7 +352,7 @@ function ReportForm({
       {failed && (
         <p
           role="alert"
-          className="mt-3 border border-rule-strong bg-muted-soft px-2.5 py-2 text-2xs leading-snug text-ink-soft"
+          className="mt-4 rounded-md border border-rule-strong bg-muted-soft p-4 text-body leading-snug text-ink-soft"
         >
           That did not reach the server.{" "}
           <a href={mailtoHref} className="font-medium text-punch-ink underline">

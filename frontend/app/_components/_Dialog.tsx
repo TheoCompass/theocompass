@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useRef, type ReactNode } from "react";
 import { X } from "lucide-react";
+import { buttonClasses, IconButton } from "./_Button";
 
 /**
  * The one modal.
@@ -21,16 +22,13 @@ import { X } from "lucide-react";
  */
 
 /** Shared button vocabulary, so a "Restart" cannot be one red and one navy. */
-const BUTTON_BASE =
-  "inline-flex items-center justify-center gap-1.5 px-3.5 py-2 text-sm font-medium transition-colors";
-
 export const DIALOG_BUTTON = {
   /** The one action a dialog exists for. */
-  primary: `${BUTTON_BASE} bg-accent text-white hover:bg-accent-deep`,
+  primary: buttonClasses({ variant: "primary" }),
   /** Cancel, Close, and anything reversible. */
-  quiet: `${BUTTON_BASE} border border-rule-strong text-ink-soft hover:bg-muted-soft hover:text-ink`,
-  /** Destroys saved work. `punch-ink` is the palette's readable red (5.9:1). */
-  danger: `${BUTTON_BASE} bg-punch-ink text-white hover:bg-punch-900`,
+  quiet: buttonClasses({ variant: "secondary" }),
+  /** Destroys saved work. */
+  danger: buttonClasses({ variant: "primary", tone: "danger" }),
 } as const;
 
 const FOCUSABLE =
@@ -151,27 +149,28 @@ export function Dialog({
           onKeyDown={trapTab}
           className="card animate-fade-in-up w-full max-w-sm outline-none"
         >
-          <div className="flex items-start justify-between gap-4 border-b border-rule px-5 py-4">
+          <div className="flex items-start justify-between gap-4 border-b border-rule px-4 py-4 sm:px-6">
             <div className="min-w-0">
               <p className="meta">{eyebrow}</p>
-              <h2 id={titleId} className="mt-1 font-display text-lg leading-tight text-ink">
+              <h2 id={titleId} className="mt-2 font-display text-heading text-ink">
                 {title}
               </h2>
             </div>
-            <button
-              type="button"
+            <IconButton
+              label="Close"
+              icon={X}
+              size="sm"
               onClick={onClose}
-              aria-label="Close"
-              className="-mr-1.5 -mt-1 shrink-0 p-1.5 text-ink-muted transition-colors hover:bg-muted-soft hover:text-ink"
-            >
-              <X aria-hidden="true" className="h-4 w-4" strokeWidth={1.75} />
-            </button>
+              className="-mr-2 -mt-2 shrink-0"
+            />
           </div>
 
-          <div className="px-5 py-4 text-mini leading-relaxed text-ink-soft">{children}</div>
+          <div className="px-4 py-4 text-body leading-relaxed text-ink-soft sm:px-6">
+            {children}
+          </div>
 
           {footer && (
-            <div className="flex flex-wrap items-center justify-end gap-2 border-t border-rule px-5 py-3">
+            <div className="flex flex-wrap items-center justify-end gap-2 border-t border-rule px-4 py-4 sm:px-6">
               {footer}
             </div>
           )}

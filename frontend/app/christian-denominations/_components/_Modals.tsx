@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { ArrowRight, Dices, Target, Terminal, UserCog } from "lucide-react";
+import { Button } from "../../_components/_Button";
 import { DIALOG_BUTTON, Dialog } from "../../_components/_Dialog";
 
 /**
@@ -80,7 +81,7 @@ function DevRow({
     <button
       type="button"
       onClick={onClick}
-      className="group flex w-full items-start gap-3 py-3 text-left"
+      className="group flex w-full items-start gap-4 py-4 text-left"
     >
       <Icon
         aria-hidden="true"
@@ -88,12 +89,12 @@ function DevRow({
         strokeWidth={1.5}
       />
       <span className="min-w-0 flex-1">
-        <span className="block text-mini font-medium text-ink">{title}</span>
-        <span className="mt-0.5 block text-2xs leading-snug text-ink-muted">{detail}</span>
+        <span className="block text-body font-medium text-ink">{title}</span>
+        <span className="mt-2 block text-body leading-snug text-ink-muted">{detail}</span>
       </span>
       <ArrowRight
         aria-hidden="true"
-        className="mt-1 h-3.5 w-3.5 shrink-0 text-rule-strong transition-colors group-hover:text-accent"
+        className="mt-1 h-4 w-4 shrink-0 text-rule-strong transition-colors group-hover:text-accent"
         strokeWidth={2}
       />
     </button>
@@ -202,30 +203,23 @@ export function Modals({
         footer={
           <>
             <button type="button" onClick={onCloseMultiSelectModal} className={DIALOG_BUTTON.quiet}>
-              Keep one answer
+              Keep one
             </button>
             <button type="button" onClick={onConfirmMultiSelect} className={DIALOG_BUTTON.primary}>
-              Enable multi-select
+              Choose multiple
             </button>
           </>
         }
       >
         <p>
-          For most questions one option is closer than the others, and choosing
-          it gives the sharpest result. Widen the question only when you
-          genuinely hold two or three of the options at once — a doctrine you
-          accept from more than one tradition, say.
+          One answer gives the sharpest match. Use this only if you genuinely
+          hold more than one option here.
         </p>
         <p className="mt-3">
-          You can tick up to{" "}
-          <strong className="font-semibold text-ink">three</strong> options. A
-          selection that wide is scored as a spread rather than a position, so
-          every tradition will match a little less sharply.
-        </p>
-        <p className="mt-3">
-          Multi-select applies to{" "}
-          <strong className="font-semibold text-ink">this question only</strong>.
-          The next question starts with a single answer again.
+          Pick up to{" "}
+          <strong className="font-semibold text-ink">three</strong>. A wider
+          selection makes every match less sharp. This resets on the next
+          question.
         </p>
       </Dialog>
 
@@ -264,14 +258,11 @@ export function Modals({
               onClick={() => setShowCustomIdInput(true)}
             />
           ) : (
-            <div className="py-3">
-              <label
-                htmlFor="denom-id"
-                className="font-mono text-3xs uppercase tracking-[0.14em] text-ink-muted"
-              >
+            <div className="py-4">
+              <label htmlFor="denom-id" className="meta">
                 Tradition ID
               </label>
-              <div className="mt-1.5 flex gap-2">
+              <div className="mt-2 flex gap-2">
                 <input
                   id="denom-id"
                   type="text"
@@ -288,7 +279,7 @@ export function Modals({
                       setShowCustomIdInput(false);
                     }
                   }}
-                  className="num min-w-0 flex-1 border border-rule-strong bg-paper-raised px-2.5 py-1.5 font-mono text-mini text-ink placeholder:text-ink-muted"
+                  className="num h-11 min-w-0 flex-1 rounded-md border border-rule-strong bg-paper-raised px-4 font-mono text-body text-ink placeholder:text-ink-muted"
                 />
                 <button
                   type="button"
@@ -340,22 +331,19 @@ export function Modals({
         </p>
 
         {/* Below the decision and collapsed: a secret is not a step. */}
-        <div className="mt-4 border-t border-rule pt-3">
+        <div className="mt-4 border-t border-rule pt-4">
           {!showAccessCode ? (
             <button
               type="button"
               onClick={() => setShowAccessCode(true)}
-              className="flex items-center gap-1.5 font-mono text-3xs uppercase tracking-[0.14em] text-ink-muted transition-colors hover:text-accent-ink"
+              className="meta flex items-center gap-2 transition-colors hover:text-accent-ink"
             >
-              <Terminal aria-hidden="true" className="h-3 w-3" strokeWidth={1.75} />
+              <Terminal aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={1.75} />
               Access code
             </button>
           ) : (
             <div>
-              <label
-                htmlFor="access-code"
-                className="font-mono text-3xs uppercase tracking-[0.14em] text-ink-muted"
-              >
+              <label htmlFor="access-code" className="meta">
                 Access code
               </label>
               <input
@@ -367,18 +355,18 @@ export function Modals({
                 value={devCode}
                 onChange={(event) => onSetDevCode(event.target.value)}
                 autoFocus
-                className="mt-1.5 w-full border border-rule-strong bg-paper-raised px-2.5 py-1.5 font-mono text-mini text-ink placeholder:text-ink-muted"
+                className="mt-2 h-11 w-full rounded-md border border-rule-strong bg-paper-raised px-4 font-mono text-body text-ink placeholder:text-ink-muted"
               />
 
               {devCode === "mod" && (
-                <button
-                  type="button"
+                <Button
+                  variant="secondary"
+                  icon={Terminal}
                   onClick={onUnlockDevTools}
-                  className="mt-2 flex w-full items-center justify-center gap-1.5 bg-accent-soft px-2.5 py-1.5 text-2xs font-semibold text-accent-ink transition-colors hover:bg-cerulean-200"
+                  className="mt-2 w-full"
                 >
-                  <Terminal aria-hidden="true" className="h-3 w-3" strokeWidth={2} />
                   Open developer tools
-                </button>
+                </Button>
               )}
             </div>
           )}

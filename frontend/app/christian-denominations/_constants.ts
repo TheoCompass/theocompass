@@ -279,6 +279,8 @@ export const QUIZ_CATEGORY_COLORS_DEFAULT: {
 
 // Certainty slider labels
 export const CERTAINTY_LABELS = ["Not Sure", "Leaning", "Pretty Sure", "Certain"];
+// Compact value labels — the current step is printed beside the slider.
+export const CERTAINTY_SHORT = ["Not sure", "Leaning", "Pretty sure", "Certain"];
 
 // --- ESSENTIALITY TIERS (labels view + export card) ---
 // One vocabulary, imported by every surface that names a tier. It used to be
@@ -421,10 +423,8 @@ export const TOLERANCE_LABELS = [
   "All Valid",
 ];
 
-// Compact tick labels — the full label is shown above the rail.
-// The numeral is deliberate: the row gives each of the five stops ~54px at
-// text-3xs on a 360px phone, where "One or a few" wraps to two lines and leaves
-// stop 2 ragged beside "Most"/"All".
+// Compact endpoint labels — the rail prints only its ends, and the full label
+// for the current step is shown beside the slider above.
 export const TOLERANCE_SHORT = ["None", "No fellowship", "1 or a few", "Most", "All"];
 
 export const TOLERANCE_DESCRIPTIONS = [

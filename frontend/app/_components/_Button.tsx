@@ -1,0 +1,212 @@
+import Link from "next/link";
+import { Loader2, type LucideIcon } from "lucide-react";
+import type { ButtonHTMLAttributes, ComponentProps, ReactNode } from "react";
+
+/**
+ * The one button.
+ *
+ * There were five primary recipes, four secondary recipes and three danger
+ * recipes across the app, so the same action could arrive navy in one panel and
+ * red in another. This is the single vocabulary:
+ *
+ *   primary    the one action a surface exists for
+ *   secondary  a real alternative (Cancel, Compare, Download format)
+ *   ghost      navigation and tertiary actions (Back, Report, Close)
+ *
+ * Destructive intent is a `tone`, not a fourth variant: a red fill is still a
+ * primary action, it just says what it will do.
+ *
+ * Heights are 40/44px so the same component is a touch target on a phone and a
+ * comfortable control on desktop. Focus comes from the global `:focus-visible`
+ * rule in `globals.css`; never suppress it here.
+ */
+
+export type ButtonVariant = "primary" | "secondary" | "ghost";
+export type ButtonSize = "sm" | "md";
+export type ButtonTone = "default" | "danger";
+
+/** Small local class joiner. The app has no clsx dependency and does not need one. */
+export function cx(...parts: Array<string | false | null | undefined>): string {
+  return parts.filter(Boolean).join(" ");
+}
+
+const BASE =
+  "inline-flex items-center justify-center gap-2 rounded-md text-body font-medium transition-colors disabled:pointer-events-none disabled:opacity-50";
+
+const SIZES: Record<ButtonSize, string> = {
+  sm: "h-10 px-3",
+  md: "h-11 px-4",
+};
+
+const VARIANTS: Record<ButtonVariant, string> = {
+  primary: "bg-accent text-white hover:bg-accent-deep",
+  secondary:
+    "border border-rule-strong text-ink hover:border-accent hover:text-accent-deep",
+  ghost: "text-ink-soft hover:bg-muted-soft hover:text-ink",
+};
+
+/** `punch-ink` is the palette's readable red (5.9:1 on paper). */
+const DANGER: Record<ButtonVariant, string> = {
+  primary: "bg-punch-ink text-white hover:bg-punch-900",
+  secondary:
+    "border border-punch-300 text-punch-ink hover:border-punch-ink hover:bg-punch-soft",
+  ghost: "text-punch-ink hover:bg-punch-soft",
+};
+
+/**
+ * The class recipe, for the rare control that has to stay a native element
+ * (a `<summary>`, a file input's label) but must still look like a button.
+ */
+export function buttonClasses({
+  variant = "primary",
+  size = "md",
+  tone = "default",
+  className,
+}: {
+  variant?: ButtonVariant;
+  size?: ButtonSize;
+  tone?: ButtonTone;
+  className?: string;
+} = {}): string {
+  return cx(
+    BASE,
+    SIZES[size],
+    tone === "danger" ? DANGER[variant] : VARIANTS[variant],
+    className,
+  );
+}
+
+function Glyph({ icon: Icon, loading }: { icon?: LucideIcon; loading?: boolean }) {
+  if (loading) {
+    return (
+      <Loader2
+        aria-hidden="true"
+        className="h-4 w-4 shrink-0 animate-spin"
+        strokeWidth={1.75}
+      />
+    );
+  }
+  if (!Icon) return null;
+  return <Icon aria-hidden="true" className="h-4 w-4 shrink-0" strokeWidth={1.75} />;
+}
+
+interface ButtonChrome {
+  variant?: ButtonVariant;
+  size?: ButtonSize;
+  tone?: ButtonTone;
+  icon?: LucideIcon;
+  iconPosition?: "start" | "end";
+  className?: string;
+  children?: ReactNode;
+}
+
+export type ButtonProps = ButtonChrome &
+  Omit<ButtonHTMLAttributes<HTMLButtonElement>, "className" | "children" | "type"> & {
+    type?: "button" | "submit" | "reset";
+    /** Disables the control, sets `aria-busy`, and swaps the icon for a spinner. */
+    loading?: boolean;
+  };
+
+export function Button({
+  variant = "primary",
+  size = "md",
+  tone = "default",
+  icon,
+  iconPosition = "start",
+  loading = false,
+  className,
+  children,
+  disabled,
+  type = "button",
+  ...props
+}: ButtonProps) {
+  const glyph = <Glyph icon={icon} loading={loading} />;
+
+  return (
+    <button
+      type={type}
+      disabled={disabled || loading}
+      aria-busy={loading || undefined}
+      className={buttonClasses({ variant, size, tone, className })}
+      {...props}
+    >
+      {iconPosition === "start" && glyph}
+      {children}
+      {iconPosition === "end" && glyph}
+    </button>
+  );
+}
+
+type LinkChrome = Omit<ButtonChrome, "loading">;
+
+export type ButtonLinkProps = LinkChrome &
+  Omit<ComponentProps<typeof Link>, "className" | "children">;
+
+/** Navigation stays a link: `Button` is for actions, `ButtonLink` is for places. */
+export function ButtonLink({
+  variant = "primary",
+  size = "md",
+  tone = "default",
+  icon,
+  iconPosition = "start",
+  className,
+  children,
+  ...props
+}: ButtonLinkProps) {
+  const glyph = <Glyph icon={icon} />;
+
+  return (
+    <Link className={buttonClasses({ variant, size, tone, className })} {...props}>
+      {iconPosition === "start" && glyph}
+      {children}
+      {iconPosition === "end" && glyph}
+    </Link>
+  );
+}
+
+const ICON_SIZES: Record<ButtonSize, string> = {
+  sm: "h-10 w-10",
+  md: "h-11 w-11",
+};
+
+export type IconButtonProps = {
+  /** The accessible name. Also used as the pointer tooltip, never as a visual label. */
+  label: string;
+  icon: LucideIcon;
+  variant?: ButtonVariant;
+  size?: ButtonSize;
+  tone?: ButtonTone;
+  className?: string;
+  type?: "button" | "submit" | "reset";
+} & Omit<
+  ButtonHTMLAttributes<HTMLButtonElement>,
+  "className" | "children" | "aria-label" | "type"
+>;
+
+export function IconButton({
+  label,
+  icon: Icon,
+  variant = "ghost",
+  size = "md",
+  tone = "default",
+  className,
+  type = "button",
+  ...props
+}: IconButtonProps) {
+  return (
+    <button
+      type={type}
+      aria-label={label}
+      title={label}
+      className={cx(
+        "inline-flex items-center justify-center rounded-md transition-colors disabled:pointer-events-none disabled:opacity-50",
+        ICON_SIZES[size],
+        tone === "danger" ? DANGER[variant] : VARIANTS[variant],
+        className,
+      )}
+      {...props}
+    >
+      <Icon aria-hidden="true" className="h-5 w-5" strokeWidth={1.75} />
+    </button>
+  );
+}

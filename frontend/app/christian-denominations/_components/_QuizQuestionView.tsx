@@ -1,20 +1,23 @@
 "use client";
 
-import { ArrowRight, Check, ChevronLeft, Flag, Info, Minus, X } from "lucide-react";
-import type { Question, Answer, UserResponse } from "../_types";
-import { ReportIssueButton } from "./_ReportIssue";
+import { ArrowRight, ChevronLeft, X } from "lucide-react";
+import { useId, type KeyboardEvent as ReactKeyboardEvent } from "react";
+import type { Question, Answer } from "../_types";
 import {
   QUIZ_CATEGORY_COLORS,
   QUIZ_CATEGORY_COLORS_DEFAULT,
   QUIZ_CATEGORY_LABELS,
   CERTAINTY_LABELS,
+  CERTAINTY_SHORT,
   TOLERANCE_LABELS,
   TOLERANCE_SHORT,
   TOLERANCE_DESCRIPTIONS,
 } from "../_constants";
-
-/* Compact tick labels — the full label is shown above the rail. */
-const CERTAINTY_SHORT = ["Not sure", "Leaning", "Pretty sure", "Certain"];
+import { Button, IconButton, cx } from "../../_components/_Button";
+import { ChoiceCard } from "./_ChoiceCard";
+import { SILENCE_COPY, SilenceCard } from "./_SilenceCard";
+import { QuizHelpButton } from "./_QuizHelp";
+import { ReportIssueButton } from "./_ReportIssue";
 
 /**
  * A stepped slider with a painted track, tick marks and a live readout.
@@ -23,6 +26,10 @@ const CERTAINTY_SHORT = ["Not sure", "Leaning", "Pretty sure", "Certain"];
  * scale reads as "more or less" far faster than picking from a list of buttons.
  * The native input stays on top (z-10) so keyboard, screen readers and touch
  * all keep working; the track underneath is purely cosmetic.
+ *
+ * Only the two endpoints are printed. Five labels under a 19rem rail turn into
+ * a second row of small type to read before the slider itself; the live value
+ * above the track already names the current step.
  */
 export function AxisSlider({
   legend,
@@ -31,6 +38,7 @@ export function AxisSlider({
   value,
   onChange,
   hint,
+  disabled = false,
 }: {
   legend: string;
   labels: string[];
@@ -38,29 +46,36 @@ export function AxisSlider({
   value: number;
   onChange: (value: number) => void;
   hint?: string;
+  /** The tutorial shows the control without letting it be changed. */
+  disabled?: boolean;
 }) {
   const id = `axis-${legend.replace(/[^a-z]+/gi, "-").toLowerCase()}`;
   const max = labels.length - 1;
   const pct = max > 0 ? (value / max) * 100 : 0;
+  const valueLabel = labels[value] ?? labels[0];
+  const displayValue = shortLabels[value] ?? valueLabel;
+  const firstShort = shortLabels[0] ?? labels[0];
+  const lastShort = shortLabels[shortLabels.length - 1] ?? labels[labels.length - 1];
+  const hintId = hint ? `${id}-hint` : undefined;
 
   return (
     <div>
-      <div className="flex items-baseline justify-between gap-2">
-        <label htmlFor={id} className="meta">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+        <label htmlFor={id} className="text-body font-medium text-ink">
           {legend}
         </label>
-        <span className="num text-xs font-semibold text-cerulean-900">
-          {labels[value]}
+        <span className="num whitespace-nowrap text-body text-ink-soft">
+          {displayValue}
         </span>
       </div>
 
-      <div className="relative mt-2 h-9">
+      <div className="relative mt-4 h-12">
         {/* track */}
-        <div className="pointer-events-none absolute inset-x-2.5 top-1/2 h-1.5 -translate-y-1/2 rounded-full bg-cerulean-100" />
+        <div className="pointer-events-none absolute inset-x-2.5 top-1/2 h-1 -translate-y-1/2 rounded-full bg-accent-soft" />
         {/* fill */}
-        <div className="pointer-events-none absolute inset-x-2.5 top-1/2 h-1.5 -translate-y-1/2">
+        <div className="pointer-events-none absolute inset-x-2.5 top-1/2 h-1 -translate-y-1/2">
           <div
-            className="h-full rounded-full bg-cerulean-600 transition-[width] duration-150 ease-out"
+            className="h-full rounded-full bg-accent transition-[width] duration-150 ease-out"
             style={{ width: `${pct}%` }}
           />
         </div>
@@ -70,7 +85,7 @@ export function AxisSlider({
             <span
               key={index}
               className={`h-2.5 w-0.5 rounded-full transition-colors ${
-                index <= value ? "bg-paper" : "bg-cerulean-300"
+                index <= value ? "bg-paper" : "bg-rule-strong"
               }`}
             />
           ))}
@@ -83,52 +98,42 @@ export function AxisSlider({
           max={max}
           step={1}
           value={value}
-          aria-valuetext={labels[value]}
+          disabled={disabled}
+          aria-valuetext={valueLabel}
+          aria-describedby={hintId}
           onChange={(event) => onChange(Number(event.target.value))}
-          className="absolute inset-0 z-10 h-9 w-full cursor-pointer appearance-none bg-transparent
-            [&::-webkit-slider-runnable-track]:h-9 [&::-webkit-slider-runnable-track]:bg-transparent
-            [&::-webkit-slider-thumb]:mt-2 [&::-webkit-slider-thumb]:h-5 [&::-webkit-slider-thumb]:w-5
+          className="absolute inset-0 z-10 h-12 w-full cursor-pointer appearance-none bg-transparent
+            [&::-webkit-slider-runnable-track]:h-12 [&::-webkit-slider-runnable-track]:bg-transparent
+            [&::-webkit-slider-thumb]:mt-[14px] [&::-webkit-slider-thumb]:h-5 [&::-webkit-slider-thumb]:w-5
             [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full
             [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-paper
-            [&::-webkit-slider-thumb]:bg-cerulean-900 [&::-webkit-slider-thumb]:shadow-none
+            [&::-webkit-slider-thumb]:bg-accent-deep [&::-webkit-slider-thumb]:shadow-none
             [&::-webkit-slider-thumb]:transition-transform [&::-webkit-slider-thumb]:hover:scale-110
-            [&::-moz-range-track]:h-9 [&::-moz-range-track]:bg-transparent
+            [&::-moz-range-track]:h-12 [&::-moz-range-track]:bg-transparent
             [&::-moz-range-thumb]:h-5 [&::-moz-range-thumb]:w-5 [&::-moz-range-thumb]:rounded-full
             [&::-moz-range-thumb]:border-2 [&::-moz-range-thumb]:border-paper
-            [&::-moz-range-thumb]:bg-cerulean-900 [&::-moz-range-thumb]:shadow-none"
+            [&::-moz-range-thumb]:bg-accent-deep [&::-moz-range-thumb]:shadow-none"
         />
       </div>
 
-      <div className="mt-1 flex justify-between gap-1 text-3xs leading-tight text-ink-muted">
-        {shortLabels.map((label, index) => {
-          const alignment =
-            index === 0 ? "text-left" : index === shortLabels.length - 1 ? "text-right" : "text-center";
-          return (
-            <span
-              key={label}
-              className={`flex-1 ${alignment} ${
-                index === value ? "font-semibold text-cerulean-900" : ""
-              }`}
-            >
-              {label}
-            </span>
-          );
-        })}
+      <div className="mt-2 flex justify-between gap-4">
+        <span className="meta">{firstShort}</span>
+        <span className="meta text-right">{lastShort}</span>
       </div>
 
-      {hint && <p className="mt-2 text-2xs leading-snug text-ink-muted">{hint}</p>}
+      {hint && (
+        <p id={hintId} className="mt-2 text-body leading-snug text-ink-muted">
+          {hint}
+        </p>
+      )}
     </div>
   );
 }
 
 export interface QuizQuestionViewProps {
-
   currentQuestion: Question;
-  questions: Question[];
   currentQuestionIndex: number;
   totalQuestions: number;
-  progressPercentage: number;
-  hasPrimaryKeyword: boolean;
   /** Quiz length; shown in the report dialog so a flag carries its screen. */
   mode: "quick" | "standard" | "deep";
   displayAnswers: Answer[];
@@ -136,18 +141,16 @@ export interface QuizQuestionViewProps {
   selectedAnswers: string[];
   expandedInfo: string | null;
   isSilenceSelected: boolean;
-  silenceType: "apathetic" | "hostile" | null;
+  /**
+   * The two fallback cards are separate answers, not two labels on one control.
+   * "None of the above" keeps its own state in the answer list.
+   */
+  apatheticSelected: boolean;
+  hostileSelected: boolean;
   certainty: number;
   tolerance: number;
-  hasShownFirstInfoPulse: boolean;
-  showShortcutHint: boolean;
   showCategoryTransition: boolean;
   transitionCategoryName: string;
-  transitionCategoryCode: string;
-  quizAnimKey: number;
-  /** Which way the reader is travelling. Back must not animate as forward. */
-  quizAnimDir: "next" | "prev";
-  userAnswers: Record<string, UserResponse>;
   /**
    * Multi-select is opt-in, per question, and off by default: the list has to
    * read as single choices unless the reader deliberately asks otherwise.
@@ -156,14 +159,18 @@ export interface QuizQuestionViewProps {
   /** Hard cap on ticks while multi-select is on (`MAX_MULTI_SELECT`). */
   maxSelections: number;
   /**
-   * "None of the above" and the apathetic-silence row share one calculation but
-   * are two different answers on screen, so each needs its own lit state.
+   * "None of the above" and the fallback cards share one calculation but are
+   * three different answers on screen, so each needs its own lit state.
    */
   noneOfAboveSelected: boolean;
-  apatheticSilenceSelected: boolean;
   onToggleAnswer: (answerId: string) => void;
-  onToggleInfo: (e: React.MouseEvent, answerId: string) => void;
-  onSilenceClick: (type: "apathetic" | "hostile") => void;
+  onToggleInfo: (answerId: string) => void;
+  /** The neutral fallback: the question is outside the reader's beliefs. */
+  onSelectApathetic: () => void;
+  /** The red fallback: the reader rejects the question's premise. */
+  onSelectHostile: () => void;
+  /** Deselects a fallback and restores the answer list to full prominence. */
+  onClearSilence: () => void;
   /** The last row of the answer list: "none of these states my position". */
   onSelectNone: () => void;
   /** Opens the disclaimer dialog that turns multi-select on for this question. */
@@ -174,38 +181,32 @@ export interface QuizQuestionViewProps {
   onSetTolerance: (val: number) => void;
   onNext: () => void;
   onBack: () => void;
-  onDismissShortcutHint: () => void;
   onDismissCategoryTransition: () => void;
 }
 
 export function QuizQuestionView({
   currentQuestion,
-  questions,
   currentQuestionIndex,
   totalQuestions,
-  hasPrimaryKeyword,
   mode,
   displayAnswers,
   selectedAnswers,
   expandedInfo,
   isSilenceSelected,
-  silenceType,
+  apatheticSelected,
+  hostileSelected,
   certainty,
   tolerance,
-  hasShownFirstInfoPulse,
-  showShortcutHint,
   showCategoryTransition,
   transitionCategoryName,
-  quizAnimKey,
-  quizAnimDir,
-  userAnswers,
   multiSelectEnabled,
   maxSelections,
   noneOfAboveSelected,
-  apatheticSilenceSelected,
   onToggleAnswer,
   onToggleInfo,
-  onSilenceClick,
+  onSelectApathetic,
+  onSelectHostile,
+  onClearSilence,
   onSelectNone,
   onOpenMultiSelectMode,
   onDisableMultiSelect,
@@ -213,61 +214,292 @@ export function QuizQuestionView({
   onSetTolerance,
   onNext,
   onBack,
-  onDismissShortcutHint,
   onDismissCategoryTransition,
 }: QuizQuestionViewProps) {
+  const questionHeadingId = useId();
   const colors =
     QUIZ_CATEGORY_COLORS[currentQuestion.category] || QUIZ_CATEGORY_COLORS_DEFAULT;
   const categoryLabel =
     QUIZ_CATEGORY_LABELS[currentQuestion.category] || currentQuestion.category;
 
-  const answeredCount = Object.keys(userAnswers).length;
   const progress =
     totalQuestions > 0 ? ((currentQuestionIndex + 1) / totalQuestions) * 100 : 0;
   const canAdvance = selectedAnswers.length > 0 || isSilenceSelected;
-  const isLastQuestion = currentQuestionIndex === questions.length - 1;
+  const isLastQuestion = currentQuestionIndex === totalQuestions - 1;
   const showConviction = selectedAnswers.length > 0 && !isSilenceSelected;
+  // A fallback is a complete answer, not a footnote: once one is chosen it
+  // moves above the list so the stance is unmissable. The answer list recedes
+  // rather than disappearing, and stays clickable so switching back is one tap.
+  // "None of the above" stays in the list because it is an answer there.
+  const showFallbackFocus = apatheticSelected || hostileSelected;
+  const selectedSilenceTone = hostileSelected ? "hostile" : "apathetic";
+  const selectedSilenceCopy = SILENCE_COPY[selectedSilenceTone];
   // At the cap the remaining rows stop being offers. The controller refuses a
   // fourth tick as well; this is the visible half of the same rule.
   const selectionAtCap =
     multiSelectEnabled && selectedAnswers.length >= maxSelections;
+  const selectedAnswerIndex = displayAnswers.findIndex((answer) =>
+    selectedAnswers.includes(answer.id),
+  );
+  const answerTabStop = selectedAnswerIndex >= 0 ? selectedAnswerIndex : 0;
+  // Some questions offer a "primary" position; there the tolerance slider asks
+  // how many alternatives are acceptable around it. Elsewhere it explains the
+  // current level. Both are the old, concrete wording, not the axis name.
+  const hasPrimaryKeyword = currentQuestion.question
+    .toLowerCase()
+    .includes("primary");
+  const toleranceHint = hasPrimaryKeyword
+    ? "How many of the other options are acceptable alternatives to your primary view?"
+    : (TOLERANCE_DESCRIPTIONS[tolerance] ?? TOLERANCE_DESCRIPTIONS[0]);
+
+  /**
+   * Arrow keys move through a radio group and select as they go, matching the
+   * native control. Enter is left alone: on a focused button it belongs to that
+   * button, not to the quiz's global "continue" shortcut.
+   */
+  const handleRadioKeys = (
+    event: ReactKeyboardEvent<HTMLDivElement>,
+    onMove: (index: number) => void,
+  ) => {
+    if (
+      !["ArrowDown", "ArrowRight", "ArrowUp", "ArrowLeft", "Home", "End"].includes(
+        event.key,
+      )
+    ) {
+      return;
+    }
+
+    const target = event.target;
+    if (!(target instanceof HTMLElement) || !target.closest('[role="radio"]')) return;
+
+    const radios = Array.from(
+      event.currentTarget.querySelectorAll<HTMLButtonElement>('[role="radio"]'),
+    );
+    if (radios.length === 0) return;
+
+    event.preventDefault();
+    const current = Math.max(
+      0,
+      radios.indexOf(target.closest('[role="radio"]') as HTMLButtonElement),
+    );
+    let next = current;
+    if (event.key === "ArrowDown" || event.key === "ArrowRight") {
+      next = (current + 1) % radios.length;
+    } else if (event.key === "ArrowUp" || event.key === "ArrowLeft") {
+      next = (current - 1 + radios.length) % radios.length;
+    } else if (event.key === "Home") {
+      next = 0;
+    } else if (event.key === "End") {
+      next = radios.length - 1;
+    }
+
+    onMove(next);
+    radios[next]?.focus();
+  };
+
+  const answersSection = (
+    <div className={showFallbackFocus ? "mt-10" : "mt-8"}>
+      {showFallbackFocus && <p className="meta mb-3">Answers</p>}
+      <div
+        role={multiSelectEnabled ? "group" : "radiogroup"}
+        aria-labelledby={showFallbackFocus ? undefined : questionHeadingId}
+        aria-label={showFallbackFocus ? "Answers" : undefined}
+        className="flex flex-col gap-2"
+        onKeyDown={
+          multiSelectEnabled
+            ? undefined
+            : (event) =>
+                handleRadioKeys(event, (index) => {
+                  if (index < displayAnswers.length) {
+                    onToggleAnswer(displayAnswers[index].id);
+                  } else {
+                    onSelectNone();
+                  }
+                })
+        }
+      >
+        {displayAnswers.map((ans, index) => {
+          const isSelected = selectedAnswers.includes(ans.id);
+          // At the cap an unticked row is no longer an offer; the controller
+          // would refuse it anyway, so it must not look live.
+          const isBlocked = selectionAtCap && !isSelected;
+
+          return (
+            <ChoiceCard
+              key={ans.id}
+              title={ans.text}
+              selected={isSelected}
+              onSelect={() => onToggleAnswer(ans.id)}
+              mode={multiSelectEnabled ? "multi" : "single"}
+              disabled={isBlocked}
+              info={ans.desc}
+              infoOpen={expandedInfo === ans.id}
+              onToggleInfo={() => onToggleInfo(ans.id)}
+              receded={showFallbackFocus}
+              tabIndex={
+                multiSelectEnabled
+                  ? undefined
+                  : index === answerTabStop
+                    ? 0
+                    : -1
+              }
+            />
+          );
+        })}
+
+        {/* Its own answer, not a footnote: it reads as the last entry of the
+            list, and only this row lights when it is chosen. Which calculation
+            it feeds is a developer detail, not something to explain here. */}
+        <ChoiceCard
+          className="mt-2"
+          title="None of the above"
+          selected={noneOfAboveSelected}
+          onSelect={onSelectNone}
+          mode={multiSelectEnabled ? "multi" : "single"}
+          receded={showFallbackFocus}
+          tabIndex={
+            multiSelectEnabled
+              ? undefined
+              : noneOfAboveSelected
+                ? 0
+                : -1
+          }
+        />
+      </div>
+
+      {!isSilenceSelected && (
+        <div className="mt-4 flex min-h-10 flex-wrap items-center justify-between gap-2">
+          {multiSelectEnabled ? (
+            <>
+              <p className="meta num" aria-live="polite">
+                {selectedAnswers.length} / {maxSelections} selected
+              </p>
+              <Button variant="ghost" size="sm" onClick={onDisableMultiSelect}>
+                Back to one
+              </Button>
+            </>
+          ) : (
+            <Button
+              variant="ghost"
+              size="sm"
+              className="ml-auto"
+              onClick={onOpenMultiSelectMode}
+            >
+              Hold more than one?
+            </Button>
+          )}
+        </div>
+      )}
+
+      {selectionAtCap && (
+        <p className="mt-2 text-body leading-snug text-ink-muted">
+          {maxSelections} is the limit — untick one to choose another.
+        </p>
+      )}
+    </div>
+  );
+
+  /* Both fallbacks live here, not inside the answer list: they answer a
+     different question ("does this apply?") and carry different scoring
+     consequences. The red card is the one that says the premise itself is
+     being rejected. A chosen fallback pulls this section above the list. */
+  const relevanceSection = (
+    <div
+      className={cx(
+        showFallbackFocus ? "mt-8" : "mt-12 border-t border-rule pt-6",
+      )}
+    >
+      <div
+        role="radiogroup"
+        aria-label="Question relevance"
+        className="flex flex-col gap-2"
+        onKeyDown={(event) =>
+          handleRadioKeys(event, (index) => {
+            // `onSelect*` toggles, because clicking the selected card clears
+            // it. Arrow/Home/End must not do that.
+            if (index === 0 && !apatheticSelected) onSelectApathetic();
+            if (index === 1 && !hostileSelected) onSelectHostile();
+          })
+        }
+      >
+        <SilenceCard
+          title={SILENCE_COPY.apathetic.title}
+          description={SILENCE_COPY.apathetic.description}
+          selected={apatheticSelected}
+          tone="apathetic"
+          quiet={showFallbackFocus}
+          onSelect={onSelectApathetic}
+        />
+        <SilenceCard
+          title={SILENCE_COPY.hostile.title}
+          description={SILENCE_COPY.hostile.description}
+          selected={hostileSelected}
+          tone="hostile"
+          quiet={showFallbackFocus}
+          onSelect={onSelectHostile}
+        />
+      </div>
+
+      {/* The consequence line is the one place that says what the two doors do
+          to the score, and "choose an answer" is the explicit way back. */}
+      {showFallbackFocus && (
+        <>
+          <p
+            role="status"
+            aria-live="polite"
+            className={cx(
+              "mt-2 text-body leading-snug",
+              selectedSilenceTone === "hostile"
+                ? "text-punch-ink"
+                : "text-ink-soft",
+            )}
+          >
+            {selectedSilenceCopy.consequence}
+          </p>
+          <Button
+            variant="ghost"
+            size="sm"
+            className="mt-3"
+            onClick={onClearSilence}
+          >
+            Choose an answer instead
+          </Button>
+        </>
+      )}
+    </div>
+  );
 
   return (
     <main
       id="main-content"
-      className="mx-auto flex w-full max-w-[64rem] flex-grow flex-col px-5 py-8 md:px-8 md:py-10 lg:px-10"
+      className="mx-auto flex w-full max-w-[64rem] flex-grow flex-col px-5 py-8 md:px-8 md:py-12 lg:px-10"
     >
       {/* ── Progress: one thin rule, not 30 dots ──────────────────────── */}
-      <div className="flex items-center gap-3">
+      <div className="flex items-center gap-4">
         <div className="h-[2px] flex-1 bg-rule" role="presentation">
           <div
             className="h-full bg-ink transition-[width] duration-300 ease-out"
             style={{ width: `${Math.max(progress, 2)}%` }}
           />
         </div>
-        <span className="meta num shrink-0">
-          <span
-            key={currentQuestionIndex}
-            className="inline-block animate-number-tick"
-          >
-            {String(currentQuestionIndex + 1).padStart(2, "0")}
-          </span>{" "}
-          / {totalQuestions}
+        <span className="flex shrink-0 items-baseline gap-1 text-body text-ink-muted">
+          <span>Question</span>
+          <span className="num font-medium text-ink">{currentQuestionIndex + 1}</span>
+          <span>of {totalQuestions}</span>
         </span>
       </div>
 
-      <div className="mt-2 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-b border-rule pb-2">
-        <span className="meta flex items-center gap-1.5">
+      <div className="mt-2 flex items-center justify-between gap-4 border-b border-rule pb-4">
+        <span className="meta flex min-w-0 items-center gap-2">
           <span
             aria-hidden="true"
-            className={`inline-block h-2 w-2 rounded-full ${colors.dot}`}
+            className={`inline-block h-2 w-2 shrink-0 rounded-full ${colors.dot}`}
           />
-          {categoryLabel}
+          <span className="truncate">{categoryLabel}</span>
         </span>
-        {/* The flag lives at the end of the meta row: on every question, and
-            never competing with the answers for attention. */}
-        <div className="flex items-center gap-3">
-          <span className="meta num">{answeredCount} answered</span>
+        {/* Two quiet icons, not a second paragraph: help and the question flag. */}
+        <div className="flex shrink-0 items-center gap-1">
+          <QuizHelpButton />
           <ReportIssueButton
             question={currentQuestion}
             selectedAnswerIds={selectedAnswers}
@@ -278,388 +510,60 @@ export function QuizQuestionView({
       </div>
 
       <div
-        key={quizAnimKey}
-        className={`flex flex-grow flex-col ${
-          quizAnimDir === "prev" ? "animate-slide-in-left" : "animate-slide-in-right"
-        }`}
+        key={currentQuestion.id}
+        className="flex flex-grow flex-col animate-fade-in"
       >
-        {/* Keyboard hint — first question only */}
-        {currentQuestionIndex === 0 && showShortcutHint && (
-          <div className="mt-3 flex items-start justify-between gap-3 border border-rule bg-muted-soft px-3 py-2 animate-fade-in">
-            <div className="meta flex flex-wrap gap-x-3 gap-y-1 normal-case tracking-normal">
-              <span>
-                <kbd className="border border-rule-strong bg-paper-raised px-1 font-mono text-3xs">1</kbd>
-                –
-                <kbd className="border border-rule-strong bg-paper-raised px-1 font-mono text-3xs">4</kbd>{" "}
-                {multiSelectEnabled ? "toggle" : "select"}
-              </span>
-              <span>
-                <kbd className="border border-rule-strong bg-paper-raised px-1 font-mono text-3xs">Enter</kbd>{" "}
-                confirm
-              </span>
-              <span>
-                <kbd className="border border-rule-strong bg-paper-raised px-1 font-mono text-3xs">N</kbd>{" "}
-                none
-              </span>
-              <span>
-                <kbd className="border border-rule-strong bg-paper-raised px-1 font-mono text-3xs">S</kbd>{" "}
-                no view
-              </span>
-              <span>
-                <kbd className="border border-rule-strong bg-paper-raised px-1 font-mono text-3xs">H</kbd>{" "}
-                reject
-              </span>
-              {/* The flag is the one control in this view that does not look
-                  like a control until you already know it is one, so the hint
-                  bar -- which is read once, on the first question -- says where
-                  it is. */}
-              <span className="flex items-center gap-1 text-ink-muted">
-                <Flag aria-hidden="true" className="h-3 w-3" strokeWidth={1.75} />
-                Something wrong here? Use Report.
-              </span>
-            </div>
-            <button
-              type="button"
-              onClick={onDismissShortcutHint}
-              aria-label="Dismiss keyboard shortcuts"
-              className="shrink-0 text-ink-muted transition-colors hover:text-ink"
-            >
-              <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.75}>
-                <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
-              </svg>
-            </button>
-          </div>
-        )}
-
         {/* Section-change banner */}
         {showCategoryTransition && (
-          <div className="mt-3 flex items-center justify-between gap-3 border-l-2 border-cerulean-600 bg-cerulean-50 py-2 pl-3 pr-2 animate-slide-down-in">
+          <div
+            className={`mt-4 flex items-center justify-between gap-4 border border-rule border-l-4 p-4 ${colors.border} ${colors.bg}`}
+          >
             <div className="min-w-0">
-              <div className="meta">New section</div>
-              <div className="truncate text-sm font-medium text-ink">
-                {transitionCategoryName}
-              </div>
+              <p className="meta">New section</p>
+              <p className="mt-2 flex items-center gap-2 text-body font-medium text-ink">
+                <span
+                  aria-hidden="true"
+                  className={`inline-block h-2 w-2 shrink-0 rounded-full ${colors.dot}`}
+                />
+                <span className="truncate">{transitionCategoryName}</span>
+              </p>
             </div>
-            <button
-              type="button"
+            <IconButton
+              label="Dismiss section notice"
+              icon={X}
+              size="sm"
               onClick={onDismissCategoryTransition}
-              aria-label="Dismiss section notice"
-              className="shrink-0 text-ink-muted transition-colors hover:text-ink"
-            >
-              <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.75}>
-                <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
-              </svg>
-            </button>
+            />
           </div>
         )}
 
-
-        <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_19rem] lg:items-start lg:gap-8">
+        <div className="mt-8 lg:grid lg:grid-cols-[minmax(0,1fr)_19rem] lg:items-start lg:gap-8">
           {/* ── Question + answers ─────────────────────────────────── */}
           <div className="min-w-0">
-            <h1 className="mt-6 font-display text-[clamp(1.25rem,2.6vw,1.7rem)] leading-[1.25] text-ink">
+            <h1
+              id={questionHeadingId}
+              className="font-display text-heading text-ink"
+            >
               {currentQuestion.question}
             </h1>
 
-            {/* Single choice is the rule, so it is stated plainly. The door to
-                multi-select sits beside it: quiet enough not to invite the
-                mode, visible enough to find when a reader holds two options.
-                The counter confirms the toggle actually took. */}
-            <div className="mt-2 flex flex-wrap items-baseline gap-x-2 gap-y-1 text-2xs leading-snug text-ink-muted">
-              {multiSelectEnabled ? (
-                <>
-                  <span>
-                    Tick up to {maxSelections} options you affirm — this question only.
-                  </span>
-                  <span
-                    aria-live="polite"
-                    className="shrink-0 border border-cerulean-300 bg-cerulean-50 px-1.5 py-0.5 font-semibold text-cerulean-900"
-                  >
-                    <span className="num">{selectedAnswers.length}</span>
-                    <span className="num"> / {maxSelections}</span> selected
-                  </span>
-                  <button
-                    type="button"
-                    onClick={onDisableMultiSelect}
-                    className="shrink-0 underline decoration-dotted underline-offset-2 transition-colors hover:text-ink"
-                  >
-                    Back to one
-                  </button>
-                </>
-              ) : (
-                <>
-                  <span>Pick the one option closest to what you hold.</span>
-                  <button
-                    type="button"
-                    onClick={onOpenMultiSelectMode}
-                    className="shrink-0 border border-rule-strong bg-paper-raised px-1.5 py-0.5 font-semibold text-cerulean-800 transition-colors hover:border-cerulean-400 hover:bg-cerulean-50"
-                  >
-                    Hold more than one?
-                  </button>
-                </>
-              )}
-            </div>
-
-            {selectionAtCap && (
-              <p className="mt-1.5 text-2xs leading-snug text-ink-muted">
-                {maxSelections} is the limit — untick one to choose another.
-              </p>
+            {showFallbackFocus ? (
+              <>
+                {relevanceSection}
+                {answersSection}
+              </>
+            ) : (
+              <>
+                {answersSection}
+                {relevanceSection}
+              </>
             )}
-
-            <div className="mt-6 flex flex-col gap-2">
-              {displayAnswers.map((ans) => {
-                const isSelected = selectedAnswers.includes(ans.id);
-                const isInfoOpen = expandedInfo === ans.id;
-                // At the cap an unticked row is no longer an offer; the
-                // controller would refuse it anyway, so it must not look live.
-                const isBlocked = selectionAtCap && !isSelected;
-
-                return (
-                  <div
-                    key={ans.id}
-                    /* Silence dims the options you did not take; the "None of
-                       the above" row keeps full contrast because it is the row
-                       that is now selected. */
-                    className={`transition-opacity duration-200 ${
-                      isSilenceSelected || isBlocked ? "opacity-40" : ""
-                    }`}
-                  >
-                    <div className="flex items-stretch gap-2">
-                      <button
-                        type="button"
-                        onClick={() => {
-                          if (!isBlocked) onToggleAnswer(ans.id);
-                        }}
-                        aria-pressed={isSelected}
-                        aria-disabled={isBlocked}
-                        className={`group relative flex min-w-0 flex-1 items-center gap-2.5 border py-2.5 pl-2.5 pr-3 text-left transition-colors sm:py-3 ${
-                          isSelected
-                            ? "border-cerulean-600 bg-cerulean-50 ring-1 ring-cerulean-600"
-                            : isBlocked
-                              ? "cursor-not-allowed border-rule bg-paper-raised"
-                              : "border-rule bg-paper-raised hover:border-cerulean-400 hover:bg-cerulean-50/60"
-                        }`}
-                      >
-                        {/* The tap acknowledges itself: 2px of accent running
-                            down the inside edge, then the tick pops. A colour
-                            change alone was too quiet to register on a phone. */}
-                        {isSelected && (
-                          <span
-                            aria-hidden="true"
-                            className="pointer-events-none absolute inset-y-0 left-0 w-[2px] origin-top animate-keyline-in bg-cerulean-600"
-                          />
-                        )}
-                        {/* Affordance follows the mode: a round radio while
-                            one answer is the rule, a square checkbox only once
-                            the reader has opted into multi-select. */}
-                        <span
-                          aria-hidden="true"
-                          className={`flex h-5 w-5 shrink-0 items-center justify-center border-2 transition-colors ${
-                            multiSelectEnabled ? "rounded-[3px]" : "rounded-full"
-                          } ${
-                            isSelected
-                              ? "border-cerulean-600 bg-cerulean-600"
-                              : isBlocked
-                                ? "border-rule-strong"
-                                : "border-rule-strong group-hover:border-cerulean-400"
-                          }`}
-                        >
-                          {isSelected && (
-                            <Check
-                              className="h-3 w-3 animate-tick-pop text-white"
-                              strokeWidth={3}
-                            />
-                          )}
-                        </span>
-                        <span
-                          className={`min-w-0 flex-1 text-mini leading-snug ${
-                            isSelected ? "font-semibold text-ink" : "text-ink-soft"
-                          }`}
-                        >
-                          {ans.text}
-                        </span>
-                      </button>
-
-                      <button
-                        type="button"
-                        onClick={(event) => onToggleInfo(event, ans.id)}
-                        aria-expanded={isInfoOpen}
-                        aria-label="Further context for this answer"
-                        className={`flex shrink-0 items-center gap-1 border px-2 text-2xs font-medium transition-colors ${
-                          isInfoOpen
-                            ? "border-cerulean-900 bg-cerulean-900 text-white"
-                            : "border-rule bg-paper-raised text-ink-muted hover:border-cerulean-400 hover:text-cerulean-800"
-                        } ${
-                          !hasShownFirstInfoPulse && currentQuestionIndex === 0
-                            ? "ring-1 ring-punch/40"
-                            : ""
-                        }`}
-                      >
-                        <Info aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={1.75} />
-                        <span className="hidden sm:inline">
-                          {isInfoOpen ? "Hide" : "Context"}
-                        </span>
-                      </button>
-                    </div>
-
-                    {isInfoOpen && (
-                      <div className="mt-2 border border-cerulean-200 bg-cerulean-50 p-3 text-sm leading-relaxed text-ink-soft">
-                        <span className="meta block">Further context</span>
-                        <p className="mt-1">{ans.desc}</p>
-                      </div>
-                    )}
-                  </div>
-                );
-              })}
-
-              {/* ── None of the above ───────────────────────────────────
-                  Its own answer, not a footnote on the silence row: it reads as
-                  the last entry of the list, and only this row lights when it
-                  is chosen. Which calculation it feeds is a developer detail
-                  (see `handleNoneOfTheAbove`), not something to explain here. */}
-              <button
-                type="button"
-                onClick={onSelectNone}
-                aria-pressed={noneOfAboveSelected}
-                className={`mt-1 flex items-center gap-2.5 border py-2.5 pl-2.5 pr-3 text-left transition-colors ${
-                  noneOfAboveSelected
-                    ? "border-cerulean-600 bg-cerulean-50 ring-1 ring-cerulean-600"
-                    : "border-rule bg-paper-raised hover:border-cerulean-400 hover:bg-cerulean-50/60"
-                }`}
-              >
-                <span
-                  aria-hidden="true"
-                  className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 transition-colors ${
-                    noneOfAboveSelected
-                      ? "border-cerulean-600 bg-cerulean-600"
-                      : "border-rule-strong"
-                  }`}
-                >
-                  {noneOfAboveSelected ? (
-                    <Check className="h-3 w-3 animate-tick-pop text-white" strokeWidth={3} />
-                  ) : (
-                    <Minus className="h-3 w-3 text-ink-muted" strokeWidth={3} />
-                  )}
-                </span>
-                <span className="min-w-0">
-                  <span className="block text-mini font-medium leading-tight text-ink">
-                    None of the above
-                  </span>
-                  <span className="mt-0.5 block text-2xs leading-snug text-ink-muted">
-                    Nothing here is what I hold
-                  </span>
-                </span>
-                <kbd className="ml-auto hidden shrink-0 border border-rule-strong bg-paper-raised px-1 font-mono text-3xs text-ink-muted sm:block">
-                  N
-                </kbd>
-              </button>
-            </div>
-
-
-            {/* ── Silence ───────────────────────────────────────────── */}
-            <div className="mt-7 border-t border-rule pt-4">
-              <div className="meta">Or say you have no position</div>
-              <div className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2">
-                {/* Same radio affordance as the answers above: these are two
-                    more choices, not an aside. The glyph inside the radio says
-                    which kind of silence it is - dash = no view, X = reject.
-                    This row is lit only when silence was declared *here*, not
-                    via the list's "None of the above" entry. */}
-                <button
-                  type="button"
-                  onClick={() => onSilenceClick("apathetic")}
-                  aria-pressed={apatheticSilenceSelected}
-                  className={`flex items-center gap-2.5 border py-2.5 pl-2.5 pr-3 text-left transition-colors ${
-                    apatheticSilenceSelected
-                      ? "border-cerulean-600 bg-cerulean-50 ring-1 ring-cerulean-600"
-                      : "border-rule bg-paper-raised hover:border-cerulean-400 hover:bg-cerulean-50/60"
-                  }`}
-                >
-                  <span
-                    aria-hidden="true"
-                    className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 transition-colors ${
-                      apatheticSilenceSelected
-                        ? "border-cerulean-600 bg-cerulean-600"
-                        : "border-rule-strong"
-                    }`}
-                  >
-                    <Minus
-                      className={`h-3 w-3 ${apatheticSilenceSelected ? "text-white" : "text-ink-muted"}`}
-                      strokeWidth={3}
-                    />
-                  </span>
-                  <span className="min-w-0">
-                    <span className="block text-mini font-medium leading-tight text-ink">
-                      I don&rsquo;t know
-                    </span>
-                    <span className="mt-0.5 block text-2xs leading-snug text-ink-muted">
-                      I haven&rsquo;t settled this, or it isn&rsquo;t essential to me
-                    </span>
-                  </span>
-                  <kbd className="ml-auto hidden shrink-0 border border-rule-strong bg-paper-raised px-1 font-mono text-3xs text-ink-muted sm:block">
-                    S
-                  </kbd>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => onSilenceClick("hostile")}
-                  aria-pressed={silenceType === "hostile"}
-                  className={`flex items-center gap-2.5 border py-2.5 pl-2.5 pr-3 text-left transition-colors ${
-                    silenceType === "hostile"
-                      ? "border-punch-700 bg-punch-soft ring-1 ring-punch-700"
-                      : "border-rule bg-paper-raised hover:border-punch-300 hover:bg-punch-soft/60"
-                  }`}
-                >
-                  <span
-                    aria-hidden="true"
-                    className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 transition-colors ${
-                      silenceType === "hostile"
-                        ? "border-punch-700 bg-punch-700"
-                        : "border-rule-strong"
-                    }`}
-                  >
-                    <X
-                      className={`h-3 w-3 ${silenceType === "hostile" ? "text-white" : "text-ink-muted"}`}
-                      strokeWidth={3}
-                    />
-                  </span>
-                  <span className="min-w-0">
-                    <span className="block text-mini font-medium leading-tight text-ink">
-                      I reject the question
-                    </span>
-                    <span className="mt-0.5 block text-2xs leading-snug text-ink-muted">
-                      The premise is wrong, not just the options
-                    </span>
-                  </span>
-                  <kbd className="ml-auto hidden shrink-0 border border-rule-strong bg-paper-raised px-1 font-mono text-3xs text-ink-muted sm:block">
-                    H
-                  </kbd>
-                </button>
-              </div>
-
-              {/* Said once, under the pair, and only after a choice is made:
-                  the two doors have different consequences, and the labels
-                  alone do not say what each one does to the score. */}
-              {(silenceType === "hostile" || apatheticSilenceSelected) && (
-                <p
-                  className={`mt-2 text-2xs leading-snug ${
-                    silenceType === "hostile" ? "text-punch-ink" : "text-ink-muted"
-                  }`}
-                >
-                  {silenceType === "hostile"
-                    ? "Recorded as rejecting the premise: traditions that affirm this question will match you less closely."
-                    : "No position recorded: you stay neutral on this topic instead of being placed on either side."}
-                </p>
-              )}
-            </div>
           </div>
 
-
           {/* ── Conviction rail (desktop sticky / mobile inline) ─────── */}
-          <aside className="mt-8 lg:mt-6 lg:sticky lg:top-24">
-            {showConviction ? (
-              <div className="card animate-fade-in-up p-4 sm:p-5">
+          {showConviction && (
+            <aside className="mt-12 lg:mt-0 lg:sticky lg:top-24">
+              <div className="card p-4 animate-fade-in sm:p-6">
                 <AxisSlider
                   legend="How sure are you?"
                   labels={CERTAINTY_LABELS}
@@ -668,7 +572,7 @@ export function QuizQuestionView({
                   onChange={onSetCertainty}
                 />
 
-                <div className="rule my-5" />
+                <div className="rule my-8" />
 
                 <AxisSlider
                   legend="How many views are acceptable?"
@@ -676,58 +580,34 @@ export function QuizQuestionView({
                   shortLabels={TOLERANCE_SHORT}
                   value={tolerance}
                   onChange={onSetTolerance}
-                  hint={
-                    hasPrimaryKeyword
-                      ? "How many of the other options are acceptable alternatives to your primary view?"
-                      : TOLERANCE_DESCRIPTIONS[tolerance]
-                  }
+                  hint={toleranceHint}
                 />
               </div>
-            ) : (
-              <p className="border-l-2 border-cerulean-300 py-2 pl-3 text-2xs leading-snug text-ink-muted">
-                Pick an answer (or declare silence) and you can weight how sure you
-                are. Sensible defaults are pre-filled, so you can also just continue.
-              </p>
-            )}
-          </aside>
+            </aside>
+          )}
         </div>
 
-        {/* ── Nav: always reachable ─────────────────────────────────── */}
-        <div className="sticky bottom-0 z-10 -mx-5 mt-auto flex items-center justify-between gap-3 border-t border-rule bg-paper/95 px-5 py-2.5 backdrop-blur md:-mx-8 md:px-8 lg:static lg:mx-0 lg:mt-10 lg:border-t lg:bg-transparent lg:px-0 lg:py-4">
-          <button
-            type="button"
-            onClick={onBack}
-            className={`group inline-flex items-center gap-1 text-sm font-medium text-ink-muted transition-colors hover:text-ink ${
-              currentQuestionIndex === 0 ? "invisible" : ""
-            }`}
-          >
-            <ChevronLeft
-              aria-hidden="true"
-              className="h-4 w-4 transition-transform group-hover:-translate-x-0.5"
-              strokeWidth={1.75}
-            />
-            Back
-          </button>
+        {/* ── Nav: after the stance controls ──────────────────────────
+            Deliberately not sticky on mobile: the reader should pass the
+            sliders (and any chosen fallback) before reaching Next. */}
+        <div className="mt-12 flex items-center justify-between gap-4 border-t border-rule py-4">
+          {currentQuestionIndex > 0 ? (
+            <Button variant="ghost" icon={ChevronLeft} onClick={onBack}>
+              Back
+            </Button>
+          ) : (
+            <span aria-hidden="true" />
+          )}
 
-          <button
-            type="button"
+          <Button
+            variant="primary"
+            icon={ArrowRight}
+            iconPosition="end"
             onClick={onNext}
             disabled={!canAdvance}
-            className={`group inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium transition-[background-color,transform] duration-150 active:translate-y-px ${
-              canAdvance
-                ? "bg-accent text-white hover:bg-accent-deep"
-                : "cursor-not-allowed bg-blue-100 text-ink-muted"
-            }`}
           >
             {isLastQuestion ? "See results" : "Next"}
-            <ArrowRight
-              aria-hidden="true"
-              className={`h-4 w-4 transition-transform ${
-                canAdvance ? "group-hover:translate-x-0.5" : ""
-              }`}
-              strokeWidth={1.75}
-            />
-          </button>
+          </Button>
         </div>
       </div>
     </main>

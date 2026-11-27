@@ -14,7 +14,7 @@
   --color-paper-raised: #ffffff;
   --color-ink: #1d3557;          /* Oxford Navy — 11.6:1 on paper */
   --color-ink-soft: #3c5570;     /* 7.2:1 */
-  --color-ink-muted: #556a7e;    /* 5.2:1 — clears AA so 10px .meta is legal */
+  --color-ink-muted: #556a7e;    /* 5.2:1 — clears AA at the 11px .meta size */
   --color-rule: #d7e3e0;
   --color-rule-strong: #b6c9cb;
   --color-muted-soft: #e6efec;
@@ -131,25 +131,44 @@
   --color-cat-met: #556a7e;   /* slate       */
 
   /* ─── Typography ──────────────────────────────────────────────────────── */
-  /* Rem-only type steps. Every one scales with the root font-size, which is
-     what makes the header size control do anything at all: a px step is frozen
-     no matter what the reader asks for. Names follow Tailwind's own scale
-     (2xs < xs < sm < base) so there is one vocabulary, not two. */
+  /* Three sizes, plus one display exception. Hierarchy comes from weight, case
+     and colour — not from adding a fourth step. Rem-only: every step scales
+     with the root font-size, which is what makes the header size control do
+     anything at all; a px step is frozen no matter what the reader asks for.
+
+     The legacy steps below are still used by pages awaiting migration. The
+     quiz and results surfaces must use heading / body / meta only.          */
+  --text-heading: clamp(1.375rem, 0.7vw + 1.2rem, 1.75rem); /* 22–28px */
+  --text-heading--line-height: 1.15;
+  --text-body: 0.9375rem;        /* 15px — the only body size              */
+
+  /* The exception: a match percentage is the hero number on its surface. */
+  --text-score: clamp(2.25rem, 2vw + 1.5rem, 3rem);          /* 34–50px */
+  --text-score--line-height: 1;
+  --text-score--letter-spacing: -0.02em;
+
   --text-4xs: 0.5rem;            /*  8px — chart axis labels, kbd hints    */
-  --text-3xs: 0.625rem;          /* 10px — .meta, chip counters            */
+  --text-3xs: 0.625rem;          /* 10px — legacy chip counters            */
   --text-2xs: 0.6875rem;         /* 11px — dense controls, tag text        */
-  --text-mini: 0.8125rem;        /* 13px — compact body copy, quiz answers */
-  --text-body: 0.9375rem;        /* 15px — hero deck on small screens      */
+  --text-mini: 0.8125rem;        /* 13px — compact copy on unmigrated pages */
 
   --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-fraunces), ui-serif, Georgia, serif;
   --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
-  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo, monospace;
+  /* Scores and ranks keep tabular figures (`.num`) but use the same grotesque:
+     three families was one more than the page could justify. */
+  --font-mono: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
 
   /* ─── Shape & layout rhythm ───────────────────────────────────────────── */
   --radius-card: 6px;
   --radius-pill: 3px;
   --spacing-header: 3.5rem;
+
+  /* ─── Spacing rhythm ─────────────────────────────────────────────────────
+     Vertical rhythm is 2 / 4 / 8 / 12 (8/16/32/48px) and card padding is 4 on
+     phones, 6 from `sm` up. Skip .5, 1.5, 2.5, 3.5, 5 and 7 in the quiz and
+     results surfaces; those steps are what make a screen read as assembled
+     rather than designed.                                                    */
 }
 
 @layer base {
@@ -228,12 +247,15 @@
   }
 
   /* Small-caps metadata line — the signature detail of this design language.
-     Wide tracking so labels read as instrument markings, not grey captions. */
+     Wide tracking so labels read as instrument markings, not grey captions.
+     One size only: 11px, sans, caps, ink-muted (5.2:1). The quiz uses two
+     families — Fraunces for the question, Archivo for everything else. */
   .meta {
-    font-family: var(--font-mono);
-    font-size: 0.625rem;
+    font-family: var(--font-sans);
+    font-size: 0.6875rem;
     line-height: 1.25;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.1em;
+    font-weight: 500;
     text-transform: uppercase;
     color: var(--color-ink-muted);
   }
@@ -283,9 +305,9 @@
 
 @layer utilities {
   /* ─── Motion ─────────────────────────────────────────────────────────────
-     Retained for backwards compatibility with existing components. Every
-     looping animation here is neutralised by the reduced-motion guard below.
-     New code should prefer explicit `transition` on transform/color/opacity. */
+     Shared keyframes. Every looping animation here is neutralised by the
+     reduced-motion guard below. New code should prefer explicit `transition`
+     on transform/color/opacity. */
   @keyframes fade-in-up {
     from { opacity: 0; transform: translateY(12px); }
     to { opacity: 1; transform: translateY(0); }
@@ -298,18 +320,6 @@
   }
   .animate-fade-in { animation: fade-in 0.3s ease-out forwards; }
 
-  @keyframes slide-out-left {
-    from { opacity: 1; transform: translateX(0); }
-    to { opacity: 0; transform: translateX(-24px); }
-  }
-  .animate-slide-out-left { animation: slide-out-left 0.2s ease-in forwards; }
-
-  @keyframes slide-in-right {
-    from { opacity: 0; transform: translateX(24px); }
-    to { opacity: 1; transform: translateX(0); }
-  }
-  .animate-slide-in-right { animation: slide-in-right 0.3s ease-out forwards; }
-
   @keyframes shimmer {
     0% { background-position: -200% 0; }
     100% { background-position: 200% 0; }
@@ -320,12 +330,6 @@
     animation: shimmer 2s ease-in-out infinite;
   }
 
-  @keyframes glow-pulse {
-    0%, 100% { box-shadow: 0 0 8px rgba(107, 32, 51, 0.25); }
-    50% { box-shadow: 0 0 18px rgba(107, 32, 51, 0.45); }
-  }
-  .animate-glow-pulse { animation: glow-pulse 2s ease-in-out infinite; }
-
   @keyframes scale-in-out {
     0% { transform: scale(0.8); opacity: 0; }
     20% { transform: scale(1.05); opacity: 1; }
@@ -334,32 +338,11 @@
   }
   .animate-scale-in-out { animation: scale-in-out 1.5s ease-in-out forwards; }
 
-  @keyframes checkmark-bounce {
-    0% { transform: scale(0); opacity: 0; }
-    60% { transform: scale(1.3); opacity: 1; }
-    100% { transform: scale(1); opacity: 1; }
-  }
-  .animate-checkmark-bounce {
-    animation: checkmark-bounce 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-  }
-
-  @keyframes slide-down-in {
-    from { max-height: 0; opacity: 0; transform: translateY(-8px); }
-    to { max-height: 500px; opacity: 1; transform: translateY(0); }
-  }
-  .animate-slide-down-in { animation: slide-down-in 0.3s ease-out forwards; }
-
   @keyframes pulse-slow {
     0%, 100% { opacity: 1; transform: scale(1); }
     50% { opacity: 0.7; transform: scale(1.05); }
   }
   .animate-pulse-slow { animation: pulse-slow 2s ease-in-out infinite; }
-
-  @keyframes float-pulse {
-    0%, 100% { transform: translateY(0); opacity: 1; }
-    50% { transform: translateY(-2px); opacity: 0.85; }
-  }
-  .animate-float { animation: float-pulse 3s ease-in-out infinite; }
 
   /* The halo around the user's marker on the compass. Opacity only: a
      `transform: scale()` on an SVG <circle> scales about the viewBox origin,
@@ -381,15 +364,7 @@
      All of them are one-shot and use `both`, which means a delayed element is
      invisible until its turn comes. Keep every delay at or under ~400ms.     */
 
-  /* The answer row's key: 2px of accent growing down the inside edge. */
-  @keyframes keyline-in {
-    from { transform: scaleY(0); }
-    to { transform: scaleY(1); }
-  }
-  .animate-keyline-in { animation: keyline-in 0.22s ease-out both; }
-
-  /* The tick inside the radio. A smaller sibling of checkmark-bounce, mounted
-     per selection rather than per dialog. */
+  /* The tick inside the radio: a one-shot pop, mounted per selection. */
   @keyframes tick-pop {
     0% { transform: scale(0.4); opacity: 0; }
     60% { transform: scale(1.15); opacity: 1; }
@@ -398,21 +373,6 @@
   .animate-tick-pop {
     animation: tick-pop 0.24s cubic-bezier(0.34, 1.56, 0.64, 1) both;
   }
-
-  /* Going back must not arrive from the right: a question the reader has
-     already seen slides in from the edge they came from. */
-  @keyframes slide-in-left {
-    from { opacity: 0; transform: translateX(-24px); }
-    to { opacity: 1; transform: translateX(0); }
-  }
-  .animate-slide-in-left { animation: slide-in-left 0.3s ease-out both; }
-
-  /* The question counter, remounted per index: reads as a mechanical tick. */
-  @keyframes number-tick {
-    from { opacity: 0; transform: translateY(45%); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-  .animate-number-tick { animation: number-tick 0.22s ease-out both; }
 
   /* A bar filling from its origin. clip-path, not scaleX: these bars are
      rounded-full, and a horizontal scale turns their caps into ellipses. The

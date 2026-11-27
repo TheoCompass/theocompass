@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { ArrowLeft, RotateCcw } from "lucide-react";
+import { Button, IconButton } from "../../_components/_Button";
 import { DensityToggle } from "./_DensityToggle";
 
 interface PageHeaderProps {
@@ -49,7 +50,7 @@ export function PageHeader({
         <button
           type="button"
           onClick={onTitleClick}
-          className="truncate font-display text-base leading-none text-ink transition-colors hover:text-accent"
+          className="truncate font-display text-body leading-tight text-ink transition-colors hover:text-accent sm:text-heading"
         >
           TheoCompass
         </button>
@@ -57,26 +58,23 @@ export function PageHeader({
         <div className="ml-auto flex shrink-0 items-center gap-1">
           <DensityToggle />
           {showRestart && (
-            <button
-              type="button"
+            <IconButton
+              label="Restart quiz"
+              icon={RotateCcw}
+              size="sm"
               onClick={onRestartClick}
-              aria-label="Restart quiz"
-              title="Restart quiz"
-              className="p-2 text-ink-muted transition-colors hover:bg-muted-soft hover:text-accent"
-            >
-              <RotateCcw aria-hidden="true" className="h-4 w-4" strokeWidth={1.75} />
-            </button>
+            />
           )}
 
-          <button
-            type="button"
+          <Button
+            variant="secondary"
+            size="sm"
+            icon={ArrowLeft}
             onClick={onBackClick}
-            className="flex items-center gap-1.5 border border-rule-strong px-2.5 py-1.5 text-xs font-medium text-ink-soft transition-colors hover:bg-muted-soft hover:text-ink"
           >
-            <ArrowLeft aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={1.75} />
             <span className="hidden sm:inline">Main page</span>
             <span className="sr-only sm:hidden">Back to main page</span>
-          </button>
+          </Button>
         </div>
       </div>
     </header>

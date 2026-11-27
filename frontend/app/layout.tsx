@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo, Fraunces, JetBrains_Mono } from "next/font/google";
+import { Archivo, Fraunces } from "next/font/google";
 import "./globals.css";
 import ClientLayout from './ClientLayout';
 import { FINGERPRINT_AXIS_COUNT } from './christian-denominations/_constants';
@@ -16,13 +16,6 @@ const archivo = Archivo({
 const fraunces = Fraunces({
   subsets: ["latin"],
   variable: "--font-fraunces",
-  display: "swap",
-});
-
-// Metadata, ranks and scores — tabular figures matter more than elegance here.
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-jetbrains",
   display: "swap",
 });
 
@@ -43,7 +36,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${archivo.variable} ${fraunces.variable} ${jetbrainsMono.variable}`}>
+    <html lang="en" className={`${archivo.variable} ${fraunces.variable}`}>
       <head>
         {/* GA4 - Safe in Server Component */}
         <script async src="https://www.googletagmanager.com/gtag/js?id=G-4S4RJ1Y66Z" />

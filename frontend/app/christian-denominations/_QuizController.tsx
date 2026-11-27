@@ -16,10 +16,11 @@ import {
   isD1LimitError,
 } from '../../lib/d1-limit';
 import { APP_STAGE } from '../../lib/site';
-import { Check, Info } from "lucide-react";
 import type { Question, UserResponse } from './_types';
 import {
   AXIS_LABELS,
+  CERTAINTY_LABELS,
+  CERTAINTY_SHORT,
   FINGERPRINT_CATEGORIES,
   MAX_MULTI_SELECT,
   QUIZ_CATEGORY_LABELS,
@@ -28,39 +29,19 @@ import {
   TOLERANCE_DESCRIPTIONS,
 } from './_constants';
 import { filterDenomsByActive, filterFamiliesByActive, normalizeAxisKey } from './_helpers';
+import { Button } from '../_components/_Button';
 import { PageHeader } from './_components/_PageHeader';
 import { isAnyDialogOpen } from '../_components/_Dialog';
 import { Modals } from './_components/_Modals';
 import { ModeSelectCards } from './_components/_ModeSelectCards';
+import { ChoiceCard } from './_components/_ChoiceCard';
+import { SILENCE_COPY, SilenceCard } from './_components/_SilenceCard';
 import { AxisSlider, QuizQuestionView } from './_components/_QuizQuestionView';
 import { ResultsDashboard } from './_components/_ResultsDashboard';
 import { PostQuizFeedback } from './_components/_PostQuizFeedback';
 import ExportCard from './_components/_ExportCard';
 import ExportLabelsCard from './_components/_ExportLabelsCard';
 import ExportFingerprintCard from './_components/_ExportFingerprintCard';
-
-/**
- * Options for the tutorial's multi-select demo. These are the three positions
- * on the Eucharist question, so the mock reads like the real list -- but they
- * are fixture text, never scored, and never sent anywhere.
- */
-const DEMO_OPTIONS = [
-  {
-    id: "demo-transubstantiation",
-    label: "Transubstantiation",
-    desc: "The bread and wine become the actual body and blood of Christ.",
-  },
-  {
-    id: "demo-spiritual-presence",
-    label: "Spiritual presence",
-    desc: "Christ is truly present in the meal, but not in the elements themselves.",
-  },
-  {
-    id: "demo-memorial",
-    label: "Memorial remembrance",
-    desc: "The supper remembers Christ's sacrifice; the elements remain symbols.",
-  },
-];
 
 /**
  * The one definition of what a finished quiz looks like in localStorage.
@@ -127,6 +108,34 @@ function describeQuestionsError(error: unknown): string {
   }
   return "The questions could not be loaded just now. Please try again in a moment.";
 }
+
+/**
+ * The tutorial's sample question, copied verbatim from GOD_01.
+ *
+ * The reader is about to operate the real controls: a picture of a radio card
+ * teaches nothing about the Context disclosure. Three of the ten real answers
+ * keep the demo compact without inventing placeholder copy.
+ */
+const TUTORIAL_SAMPLE = {
+  question: "Which statement best describes your understanding of the Godhead?",
+  options: [
+    {
+      id: "GOD_01_A01",
+      text: "One God existing as three distinct, co-equal persons",
+      desc: "God is one being in three co-equal, co-eternal, and consubstantial persons: Father, Son, and Holy Spirit.",
+    },
+    {
+      id: "GOD_01_A02",
+      text: "One God who plays three different roles or modes",
+      desc: "God is one person who has manifested in three different modes or roles: Father, Son, and Holy Spirit.",
+    },
+    {
+      id: "GOD_01_A03",
+      text: "Two divine persons (Father & Son); the Spirit is power",
+      desc: "The Godhead consists of two co-eternal persons, the Father and the Son, while the Holy Spirit is God's power or influence.",
+    },
+  ],
+} as const;
 
 export default function QuizController() {
   // --- APP STATE ---
@@ -224,21 +233,18 @@ export default function QuizController() {
    * are excluded from completion analytics and the public stats counter.
    */
   const completionSourceRef = useRef<"quiz" | "dev">("quiz");
-  const [quizAnimKey, setQuizAnimKey] = useState(0);
-  /** Set before bumping quizAnimKey, so Back can slide in from the left. */
-  const [quizAnimDir, setQuizAnimDir] = useState<"next" | "prev">("next");
 
-  // Instructions view state
+  // Instructions view state. Every demo is live, so the reader practices on
+  // the same controls the quiz uses instead of reading about them.
   const [tutorialStep, setTutorialStep] = useState(0);
-  const [demoInfoOpen, setDemoInfoOpen] = useState(false);
-  /**
-   * The multi-select step is a working miniature of the real control: a mode
-   * flag and the options ticked, so the reader can feel the cap before the
-   * quiz. Local to the tutorial and thrown away with it.
-   */
-  const [demoMultiSelect, setDemoMultiSelect] = useState(false);
-  const [demoPicks, setDemoPicks] = useState<string[]>([DEMO_OPTIONS[0].id]);
-  const [skipConfirm, setSkipConfirm] = useState(false);
+  const [tutorialChoice, setTutorialChoice] = useState<string | null>(null);
+  const [tutorialInfoOpen, setTutorialInfoOpen] = useState<string | null>(null);
+  const [tutorialCertainty, setTutorialCertainty] = useState(2);
+  const [tutorialTolerance, setTutorialTolerance] = useState(2);
+  const [tutorialSilence, setTutorialSilence] = useState<
+    "none" | "apathetic" | "hostile" | null
+  >(null);
+  const [showSkipConfirm, setShowSkipConfirm] = useState(false);
 
   // Current question temporary state
   const [selectedAnswers, setSelectedAnswers] = useState<string[]>([]);
@@ -254,26 +260,23 @@ export default function QuizController() {
   const [multiSelectEnabled, setMultiSelectEnabled] = useState(false);
   const [showMultiSelectModal, setShowMultiSelectModal] = useState(false);
   /**
-   * Which control declared silence. "None of the above" and the apathetic row
-   * are two different answers on screen that resolve to the same calculation,
-   * so the UI has to remember which one was used to light the right row.
+   * Which control declared silence. "None of the above", the neutral fallback
+   * and the red fallback are three different answers on screen, so the UI has
+   * to remember which one was used to light the right row. (`rail` is the
+   * saved value for either fallback card; the name predates the second card
+   * and is kept for existing progress payloads.)
    */
   const [silenceSource, setSilenceSource] = useState<"answer-none" | "rail" | null>(null);
   const [certainty, setCertainty] = useState(2); 
   const [tolerance, setTolerance] = useState(2);
 
   // Enhanced UX state
-  const [showShortcutHint, setShowShortcutHint] = useState(true);
   const [showCategoryTransition, setShowCategoryTransition] = useState(false);
   const [transitionCategoryName, setTransitionCategoryName] = useState("");
-  const [hasShownFirstInfoPulse, setHasShownFirstInfoPulse] = useState(false);
-  const [transitionCategoryCode, setTransitionCategoryCode] = useState("");
 
   // --- DERIVED VARIABLES ---
   const totalQuestions = questions.length;
   const currentQuestion = questions[currentQuestionIndex];
-  const progressPercentage = totalQuestions > 0 ? ((currentQuestionIndex) / totalQuestions) * 100 : 0;
-  const hasPrimaryKeyword = currentQuestion?.question.toLowerCase().includes("primary");
 
   // --- FETCH COORDINATES & MERGE INTO RESULTS ---
   useEffect(() => {
@@ -577,11 +580,10 @@ export default function QuizController() {
     completionSourceRef.current = "quiz";
     setSelectedMode(mode);
     setCurrentView("instructions");
-    // The demo is a throwaway mock, so it starts back at one answer. The step
-    // itself is left where it was: a reader who already reviewed all of them
-    // should not be made to click through again (e.g. after a load error).
-    setDemoMultiSelect(false);
-    setDemoPicks([DEMO_OPTIONS[0].id]);
+    setShowSkipConfirm(false);
+    // The step itself is left where it was: a reader who already reviewed the
+    // tutorial should not be made to click through again (e.g. after a load
+    // error).
     setIsLoading(true);
     setError(null);
     
@@ -603,7 +605,16 @@ export default function QuizController() {
     }
   };
 
-  const startQuiz = () => setCurrentView("quiz");
+  /**
+   * The quiz cannot start before its questions exist. The tutorial's Start
+   * button and its skip confirmation both come through here, so a loading or
+   * failed fetch cannot drop the reader onto an empty question screen.
+   */
+  const startQuiz = () => {
+    if (isLoading || error || questions.length === 0) return;
+    setShowSkipConfirm(false);
+    setCurrentView("quiz");
+  };
 
   /**
    * One answer is the rule; several are a deliberate, temporary exception.
@@ -667,10 +678,24 @@ export default function QuizController() {
     setTimeout(() => setShowSaveToast(false), 1600);
   };
 
+  /**
+   * Marks a question as unanswered.
+   *
+   * Three controls can declare silence. "None of the above" and the neutral
+   * fallback both resolve to `apathetic`, while the red fallback records
+   * `hostile` (the premise itself is rejected). `source` tells a restored
+   * question which of the three rows to light, because the calculation treats
+   * the two apathetic paths identically.
+   */
   const handleSilenceClick = (
     type: "apathetic" | "hostile",
     source: "answer-none" | "rail" = "rail"
   ) => {
+    // Silence and multi-select describe different things; keeping the wider
+    // mode alive with zero answers would leave a "0 / 3 selected" control
+    // floating under a question the reader has just set aside.
+    setMultiSelectEnabled(false);
+
     if (isSilenceSelected && silenceType === type && silenceSource === source) {
       setIsSilenceSelected(false);
       setSilenceType(null);
@@ -683,6 +708,8 @@ export default function QuizController() {
     // Silence and affirmations are mutually exclusive: the engine ignores any
     // selections on a silenced question, so the UI must not imply otherwise.
     setSelectedAnswers([]);
+    // The answer list recedes, taking its open Context panel with it.
+    setExpandedInfo(null);
     setIsSilenceSelected(true);
     setSilenceType(type);
     setSilenceSource(source);
@@ -704,12 +731,23 @@ export default function QuizController() {
    */
   const handleNoneOfTheAbove = () => handleSilenceClick("apathetic", "answer-none");
 
-  const toggleInfo = (e: React.MouseEvent, answerId: string) => {
-    e.stopPropagation();
-    setExpandedInfo(expandedInfo === answerId ? null : answerId);
-    if (!hasShownFirstInfoPulse) {
-      setHasShownFirstInfoPulse(true);
-    }
+  /**
+   * The way back from a receded answer list. It clears the silence without
+   * choosing anything, so the list returns to full prominence in the neutral,
+   * unanswered state rather than silently keeping the fallback.
+   */
+  const handleClearSilence = () => {
+    setSelectedAnswers([]);
+    setExpandedInfo(null);
+    setIsSilenceSelected(false);
+    setSilenceType(null);
+    setSilenceSource(null);
+    setCertainty(2);
+    setTolerance(2);
+  };
+
+  const toggleInfo = (answerId: string) => {
+    setExpandedInfo((previous) => (previous === answerId ? null : answerId));
   };
 
   const handleNext = async () => {
@@ -743,13 +781,10 @@ export default function QuizController() {
       
       if (nextQuestion && currentCategory !== nextCategory) {
         setTransitionCategoryName(nextCategory);
-        setTransitionCategoryCode(nextQuestion.category);
         setShowCategoryTransition(true);
       }
       
       setCurrentQuestionIndex(nextIndex);
-      setQuizAnimDir("next");
-      setQuizAnimKey(prev => prev + 1);
     } else {
       // The calculation owns the results view from here on: it fills the view on
       // success and explains the failure when there is nothing to fill, so
@@ -1010,8 +1045,6 @@ export default function QuizController() {
   const handleBack = () => {
     if (currentQuestionIndex > 0) {
       setCurrentQuestionIndex(currentQuestionIndex - 1);
-      setQuizAnimDir("prev");
-      setQuizAnimKey(prev => prev + 1);
     }
   };
 
@@ -1048,7 +1081,11 @@ export default function QuizController() {
     setCertainty(savedAns.certainty);
     setTolerance(savedAns.tolerance);
     setIsSilenceSelected(savedAns.isSilence);
-    setSilenceType(savedAns.silenceType || null);
+    // A save from before `silenceType` existed still needs a concrete type:
+    // otherwise Next would write the sentinel `silence_null` into the payload.
+    setSilenceType(
+      savedAns.silenceType ?? (savedAns.isSilence ? "apathetic" : null),
+    );
     // Legacy saves predate the field and could only have used the rail.
     setSilenceSource(savedAns.isSilence ? (savedAns.silenceSource ?? "rail") : null);
     // A saved question with several answers can only be edited (or even read
@@ -1214,6 +1251,15 @@ export default function QuizController() {
       // A dialog owns the keyboard while it is open: the report note must not
       // tick answers behind the scrim, and Escape belongs to the dialog.
       if (isAnyDialogOpen()) return;
+      // A focused button owns Enter; without this, opening Context on a
+      // question that already has an answer would also advance the quiz.
+      if (
+        e.key === "Enter" &&
+        e.target instanceof HTMLElement &&
+        e.target.closest("button, a, [role='button']")
+      ) {
+        return;
+      }
       
       const numKey = parseInt(e.key);
       if (numKey >= 1 && numKey <= displayAnswers.length) {
@@ -1233,21 +1279,23 @@ export default function QuizController() {
         handleNoneOfTheAbove();
         return;
       }
-      if (e.key === "s" || e.key === "S") {
-        e.preventDefault();
-        handleSilenceClick("apathetic");
-        return;
-      }
-      if (e.key === "h" || e.key === "H") {
-        e.preventDefault();
-        handleSilenceClick("hostile");
-        return;
-      }
+      // There is deliberately no shortcut for either fallback card: neither
+      // has a mnemonic, and both are a single Tab away.
     };
     
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [currentView, displayAnswers, selectedAnswers, isSilenceSelected, multiSelectEnabled, silenceSource]);
+  }, [
+    currentView,
+    displayAnswers,
+    selectedAnswers,
+    isSilenceSelected,
+    silenceType,
+    silenceSource,
+    certainty,
+    tolerance,
+    multiSelectEnabled,
+  ]);
 
 
   // One definition, four return branches. This prop list was pasted into each
@@ -1326,259 +1374,168 @@ export default function QuizController() {
   // VIEW 2: INSTRUCTIONS
   // ==========================================
   if (currentView === "instructions") {
-    const demoAtCap = demoMultiSelect && demoPicks.length >= MAX_MULTI_SELECT;
+    const toggleTutorialSilence = (next: "none" | "apathetic" | "hostile") => {
+      setTutorialSilence((current) => (current === next ? null : next));
+    };
+    const goToTutorialStep = (next: number) => {
+      setShowSkipConfirm(false);
+      setTutorialStep(next);
+    };
+    const tutorialSilenceConsequence =
+      tutorialSilence === "none"
+        ? "The question applies, but no option fits."
+        : tutorialSilence
+          ? SILENCE_COPY[tutorialSilence].consequence
+          : null;
 
     const steps = [
       {
-        title: "Select your Stance",
-        color: "text-ink",
+        title: "Choose an answer",
         content: (
           <div>
-            <p className="text-sm text-ink-soft mb-4">Choose the answer that best represents your view. Tap <strong className="text-cerulean-900">Context</strong> for a detailed definition.</p>
-            
-            <div className="border border-rule bg-paper px-3 py-2.5">
-              <div className="flex justify-between items-center">
-                <span className="font-medium text-accent-deep">Example: Transubstantiation</span>
-                <button
-                  type="button"
-                  onClick={(e) => { e.preventDefault(); setDemoInfoOpen(!demoInfoOpen); }}
-                  aria-expanded={demoInfoOpen}
-                  className={`flex shrink-0 items-center gap-1.5 border px-2 py-2 text-2xs font-medium transition-colors ${
-                    demoInfoOpen
-                      ? "border-cerulean-900 bg-cerulean-900 text-white"
-                      : "border-rule bg-paper-raised text-ink-muted"
-                  }`}
-                >
-                  <Info aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={1.75} />
-                  <span className="whitespace-nowrap">{demoInfoOpen ? "Hide" : "Context"}</span>
-                </button>
-              </div>
-              
-              {demoInfoOpen && (
-                <div className="mt-2 border border-cerulean-200 bg-cerulean-50 px-3 py-2 text-xs leading-relaxed text-ink-soft">
-                  <span className="meta block">Further context</span>
-                  The bread and wine become the actual body and blood of Christ during the Eucharist, while maintaining their physical appearances.
-                </div>
-              )}
-            </div>
-            
-            <p className="text-xs text-ink-muted mt-2">
-              The same <strong className="text-cerulean-900 font-medium">Context</strong> button sits on every answer during the quiz.
+            <p className="text-body leading-relaxed text-ink-soft">
+              Pick the answer closest to what you hold.{" "}
+              <strong className="font-medium text-ink">Context</strong> opens a
+              definition without selecting it.
             </p>
-          </div>
-        ),
-      },
-      /* Hand-mirrored from `QuizQuestionView` so the reader meets the real
-         control before the quiz. Keep the wording in step with the mode bar:
-         if one says "Tick up to 3", so must the other. Fixture options only --
-         `demoPicks` never reaches `userAnswers`. */
-      {
-        title: "Hold more than one?",
-        color: "text-accent",
-        content: (
-          <div>
-            <p className="text-sm text-ink-soft mb-4">
-              One answer is the rule. When a question genuinely sits between positions,
-              opt in for <strong className="text-cerulean-900">that question only</strong> —
-              a short confirm appears first.
-            </p>
-
-            <div className="border border-rule bg-paper px-3 py-3">
-              <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1 text-2xs leading-snug text-ink-muted">
-                {demoMultiSelect ? (
-                  <>
-                    <span>
-                      Tick up to {MAX_MULTI_SELECT} options you affirm — this question only.
-                    </span>
-                    <span className="shrink-0 border border-cerulean-300 bg-cerulean-50 px-1.5 py-0.5 font-semibold text-cerulean-900">
-                      <span className="num">{demoPicks.length}</span>
-                      <span className="num"> / {MAX_MULTI_SELECT}</span> selected
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setDemoMultiSelect(false);
-                        setDemoPicks(prev => prev.slice(0, 1));
-                      }}
-                      className="shrink-0 underline decoration-dotted underline-offset-2 transition-colors hover:text-ink"
-                    >
-                      Back to one
-                    </button>
-                  </>
-                ) : (
-                  <>
-                    <span>Pick the one option closest to what you hold.</span>
-                    <button
-                      type="button"
-                      onClick={() => setDemoMultiSelect(true)}
-                      className="shrink-0 border border-rule-strong bg-paper-raised px-1.5 py-0.5 font-semibold text-cerulean-800 transition-colors hover:border-cerulean-400 hover:bg-cerulean-50"
-                    >
-                      Hold more than one?
-                    </button>
-                  </>
-                )}
+            <div className="mt-4 rounded-md border border-rule bg-paper p-4">
+              <p className="meta">Sample from the quiz</p>
+              <p className="mt-2 text-body font-medium text-ink">
+                {TUTORIAL_SAMPLE.question}
+              </p>
+              <div
+                role="radiogroup"
+                aria-label="Sample answers"
+                className="mt-4 flex flex-col gap-2"
+              >
+                {TUTORIAL_SAMPLE.options.map((option) => (
+                  <ChoiceCard
+                    key={option.id}
+                    title={option.text}
+                    selected={tutorialChoice === option.id}
+                    onSelect={() =>
+                      setTutorialChoice((current) =>
+                        current === option.id ? null : option.id,
+                      )
+                    }
+                    info={option.desc}
+                    infoOpen={tutorialInfoOpen === option.id}
+                    onToggleInfo={() =>
+                      setTutorialInfoOpen((current) =>
+                        current === option.id ? null : option.id,
+                      )
+                    }
+                  />
+                ))}
               </div>
-
-              <div className="mt-3 flex flex-col gap-2">
-                {DEMO_OPTIONS.map((opt) => {
-                  const isPicked = demoPicks.includes(opt.id);
-                  const isBlocked = demoAtCap && !isPicked;
-
-                  return (
-                    <button
-                      key={opt.id}
-                      type="button"
-                      aria-pressed={isPicked}
-                      aria-disabled={isBlocked}
-                      onClick={() => {
-                        // Same rules as the quiz: one answer replaces, several accumulate.
-                        if (!demoMultiSelect) {
-                          setDemoPicks([opt.id]);
-                          return;
-                        }
-                        setDemoPicks(prev => {
-                          if (prev.includes(opt.id)) return prev.filter(id => id !== opt.id);
-                          if (prev.length >= MAX_MULTI_SELECT) return prev;
-                          return [...prev, opt.id];
-                        });
-                      }}
-                      className={`flex items-start gap-2.5 border px-2.5 py-2.5 text-left transition-colors ${
-                        isPicked
-                          ? "border-cerulean-600 bg-cerulean-50 ring-1 ring-cerulean-600"
-                          : isBlocked
-                            ? "cursor-not-allowed border-rule bg-paper-raised"
-                            : "border-rule bg-paper-raised hover:border-cerulean-400 hover:bg-cerulean-50/60"
-                      } ${isBlocked ? "opacity-40" : ""}`}
-                    >
-                      <span
-                        aria-hidden="true"
-                        className={`mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center border-2 transition-colors ${
-                          demoMultiSelect ? "rounded-[3px]" : "rounded-full"
-                        } ${
-                          isPicked ? "border-cerulean-600 bg-cerulean-600" : "border-rule-strong"
-                        }`}
-                      >
-                        {isPicked && (
-                          <Check className="h-2.5 w-2.5 animate-tick-pop text-white" strokeWidth={3} />
-                        )}
-                      </span>
-                      <span className="min-w-0">
-                        <span className="block text-mini font-medium leading-tight text-ink">
-                          {opt.label}
-                        </span>
-                        <span className="mt-0.5 block text-2xs leading-snug text-ink-muted">
-                          {opt.desc}
-                        </span>
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
-
-              {demoAtCap && (
-                <p className="mt-1.5 text-2xs leading-snug text-ink-muted">
-                  {MAX_MULTI_SELECT} is the limit — untick one to choose another.
-                </p>
-              )}
-            </div>
-
-            <p className="text-xs text-ink-muted mt-2">
-              A wide selection is scored as a spread, not a sharper position, and the mode
-              resets on the next question. Each option you tick still becomes its own belief
-              label in your results.
-            </p>
-          </div>
-        ),
-      },
-      {
-        title: "Set your Certainty",
-        color: "text-accent",
-        content: (
-          <div>
-            <p className="text-sm text-ink-soft mb-4">How confident are you in this specific belief?</p>
-            <div className="mt-1 border border-rule bg-paper px-3 py-3 pointer-events-none select-none">
-              <AxisSlider
-                legend="Certainty"
-                labels={["Not Sure", "Leaning", "Pretty Sure", "Certain"]}
-                shortLabels={["Not sure", "Leaning", "Pretty sure", "Certain"]}
-                value={2}
-                onChange={() => {}}
-              />
-            </div>
-          </div>
-        ),
-      },
-      {
-        title: "Set Tolerance",
-        color: "text-accent",
-        content: (
-          <div>
-            <p className="text-sm text-ink-soft mb-4">How many of the other options do you consider valid? This affects how exclusive your match is.</p>
-            <div className="mt-1 border border-rule bg-paper px-3 py-3 pointer-events-none select-none">
-              <AxisSlider
-                legend="How many views are acceptable?"
-                labels={TOLERANCE_LABELS}
-                shortLabels={TOLERANCE_SHORT}
-                value={2}
-                onChange={() => {}}
-              />
-              <p className="mt-2 text-2xs leading-snug text-ink-muted">
-                {TOLERANCE_DESCRIPTIONS[2]}
+              <p
+                role="status"
+                aria-live="polite"
+                className="mt-3 text-body leading-snug text-ink-muted"
+              >
+                {tutorialChoice
+                  ? "Selected. Context can open and close without changing that."
+                  : "Try a card and its Context link."}
               </p>
             </div>
           </div>
         ),
       },
       {
-        title: "When nothing fits",
-        color: "text-ink",
+        title: "Say how you hold it",
         content: (
           <div>
-            <p className="text-sm text-ink-soft mb-4">
-              Three ways out of a question that does not fit. They are not interchangeable,
-              so pick the one that is actually true — the first lives in the answer list,
-              the other two sit underneath it.
+            <p className="text-body leading-relaxed text-ink-soft">
+              After you choose an answer, two sliders appear. Both have sensible
+              defaults, so you can continue without moving them. These are live
+              — drag them.
             </p>
-            <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
-              <div className="border border-rule bg-paper px-3 py-2.5">
-                <span className="meta block">In the list</span>
-                <span className="mt-0.5 block text-mini font-medium text-ink">
-                  None of the above
-                </span>
-                <p className="mt-0.5 text-2xs leading-snug text-ink-muted">
-                  The question applies to you, but no option is what you hold.
-                </p>
+            <div className="mt-4 border border-rule bg-paper p-4">
+              <AxisSlider
+                legend="How sure are you?"
+                labels={CERTAINTY_LABELS}
+                shortLabels={CERTAINTY_SHORT}
+                value={tutorialCertainty}
+                onChange={setTutorialCertainty}
+              />
+              <div className="rule my-6" />
+              <AxisSlider
+                legend="How many views are acceptable?"
+                labels={TOLERANCE_LABELS}
+                shortLabels={TOLERANCE_SHORT}
+                value={tutorialTolerance}
+                onChange={setTutorialTolerance}
+                hint={TOLERANCE_DESCRIPTIONS[tutorialTolerance]}
+              />
+            </div>
+          </div>
+        ),
+      },
+      {
+        title: "If nothing fits",
+        content: (
+          <div>
+            <p className="text-body leading-relaxed text-ink-soft">
+              Three ways to say the question doesn&rsquo;t fit. The first is an
+              answer in the list; a fallback moves above it and quiets it,
+              without hiding it.
+            </p>
+            <div className="mt-4 flex flex-col gap-3">
+              <div>
+                <p className="meta mb-2">In the answer list</p>
+                <div role="radiogroup" aria-label="None of the above">
+                  <ChoiceCard
+                    title="None of the above"
+                    selected={tutorialSilence === "none"}
+                    onSelect={() => toggleTutorialSilence("none")}
+                  />
+                </div>
               </div>
-              <div className="border border-rule bg-paper px-3 py-2.5">
-                <span className="meta block">Under the list</span>
-                <span className="mt-0.5 block text-mini font-medium text-ink">
-                  No view
-                </span>
-                <p className="mt-0.5 text-2xs leading-snug text-ink-muted">
-                  You don&rsquo;t know, or the topic isn&rsquo;t essential to you. A soft,
-                  neutral stance.
-                </p>
-              </div>
-              <div className="border border-punch-300 bg-punch-soft px-3 py-2.5">
-                <span className="meta block">Under the list</span>
-                <span className="mt-0.5 block text-mini font-medium text-punch-ink">
-                  Rejection
-                </span>
-                <p className="mt-0.5 text-2xs leading-snug text-ink-soft">
-                  The premise itself is wrong. Traditions that affirm it are matched less
-                  closely.
-                </p>
+              <div>
+                <p className="meta mb-2">Fallback answers</p>
+                <div
+                  role="radiogroup"
+                  aria-label="Question relevance"
+                  className="flex flex-col gap-2"
+                >
+                  <SilenceCard
+                    title={SILENCE_COPY.apathetic.title}
+                    description={SILENCE_COPY.apathetic.description}
+                    selected={tutorialSilence === "apathetic"}
+                    tone="apathetic"
+                    onSelect={() => toggleTutorialSilence("apathetic")}
+                  />
+                  <SilenceCard
+                    title={SILENCE_COPY.hostile.title}
+                    description={SILENCE_COPY.hostile.description}
+                    selected={tutorialSilence === "hostile"}
+                    tone="hostile"
+                    onSelect={() => toggleTutorialSilence("hostile")}
+                  />
+                </div>
               </div>
             </div>
-            <p className="text-xs text-ink-muted mt-2">
-              Either silence skips the sliders, so nothing has to be faked to move on.
-            </p>
+            {tutorialSilenceConsequence && (
+              <p
+                role="status"
+                aria-live="polite"
+                className={`mt-3 text-body leading-snug ${
+                  tutorialSilence === "hostile"
+                    ? "text-punch-ink"
+                    : "text-ink-soft"
+                }`}
+              >
+                {tutorialSilenceConsequence}
+              </p>
+            )}
           </div>
         ),
       },
     ];
 
     const totalSteps = steps.length;
+    const isLastStep = tutorialStep === totalSteps - 1;
+    const canStart = !isLoading && !error && questions.length > 0;
     
     return (
       <div className="min-h-screen bg-paper flex flex-col font-sans text-ink">
@@ -1590,122 +1547,148 @@ export default function QuizController() {
           onRestartClick={() => setShowRestartModal(true)}
         />
         {modals}
-       <main id="main-content" className="mx-auto flex w-full max-w-[56rem] flex-grow flex-col px-4 py-6 md:px-8 md:py-10 animate-fade-in">
+        <main
+          id="main-content"
+          className="mx-auto flex w-full max-w-[56rem] flex-grow flex-col px-4 py-6 md:px-8 md:py-10 animate-fade-in"
+        >
           <div className="border border-rule bg-paper-raised px-4 py-6 sm:px-8 sm:py-8">
-            <h1 className="font-display text-[clamp(1.75rem,4vw,2.5rem)] leading-tight text-ink">How to navigate the quiz</h1>
-            <p className="mt-3 max-w-[60ch] text-sm leading-relaxed text-ink-soft">
-              TheoCompass measures not just <em>what</em> you believe, but <em>how</em> you hold those beliefs.
+            <h1 className="font-display text-heading text-ink">
+              How to take the quiz
+            </h1>
+            <p className="mt-3 max-w-[60ch] text-body leading-relaxed text-ink-soft">
+              TheoCompass measures not just <em>what</em> you believe, but{" "}
+              <em>how</em> you hold it.
             </p>
             
-            <div className="mt-5 flex items-center gap-1.5">
+            {/* Progress, not navigation: the walkthrough is short enough to
+                step through, and jumping past the demo would defeat it. */}
+            <div
+              className="mt-5 flex items-center gap-1.5"
+              aria-hidden="true"
+            >
               {Array.from({ length: totalSteps }).map((_, i) => (
-                <button
+                <span
                   key={i}
-                  type="button"
-                  onClick={() => setTutorialStep(i)}
                   className={`h-[3px] transition-all ${
-                    i === tutorialStep ? "w-6 bg-cerulean-900" : "w-3 bg-rule-strong hover:bg-ink-muted"
+                    i === tutorialStep ? "w-6 bg-accent" : "w-3 bg-rule-strong"
                   }`}
-                  aria-label={`Step ${i + 1}`}
                 />
               ))}
             </div>
             
-            <div className="mb-4 min-h-[150px] border border-rule bg-paper px-3.5 py-4 animate-fade-in-up" key={tutorialStep}>
-              <div className="flex items-center gap-2 mb-3">
-                <span className="num flex h-5 min-w-5 items-center justify-center bg-cerulean-900 px-1 font-mono text-3xs font-bold text-white">
+            <div
+              key={tutorialStep}
+              className="mt-4 min-h-40 border border-rule bg-paper p-4 animate-fade-in-up"
+            >
+              <div className="mb-3 flex items-center gap-2">
+                <span className="num flex h-6 min-w-6 items-center justify-center rounded-sm bg-accent px-1 text-2xs font-semibold text-white">
                   {tutorialStep + 1}
                 </span>
-                <h3 className={`font-display text-base leading-tight ${steps[tutorialStep].color}`}>{steps[tutorialStep].title}</h3>
+                <h2 className="text-body font-medium text-ink">
+                  {steps[tutorialStep].title}
+                </h2>
               </div>
               {steps[tutorialStep].content}
             </div>
-            
-            <div className="mb-4 flex items-center justify-between">
-              <button
-                type="button"
-                onClick={() => setTutorialStep(Math.max(0, tutorialStep - 1))}
+
+            <div className="mt-4 grid grid-cols-[1fr_auto_1fr] items-center gap-2">
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() =>
+                  goToTutorialStep(Math.max(0, tutorialStep - 1))
+                }
                 disabled={tutorialStep === 0}
-                className={`text-sm font-medium transition-colors ${
-                  tutorialStep === 0 ? "text-rule-strong cursor-not-allowed" : "text-ink-soft hover:text-accent"
-                }`}
               >
-                ← Previous
-              </button>
-              <span className="text-xs text-ink-muted font-medium">
+                Previous
+              </Button>
+              <span className="meta num justify-self-center">
                 Step {tutorialStep + 1} of {totalSteps}
               </span>
-              <button
-                type="button"
-                onClick={() => setTutorialStep(Math.min(totalSteps - 1, tutorialStep + 1))}
-                disabled={tutorialStep === totalSteps - 1}
-                className={`text-sm font-medium transition-colors ${
-                  tutorialStep === totalSteps - 1 ? "text-rule-strong cursor-not-allowed" : "text-ink-soft hover:text-accent"
-                }`}
-              >
-                Next →
-              </button>
+              {!isLastStep ? (
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  className="justify-self-end"
+                  onClick={() => goToTutorialStep(tutorialStep + 1)}
+                >
+                  Next
+                </Button>
+              ) : (
+                <span aria-hidden="true" />
+              )}
             </div>
 
-            {error && (
-              <div className="mb-3 flex flex-wrap items-start justify-between gap-x-4 gap-y-2 border border-punch-300 bg-punch-soft px-3 py-2 text-xs text-punch-ink">
-                <span className="min-w-0 flex-1">{error}</span>
-                <button onClick={() => startInstructions(selectedMode!)} className="underline font-bold whitespace-nowrap">Try Again</button>
+            {/* The only early exit. It confirms in place rather than opening a
+                dialog on top of a screen that is already a walkthrough. */}
+            {!isLastStep && (
+              <div className="mt-3">
+                {showSkipConfirm ? (
+                  <div className="border border-rule bg-paper p-3">
+                    <p className="text-body font-medium text-ink">
+                      Skip the walkthrough and start with the questions?
+                    </p>
+                    <div className="mt-2 flex flex-wrap gap-2">
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        onClick={() => setShowSkipConfirm(false)}
+                      >
+                        Keep reading
+                      </Button>
+                      <Button
+                        variant="primary"
+                        size="sm"
+                        onClick={startQuiz}
+                        disabled={!canStart}
+                      >
+                        Start quiz
+                      </Button>
+                    </div>
+                  </div>
+                ) : (
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    onClick={() => setShowSkipConfirm(true)}
+                  >
+                    Skip tutorial
+                  </Button>
+                )}
               </div>
             )}
 
-            <div className="mb-3 flex items-start gap-2 border border-rule bg-muted-soft px-3 py-2 text-2xs leading-snug text-ink-soft">
-              
-              <span><span className="font-semibold">During the quiz:</span> Press <kbd className="inline-block border border-rule-strong bg-paper-raised px-1 font-mono font-bold text-3xs min-w-[18px] text-center">1</kbd>–<kbd className="inline-block border border-rule-strong bg-paper-raised px-1 font-mono font-bold text-3xs min-w-[18px] text-center">4</kbd> to select (they toggle while multi-select is on), <kbd className="inline-block border border-rule-strong bg-paper-raised px-1 font-mono font-bold text-3xs">Enter</kbd> to confirm, <kbd className="inline-block border border-rule-strong bg-paper-raised px-1 font-mono font-bold text-3xs">N</kbd> for none of the above, <kbd className="inline-block border border-rule-strong bg-paper-raised px-1 font-mono font-bold text-3xs">S</kbd> / <kbd className="inline-block border border-rule-strong bg-paper-raised px-1 font-mono font-bold text-3xs">H</kbd> for no view and rejection.</span>
-            </div>
-
-            <button 
-              onClick={startQuiz} 
-              disabled={isLoading || !!error || tutorialStep < totalSteps - 1}
-              className={`mt-2 w-full px-5 py-2.5 text-sm font-medium transition-colors ${
-                isLoading || error ? "bg-rule text-ink-muted cursor-not-allowed" : 
-                tutorialStep < totalSteps - 1 ? "bg-rule text-ink-muted cursor-not-allowed" :
-                "bg-accent hover:bg-accent-deep text-white"
-              }`}
-            >
-              {isLoading ? "Loading questions..." : 
-               error ? "Temporarily unavailable" : 
-               tutorialStep < totalSteps - 1 ? `Review all ${totalSteps} steps to continue →` : 
-               "Start Quiz"}
-            </button>
-            
-            {skipConfirm ? (
-              <div className="flex items-center justify-center gap-2 mt-3">
-                <span className="text-xs text-ink-muted">Skip tutorial?</span>
-                <button
-                  type="button"
-                  onClick={() => { setSkipConfirm(false); startQuiz(); }}
-                  disabled={isLoading || !!error}
-                  className={`px-3 py-1.5 text-xs font-semibold transition-colors ${
-                    isLoading || error ? "bg-rule text-ink-muted cursor-not-allowed" : "bg-cerulean-100 text-cerulean-900 hover:bg-cerulean-200"
-                  }`}
+            {error && (
+              <div className="mt-4 flex flex-wrap items-start justify-between gap-x-4 gap-y-2 border border-punch-300 bg-punch-soft p-4 text-body text-punch-ink">
+                <span className="min-w-0 flex-1">{error}</span>
+                <Button
+                  variant="ghost"
+                  tone="danger"
+                  size="sm"
+                  onClick={() => startInstructions(selectedMode!)}
                 >
-                  Yes, skip
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setSkipConfirm(false)}
-                  className="text-xs text-ink-muted hover:text-ink-soft underline"
-                >
-                  Cancel
-                </button>
+                  Try Again
+                </Button>
               </div>
-            ) : (
-              <button
-                type="button"
-                onClick={() => setSkipConfirm(true)}
-                disabled={isLoading || !!error}
-                className={`w-full text-center text-sm mt-3 transition-colors ${
-                  isLoading || error ? "text-rule-strong cursor-not-allowed" : "text-ink-muted hover:text-accent"
-                }`}
+            )}
+
+            {/* Start belongs to the last step only: the reader has now seen
+                every control the quiz will ask them to use. */}
+            {isLastStep && (
+              <Button
+                className="mt-4 w-full"
+                onClick={startQuiz}
+                disabled={!canStart}
+                loading={isLoading}
               >
-                Skip tutorial, start quiz
-              </button>
+                {isLoading
+                  ? "Loading questions..."
+                  : error
+                    ? "Temporarily unavailable"
+                    : questions.length === 0
+                      ? "Questions unavailable"
+                      : "Start Quiz"}
+              </Button>
             )}
           </div>
         </main>
@@ -1911,38 +1894,35 @@ export default function QuizController() {
 
       <QuizQuestionView
         currentQuestion={currentQuestion}
-        questions={questions}
         currentQuestionIndex={currentQuestionIndex}
         totalQuestions={totalQuestions}
-        progressPercentage={progressPercentage}
-        hasPrimaryKeyword={hasPrimaryKeyword}
         mode={selectedMode ?? "quick"}
         displayAnswers={displayAnswers}
         selectedAnswers={selectedAnswers}
         expandedInfo={expandedInfo}
         isSilenceSelected={isSilenceSelected}
-        silenceType={silenceType}
+        // Anything that is neither the list row nor the red card is the
+        // neutral fallback, including a legacy save with no `silenceType`.
+        apatheticSelected={
+          isSilenceSelected &&
+          silenceType !== "hostile" &&
+          silenceSource !== "answer-none"
+        }
+        hostileSelected={isSilenceSelected && silenceType === "hostile"}
         certainty={certainty}
         tolerance={tolerance}
-        hasShownFirstInfoPulse={hasShownFirstInfoPulse}
-        showShortcutHint={showShortcutHint}
         showCategoryTransition={showCategoryTransition}
         transitionCategoryName={transitionCategoryName}
-        transitionCategoryCode={transitionCategoryCode}
-        quizAnimKey={quizAnimKey}
-        quizAnimDir={quizAnimDir}
-        userAnswers={userAnswers}
         multiSelectEnabled={multiSelectEnabled}
         maxSelections={MAX_MULTI_SELECT}
         noneOfAboveSelected={
           isSilenceSelected && silenceType === "apathetic" && silenceSource === "answer-none"
         }
-        apatheticSilenceSelected={
-          isSilenceSelected && silenceType === "apathetic" && silenceSource !== "answer-none"
-        }
         onToggleAnswer={handleToggleAnswer}
         onToggleInfo={toggleInfo}
-        onSilenceClick={handleSilenceClick}
+        onSelectApathetic={() => handleSilenceClick("apathetic")}
+        onSelectHostile={() => handleSilenceClick("hostile")}
+        onClearSilence={handleClearSilence}
         onSelectNone={handleNoneOfTheAbove}
         onOpenMultiSelectMode={() => setShowMultiSelectModal(true)}
         onDisableMultiSelect={handleDisableMultiSelect}
@@ -1950,7 +1930,6 @@ export default function QuizController() {
         onSetTolerance={setTolerance}
         onNext={handleNext}
         onBack={handleBack}
-        onDismissShortcutHint={() => setShowShortcutHint(false)}
         onDismissCategoryTransition={() => setShowCategoryTransition(false)}
       />
     </div>
