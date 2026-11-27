@@ -3,6 +3,7 @@
 import { useState, useRef, useEffect, useMemo } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowRight, ChevronLeft } from "lucide-react";
 import html2canvas from "html2canvas-pro";
 import { DEFAULT_X_AXIS, DEFAULT_Y_AXIS } from "./CompassChart";
 import { useRouter } from 'next/navigation';
@@ -708,7 +709,8 @@ export default function QuizController() {
     // Silence and affirmations are mutually exclusive: the engine ignores any
     // selections on a silenced question, so the UI must not imply otherwise.
     setSelectedAnswers([]);
-    // The answer list recedes, taking its open Context panel with it.
+    // The list stays in place; only an open Context panel closes with the
+    // selection so the fallback consequence has a clear line of sight.
     setExpandedInfo(null);
     setIsSilenceSelected(true);
     setSilenceType(type);
@@ -732,9 +734,8 @@ export default function QuizController() {
   const handleNoneOfTheAbove = () => handleSilenceClick("apathetic", "answer-none");
 
   /**
-   * The way back from a receded answer list. It clears the silence without
-   * choosing anything, so the list returns to full prominence in the neutral,
-   * unanswered state rather than silently keeping the fallback.
+   * Clears the fallback without choosing anything, returning the section to
+   * the neutral, unanswered state rather than silently keeping the fallback.
    */
   const handleClearSilence = () => {
     setSelectedAnswers([]);
@@ -1476,9 +1477,10 @@ export default function QuizController() {
         content: (
           <div>
             <p className="text-body leading-relaxed text-ink-soft">
-              Three ways to say the question doesn&rsquo;t fit. The first is an
-              answer in the list; a fallback moves above it and quiets it,
-              without hiding it.
+              Three ways to say the question doesn&rsquo;t fit.{" "}
+              <strong className="font-medium text-ink">None of the above</strong>{" "}
+              is the last row of the answer list; the two cards below it handle
+              the question itself rather than the options.
             </p>
             <div className="mt-4 flex flex-col gap-3">
               <div>
@@ -1492,7 +1494,7 @@ export default function QuizController() {
                 </div>
               </div>
               <div>
-                <p className="meta mb-2">Fallback answers</p>
+                <p className="meta mb-2">Below the list</p>
                 <div
                   role="radiogroup"
                   aria-label="Question relevance"
@@ -1592,30 +1594,46 @@ export default function QuizController() {
             </div>
 
             <div className="mt-4 grid grid-cols-[1fr_auto_1fr] items-center gap-2">
-              <Button
-                variant="ghost"
-                size="sm"
-                onClick={() =>
-                  goToTutorialStep(Math.max(0, tutorialStep - 1))
-                }
-                disabled={tutorialStep === 0}
-              >
-                Previous
-              </Button>
+              {tutorialStep > 0 ? (
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  icon={ChevronLeft}
+                  className="justify-self-start"
+                  onClick={() => goToTutorialStep(tutorialStep - 1)}
+                >
+                  Back
+                </Button>
+              ) : (
+                <span aria-hidden="true" />
+              )}
               <span className="meta num justify-self-center">
                 Step {tutorialStep + 1} of {totalSteps}
               </span>
               {!isLastStep ? (
                 <Button
-                  variant="ghost"
+                  variant="primary"
                   size="sm"
+                  icon={ArrowRight}
+                  iconPosition="end"
                   className="justify-self-end"
                   onClick={() => goToTutorialStep(tutorialStep + 1)}
                 >
                   Next
                 </Button>
               ) : (
-                <span aria-hidden="true" />
+                <Button
+                  variant="primary"
+                  size="sm"
+                  icon={ArrowRight}
+                  iconPosition="end"
+                  className="justify-self-end"
+                  onClick={startQuiz}
+                  disabled={!canStart}
+                  loading={isLoading}
+                >
+                  Start quiz
+                </Button>
               )}
             </div>
 
@@ -1670,25 +1688,6 @@ export default function QuizController() {
                   Try Again
                 </Button>
               </div>
-            )}
-
-            {/* Start belongs to the last step only: the reader has now seen
-                every control the quiz will ask them to use. */}
-            {isLastStep && (
-              <Button
-                className="mt-4 w-full"
-                onClick={startQuiz}
-                disabled={!canStart}
-                loading={isLoading}
-              >
-                {isLoading
-                  ? "Loading questions..."
-                  : error
-                    ? "Temporarily unavailable"
-                    : questions.length === 0
-                      ? "Questions unavailable"
-                      : "Start Quiz"}
-              </Button>
             )}
           </div>
         </main>

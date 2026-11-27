@@ -169,7 +169,7 @@ export interface QuizQuestionViewProps {
   onSelectApathetic: () => void;
   /** The red fallback: the reader rejects the question's premise. */
   onSelectHostile: () => void;
-  /** Deselects a fallback and restores the answer list to full prominence. */
+  /** Clears a fallback and returns this section to its neutral state. */
   onClearSilence: () => void;
   /** The last row of the answer list: "none of these states my position". */
   onSelectNone: () => void;
@@ -227,11 +227,11 @@ export function QuizQuestionView({
   const canAdvance = selectedAnswers.length > 0 || isSilenceSelected;
   const isLastQuestion = currentQuestionIndex === totalQuestions - 1;
   const showConviction = selectedAnswers.length > 0 && !isSilenceSelected;
-  // A fallback is a complete answer, not a footnote: once one is chosen it
-  // moves above the list so the stance is unmissable. The answer list recedes
-  // rather than disappearing, and stays clickable so switching back is one tap.
-  // "None of the above" stays in the list because it is an answer there.
-  const showFallbackFocus = apatheticSelected || hostileSelected;
+  // A fallback is a complete answer, but it stays where it is. The selected
+  // card carries the state and shows its consequence below the list; nothing
+  // moves, so the reader does not lose their place. "None of the above" stays
+  // in the list because it is an answer there.
+  const fallbackSelected = apatheticSelected || hostileSelected;
   const selectedSilenceTone = hostileSelected ? "hostile" : "apathetic";
   const selectedSilenceCopy = SILENCE_COPY[selectedSilenceTone];
   // At the cap the remaining rows stop being offers. The controller refuses a
@@ -298,12 +298,10 @@ export function QuizQuestionView({
   };
 
   const answersSection = (
-    <div className={showFallbackFocus ? "mt-10" : "mt-8"}>
-      {showFallbackFocus && <p className="meta mb-3">Answers</p>}
+    <div className="mt-8">
       <div
         role={multiSelectEnabled ? "group" : "radiogroup"}
-        aria-labelledby={showFallbackFocus ? undefined : questionHeadingId}
-        aria-label={showFallbackFocus ? "Answers" : undefined}
+        aria-labelledby={questionHeadingId}
         className="flex flex-col gap-2"
         onKeyDown={
           multiSelectEnabled
@@ -335,7 +333,6 @@ export function QuizQuestionView({
               info={ans.desc}
               infoOpen={expandedInfo === ans.id}
               onToggleInfo={() => onToggleInfo(ans.id)}
-              receded={showFallbackFocus}
               tabIndex={
                 multiSelectEnabled
                   ? undefined
@@ -356,7 +353,6 @@ export function QuizQuestionView({
           selected={noneOfAboveSelected}
           onSelect={onSelectNone}
           mode={multiSelectEnabled ? "multi" : "single"}
-          receded={showFallbackFocus}
           tabIndex={
             multiSelectEnabled
               ? undefined
@@ -402,13 +398,10 @@ export function QuizQuestionView({
   /* Both fallbacks live here, not inside the answer list: they answer a
      different question ("does this apply?") and carry different scoring
      consequences. The red card is the one that says the premise itself is
-     being rejected. A chosen fallback pulls this section above the list. */
+     being rejected. This section always stays below the list; selecting a
+     fallback changes the card state, not the page order. */
   const relevanceSection = (
-    <div
-      className={cx(
-        showFallbackFocus ? "mt-8" : "mt-12 border-t border-rule pt-6",
-      )}
-    >
+    <div className="mt-12 border-t border-rule pt-6">
       <div
         role="radiogroup"
         aria-label="Question relevance"
@@ -427,7 +420,7 @@ export function QuizQuestionView({
           description={SILENCE_COPY.apathetic.description}
           selected={apatheticSelected}
           tone="apathetic"
-          quiet={showFallbackFocus}
+          quiet={fallbackSelected}
           onSelect={onSelectApathetic}
         />
         <SilenceCard
@@ -435,14 +428,14 @@ export function QuizQuestionView({
           description={SILENCE_COPY.hostile.description}
           selected={hostileSelected}
           tone="hostile"
-          quiet={showFallbackFocus}
+          quiet={fallbackSelected}
           onSelect={onSelectHostile}
         />
       </div>
 
       {/* The consequence line is the one place that says what the two doors do
           to the score, and "choose an answer" is the explicit way back. */}
-      {showFallbackFocus && (
+      {fallbackSelected && (
         <>
           <p
             role="status"
@@ -547,17 +540,8 @@ export function QuizQuestionView({
               {currentQuestion.question}
             </h1>
 
-            {showFallbackFocus ? (
-              <>
-                {relevanceSection}
-                {answersSection}
-              </>
-            ) : (
-              <>
-                {answersSection}
-                {relevanceSection}
-              </>
-            )}
+            {answersSection}
+            {relevanceSection}
           </div>
 
           {/* ── Conviction rail (desktop sticky / mobile inline) ─────── */}

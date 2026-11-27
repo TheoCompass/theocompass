@@ -75,10 +75,11 @@ export function QuizHelpButton() {
               </div>
             </dl>
             <p className="mt-3">
-              A fallback moves above the answer list. The list stays visible but
-              quieter; choose another answer, or use{" "}
+              The two fallback cards stay below the answer list. Choosing one
+              hides the sliders and shows its consequence; choose any answer, or
+              use{" "}
               <span className="font-medium text-ink">Choose an answer instead</span>{" "}
-              to return.
+              to clear it.
             </p>
           </section>
 

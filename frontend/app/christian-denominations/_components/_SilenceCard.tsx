@@ -13,7 +13,8 @@ import { cx } from "../../_components/_Button";
  *
  * The parent owns the radio group; this card is the `role="radio"` member.
  * `quiet` visually sets back the fallback that was not chosen while its sibling
- * is active; it remains clickable so switching between them is one tap.
+ * is active; it remains clickable. It affects only these two cards, never the
+ * answer list above.
  */
 export type SilenceTone = "apathetic" | "hostile";
 
@@ -44,7 +45,7 @@ export interface SilenceCardProps {
   description: string;
   selected: boolean;
   tone: SilenceTone;
-  /** Set back the unselected sibling while the other fallback is active. */
+  /** Set back the unselected sibling while the other card is active. */
   quiet?: boolean;
   onSelect: () => void;
   className?: string;

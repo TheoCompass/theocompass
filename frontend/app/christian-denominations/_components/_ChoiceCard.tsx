@@ -11,11 +11,8 @@ import { cx } from "../../_components/_Button";
  * disclosure, a quiet inline text button at the top-right so it reads as
  * reference rather than a second action. Opening it never changes the answer.
  * There is one border: selected is `border-accent` + `bg-accent-soft`, with no
- * ring, keyline or dimming to compete with it.
- *
- * `receded` is the fallback state's visual downgrade, not a disabled state:
- * the list stays readable and clickable, but its cards flatten so the chosen
- * fallback can sit in front.
+ * ring, keyline or dimming to compete with it. A selected fallback leaves this
+ * list untouched: the fallback section carries that state below the list.
  *
  * Group semantics belong to the parent:
  *   - single: wrap the list in `role="radiogroup"` and pass a roving `tabIndex`
@@ -35,8 +32,6 @@ export interface ChoiceCardProps {
   onToggleInfo?: () => void;
   /** Roving tab stop, or `-1` for the non-active radios in a group. */
   tabIndex?: number;
-  /** Visually set back while a fallback is the active answer; still selectable. */
-  receded?: boolean;
   className?: string;
 }
 
@@ -50,13 +45,10 @@ export function ChoiceCard({
   infoOpen = false,
   onToggleInfo,
   tabIndex,
-  receded = false,
   className,
 }: ChoiceCardProps) {
   const infoId = useId();
-  // The receded list is deliberately quiet: no Context controls competing with
-  // the fallback that is now in front. Selecting a row restores the full card.
-  const hasInfo = Boolean(info && onToggleInfo && !receded);
+  const hasInfo = Boolean(info && onToggleInfo);
 
   return (
     <div
@@ -64,15 +56,10 @@ export function ChoiceCard({
         "rounded-md border transition-colors",
         selected
           ? "border-accent bg-accent-soft"
-          : receded
-            ? cx(
-                "border-rule/70 bg-paper/60",
-                !disabled && "hover:border-rule-strong hover:bg-paper-raised",
-              )
-            : cx(
-                "bg-paper-raised border-rule",
-                !disabled && "hover:border-rule-strong",
-              ),
+          : cx(
+              "bg-paper-raised border-rule",
+              !disabled && "hover:border-rule-strong",
+            ),
         className,
       )}
     >
@@ -93,21 +80,14 @@ export function ChoiceCard({
               mode === "multi" ? "rounded-sm" : "rounded-full",
               selected
                 ? "border-accent bg-accent text-white"
-                : receded
-                  ? "border-rule-strong bg-paper text-ink-muted"
-                  : "border-rule-strong bg-paper-raised",
+                : "border-rule-strong bg-paper-raised",
             )}
           >
             {selected && (
               <Check className="h-3.5 w-3.5 animate-tick-pop" strokeWidth={2.5} />
             )}
           </span>
-          <span
-            className={cx(
-              "min-w-0 text-body leading-snug",
-              receded && !selected && "text-ink-soft",
-            )}
-          >
+          <span className="min-w-0 text-body leading-snug">
             {title}
           </span>
         </button>
