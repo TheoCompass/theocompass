@@ -11,9 +11,22 @@
 import type { ChangelogEntry } from "./changelog";
 
 /** The newest commit's date: "the changelog is current up to here". */
-export const GENERATED_AT = "2026-11-28T13:17:05.000Z";
+export const GENERATED_AT = "2026-11-28T13:18:03.000Z";
 
 export const ENTRIES: ChangelogEntry[] = [
+  {
+    "sha": "2c7dadb7e735a019fa84284003cd3565e130df8f",
+    "short": "2c7dadb",
+    "date": "2026-11-28T13:18:03.000Z",
+    "type": "fix",
+    "scope": "changelog",
+    "subject": "the snapshot cannot contain itself",
+    "lead": "`changelog:check` could never pass on a tree that had just been refreshed. The commit that writes the snapshot is in the log being snapshotted, so the check always found one commit the snapshot could not contain - and regenerating only moved the problem one commit forward. Six had accumulated, each one an entry whose entire content was the page's own list.",
+    "tasks": [],
+    "merge": false,
+    "housekeeping": false,
+    "url": "https://github.com/TheoCompass/theocompass/commit/2c7dadb7e735a019fa84284003cd3565e130df8f"
+  },
   {
     "sha": "583a80c7dbf77c3f538f9e548031a15cd20891b9",
     "short": "583a80c",
