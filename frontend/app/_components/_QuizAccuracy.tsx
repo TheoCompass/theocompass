@@ -76,7 +76,7 @@ export function QuizAccuracy() {
         >
           {topOne.percent}%
         </a>
-        <span className="ml-1.5 font-sans text-2xs font-normal text-ink-muted">
+        <span className="ml-1.5 font-sans text-meta font-normal text-ink-muted">
           of {topOne.judged} who compared
         </span>
       </dd>

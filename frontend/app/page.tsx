@@ -116,7 +116,7 @@ function BetaComparePreview() {
           <div key={axis.label}>
             <div className="mb-1 flex items-baseline justify-between">
               <span className="meta">{axis.label}</span>
-              <span className="font-mono text-3xs text-ink-muted">{gap} apart</span>
+              <span className="font-mono text-micro text-ink-muted">{gap} apart</span>
             </div>
             <div className="relative h-2 w-full bg-muted-soft">
               <span
@@ -154,7 +154,7 @@ function BetaExportPreview() {
   return (
     <div className="w-full border border-rule bg-paper-raised" aria-hidden="true">
       <div className="flex items-center justify-between bg-cerulean-900 px-2 py-1.5">
-        <span className="font-serif text-3xs text-paper">TheoCompass</span>
+        <span className="font-display text-micro text-paper">TheoCompass</span>
         <span className="h-1 w-1 rounded-full bg-punch-500" />
       </div>
       <div className="space-y-1 p-2">
@@ -163,8 +163,8 @@ function BetaExportPreview() {
             key={card.text}
             className="flex flex-wrap items-center gap-x-1.5 gap-y-1 rounded-[2px] border border-rule bg-paper-raised px-1.5 py-1"
           >
-            <span className="text-3xs leading-tight text-ink">{card.text}</span>
-            <span className="shrink-0 rounded-[2px] bg-muted-soft px-1 py-0.5 text-[0.5rem] font-semibold leading-none text-ink-soft">
+            <span className="text-micro leading-tight text-ink">{card.text}</span>
+            <span className="shrink-0 rounded-[2px] bg-muted-soft px-1 py-0.5 text-micro font-semibold leading-none text-ink-soft">
               {card.tier}
             </span>
             {/* Three ticks, matching CERTAINTY_SLOTS: three slots, four states.
@@ -227,10 +227,10 @@ export default function Home() {
             className="h-8 w-8 object-contain md:h-9 md:w-9"
             priority
           />
-          <span className="font-serif text-lg font-bold tracking-tight text-ink md:text-xl">TheoCompass</span>
+          <span className="font-display text-heading font-bold tracking-tight text-ink">TheoCompass</span>
         </Link>
 
-        <nav className="hidden items-center gap-5 text-sm font-medium text-ink-muted md:flex">
+        <nav className="hidden items-center gap-5 text-body font-medium text-ink-muted md:flex">
           <Link href="#products" className="transition-colors hover:text-ink">
             The quiz
           </Link>
@@ -247,7 +247,7 @@ export default function Home() {
           </a>
           <Link
             href="/christian-denominations"
-            className="border border-cerulean-900 bg-cerulean-900 px-3 py-1.5 text-2xs font-semibold text-paper transition-colors hover:bg-cerulean-800"
+            className="border border-cerulean-900 bg-cerulean-900 px-3 py-1.5 text-meta font-semibold text-paper transition-colors hover:bg-cerulean-800"
           >
             Start the quiz
           </Link>
@@ -287,7 +287,7 @@ export default function Home() {
               id="mobile-menu"
               className="animate-fade-in absolute left-0 top-full z-10 w-full border-b border-rule bg-paper-raised md:hidden"
             >
-              <nav className="px-4 text-mini font-medium text-ink-soft">
+              <nav className="px-4 text-body font-medium text-ink-soft">
                 <Link
                   href="#products"
                   onClick={() => setIsMenuOpen(false)}
@@ -315,7 +315,7 @@ export default function Home() {
                   <Link
                     href="/christian-denominations"
                     onClick={() => setIsMenuOpen(false)}
-                    className="flex items-center justify-center gap-1.5 bg-accent px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-accent-deep"
+                    className="flex items-center justify-center gap-1.5 bg-accent px-4 py-2.5 text-body font-semibold text-white transition-colors hover:bg-accent-deep"
                   >
                     Start the quiz
                     <ArrowRight aria-hidden="true" className="h-4 w-4" strokeWidth={2} />
@@ -353,7 +353,7 @@ export default function Home() {
               Punch fill, a live dot, and a slow sweep — all killed by the global
               reduced-motion guard in globals.css. */}
           <span
-            className="relative mb-5 inline-flex animate-fade-in-up items-center gap-2 overflow-hidden border border-punch-500/50 bg-punch-500/20 px-3 py-1.5 text-2xs font-semibold uppercase tracking-[0.16em] text-paper"
+            className="relative mb-5 inline-flex animate-fade-in-up items-center gap-2 overflow-hidden border border-punch-500/50 bg-punch-500/20 px-3 py-1.5 meta text-paper"
             style={{ animationFillMode: "both" }}
           >
             <span className="relative flex h-1.5 w-1.5" aria-hidden="true">
@@ -365,14 +365,14 @@ export default function Home() {
           </span>
 
           <h1
-            className="animate-fade-in-up font-display text-[clamp(1.9rem,7vw,3.5rem)] font-semibold leading-[1.05] tracking-tight text-paper"
+            className="animate-fade-in-up font-display text-display font-semibold text-paper"
             style={{ animationDelay: "70ms", animationFillMode: "both" }}
           >
             Find your theological <span className="text-cerulean-300">alignment.</span>
           </h1>
 
           <p
-            className="mx-auto mt-5 max-w-xl animate-fade-in-up text-body leading-relaxed text-cerulean-100 md:text-base"
+            className="mx-auto mt-5 max-w-xl animate-fade-in-up text-body leading-relaxed text-cerulean-100"
             style={{ animationDelay: "140ms", animationFillMode: "both" }}
           >
             Match your beliefs against <strong className="font-bold text-paper">230+ Christian denominations</strong>{" "}
@@ -388,13 +388,13 @@ export default function Home() {
           >
             <Link
               href="/christian-denominations"
-              className="border border-paper bg-paper px-6 py-3 text-center text-sm font-semibold text-cerulean-900 transition-[background-color,transform] hover:-translate-y-0.5 hover:bg-cerulean-100 motion-reduce:hover:translate-y-0"
+              className="border border-paper bg-paper px-6 py-3 text-center text-body font-semibold text-cerulean-900 transition-[background-color,transform] hover:-translate-y-0.5 hover:bg-cerulean-100 motion-reduce:hover:translate-y-0"
             >
               Take the quiz
             </Link>
             <Link
               href="#roadmap"
-              className="px-6 py-3 text-center text-sm font-semibold text-cerulean-100 underline decoration-cerulean-300/50 underline-offset-4 transition-colors hover:text-paper hover:decoration-cerulean-300"
+              className="px-6 py-3 text-center text-body font-semibold text-cerulean-100 underline decoration-cerulean-300/50 underline-offset-4 transition-colors hover:text-paper hover:decoration-cerulean-300"
             >
               What comes next
             </Link>
@@ -407,14 +407,14 @@ export default function Home() {
       <section id="products" className="w-full border-b border-rule bg-paper px-4 py-12 md:px-6 md:py-16">
         <div className="reveal-static mx-auto max-w-3xl border border-rule bg-paper-raised p-5 md:p-8">
           <p className="meta mb-2 text-cerulean-800">Now in open beta</p>
-          <h2 className="font-serif text-2xl font-bold text-ink md:text-3xl">Denomination alignment quiz</h2>
-          <p className="mt-3 text-sm leading-relaxed text-ink-soft md:text-base">
+          <h2 className="font-display text-heading font-bold text-ink">Denomination alignment quiz</h2>
+          <p className="mt-3 text-body leading-relaxed text-ink-soft">
             230+ Christian denominations across history, from Apostolic to Pentecostal. Answer honestly and the compass
             shows where you sit, the fingerprint shows how strongly you hold it, and the label cloud names the beliefs
             underneath.
           </p>
 
-          <dl className="mt-5 flex flex-wrap gap-x-6 gap-y-2 border-t border-rule pt-4 text-2xs">
+          <dl className="mt-5 flex flex-wrap gap-x-6 gap-y-2 border-t border-rule pt-4 text-meta">
             <div className="flex items-baseline gap-1.5">
               <dt className="text-ink-muted">Dimensions</dt>
               <dd className="num font-mono font-semibold text-ink">{FINGERPRINT_AXIS_COUNT}</dd>
@@ -465,7 +465,7 @@ export default function Home() {
 
           <Link
             href="/christian-denominations"
-            className="mt-5 inline-block border border-cerulean-900 bg-cerulean-900 px-5 py-2.5 text-sm font-semibold text-paper transition-colors hover:bg-cerulean-800"
+            className="mt-5 inline-block border border-cerulean-900 bg-cerulean-900 px-5 py-2.5 text-body font-semibold text-paper transition-colors hover:bg-cerulean-800"
           >
             Start the quiz
           </Link>
@@ -477,8 +477,8 @@ export default function Home() {
       {/* 4. What the beta adds - an accordion that shows the product, not tells */}
       <section className="w-full border-b border-rule bg-paper-raised px-4 py-12 md:px-6 md:py-16">
         <div className="reveal-static mx-auto max-w-3xl">
-          <h2 className="font-serif text-2xl font-bold text-ink md:text-3xl">What the beta adds</h2>
-          <p className="mt-2 text-sm leading-relaxed text-ink-soft md:text-base">
+          <h2 className="font-display text-heading font-bold text-ink">What the beta adds</h2>
+          <p className="mt-2 text-body leading-relaxed text-ink-soft">
             Four things changed in this build. Open one to see what it looks like.{" "}
             <Link
               href="/changelog"
@@ -501,10 +501,10 @@ export default function Home() {
                     aria-controls={`beta-panel-${index}`}
                     className="group flex w-full items-center gap-3 py-4 text-left"
                   >
-                    <span className="num font-mono text-3xs text-ink-muted">
+                    <span className="num font-mono text-micro text-ink-muted">
                       {String(index + 1).padStart(2, "0")}
                     </span>
-                    <span className="flex-1 text-sm font-bold text-ink transition-colors group-hover:text-accent-deep">
+                    <span className="flex-1 text-body font-bold text-ink transition-colors group-hover:text-accent-deep">
                       {feature.title}
                     </span>
                     <ChevronDown
@@ -528,7 +528,7 @@ export default function Home() {
                   >
                     <div className="overflow-hidden">
                       <div className="grid gap-4 pb-5 pl-7 sm:grid-cols-[1fr_14rem] sm:items-center">
-                        <p className="text-sm leading-relaxed text-ink-soft">{feature.body}</p>
+                        <p className="text-body leading-relaxed text-ink-soft">{feature.body}</p>
                         <div
                           className={`w-full border border-rule bg-paper p-2 ${
                             isOpen ? "animate-boot" : ""
@@ -544,7 +544,7 @@ export default function Home() {
             })}
           </div>
 
-          <p className="mt-6 text-sm leading-relaxed text-ink-soft">
+          <p className="mt-6 text-body leading-relaxed text-ink-soft">
             Questions, corrections or calibration arguments are welcome in the{" "}
             <a
               href="https://www.reddit.com/r/TheoCompass"
@@ -565,11 +565,11 @@ export default function Home() {
       {/* 6. Footer - the support link lives here instead of in its own section */}
       <footer className="w-full bg-paper-raised px-4 py-10 md:px-6 md:py-12">
         <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
-          <p className="max-w-[34ch] font-serif text-base italic leading-snug text-ink-soft md:max-w-none md:text-lg">
+          <p className="max-w-[34ch] font-display text-heading italic leading-snug text-ink-soft md:max-w-none">
             &ldquo;He is before all things, and in him all things hold together.&rdquo; &ndash; Colossians 1:17
           </p>
 
-          <nav className="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm">
+          <nav className="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-body">
             <Link href="/roadmap" className="text-ink-soft transition-colors hover:text-ink">
               Full roadmap
             </Link>
@@ -600,7 +600,7 @@ export default function Home() {
             </a>
           </nav>
 
-          <p className="mt-6 max-w-md border-t border-rule pt-4 text-xs leading-relaxed text-ink-muted">
+          <p className="mt-6 max-w-md border-t border-rule pt-4 text-meta leading-relaxed text-ink-muted">
             Each month is dozens of hours of research and code. If it has been useful,{" "}
             <a
               href="https://ko-fi.com/oroq"
@@ -613,8 +613,8 @@ export default function Home() {
             keeps it moving.
           </p>
 
-          <p className="mt-4 text-xs text-ink-muted">Built for informed decision, not persuasion.</p>
-          <p className="mt-1 text-xs text-ink-muted">&copy; 2026 Oroq / TheoCompass Project</p>
+          <p className="mt-4 text-meta text-ink-muted">Built for informed decision, not persuasion.</p>
+          <p className="mt-1 text-meta text-ink-muted">&copy; 2026 Oroq / TheoCompass Project</p>
         </div>
       </footer>
 
@@ -626,7 +626,7 @@ export default function Home() {
       <div className="fixed inset-x-0 bottom-0 z-40 border-t border-rule bg-paper-raised/95 px-4 py-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))] backdrop-blur md:hidden">
         <Link
           href="/christian-denominations"
-          className="block border border-cerulean-900 bg-cerulean-900 px-4 py-2.5 text-center text-sm font-semibold text-paper"
+          className="block border border-cerulean-900 bg-cerulean-900 px-4 py-2.5 text-center text-body font-semibold text-paper"
         >
           Start the quiz
         </Link>

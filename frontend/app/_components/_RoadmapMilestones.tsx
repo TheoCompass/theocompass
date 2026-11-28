@@ -84,8 +84,8 @@ export function RoadmapMilestones() {
   return (
     <section id="roadmap" className="w-full border-b border-rule bg-paper px-4 py-12 md:px-6 md:py-16">
       <div className="mx-auto max-w-3xl">
-        <h2 className="font-serif text-2xl font-bold text-ink md:text-3xl">Roadmap</h2>
-        <p className="mt-2 text-sm leading-relaxed text-ink-soft md:text-base">
+        <h2 className="font-display text-heading font-bold text-ink">Roadmap</h2>
+        <p className="mt-2 text-body leading-relaxed text-ink-soft">
           Beta first, then the full standard mode, then the deep end. The eight phases
           behind these three milestones are on the roadmap page, task by task.
         </p>
@@ -103,7 +103,7 @@ export function RoadmapMilestones() {
 
         <Link
           href="/roadmap"
-          className="mt-6 flex w-full items-center justify-center gap-2 border border-cerulean-900 bg-cerulean-900 px-4 py-2.5 text-sm font-semibold text-paper transition-colors hover:bg-cerulean-800 md:mt-4 md:inline-flex md:w-auto"
+          className="mt-6 flex w-full items-center justify-center gap-2 border border-cerulean-900 bg-cerulean-900 px-4 py-2.5 text-body font-semibold text-paper transition-colors hover:bg-cerulean-800 md:mt-4 md:inline-flex md:w-auto"
         >
           {data ? `See all ${data.totals.tasks} tasks` : "See the full roadmap"}
           <ArrowRight aria-hidden="true" className="h-4 w-4" strokeWidth={2} />
@@ -138,7 +138,7 @@ function MilestoneItem({
           is rule. */}
       <div aria-hidden="true" className="hidden md:flex md:flex-col md:items-center">
         <span
-          className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full border-2 text-2xs font-bold ${MARKER[state]}`}
+          className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full border-2 text-meta font-bold ${MARKER[state]}`}
         >
           {index + 1}
         </span>
@@ -149,7 +149,7 @@ function MilestoneItem({
         <div className="mb-1 flex flex-wrap items-center gap-2">
           <span className="meta">{milestonePhaseRange(milestone)}</span>
           <span
-            className={`inline-flex items-center gap-1.5 px-1.5 py-0.5 text-3xs font-bold uppercase tracking-wider ${PILL[state]}`}
+            className={`meta inline-flex items-center gap-1.5 px-1.5 py-0.5 font-bold ${PILL[state]}`}
           >
             {state === "live" && (
               <span className="h-1 w-1 animate-pulse-slow rounded-full bg-paper" aria-hidden="true" />
@@ -158,10 +158,10 @@ function MilestoneItem({
           </span>
         </div>
 
-        <h3 className="text-base font-bold text-ink md:text-lg">{milestone.label}</h3>
-        <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">{milestone.blurb}</p>
+        <h3 className="text-body font-bold text-ink">{milestone.label}</h3>
+        <p className="mt-1.5 text-body leading-relaxed text-ink-soft">{milestone.blurb}</p>
 
-        <ul className="mt-2 space-y-1 text-sm text-ink-muted">
+        <ul className="mt-2 space-y-1 text-body text-ink-muted">
           {milestone.highlights.map((highlight) => (
             <li key={highlight} className="flex gap-2">
               <span
@@ -176,7 +176,7 @@ function MilestoneItem({
         {milestone.next && (
           <div className="mt-3 border-t border-dashed border-rule pt-2">
             <p className="meta">Still in the beta</p>
-            <ul className="mt-1 space-y-1 text-2xs text-ink-muted">
+            <ul className="mt-1 space-y-1 text-body text-ink-muted">
               {milestone.next.map((item) => (
                 <li key={item} className="flex gap-2">
                   <span
@@ -191,7 +191,7 @@ function MilestoneItem({
         )}
 
         {counts && (
-          <p className="mt-3 text-3xs text-ink-muted">
+          <p className="mt-3 text-meta text-ink-muted">
             {counts.started === 0 ? (
               <>
                 <span className="num font-mono font-semibold text-ink-soft">{counts.tasks}</span>{" "}

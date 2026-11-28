@@ -124,14 +124,14 @@ export function LiveStatsPanel({ stats }: { stats: QuizStats }) {
               <p className="meta text-cerulean-800">Collective results</p>
               <h3
                 id="collective-results-title"
-                className="mt-1 font-serif text-xl font-bold text-ink md:text-2xl"
+                className="mt-1 font-display text-heading font-bold text-ink"
               >
                 What everyone&rsquo;s answers add up to
               </h3>
             </div>
             {early && (
               <span
-                className="inline-flex items-center gap-1.5 border border-rule-strong bg-paper px-2 py-1 text-3xs font-semibold uppercase tracking-[0.14em] text-ink-muted"
+                className="inline-flex items-center gap-1.5 border border-rule-strong bg-paper px-2 py-1 meta font-semibold text-ink-muted"
                 title={`Detailed breakdowns unlock at ${BREAKDOWN_RUNS} runs; this label clears at ${EARLY_RUNS}.`}
               >
                 <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-cerulean-600" />
@@ -139,7 +139,7 @@ export function LiveStatsPanel({ stats }: { stats: QuizStats }) {
               </span>
             )}
           </div>
-          <p className="mt-2 text-2xs leading-relaxed text-ink-soft">
+          <p className="mt-2 text-meta leading-relaxed text-ink-soft">
             Anonymous &middot; updated every few minutes. Every figure is an aggregate from completed
             runs; nothing is tied to a person.
           </p>
@@ -154,7 +154,7 @@ export function LiveStatsPanel({ stats }: { stats: QuizStats }) {
           aria-controls="collective-results-panel"
           className="group mt-5 flex w-full items-center justify-between gap-3 border-t border-rule pt-3 text-left"
         >
-          <span className="text-2xs font-semibold text-cerulean-900 transition-colors group-hover:text-cerulean-800">
+          <span className="text-meta font-semibold text-cerulean-900 transition-colors group-hover:text-cerulean-800">
             {open ? "Hide the full breakdown" : "See the full breakdown"}
             {!detailed && (
               <span className="ml-2 font-normal text-ink-muted">
@@ -245,10 +245,10 @@ function CollectiveSummary({ stats }: { stats: QuizStats }) {
         <div key={item.key} className="flex h-full flex-col">
           <dt className="meta text-cerulean-800">{item.label}</dt>
           <dd className="mt-auto flex flex-wrap items-baseline gap-x-2 gap-y-0.5 pt-1.5">
-            <span className="num font-mono text-2xl font-semibold leading-none text-ink">
+            <span className="num font-mono text-heading font-semibold leading-none text-ink">
               {item.value}
             </span>
-            {item.note && <span className="text-2xs text-ink-muted">{item.note}</span>}
+            {item.note && <span className="text-meta text-ink-muted">{item.note}</span>}
           </dd>
         </div>
       ))}
@@ -274,10 +274,10 @@ function VolumeTile({
     <article className={`flex h-full flex-col border border-rule bg-paper p-4 md:p-5 ${className ?? ""}`}>
       <h4 className="meta">Runs recorded</h4>
       <p className="mt-2 flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
-        <span className="num font-mono text-3xl font-semibold leading-none text-ink">
+        <span className="num font-mono text-heading font-semibold leading-none text-ink">
           {formatCount(stats.totalQuizzes)}
         </span>
-        {since && <span className="text-2xs text-ink-muted">since {since}</span>}
+        {since && <span className="text-meta text-ink-muted">since {since}</span>}
       </p>
 
       {daily.length > 0 && (
@@ -314,7 +314,7 @@ function VolumeTile({
             })}
           </div>
           {first && last && (
-            <div className="mt-1 flex justify-between text-3xs text-ink-muted">
+            <div className="mt-1 flex justify-between text-micro text-ink-muted">
               <span>{shortDay(first.date)}</span>
               <span>{shortDay(last.date)}</span>
             </div>
@@ -322,7 +322,7 @@ function VolumeTile({
         </figure>
       )}
 
-      <p className="mt-auto pt-3 text-2xs leading-relaxed text-ink-soft">
+      <p className="mt-auto pt-3 text-meta leading-relaxed text-ink-soft">
         <span className="num font-mono font-semibold text-ink">
           {formatCount(stats.last7Days)}
         </span>{" "}
@@ -356,19 +356,19 @@ function FamiliesTile({ stats }: { stats: QuizStats }) {
   return (
     <article className="flex h-full flex-col border border-rule bg-paper p-4 md:p-5">
       <h4 className="meta">Where results land</h4>
-      <p className="mt-1 text-2xs text-ink-muted">Share by tradition family</p>
+      <p className="mt-1 text-meta text-ink-muted">Share by tradition family</p>
 
       {rows.length === 0 ? (
-        <p className="mt-4 text-2xs text-ink-soft">Family shares are updating.</p>
+        <p className="mt-4 text-meta text-ink-soft">Family shares are updating.</p>
       ) : (
         <ul className="mt-3 space-y-2.5">
           {rows.map((row) => (
             <li key={row.name}>
               <div className="flex items-baseline justify-between gap-2">
-                <span className="min-w-0 truncate text-2xs font-medium text-ink" title={row.name}>
+                <span className="min-w-0 truncate text-meta font-medium text-ink" title={row.name}>
                   {row.name}
                 </span>
-                <span className="num shrink-0 font-mono text-2xs font-semibold text-ink">
+                <span className="num shrink-0 font-mono text-meta font-semibold text-ink">
                   {hasSample ? share(row.count, sample) : "—"}
                 </span>
               </div>
@@ -389,7 +389,7 @@ function FamiliesTile({ stats }: { stats: QuizStats }) {
                     }}
                   />
                 </div>
-                <span className="num w-10 shrink-0 text-right font-mono text-3xs text-ink-muted">
+                <span className="num w-10 shrink-0 text-right font-mono text-micro text-ink-muted">
                   {formatCount(row.count)}
                 </span>
               </div>
@@ -398,7 +398,7 @@ function FamiliesTile({ stats }: { stats: QuizStats }) {
         </ul>
       )}
 
-      <p className="mt-auto pt-3 text-3xs leading-relaxed text-ink-muted">
+      <p className="mt-auto pt-3 text-micro leading-relaxed text-ink-muted">
         {hasSample ? (
           <>
             Share of {formatCount(sample)} runs with a family
@@ -486,7 +486,7 @@ function FeedbackTile({ stats, className }: { stats: QuizStats; className?: stri
   return (
     <article className={`flex h-full flex-col border border-rule bg-paper p-4 md:p-5 ${className ?? ""}`}>
       <h4 className="meta">What readers said</h4>
-      <p className="mt-1 text-2xs text-ink-muted">Quiz experience, 1 to 5</p>
+      <p className="mt-1 text-meta text-ink-muted">Quiz experience, 1 to 5</p>
 
       {/* Rating on the left, the curve on the right. The curve is what makes
           this tile taller than every other one, so as a full-width band it sits
@@ -497,10 +497,10 @@ function FeedbackTile({ stats, className }: { stats: QuizStats; className?: stri
           {hasRatings ? (
             <>
               <p className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
-                <span className="num font-mono text-3xl font-semibold leading-none text-ink">
+                <span className="num font-mono text-heading font-semibold leading-none text-ink">
                   {feedback.averageRating === null ? "—" : formatScore(feedback.averageRating)}
                 </span>
-                <span className="text-2xs text-ink-muted">
+                <span className="text-meta text-ink-muted">
                   out of 5, from <span className="num font-mono">{formatCount(total)}</span> rating
                   {total === 1 ? "" : "s"}
                 </span>
@@ -512,7 +512,7 @@ function FeedbackTile({ stats, className }: { stats: QuizStats; className?: stri
                     const count = histogram[star - 1] ?? 0;
                     return (
                       <li key={star} className="flex items-center gap-2">
-                        <span className="num w-5 shrink-0 text-right font-mono text-3xs text-ink-muted">
+                        <span className="num w-5 shrink-0 text-right font-mono text-micro text-ink-muted">
                           {star}★
                         </span>
                         <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-cerulean-100">
@@ -524,7 +524,7 @@ function FeedbackTile({ stats, className }: { stats: QuizStats; className?: stri
                             }}
                           />
                         </div>
-                        <span className="num w-8 shrink-0 text-right font-mono text-3xs text-ink-muted">
+                        <span className="num w-8 shrink-0 text-right font-mono text-micro text-ink-muted">
                           {share(count, total)}
                         </span>
                       </li>
@@ -534,14 +534,14 @@ function FeedbackTile({ stats, className }: { stats: QuizStats; className?: stri
               )}
             </>
           ) : (
-            <p className="text-2xs leading-relaxed text-ink-soft">
+            <p className="text-meta leading-relaxed text-ink-soft">
               Experience ratings are still building. The star question changed, so only answers to
               the new one are averaged here.
             </p>
           )}
 
           {stances && (
-            <p className="mt-3 text-2xs leading-relaxed text-ink-soft">
+            <p className="mt-3 text-meta leading-relaxed text-ink-soft">
               <span className="num font-mono">{formatCount(exploring)}</span> of{" "}
               <span className="num font-mono">{formatCount(stances.judged)}</span> readers who
               answered said they were exploring — no church to compare the match against — so they
@@ -561,7 +561,7 @@ function FeedbackTile({ stats, className }: { stats: QuizStats; className?: stri
         )}
       </div>
 
-      <p className="mt-auto pt-3 text-3xs leading-relaxed text-ink-muted">
+      <p className="mt-auto pt-3 text-micro leading-relaxed text-ink-muted">
         {topOne ? (
           <>
             {topOne.percent}% of {formatCount(topOne.judged)} readers who compared said the #1
@@ -617,20 +617,20 @@ function ClosenessTile({ stats, histogram }: { stats: QuizStats; histogram: numb
       <h4 className="meta">How close</h4>
 
       {headline === null ? (
-        <p className="mt-4 text-2xs text-ink-soft">Closest-match scores are updating.</p>
+        <p className="mt-4 text-meta text-ink-soft">Closest-match scores are updating.</p>
       ) : (
         <>
           <p className="mt-2 flex flex-wrap items-baseline gap-x-2">
-            <span className="num font-mono text-3xl font-semibold leading-none text-ink">
+            <span className="num font-mono text-heading font-semibold leading-none text-ink">
               {formatScore(headline)}
-              <span className="text-lg font-normal text-ink-muted">%</span>
+              <span className="text-body font-normal text-ink-muted">%</span>
             </span>
-            <span className="text-2xs text-ink-soft">
+            <span className="text-meta text-ink-soft">
               {median !== null ? "median closest match" : "average closest match"}
             </span>
           </p>
           {median !== null && mean !== null && (
-            <p className="mt-1 text-2xs text-ink-muted">
+            <p className="mt-1 text-meta text-ink-muted">
               Mean <span className="num font-mono text-ink-soft">{formatScore(mean)}%</span>
               {sample > 0 ? ` over ${formatCount(sample)} scored runs` : ""}
             </p>
@@ -667,13 +667,13 @@ function ClosenessTile({ stats, histogram }: { stats: QuizStats; histogram: numb
                   className="h-2 w-2 shrink-0 rounded-full"
                   style={{ backgroundColor: tier.hex }}
                 />
-                <span className="min-w-0 flex-1 truncate text-2xs text-ink-soft">
+                <span className="min-w-0 flex-1 truncate text-meta text-ink-soft">
                   {tier.label} <span className="text-ink-muted">{tier.range}</span>
                 </span>
-                <span className="num w-9 text-right font-mono text-2xs font-semibold text-ink">
+                <span className="num w-9 text-right font-mono text-meta font-semibold text-ink">
                   {share(tier.count, sample)}
                 </span>
-                <span className="num w-10 text-right font-mono text-3xs text-ink-muted">
+                <span className="num w-10 text-right font-mono text-micro text-ink-muted">
                   {formatCount(tier.count)}
                 </span>
               </li>
@@ -684,11 +684,11 @@ function ClosenessTile({ stats, histogram }: { stats: QuizStats; histogram: numb
         // An empty sample already has its message above; this one only covers a
         // sample that exists but whose histogram is unusable. Two placeholders
         // in one card read as two problems, not one missing figure.
-        <p className="mt-3 text-2xs text-ink-muted">Score distribution is updating.</p>
+        <p className="mt-3 text-meta text-ink-muted">Score distribution is updating.</p>
       ) : null}
 
       {topMatch && (
-        <p className="mt-auto border-t border-rule pt-2 text-2xs leading-relaxed text-ink-soft">
+        <p className="mt-auto border-t border-rule pt-2 text-meta leading-relaxed text-ink-soft">
           Most often closest to <span className="font-semibold text-ink">{topMatch.name}</span>
           {matchSample > 0 && (
             <span className="whitespace-nowrap text-ink-muted">
@@ -722,9 +722,9 @@ function Gauge({
     <div>
       <div className="flex items-baseline justify-between gap-2">
         <p className="meta">{label}</p>
-        <p className="num font-mono text-lg font-semibold text-ink">
+        <p className="num font-mono text-body font-semibold text-ink">
           {clamped === null ? "—" : Math.round(clamped)}
-          <span className="text-2xs font-normal text-ink-muted">/100</span>
+          <span className="text-meta font-normal text-ink-muted">/100</span>
         </p>
       </div>
       <div
@@ -744,7 +744,7 @@ function Gauge({
           />
         )}
       </div>
-      <div className="mt-1 flex justify-between text-3xs text-ink-muted">
+      <div className="mt-1 flex justify-between text-micro text-ink-muted">
         <span>{left}</span>
         <span>{right}</span>
       </div>
@@ -762,7 +762,7 @@ function PostureTile({ stats }: { stats: QuizStats }) {
   return (
     <article className="flex h-full flex-col border border-rule bg-paper p-4 md:p-5">
       <h4 className="meta">How people answered</h4>
-      <p className="mt-1 text-2xs text-ink-muted">Average posture across all answers</p>
+      <p className="mt-1 text-meta text-ink-muted">Average posture across all answers</p>
 
       {hasAny ? (
         <div className="mt-3 space-y-4">
@@ -770,13 +770,13 @@ function PostureTile({ stats }: { stats: QuizStats }) {
           <Gauge label="Certainty" value={certainty} left="Unsure" right="Certain" />
         </div>
       ) : (
-        <p className="mt-4 text-2xs text-ink-soft">Posture averages are updating.</p>
+        <p className="mt-4 text-meta text-ink-soft">Posture averages are updating.</p>
       )}
 
       {/* The denominator only has a job once there is a figure to divide: when
           nothing is averaged, the placeholder above is the whole message. */}
       {sample > 0 && (
-        <p className="mt-auto pt-3 text-3xs leading-relaxed text-ink-muted">
+        <p className="mt-auto pt-3 text-micro leading-relaxed text-ink-muted">
           Averaged over {formatCount(sample)} runs that answered both sliders.
         </p>
       )}
@@ -792,7 +792,7 @@ function UnlockPanel({ total, className }: { total: number; className?: string }
   return (
     <div className={`border border-rule bg-paper p-4 md:p-5 ${className ?? ""}`}>
       <p className="meta">More detail at {BREAKDOWN_RUNS} runs</p>
-      <p className="mt-2 text-2xs leading-relaxed text-ink-soft">
+      <p className="mt-2 text-meta leading-relaxed text-ink-soft">
         {remaining} more run{remaining === 1 ? "" : "s"} unlock family shares, the closest-match
         distribution and the two posture averages. We wait for a sample before describing one.
       </p>
@@ -809,7 +809,7 @@ function UnlockPanel({ total, className }: { total: number; className?: string }
           style={{ width: `${pct}%` }}
         />
       </div>
-      <p className="mt-1.5 text-3xs text-ink-muted">
+      <p className="mt-1.5 text-micro text-ink-muted">
         <span className="num font-mono">{formatCount(total)}</span> of {BREAKDOWN_RUNS} runs
       </p>
     </div>
@@ -831,10 +831,10 @@ function MethodDetails({ stats }: { stats: QuizStats }) {
 
   return (
     <details className="mt-6 border-t border-rule pt-3">
-      <summary className="cursor-pointer text-2xs font-semibold text-cerulean-900">
+      <summary className="cursor-pointer text-meta font-semibold text-cerulean-900">
         How these numbers are counted
       </summary>
-      <div className="mt-3 space-y-3 text-2xs leading-relaxed text-ink-soft">
+      <div className="mt-3 space-y-3 text-meta leading-relaxed text-ink-soft">
         {available.length > 0 && (
           <dl className="grid grid-cols-2 gap-x-4 gap-y-1.5 sm:grid-cols-3">
             {available.map((item) => (

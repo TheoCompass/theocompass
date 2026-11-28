@@ -45,7 +45,7 @@ function TypeChip({ type }: { type: string }) {
   const meta = changelogTypeMeta(type);
   return (
     <span
-      className={`inline-flex items-center px-1.5 py-0.5 text-3xs font-bold uppercase tracking-wider ${meta.chip}`}
+      className={`meta inline-flex items-center px-1.5 py-0.5 font-bold ${meta.chip}`}
     >
       {meta.label}
     </span>
@@ -70,20 +70,20 @@ function CommitEntry({ entry }: { entry: ChangelogEntry }) {
       <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
         <TypeChip type={entry.type} />
         {entry.scope && (
-          <span className="font-mono text-3xs text-ink-muted">{entry.scope}</span>
+          <span className="font-mono text-micro text-ink-muted">{entry.scope}</span>
         )}
         <time
           dateTime={entry.date}
-          className="num ml-auto shrink-0 font-mono text-3xs text-ink-muted"
+          className="num ml-auto shrink-0 font-mono text-micro text-ink-muted"
         >
           {formatBuildDate(entry.date.slice(0, 10))}
         </time>
       </div>
 
-      <p className="mt-1.5 text-mini font-semibold leading-snug text-ink">{entry.subject}</p>
+      <p className="mt-1.5 text-body font-semibold leading-snug text-ink">{entry.subject}</p>
 
       {entry.lead && (
-        <p className="mt-1 line-clamp-3 text-2xs leading-relaxed text-ink-soft">{entry.lead}</p>
+        <p className="mt-1 line-clamp-3 text-body leading-relaxed text-ink-soft">{entry.lead}</p>
       )}
 
       <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1">
@@ -102,7 +102,7 @@ function CommitEntry({ entry }: { entry: ChangelogEntry }) {
         <a
           href={`#${entry.short}`}
           aria-label={`Permalink to ${entry.subject}`}
-          className="num font-mono text-3xs text-ink-muted transition-colors hover:text-ink"
+          className="num font-mono text-micro text-ink-muted transition-colors hover:text-ink"
         >
           #{entry.short}
         </a>
@@ -111,7 +111,7 @@ function CommitEntry({ entry }: { entry: ChangelogEntry }) {
           href={entry.url}
           target="_blank"
           rel="noopener noreferrer"
-          className="ml-auto inline-flex items-center gap-1 text-3xs text-ink-muted transition-colors hover:text-ink"
+          className="ml-auto inline-flex items-center gap-1 text-micro text-ink-muted transition-colors hover:text-ink"
         >
           Commit
           <ArrowUpRight aria-hidden="true" className="h-3 w-3" strokeWidth={1.75} />
@@ -134,7 +134,7 @@ function MonthSection({ month }: { month: ChangelogMonth }) {
   return (
     <section id={month.key} className="scroll-mt-24">
       <h2 className="sticky top-0 z-10 -mx-5 flex items-baseline justify-between gap-3 border-b border-rule bg-paper/95 px-5 py-2 backdrop-blur-md md:-mx-8 md:px-8">
-        <span className="font-serif text-base font-bold tracking-tight text-ink">{month.label}</span>
+        <span className="font-display text-heading font-bold tracking-tight text-ink">{month.label}</span>
         <span className="meta">{month.entries.length} changes</span>
       </h2>
       <ol>
@@ -163,7 +163,7 @@ export default function ChangelogPage() {
               className="h-7 w-7 object-contain"
               priority
             />
-            <span className="font-serif text-base font-bold tracking-tight text-ink md:text-lg">
+            <span className="font-display text-heading font-bold tracking-tight text-ink">
               TheoCompass
             </span>
             <span className="meta hidden sm:inline">Changelog</span>
@@ -171,7 +171,7 @@ export default function ChangelogPage() {
 
           <Link
             href="/roadmap"
-            className="ml-auto flex items-center gap-1.5 border border-rule-strong px-2.5 py-1.5 text-2xs font-medium text-ink-soft transition-colors hover:bg-muted-soft hover:text-ink"
+            className="ml-auto flex items-center gap-1.5 border border-rule-strong px-2.5 py-1.5 text-meta font-medium text-ink-soft transition-colors hover:bg-muted-soft hover:text-ink"
           >
             <ArrowLeft aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={1.75} />
             <span className="hidden sm:inline">Roadmap</span>
@@ -183,29 +183,29 @@ export default function ChangelogPage() {
       <main className="mx-auto w-full max-w-3xl flex-1 px-5 pb-16 md:px-8 md:pb-20">
         <div className="pt-8 md:pt-12">
           <p className="meta">Changelog</p>
-          <h1 className="mt-2 font-serif text-3xl font-bold leading-tight tracking-tight text-ink md:text-4xl">
+          <h1 className="mt-2 font-display text-heading font-bold leading-tight tracking-tight text-ink">
             Every change, newest first
           </h1>
-          <p className="mt-3 max-w-[54ch] text-sm leading-relaxed text-ink-soft">
+          <p className="mt-3 max-w-[54ch] text-body leading-relaxed text-ink-soft">
             TheoCompass is built in the open, one commit at a time. This page is generated
-            from the history of <code className="font-mono text-2xs">main</code>, so it holds
+            from the history of <code className="font-mono text-meta">main</code>, so it holds
             what actually shipped rather than what a release note remembered to mention.
           </p>
 
           <dl className="mt-5 flex flex-wrap items-baseline gap-x-6 gap-y-2 border-y border-rule py-2.5">
             <div className="flex items-baseline gap-1.5">
               <dt className="meta">Current to</dt>
-              <dd className="num font-mono text-3xs text-ink-soft">
+              <dd className="num font-mono text-micro text-ink-soft">
                 {formatBuildDate(GENERATED_AT.slice(0, 10))}
               </dd>
             </div>
             <div className="flex items-baseline gap-1.5">
               <dt className="meta">Changes</dt>
-              <dd className="num font-mono text-3xs text-ink-soft">{product.length}</dd>
+              <dd className="num font-mono text-micro text-ink-soft">{product.length}</dd>
             </div>
             <div className="flex items-baseline gap-1.5">
               <dt className="meta">Build</dt>
-              <dd className="num font-mono text-3xs text-ink-soft">
+              <dd className="num font-mono text-micro text-ink-soft">
                 {APP_VERSION} &middot; {APP_STAGE}
               </dd>
             </div>
@@ -219,8 +219,8 @@ export default function ChangelogPage() {
             ))}
           </div>
         ) : (
-          <p className="mt-8 border-t border-rule pt-4 text-sm leading-relaxed text-ink-soft">
-            Nothing published yet. The first change to reach <code className="font-mono text-2xs">main</code>{" "}
+          <p className="mt-8 border-t border-rule pt-4 text-body leading-relaxed text-ink-soft">
+            Nothing published yet. The first change to reach <code className="font-mono text-meta">main</code>{" "}
             will appear here.
           </p>
         )}
@@ -230,7 +230,7 @@ export default function ChangelogPage() {
             <summary className="meta cursor-pointer select-none transition-colors hover:text-ink">
               Housekeeping ({housekeeping.length})
             </summary>
-            <p className="mt-2 max-w-[54ch] text-2xs leading-relaxed text-ink-soft">
+            <p className="mt-2 max-w-[54ch] text-body leading-relaxed text-ink-soft">
               Dependencies, configuration, builds and merge commits: real work, but not
               changes a reader can use. Kept here so the list above stays honest.
             </p>
@@ -242,14 +242,14 @@ export default function ChangelogPage() {
           </details>
         )}
 
-        <footer className="mt-12 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-rule pt-5 text-2xs">
+        <footer className="mt-12 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-rule pt-5 text-body">
           <Link href="/roadmap" className="text-ink-soft transition-colors hover:text-ink">
             What is still ahead
           </Link>
           <Link href="/" className="text-ink-soft transition-colors hover:text-ink">
             Main page
           </Link>
-          <p className="ml-auto text-3xs text-ink-muted">
+          <p className="ml-auto text-micro text-ink-muted">
             Generated from Git &middot; {ENTRIES.length} commits
           </p>
         </footer>

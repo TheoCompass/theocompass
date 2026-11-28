@@ -33,7 +33,7 @@ export function RoadmapHeader({
             className="h-7 w-7 object-contain"
             priority
           />
-          <span className="font-serif text-base font-bold tracking-tight text-ink md:text-lg">
+          <span className="font-display text-heading font-bold tracking-tight text-ink">
             TheoCompass
           </span>
           <span className="meta hidden sm:inline">Roadmap</span>
@@ -42,14 +42,14 @@ export function RoadmapHeader({
         <div className="ml-auto flex items-center gap-2">
           {unlocked ? (
             <>
-              <span className="hidden items-center gap-1.5 border border-punch-500/40 bg-punch-50 px-2 py-1 text-3xs font-bold uppercase tracking-wider text-punch-ink sm:inline-flex">
+              <span className="meta hidden items-center gap-1.5 border border-punch-500/40 bg-punch-50 px-2 py-1 font-bold text-punch-ink sm:inline-flex">
                 <span className="h-1 w-1 rounded-full bg-punch-500" aria-hidden="true" />
                 Editing
               </span>
               <button
                 type="button"
                 onClick={onLock}
-                className="flex items-center gap-1.5 border border-rule-strong px-2.5 py-1.5 text-2xs font-medium text-ink-soft transition-colors hover:bg-muted-soft hover:text-ink"
+                className="flex items-center gap-1.5 border border-rule-strong px-2.5 py-1.5 text-meta font-medium text-ink-soft transition-colors hover:bg-muted-soft hover:text-ink"
               >
                 <Lock aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={1.75} />
                 Lock
@@ -58,7 +58,7 @@ export function RoadmapHeader({
                   code is unlocked, so the reader-facing page never links to it. */}
               <Link
                 href="/mod/feedback"
-                className="flex items-center gap-1.5 border border-rule-strong px-2.5 py-1.5 text-2xs font-medium text-ink-soft transition-colors hover:bg-muted-soft hover:text-ink"
+                className="flex items-center gap-1.5 border border-rule-strong px-2.5 py-1.5 text-meta font-medium text-ink-soft transition-colors hover:bg-muted-soft hover:text-ink"
               >
                 <MessageSquare aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={1.75} />
                 Feedback
@@ -68,7 +68,7 @@ export function RoadmapHeader({
             <button
               type="button"
               onClick={onUnlock}
-              className="flex items-center gap-1.5 border border-rule-strong px-2.5 py-1.5 text-2xs font-medium text-ink-soft transition-colors hover:bg-muted-soft hover:text-ink"
+              className="flex items-center gap-1.5 border border-rule-strong px-2.5 py-1.5 text-meta font-medium text-ink-soft transition-colors hover:bg-muted-soft hover:text-ink"
             >
               <Terminal aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={1.75} />
               <span className="hidden sm:inline">Moderate</span>
@@ -78,7 +78,7 @@ export function RoadmapHeader({
 
           <Link
             href="/"
-            className="flex items-center gap-1.5 border border-rule-strong px-2.5 py-1.5 text-2xs font-medium text-ink-soft transition-colors hover:bg-muted-soft hover:text-ink"
+            className="flex items-center gap-1.5 border border-rule-strong px-2.5 py-1.5 text-meta font-medium text-ink-soft transition-colors hover:bg-muted-soft hover:text-ink"
           >
             <ArrowLeft aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={1.75} />
             <span className="hidden sm:inline">Main page</span>

@@ -65,13 +65,13 @@ export function HeroStats() {
                   ·
                 </span>
               )}
-              <span className="num font-mono text-xs font-semibold text-paper">
+              <span className="num font-mono text-body font-semibold text-paper">
                 {figure.value}
               </span>
-              <span className="text-2xs text-cerulean-100">{figure.short}</span>
+              <span className="text-meta text-cerulean-100">{figure.short}</span>
             </span>
           ))}
-          <span className="sr-only text-2xs text-cerulean-200 underline decoration-cerulean-300/40 underline-offset-4 transition-colors group-hover:text-paper group-hover:decoration-cerulean-300 sm:not-sr-only">
+          <span className="sr-only text-meta text-cerulean-200 underline decoration-cerulean-300/40 underline-offset-4 transition-colors group-hover:text-paper group-hover:decoration-cerulean-300 sm:not-sr-only">
             See how that&rsquo;s counted
           </span>
         </a>

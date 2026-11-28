@@ -254,6 +254,32 @@
   }
 }
 
+@layer components {
+  /* Small-caps metadata line — the signature detail of this design language.
+     Wide tracking so labels read as instrument markings, not grey captions.
+     One size only: 11px, sans, caps, ink-muted (5.2:1). The quiz uses two
+     families — Fraunces for the question, Archivo for everything else.
+
+     The only uppercase recipe in the app: `text-transform` and tracking belong
+     here, so a caller writes `.meta` and never `uppercase tracking-[0.14em]`.
+
+     It sits in `components`, not `utilities`, so a colour or weight utility on
+     the same element still wins: `meta text-cerulean-800` is a cerulean label
+     and `meta hover:text-ink` lights up. In the utilities layer this rule was
+     emitted after Tailwind's, won at equal specificity, and greyed out the
+     eight labels that asked for another ink — and killed their hover states
+     with it. */
+  .meta {
+    font-family: var(--font-sans);
+    font-size: var(--text-meta);
+    line-height: 1.25;
+    letter-spacing: 0.1em;
+    font-weight: 500;
+    text-transform: uppercase;
+    color: var(--color-ink-muted);
+  }
+}
+
 @layer utilities {
   /* ─── Structural primitives ──────────────────────────────────────────── */
   .card {
@@ -266,27 +292,6 @@
     height: 1px;
     width: 100%;
     background-color: var(--color-rule);
-  }
-
-  /* Small-caps metadata line — the signature detail of this design language.
-     Wide tracking so labels read as instrument markings, not grey captions.
-     One size only: 11px, sans, caps, ink-muted (5.2:1). The quiz uses two
-     families — Fraunces for the question, Archivo for everything else.
-
-     The only uppercase recipe in the app: `text-transform` plus tracking belong
-     here, so a caller writes `.meta` and never `uppercase tracking-[0.14em]`.
-
-     On a navy or tinted fill the label needs a lighter ink; set `--meta-ink`
-     on the element and this rule picks it up, instead of relying on which of
-     two conflicting colour utilities the compiler happened to emit last. */
-  .meta {
-    font-family: var(--font-sans);
-    font-size: var(--text-meta);
-    line-height: 1.25;
-    letter-spacing: 0.1em;
-    font-weight: 500;
-    text-transform: uppercase;
-    color: var(--meta-ink, var(--color-ink-muted));
   }
 
   /* Tabular figures for every score, rank and comparison */
