@@ -11,9 +11,61 @@
 import type { ChangelogEntry } from "./changelog";
 
 /** The newest commit's date: "the changelog is current up to here". */
-export const GENERATED_AT = "2026-11-28T13:18:03.000Z";
+export const GENERATED_AT = "2026-11-28T15:21:03.000Z";
 
 export const ENTRIES: ChangelogEntry[] = [
+  {
+    "sha": "ad081feb25a2af3bfe7f296be988a5cca249c692",
+    "short": "ad081fe",
+    "date": "2026-11-28T15:21:03.000Z",
+    "type": "chore",
+    "scope": "tokens",
+    "subject": "make the checks able to see what they were missing",
+    "lead": "The token file no longer carries `--font-serif`, `--font-mono` or the 8px and 13px aliases: two families, one display face, and four names nobody should use. `--text-2xs` / `--text-3xs` stay as pins for `/mod/feedback`, the one surface still on the old vocabulary, and the comment says so rather than describing a migration that has half happened.",
+    "tasks": [],
+    "merge": false,
+    "housekeeping": true,
+    "url": "https://github.com/TheoCompass/theocompass/commit/ad081feb25a2af3bfe7f296be988a5cca249c692"
+  },
+  {
+    "sha": "2b69837b9554ae8a886daeb09ca4bc45e20c2a7c",
+    "short": "2b69837",
+    "date": "2026-11-28T15:20:56.000Z",
+    "type": "refactor",
+    "scope": "type",
+    "subject": "retire the second serif, the phantom mono, and 700",
+    "lead": "The complaint was that the app had too many font treatments. Measured, it had four spellings of the same idea rather than four faces:",
+    "tasks": [],
+    "merge": false,
+    "housekeeping": false,
+    "url": "https://github.com/TheoCompass/theocompass/commit/2b69837b9554ae8a886daeb09ca4bc45e20c2a7c"
+  },
+  {
+    "sha": "07ea7f2615b167ad23eb0b1b81f88f4a6ca0b5e5",
+    "short": "07ea7f2",
+    "date": "2026-11-28T15:20:30.000Z",
+    "type": "fix",
+    "scope": "results",
+    "subject": "give every box a corner, and take the buttons from the button",
+    "lead": "The token check could not see this, and that is why it lasted: it fails a radius the system does not have, not one that is missing. The previous pass rewrote the quiz's `rounded-md` and `rounded-sm` onto `rounded-card`, which only reached the boxes that already had a radius. About forty boxes still had four square corners, `_ModeSelectCards` - the quiz's first screen - among them.",
+    "tasks": [],
+    "merge": false,
+    "housekeeping": false,
+    "url": "https://github.com/TheoCompass/theocompass/commit/07ea7f2615b167ad23eb0b1b81f88f4a6ca0b5e5"
+  },
+  {
+    "sha": "7ca100b32eb71c03aeeeac14a70b42f61cec0455",
+    "short": "7ca100b",
+    "date": "2026-11-28T15:19:38.000Z",
+    "type": "fix",
+    "scope": "header",
+    "subject": "put the drawer on the column's edge",
+    "lead": "The desktop nav carried the row's only `ml-auto`, and it is `hidden` below `md`. On a phone that nav disappears and takes its auto margin with it, so the hamburger sat hard against the wordmark while every other row on the page started at the gutter. The quiz's own header never had the bug because `_PageHeader` sets `ml-auto` unconditionally.",
+    "tasks": [],
+    "merge": false,
+    "housekeeping": false,
+    "url": "https://github.com/TheoCompass/theocompass/commit/7ca100b32eb71c03aeeeac14a70b42f61cec0455"
+  },
   {
     "sha": "2c7dadb7e735a019fa84284003cd3565e130df8f",
     "short": "2c7dadb",
