@@ -1,5 +1,4 @@
 import { getTierStyle } from "../_helpers";
-import { TIER_STEPS } from "../../../lib/palette";
 
 /**
  * A 3px rule + tabular score. The whole visual language for "how well does this
@@ -59,25 +58,5 @@ export function MatchMeter({
         </span>
       )}
     </div>
-  );
-}
-
-/** The five-step match scale as a single line of legend text. */
-export function TierLegendLine({ className = "" }: { className?: string }) {
-  return (
-    <ul className={`meta flex flex-wrap items-center gap-x-3 gap-y-1 ${className}`}>
-      {TIER_STEPS.map((step) => (
-        <li key={step.range} className="flex items-center gap-1.5">
-          <span
-            aria-hidden="true"
-            className="inline-block h-3 w-3 rounded-full"
-            style={{ backgroundColor: step.hex }}
-          />
-          <span>
-            {step.range} <span className="text-ink-muted">{step.label}</span>
-          </span>
-        </li>
-      ))}
-    </ul>
   );
 }

@@ -10,7 +10,6 @@ import {
   getGapStyle,
 } from "../../_helpers";
 import { AXIS_LABELS, FINGERPRINT_AXIS_COUNT, FINGERPRINT_CATEGORIES } from "../../_constants";
-import { ConvictionSwatch } from "../_ConvictionSwatch";
 
 /** A single bipolar axis, drawn as a bar that diverges from the centre. */
 function AxisRow({
@@ -62,14 +61,6 @@ function AxisRow({
   const gapUnits = hasCompare ? Math.round(Math.abs(signed - compareSigned)) : null;
 
   const conviction = getConvictionStyle(userScore);
-  const convictionSentence =
-    conviction.level === "Extreme"
-      ? "An extreme conviction."
-      : conviction.level === "Strong"
-      ? "A strong conviction."
-      : conviction.level === "Moderate"
-      ? "A moderate lean."
-      : "A balanced position.";
   // Bar grows from the centre (neutral) toward the tradition's pole.
   const barLeft = Math.min(userPct, 50);
   const barWidth = Math.abs(userPct - 50);
@@ -240,13 +231,13 @@ function AxisRow({
               <>
                 You sit at the midpoint, between{" "}
                 <strong className="text-ink">{labels.left}</strong> and{" "}
-                <strong className="text-ink">{labels.right}</strong>. {convictionSentence}
+                <strong className="text-ink">{labels.right}</strong>.
               </>
             ) : (
               <>
                 You sit at <strong className="num text-ink">{formatSigned(signed)}</strong>,
                 leaning toward <strong className="text-ink">{leanPole}</strong>, away from{" "}
-                {otherLabel}. {convictionSentence}
+                {otherLabel}.
               </>
             )}
           </p>
@@ -345,54 +336,16 @@ export function FingerprintPanel({
       aligned: count("aligned"),
       moderate: count("moderate"),
       divergent: count("divergent"),
-      average: Math.round(
-        compareAxes.reduce((sum, row) => sum + row.units, 0) / compareAxes.length,
-      ),
     };
   }, [compareAxes]);
 
-  const setAll = (collapsed: boolean) => {
-    const next: Record<string, boolean> = {};
-    categoryEntries.forEach(([key]) => {
-      next[key] = collapsed;
-    });
-    onSetCollapsedCategories(next);
-  };
-
   return (
     <div className="animate-fade-in">
-      <div className="flex flex-wrap items-end justify-between gap-3 border-b border-rule pb-2">
-        <div>
-          <h2 className="font-display text-xl text-ink">Theological fingerprint</h2>
-          <p className="mt-0.5 text-sm text-ink-soft">
-            Your position on {FINGERPRINT_AXIS_COUNT} bipolar dimensions, grouped by category.
-          </p>
-          {/* Stated once, above everything: the pole names are positions on a
-              spectrum, and "Orthodox" is one end of a rail rather than a
-              verdict on the reader. Without this line the axis names read as a
-              ranking, which is the opposite of what the score does. */}
-          <p className="mt-1 max-w-[62ch] text-2xs leading-relaxed text-ink-muted">
-            Every rail is a spectrum, not a grade: neither end is the more faithful one. The
-            names describe where you sit, and the small line under each pole says what that
-            word means here. Open any row for both definitions.
-          </p>
-        </div>
-        <div className="flex gap-2">
-          <button
-            type="button"
-            onClick={() => setAll(false)}
-            className="border border-rule-strong px-2.5 py-1 text-2xs font-medium text-ink transition-colors hover:bg-muted-soft"
-          >
-            Expand all
-          </button>
-          <button
-            type="button"
-            onClick={() => setAll(true)}
-            className="border border-rule-strong px-2.5 py-1 text-2xs font-medium text-ink transition-colors hover:bg-muted-soft"
-          >
-            Collapse all
-          </button>
-        </div>
+      <div className="border-b border-rule pb-2">
+        <h2 className="font-display text-xl text-ink">Theological fingerprint</h2>
+        <p className="mt-0.5 text-sm text-ink-soft">
+          Your position on {FINGERPRINT_AXIS_COUNT} axes, grouped by area.
+        </p>
       </div>
 
       <div className="mt-4 flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
@@ -438,22 +391,6 @@ export function FingerprintPanel({
               {compareDenom?.name ?? "Comparison"}
             </span>
           </span>
-          <span className="text-ink-muted">Bar = distance from the midpoint</span>
-          {compareStats && (
-            <span className="flex items-center gap-1.5">
-              <span className="text-ink-muted">Gap colour:</span>
-              <span aria-hidden="true" className="flex items-center gap-1">
-                {[getGapStyle(3), getGapStyle(22), getGapStyle(60)].map((step) => (
-                  <span
-                    key={step.label}
-                    className="inline-block h-2 w-3"
-                    style={{ backgroundColor: step.hex }}
-                  />
-                ))}
-              </span>
-              <span className="text-ink-muted">aligned → apart</span>
-            </span>
-          )}
         </div>
       </div>
 
@@ -466,9 +403,6 @@ export function FingerprintPanel({
           <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
             <p className="text-xs text-ink-soft">
               You and <strong className="font-semibold text-ink">{compareDenom.name}</strong>
-            </p>
-            <p className="text-2xs text-ink-muted">
-              Average gap <strong className="num text-ink">{compareStats.average}</strong> / 200
             </p>
           </div>
           <div className="mt-1.5 flex h-2 gap-px" aria-hidden="true">
@@ -490,20 +424,6 @@ export function FingerprintPanel({
           </div>
         </div>
       )}
-
-      <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-rule pt-2 text-2xs">
-        <ConvictionSwatch score={4} label="Extreme" />
-        <ConvictionSwatch score={20} label="Strong" />
-        <ConvictionSwatch score={40} label="Moderate" />
-        <ConvictionSwatch score={50} label="Neutral" />
-        {/* The sign needs explaining once, not bound to a colour: -100 is the
-            left pole and +100 the right, so the numeral names the end you lean
-            to without making the reader find the pole labels first. */}
-        <span className="num ml-auto font-mono text-2xs text-ink-muted">
-          -100 left &middot; 0 neutral &middot; +100 right
-        </span>
-      </div>
-
 
       <div className="mt-3 grid grid-cols-1 gap-2 md:gap-3 lg:grid-cols-2">
         {categoryEntries.map(([catKey, catData], catIndex) => {

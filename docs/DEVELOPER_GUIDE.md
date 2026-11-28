@@ -544,6 +544,18 @@ row's `family` string up in `familyMatches` and sends that index. A denomination
 absent from the visible list is simply not offered, and the reader sends the escape
 hatch instead of an invented position.
 
+**Both filters have one line each, behind a button.** "Active only" and "Families"
+are two words of jargon with a real effect — one hides the traditions that no
+longer exist, the other ranks a family by the average of its members — and neither
+fits inside a toggle that has to stay two words wide. `_FiltersHelp.tsx` puts a
+labelled trigger at the end of the filter row (`What these mean`) that opens the
+shared `Dialog` with a `<dl>`: one term, one sentence, and a closing line that both
+filters change what is shown rather than the scores. The `Families` row is only
+rendered in quick mode, because the `Rank by` toggle only exists there. This is the
+pattern to copy when a control needs more than its own label: the explanation is one
+click away and in the same row, not a paragraph under the filters that either gets
+skimmed or pushes the results down.
+
 `accurate` is *derived*, never asked twice: the stance when the row has one
 (0008), otherwise `match_rank_pos` (`1` → 1, anything else → 0), otherwise the
 boolean an old bundle sends, and `NULL` when nothing was answered. The column is
@@ -648,13 +660,26 @@ whenever there is a match to judge and the calculation finished — including on
 `mod` "skip to a result" runs, which are the only way to inspect the form without
 answering a whole quiz. What those runs stay out of is `/api/quiz/events` and the
 public figures, and a rating submitted from one can be set to `hidden` in the
-queue. Both the card and the `Was #1 right? ↓` link in the dashboard's closing
-bar share one `feedbackEnabled` flag in `_QuizController`, so the link cannot
-point at a card that is not there; the section carries
-`id="feedback"` and takes its column from `WIDTHS.page` + `SHELL_GUTTERS` (the
-same constants `Shell` uses) so it stays aligned with the dashboard above it.
-The link's scroll offset comes from the existing `section[id]` rule in
-`globals.css` (header height + 1rem); no per-section `scroll-mt-*` is needed.
+queue. The card renders on its own `feedbackEnabled` flag in `_QuizController`
+(`results.length > 0 && !isCalculating && !calcError`), so it never appears as an
+empty form; the section carries `id="feedback"` and takes its column from
+`WIDTHS.page` + `SHELL_GUTTERS` (the same constants `Shell` uses) so it stays
+aligned with the dashboard above it. It used to be advertised by a
+`Was #1 right? ↓` link in the dashboard's closing bar; the card is short enough now
+to be found without one.
+
+**The card shows the question, not the argument for it.** The form is four taps on
+a default path — stars, one stance, optionally a denomination, optionally a note —
+and the copy is limited to what those taps need: the privacy sentence in the
+header, `Top match: …` above the stance so the reader knows which match is being
+judged, the picker's own status line (`#9 of 230 …`), one helper line under the
+note, and the submit row's "only a rating is required". Everything that used to
+justify a question — why `exploring` is a real answer rather than a wrong match, why
+the family position is read off the visible list rather than asked, why a blank
+stance is not a miss — was true but read as a wall, and it lives here instead. The
+two `sr-only` hints stay attached to the star row and the picker's group, so a
+screen reader still hears the scoring rules on focus; they were trimmed to two or
+three sentences each, because `aria-describedby` is announced as one block.
 
 **Idempotency.** The card generates one `sessionId` per mount and sends it as the
 idempotency key; `feedback.session_id` carries a UNIQUE index and the insert is

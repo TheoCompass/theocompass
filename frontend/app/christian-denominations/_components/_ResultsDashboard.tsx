@@ -10,6 +10,7 @@ import { FingerprintPanel } from "./_sections/FingerprintPanel";
 import { CompassPanel } from "./_sections/CompassPanel";
 import { LabelsPanel } from "./_sections/LabelsPanel";
 import { SharePanel } from "./_sections/SharePanel";
+import { FiltersHelpButton } from "./_FiltersHelp";
 import { uniqueLabels, type Label } from "../TheologicalLabelCloud";
 import {
   ResultSelection,
@@ -73,13 +74,6 @@ export interface ResultsDashboardProps {
   onDownloadLabels: () => void;
   onDownloadFingerprint: () => void;
   onRetake: () => void;
-  /**
-   * Whether the post-quiz feedback card is rendered below this dashboard
-   * (task 0.9). It is absent only when there is no match to judge or the
-   * calculation did not finish -- dev/mod runs show it -- and the closing bar's
-   * "Give feedback" link must not outlive it.
-   */
-  feedbackLink?: boolean;
 }
 
 /** A small segmented control used for the results filters. */
@@ -155,7 +149,6 @@ export function ResultsDashboard({
   onDownloadLabels,
   onDownloadFingerprint,
   onRetake,
-  feedbackLink = false,
 }: ResultsDashboardProps) {
   const [tab, setTab] = useState<ResultsTabId>("matches");
   const [showAll, setShowAll] = useState(false);
@@ -415,26 +408,8 @@ export function ResultsDashboard({
             ]}
           />
         )}
-        <details className="ml-auto">
-          <summary className="meta cursor-pointer select-none list-none hover:text-ink">
-            {activeOnly ? "Historical hidden" : "Historical included"}
-            <span className="ml-1 text-rule-strong">· explain</span>
-          </summary>
-          <p className="mt-1.5 max-w-md text-2xs leading-snug text-ink-muted">
-            {activeOnly
-              ? "Only traditions that are active today. Historical and extinct movements are hidden from the matches, the compass and the exports."
-              : "Every tradition, including historical and no-longer-active movements. Choose “Active only” to hide them from the matches, the compass and the exports."}
-          </p>
-          {selectedMode === "quick" && (
-            <p className="mt-1.5 max-w-md text-2xs leading-snug text-ink-muted">
-              Matches are ranked by individual tradition. Each score will show its
-              margin of error once the deeper question sets ship — until then, treat
-              gaps of a few points as ties.
-            </p>
-          )}
-        </details>
+        <FiltersHelpButton quickMode={selectedMode === "quick"} />
       </div>
-
 
       <div
         role="tabpanel"
@@ -520,21 +495,7 @@ export function ResultsDashboard({
         <span className="meta">
           {compareName ? `Comparing against ${compareName}` : `${total} ${listLabel} ranked`}
         </span>
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-          <span className="meta">{uniqueLabelCount} beliefs in your profile</span>
-          {/* Task 0.9: the card sits below this rule, so without this the only
-              way to reach it is to scroll past everything. The label previews the
-              question the card opens with, because "#1" is the part a reader with
-              a complaint is looking for -- "give feedback" reads like a form. */}
-          {feedbackLink && (
-            <a
-              href="#feedback"
-              className="meta underline decoration-rule-strong underline-offset-4 transition-colors hover:text-ink hover:decoration-ink"
-            >
-              Was #1 right? ↓
-            </a>
-          )}
-        </div>
+        <span className="meta">{uniqueLabelCount} beliefs in your profile</span>
       </div>
     </Shell>
   );

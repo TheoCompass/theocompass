@@ -26,6 +26,14 @@ import { SHELL_GUTTERS, WIDTHS } from "./_Shell";
  * submits with one tap, so a rating alone is a complete answer -- asking for the
  * comment first would cost most of the responses.
  *
+ * The card shows the question and the answer, and nothing that argues for
+ * either. The paragraphs that used to justify each question -- why the family is
+ * read rather than asked, why a rank is a position, what "exploring" is for --
+ * were worth reading once and were then in the way of the four taps the card
+ * asks for, so they live in this file and in the guide. What stayed on screen is
+ * the one line a reader needs to recognise the thing being judged ("Top match:
+ * ..."), the picker's own status line, and the privacy sentence.
+ *
  * The stance question comes first because it is the only one every reader can
  * answer. The picker asks which denomination is closest to *their* church, which
  * is a question a curious reader, a seeker and a doubter cannot answer: their
@@ -171,7 +179,7 @@ const RATING_LABELS = ["Not for me", "Needs work", "It was fine", "Really good",
  * typed rather than free-form.
  */
 const STANCE_OPTIONS: Array<{ value: FeedbackStance; label: string; hint: string }> = [
-  { value: "fit", label: "That's about where I am", hint: "The top match describes me" },
+  { value: "fit", label: "That's about where I am", hint: "It describes me" },
   {
     value: "close",
     label: "Close, but not quite",
@@ -361,6 +369,7 @@ function churchStatus(
  */
 function PickerBox({
   label,
+  hideLabel = false,
   placeholder,
   coverageName,
   options,
@@ -370,6 +379,12 @@ function PickerBox({
   helpId,
 }: {
   label: string;
+  /**
+   * The fieldset legend above already names the question. The `<label>` stays in
+   * the markup for `htmlFor` and for the listbox's `aria-labelledby`; it is only
+   * kept out of the visible flow so the card does not say the same thing twice.
+   */
+  hideLabel?: boolean;
   placeholder: string;
   /** What this list calls "the list did not cover me". Always its last row. */
   coverageName: string;
@@ -492,7 +507,11 @@ function PickerBox({
 
   return (
     <div>
-      <label htmlFor={fieldId} id={labelId} className="block text-2xs font-semibold text-ink-soft">
+      <label
+        htmlFor={fieldId}
+        id={labelId}
+        className={`block text-2xs font-semibold text-ink-soft${hideLabel ? " sr-only" : ""}`}
+      >
         {label}
       </label>
       <div className={PICKER_BOX_CLASS}>
@@ -959,8 +978,7 @@ export function PostQuizFeedback({
             How did that go?
           </h2>
           <p className="mt-2 text-2xs leading-relaxed text-ink-soft">
-            Anonymous. It joins an average, not a feed: nothing you type is published, and there is
-            no email or account behind it.
+            Anonymous. Nothing you type is published.
           </p>
         </header>
 
@@ -1023,7 +1041,7 @@ export function PostQuizFeedback({
             </button>
           </div>
         ) : (
-          <form onSubmit={(event) => void handleSubmit(event)} className="mt-6 space-y-6">
+          <form onSubmit={(event) => void handleSubmit(event)} className="mt-6 space-y-5">
             <div>
               <span id={ratingId} className="meta block">
                 How was the quiz overall?
@@ -1075,14 +1093,10 @@ export function PostQuizFeedback({
 
             {topMatchName && (
               <fieldset>
-                <legend className="meta">
-                  How close is the top match to where you actually are?
-                </legend>
+                <legend className="meta">How close is the top match?</legend>
                 <p className="mt-1 text-2xs leading-relaxed text-ink-muted">
-                  The quiz put{" "}
-                  <strong className="font-semibold text-ink-soft">{topMatchName}</strong> first.
-                  Anyone can answer this — including readers who are not Christian, or are not
-                  looking for a church.
+                  Top match:{" "}
+                  <strong className="font-semibold text-ink-soft">{topMatchName}</strong>
                 </p>
                 <div
                   role="group"
@@ -1110,31 +1124,20 @@ export function PostQuizFeedback({
                   the match against; it is counted as its own answer, not as a wrong match. Pressing
                   an answer again clears it.
                 </span>
-                <p className="mt-2 text-3xs text-ink-muted">
-                  Optional. A blank answer is not counted as a miss.
-                </p>
               </fieldset>
             )}
 
             <fieldset>
-              <legend className="meta">Which denomination is closest to your church?</legend>
-              <p className="mt-1 text-2xs leading-relaxed text-ink-muted">
-                {topMatchName ? (
-                  <>
-                    Optional. Pick the nearest denomination, not a congregation; #1 means the top match
-                    was right.
-                  </>
-                ) : (
-                  "This run had no match to judge."
-                )}
-              </p>
+              <legend className="meta">Which is closest to your church?</legend>
+              {!topMatchName && (
+                <p className="mt-1 text-2xs leading-relaxed text-ink-muted">
+                  This run had no match to judge.
+                </p>
+              )}
               <span id={matchHelpId} className="sr-only">
-                One optional answer about the denomination closest to your church, numbered the way
-                the dashboard above numbers it. Typing narrows the list but is never submitted; arrow
-                keys walk it, Enter takes the highlighted denomination, and Escape closes it.
-                &ldquo;None of these are close&rdquo; means none of the listed denominations are —
-                unaffiliated, another faith, or a tradition the database does not hold — which is a
-                gap in the data and not a miss. How close the match felt is the question above.
+                Optional, numbered the way the dashboard above numbers it. Type to narrow the list;
+                arrows move, Enter picks, Escape closes. &ldquo;None of these are close&rdquo; counts
+                as a gap in the data, not a miss.
               </span>
 
               {churches.length === 0 ? (
@@ -1145,6 +1148,7 @@ export function PostQuizFeedback({
                 <div className="mt-3">
                   <PickerBox
                     label="Closest denomination"
+                    hideLabel
                     placeholder="Type a few letters, e.g. bapt"
                     coverageName={CHURCH_COVERAGE}
                     options={churches}
@@ -1160,9 +1164,9 @@ export function PostQuizFeedback({
                   {familySent.name !== null && familySent.rank !== null && (
                     <p className="mt-2 text-3xs leading-relaxed text-ink-muted">
                       Filed under{" "}
-                      <strong className="font-semibold text-ink-soft">{familySent.name}</strong> —{" "}
-                      <span className="num font-mono">#{familySent.rank}</span> of {familyPlaces.length}{" "}
-                      traditions this run.
+                      <strong className="font-semibold text-ink-soft">{familySent.name}</strong>{" "}
+                      &middot; <span className="num font-mono">#{familySent.rank}</span> of{" "}
+                      <span className="num font-mono">{familyPlaces.length}</span>
                     </p>
                   )}
                 </div>
@@ -1171,19 +1175,19 @@ export function PostQuizFeedback({
 
             <div>
               <label htmlFor={noteId} className="meta block">
-                Anything else? (optional)
+                Anything else?
               </label>
               <textarea
                 id={noteId}
                 value={comment}
                 onChange={(event) => setComment(event.target.value)}
-                rows={3}
+                rows={2}
                 maxLength={NOTE_MAX}
                 placeholder="One line is plenty — what felt off, or what felt right."
                 className="mt-1 w-full border border-rule bg-paper px-3 py-2 text-sm text-ink placeholder:text-ink-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-cerulean-600"
               />
               <p className="mt-1 flex flex-wrap justify-between gap-2 text-3xs text-ink-muted">
-                <span>Read by a moderator. Never published, never attached to a name.</span>
+                <span>Read by a moderator. Never published.</span>
                 <span className="num font-mono">
                   {comment.length}/{NOTE_MAX}
                 </span>
@@ -1200,7 +1204,7 @@ export function PostQuizFeedback({
               </button>
               <span className="text-2xs text-ink-muted">
                 {rating === null
-                  ? "A rating is the only thing required."
+                  ? "Only a rating is required."
                   : "No sign-up, no follow-up email."}
               </span>
             </div>

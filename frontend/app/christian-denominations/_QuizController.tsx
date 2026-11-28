@@ -1805,7 +1805,6 @@ export default function QuizController() {
           onDownloadLabels={handleDownloadLabels}
           onDownloadFingerprint={handleDownloadFingerprint}
           onRetake={() => setShowRestartModal(true)}
-          feedbackLink={feedbackEnabled}
         />
 
         {/* Task 0.9: the feedback card sits below the dashboard, outside its

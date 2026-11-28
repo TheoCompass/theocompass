@@ -234,26 +234,6 @@ export default function TheologicalLabelCloud({ userLabels, className = "", embe
 
   const totalLabels = labelMap.size;
 
-  // Calculate tier distribution for summary bar (using all labels, not filtered)
-  const tierCounts = useMemo(() => {
-    const counts = [0, 0, 0, 0, 0];
-    labelMap.forEach(labelObj => {
-      const tol = labelObj.tolerance ?? 2;
-      if (tol >= 0 && tol <= 4) counts[tol]++;
-    });
-    return counts;
-  }, [labelMap]);
-
-  // Check if all beliefs fall into a single tier
-  const dominantTier = useMemo(() => {
-    const maxCount = Math.max(...tierCounts);
-    if (maxCount === totalLabels && totalLabels > 0) {
-      const tierIdx = tierCounts.indexOf(maxCount);
-      return { idx: tierIdx, name: TOLERANCE_TEXT[tierIdx] };
-    }
-    return null;
-  }, [tierCounts, totalLabels]);
-
   // Hook order: the empty-state guard has to sit AFTER every useMemo. Returning
   // early above them made the hook count differ between the first render (no
   // labels yet) and the next one (labels arrived), which React treats as an
@@ -409,167 +389,88 @@ export default function TheologicalLabelCloud({ userLabels, className = "", embe
           </div>
         </div>
 
-        {/* Search & Filter Bar */}
-        <div className="space-y-2 md:space-y-3">
-          <div className="relative">
-            <svg className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-ink-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-              <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-            </svg>
-            <input
-              type="text"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search labels..."
-              className="w-full pl-9 pr-8 py-2 text-sm bg-paper border border-rule rounded-[4px] focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-accent text-ink placeholder:text-ink-muted"
-            />
-            {searchQuery && (
-              <button
-                onClick={() => setSearchQuery("")}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-ink-muted hover:text-ink-soft"
-              >
-                <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
-                </svg>
-              </button>
-            )}
-          </div>
-
-          {/* Category Filter Chips */}
-          {availableCategories.length > 1 && (
-            <div className="flex flex-wrap gap-1.5 items-center">
-              <span className="text-3xs font-bold uppercase tracking-wider text-ink-muted mr-1 shrink-0">Filter:</span>
-              {availableCategories.map(cat => {
-                const isActive = activeCategories.has(cat);
-                const tints = categoryTints(cat);
-                const count = Array.from(labelMap.values())
-                  .filter(l => (l.category || "GEN") === cat).length;
-                // Same border hue as the chips below, so this row doubles as the
-                // key to them: reading "Scripture · 4" in teal is how a reader
-                // learns what a teal border means. Selection is the wash and the
-                // tick, never the accent — accent-cerulean is too close to the
-                // "God & Christ" periwinkle to stand for "this button is on".
-                return (
-                  <button
-                    key={cat}
-                    onClick={() => toggleCategoryFilter(cat)}
-                    aria-pressed={isActive}
-                    className="inline-flex items-center gap-1.5 border-2 px-2 py-0.5 text-2xs font-medium text-ink transition-colors"
-                    style={{
-                      borderColor: tints.hue,
-                      backgroundColor: isActive ? tints.hoverWash : tints.wash,
-                    }}
-                  >
-                    {isActive && (
-                      <svg
-                        aria-hidden="true"
-                        viewBox="0 0 12 12"
-                        className="h-2.5 w-2.5 shrink-0"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth={2}
-                      >
-                        <path strokeLinecap="round" strokeLinejoin="round" d="M2 6.5 4.5 9 10 3" />
-                      </svg>
-                    )}
-                    {QUIZ_CATEGORY_SHORT_LABELS[cat] || cat}
-                    <span className="num opacity-60">{count}</span>
-                  </button>
-                );
-              })}
-              {hasActiveFilters && (
+        {/* Search & Filter Bar -- only worth the space once there are enough
+            labels to scan by eye; a quick run usually lands under a dozen. */}
+        {totalLabels > 12 && (
+          <div className="space-y-2 md:space-y-3">
+            <div className="relative">
+              <svg className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-ink-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+              </svg>
+              <input
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Search labels..."
+                className="w-full pl-9 pr-8 py-2 text-sm bg-paper border border-rule rounded-[4px] focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-accent text-ink placeholder:text-ink-muted"
+              />
+              {searchQuery && (
                 <button
-                  onClick={clearAllFilters}
-                  className="border border-punch-300 px-2.5 py-1 text-2xs font-medium text-punch-ink transition-colors hover:bg-punch-soft"
+                  onClick={() => setSearchQuery("")}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-ink-muted hover:text-ink-soft"
                 >
-                  Clear all
+                  <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+                  </svg>
                 </button>
               )}
             </div>
-          )}
-        </div>
 
-        {/* Legend — explains only what is actually on screen. The tier pill
-            appears in the topic view alone (the importance view names the tier
-            in its card heading), so the pill key only appears there too; the
-            border key names where the topic is written, which is the same split
-            one level down. */}
-        <div className="flex flex-col gap-2 border border-rule bg-paper p-2.5 lg:flex-row lg:items-center lg:gap-6">
-          <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-            <span className="meta shrink-0">Border = topic</span>
-            <span className="text-2xs text-ink-muted">
-              {viewMode === "category" ? "named by the header above" : "named on the chip"} —
-              the hue only makes a topic findable again
-            </span>
-          </div>
-          {viewMode === "category" && (
-            <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-              <span
-                aria-hidden="true"
-                className="shrink-0 rounded-[2px] bg-muted-soft px-1.5 py-0.5 text-3xs font-semibold leading-none text-ink-soft"
-              >
-                {TOLERANCE_TEXT[1]}
-              </span>
-              <span className="text-2xs text-ink-muted">
-                = how essential, <span className="num">1/5</span> core to{" "}
-                <span className="num">5/5</span> optional
-              </span>
-            </div>
-          )}
-          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
-            <span className="meta shrink-0">Ticks = how sure</span>
-            {CERTAINTY_TEXT.map((text, i) => (
-              <span key={text} className="flex items-center gap-1 text-2xs text-ink-muted">
-                <CertaintyMeter value={i} size="sm" />
-                {text}
-              </span>
-            ))}
-          </div>
-        </div>
-      </div>
-
-      {/* TIER SUMMARY BAR (Importance view only) */}
-      {viewMode === "importance" && totalLabels > 0 && (
-        <div className="border border-rule bg-paper-raised p-4 sm:p-6">
-          <div className="mb-3 flex items-center gap-2">
-            <span className="text-3xs font-bold uppercase tracking-wider text-ink-muted">Belief Distribution</span>
-            {dominantTier && (
-              <span className="border border-rule bg-paper px-2 py-0.5 text-3xs font-bold text-ink-soft">
-                All beliefs are {dominantTier.name}
-              </span>
+            {/* Category Filter Chips */}
+            {availableCategories.length > 1 && (
+              <div className="flex flex-wrap gap-1.5 items-center">
+                <span className="text-3xs font-bold uppercase tracking-wider text-ink-muted mr-1 shrink-0">Filter:</span>
+                {availableCategories.map(cat => {
+                  const isActive = activeCategories.has(cat);
+                  const tints = categoryTints(cat);
+                  const count = Array.from(labelMap.values())
+                    .filter(l => (l.category || "GEN") === cat).length;
+                  // Same border hue as the chips below, so this row doubles as the
+                  // key to them: reading "Scripture · 4" in teal is how a reader
+                  // learns what a teal border means. Selection is the wash and the
+                  // tick, never the accent — accent-cerulean is too close to the
+                  // "God & Christ" periwinkle to stand for "this button is on".
+                  return (
+                    <button
+                      key={cat}
+                      onClick={() => toggleCategoryFilter(cat)}
+                      aria-pressed={isActive}
+                      className="inline-flex items-center gap-1.5 border-2 px-2 py-0.5 text-2xs font-medium text-ink transition-colors"
+                      style={{
+                        borderColor: tints.hue,
+                        backgroundColor: isActive ? tints.hoverWash : tints.wash,
+                      }}
+                    >
+                      {isActive && (
+                        <svg
+                          aria-hidden="true"
+                          viewBox="0 0 12 12"
+                          className="h-2.5 w-2.5 shrink-0"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth={2}
+                        >
+                          <path strokeLinecap="round" strokeLinejoin="round" d="M2 6.5 4.5 9 10 3" />
+                        </svg>
+                      )}
+                      {QUIZ_CATEGORY_SHORT_LABELS[cat] || cat}
+                      <span className="num opacity-60">{count}</span>
+                    </button>
+                  );
+                })}
+                {hasActiveFilters && (
+                  <button
+                    onClick={clearAllFilters}
+                    className="border border-punch-300 px-2.5 py-1 text-2xs font-medium text-punch-ink transition-colors hover:bg-punch-soft"
+                  >
+                    Clear all
+                  </button>
+                )}
+              </div>
             )}
           </div>
-          {/* A ranked table, not a five-segment bar. The bar needed a legend to
-              be read at all, and the legend was the only place the tier names
-              appeared; here each name sits on its own row and the bar carries
-              length, which needs no key. Rows run most -> least essential, so
-              the order is the scale. */}
-          <div className="space-y-1.5">
-            {IMPORTANCE_ORDER.map((i) => {
-              const count = tierCounts[i];
-              const pct = totalLabels > 0 ? Math.round((count / totalLabels) * 100) : 0;
-              return (
-                <div key={i} className="flex items-center gap-2">
-                  <span className="num w-7 shrink-0 font-mono text-3xs text-ink-muted">
-                    {i + 1}/5
-                  </span>
-                  <span className="w-24 shrink-0 truncate text-2xs font-semibold text-ink sm:w-32">
-                    {TOLERANCE_TEXT[i]}
-                  </span>
-                  <div className="h-2 min-w-0 flex-1 overflow-hidden bg-muted-soft">
-                    <div className="h-full bg-ink" style={{ width: `${pct}%` }} />
-                  </div>
-                  <span className="num w-6 shrink-0 text-right font-mono text-3xs text-ink-muted">
-                    {count}
-                  </span>
-                  <span className="num hidden w-8 shrink-0 text-right font-mono text-3xs text-ink-muted sm:inline-block">
-                    {pct}%
-                  </span>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      )}
+        )}
+      </div>
 
       {/* ─── LABEL CLOUD ─── */}
       <div key={viewMode} className="animate-fade-in space-y-2 md:space-y-3">

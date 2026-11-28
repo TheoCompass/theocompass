@@ -470,11 +470,6 @@ export default function CompassChart({ userCoords, userTolerance, userCertainty 
                             </div>
                         )}
                     </div>
-                    <p className="mt-1.5 text-xs text-ink-muted">
-                        {viewMode === 'families'
-                            ? 'Hover or tap a cluster to see its theological range.'
-                            : 'Every dot is a tradition. The red marker with the halo is you.'}
-                    </p>
                 </div>
 
                 {!isExport ? (
@@ -619,21 +614,13 @@ export default function CompassChart({ userCoords, userTolerance, userCertainty 
                         </>
                     ) : (
                         <p className="text-2xs leading-relaxed text-ink-muted">
-                            <span className="hidden sm:inline">
-                                Hover a tradition to preview it here; click to pin its details.
-                            </span>
-                            <span className="sm:hidden">Tap a tradition to see its details here.</span>
+                            Tap a tradition to see its details.
                         </p>
                     )}
                 </div>
             )}
 
             <div className="mt-8 border-t border-rule pt-6">
-                {viewMode === 'denominations' && !isExport && (
-                    <p className="mb-3 border border-cerulean-200 bg-cerulean-50 px-3 py-1.5 text-center text-2xs font-medium text-cerulean-800">
-                        Click on the traditions below to isolate them on the chart.
-                    </p>
-                )}
                 
                 <div className="mb-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5">
                     <span className="flex items-center gap-1.5 text-2xs font-semibold text-ink">

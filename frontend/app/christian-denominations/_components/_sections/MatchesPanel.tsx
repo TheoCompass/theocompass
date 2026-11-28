@@ -147,11 +147,7 @@ export function MatchesPanel({
 
       <details className="group">
         <summary className="meta flex cursor-pointer list-none items-center justify-between gap-3 border-t border-rule px-4 py-2.5 hover:bg-muted-soft sm:px-8">
-          <span>
-            {summary.total > 0
-              ? `Aligned on ${summary.aligned} of ${summary.total} axes - open details`
-              : "Open details"}
-          </span>
+          <span>Details</span>
           <ChevronDown
             aria-hidden="true"
             className="h-4 w-4 shrink-0 text-ink-muted transition-transform group-open:rotate-180"
@@ -183,15 +179,6 @@ export function MatchesPanel({
               {isFamily ? "See all 14 axes" : "Compare side by side"}
               <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={1.75} />
             </button>
-            {!isFamily && (
-              <button
-                type="button"
-                onClick={onOpenFingerprint}
-                className="border border-rule-strong px-3 py-2 text-xs font-medium text-ink transition-colors hover:bg-muted-soft"
-              >
-                Open fingerprint
-              </button>
-            )}
             <button
               type="button"
               onClick={onOpenCompass}
@@ -199,15 +186,6 @@ export function MatchesPanel({
             >
               Find it on the compass
             </button>
-            {!isFamily && compareDenomId === selection.key && (
-              <button
-                type="button"
-                onClick={() => onStartCompare(null)}
-                className="px-1 py-2 text-xs text-ink-muted underline decoration-rule-strong underline-offset-4 transition-colors hover:text-ink hover:decoration-ink"
-              >
-                Stop comparing
-              </button>
-            )}
           </div>
 
           {isFamily && selection.closestDenom && (

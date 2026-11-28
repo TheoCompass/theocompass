@@ -1,8 +1,6 @@
 "use client";
 
-import Link from "next/link";
 import {
-  ArrowRight,
   BarChart3,
   Download,
   ExternalLink,
@@ -40,7 +38,6 @@ export function SharePanel({
       key: "summary",
       title: "Match summary",
       what: "Your #1 tradition, the runners-up and the compass in one square image.",
-      use: "Best for posting on social",
       icon: ImageIcon,
       busy: isExporting,
       onDownload: onDownloadImage,
@@ -51,7 +48,6 @@ export function SharePanel({
       key: "fingerprint",
       title: "Fingerprint",
       what: "All 14 axes, your position on each one, printed as a single chart.",
-      use: "Best for comparing with a friend",
       icon: BarChart3,
       busy: isExportingFingerprint,
       onDownload: onDownloadFingerprint,
@@ -62,7 +58,6 @@ export function SharePanel({
       key: "labels",
       title: "Belief labels",
       what: "Every theological label your answers produced, grouped and weighted.",
-      use: "Best for keeping for yourself",
       icon: Tags,
       busy: isExportingLabels,
       onDownload: onDownloadLabels,
@@ -109,7 +104,6 @@ export function SharePanel({
                 <p className="mt-0.5 line-clamp-2 text-2xs leading-snug text-ink-soft md:mt-1.5 md:line-clamp-none md:flex-1 md:text-xs md:leading-relaxed">
                   {artefact.what}
                 </p>
-                <p className="meta mt-1 hidden md:block">{artefact.use}</p>
 
                 <button
                   type="button"
@@ -145,38 +139,6 @@ export function SharePanel({
           <RefreshCw aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={1.75} />
           Retake the quiz
         </button>
-      </div>
-
-      <div className="mt-8 grid grid-cols-1 gap-4 border-t border-rule pt-6 md:grid-cols-2">
-        <div>
-          <h3 className="meta">Coming next</h3>
-          <p className="mt-1.5 text-sm text-ink-soft">
-            A historical and creedal timeline, plus a creedal alignment score.
-          </p>
-          <Link
-            href="/roadmap"
-            className="mt-2 inline-flex items-center gap-1.5 text-sm font-medium text-cerulean-800 underline decoration-cerulean-300 underline-offset-4 transition-colors hover:decoration-cerulean-600"
-          >
-            See what’s planned
-            <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={1.75} />
-          </Link>
-        </div>
-        <div>
-          <h3 className="meta">Support the project</h3>
-          <p className="mt-1.5 text-sm text-ink-soft">
-            Help expand the database to 230+ denominations and build the full v2.0
-            experience.
-          </p>
-          <a
-            href="https://ko-fi.com/oroq"
-            target="_blank"
-            rel="noreferrer"
-            className="mt-2 inline-flex items-center gap-1.5 text-sm font-medium text-cerulean-800 underline decoration-cerulean-300 underline-offset-4 transition-colors hover:decoration-cerulean-600"
-          >
-            Support on Ko-Fi
-            <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={1.75} />
-          </a>
-        </div>
       </div>
     </div>
   );

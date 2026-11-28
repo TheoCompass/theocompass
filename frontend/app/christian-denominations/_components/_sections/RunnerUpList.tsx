@@ -2,7 +2,7 @@
 
 import { ChevronDown, GitCompareArrows } from "lucide-react";
 import { getTierStyle } from "../../_helpers";
-import { MatchMeter, TierLegendLine } from "../_MatchMeter";
+import { MatchMeter } from "../_MatchMeter";
 import { MetaRow } from "../_MetaRow";
 import { RunnerUpItem } from "./_panelTypes";
 
@@ -49,7 +49,6 @@ export function RunnerUpList({
         </h2>
         <span className="meta num">{total} ranked</span>
       </div>
-      <TierLegendLine className="mt-2.5" />
 
       <ul className="mt-3 border-y border-rule">
         {items.map((item, index) => {
@@ -169,7 +168,7 @@ export function RunnerUpList({
                           className="h-3.5 w-3.5"
                           strokeWidth={1.75}
                         />
-                        {isCompared ? "Stop comparing" : "Compare with my fingerprint"}
+                        {isCompared ? "Stop comparing" : "Compare"}
                       </button>
                     )}
                   </div>
