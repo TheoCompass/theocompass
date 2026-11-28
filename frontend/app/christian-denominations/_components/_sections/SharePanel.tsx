@@ -8,6 +8,7 @@ import {
   RefreshCw,
   Tags,
 } from "lucide-react";
+import { Button, ButtonLink } from "../../../_components/_Button";
 
 /**
  * Share — three visual artefacts, each with its own download.
@@ -69,8 +70,8 @@ export function SharePanel({
   return (
     <div className="animate-fade-in">
       <div className="border-b border-rule pb-2">
-        <h2 className="font-display text-xl text-ink">Keep and share your results</h2>
-        <p className="mt-0.5 text-sm text-ink-soft">
+        <h2 className="font-display text-heading text-ink">Keep and share your results</h2>
+        <p className="mt-0.5 text-body text-ink-soft">
           Three separate images. Pick the one you need — nothing is uploaded.
         </p>
       </div>
@@ -82,12 +83,12 @@ export function SharePanel({
           return (
             <div
               key={artefact.key}
-              className="flex items-center gap-3 border border-rule bg-paper-raised p-2.5 md:flex-col md:items-stretch md:gap-0 md:overflow-hidden md:p-0"
+              className="flex items-center gap-3 overflow-hidden rounded-card border border-rule bg-paper-raised p-2.5 md:flex-col md:items-stretch md:gap-0 md:p-0"
             >
               {/* Preview: a strip on desktop, a thumbnail on a phone. Three
                   full cards stacked meant only one download was ever visible. */}
               <div
-                className={`relative grid h-12 w-12 shrink-0 place-items-center border border-rule md:h-20 md:w-full md:border-0 md:border-b ${artefact.tint}`}
+                className={`relative grid h-12 w-12 shrink-0 place-items-center overflow-hidden rounded-card border border-rule md:h-20 md:w-full md:rounded-none md:border-0 md:border-b ${artefact.tint}`}
               >
                 <Icon
                   aria-hidden="true"
@@ -98,23 +99,23 @@ export function SharePanel({
               </div>
 
               <div className="min-w-0 flex-1 md:flex md:flex-col md:p-3.5">
-                <h3 className="font-display text-sm text-ink md:text-base">
+                <h3 className="text-control font-semibold text-ink">
                   {artefact.title}
                 </h3>
-                <p className="mt-0.5 line-clamp-2 text-2xs leading-snug text-ink-soft md:mt-1.5 md:line-clamp-none md:flex-1 md:text-xs md:leading-relaxed">
+                <p className="mt-0.5 line-clamp-2 text-meta leading-snug text-ink-soft md:mt-1.5 md:line-clamp-none md:flex-1 md:text-control md:leading-relaxed">
                   {artefact.what}
                 </p>
 
-                <button
-                  type="button"
+                <Button
+                  size="sm"
+                  icon={Download}
+                  loading={artefact.busy}
                   onClick={artefact.onDownload}
-                  disabled={artefact.busy}
                   aria-live="polite"
-                  className="mt-1.5 inline-flex shrink-0 items-center justify-center gap-1 bg-cerulean-900 px-2 py-1.5 text-2xs font-semibold text-white transition-colors hover:bg-cerulean-800 disabled:cursor-not-allowed disabled:opacity-60 md:mt-3 md:w-full md:px-3 md:py-2 md:text-xs"
+                  className="mt-1.5 w-full md:mt-3"
                 >
-                  <Download aria-hidden="true" className="h-3 w-3 md:h-3.5 md:w-3.5" strokeWidth={2} />
                   {artefact.busy ? "Generating" : "Download PNG"}
-                </button>
+                </Button>
               </div>
             </div>
           );
@@ -122,23 +123,19 @@ export function SharePanel({
       </div>
 
       <div className="mt-6 flex flex-wrap items-center gap-2">
-        <a
+        <ButtonLink
+          variant="secondary"
           href="https://www.reddit.com/r/TheoCompass/submit/?type=IMAGE"
           target="_blank"
           rel="noreferrer"
-          className="inline-flex items-center gap-1.5 border border-rule-strong px-3.5 py-2 text-sm font-medium text-ink transition-colors hover:border-cerulean-600 hover:text-cerulean-800"
+          icon={ExternalLink}
+          iconPosition="end"
         >
           Post on r/TheoCompass
-          <ExternalLink aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={1.75} />
-        </a>
-        <button
-          type="button"
-          onClick={onRetake}
-          className="inline-flex items-center gap-1.5 border border-rule-strong px-3.5 py-2 text-sm font-medium text-ink transition-colors hover:border-cerulean-600 hover:text-cerulean-800"
-        >
-          <RefreshCw aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={1.75} />
+        </ButtonLink>
+        <Button variant="secondary" icon={RefreshCw} onClick={onRetake}>
           Retake the quiz
-        </button>
+        </Button>
       </div>
     </div>
   );

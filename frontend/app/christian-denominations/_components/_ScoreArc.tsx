@@ -140,7 +140,7 @@ export function ScoreArc({
 
       <div className="absolute inset-0 flex flex-col items-center justify-center">
         <span
-          className="num font-mono leading-none text-ink"
+          className="num leading-none text-ink"
           style={{ fontSize: Math.round(size * 0.21) }}
           aria-hidden="true"
         >

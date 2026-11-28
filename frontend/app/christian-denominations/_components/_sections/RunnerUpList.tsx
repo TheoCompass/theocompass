@@ -1,6 +1,7 @@
 "use client";
 
 import { ChevronDown, GitCompareArrows } from "lucide-react";
+import { Button } from "../../../_components/_Button";
 import { getTierStyle } from "../../_helpers";
 import { MatchMeter } from "../_MatchMeter";
 import { MetaRow } from "../_MetaRow";
@@ -50,7 +51,7 @@ export function RunnerUpList({
         <span className="meta num">{total} ranked</span>
       </div>
 
-      <ul className="mt-3 border-y border-rule">
+      <ul className="mt-3 overflow-hidden rounded-card border-y border-rule">
         {items.map((item, index) => {
           const tier = getTierStyle(item.score);
           const isOpen = expandedKey === item.key;
@@ -94,7 +95,7 @@ export function RunnerUpList({
 
                   <span className="min-w-0 flex-1">
                     <span
-                      className={`block truncate text-mini leading-tight ${
+                      className={`block truncate text-control leading-tight ${
                         isFrontRunner
                           ? "font-semibold text-ink"
                           : "font-medium text-ink-soft"
@@ -108,7 +109,7 @@ export function RunnerUpList({
                     </span>
                   </span>
 
-                  <span className="num shrink-0 font-mono text-mini font-semibold text-ink">
+                  <span className="num shrink-0 text-control font-semibold text-ink">
                     {item.score}
                     <span className="text-ink-muted">%</span>
                   </span>
@@ -140,7 +141,7 @@ export function RunnerUpList({
                   id={bodyId}
                   className="border-t border-rule px-3 pb-5 pt-4 sm:pl-16"
                 >
-                  <p className="max-w-[65ch] text-sm leading-relaxed text-ink-soft">
+                  <p className="max-w-[65ch] text-body leading-relaxed text-ink-soft">
                     {item.description || "No description available for this tradition."}
                   </p>
 
@@ -155,21 +156,17 @@ export function RunnerUpList({
 
                   <div className="mt-3 flex flex-wrap items-center gap-2">
                     {item.dimCoords && (
-                      <button
-                        type="button"
+                      <Button
+                        variant="secondary"
+                        size="sm"
+                        icon={GitCompareArrows}
                         onClick={() => {
                           onCompare(isCompared ? null : item.key);
                           onOpenFingerprint();
                         }}
-                        className="inline-flex items-center gap-1.5 border border-rule-strong px-3 py-1.5 text-xs font-medium text-ink transition-colors hover:bg-paper"
                       >
-                        <GitCompareArrows
-                          aria-hidden="true"
-                          className="h-3.5 w-3.5"
-                          strokeWidth={1.75}
-                        />
                         {isCompared ? "Stop comparing" : "Compare"}
-                      </button>
+                      </Button>
                     )}
                   </div>
                 </div>
@@ -183,7 +180,7 @@ export function RunnerUpList({
         <button
           type="button"
           onClick={onShowAll}
-          className="mt-3 text-xs font-medium text-accent underline decoration-accent/30 underline-offset-4 transition-colors hover:decoration-accent"
+          className="mt-3 text-control font-medium text-accent underline decoration-accent/30 underline-offset-4 transition-colors hover:decoration-accent"
         >
           Show all {total} {listLabel}
         </button>
@@ -192,7 +189,7 @@ export function RunnerUpList({
         <button
           type="button"
           onClick={onShowAll}
-          className="mt-3 text-xs font-medium text-accent underline decoration-accent/30 underline-offset-4 transition-colors hover:decoration-accent"
+          className="mt-3 text-control font-medium text-accent underline decoration-accent/30 underline-offset-4 transition-colors hover:decoration-accent"
         >
           Show fewer
         </button>

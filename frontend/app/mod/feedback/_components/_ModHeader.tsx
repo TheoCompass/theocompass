@@ -25,7 +25,7 @@ export function ModHeader({ unlocked, onLock }: { unlocked: boolean; onLock?: ()
             className="h-7 w-7 object-contain"
             priority
           />
-          <span className="font-serif text-base font-bold tracking-tight text-ink md:text-lg">
+          <span className="text-base font-semibold tracking-tight text-ink md:text-lg">
             TheoCompass
           </span>
           <span className="meta hidden sm:inline">Moderator</span>
@@ -36,7 +36,7 @@ export function ModHeader({ unlocked, onLock }: { unlocked: boolean; onLock?: ()
             <button
               type="button"
               onClick={onLock}
-              className="flex items-center gap-1.5 border border-rule-strong px-2.5 py-1.5 text-2xs font-medium text-ink-soft transition-colors hover:bg-muted-soft hover:text-ink"
+              className="flex items-center gap-1.5 rounded-card border border-rule-strong px-2.5 py-1.5 text-2xs font-medium text-ink-soft transition-colors hover:bg-muted-soft hover:text-ink"
             >
               <Lock aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={1.75} />
               Lock
@@ -45,7 +45,7 @@ export function ModHeader({ unlocked, onLock }: { unlocked: boolean; onLock?: ()
 
           <Link
             href="/roadmap"
-            className="flex items-center gap-1.5 border border-rule-strong px-2.5 py-1.5 text-2xs font-medium text-ink-soft transition-colors hover:bg-muted-soft hover:text-ink"
+            className="flex items-center gap-1.5 rounded-card border border-rule-strong px-2.5 py-1.5 text-2xs font-medium text-ink-soft transition-colors hover:bg-muted-soft hover:text-ink"
           >
             <Map aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={1.75} />
             <span className="hidden sm:inline">Roadmap</span>
@@ -54,7 +54,7 @@ export function ModHeader({ unlocked, onLock }: { unlocked: boolean; onLock?: ()
 
           <Link
             href="/"
-            className="flex items-center gap-1.5 border border-rule-strong px-2.5 py-1.5 text-2xs font-medium text-ink-soft transition-colors hover:bg-muted-soft hover:text-ink"
+            className="flex items-center gap-1.5 rounded-card border border-rule-strong px-2.5 py-1.5 text-2xs font-medium text-ink-soft transition-colors hover:bg-muted-soft hover:text-ink"
           >
             <ArrowLeft aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={1.75} />
             <span className="hidden sm:inline">Main page</span>

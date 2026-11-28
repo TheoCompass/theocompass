@@ -48,7 +48,7 @@ function AxisRow({ axis, score }: { axis: string; score: number | undefined }) {
       <div className="flex items-baseline justify-between gap-2">
         <span className="min-w-0">
           <span
-            className={`block text-3xs uppercase leading-tight tracking-wide ${
+            className={`block text-micro uppercase leading-tight tracking-wide ${
               isLeft ? "font-semibold text-ink" : "text-ink-muted"
             }`}
           >
@@ -57,24 +57,24 @@ function AxisRow({ axis, score }: { axis: string; score: number | undefined }) {
           {/* The gloss travels into the PNG too: a saved image with no hover
               and no click needs to say what "Orthodox" means on this rail. */}
           {labels.hints && (
-            <span className="block text-3xs leading-tight text-ink-muted">
+            <span className="block text-micro leading-tight text-ink-muted">
               {labels.hints.left}
             </span>
           )}
         </span>
-        <span className="num shrink-0 font-mono text-2xs font-semibold text-ink">
+        <span className="num shrink-0 text-meta font-semibold text-ink">
           {formatSigned(signed)}
         </span>
         <span className="min-w-0 text-right">
           <span
-            className={`block text-3xs uppercase leading-tight tracking-wide ${
+            className={`block text-micro uppercase leading-tight tracking-wide ${
               isRight ? "font-semibold text-ink" : "text-ink-muted"
             }`}
           >
             {labels.right}
           </span>
           {labels.hints && (
-            <span className="block text-3xs leading-tight text-ink-muted">
+            <span className="block text-micro leading-tight text-ink-muted">
               {labels.hints.right}
             </span>
           )}
@@ -129,18 +129,18 @@ export default function ExportFingerprintCard({
       {/* ─── INTRO ─── */}
       <div className="chart-grid border-b border-rule bg-paper-raised px-10 py-6 text-center">
         <p className="meta">Your 14-axis theological fingerprint</p>
-        <p className="mx-auto mt-2 max-w-xl text-sm leading-relaxed text-ink-soft">
+        <p className="mx-auto mt-2 max-w-xl text-body leading-relaxed text-ink-soft">
           Your position on each dimension, with a plain-language gloss under every pole.
           The bar shows how far you sit from the midpoint; the dot is where you landed.
         </p>
         {/* A saved image cannot be explained by a hover, and an axis called
             "Orthodox" reads as a verdict unless it is denied once, plainly. */}
-        <p className="mx-auto mt-1 max-w-xl text-2xs leading-relaxed text-ink-muted">
+        <p className="mx-auto mt-1 max-w-xl text-meta leading-relaxed text-ink-muted">
           Every rail is a spectrum, not a grade: neither end is the more faithful one.
         </p>
         {/* A saved file cannot be explained by hovering, so the scale is stated
             once: the sign names the end you lean to, the magnitude how far. */}
-        <p className="num mx-auto mt-1 font-mono text-2xs text-ink-muted">
+        <p className="num mx-auto mt-1 text-meta text-ink-muted">
           -100 left pole &middot; 0 neutral &middot; +100 right pole
         </p>
 
@@ -154,7 +154,7 @@ export default function ExportFingerprintCard({
                 className="inline-block h-2.5 w-2.5 shrink-0 rounded-full border border-rule-strong"
                 style={{ backgroundColor: CONVICTION_RAMP[index] }}
               />
-              <span className="text-2xs text-ink-soft">{CONVICTION_LEVELS[index]}</span>
+              <span className="text-meta text-ink-soft">{CONVICTION_LEVELS[index]}</span>
             </span>
           ))}
         </div>
@@ -168,7 +168,7 @@ export default function ExportFingerprintCard({
           {Object.entries(FINGERPRINT_CATEGORIES).map(([catKey, catData]) => (
             <section key={catKey} className="card">
               <div className="px-3.5 py-2">
-                <p className="text-sm font-medium text-ink">{catData.label}</p>
+                <p className="text-control font-medium text-ink">{catData.label}</p>
                 <p className="meta">{catData.desc}</p>
               </div>
               <div className="border-t border-rule px-3 pb-1 pt-0.5">

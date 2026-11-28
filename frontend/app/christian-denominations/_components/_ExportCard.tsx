@@ -50,11 +50,11 @@ function RankRow({ rank, name, pct }: { rank: number; name: string; pct: number 
   const tier = getTierStyle(pct);
   return (
     <div className="flex items-center gap-3">
-      <span className="num flex h-6 w-6 shrink-0 items-center justify-center rounded-card bg-ink font-mono text-3xs font-bold text-paper">
+      <span className="num flex h-6 w-6 shrink-0 items-center justify-center rounded-card bg-ink text-micro font-semibold text-paper">
         {rank}
       </span>
       <div className="min-w-0 flex-1">
-        <p className="truncate text-xs font-semibold text-ink">{name}</p>
+        <p className="truncate text-control font-semibold text-ink">{name}</p>
         <div className="mt-1 h-1.5 w-full bg-muted-soft">
           <div
             className="h-full"
@@ -62,7 +62,7 @@ function RankRow({ rank, name, pct }: { rank: number; name: string; pct: number 
           />
         </div>
       </div>
-      <span className="num w-9 shrink-0 text-right font-mono text-xs text-ink-soft">{pct}%</span>
+      <span className="num w-9 shrink-0 text-right text-control text-ink-soft">{pct}%</span>
     </div>
   );
 }
@@ -115,16 +115,16 @@ const ExportCard = forwardRef<HTMLDivElement, ExportCardProps>(function ExportCa
         <p className="meta">
           {displayFamilies ? "Closest theological family" : "Closest theological alignment"}
         </p>
-        <h1 className="mt-2 font-display text-4xl leading-tight text-ink">{topName}</h1>
+        <h1 className="mt-2 font-display text-heading leading-tight text-ink">{topName}</h1>
 
-        <div className="mt-4 inline-flex items-baseline gap-2 border border-rule px-4 py-1.5">
-          <span className="num font-mono text-2xl font-bold leading-none text-ink">{topScore}%</span>
+        <div className="mt-4 inline-flex items-baseline gap-2 rounded-card border border-rule px-4 py-1.5">
+          <span className="num text-heading leading-none text-ink">{topScore}%</span>
           <span className="meta">match</span>
         </div>
 
         <p className="mt-3">
           <span
-            className="inline-block rounded-card border px-2 py-0.5 text-2xs font-semibold uppercase tracking-[0.14em]"
+            className="inline-block rounded-card border px-2 py-0.5 text-meta font-semibold uppercase tracking-[0.14em]"
             style={{ color: trophyTier.hex, borderColor: `${trophyTier.hex}55` }}
           >
             {trophyTier.badge}
@@ -162,9 +162,9 @@ const ExportCard = forwardRef<HTMLDivElement, ExportCardProps>(function ExportCa
                   />
                 ))
               ) : (
-                <div className="flex min-h-[132px] flex-col items-center justify-center border border-dashed border-rule-strong px-4 text-center">
+                <div className="flex min-h-[132px] flex-col items-center justify-center rounded-card border border-dashed border-rule-strong px-4 text-center">
                   <Lock aria-hidden="true" className="h-4 w-4 text-ink-muted" strokeWidth={1.5} />
-                  <p className="mt-2 text-xs leading-relaxed text-ink-soft">
+                  <p className="mt-2 text-control leading-relaxed text-ink-soft">
                     Standard or Deep Dive mode unlocks specific tradition matches.
                   </p>
                 </div>

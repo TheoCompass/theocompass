@@ -27,7 +27,7 @@ export function RoadmapActions({
     <>
       {unlocked ? (
         <>
-          <span className="meta hidden items-center gap-1.5 border border-punch-500/40 bg-punch-50 px-2 py-1 font-bold text-punch-ink sm:inline-flex">
+          <span className="meta hidden items-center gap-1.5 rounded-card border border-punch-500/40 bg-punch-50 px-2 py-1 font-semibold text-punch-ink sm:inline-flex">
             <span className="h-1 w-1 rounded-full bg-punch-500" aria-hidden="true" />
             Editing
           </span>

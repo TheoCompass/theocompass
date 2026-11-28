@@ -450,20 +450,20 @@ export default function CompassChart({ userCoords, userTolerance, userCertainty 
             <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-4 border-b border-rule pb-6">
                 <div>
                     <div className="flex items-center gap-4 mb-2">
-                        <h3 className="font-display text-lg text-ink">Theological compass</h3>
+                        <h3 className="font-display text-heading text-ink">Theological compass</h3>
                         {!isExport && (
-                            <div className="flex border border-rule-strong">
+                            <div className="flex overflow-hidden rounded-card border border-rule-strong">
                                 <button 
                                     onClick={() => setViewMode('families')}
                                     aria-pressed={viewMode === 'families'}
-                                    className={`px-2.5 py-1 text-2xs font-medium transition-colors ${viewMode === 'families' ? 'bg-cerulean-900 text-white' : 'text-ink-muted hover:bg-cerulean-50 hover:text-ink'}`}
+                                    className={`px-2.5 py-1 text-control font-medium transition-colors ${viewMode === 'families' ? 'bg-cerulean-900 text-white' : 'text-ink-muted hover:bg-cerulean-50 hover:text-ink'}`}
                                 >
                                     Families
                                 </button>
                                 <button 
                                     onClick={() => setViewMode('denominations')}
                                     aria-pressed={viewMode === 'denominations'}
-                                    className={`px-2.5 py-1 text-2xs font-medium transition-colors ${viewMode === 'denominations' ? 'bg-cerulean-900 text-white' : 'text-ink-muted hover:bg-cerulean-50 hover:text-ink'}`}
+                                    className={`px-2.5 py-1 text-control font-medium transition-colors ${viewMode === 'denominations' ? 'bg-cerulean-900 text-white' : 'text-ink-muted hover:bg-cerulean-50 hover:text-ink'}`}
                                 >
                                     Traditions
                                 </button>
@@ -476,13 +476,13 @@ export default function CompassChart({ userCoords, userTolerance, userCertainty 
                     <div className="flex w-full flex-col gap-2 md:w-auto">
                         <label className="flex items-center gap-2">
                             <span className="meta w-12 shrink-0">Y-axis</span>
-                            <select className="w-full border border-rule-strong bg-paper-raised px-2 py-1.5 text-xs text-ink md:w-64" value={yAxis} onChange={(e) => setYAxis(e.target.value)}>
+                            <select className="w-full rounded-card border border-rule-strong bg-paper-raised px-2 py-1.5 text-control text-ink md:w-64" value={yAxis} onChange={(e) => setYAxis(e.target.value)}>
                                 {AXIS_OPTIONS.map(opt => <option key={opt.key} value={opt.key}>{opt.label}</option>)}
                             </select>
                         </label>
                         <label className="flex items-center gap-2">
                             <span className="meta w-12 shrink-0">X-axis</span>
-                            <select className="w-full border border-rule-strong bg-paper-raised px-2 py-1.5 text-xs text-ink md:w-64" value={xAxis} onChange={(e) => setXAxis(e.target.value)}>
+                            <select className="w-full rounded-card border border-rule-strong bg-paper-raised px-2 py-1.5 text-control text-ink md:w-64" value={xAxis} onChange={(e) => setXAxis(e.target.value)}>
                                 {AXIS_OPTIONS.map(opt => <option key={opt.key} value={opt.key}>{opt.label}</option>)}
                             </select>
                         </label>
@@ -491,13 +491,13 @@ export default function CompassChart({ userCoords, userTolerance, userCertainty 
                     <div className="flex w-full flex-col gap-2 md:w-auto">
                         <div className="flex items-center justify-between gap-3">
                             <span className="meta w-14 shrink-0">Y-axis</span>
-                            <span className="max-w-[280px] truncate border border-rule bg-paper-raised px-3 py-2 text-mini font-semibold text-ink">
+                            <span className="max-w-[280px] truncate rounded-card border border-rule bg-paper-raised px-3 py-2 text-control font-semibold text-ink">
                                 {yObj?.label || 'Loading...'}
                             </span>
                         </div>
                         <div className="flex items-center justify-between gap-3">
                             <span className="meta w-14 shrink-0">X-axis</span>
-                            <span className="max-w-[280px] truncate border border-rule bg-paper-raised px-3 py-2 text-mini font-semibold text-ink">
+                            <span className="max-w-[280px] truncate rounded-card border border-rule bg-paper-raised px-3 py-2 text-control font-semibold text-ink">
                                 {xObj?.label || 'Loading...'}
                             </span>
                         </div>
@@ -506,8 +506,8 @@ export default function CompassChart({ userCoords, userTolerance, userCertainty 
             </div>
 
             <div className={isExport
-                ? 'chart-grid relative w-full border border-rule bg-paper'
-                : 'chart-grid relative mx-auto h-[18rem] w-full max-w-[54rem] border border-rule bg-paper sm:h-[22rem] md:h-[26rem]'}>
+                ? 'chart-grid relative w-full overflow-hidden rounded-card border border-rule bg-paper'
+                : 'chart-grid relative mx-auto h-[18rem] w-full max-w-[54rem] overflow-hidden rounded-t-card border border-rule bg-paper sm:h-[22rem] md:h-[26rem]'}>
                 {/* Adaptive, not square. A fixed square wasted the width of a wide
                     panel and forced a tall, thin window on a phone; the height
                     now steps with the breakpoint. The detail card below is given
@@ -552,10 +552,10 @@ export default function CompassChart({ userCoords, userTolerance, userCertainty 
                     </ScatterChart>
                 </ResponsiveContainer>
 
-                <div className="absolute bottom-0.5 sm:bottom-1 left-1 sm:left-2 text-4xs sm:text-3xs font-bold uppercase tracking-wide text-ink-muted bg-paper-raised/70 px-0.5 sm:px-1 pointer-events-none">{xObj?.minLabel}</div>
-                <div className="absolute bottom-0.5 sm:bottom-1 right-1 sm:right-2 text-4xs sm:text-3xs font-bold uppercase tracking-wide text-ink-muted bg-paper-raised/70 px-0.5 sm:px-1 pointer-events-none">{xObj?.maxLabel}</div>
-                <div className="absolute left-2 top-1/4 -translate-x-1/2 -translate-y-1/2 -rotate-90 whitespace-nowrap text-4xs sm:text-3xs font-bold text-ink-muted uppercase tracking-wide bg-paper-raised/70 px-0.5 sm:px-1 pointer-events-none">{yObj?.maxLabel}</div>
-                <div className="absolute left-2 top-3/4 -translate-x-1/2 -translate-y-1/2 -rotate-90 whitespace-nowrap text-4xs sm:text-3xs font-bold text-ink-muted uppercase tracking-wide bg-paper-raised/70 px-0.5 sm:px-1 pointer-events-none">{yObj?.minLabel}</div>
+                <div className="absolute bottom-0.5 sm:bottom-1 left-1 sm:left-2 text-micro font-semibold uppercase tracking-wide text-ink-muted bg-paper-raised/70 px-0.5 sm:px-1 pointer-events-none">{xObj?.minLabel}</div>
+                <div className="absolute bottom-0.5 sm:bottom-1 right-1 sm:right-2 text-micro font-semibold uppercase tracking-wide text-ink-muted bg-paper-raised/70 px-0.5 sm:px-1 pointer-events-none">{xObj?.maxLabel}</div>
+                <div className="absolute left-2 top-1/4 -translate-x-1/2 -translate-y-1/2 -rotate-90 whitespace-nowrap text-micro font-semibold text-ink-muted uppercase tracking-wide bg-paper-raised/70 px-0.5 sm:px-1 pointer-events-none">{yObj?.maxLabel}</div>
+                <div className="absolute left-2 top-3/4 -translate-x-1/2 -translate-y-1/2 -rotate-90 whitespace-nowrap text-micro font-semibold text-ink-muted uppercase tracking-wide bg-paper-raised/70 px-0.5 sm:px-1 pointer-events-none">{yObj?.minLabel}</div>
             </div>
 
             {/* One card, every screen size, and always exactly as wide as the
@@ -566,15 +566,15 @@ export default function CompassChart({ userCoords, userTolerance, userCertainty 
             {!isExport && (
                 <div
                     key={activeNode?.name ?? 'empty'}
-                    className="mx-auto min-h-[5.5rem] w-full max-w-[54rem] animate-fade-in border-x border-b border-rule bg-paper-raised p-3 sm:min-h-[7rem] sm:p-3.5"
+                    className="mx-auto min-h-[5.5rem] w-full max-w-[54rem] animate-fade-in rounded-b-card border-x border-b border-rule bg-paper-raised p-3 sm:min-h-[7rem] sm:p-3.5"
                 >
                     {activeNode ? (
                         <>
                             <div className="flex items-start justify-between gap-2">
-                                <p className="min-w-0 break-words text-mini font-semibold leading-tight text-ink">
+                                <p className="min-w-0 break-words text-control font-semibold leading-tight text-ink">
                                     {activeNode.name}
                                     {lockedNode && (
-                                        <span className="ml-1.5 align-middle text-3xs font-medium uppercase tracking-wide text-ink-muted">
+                                        <span className="ml-1.5 align-middle text-micro font-medium uppercase tracking-wide text-ink-muted">
                                             pinned
                                         </span>
                                     )}
@@ -584,13 +584,13 @@ export default function CompassChart({ userCoords, userTolerance, userCertainty 
                                         type="button"
                                         onClick={() => setLockedNode(null)}
                                         aria-label="Close details"
-                                        className="shrink-0 border border-rule px-2 py-1 text-2xs text-ink-muted"
+                                        className="shrink-0 rounded-card border border-rule px-2 py-1 text-control text-ink-muted"
                                     >
                                         Close
                                     </button>
                                 )}
                             </div>
-                            <p className="mt-0.5 text-2xs text-ink-muted">
+                            <p className="mt-0.5 text-meta text-ink-muted">
                                 {activeNode.isUser
                                     ? 'Your calculated position'
                                     : activeNode.isFamily
@@ -598,11 +598,11 @@ export default function CompassChart({ userCoords, userTolerance, userCertainty 
                                     : `${activeNode.family} family`}
                             </p>
                             {(activeNode.isFamily ? familyMetaMap[activeNode.name]?.desc : activeNode.description) && (
-                                <p className="mt-1.5 break-words text-2xs leading-relaxed text-ink-soft sm:text-mini">
+                                <p className="mt-1.5 break-words text-meta leading-relaxed text-ink-soft sm:text-control">
                                     {activeNode.isFamily ? familyMetaMap[activeNode.name]?.desc : activeNode.description}
                                 </p>
                             )}
-                            <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-rule pt-2 font-mono text-2xs text-ink-muted">
+                            <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-rule pt-2 text-meta text-ink-muted">
                                 <span>{Number(activeNode[xAxis] ?? 0).toFixed(0)} / {Number(activeNode[yAxis] ?? 0).toFixed(0)}</span>
                                 {(activeNode.isFamily ? familyMetaMap[activeNode.name]?.region : activeNode.origin) && (
                                     <span>{activeNode.isFamily ? familyMetaMap[activeNode.name]?.region : activeNode.origin}</span>
@@ -613,7 +613,7 @@ export default function CompassChart({ userCoords, userTolerance, userCertainty 
                             </div>
                         </>
                     ) : (
-                        <p className="text-2xs leading-relaxed text-ink-muted">
+                        <p className="text-meta leading-relaxed text-ink-muted">
                             Tap a tradition to see its details.
                         </p>
                     )}
@@ -623,8 +623,8 @@ export default function CompassChart({ userCoords, userTolerance, userCertainty 
             <div className="mt-8 border-t border-rule pt-6">
                 
                 <div className="mb-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5">
-                    <span className="flex items-center gap-1.5 text-2xs font-semibold text-ink">
-                        <span aria-hidden="true" className="h-2.5 w-2.5 border-2 border-ink bg-punch" />
+                    <span className="flex items-center gap-1.5 text-meta font-semibold text-ink">
+                        <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full border-2 border-ink bg-punch" />
                         You
                     </span>
                 </div>
@@ -634,7 +634,7 @@ export default function CompassChart({ userCoords, userTolerance, userCertainty 
                         {FAMILY_GROUPS.map((group) => {
                             const groupColor = GROUP_COLORS[group.category] || '#556a7e';
                             return (
-                                <span key={group.category} className="flex items-center gap-1.5 text-xs font-medium text-ink-soft whitespace-nowrap">
+                                <span key={group.category} className="flex items-center gap-1.5 text-meta font-medium text-ink-soft whitespace-nowrap">
                                     <div className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: groupColor }}></div>
                                     {group.category}
                                 </span>
@@ -650,14 +650,14 @@ export default function CompassChart({ userCoords, userTolerance, userCertainty 
                             const allFamiliesSelected = selectedFamilies.length === 0 || group.families.some(f => selectedFamilies.includes(f));
                             
                             return (
-                                <div key={groupKey} className="border border-rule overflow-hidden bg-paper-raised">
+                                <div key={groupKey} className="overflow-hidden rounded-card border border-rule bg-paper-raised">
                                     <button
                                         onClick={() => {
                                             if (!isExport) {
                                                 setExpandedGroups(prev => prev.includes(groupKey) ? prev.filter(g => g !== groupKey) : [...prev, groupKey]);
                                             }
                                         }}
-                                        className={`flex w-full cursor-pointer items-center justify-between px-2.5 py-1.5 text-xs font-semibold transition-colors ${allFamiliesSelected ? 'text-ink hover:bg-muted-soft' : 'text-ink-muted'} `}
+                                        className={`flex w-full cursor-pointer items-center justify-between px-2.5 py-1.5 text-control font-semibold transition-colors ${allFamiliesSelected ? 'text-ink hover:bg-muted-soft' : 'text-ink-muted'} `}
                                     >
                                         <span className="flex items-center gap-2">
                                             <svg className={`w-3 h-3 transition-transform ${isExpanded ? 'rotate-90' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -668,12 +668,12 @@ export default function CompassChart({ userCoords, userTolerance, userCertainty 
                                                 style={{ backgroundColor: groupColor }}
                                             />
                                             {group.category}
-                                            <span className="text-3xs text-ink-muted font-normal ml-2">{group.families.length} traditions</span>
+                                            <span className="text-micro text-ink-muted font-normal ml-2">{group.families.length} traditions</span>
                                         </span>
                                     </button>
                                     
                                     {isExpanded && (
-                                        <div className="px-3 pb-2.5 pt-1 flex flex-wrap gap-x-3 gap-y-1.5 text-2xs bg-paper/50 border-t border-rule">
+                                        <div className="px-3 pb-2.5 pt-1 flex flex-wrap gap-x-3 gap-y-1.5 text-meta bg-paper/50 border-t border-rule">
                                             {group.families.map(famName => {
                                                 const famKey = getFamilyKey(famName) || famName;
                                                 const color = getFamilyColor(famName);

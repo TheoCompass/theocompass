@@ -102,7 +102,7 @@ export function ChoiceCard({
               aria-controls={infoId}
               onClick={onToggleInfo}
               className={cx(
-                "flex h-8 items-center gap-1 rounded-card px-1 text-2xs font-medium underline decoration-rule-strong underline-offset-2 transition-colors",
+                "flex h-8 items-center gap-1 rounded-card px-1 text-control font-medium underline decoration-rule-strong underline-offset-2 transition-colors",
                 infoOpen
                   ? "text-accent-deep decoration-accent"
                   : "text-ink-muted hover:text-accent-deep hover:decoration-accent",

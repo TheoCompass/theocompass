@@ -267,7 +267,7 @@ function ReportContext({
       <p className="meta num">
         Q{questionIndex + 1} · {modeLabel(mode)} · {question.id}
       </p>
-      <p className="mt-2 border-l-2 border-accent pl-4 text-body italic leading-snug text-ink-soft">
+      <p className="mt-2 border-l-2 border-accent pl-4 text-body leading-snug text-ink-soft">
         {question.question}
       </p>
     </>

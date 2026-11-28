@@ -509,7 +509,7 @@ export function QuizQuestionView({
         {/* Section-change banner */}
         {showCategoryTransition && (
           <div
-            className={`mt-4 flex items-center justify-between gap-4 border border-rule border-l-4 p-4 ${colors.border} ${colors.bg}`}
+            className={`mt-4 flex items-center justify-between gap-4 overflow-hidden rounded-card border border-rule border-l-4 p-4 ${colors.border} ${colors.bg}`}
           >
             <div className="min-w-0">
               <p className="meta">New section</p>

@@ -54,8 +54,6 @@ export function CertaintyMeter({
           style={{
             width: dims.w,
             height: dims.h,
-            /* A 1px soften: crisp enough for the instrument, not needle-sharp. */
-            borderRadius: 1,
             backgroundColor: i < filled ? CERTAINTY_MARK : SURFACE.ruleStrong,
           }}
         />

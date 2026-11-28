@@ -25,9 +25,9 @@ const LABELS: Record<Density, string> = {
 
 /** The glyph grows with the setting, so the control previews its own effect. */
 const GLYPH_SIZE: Record<Density, string> = {
-  compact: "text-3xs",
-  regular: "text-2xs",
-  comfortable: "text-mini",
+  compact: "text-micro",
+  regular: "text-meta",
+  comfortable: "text-control",
 };
 
 function isDensity(value: string | null): value is Density {
@@ -96,7 +96,7 @@ export function DensityToggle({ className = "" }: { className?: string }) {
     <div
       role="group"
       aria-label="Text size"
-      className={`flex items-stretch divide-x divide-accent/30 border border-accent/60 bg-accent-soft ${className}`}
+      className={`flex items-stretch divide-x divide-accent/30 overflow-hidden rounded-card border border-accent/60 bg-accent-soft ${className}`}
     >
       {ORDER.map((option) => {
         const isActive = option === density;
@@ -114,7 +114,7 @@ export function DensityToggle({ className = "" }: { className?: string }) {
                 : "text-accent-ink hover:bg-accent/15 hover:text-accent-deep"
             }`}
           >
-            <span aria-hidden="true" className={`font-mono leading-none ${GLYPH_SIZE[option]}`}>
+            <span aria-hidden="true" className={`leading-none ${GLYPH_SIZE[option]}`}>
               A
             </span>
           </button>

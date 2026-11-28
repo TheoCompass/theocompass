@@ -1,6 +1,7 @@
 "use client";
 
 import { ArrowRight, ChevronDown } from "lucide-react";
+import { Button } from "../../../_components/_Button";
 import { getAlignmentSummary, getTierStyle } from "../../_helpers";
 import { MetaRow } from "../_MetaRow";
 import { MatchMeter } from "../_MatchMeter";
@@ -39,8 +40,8 @@ export function MatchesPanel({
   if (!selection) {
     return (
       <div className="card p-5 sm:p-6">
-        <p className="font-display text-base text-ink">Nothing to show</p>
-        <p className="mt-1.5 text-sm text-ink-soft">
+        <p className="font-display text-heading text-ink">Nothing to show</p>
+        <p className="mt-1.5 text-body text-ink-soft">
           No {listLabel} matched the current filter. Turn off the active-only
           filter to include historical movements.
         </p>
@@ -55,7 +56,7 @@ export function MatchesPanel({
 
   return (
     <article
-      className="animate-fade-in border-l-[3px] bg-paper-raised"
+      className="animate-fade-in overflow-hidden rounded-card border-l-[3px] bg-paper-raised"
       style={{ borderLeftColor: tier.hex }}
     >
       {/* The outcome, and nothing else: name, score, band. Closest match used to
@@ -65,14 +66,14 @@ export function MatchesPanel({
       <div className="px-4 py-4 sm:px-8 sm:py-6">
         <div className="flex items-start gap-2.5 sm:gap-4">
           <span
-            className="num mt-1 shrink-0 px-1.5 py-1 font-mono text-3xs font-bold leading-none text-white"
+            className="num mt-1 shrink-0 rounded-card px-1.5 py-1 text-micro font-semibold leading-none text-white"
             style={{ backgroundColor: tier.hex }}
           >
             #{String(rank).padStart(2, "0")}
           </span>
 
           <div className="min-w-0 flex-1">
-            <h2 className="font-display text-[clamp(1.15rem,2.8vw,1.85rem)] leading-[1.12] text-ink">
+            <h2 className="font-display text-heading leading-tight text-ink">
               {selection.name}
             </h2>
 
@@ -131,7 +132,7 @@ export function MatchesPanel({
           />
         </div>
 
-        <p className="mt-3 text-mini leading-relaxed text-ink-soft sm:text-sm">
+        <p className="mt-3 text-control leading-relaxed text-ink-soft sm:text-body">
           {selection.description}
         </p>
 
@@ -157,7 +158,7 @@ export function MatchesPanel({
 
         <div className="border-t border-rule px-4 py-3.5 sm:px-8">
           {summary.total > 0 && summary.widestAxis && summary.widestLeft && summary.widestRight && (
-            <p className="text-mini leading-relaxed text-ink-soft">
+            <p className="text-control leading-relaxed text-ink-soft">
               Largest gap:{" "}
               <span className="text-punch-ink">
                 {summary.widestLeft} to {summary.widestRight}
@@ -166,33 +167,29 @@ export function MatchesPanel({
           )}
 
           <div className="mt-3 flex flex-wrap items-center gap-2">
-            <button
-              type="button"
+            <Button
+              size="sm"
+              icon={ArrowRight}
+              iconPosition="end"
               onClick={() => {
                 if (!isFamily && compareDenomId !== selection.key) {
                   onStartCompare(selection.key);
                 }
                 onOpenFingerprint();
               }}
-              className="inline-flex items-center gap-1.5 bg-accent px-3 py-2 text-xs font-medium text-white transition-colors hover:bg-accent-deep"
             >
               {isFamily ? "See all 14 axes" : "Compare side by side"}
-              <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={1.75} />
-            </button>
-            <button
-              type="button"
-              onClick={onOpenCompass}
-              className="border border-rule-strong px-3 py-2 text-xs font-medium text-ink transition-colors hover:bg-muted-soft"
-            >
+            </Button>
+            <Button variant="secondary" size="sm" onClick={onOpenCompass}>
               Find it on the compass
-            </button>
+            </Button>
           </div>
 
           {isFamily && selection.closestDenom && (
-            <div className="mt-3 flex flex-wrap items-center justify-between gap-3 border border-rule bg-cerulean-50 px-3 py-3">
+            <div className="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-card border border-rule bg-cerulean-50 px-3 py-3">
               <div className="min-w-0">
                 <div className="meta">Closest specific denomination</div>
-                <div className="mt-1 truncate text-sm font-medium text-ink">
+                <div className="mt-1 truncate text-control font-medium text-ink">
                   {selection.closestDenom.name}
                 </div>
               </div>
@@ -215,7 +212,7 @@ export function MatchesPanel({
                     key={denom.name}
                     className="flex items-center gap-3 border-b border-rule py-2 last:border-b-0"
                   >
-                    <span className="min-w-0 flex-1 truncate text-mini text-ink-soft">
+                    <span className="min-w-0 flex-1 truncate text-control text-ink-soft">
                       {denom.name}
                     </span>
                     <span className="w-28 shrink-0">

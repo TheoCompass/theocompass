@@ -91,17 +91,17 @@ export default function ExportLabelsCard({
       {/* ─── HERO ─── */}
       <div className="chart-grid border-b border-rule bg-paper-raised px-10 py-8 text-center">
         <p className="meta">Your theological labels</p>
-        <p className="mx-auto mt-2 max-w-xl text-sm leading-relaxed text-ink-soft">
+        <p className="mx-auto mt-2 max-w-xl text-body leading-relaxed text-ink-soft">
           One line per conviction your answers carried, grouped by dogmatic weight from
           core doctrine to personal preference.
         </p>
-        <p className="mx-auto mt-1 max-w-xl text-2xs text-ink-muted">
+        <p className="mx-auto mt-1 max-w-xl text-meta text-ink-muted">
           Each line is outlined in its topic&apos;s colour and names that topic, so the
           grouping survives a greyscale photocopy.
         </p>
 
-        <div className="mt-4 inline-flex items-baseline gap-2 border border-rule px-4 py-1.5">
-          <span className="num font-mono text-2xl font-bold leading-none text-ink">
+        <div className="mt-4 inline-flex items-baseline gap-2 rounded-card border border-rule px-4 py-1.5">
+          <span className="num text-heading leading-none text-ink">
             {labels.length}
           </span>
           <span className="meta">{labels.length === 1 ? "label" : "labels"}</span>
@@ -115,17 +115,17 @@ export default function ExportLabelsCard({
             const pct = labels.length > 0 ? Math.round((g.items.length / labels.length) * 100) : 0;
             return (
               <div key={g.tolerance} className="flex items-center gap-2">
-                <span className="num w-7 shrink-0 font-mono text-3xs text-ink-muted">
+                <span className="num w-7 shrink-0 text-micro text-ink-muted">
                   {g.tolerance + 1}/5
                 </span>
-                <span className="w-32 shrink-0 text-xs font-bold text-ink">{g.title}</span>
+                <span className="w-32 shrink-0 text-control font-semibold text-ink">{g.title}</span>
                 <div className="h-2 flex-1 bg-muted-soft">
                   <div className="h-full bg-ink" style={{ width: `${pct}%` }} />
                 </div>
-                <span className="num w-6 shrink-0 text-right font-mono text-3xs text-ink-muted">
+                <span className="num w-6 shrink-0 text-right text-micro text-ink-muted">
                   {g.items.length}
                 </span>
-                <span className="num w-8 shrink-0 text-right font-mono text-3xs text-ink-muted">
+                <span className="num w-8 shrink-0 text-right text-micro text-ink-muted">
                   {pct}%
                 </span>
               </div>
@@ -140,7 +140,7 @@ export default function ExportLabelsCard({
           {groups.filter((group) => group.items.length > 0).map((group) => (
             <div
               key={group.tolerance}
-              className={`overflow-hidden border border-rule ${tierPlate(group.tolerance)} ${tierWeight(group.tolerance).rail}`}
+              className={`overflow-hidden rounded-card border border-rule ${tierPlate(group.tolerance)} ${tierWeight(group.tolerance).rail}`}
             >
               {/* Tier header — its place in the scale, its name, its meaning.
                   Same rail, numeral and graded plate as the app: this is the
@@ -156,12 +156,12 @@ export default function ExportLabelsCard({
               <div className="border-b border-rule bg-white/75 px-5 py-3">
                 <div className="flex items-center gap-2">
                   <TierNumeral tolerance={group.tolerance} />
-                  <span className="text-sm font-bold text-ink">{group.title}</span>
-                  <span className="num ml-auto font-mono text-xs text-ink-muted">
+                  <span className="text-control font-semibold text-ink">{group.title}</span>
+                  <span className="num ml-auto text-meta text-ink-muted">
                     {group.items.length} {group.items.length === 1 ? "label" : "labels"}
                   </span>
                 </div>
-                <p className="mt-0.5 text-xs text-ink-muted">{TIER_DESCRIPTIONS[group.tolerance]}</p>
+                <p className="mt-0.5 text-control text-ink-muted">{TIER_DESCRIPTIONS[group.tolerance]}</p>
               </div>
 
               {/* Same channels as the app: a border in the topic's hue with the
@@ -179,15 +179,15 @@ export default function ExportLabelsCard({
                   return (
                     <div
                       key={`${group.tolerance}-${idx}-${labelText(labelObj)}`}
-                      className="inline-flex max-w-full flex-wrap items-center gap-x-2 gap-y-1 rounded-card border-2 py-1 pl-2 pr-1.5 text-sm text-ink"
+                      className="inline-flex max-w-full flex-wrap items-center gap-x-2 gap-y-1 rounded-card border-2 py-1 pl-2 pr-1.5 text-control text-ink"
                       style={{ borderColor: tints.hue, backgroundColor: tints.wash }}
                     >
-                      <span className="shrink-0 text-3xs font-semibold uppercase tracking-wider text-ink-soft">
+                      <span className="shrink-0 text-micro font-semibold uppercase tracking-wider text-ink-soft">
                         {topic}
                       </span>
                       <span className="min-w-0 leading-tight">{labelText(labelObj)}</span>
                       <CertaintyMeter value={certainty} size="sm" />
-                      <span className="text-3xs text-ink-muted">{CERTAINTY_TEXT[certainty]}</span>
+                      <span className="text-micro text-ink-muted">{CERTAINTY_TEXT[certainty]}</span>
                     </div>
                   );
                 })}

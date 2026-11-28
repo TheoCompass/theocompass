@@ -94,7 +94,7 @@ export function SegmentedTabs({
             tabIndex={isActive ? 0 : -1}
             onClick={() => onChange(tab.id)}
             onKeyDown={(event) => onKeyDown(event, index)}
-            className={`shrink-0 snap-start whitespace-nowrap border-b-2 px-2.5 py-3 text-2xs font-medium transition-colors sm:px-4 sm:py-3.5 sm:text-sm ${
+            className={`shrink-0 snap-start whitespace-nowrap border-b-2 px-2.5 py-3 text-control font-medium transition-colors sm:px-4 sm:py-3.5 ${
               isActive
                 ? "border-accent text-accent-deep"
                 : "border-transparent text-ink-muted hover:border-rule-strong hover:text-ink"

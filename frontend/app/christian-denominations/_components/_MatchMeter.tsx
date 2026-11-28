@@ -49,8 +49,8 @@ export function MatchMeter({
       </div>
       {showNumber && (
         <span
-          className={`num shrink-0 font-mono font-semibold text-ink ${
-            size === "lg" ? "text-xl" : size === "sm" ? "text-xs" : "text-sm"
+          className={`num shrink-0 font-semibold text-ink ${
+            size === "lg" ? "text-heading" : "text-control"
           }`}
         >
           {score}

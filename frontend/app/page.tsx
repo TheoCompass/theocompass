@@ -141,7 +141,7 @@ function BetaComparePreview() {
           <div key={axis.label}>
             <div className="mb-1 flex items-baseline justify-between">
               <span className="meta">{axis.label}</span>
-              <span className="font-mono text-micro text-ink-muted">{gap} apart</span>
+              <span className="text-micro text-ink-muted">{gap} apart</span>
             </div>
             <div className="relative h-2 w-full bg-muted-soft">
               <span
@@ -177,9 +177,9 @@ const PREVIEW_CARDS = [
 
 function BetaExportPreview() {
   return (
-    <div className="w-full rounded-card border border-rule bg-paper-raised" aria-hidden="true">
+    <div className="w-full overflow-hidden rounded-card border border-rule bg-paper-raised" aria-hidden="true">
       <div className="flex items-center justify-between bg-cerulean-900 px-2 py-1.5">
-        <span className="font-display text-micro text-paper">TheoCompass</span>
+        <span className="text-micro text-paper">TheoCompass</span>
         <span className="h-1 w-1 rounded-full bg-punch-500" />
       </div>
       <div className="space-y-1 p-2">
@@ -252,7 +252,7 @@ export default function Home() {
           {/* Punch on navy: a 20% fill reads as a lit label instead of a chip.
               The ping is killed by the global reduced-motion guard. */}
           <span
-            className="meta mb-5 inline-flex animate-fade-in-up items-center gap-2 border border-punch-500/50 bg-punch-500/20 px-3 py-1.5 font-semibold text-paper"
+            className="meta mb-5 inline-flex animate-fade-in-up items-center gap-2 rounded-card border border-punch-500/50 bg-punch-500/20 px-3 py-1.5 font-semibold text-paper"
             style={{ animationFillMode: "both" }}
           >
             <span className="relative flex h-1.5 w-1.5" aria-hidden="true">
@@ -275,11 +275,11 @@ export default function Home() {
             style={{ animationDelay: "140ms", animationFillMode: "both" }}
           >
             Match your beliefs against{" "}
-            <strong className="font-bold text-paper">
+            <strong className="font-semibold text-paper">
               {DENOMINATION_COUNT} Christian denominations
             </strong>{" "}
             across {FINGERPRINT_AXIS_COUNT} dimensions. We look at{" "}
-            <strong className="font-bold text-paper">what</strong> you believe, your certainty, and
+            <strong className="font-semibold text-paper">what</strong> you believe, your certainty, and
             your posture toward everyone else.
           </p>
 
@@ -312,15 +312,15 @@ export default function Home() {
           <dl className="mt-5 flex flex-wrap gap-x-6 gap-y-2 border-t border-rule pt-4 text-meta">
             <div className="flex items-baseline gap-1.5">
               <dt className="text-ink-muted">Dimensions</dt>
-              <dd className="num font-mono font-semibold text-ink">{FINGERPRINT_AXIS_COUNT}</dd>
+              <dd className="num font-semibold text-ink">{FINGERPRINT_AXIS_COUNT}</dd>
             </div>
             <div className="flex items-baseline gap-1.5">
               <dt className="text-ink-muted">Questions</dt>
-              <dd className="num font-mono font-semibold text-ink">30&ndash;120</dd>
+              <dd className="num font-semibold text-ink">30&ndash;120</dd>
             </div>
             <div className="flex items-baseline gap-1.5">
               <dt className="text-ink-muted">Traditions</dt>
-              <dd className="num font-mono font-semibold text-ink">{DENOMINATION_COUNT}</dd>
+              <dd className="num font-semibold text-ink">{DENOMINATION_COUNT}</dd>
             </div>
             <div className="flex items-baseline gap-1.5">
               <dt className="text-ink-muted">Account needed</dt>
@@ -339,7 +339,7 @@ export default function Home() {
                 cannot drift from the page it points at. */}
             <div className="flex items-baseline gap-1.5">
               <dt className="text-ink-muted">Updated</dt>
-              <dd className="num font-mono font-semibold text-ink">
+              <dd className="num font-semibold text-ink">
                 <Link
                   href="/changelog"
                   className="underline decoration-rule-strong underline-offset-2 hover:decoration-ink"
@@ -399,10 +399,10 @@ export default function Home() {
                   className="group"
                 >
                   <summary className="flex w-full cursor-pointer list-none items-center gap-3 py-4 text-left [&::-webkit-details-marker]:hidden">
-                    <span className="num font-mono text-micro text-ink-muted">
+                    <span className="num text-micro text-ink-muted">
                       {String(index + 1).padStart(2, "0")}
                     </span>
-                    <span className="flex-1 text-body font-bold text-ink transition-colors group-hover:text-accent-deep">
+                    <span className="flex-1 text-body font-semibold text-ink transition-colors group-hover:text-accent-deep">
                       {feature.title}
                     </span>
                     <ChevronDown
@@ -444,7 +444,7 @@ export default function Home() {
       {/* 6. Footer - the support link lives here instead of in its own section */}
       <footer className="w-full bg-paper-raised py-10 md:py-12">
         <Container width="article" className="flex flex-col items-center text-center">
-          <p className="max-w-[34ch] font-display text-heading italic leading-snug text-ink-soft md:max-w-none">
+          <p className="max-w-[34ch] font-display text-heading leading-snug text-ink-soft md:max-w-none">
             &ldquo;He is before all things, and in him all things hold together.&rdquo; &ndash; Colossians 1:17
           </p>
 

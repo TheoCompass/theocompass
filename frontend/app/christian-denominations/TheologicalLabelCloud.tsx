@@ -284,7 +284,7 @@ export default function TheologicalLabelCloud({ userLabels, className = "", embe
           aria-label={`${actualLabelText}. ${[showCategory ? categoryName : null, certaintyWord, tierName]
             .filter(Boolean)
             .join(", ")}.`}
-          className={`inline-flex max-w-full cursor-pointer flex-wrap items-center gap-x-2 gap-y-1 rounded-card border-2 px-2 py-1 text-left text-mini font-medium leading-tight text-ink transition-[translate,background-color,opacity] hover:-translate-y-px motion-reduce:hover:translate-y-0 ${
+          className={`inline-flex max-w-full cursor-pointer flex-wrap items-center gap-x-2 gap-y-1 rounded-card border-2 px-2 py-1 text-left text-control font-medium leading-tight text-ink transition-[translate,background-color,opacity] hover:-translate-y-px motion-reduce:hover:translate-y-0 ${
             hoveredLabel && !isHoveredLabel ? "opacity-40" : "opacity-100"
           }`}
           style={{
@@ -293,13 +293,13 @@ export default function TheologicalLabelCloud({ userLabels, className = "", embe
           }}
         >
           {showCategory && (
-            <span className="shrink-0 text-3xs font-semibold uppercase tracking-wider text-ink-soft">
+            <span className="shrink-0 text-micro font-semibold uppercase tracking-wider text-ink-soft">
               {categoryName}
             </span>
           )}
           <span className="min-w-0">{actualLabelText}</span>
           {showTier && (
-            <span className="shrink-0 rounded-card bg-muted-soft px-1.5 py-0.5 text-3xs font-semibold leading-none text-ink-soft">
+            <span className="shrink-0 rounded-card bg-muted-soft px-1.5 py-0.5 text-micro font-semibold leading-none text-ink-soft">
               {tierName}
             </span>
           )}
@@ -312,21 +312,21 @@ export default function TheologicalLabelCloud({ userLabels, className = "", embe
             rather than as a second, unrelated box. */}
         {isExpandedLabel && (
           <div
-            className="mt-1.5 animate-fade-in border"
+            className="mt-1.5 animate-fade-in overflow-hidden rounded-card border"
             style={{ borderColor: tints.hue, backgroundColor: tints.wash }}
           >
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 border-b border-rule px-3 py-2">
-              <span className="flex items-center gap-1.5 text-2xs font-semibold text-ink">
+              <span className="flex items-center gap-1.5 text-meta font-semibold text-ink">
                 <CertaintyMeter value={certainty} size="sm" />
                 {certaintyWord}
               </span>
-              <span className="flex items-center gap-1.5 text-2xs text-ink-soft">
-                <span className="num rounded-card bg-ink px-1 py-0.5 font-mono text-3xs font-bold leading-none text-paper">
+              <span className="flex items-center gap-1.5 text-meta text-ink-soft">
+                <span className="num rounded-card bg-ink px-1 py-0.5 text-micro font-semibold leading-none text-paper">
                   {tolerance + 1}/5
                 </span>
                 {tierName}
               </span>
-              <span className="flex items-center gap-1.5 text-2xs text-ink-muted">
+              <span className="flex items-center gap-1.5 text-meta text-ink-muted">
                 <span
                   aria-hidden="true"
                   className="h-2 w-2 shrink-0 rounded-full"
@@ -336,13 +336,13 @@ export default function TheologicalLabelCloud({ userLabels, className = "", embe
               </span>
             </div>
             <div className="space-y-1 px-3 py-2">
-              <p className="text-2xs leading-snug text-ink-muted">
+              <p className="text-meta leading-snug text-ink-muted">
                 {TOLERANCE_DESCRIPTIONS[tolerance]}
               </p>
               {labelObj.desc ? (
-                <p className="text-mini leading-relaxed text-ink-soft">{labelObj.desc}</p>
+                <p className="text-control leading-relaxed text-ink-soft">{labelObj.desc}</p>
               ) : (
-                <p className="text-mini italic text-ink-muted">No additional context available.</p>
+                <p className="text-control text-ink-muted">No additional context available.</p>
               )}
             </div>
           </div>
@@ -358,17 +358,17 @@ export default function TheologicalLabelCloud({ userLabels, className = "", embe
         {/* Title Row */}
         <div className="flex flex-col sm:flex-row gap-4 justify-between items-start sm:items-center">
           <div>
-            <h3 className="font-serif text-xl font-bold text-ink">Theological Labels</h3>
-            <p className="text-sm text-ink-muted">
+            <h3 className="font-display text-heading font-semibold text-ink">Theological Labels</h3>
+            <p className="text-body text-ink-muted">
               {totalLabels} beliefs, ranked from core dogma to personal preference.
             </p>
           </div>
           
           {/* View Toggle — restyled */}
-          <div className="flex shrink-0 gap-1 border border-rule bg-muted-soft p-1">
+          <div className="flex shrink-0 gap-1 rounded-card border border-rule bg-muted-soft p-1">
             <button
               onClick={() => setViewMode("importance")}
-              className={`px-3 py-1.5 text-2xs font-semibold transition-colors ${
+              className={`px-3 py-1.5 text-control font-semibold transition-colors ${
                 viewMode === "importance" 
                   ? "bg-ink text-white" 
                   : "text-ink-muted hover:text-ink-soft hover:bg-paper-raised/50"
@@ -378,7 +378,7 @@ export default function TheologicalLabelCloud({ userLabels, className = "", embe
             </button>
             <button
               onClick={() => setViewMode("category")}
-              className={`px-3 py-1.5 text-2xs font-semibold transition-colors ${
+              className={`px-3 py-1.5 text-control font-semibold transition-colors ${
                 viewMode === "category" 
                   ? "bg-ink text-white" 
                   : "text-ink-muted hover:text-ink-soft hover:bg-paper-raised/50"
@@ -402,7 +402,7 @@ export default function TheologicalLabelCloud({ userLabels, className = "", embe
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search labels..."
-                className="w-full pl-9 pr-8 py-2 text-sm bg-paper border border-rule rounded-card focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-accent text-ink placeholder:text-ink-muted"
+                className="w-full pl-9 pr-8 py-2 text-control bg-paper border border-rule rounded-card focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-accent text-ink placeholder:text-ink-muted"
               />
               {searchQuery && (
                 <button
@@ -419,7 +419,7 @@ export default function TheologicalLabelCloud({ userLabels, className = "", embe
             {/* Category Filter Chips */}
             {availableCategories.length > 1 && (
               <div className="flex flex-wrap gap-1.5 items-center">
-                <span className="text-3xs font-bold uppercase tracking-wider text-ink-muted mr-1 shrink-0">Filter:</span>
+                <span className="text-micro font-semibold uppercase tracking-wider text-ink-muted mr-1 shrink-0">Filter:</span>
                 {availableCategories.map(cat => {
                   const isActive = activeCategories.has(cat);
                   const tints = categoryTints(cat);
@@ -435,7 +435,7 @@ export default function TheologicalLabelCloud({ userLabels, className = "", embe
                       key={cat}
                       onClick={() => toggleCategoryFilter(cat)}
                       aria-pressed={isActive}
-                      className="inline-flex items-center gap-1.5 border-2 px-2 py-0.5 text-2xs font-medium text-ink transition-colors"
+                      className="inline-flex items-center gap-1.5 rounded-card border-2 px-2 py-0.5 text-meta font-medium text-ink transition-colors"
                       style={{
                         borderColor: tints.hue,
                         backgroundColor: isActive ? tints.hoverWash : tints.wash,
@@ -461,7 +461,7 @@ export default function TheologicalLabelCloud({ userLabels, className = "", embe
                 {hasActiveFilters && (
                   <button
                     onClick={clearAllFilters}
-                    className="border border-punch-300 px-2.5 py-1 text-2xs font-medium text-punch-ink transition-colors hover:bg-punch-soft"
+                    className="rounded-card border border-punch-300 px-2.5 py-1 text-control font-medium text-punch-ink transition-colors hover:bg-punch-soft"
                   >
                     Clear all
                   </button>
@@ -479,7 +479,7 @@ export default function TheologicalLabelCloud({ userLabels, className = "", embe
             <div className="bg-paper-raised p-8 sm:p-12 rounded-card border border-rule text-center">
               <p className="text-ink-muted font-medium">No labels match your current filters.</p>
               {hasActiveFilters && (
-                <button onClick={clearAllFilters} className="mt-2 text-sm text-accent hover:text-accent font-medium">
+                <button onClick={clearAllFilters} className="mt-2 text-control text-accent hover:text-accent font-medium">
                   Clear all filters
                 </button>
               )}
@@ -491,7 +491,7 @@ export default function TheologicalLabelCloud({ userLabels, className = "", embe
                 return (
                   <div
                     key={group.tolerance}
-                    className={`overflow-hidden border border-rule ${tierPlate(group.tolerance)} ${tierWeight(group.tolerance).rail}`}
+                    className={`overflow-hidden rounded-card border border-rule ${tierPlate(group.tolerance)} ${tierWeight(group.tolerance).rail}`}
                   >
                     {/* Card Header — the tier's place in the scale (1/5 … 5/5)
                         and its meaning, on every width. The rank is spoken three
@@ -514,12 +514,12 @@ export default function TheologicalLabelCloud({ userLabels, className = "", embe
                     <div className="border-b border-rule bg-white/75 px-3 py-2.5 sm:px-5 sm:py-3">
                       <div className="flex items-center gap-2">
                         <TierNumeral tolerance={group.tolerance} />
-                        <span className="font-serif font-bold text-ink">{group.title}</span>
-                        <span className="num ml-auto font-mono text-3xs text-ink-muted">
+                        <span className="text-control font-semibold text-ink">{group.title}</span>
+                        <span className="num ml-auto text-micro text-ink-muted">
                           {group.labels.length} {group.labels.length === 1 ? "label" : "labels"}
                         </span>
                       </div>
-                      <p className="mt-0.5 text-2xs leading-snug text-ink-muted">
+                      <p className="mt-0.5 text-meta leading-snug text-ink-muted">
                         {TOLERANCE_DESCRIPTIONS[group.tolerance]}
                       </p>
                     </div>
@@ -543,7 +543,7 @@ export default function TheologicalLabelCloud({ userLabels, className = "", embe
           <div className="bg-paper-raised p-8 sm:p-12 rounded-card border border-rule text-center">
             <p className="text-ink-muted font-medium">No labels match your current filters.</p>
             {hasActiveFilters && (
-              <button onClick={clearAllFilters} className="mt-2 text-sm text-accent hover:text-accent font-medium">
+              <button onClick={clearAllFilters} className="mt-2 text-control text-accent hover:text-accent font-medium">
                 Clear all filters
               </button>
             )}
@@ -567,8 +567,8 @@ export default function TheologicalLabelCloud({ userLabels, className = "", embe
                         className="h-2.5 w-2.5 shrink-0 rounded-full"
                         style={{ backgroundColor: categoryTints(group.id).hue }}
                       />
-                      <span className="font-bold text-ink">{group.shortTitle}</span>
-                      <span className="rounded-card bg-muted-soft px-2 py-0.5 text-3xs font-medium text-ink-muted">
+                      <span className="font-semibold text-ink">{group.shortTitle}</span>
+                      <span className="rounded-card bg-muted-soft px-2 py-0.5 text-micro font-medium text-ink-muted">
                         {group.labels.length}
                       </span>
                     </div>
@@ -601,7 +601,7 @@ export default function TheologicalLabelCloud({ userLabels, className = "", embe
         )}
 
         {/* Result summary */}
-        <div className="text-center text-xs text-ink-muted pt-1">
+        <div className="text-center text-meta text-ink-muted pt-1">
           Showing {filteredLabels.length} of {totalLabels} labels
           {hasActiveFilters && ` (filtered)`}
         </div>

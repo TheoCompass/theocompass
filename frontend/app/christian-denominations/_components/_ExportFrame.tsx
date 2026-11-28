@@ -52,7 +52,7 @@ const ExportFrame = forwardRef<HTMLDivElement, ExportFrameProps>(function Export
               className="h-8 w-8 shrink-0 object-contain"
             />
             <div>
-              <p className="font-display text-lg leading-none text-ink">TheoCompass</p>
+              <p className="font-display text-heading leading-none text-ink">TheoCompass</p>
               <p className="meta mt-1">{artefact}</p>
             </div>
           </div>
@@ -74,17 +74,17 @@ const ExportFrame = forwardRef<HTMLDivElement, ExportFrameProps>(function Export
           navy, measured 2.2:1 - i.e. invisible). Same order and wording as the
           landing footer: verse, then the project line, then the colophon. */}
       <footer className="border-t border-rule bg-paper px-10 py-6 text-center">
-        <p className="font-display text-base italic leading-snug text-ink-soft">
+        <p className="text-body leading-snug text-ink-soft">
           &ldquo;He is before all things, and in him all things hold together.&rdquo; &ndash;
           Colossians 1:17
         </p>
-        <p className="mt-3 text-2xs text-ink-muted">Built for informed decision, not persuasion.</p>
-        {footnote && <p className="mt-1 text-2xs text-ink-muted">{footnote}</p>}
+        <p className="mt-3 text-meta text-ink-muted">Built for informed decision, not persuasion.</p>
+        {footnote && <p className="mt-1 text-meta text-ink-muted">{footnote}</p>}
         <div className="mx-auto my-3 h-px w-12 bg-rule-strong" />
-        <p className="font-mono text-3xs uppercase tracking-[0.14em] text-ink-muted">
+        <p className="meta">
           TheoCompass {APP_VERSION} · {APP_STAGE} · build {formatBuildDate()}
         </p>
-        <p className="mt-1 font-mono text-3xs uppercase tracking-[0.14em] text-ink-muted">
+        <p className="meta mt-1">
           theocompass.com · Generated {timestamp}
         </p>
       </footer>

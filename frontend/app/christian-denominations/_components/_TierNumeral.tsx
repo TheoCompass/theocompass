@@ -31,7 +31,7 @@ export function TierNumeral({
 
   return (
     <span
-      className={`num flex h-4 shrink-0 items-center rounded-card border px-1.5 font-mono font-bold leading-none ${numeral}`}
+      className={`num flex h-4 shrink-0 items-center rounded-card border px-1.5 font-semibold leading-none ${numeral}`}
     >
       {tolerance + 1}/5
     </span>

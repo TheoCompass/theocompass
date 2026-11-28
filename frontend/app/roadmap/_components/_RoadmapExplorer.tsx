@@ -65,15 +65,15 @@ function Summary({
       <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
         <div>
           <p className="meta">Implemented live</p>
-          <p className="num mt-1 font-mono text-heading font-semibold leading-none text-ink">
+          <p className="num mt-1 text-heading font-semibold leading-none text-ink">
             {live}
             <span className="text-body text-ink-muted">/{totals.tasks}</span>
           </p>
         </div>
         <p className="text-meta text-ink-muted">
-          <span className="num font-mono font-semibold text-ink">{percentOf(live, totals.tasks)}%</span> of the
+          <span className="num font-semibold text-ink">{percentOf(live, totals.tasks)}%</span> of the
           plan shipped &middot;{" "}
-          <span className="num font-mono font-semibold text-ink">{started}</span> started
+          <span className="num font-semibold text-ink">{started}</span> started
         </p>
       </div>
 
@@ -84,7 +84,7 @@ function Summary({
           <div key={status} className="flex items-center gap-1.5">
             <span className={`h-1.5 w-1.5 shrink-0 rounded-full ${ROADMAP_STATUS_META[status].dot}`} aria-hidden="true" />
             <dt className="text-meta text-ink-muted">{ROADMAP_STATUS_META[status].label}</dt>
-            <dd className="num font-mono text-meta font-semibold text-ink">{byStatus[status]}</dd>
+            <dd className="num text-meta font-semibold text-ink">{byStatus[status]}</dd>
           </div>
         ))}
       </dl>
@@ -112,7 +112,7 @@ function Summary({
               )}
               {option.label}
               <span
-                className={`num font-mono font-semibold ${active ? "text-paper/70" : "text-ink-muted"}`}
+                className={`num font-semibold ${active ? "text-paper/70" : "text-ink-muted"}`}
               >
                 {option.count}
               </span>
@@ -261,7 +261,7 @@ export function RoadmapExplorer() {
         )}
 
         {error && !loading && (
-          <div className="mt-6 border border-punch-500/40 bg-punch-50 p-4">
+          <div className="mt-6 rounded-card border border-punch-500/40 bg-punch-50 p-4">
             <p className="flex items-center gap-2 text-body font-semibold text-punch-ink">
               <AlertTriangle aria-hidden="true" className="h-4 w-4" strokeWidth={1.75} />
               {error.heading}
@@ -285,7 +285,7 @@ export function RoadmapExplorer() {
             {notice && (
               <p
                 role="alert"
-                className="mt-4 border border-punch-500/40 bg-punch-50 px-3 py-2 text-meta leading-snug text-punch-ink"
+                className="mt-4 rounded-card border border-punch-500/40 bg-punch-50 px-3 py-2 text-meta leading-snug text-punch-ink"
               >
                 {notice} The list has been put back the way it was.
               </p>
@@ -339,7 +339,7 @@ export function RoadmapExplorer() {
             <p className="mt-8 border-t border-rule pt-4 text-meta leading-relaxed text-ink-muted">
               Statuses are maintained by hand as work lands, and where a commit names its
               task — a{" "}
-              <code className="font-mono text-micro text-ink-soft">Task: p0-01</code>{" "}
+              <code className="text-micro text-ink-soft">Task: p0-01</code>{" "}
               trailer — the row links to that commit. Found something that has shipped and
               is still marked as planned?{" "}
               <a

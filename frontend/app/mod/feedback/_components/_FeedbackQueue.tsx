@@ -167,18 +167,18 @@ function Summary({
         {FILTERS.map((option) => (
           <div key={option.value} className="flex items-baseline gap-1.5">
             <dt className="text-ink-muted">{option.label}</dt>
-            <dd className="num font-mono font-semibold text-ink">
+            <dd className="num font-semibold text-ink">
               {countFor(option.value, counts)}
             </dd>
           </div>
         ))}
       </dl>
       <p className="mt-3 text-3xs leading-relaxed text-ink-muted">
-        Showing <span className="num font-mono font-semibold text-ink-soft">{shown}</span>
+        Showing <span className="num font-semibold text-ink-soft">{shown}</span>
         {total > shown ? (
           <>
             {" "}
-            of <span className="num font-mono font-semibold text-ink-soft">{total}</span> — older
+            of <span className="num font-semibold text-ink-soft">{total}</span> — older
             rows are past the {QUEUE_LIMIT}-row limit.
           </>
         ) : (
@@ -201,8 +201,8 @@ function ErrorPanel({
   onRetry: () => void;
 }) {
   return (
-    <div role="alert" className="mt-6 border border-punch-500/40 bg-punch-50 p-4 md:p-5">
-      <p className="flex items-center gap-2 text-sm font-bold text-punch-ink">
+    <div role="alert" className="mt-6 rounded-card border border-punch-500/40 bg-punch-50 p-4 md:p-5">
+      <p className="flex items-center gap-2 text-sm font-semibold text-punch-ink">
         <AlertTriangle aria-hidden="true" className="h-4 w-4 shrink-0" strokeWidth={1.75} />
         {heading}
       </p>
@@ -210,7 +210,7 @@ function ErrorPanel({
       <button
         type="button"
         onClick={onRetry}
-        className="mt-3 inline-flex items-center gap-1.5 border border-rule-strong px-2.5 py-1.5 text-2xs font-medium text-ink-soft transition-colors hover:bg-muted-soft hover:text-ink"
+        className="mt-3 inline-flex items-center gap-1.5 rounded-card border border-rule-strong px-2.5 py-1.5 text-2xs font-medium text-ink-soft transition-colors hover:bg-muted-soft hover:text-ink"
       >
         <RotateCcw aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={1.75} />
         Try again
@@ -244,7 +244,7 @@ function Gate({
   return (
     <main className="mx-auto w-full max-w-md px-5 py-12 md:py-16">
       <p className="meta text-cerulean-800">Moderator</p>
-      <h1 className="mt-1 font-serif text-2xl font-bold text-ink md:text-3xl">The feedback queue</h1>
+      <h1 className="mt-1 font-display text-heading font-semibold text-ink">The feedback queue</h1>
       <p className="mt-3 text-sm leading-relaxed text-ink-soft">
         The notes left at the end of a quiz, newest first, with the rating and the match they were
         about. Same code as the roadmap.
@@ -267,12 +267,12 @@ function Gate({
             autoComplete="off"
             value={code}
             onChange={(event) => setCode(event.target.value)}
-            className="min-w-0 flex-1 border border-rule-strong bg-paper px-3 py-2 text-sm text-ink outline-none focus:border-cerulean-900"
+            className="min-w-0 flex-1 rounded-card border border-rule-strong bg-paper px-3 py-2 text-sm text-ink outline-none focus:border-cerulean-900"
           />
           <button
             type="submit"
             disabled={busy || !code.trim()}
-            className="shrink-0 border border-cerulean-900 bg-cerulean-900 px-4 py-2 text-sm font-semibold text-paper transition-colors hover:bg-cerulean-800 disabled:opacity-60"
+            className="shrink-0 rounded-card border border-cerulean-900 bg-cerulean-900 px-4 py-2 text-sm font-semibold text-paper transition-colors hover:bg-cerulean-800 disabled:opacity-60"
           >
             {busy ? "Checking…" : "Unlock"}
           </button>
@@ -287,8 +287,8 @@ function Gate({
 
       {process.env.NODE_ENV === "development" && (
         <p className="mt-4 text-3xs text-ink-muted">
-          Local code: <code className="font-mono text-ink-soft">mod</code> — the worker&rsquo;s
-          fallback when <code className="font-mono text-ink-soft">ADMIN_CODE</code> is unset.
+          Local code: <code className="text-ink-soft">mod</code> — the worker&rsquo;s
+          fallback when <code className="text-ink-soft">ADMIN_CODE</code> is unset.
         </p>
       )}
 
@@ -328,7 +328,7 @@ function FeedbackCard({
     <article className="rounded-card border border-rule bg-paper-raised p-4 md:p-5">
       <header className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
         <p className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 text-2xs text-ink-soft">
-          <span className="num font-mono text-sm font-semibold text-ink">
+          <span className="num text-sm font-semibold text-ink">
             {row.rating === null ? "—" : row.rating}
             <span className="text-3xs text-ink-muted">/5</span>
           </span>
@@ -346,16 +346,16 @@ function FeedbackCard({
       </header>
 
       {row.comment ? (
-        <blockquote className="mt-3 border-l-2 border-rule pl-3 font-serif text-base leading-relaxed whitespace-pre-wrap text-ink">
+        <blockquote className="mt-3 border-l-2 border-rule pl-3 text-body leading-relaxed whitespace-pre-wrap text-ink">
           {row.comment}
         </blockquote>
       ) : (
-        <p className="mt-3 text-2xs italic text-ink-muted">No note &mdash; a rating only.</p>
+        <p className="mt-3 text-2xs text-ink-muted">No note &mdash; a rating only.</p>
       )}
 
       <footer className="mt-4 flex flex-wrap items-end justify-between gap-3 border-t border-rule pt-3">
         <p className="text-3xs text-ink-muted" aria-busy={saving}>
-          <span className="num font-mono">#{row.id}</span>
+          <span className="num">#{row.id}</span>
           {context ? ` · ${context}` : ""}
           {saving && <span className="ml-1.5">· saving&hellip;</span>}
         </p>
@@ -374,7 +374,7 @@ function FeedbackCard({
                 onClick={() => onStatus(row, option.value)}
                 disabled={active || busy}
                 aria-pressed={active}
-                className={`border px-2 py-1 text-3xs font-semibold uppercase tracking-wider transition-colors disabled:cursor-default ${
+                className={`rounded-card border px-2 py-1 text-3xs font-semibold uppercase tracking-wider transition-colors disabled:cursor-default ${
                   active
                     ? "border-cerulean-900 bg-cerulean-900 text-paper"
                     : "border-rule text-ink-soft hover:bg-muted-soft hover:text-ink"
@@ -557,7 +557,7 @@ export function FeedbackQueuePage() {
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
             <p className="meta text-cerulean-800">Moderator</p>
-            <h1 className="mt-1 font-serif text-2xl font-bold text-ink md:text-3xl">
+            <h1 className="mt-1 font-display text-heading font-semibold text-ink">
               Feedback queue
             </h1>
           </div>
@@ -565,7 +565,7 @@ export function FeedbackQueuePage() {
             type="button"
             onClick={() => void load(code, filter)}
             disabled={loading}
-            className="flex items-center gap-1.5 border border-rule-strong px-2.5 py-1.5 text-2xs font-medium text-ink-soft transition-colors hover:bg-muted-soft hover:text-ink disabled:opacity-60"
+            className="flex items-center gap-1.5 rounded-card border border-rule-strong px-2.5 py-1.5 text-2xs font-medium text-ink-soft transition-colors hover:bg-muted-soft hover:text-ink disabled:opacity-60"
           >
             <RotateCcw
               aria-hidden="true"
@@ -595,7 +595,7 @@ export function FeedbackQueuePage() {
                 type="button"
                 aria-pressed={active}
                 onClick={() => setFilter(option.value)}
-                className={`flex items-center gap-1.5 border px-2 py-1 text-3xs font-semibold uppercase tracking-wider transition-colors ${
+                className={`flex items-center gap-1.5 rounded-card border px-2 py-1 text-3xs font-semibold uppercase tracking-wider transition-colors ${
                   active
                     ? "border-cerulean-900 bg-cerulean-900 text-paper"
                     : "border-rule text-ink-soft hover:bg-muted-soft hover:text-ink"
@@ -604,7 +604,7 @@ export function FeedbackQueuePage() {
                 {option.label}
                 {queue && (
                   <span
-                    className={`num font-mono font-semibold ${
+                    className={`num font-semibold ${
                       active ? "text-paper/70" : "text-ink-muted"
                     }`}
                   >
@@ -620,7 +620,7 @@ export function FeedbackQueuePage() {
           <p
             role="status"
             aria-live="polite"
-            className={`mt-4 border p-2.5 text-2xs ${
+            className={`mt-4 rounded-card border p-2.5 text-2xs ${
               notice.tone === "ok"
                 ? "border-cerulean-900/30 bg-cerulean-50 text-cerulean-900"
                 : "border-punch-500/40 bg-punch-50 text-punch-ink"

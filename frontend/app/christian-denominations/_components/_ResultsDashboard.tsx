@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { Download } from "lucide-react";
+import { Button } from "../../_components/_Button";
 import { Shell } from "./_Shell";
 import { SegmentedTabs } from "./_SegmentedTabs";
 import { MatchesPanel } from "./_sections/MatchesPanel";
@@ -91,7 +92,11 @@ function Toggle<T extends string | boolean>({
   return (
     <div className="flex items-center gap-2">
       <span className="meta hidden sm:inline">{label}</span>
-      <div role="group" aria-label={label} className="flex border border-rule-strong">
+      <div
+        role="group"
+        aria-label={label}
+        className="flex overflow-hidden rounded-card border border-rule-strong"
+      >
         {options.map((option) => {
           const isActive = value === option.value;
           return (
@@ -100,7 +105,7 @@ function Toggle<T extends string | boolean>({
               type="button"
               aria-pressed={isActive}
               onClick={() => onChange(option.value)}
-              className={`px-2.5 py-1 text-2xs font-medium transition-colors ${
+              className={`px-2.5 py-1 text-control font-medium transition-colors ${
                 isActive
                   ? "bg-accent text-white"
                   : "text-ink-muted hover:bg-muted-soft hover:text-ink"
@@ -304,7 +309,7 @@ export function ResultsDashboard({
           aria-live="polite"
         >
           <div className="h-8 w-8 animate-spin rounded-full border-2 border-rule border-t-accent" />
-          <p className="font-display text-lg text-ink-soft">Calculating alignment…</p>
+          <p className="text-body text-ink-soft">Calculating alignment…</p>
         </div>
       </Shell>
     );
@@ -315,27 +320,17 @@ export function ResultsDashboard({
       <Shell width="reading">
         <div
           role="alert"
-          className="mx-auto mt-16 max-w-xl border border-punch-500/40 bg-punch-50 p-6"
+          className="mx-auto mt-16 max-w-xl rounded-card border border-punch-500/40 bg-punch-50 p-6"
         >
-          <h1 className="font-display text-xl leading-snug text-ink">{calcError.heading}</h1>
-          <p className="mt-2 text-sm leading-relaxed text-ink-soft">{calcError.message}</p>
+          <h1 className="font-display text-heading leading-snug text-ink">{calcError.heading}</h1>
+          <p className="mt-2 text-body leading-relaxed text-ink-soft">{calcError.message}</p>
           {/* Two ways out: retry in place (the answers are still in state), or
               step back into the quiz to change them. Neither can lose work. */}
           <div className="mt-5 flex flex-wrap items-center gap-3">
-            <button
-              type="button"
-              onClick={onRetryResults}
-              className="bg-accent px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-accent-deep"
-            >
-              Try again
-            </button>
-            <button
-              type="button"
-              onClick={onBackToQuiz}
-              className="border border-rule-strong px-4 py-2 text-sm font-medium text-ink-soft transition-colors hover:bg-muted-soft hover:text-ink"
-            >
+            <Button onClick={onRetryResults}>Try again</Button>
+            <Button variant="secondary" onClick={onBackToQuiz}>
               Back to the quiz
-            </button>
+            </Button>
           </div>
         </div>
       </Shell>
@@ -353,31 +348,31 @@ export function ResultsDashboard({
               {/* Two lines on a phone: a 34-character tradition name used to be
                   cut to "Independent/Liberal Cat…" next to the download button. */}
               <span
-                className="line-clamp-2 break-words font-display text-sm leading-snug text-ink sm:line-clamp-1 sm:truncate sm:text-base sm:leading-tight"
+                className="line-clamp-2 break-words text-control font-semibold leading-snug text-ink sm:line-clamp-1 sm:truncate"
                 title={selection?.name ?? undefined}
               >
                 {selection?.name ?? "No matches yet"}
               </span>
               {selection && (
-                <span className="num shrink-0 font-mono text-sm text-accent">
+                <span className="num shrink-0 text-control text-accent">
                   {selection.score}%
                 </span>
               )}
             </div>
           </div>
-          <button
-            type="button"
+          <Button
+            size="sm"
+            icon={Download}
             onClick={download.run}
             disabled={download.busy}
             aria-label={download.label}
             title={download.label}
-            className="inline-flex shrink-0 items-center gap-1.5 border border-cerulean-600 bg-cerulean-600 px-2.5 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-cerulean-800 disabled:opacity-60 sm:px-3"
+            className="shrink-0"
           >
-            <Download aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={2} />
             <span className="hidden sm:inline">
               {download.busy ? "Generating…" : download.label}
             </span>
-          </button>
+          </Button>
         </div>
         <SegmentedTabs
           tabs={tabs}

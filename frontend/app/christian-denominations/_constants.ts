@@ -338,15 +338,15 @@ export const TIER_DESCRIPTIONS = [
 // near these chips is the hover lift, which encodes nothing.
 const TIER_WEIGHT_STRONG = {
   rail: "border-l-4 border-l-ink",
-  numeral: "border-ink bg-ink text-2xs text-paper",
+  numeral: "border-ink bg-ink text-meta text-paper",
 };
 const TIER_WEIGHT_NEUTRAL = {
   rail: "border-l-2 border-l-ink-soft",
-  numeral: "border-ink bg-ink text-3xs text-paper",
+  numeral: "border-ink bg-ink text-micro text-paper",
 };
 const TIER_WEIGHT_QUIET = {
   rail: "",
-  numeral: "border-rule-strong bg-transparent text-3xs text-ink",
+  numeral: "border-rule-strong bg-transparent text-micro text-ink",
 };
 
 export type TierWeight = typeof TIER_WEIGHT_STRONG;

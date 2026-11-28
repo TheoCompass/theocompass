@@ -68,7 +68,7 @@ export function ModeSelectCards({ savedMode, onSelectQuick }: ModeSelectCardsPro
             type="button"
             onClick={mode.onClick}
             aria-disabled={!mode.available}
-            className={`flex items-center gap-3 border-l-2 p-3 text-left transition-colors md:flex-col md:items-stretch md:gap-0 md:p-6 ${
+            className={`flex items-center gap-3 overflow-hidden rounded-card border-l-2 p-3 text-left transition-colors md:flex-col md:items-stretch md:gap-0 md:p-6 ${
               isPrimary
                 ? "border-l-accent bg-paper-raised hover:bg-cerulean-50"
                 : "border-l-rule bg-paper-raised/60 hover:border-l-rule-strong hover:bg-cerulean-50/60"
@@ -83,7 +83,7 @@ export function ModeSelectCards({ savedMode, onSelectQuick }: ModeSelectCardsPro
             <div className="min-w-0 flex-1 md:mt-4">
               <div className="flex items-baseline justify-between gap-2">
                 <h2
-                  className={`font-display text-base md:text-xl ${
+                  className={`font-display text-heading ${
                     isPrimary ? "text-ink" : "text-ink-soft"
                   }`}
                 >
@@ -94,7 +94,7 @@ export function ModeSelectCards({ savedMode, onSelectQuick }: ModeSelectCardsPro
 
               {/* Phone shows one line of orientation so all three modes fit on
                   screen; from sm up the full blurb has room. */}
-              <p className="mt-1 hidden text-sm leading-relaxed text-ink-soft sm:block">
+              <p className="mt-1 hidden text-body leading-relaxed text-ink-soft sm:block">
                 {mode.blurb}
               </p>
 

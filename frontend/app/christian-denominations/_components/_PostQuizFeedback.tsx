@@ -15,6 +15,7 @@ import Link from "next/link";
 import { createClientId, submitQuizFeedback, type FeedbackStance } from "../../../lib/api";
 import { trackEvent } from "../../../lib/gtag";
 import { APP_VERSION } from "../../../lib/site";
+import { Button } from "../../_components/_Button";
 import { SHELL_GUTTERS, WIDTHS } from "./_Shell";
 
 /**
@@ -149,7 +150,7 @@ const NOTE_MAX = 500;
  * it has no border of its own.
  */
 const PICKER_BOX_CLASS =
-  "mt-1.5 max-w-[28rem] border border-rule bg-paper focus-within:outline focus-within:outline-2 focus-within:outline-offset-1 focus-within:outline-cerulean-600";
+  "mt-1.5 max-w-[28rem] overflow-hidden rounded-card border border-rule bg-paper focus-within:outline focus-within:outline-2 focus-within:outline-offset-1 focus-within:outline-cerulean-600";
 
 /**
  * Local memory of which run has been answered, so reloading the same results
@@ -510,7 +511,7 @@ function PickerBox({
       <label
         htmlFor={fieldId}
         id={labelId}
-        className={`block text-2xs font-semibold text-ink-soft${hideLabel ? " sr-only" : ""}`}
+        className={`block text-meta font-semibold text-ink-soft${hideLabel ? " sr-only" : ""}`}
       >
         {label}
       </label>
@@ -553,7 +554,7 @@ function PickerBox({
             autoComplete="off"
             spellCheck={false}
             placeholder={placeholder}
-            className="w-full bg-transparent py-1.5 text-sm text-ink placeholder:text-ink-muted focus-visible:outline-none disabled:cursor-not-allowed"
+            className="w-full bg-transparent py-1.5 text-control text-ink placeholder:text-ink-muted focus-visible:outline-none disabled:cursor-not-allowed"
           />
         </div>
 
@@ -562,14 +563,14 @@ function PickerBox({
         {answer !== null && (
           <div className="flex items-center gap-2 border-t border-rule bg-cerulean-50 px-2.5 py-1.5">
             <Check aria-hidden="true" className="h-3.5 w-3.5 shrink-0 text-cerulean-800" />
-            <span className="min-w-0 flex-1 truncate text-2xs font-semibold text-ink-soft">
+            <span className="min-w-0 flex-1 truncate text-meta font-semibold text-ink-soft">
               {answer.kind === "none" ? coverageName : answer.name}
             </span>
             <button
               type="button"
               onClick={clear}
               aria-label={`Clear ${label.toLowerCase()}`}
-              className="shrink-0 text-3xs font-semibold text-ink-muted underline decoration-rule-strong underline-offset-2 hover:text-ink"
+              className="shrink-0 text-meta font-semibold text-ink-muted underline decoration-rule-strong underline-offset-2 hover:text-ink"
             >
               Clear
             </button>
@@ -609,11 +610,11 @@ function PickerBox({
                     setActive(index);
                     setActiveTouched(true);
                   }}
-                  className={`flex cursor-pointer items-baseline gap-2 px-2.5 py-1.5 text-xs ${
+                  className={`flex cursor-pointer items-baseline gap-2 px-2.5 py-1.5 text-control ${
                     isActive ? "bg-cerulean-100 text-cerulean-900" : "text-ink-soft"
                   }`}
                 >
-                  <span className="num w-8 shrink-0 text-right font-mono text-3xs text-ink-muted">
+                  <span className="num w-8 shrink-0 text-right text-meta text-ink-muted">
                     {option.pos === 0 ? "—" : `#${option.pos}`}
                   </span>
                   <span className="min-w-0 flex-1">{option.name}</span>
@@ -626,7 +627,7 @@ function PickerBox({
           </div>
         )}
       </div>
-      <p id={statusId} role="status" className="mt-1 text-3xs text-ink-muted">
+      <p id={statusId} role="status" className="mt-1 text-micro text-ink-muted">
         {status(choices.length - 1, query)}
       </p>
     </div>
@@ -635,7 +636,7 @@ function PickerBox({
 
 /** The pressed/unpressed look the stance answers share with the old bucket row. */
 function choiceClass(active: boolean): string {
-  return `border px-3 py-1.5 text-left text-xs font-semibold transition-colors ${
+  return `rounded-card border px-3 py-1.5 text-left text-control font-semibold transition-colors ${
     active
       ? "border-cerulean-700 bg-cerulean-100 text-cerulean-900"
       : "border-rule bg-paper text-ink-soft hover:border-rule-strong hover:text-ink"
@@ -970,14 +971,14 @@ export function PostQuizFeedback({
       <section
         id="feedback"
         aria-labelledby={headingId}
-        className="mt-8 max-w-[64rem] border border-rule bg-paper-raised p-5 md:p-7"
+        className="mt-8 max-w-[64rem] rounded-card border border-rule bg-paper-raised p-5 md:p-7"
       >
         <header>
           <p className="meta text-cerulean-800">Your feedback</p>
-          <h2 id={headingId} className="mt-1 font-serif text-xl font-bold text-ink md:text-2xl">
+          <h2 id={headingId} className="mt-1 font-display text-heading font-semibold text-ink">
             How did that go?
           </h2>
-          <p className="mt-2 text-2xs leading-relaxed text-ink-soft">
+          <p className="mt-2 text-meta leading-relaxed text-ink-soft">
             Anonymous. Nothing you type is published.
           </p>
         </header>
@@ -988,12 +989,12 @@ export function PostQuizFeedback({
               ref={confirmationRef}
               role="status"
               tabIndex={-1}
-              className="mt-6 flex items-start gap-3 border border-rule bg-paper p-4 focus:outline-none"
+              className="mt-6 flex items-start gap-3 rounded-card border border-rule bg-paper p-4 focus:outline-none"
             >
               <Check aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-cerulean-800" />
               <div>
-                <p className="text-sm font-semibold text-ink">Thank you — that is recorded.</p>
-                <p className="mt-1 text-2xs leading-relaxed text-ink-soft">
+                <p className="text-control font-semibold text-ink">Thank you — that is recorded.</p>
+                <p className="mt-1 text-meta leading-relaxed text-ink-soft">
                   It is counted in the collective results, anonymously. Nothing else is asked of you.
                 </p>
               </div>
@@ -1002,7 +1003,7 @@ export function PostQuizFeedback({
                 recorded, and inside `role="status"` it would be re-announced as
                 if it were. Only after submitting, too — before that it competes
                 with the form for the one thing this card asks for. */}
-            <p className="mt-3 text-2xs leading-relaxed text-ink-muted">
+            <p className="mt-3 text-meta leading-relaxed text-ink-muted">
               This is an open beta and it changes most weeks —{" "}
               <Link
                 href="/changelog"
@@ -1014,9 +1015,9 @@ export function PostQuizFeedback({
             </p>
           </>
         ) : phase === "failed" ? (
-          <div className="mt-6 border border-punch-500/40 bg-punch-50 p-4">
-            <p className="text-sm font-semibold text-ink">That did not go through.</p>
-            <p className="mt-1.5 text-2xs leading-relaxed text-ink-soft">
+          <div className="mt-6 rounded-card border border-punch-500/40 bg-punch-50 p-4">
+            <p className="text-control font-semibold text-ink">That did not go through.</p>
+            <p className="mt-1.5 text-meta leading-relaxed text-ink-soft">
               Your result is untouched and nothing was lost by trying. Send it again, or write to{" "}
               <a
                 href={fallbackHref(
@@ -1032,13 +1033,9 @@ export function PostQuizFeedback({
               </a>{" "}
               if it keeps failing.
             </p>
-            <button
-              type="button"
-              onClick={() => setPhase("idle")}
-              className="mt-3 inline-flex items-center border border-cerulean-600 bg-cerulean-600 px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-cerulean-800"
-            >
+            <Button size="sm" onClick={() => setPhase("idle")} className="mt-3">
               Try again
-            </button>
+            </Button>
           </div>
         ) : (
           <form onSubmit={(event) => void handleSubmit(event)} className="mt-6 space-y-5">
@@ -1080,7 +1077,7 @@ export function PostQuizFeedback({
                     </button>
                   );
                 })}
-                <span className="ml-2 text-2xs text-ink-soft" aria-live="polite">
+                <span className="ml-2 text-meta text-ink-soft" aria-live="polite">
                   {rating === null ? "Pick 1 to 5" : RATING_LABELS[rating - 1]}
                 </span>
               </div>
@@ -1094,7 +1091,7 @@ export function PostQuizFeedback({
             {topMatchName && (
               <fieldset>
                 <legend className="meta">How close is the top match?</legend>
-                <p className="mt-1 text-2xs leading-relaxed text-ink-muted">
+                <p className="mt-1 text-meta leading-relaxed text-ink-muted">
                   Top match:{" "}
                   <strong className="font-semibold text-ink-soft">{topMatchName}</strong>
                 </p>
@@ -1113,7 +1110,7 @@ export function PostQuizFeedback({
                       className={choiceClass(fitStance === option.value)}
                     >
                       <span className="block">{option.label}</span>
-                      <span className="mt-0.5 block text-3xs font-normal text-ink-muted">
+                      <span className="mt-0.5 block text-micro font-normal text-ink-muted">
                         {option.hint}
                       </span>
                     </button>
@@ -1130,7 +1127,7 @@ export function PostQuizFeedback({
             <fieldset>
               <legend className="meta">Which is closest to your church?</legend>
               {!topMatchName && (
-                <p className="mt-1 text-2xs leading-relaxed text-ink-muted">
+                <p className="mt-1 text-meta leading-relaxed text-ink-muted">
                   This run had no match to judge.
                 </p>
               )}
@@ -1141,7 +1138,7 @@ export function PostQuizFeedback({
               </span>
 
               {churches.length === 0 ? (
-                <p className="mt-2 text-2xs leading-relaxed text-ink-muted">
+                <p className="mt-2 text-meta leading-relaxed text-ink-muted">
                   This run has no ranked list to judge.
                 </p>
               ) : (
@@ -1162,11 +1159,11 @@ export function PostQuizFeedback({
                   {/* What the pick answers without being asked: the tradition it is
                       filed under, read off the two lists. */}
                   {familySent.name !== null && familySent.rank !== null && (
-                    <p className="mt-2 text-3xs leading-relaxed text-ink-muted">
+                    <p className="mt-2 text-meta leading-relaxed text-ink-muted">
                       Filed under{" "}
                       <strong className="font-semibold text-ink-soft">{familySent.name}</strong>{" "}
-                      &middot; <span className="num font-mono">#{familySent.rank}</span> of{" "}
-                      <span className="num font-mono">{familyPlaces.length}</span>
+                      &middot; <span className="num">#{familySent.rank}</span> of{" "}
+                      <span className="num">{familyPlaces.length}</span>
                     </p>
                   )}
                 </div>
@@ -1184,25 +1181,25 @@ export function PostQuizFeedback({
                 rows={2}
                 maxLength={NOTE_MAX}
                 placeholder="One line is plenty — what felt off, or what felt right."
-                className="mt-1 w-full border border-rule bg-paper px-3 py-2 text-sm text-ink placeholder:text-ink-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-cerulean-600"
+                className="mt-1 w-full rounded-card border border-rule bg-paper px-3 py-2 text-control text-ink placeholder:text-ink-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-cerulean-600"
               />
-              <p className="mt-1 flex flex-wrap justify-between gap-2 text-3xs text-ink-muted">
+              <p className="mt-1 flex flex-wrap justify-between gap-2 text-micro text-ink-muted">
                 <span>Read by a moderator. Never published.</span>
-                <span className="num font-mono">
+                <span className="num">
                   {comment.length}/{NOTE_MAX}
                 </span>
               </p>
             </div>
 
             <div className="flex flex-wrap items-center gap-3">
-              <button
+              <Button
                 type="submit"
                 disabled={rating === null || phase === "sending"}
-                className="inline-flex items-center gap-2 border border-cerulean-600 bg-cerulean-600 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-cerulean-800 disabled:cursor-not-allowed disabled:opacity-60"
+                loading={phase === "sending"}
               >
                 {phase === "sending" ? "Sending…" : "Send feedback"}
-              </button>
-              <span className="text-2xs text-ink-muted">
+              </Button>
+              <span className="text-meta text-ink-muted">
                 {rating === null
                   ? "Only a rating is required."
                   : "No sign-up, no follow-up email."}

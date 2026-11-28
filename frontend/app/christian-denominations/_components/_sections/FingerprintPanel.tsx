@@ -97,31 +97,31 @@ function AxisRow({
         <span className="flex items-baseline justify-between gap-2">
           <span className="min-w-0">
             <span
-              className={`block text-3xs uppercase leading-tight tracking-wide ${
+              className={`block text-micro uppercase leading-tight tracking-wide ${
                 isLeft ? "font-semibold text-ink" : "text-ink-muted"
               }`}
             >
               {labels.left}
             </span>
             {labels.hints && (
-              <span className="block text-3xs leading-tight text-ink-muted">
+              <span className="block text-micro leading-tight text-ink-muted">
                 {labels.hints.left}
               </span>
             )}
           </span>
-          <span className="num shrink-0 font-mono text-2xs font-semibold text-ink">
+          <span className="num shrink-0 text-meta font-semibold text-ink">
             {formatSigned(signed)}
           </span>
           <span className="min-w-0 text-right">
             <span
-              className={`block text-3xs uppercase leading-tight tracking-wide ${
+              className={`block text-micro uppercase leading-tight tracking-wide ${
                 isRight ? "font-semibold text-ink" : "text-ink-muted"
               }`}
             >
               {labels.right}
             </span>
             {labels.hints && (
-              <span className="block text-3xs leading-tight text-ink-muted">
+              <span className="block text-micro leading-tight text-ink-muted">
                 {labels.hints.right}
               </span>
             )}
@@ -175,7 +175,7 @@ function AxisRow({
         {/* The topic, always, plus the cue that says this row opens. Before
             this line there was no hint that the row did anything at all: the
             definitions lived behind an invisible tap target. */}
-        <span className="flex items-baseline justify-between gap-2 pb-1.5 text-3xs">
+        <span className="flex items-baseline justify-between gap-2 pb-1.5 text-micro">
           <span className="min-w-0 text-ink-muted">{labels.desc}</span>
           <span className="inline-flex shrink-0 items-center gap-0.5 font-medium text-ink-muted underline decoration-dotted underline-offset-2">
             Details
@@ -189,7 +189,7 @@ function AxisRow({
 
         {/* Always-on verdict: colour and words, no tap required. */}
         {hasCompare && gapStyle && gap !== null && gapUnits !== null && (
-          <span className="flex items-center justify-between gap-2 pb-1.5 text-3xs">
+          <span className="flex items-center justify-between gap-2 pb-1.5 text-micro">
             <span className="flex items-center gap-1 font-semibold" style={{ color: gapStyle.hex }}>
               <span
                 aria-hidden="true"
@@ -206,20 +206,20 @@ function AxisRow({
       </button>
 
       {isZoomed && (
-        <div className="mb-2 border border-rule bg-cerulean-50 px-3 py-2.5 text-xs leading-relaxed">
+        <div className="mb-2 rounded-card border border-rule bg-cerulean-50 px-3 py-2.5 text-control leading-relaxed">
           {/* Both ends, in full. The topic line above the rail names the axis;
               these two sentences say what each pole actually teaches, so a
               reader can place themselves without leaving the results. */}
           {labels.poles && (
             <dl className="border-b border-rule pb-2">
               <div>
-                <dt className="text-3xs font-semibold uppercase tracking-wide text-ink-soft">
+                <dt className="text-micro font-semibold uppercase tracking-wide text-ink-soft">
                   {labels.left}
                 </dt>
                 <dd className="mt-0.5 text-ink-muted">{labels.poles.left}</dd>
               </div>
               <div className="mt-1.5">
-                <dt className="text-3xs font-semibold uppercase tracking-wide text-ink-soft">
+                <dt className="text-micro font-semibold uppercase tracking-wide text-ink-soft">
                   {labels.right}
                 </dt>
                 <dd className="mt-0.5 text-ink-muted">{labels.poles.right}</dd>
@@ -342,8 +342,8 @@ export function FingerprintPanel({
   return (
     <div className="animate-fade-in">
       <div className="border-b border-rule pb-2">
-        <h2 className="font-display text-xl text-ink">Theological fingerprint</h2>
-        <p className="mt-0.5 text-sm text-ink-soft">
+        <h2 className="font-display text-heading text-ink">Theological fingerprint</h2>
+        <p className="mt-0.5 text-body text-ink-soft">
           Your position on {FINGERPRINT_AXIS_COUNT} axes, grouped by area.
         </p>
       </div>
@@ -360,7 +360,7 @@ export function FingerprintPanel({
               const value = event.target.value;
               onSetCompareDenomId(value === "" ? null : value);
             }}
-            className="mt-1 w-full border border-rule-strong px-2.5 py-1.5 text-sm text-ink-soft md:w-72"
+            className="mt-1 w-full rounded-card border border-rule-strong px-2.5 py-1.5 text-control text-ink-soft md:w-72"
           >
             <option value="">— None —</option>
             {allCoordinates.size > 0 ? (
@@ -380,7 +380,7 @@ export function FingerprintPanel({
           </select>
         </div>
 
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 border-t border-rule pt-2 text-2xs md:border-t-0 md:pt-0">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 border-t border-rule pt-2 text-meta md:border-t-0 md:pt-0">
           <span className="flex items-center gap-1.5">
             <span className="inline-block h-3 w-3 rounded-full border-2 border-paper bg-cerulean-900" />
             <span className="text-ink-muted">You</span>
@@ -398,10 +398,10 @@ export function FingerprintPanel({
       {compareStats && compareDenom && (
         <div
           key={compareDenom.name}
-          className="mt-3 animate-fade-in border border-rule bg-paper-raised p-2.5 sm:p-3"
+          className="mt-3 animate-fade-in rounded-card border border-rule bg-paper-raised p-2.5 sm:p-3"
         >
           <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-            <p className="text-xs text-ink-soft">
+            <p className="text-control text-ink-soft">
               You and <strong className="font-semibold text-ink">{compareDenom.name}</strong>
             </p>
           </div>
@@ -410,7 +410,7 @@ export function FingerprintPanel({
               <span key={row.axis} className="flex-1" style={{ backgroundColor: row.hex }} />
             ))}
           </div>
-          <div className="mt-1.5 flex flex-wrap gap-x-4 gap-y-1 text-2xs text-ink-muted">
+          <div className="mt-1.5 flex flex-wrap gap-x-4 gap-y-1 text-meta text-ink-muted">
             <span>
               <strong className="num text-ink">{compareStats.aligned}</strong> of{" "}
               {compareStats.total} aligned
@@ -449,7 +449,7 @@ export function FingerprintPanel({
                 className="flex w-full items-center justify-between gap-3 px-3.5 py-2 text-left transition-colors hover:bg-cerulean-50"
               >
                 <span className="min-w-0">
-                  <span className="block truncate text-sm font-medium text-ink">
+                  <span className="block truncate text-control font-medium text-ink">
                     {catData.label}
                   </span>
                   <span className="meta block truncate normal-case tracking-normal">

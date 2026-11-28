@@ -1357,10 +1357,10 @@ export default function QuizController() {
         {modals}
         <main id="main-content" className="flex-grow flex flex-col items-center justify-center p-6 max-w-4xl mx-auto animate-fade-in-up">
           <span className="meta">TheoCompass · {APP_STAGE}</span>
-          <h1 className="font-display text-3xl md:text-4xl mt-2 mb-3 text-center text-ink">
+          <h1 className="mt-2 mb-3 text-center font-display text-heading text-ink">
             How deep do you want to go?
           </h1>
-          <p className="text-ink-soft mb-8 text-center max-w-xl text-sm leading-relaxed">
+          <p className="mb-8 max-w-xl text-center text-body leading-relaxed text-ink-soft">
             30 to 120 questions on the doctrines that separate traditions. Progress
             is saved automatically.
           </p>
@@ -1451,7 +1451,7 @@ export default function QuizController() {
               defaults, so you can continue without moving them. These are live
               — drag them.
             </p>
-            <div className="mt-4 border border-rule bg-paper p-4">
+            <div className="mt-4 rounded-card border border-rule bg-paper p-4">
               <AxisSlider
                 legend="How sure are you?"
                 labels={CERTAINTY_LABELS}
@@ -1553,7 +1553,7 @@ export default function QuizController() {
           id="main-content"
           className="mx-auto flex w-full max-w-[56rem] flex-grow flex-col px-4 py-6 md:px-8 md:py-10 animate-fade-in"
         >
-          <div className="border border-rule bg-paper-raised px-4 py-6 sm:px-8 sm:py-8">
+          <div className="rounded-card border border-rule bg-paper-raised px-4 py-6 sm:px-8 sm:py-8">
             <h1 className="font-display text-heading text-ink">
               How to take the quiz
             </h1>
@@ -1580,10 +1580,10 @@ export default function QuizController() {
             
             <div
               key={tutorialStep}
-              className="mt-4 min-h-40 border border-rule bg-paper p-4 animate-fade-in-up"
+              className="mt-4 min-h-40 animate-fade-in-up rounded-card border border-rule bg-paper p-4"
             >
               <div className="mb-3 flex items-center gap-2">
-                <span className="num flex h-6 min-w-6 items-center justify-center rounded-card bg-accent px-1 text-2xs font-semibold text-white">
+                <span className="num flex h-6 min-w-6 items-center justify-center rounded-card bg-accent px-1 text-meta font-semibold text-white">
                   {tutorialStep + 1}
                 </span>
                 <h2 className="text-body font-medium text-ink">
@@ -1642,7 +1642,7 @@ export default function QuizController() {
             {!isLastStep && (
               <div className="mt-3">
                 {showSkipConfirm ? (
-                  <div className="border border-rule bg-paper p-3">
+                  <div className="rounded-card border border-rule bg-paper p-3">
                     <p className="text-body font-medium text-ink">
                       Skip the walkthrough and start with the questions?
                     </p>
@@ -1677,7 +1677,7 @@ export default function QuizController() {
             )}
 
             {error && (
-              <div className="mt-4 flex flex-wrap items-start justify-between gap-x-4 gap-y-2 border border-punch-300 bg-punch-soft p-4 text-body text-punch-ink">
+              <div className="mt-4 flex flex-wrap items-start justify-between gap-x-4 gap-y-2 rounded-card border border-punch-300 bg-punch-soft p-4 text-body text-punch-ink">
                 <span className="min-w-0 flex-1">{error}</span>
                 <Button
                   variant="ghost"
@@ -1826,9 +1826,9 @@ export default function QuizController() {
         {/* GLOBAL FOOTER */}
         <footer className="mt-auto w-full border-t border-rule bg-paper py-8 px-6 text-center">
           <div className="mx-auto flex max-w-3xl flex-col items-center">
-            <p className="mb-5 max-w-md font-serif text-base italic leading-relaxed text-ink-soft">
+            <p className="mb-5 max-w-md text-body leading-relaxed text-ink-soft">
               “He is before all things, and in him all things hold together.”
-              <span className="mt-1 block text-xs not-italic text-ink-muted">
+              <span className="mt-1 block text-meta text-ink-muted">
                 Colossians 1:17
               </span>
             </p>
@@ -1846,7 +1846,7 @@ export default function QuizController() {
               <a href="https://ko-fi.com/oroq" target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-accent">Support on Ko-fi</a>
               <a href="mailto:theocompass.project@gmail.com" className="transition-colors hover:text-ink">Contact</a>
             </div>
-            <div className="mt-6 space-y-1 border-t border-rule pt-4 text-2xs text-ink-muted">
+            <div className="mt-6 space-y-1 border-t border-rule pt-4 text-meta text-ink-muted">
               <p>Built for informed decisions, not persuasion.</p>
               <p>© 2026 Oroq / TheoCompass Project</p>
             </div>
@@ -1880,7 +1880,7 @@ export default function QuizController() {
           <div
             role="status"
             aria-live="polite"
-            className="flex items-center gap-2 border border-rule-strong bg-paper-raised px-3 py-1.5 text-xs font-medium text-ink animate-scale-in-out"
+            className="flex items-center gap-2 rounded-card border border-rule-strong bg-paper-raised px-3 py-1.5 text-meta font-medium text-ink animate-scale-in-out"
           >
             <svg className="h-3.5 w-3.5 text-sage" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
