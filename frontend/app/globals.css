@@ -354,16 +354,6 @@
   }
   .animate-fade-in { animation: fade-in 0.3s ease-out forwards; }
 
-  @keyframes shimmer {
-    0% { background-position: -200% 0; }
-    100% { background-position: 200% 0; }
-  }
-  .animate-shimmer {
-    background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.3) 50%, transparent 100%);
-    background-size: 200% 100%;
-    animation: shimmer 2s ease-in-out infinite;
-  }
-
   @keyframes scale-in-out {
     0% { transform: scale(0.8); opacity: 0; }
     20% { transform: scale(1.05); opacity: 1; }
