@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { ArrowRight, Menu, X } from "lucide-react";
 import { COMMUNITY, SITE_NAV } from "../../lib/site";
+import { ButtonLink } from "./_Button";
 import { cx } from "./_cx";
 
 /**
@@ -100,14 +101,15 @@ export function MobileMenu({ current }: { current?: string }) {
                 {COMMUNITY.label}
               </a>
               <div className="py-3">
-                <Link
+                <ButtonLink
                   href="/christian-denominations"
+                  icon={ArrowRight}
+                  iconPosition="end"
                   onClick={() => setOpen(false)}
-                  className="flex items-center justify-center gap-1.5 bg-accent px-4 py-2.5 text-body font-semibold text-white transition-colors hover:bg-accent-deep"
+                  className="w-full"
                 >
                   Start the quiz
-                  <ArrowRight aria-hidden="true" className="h-4 w-4" strokeWidth={2} />
-                </Link>
+                </ButtonLink>
               </div>
             </nav>
           </div>

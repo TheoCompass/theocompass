@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { Container, type ContainerWidth } from "./_Container";
+import { ButtonLink } from "./_Button";
 import { MobileMenu } from "./_MobileMenu";
 import { cx } from "./_cx";
 import { SITE_NAV } from "../../lib/site";
@@ -79,12 +80,9 @@ export function SiteHeader({
                 {item.label}
               </Link>
             ))}
-            <Link
-              href="/christian-denominations"
-              className="border border-cerulean-900 bg-cerulean-900 px-3 py-1.5 text-meta font-semibold text-paper transition-colors hover:bg-cerulean-800"
-            >
+            <ButtonLink href="/christian-denominations" size="sm">
               Start the quiz
-            </Link>
+            </ButtonLink>
           </nav>
         )}
 

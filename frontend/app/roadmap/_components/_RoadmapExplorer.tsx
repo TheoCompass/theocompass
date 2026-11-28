@@ -23,6 +23,7 @@ import { RoadmapActions } from "./_RoadmapActions";
 import { SectionIntro } from "../../_components/_Heading";
 import { Container } from "../../_components/_Container";
 import { SiteHeader } from "../../_components/_SiteHeader";
+import { Button, buttonClasses } from "../../_components/_Button";
 
 /**
  * The roadmap page's one client component.
@@ -97,11 +98,11 @@ function Summary({
               type="button"
               aria-pressed={active}
               onClick={() => onFilterChange(option.value)}
-              className={`flex items-center gap-1.5 border px-2 py-1 meta font-semibold transition-colors ${
-                active
-                  ? "border-cerulean-900 bg-cerulean-900 text-paper"
-                  : "border-rule text-ink-soft hover:bg-muted-soft hover:text-ink"
-              }`}
+              className={buttonClasses({
+                variant: active ? "primary" : "secondary",
+                size: "sm",
+                className: "meta font-semibold",
+              })}
             >
               {option.value !== "all" && (
                 <span
@@ -266,14 +267,15 @@ export function RoadmapExplorer() {
               {error.heading}
             </p>
             <p className="mt-1 text-meta leading-relaxed text-ink-soft">{error.message}</p>
-            <button
-              type="button"
+            <Button
+              variant="secondary"
+              size="sm"
+              icon={RotateCcw}
               onClick={() => void load()}
-              className="mt-3 flex items-center gap-1.5 border border-rule-strong bg-paper-raised px-2.5 py-1.5 text-meta font-medium text-ink-soft transition-colors hover:bg-muted-soft hover:text-ink"
+              className="mt-3"
             >
-              <RotateCcw aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={1.75} />
               Try again
-            </button>
+            </Button>
           </div>
         )}
         {data && (

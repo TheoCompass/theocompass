@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useState } from "react";
 import { ArrowRight } from "lucide-react";
 import { fetchRoadmap } from "../../lib/api";
@@ -14,6 +13,7 @@ import {
 } from "../../lib/roadmap";
 import { Heading, SectionIntro } from "./_Heading";
 import { Section } from "./_Section";
+import { ButtonLink } from "./_Button";
 
 /**
  * The landing page's roadmap: three milestones, not eight phases.
@@ -101,13 +101,14 @@ export function RoadmapMilestones() {
           ))}
         </ol>
 
-        <Link
+        <ButtonLink
           href="/roadmap"
-          className="mt-6 flex w-full items-center justify-center gap-2 border border-cerulean-900 bg-cerulean-900 px-4 py-2.5 text-body font-semibold text-paper transition-colors hover:bg-cerulean-800 md:mt-4 md:inline-flex md:w-auto"
+          icon={ArrowRight}
+          iconPosition="end"
+          className="mt-6 w-full md:mt-4 md:w-auto"
         >
           {data ? `See all ${data.totals.tasks} tasks` : "See the full roadmap"}
-          <ArrowRight aria-hidden="true" className="h-4 w-4" strokeWidth={2} />
-        </Link>
+        </ButtonLink>
       </Section>
   );
 }

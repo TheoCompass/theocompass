@@ -16,6 +16,7 @@ import { Heading, SectionIntro } from "./_components/_Heading";
 import { Section } from "./_components/_Section";
 import { Container } from "./_components/_Container";
 import { SiteHeader } from "./_components/_SiteHeader";
+import { ButtonLink } from "./_components/_Button";
 
 /**
  * The landing page, reworked for a phone first.
@@ -262,12 +263,9 @@ export default function Home() {
             className="mt-6 flex w-full animate-fade-in-up flex-col gap-3 sm:w-auto sm:flex-row"
             style={{ animationDelay: "220ms", animationFillMode: "both" }}
           >
-            <Link
-              href="/christian-denominations"
-              className="border border-paper bg-paper px-6 py-3 text-center text-body font-semibold text-cerulean-900 transition-[background-color,transform] hover:-translate-y-0.5 hover:bg-cerulean-100 motion-reduce:hover:translate-y-0"
-            >
+            <ButtonLink href="/christian-denominations" className="w-full sm:w-auto">
               Take the quiz
-            </Link>
+            </ButtonLink>
             <Link
               href="#roadmap"
               className="px-6 py-3 text-center text-body font-semibold text-cerulean-100 underline decoration-cerulean-300/50 underline-offset-4 transition-colors hover:text-paper hover:decoration-cerulean-300"
@@ -337,12 +335,9 @@ export default function Home() {
             <QuizAccuracy />
           </dl>
 
-          <Link
-            href="/christian-denominations"
-            className="mt-5 inline-block border border-cerulean-900 bg-cerulean-900 px-5 py-2.5 text-body font-semibold text-paper transition-colors hover:bg-cerulean-800"
-          >
+          <ButtonLink href="/christian-denominations" className="mt-5">
             Start the quiz
-          </Link>
+          </ButtonLink>
         </div>
 
         <LiveStats />
@@ -502,12 +497,9 @@ export default function Home() {
         it from covering the footer.
       */}
       <div className="fixed inset-x-0 bottom-0 z-40 border-t border-rule bg-paper-raised/95 px-4 py-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))] backdrop-blur md:hidden">
-        <Link
-          href="/christian-denominations"
-          className="block border border-cerulean-900 bg-cerulean-900 px-4 py-2.5 text-center text-body font-semibold text-paper"
-        >
+        <ButtonLink href="/christian-denominations" className="w-full">
           Start the quiz
-        </Link>
+        </ButtonLink>
       </div>
     </div>
   );

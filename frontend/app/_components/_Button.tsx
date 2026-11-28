@@ -32,7 +32,7 @@ export type ButtonTone = "default" | "danger";
  *  already import it from here. */
 
 const BASE =
-  "inline-flex items-center justify-center gap-2 rounded-md text-body font-medium transition-colors disabled:pointer-events-none disabled:opacity-50";
+  "inline-flex items-center justify-center gap-2 rounded-card text-body font-medium transition-colors disabled:pointer-events-none disabled:opacity-50";
 
 const SIZES: Record<ButtonSize, string> = {
   sm: "h-10 px-3",
@@ -200,7 +200,7 @@ export function IconButton({
       aria-label={label}
       title={label}
       className={cx(
-        "inline-flex items-center justify-center rounded-md transition-colors disabled:pointer-events-none disabled:opacity-50",
+        "inline-flex items-center justify-center rounded-card transition-colors disabled:pointer-events-none disabled:opacity-50",
         ICON_SIZES[size],
         tone === "danger" ? DANGER[variant] : VARIANTS[variant],
         className,
