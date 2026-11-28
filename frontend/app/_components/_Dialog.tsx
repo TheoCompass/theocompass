@@ -1,8 +1,11 @@
 "use client";
 
-import { useEffect, useId, useRef, type ReactNode } from "react";
+import { useId, useRef, type ReactNode } from "react";
 import { X } from "lucide-react";
 import { buttonClasses, IconButton } from "./_Button";
+import { useModalA11y } from "./_useModalA11y";
+
+export { isAnyDialogOpen } from "./_useModalA11y";
 
 /**
  * The one modal.
@@ -31,23 +34,6 @@ export const DIALOG_BUTTON = {
   danger: buttonClasses({ variant: "primary", tone: "danger" }),
 } as const;
 
-const FOCUSABLE =
-  'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
-
-/**
- * How many dialogs are open right now.
- *
- * The quiz binds `1`–`4`, `Enter`, `N`, `S` and `H` on `window`, so a shortcut
- * typed into a dialog's note field would also tick an answer behind the scrim.
- * One marker on `document.body` covers every dialog at once, instead of each
- * caller threading a "don't listen" flag down to whoever owns the listener.
- */
-let openDialogCount = 0;
-
-export function isAnyDialogOpen(): boolean {
-  return document.body.dataset.dialogOpen === "true";
-}
-
 export function Dialog({
   open,
   onClose,
@@ -69,63 +55,9 @@ export function Dialog({
 }) {
   const panelRef = useRef<HTMLDivElement>(null);
   const titleId = useId();
-
-  useEffect(() => {
-    if (!open) return;
-
-    const trigger = document.activeElement as HTMLElement | null;
-    const { overflow } = document.body.style;
-    document.body.style.overflow = "hidden";
-    openDialogCount += 1;
-    document.body.dataset.dialogOpen = "true";
-
-    // Browsers disagree about when the node is focusable after mount; a frame
-    // is enough and avoids focusing inside a not-yet-painted panel.
-    const frame = window.requestAnimationFrame(() => {
-      const target = initialFocusRef?.current ?? panelRef.current?.querySelector<HTMLElement>(FOCUSABLE);
-      (target ?? panelRef.current)?.focus();
-    });
-
-    return () => {
-      window.cancelAnimationFrame(frame);
-      document.body.style.overflow = overflow;
-      openDialogCount = Math.max(0, openDialogCount - 1);
-      if (openDialogCount === 0) delete document.body.dataset.dialogOpen;
-      trigger?.focus?.();
-    };
-  }, [open, initialFocusRef]);
-
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (event: KeyboardEvent) => {
-      // `defaultPrevented` lets an inner control (a field that consumes Escape
-      // to collapse itself) win without racing the listener order.
-      if (event.key === "Escape" && !event.defaultPrevented) {
-        event.preventDefault();
-        onClose();
-      }
-    };
-    document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
-  }, [open, onClose]);
+  const { trapTab } = useModalA11y({ open, onClose, panelRef, initialFocusRef });
 
   if (!open) return null;
-
-  /** Keep Tab inside: the page behind is still in the tab order otherwise. */
-  const trapTab = (event: React.KeyboardEvent) => {
-    if (event.key !== "Tab") return;
-    const focusable = panelRef.current?.querySelectorAll<HTMLElement>(FOCUSABLE);
-    if (!focusable || focusable.length === 0) return;
-    const first = focusable[0];
-    const last = focusable[focusable.length - 1];
-    if (event.shiftKey && document.activeElement === first) {
-      event.preventDefault();
-      last.focus();
-    } else if (!event.shiftKey && document.activeElement === last) {
-      event.preventDefault();
-      first.focus();
-    }
-  };
 
   return (
     <div

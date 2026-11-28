@@ -1,11 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowRight, Menu, X } from "lucide-react";
 import { COMMUNITY, SITE_NAV } from "../../lib/site";
-import { ButtonLink } from "./_Button";
+import { ButtonLink, IconButton } from "./_Button";
 import { cx } from "./_cx";
+import { useModalA11y } from "./_useModalA11y";
 
 /**
  * The phone drawer.
@@ -15,32 +16,32 @@ import { cx } from "./_cx";
  * component for one boolean. It is now the only part of the masthead that needs
  * state, so the pages that render the masthead can stay on the server.
  *
- * Escape and a resize to desktop both close it: without the second, the drawer
- * survives a resize as an invisible open state, and the next tap on the
- * hamburger reads as "already open".
+ * It is a modal, and now behaves like one: `role="dialog"`, `aria-modal`, focus
+ * moves into the sheet and returns to the hamburger, Tab stays inside it, and
+ * Escape closes - all from `useModalA11y`, the same hook `_Dialog` uses. It used
+ * to close on Escape and nothing else, so a keyboard user tabbed straight past
+ * the four links into the page behind the scrim, and a screen reader never
+ * heard that the menu was a boundary at all.
  *
- * Commit note: focus trapping, `aria-modal` and the return-to-trigger live in
- * commit 9, where `useModalA11y` is extracted from `_Dialog`.
+ * A resize to desktop closes it, from this component rather than the hook: an
+ * open drawer that survives a resize is an invisible open state, and the next
+ * tap on the hamburger then reads as "already open".
  */
 export function MobileMenu({ current }: { current?: string }) {
   const [open, setOpen] = useState(false);
+  const panelRef = useRef<HTMLDivElement>(null);
+  const close = () => setOpen(false);
 
   useEffect(() => {
-    if (!open) return;
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpen(false);
-    };
     const desktop = window.matchMedia("(min-width: 48rem)");
     const onBreakpoint = () => {
       if (desktop.matches) setOpen(false);
     };
-    document.addEventListener("keydown", onKeyDown);
     desktop.addEventListener("change", onBreakpoint);
-    return () => {
-      document.removeEventListener("keydown", onKeyDown);
-      desktop.removeEventListener("change", onBreakpoint);
-    };
-  }, [open]);
+    return () => desktop.removeEventListener("change", onBreakpoint);
+  }, []);
+
+  const { trapTab } = useModalA11y({ open, onClose: close, panelRef });
 
   return (
     <div className="md:hidden">
@@ -49,14 +50,10 @@ export function MobileMenu({ current }: { current?: string }) {
         onClick={() => setOpen((wasOpen) => !wasOpen)}
         aria-expanded={open}
         aria-controls="mobile-menu"
-        aria-label={open ? "Close menu" : "Open menu"}
+        aria-label="Open menu"
         className="p-2 text-ink-soft transition-colors hover:bg-muted-soft hover:text-ink"
       >
-        {open ? (
-          <X aria-hidden="true" className="h-5 w-5" strokeWidth={1.75} />
-        ) : (
-          <Menu aria-hidden="true" className="h-5 w-5" strokeWidth={1.75} />
-        )}
+        <Menu aria-hidden="true" className="h-5 w-5" strokeWidth={1.75} />
       </button>
 
       {open && (
@@ -65,23 +62,33 @@ export function MobileMenu({ current }: { current?: string }) {
               with nothing saying where it ended. A scrim closes it and marks the
               boundary; `top-full` starts it under the header, which is why it can
               live inside a `backdrop-blur` parent at all. */}
-          <button
-            type="button"
-            aria-label="Close menu"
-            onClick={() => setOpen(false)}
+          <div
+            aria-hidden="true"
+            onClick={close}
             className="animate-fade-in absolute left-0 top-full h-[100dvh] w-full cursor-default bg-ink/25"
           />
 
           <div
             id="mobile-menu"
-            className="animate-fade-in absolute left-0 top-full z-10 w-full border-b border-rule bg-paper-raised"
+            ref={panelRef}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Site menu"
+            tabIndex={-1}
+            onKeyDown={trapTab}
+            className="animate-fade-in absolute inset-x-0 top-full z-10 border-b border-rule bg-paper-raised outline-none"
           >
+            <div className="flex items-center justify-between border-b border-rule px-5 py-1.5">
+              <span className="meta">Menu</span>
+              <IconButton label="Close menu" icon={X} size="sm" onClick={close} />
+            </div>
+
             <nav aria-label="Site" className="px-5 text-body font-medium text-ink-soft">
               {SITE_NAV.map((item) => (
                 <Link
                   key={item.href}
                   href={item.href}
-                  onClick={() => setOpen(false)}
+                  onClick={close}
                   aria-current={current === item.href ? "page" : undefined}
                   className={cx(
                     "block border-b border-rule py-3 transition-colors hover:text-ink",
@@ -95,7 +102,7 @@ export function MobileMenu({ current }: { current?: string }) {
                 href={COMMUNITY.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={() => setOpen(false)}
+                onClick={close}
                 className="block border-b border-rule py-3 transition-colors hover:text-ink"
               >
                 {COMMUNITY.label}
@@ -105,7 +112,7 @@ export function MobileMenu({ current }: { current?: string }) {
                   href="/christian-denominations"
                   icon={ArrowRight}
                   iconPosition="end"
-                  onClick={() => setOpen(false)}
+                  onClick={close}
                   className="w-full"
                 >
                   Start the quiz
@@ -118,3 +125,4 @@ export function MobileMenu({ current }: { current?: string }) {
     </div>
   );
 }
+

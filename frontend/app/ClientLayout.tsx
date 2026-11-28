@@ -11,8 +11,10 @@ import CookieConsent from 'react-cookie-consent';
  * footer strip: navy ground, hairline top, an accent button in the same caps
  * treatment as every other label.
  *
- * It sits at z-60 because the landing page's mobile call-to-action is at z-40;
- * without that, a first visit stacks two bars on top of each other.
+ * It sits at z-40: one rung above the masthead (z-30) and level with the drawer,
+ * both of which it must cover. It used to be z-60 because the landing page's
+ * sticky call to action was at z-40 and stacked a second bar over it on a first
+ * visit - that bar is gone, and the ladder is in `docs/DESIGN_SYSTEM.md`.
  *
  * Accept-only is deliberate. Analytics loads unconditionally from `layout.tsx`,
  * so a "Decline" button here would set a cookie and change nothing - a choice
@@ -36,7 +38,7 @@ export default function ClientLayout({
         expires={365}
         sameSite="strict"
         ariaAcceptLabel="Accept analytics cookies"
-        containerClasses="fixed inset-x-0 bottom-0 z-[60] flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-cerulean-800 bg-ink px-4 py-3 text-body text-paper md:px-6"
+        containerClasses="fixed inset-x-0 bottom-0 z-40 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-cerulean-800 bg-ink px-4 py-3 text-body text-paper md:px-6"
         contentClasses="min-w-0 flex-1 leading-snug"
         buttonWrapperClasses="shrink-0"
         buttonClasses="bg-accent px-3 py-1.5 meta font-semibold text-white transition-colors hover:bg-accent-deep"

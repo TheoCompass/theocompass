@@ -215,7 +215,7 @@ const BETA_PREVIEWS = [BetaDatabasePreview, BetaCompassPreview, BetaComparePrevi
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen flex-col bg-paper pb-16 font-sans text-ink md:pb-0">
+    <div className="flex min-h-screen flex-col bg-paper font-sans text-ink">
       {/* 1. Header - one chrome band, the same one every page wears */}
       <SiteHeader current="/" />
 
@@ -478,15 +478,12 @@ export default function Home() {
       </footer>
 
       {/*
-        Sticky mobile call to action. The hero button scrolls away on a phone, so
-        the one action that matters stays reachable; the padding on the root keeps
-        it from covering the footer.
+        The sticky phone call to action used to live here: a navy bar at z-40 with
+        `pb-16` on the page to keep it off the footer. It was a second copy of the
+        hero's only action, it sat under the consent bar on a first visit, and it
+        overlapped the very link it duplicated. The hero and the masthead both
+        carry the action, and the drawer repeats it a thumb away.
       */}
-      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-rule bg-paper-raised/95 px-4 py-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))] backdrop-blur md:hidden">
-        <ButtonLink href="/christian-denominations" className="w-full">
-          Start the quiz
-        </ButtonLink>
-      </div>
     </div>
   );
 }
