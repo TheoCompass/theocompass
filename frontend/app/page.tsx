@@ -14,6 +14,7 @@ import { QuizAccuracy } from "./_components/_QuizAccuracy";
 import { RoadmapMilestones } from "./_components/_RoadmapMilestones";
 import { Heading, SectionIntro } from "./_components/_Heading";
 import { Section } from "./_components/_Section";
+import { Container } from "./_components/_Container";
 
 /**
  * The landing page, reworked for a phone first.
@@ -219,7 +220,8 @@ export default function Home() {
   return (
     <div className="flex min-h-screen flex-col bg-paper pb-16 font-sans text-ink md:pb-0">
       {/* 1. Header - one row, one accent, nothing rounded */}
-      <header className="sticky top-0 z-50 flex w-full items-center justify-between border-b border-rule bg-paper/95 px-4 py-2.5 backdrop-blur-md md:px-12 md:py-3">
+      <header className="sticky top-0 z-50 border-b border-rule bg-paper/95 backdrop-blur-md">
+        <Container width="article" className="flex items-center justify-between py-2.5 md:py-3">
         <Link href="/" className="flex items-center gap-3">
           <Image
             src="/logo.png"
@@ -327,6 +329,7 @@ export default function Home() {
             </div>
           </>
         )}
+        </Container>
       </header>
 
       {/* 2. Hero - one artwork layer at every width, cropped from the centre */}
@@ -349,7 +352,7 @@ export default function Home() {
           <div className="absolute inset-0 bg-gradient-to-b from-cerulean-900/45 via-cerulean-900/60 to-cerulean-900" />
         </div>
 
-        <div className="relative z-10 flex w-full max-w-3xl flex-col items-center px-4 py-12 text-center md:py-24">
+        <Container width="article" className="relative z-10 flex flex-col items-center py-12 text-center md:py-24">
           {/* The badge used to be 10px cerulean-200 with a 40%-opacity border on
               a navy gradient: the first thing on the page was the least visible.
               Punch fill, a live dot, and a slow sweep — all killed by the global
@@ -402,13 +405,13 @@ export default function Home() {
               What comes next
             </Link>
           </div>
-        </div>
+        </Container>
       </main>
 
 
       {/* 3. The one live product - a single card, not a pitch deck */}
       <Section id="products">
-        <div className="reveal-static mx-auto max-w-3xl border border-rule bg-paper-raised p-5 md:p-8">
+        <div className="reveal-static border border-rule bg-paper-raised p-5 md:p-8">
           <SectionIntro
             eyebrow="Now in open beta"
             title="Denomination alignment quiz"
@@ -477,7 +480,7 @@ export default function Home() {
 
       {/* 4. What the beta adds - an accordion that shows the product, not tells */}
       <Section tone="raised">
-        <div className="reveal-static mx-auto max-w-3xl">
+        <div className="reveal-static">
           <SectionIntro
             title="What the beta adds"
             lede={
@@ -568,8 +571,8 @@ export default function Home() {
       <RoadmapMilestones />
 
       {/* 6. Footer - the support link lives here instead of in its own section */}
-      <footer className="w-full bg-paper-raised px-4 py-10 md:px-6 md:py-12">
-        <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
+      <footer className="w-full bg-paper-raised py-10 md:py-12">
+        <Container width="article" className="flex flex-col items-center text-center">
           <p className="max-w-[34ch] font-display text-heading italic leading-snug text-ink-soft md:max-w-none">
             &ldquo;He is before all things, and in him all things hold together.&rdquo; &ndash; Colossians 1:17
           </p>
@@ -620,7 +623,7 @@ export default function Home() {
 
           <p className="mt-4 text-meta text-ink-muted">Built for informed decision, not persuasion.</p>
           <p className="mt-1 text-meta text-ink-muted">&copy; 2026 Oroq / TheoCompass Project</p>
-        </div>
+        </Container>
       </footer>
 
       {/*

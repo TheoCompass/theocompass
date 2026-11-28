@@ -85,11 +85,10 @@ export function RoadmapMilestones() {
 
   return (
     <Section id="roadmap">
-      <div className="mx-auto max-w-3xl">
-        <SectionIntro
-          title="Roadmap"
-          lede="Beta first, then the full standard mode, then the deep end. The eight phases behind these three milestones are on the roadmap page, task by task."
-        />
+      <SectionIntro
+        title="Roadmap"
+        lede="Beta first, then the full standard mode, then the deep end. The eight phases behind these three milestones are on the roadmap page, task by task."
+      />
 
         <ol className="-mx-4 mt-6 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-3 md:mx-0 md:mt-8 md:block md:overflow-visible md:px-0 md:pb-0">
           {ROADMAP_MILESTONES.map((milestone, index) => (
@@ -109,8 +108,7 @@ export function RoadmapMilestones() {
           {data ? `See all ${data.totals.tasks} tasks` : "See the full roadmap"}
           <ArrowRight aria-hidden="true" className="h-4 w-4" strokeWidth={2} />
         </Link>
-      </div>
-    </Section>
+      </Section>
   );
 }
 

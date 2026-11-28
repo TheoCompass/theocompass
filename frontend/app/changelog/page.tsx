@@ -13,6 +13,7 @@ import {
 } from "../../lib/changelog";
 import { APP_STAGE, APP_VERSION, formatBuildDate } from "../../lib/site";
 import { Heading, SectionIntro } from "../_components/_Heading";
+import { Container } from "../_components/_Container";
 
 /**
  * What changed, and when.
@@ -134,7 +135,7 @@ function CommitEntry({ entry }: { entry: ChangelogEntry }) {
 function MonthSection({ month }: { month: ChangelogMonth }) {
   return (
     <section id={month.key} className="scroll-mt-24">
-      <div className="sticky top-0 z-10 -mx-5 flex items-baseline justify-between gap-3 border-b border-rule bg-paper/95 px-5 py-2 backdrop-blur-md md:-mx-8 md:px-8">
+      <div className="sticky top-0 z-10 -mx-5 flex items-baseline justify-between gap-3 border-b border-rule bg-paper/95 px-5 py-2 backdrop-blur-md md:-mx-8 md:px-8 lg:-mx-10 lg:px-10">
         <Heading level={2}>{month.label}</Heading>
         <span className="meta">{month.entries.length} changes</span>
       </div>
@@ -154,7 +155,7 @@ export default function ChangelogPage() {
   return (
     <div className="flex min-h-screen flex-col bg-paper font-sans text-ink">
       <header className="border-b border-rule bg-paper/95 backdrop-blur-md">
-        <div className="mx-auto flex w-full max-w-3xl items-center gap-3 px-5 py-2.5 md:px-8 md:py-3">
+        <Container width="article" className="flex items-center gap-3 py-2.5 md:py-3">
           <Link href="/" className="flex items-center gap-2.5">
             <Image
               src="/logo.png"
@@ -178,10 +179,10 @@ export default function ChangelogPage() {
             <span className="hidden sm:inline">Roadmap</span>
             <span className="sr-only sm:hidden">Back to the roadmap</span>
           </Link>
-        </div>
+        </Container>
       </header>
 
-      <main className="mx-auto w-full max-w-3xl flex-1 px-5 pb-16 md:px-8 md:pb-20">
+      <Container as="main" id="main-content" width="article" className="flex-1 pb-16 md:pb-20">
         <div className="pt-8 md:pt-12">
           <SectionIntro
             level={1}
@@ -259,7 +260,7 @@ export default function ChangelogPage() {
             Generated from Git &middot; {ENTRIES.length} commits
           </p>
         </footer>
-      </main>
+      </Container>
     </div>
   );
 }

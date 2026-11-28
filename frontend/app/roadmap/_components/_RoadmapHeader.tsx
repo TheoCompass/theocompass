@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, Lock, MessageSquare, Terminal } from "lucide-react";
+import { Container } from "../../_components/_Container";
 
 /**
  * The roadmap's own chrome.
@@ -23,7 +24,7 @@ export function RoadmapHeader({
 }) {
   return (
     <header className="border-b border-rule bg-paper/95 backdrop-blur-md">
-      <div className="mx-auto flex w-full max-w-[64rem] items-center gap-3 px-5 py-2.5 md:px-8 md:py-3">
+      <Container width="reading" className="flex items-center gap-3 py-2.5 md:py-3">
         <Link href="/" className="flex items-center gap-2.5">
           <Image
             src="/logo.png"
@@ -85,7 +86,7 @@ export function RoadmapHeader({
             <span className="sr-only sm:hidden">Back to the main page</span>
           </Link>
         </div>
-      </div>
+      </Container>
     </header>
   );
 }

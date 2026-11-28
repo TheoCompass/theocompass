@@ -21,6 +21,7 @@ import { ModUnlockDialog } from "./_ModUnlockDialog";
 import { PhaseCard, StatusBar } from "./_PhaseCard";
 import { RoadmapHeader } from "./_RoadmapHeader";
 import { SectionIntro } from "../../_components/_Heading";
+import { Container } from "../../_components/_Container";
 
 /**
  * The roadmap page's one client component.
@@ -217,10 +218,7 @@ export function RoadmapExplorer() {
         onUnlock={() => setUnlockOpen(true)}
       />
 
-      <main
-        id="main-content"
-        className="mx-auto w-full max-w-[64rem] flex-1 px-5 pb-16 pt-8 md:px-8 md:pt-10"
-      >
+      <Container as="main" id="main-content" width="reading" className="flex-1 pb-16 pt-8 md:pt-10">
         <SectionIntro
           level={1}
           size="heading"
@@ -350,7 +348,7 @@ export function RoadmapExplorer() {
             </p>
           </>
         )}
-      </main>
+      </Container>
 
       <ModUnlockDialog
         open={unlockOpen}
