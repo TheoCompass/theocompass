@@ -131,27 +131,47 @@
   --color-cat-met: #556a7e;   /* slate       */
 
   /* ─── Typography ──────────────────────────────────────────────────────── */
-  /* Three sizes, plus one display exception. Hierarchy comes from weight, case
-     and colour — not from adding a fourth step. Rem-only: every step scales
-     with the root font-size, which is what makes the header size control do
-     anything at all; a px step is frozen no matter what the reader asks for.
+  /* Five steps, and no sixth. Hierarchy comes from weight, case and colour —
+     not from inventing a size. Rem-only: every step scales with the root
+     font-size, which is what makes the header size control do anything at all;
+     a px step is frozen no matter what the reader asks for.
 
-     The legacy steps below are still used by pages awaiting migration. The
-     quiz and results surfaces must use heading / body / meta only.          */
+        display   the landing hero's h1. Once per site, never inside a panel.
+        heading   every other h1, and every h2.
+        body      prose, controls, buttons; an h3 is body at 600.
+        meta      11px — the `.meta` caps line, dense controls, tag text.
+        micro     10px — chart axis labels and keyboard hints, nothing else.
+
+     Sentence case below display; `.meta` is the only uppercase recipe. Any
+     other font-size in a className is a bug, and `npm run check:tokens` says
+     so.                                                                      */
+  --text-display: clamp(2.125rem, 3.4vw + 1.2rem, 3.5rem);   /* 34–56px */
+  --text-display--line-height: 1.03;
+  --text-display--letter-spacing: -0.02em;
+
   --text-heading: clamp(1.375rem, 0.7vw + 1.2rem, 1.75rem); /* 22–28px */
   --text-heading--line-height: 1.15;
+
   --text-body: 0.9375rem;        /* 15px — the only body size              */
+  --text-meta: 0.6875rem;        /* 11px — `.meta`, dense controls, tags   */
+  --text-micro: 0.625rem;        /* 10px — chart axis labels, kbd hints    */
 
-  /* The exception: a match percentage is the hero number on its surface. */
-  --text-score: clamp(2.25rem, 2vw + 1.5rem, 3rem);          /* 34–50px */
-  --text-score--line-height: 1;
-  --text-score--letter-spacing: -0.02em;
+  /* ─── Awaiting migration ─────────────────────────────────────────────────
+     Names the quiz and results surfaces still use. They are aliases, not steps:
+     the values must equal the canonical step in the comment beside them, and
+     `check:tokens` ratchets their count down — never up. Marketing pages use
+     `meta` / `micro` above, and the quiz follows as it is migrated. Literal
+     values rather than `var()` on purpose, so a pruned custom property (Tailwind
+     drops unreferenced theme variables) can never take a size with it.       */
+  --text-2xs: 0.6875rem;         /* == meta                                 */
+  --text-3xs: 0.625rem;          /* == micro                                */
+  --text-4xs: 0.5rem;            /*  8px, no canonical step — charts only   */
+  --text-mini: 0.8125rem;        /* 13px, richer than body — copy to re-set */
 
-  --text-4xs: 0.5rem;            /*  8px — chart axis labels, kbd hints    */
-  --text-3xs: 0.625rem;          /* 10px — legacy chip counters            */
-  --text-2xs: 0.6875rem;         /* 11px — dense controls, tag text        */
-  --text-mini: 0.8125rem;        /* 13px — compact copy on unmigrated pages */
-
+  /* One serif, two names. `--font-display` is canonical; `--font-serif` is the
+     pre-consolidation name that quiz headings still carry, kept so a missing
+     token can never fall through to Georgia's default stack. Same value, and
+     the two lines must stay identical until the sweep retires the second. */
   --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-fraunces), ui-serif, Georgia, serif;
   --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
@@ -159,7 +179,9 @@
      three families was one more than the page could justify. */
   --font-mono: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
 
-  /* ─── Shape & layout rhythm ───────────────────────────────────────────── */
+  /* ─── Shape & layout rhythm ──────────────────────────────────────────────
+     Two radii, and no third. `card` is for plates, inputs and buttons; `pill`
+     is for chips and tags. `rounded-full` is a circle, not a corner. */
   --radius-card: 6px;
   --radius-pill: 3px;
   --spacing-header: 3.5rem;
@@ -249,15 +271,22 @@
   /* Small-caps metadata line — the signature detail of this design language.
      Wide tracking so labels read as instrument markings, not grey captions.
      One size only: 11px, sans, caps, ink-muted (5.2:1). The quiz uses two
-     families — Fraunces for the question, Archivo for everything else. */
+     families — Fraunces for the question, Archivo for everything else.
+
+     The only uppercase recipe in the app: `text-transform` plus tracking belong
+     here, so a caller writes `.meta` and never `uppercase tracking-[0.14em]`.
+
+     On a navy or tinted fill the label needs a lighter ink; set `--meta-ink`
+     on the element and this rule picks it up, instead of relying on which of
+     two conflicting colour utilities the compiler happened to emit last. */
   .meta {
     font-family: var(--font-sans);
-    font-size: 0.6875rem;
+    font-size: var(--text-meta);
     line-height: 1.25;
     letter-spacing: 0.1em;
     font-weight: 500;
     text-transform: uppercase;
-    color: var(--color-ink-muted);
+    color: var(--meta-ink, var(--color-ink-muted));
   }
 
   /* Tabular figures for every score, rank and comparison */
