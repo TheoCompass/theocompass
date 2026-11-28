@@ -9,6 +9,7 @@ import {
   type RoadmapStatus,
 } from "../../../lib/roadmap";
 import { TaskRow } from "./_TaskRow";
+import { Heading } from "../../_components/_Heading";
 
 /** A stacked bar of the four statuses, in status order, over a muted track. */
 export function StatusBar({
@@ -80,28 +81,30 @@ export function PhaseCard({
       <header className="flex flex-wrap items-start gap-x-4 gap-y-3 border-b border-rule px-4 py-4 md:px-5">
         <span
           aria-hidden="true"
-          className="num flex h-8 w-8 shrink-0 items-center justify-center border border-rule-strong font-mono text-mini font-semibold text-ink"
+          className="num flex h-8 w-8 shrink-0 items-center justify-center border border-rule-strong font-mono text-body font-semibold text-ink"
         >
           {phase.index}
         </span>
 
         <div className="min-w-[12rem] flex-1">
           <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-            <h2
+            <Heading
+              level={3}
+              size="heading"
               id={`phase-${phase.index}-heading`}
-              className="text-base font-bold leading-snug text-ink md:text-lg"
+              className="leading-snug"
             >
               {phase.label}
-            </h2>
+            </Heading>
             <span className="meta">{started} of {total} started</span>
           </div>
           {phase.goal && (
-            <p className="mt-1 max-w-[62ch] text-2xs leading-relaxed text-ink-soft">{phase.goal}</p>
+            <p className="mt-1 max-w-[62ch] text-body leading-relaxed text-ink-soft">{phase.goal}</p>
           )}
         </div>
 
         <div className="text-right">
-          <p className="num font-mono text-sm font-semibold leading-none text-ink">
+          <p className="num font-mono text-body font-semibold leading-none text-ink">
             {live}
             <span className="text-ink-muted">/{total}</span>
           </p>
@@ -125,7 +128,7 @@ export function PhaseCard({
         </ul>
 
         {filter !== "all" && tasks.length < total && (
-          <p className="mt-3 text-3xs text-ink-muted">
+          <p className="mt-3 text-meta text-ink-muted">
             Showing {tasks.length} of {total} tasks in this phase.
           </p>
         )}

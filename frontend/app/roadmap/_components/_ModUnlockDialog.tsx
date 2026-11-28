@@ -84,7 +84,7 @@ export function ModUnlockDialog({
 
         <label
           htmlFor="roadmap-mod-code"
-          className="mt-3 block font-mono text-3xs uppercase tracking-[0.14em] text-ink-muted"
+          className="mt-3 block meta font-mono text-ink-muted"
         >
           Access code
         </label>
@@ -97,11 +97,11 @@ export function ModUnlockDialog({
           placeholder="Enter code"
           value={code}
           onChange={(event) => setCode(event.target.value)}
-          className="mt-1.5 w-full border border-rule-strong bg-paper-raised px-2.5 py-1.5 font-mono text-mini text-ink placeholder:text-ink-muted"
+          className="mt-1.5 w-full border border-rule-strong bg-paper-raised px-2.5 py-1.5 font-mono text-body text-ink placeholder:text-ink-muted"
         />
 
         {error && (
-          <p role="alert" className="mt-2 text-2xs leading-snug text-punch-ink">
+          <p role="alert" className="mt-2 text-meta leading-snug text-punch-ink">
             {error}
           </p>
         )}

@@ -12,6 +12,8 @@ import {
   type RoadmapData,
   type RoadmapMilestone,
 } from "../../lib/roadmap";
+import { Heading, SectionIntro } from "./_Heading";
+import { Section } from "./_Section";
 
 /**
  * The landing page's roadmap: three milestones, not eight phases.
@@ -82,13 +84,12 @@ export function RoadmapMilestones() {
   };
 
   return (
-    <section id="roadmap" className="w-full border-b border-rule bg-paper px-4 py-12 md:px-6 md:py-16">
+    <Section id="roadmap">
       <div className="mx-auto max-w-3xl">
-        <h2 className="font-display text-heading font-bold text-ink">Roadmap</h2>
-        <p className="mt-2 text-body leading-relaxed text-ink-soft">
-          Beta first, then the full standard mode, then the deep end. The eight phases
-          behind these three milestones are on the roadmap page, task by task.
-        </p>
+        <SectionIntro
+          title="Roadmap"
+          lede="Beta first, then the full standard mode, then the deep end. The eight phases behind these three milestones are on the roadmap page, task by task."
+        />
 
         <ol className="-mx-4 mt-6 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-3 md:mx-0 md:mt-8 md:block md:overflow-visible md:px-0 md:pb-0">
           {ROADMAP_MILESTONES.map((milestone, index) => (
@@ -109,7 +110,7 @@ export function RoadmapMilestones() {
           <ArrowRight aria-hidden="true" className="h-4 w-4" strokeWidth={2} />
         </Link>
       </div>
-    </section>
+    </Section>
   );
 }
 
@@ -158,7 +159,7 @@ function MilestoneItem({
           </span>
         </div>
 
-        <h3 className="text-body font-bold text-ink">{milestone.label}</h3>
+        <Heading level={3}>{milestone.label}</Heading>
         <p className="mt-1.5 text-body leading-relaxed text-ink-soft">{milestone.blurb}</p>
 
         <ul className="mt-2 space-y-1 text-body text-ink-muted">

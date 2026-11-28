@@ -15,7 +15,7 @@ export function StatusChip({ status }: { status: RoadmapStatus }) {
   const meta = ROADMAP_STATUS_META[status];
   return (
     <span
-      className={`inline-flex items-center gap-1.5 px-1.5 py-0.5 text-3xs font-bold uppercase tracking-wider ${meta.chip}`}
+      className={`inline-flex items-center gap-1.5 px-1.5 py-0.5 meta font-bold ${meta.chip}`}
     >
       <span className={`h-1 w-1 shrink-0 rounded-full ${meta.dot}`} aria-hidden="true" />
       {meta.label}
@@ -61,16 +61,16 @@ export function TaskRow({
         saving ? "opacity-60" : ""
       }`}
     >
-      <span className="num mt-0.5 shrink-0 font-mono text-3xs text-ink-muted">{task.displayId}</span>
+      <span className="num mt-0.5 shrink-0 font-mono text-micro text-ink-muted">{task.displayId}</span>
 
       <div className="min-w-[13rem] flex-1">
-        <p className="text-mini font-semibold leading-snug text-ink">{task.name}</p>
+        <p className="text-body font-semibold leading-snug text-ink">{task.name}</p>
         {task.description && (
-          <p className="mt-0.5 text-2xs leading-relaxed text-ink-soft">{task.description}</p>
+          <p className="mt-0.5 text-body leading-relaxed text-ink-soft">{task.description}</p>
         )}
 
         {latest && (
-          <p className="mt-1 text-3xs leading-snug text-ink-muted">
+          <p className="mt-1 text-meta leading-snug text-ink-muted">
             <span className="meta">Latest</span>{" "}
             <Link
               href={`/changelog#${latest.short}`}
@@ -88,7 +88,7 @@ export function TaskRow({
               <span className="meta border border-rule px-1.5 py-[0.05rem]">{task.type}</span>
             )}
             {task.role && (
-              <span className="text-3xs leading-snug text-ink-muted">
+              <span className="text-meta leading-snug text-ink-muted">
                 <span className="meta">Verify</span> {task.role}
               </span>
             )}
@@ -104,7 +104,7 @@ export function TaskRow({
               value={task.status}
               disabled={saving}
               onChange={(event) => onChange(event.target.value as RoadmapStatus)}
-              className="num border border-rule-strong bg-paper-raised px-1.5 py-1 font-mono text-3xs uppercase tracking-[0.1em] text-ink transition-colors hover:bg-muted-soft disabled:cursor-wait"
+              className="num border border-rule-strong bg-paper-raised px-1.5 py-1 meta font-mono text-ink transition-colors hover:bg-muted-soft disabled:cursor-wait"
             >
               {ROADMAP_STATUS_ORDER.map((status) => (
                 <option key={status} value={status}>

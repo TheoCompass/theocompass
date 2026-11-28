@@ -12,6 +12,8 @@ import { LiveStats } from "./_components/_LiveStats";
 import { HeroStats } from "./_components/_HeroStats";
 import { QuizAccuracy } from "./_components/_QuizAccuracy";
 import { RoadmapMilestones } from "./_components/_RoadmapMilestones";
+import { Heading, SectionIntro } from "./_components/_Heading";
+import { Section } from "./_components/_Section";
 
 /**
  * The landing page, reworked for a phone first.
@@ -364,12 +366,13 @@ export default function Home() {
             <span aria-hidden="true" className="pointer-events-none absolute inset-0 animate-shimmer" />
           </span>
 
-          <h1
-            className="animate-fade-in-up font-display text-display font-semibold text-paper"
+          <Heading
+            level={1}
+            className="animate-fade-in-up text-paper"
             style={{ animationDelay: "70ms", animationFillMode: "both" }}
           >
             Find your theological <span className="text-cerulean-300">alignment.</span>
-          </h1>
+          </Heading>
 
           <p
             className="mx-auto mt-5 max-w-xl animate-fade-in-up text-body leading-relaxed text-cerulean-100"
@@ -404,15 +407,13 @@ export default function Home() {
 
 
       {/* 3. The one live product - a single card, not a pitch deck */}
-      <section id="products" className="w-full border-b border-rule bg-paper px-4 py-12 md:px-6 md:py-16">
+      <Section id="products">
         <div className="reveal-static mx-auto max-w-3xl border border-rule bg-paper-raised p-5 md:p-8">
-          <p className="meta mb-2 text-cerulean-800">Now in open beta</p>
-          <h2 className="font-display text-heading font-bold text-ink">Denomination alignment quiz</h2>
-          <p className="mt-3 text-body leading-relaxed text-ink-soft">
-            230+ Christian denominations across history, from Apostolic to Pentecostal. Answer honestly and the compass
-            shows where you sit, the fingerprint shows how strongly you hold it, and the label cloud names the beliefs
-            underneath.
-          </p>
+          <SectionIntro
+            eyebrow="Now in open beta"
+            title="Denomination alignment quiz"
+            lede="230+ Christian denominations across history, from Apostolic to Pentecostal. Answer honestly and the compass shows where you sit, the fingerprint shows how strongly you hold it, and the label cloud names the beliefs underneath."
+          />
 
           <dl className="mt-5 flex flex-wrap gap-x-6 gap-y-2 border-t border-rule pt-4 text-meta">
             <div className="flex items-baseline gap-1.5">
@@ -472,21 +473,25 @@ export default function Home() {
         </div>
 
         <LiveStats />
-      </section>
+      </Section>
 
       {/* 4. What the beta adds - an accordion that shows the product, not tells */}
-      <section className="w-full border-b border-rule bg-paper-raised px-4 py-12 md:px-6 md:py-16">
+      <Section tone="raised">
         <div className="reveal-static mx-auto max-w-3xl">
-          <h2 className="font-display text-heading font-bold text-ink">What the beta adds</h2>
-          <p className="mt-2 text-body leading-relaxed text-ink-soft">
-            Four things changed in this build. Open one to see what it looks like.{" "}
-            <Link
-              href="/changelog"
-              className="font-semibold text-cerulean-900 underline decoration-cerulean-300 underline-offset-2 hover:decoration-cerulean-900"
-            >
-              Or read the full changelog →
-            </Link>
-          </p>
+          <SectionIntro
+            title="What the beta adds"
+            lede={
+              <>
+                Four things changed in this build. Open one to see what it looks like.{" "}
+                <Link
+                  href="/changelog"
+                  className="font-semibold text-cerulean-900 underline decoration-cerulean-300 underline-offset-2 hover:decoration-cerulean-900"
+                >
+                  Or read the full changelog →
+                </Link>
+              </>
+            }
+          />
 
           <div className="mt-6 divide-y divide-rule border-y border-rule">
             {FEATURES.map((feature, index) => {
@@ -557,7 +562,7 @@ export default function Home() {
             .
           </p>
         </div>
-      </section>
+      </Section>
 
       {/* 5. Roadmap - three milestones here, the eight phases on /roadmap */}
       <RoadmapMilestones />

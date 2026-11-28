@@ -95,11 +95,11 @@ export function RankCurve({
   if (points.length === 0) {
     return (
       <div className={className}>
-        <p className="text-2xs text-ink-muted">
+        <p className="text-meta text-ink-muted">
           {title}, from <span className="num font-mono">{formatCount(judged)}</span> answer
           {judged === 1 ? "" : "s"}
         </p>
-        <p className="mt-2 text-2xs leading-relaxed text-ink-soft">
+        <p className="mt-2 text-meta leading-relaxed text-ink-soft">
           Every one of them said &ldquo;{noneLabel}&rdquo;, so there is no place to plot.
         </p>
       </div>
@@ -146,7 +146,7 @@ export function RankCurve({
 
   return (
     <div className={className}>
-      <p className="text-2xs text-ink-muted">
+      <p className="text-meta text-ink-muted">
         {title}, from <span className="num font-mono">{formatCount(judged)}</span> answer
         {judged === 1 ? "" : "s"}
       </p>
@@ -260,7 +260,7 @@ export function RankCurve({
         </text>
       </svg>
 
-      <p className="mt-1 text-3xs leading-relaxed text-ink-muted">
+      <p className="mt-1 text-micro leading-relaxed text-ink-muted">
         {median !== null && (
           <>
             Median <span className="num font-mono text-ink-soft">{place(median)}</span>

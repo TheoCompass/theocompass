@@ -1,6 +1,9 @@
 import Link from "next/link";
 import { Loader2, type LucideIcon } from "lucide-react";
 import type { ButtonHTMLAttributes, ComponentProps, ReactNode } from "react";
+import { cx } from "./_cx";
+
+export { cx };
 
 /**
  * The one button.
@@ -25,10 +28,8 @@ export type ButtonVariant = "primary" | "secondary" | "ghost";
 export type ButtonSize = "sm" | "md";
 export type ButtonTone = "default" | "danger";
 
-/** Small local class joiner. The app has no clsx dependency and does not need one. */
-export function cx(...parts: Array<string | false | null | undefined>): string {
-  return parts.filter(Boolean).join(" ");
-}
+/** `cx` comes from `_cx` and is re-exported above, for the call sites that
+ *  already import it from here. */
 
 const BASE =
   "inline-flex items-center justify-center gap-2 rounded-md text-body font-medium transition-colors disabled:pointer-events-none disabled:opacity-50";

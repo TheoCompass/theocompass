@@ -20,6 +20,7 @@ import {
 import { ModUnlockDialog } from "./_ModUnlockDialog";
 import { PhaseCard, StatusBar } from "./_PhaseCard";
 import { RoadmapHeader } from "./_RoadmapHeader";
+import { SectionIntro } from "../../_components/_Heading";
 
 /**
  * The roadmap page's one client component.
@@ -220,25 +221,30 @@ export function RoadmapExplorer() {
         id="main-content"
         className="mx-auto w-full max-w-[64rem] flex-1 px-5 pb-16 pt-8 md:px-8 md:pt-10"
       >
-        <p className="meta">Build plan</p>
-        <h1 className="mt-2 font-display text-heading font-bold tracking-tight text-ink">
-          The full roadmap
-        </h1>
-        <p className="mt-3 max-w-[62ch] text-body leading-relaxed text-ink-soft">
-          {data
-            ? `${data.totals.tasks} tasks across ${data.phases.length} phases, in build order. `
-            : ""}
-          The landing page shows the three milestones — Beta, Official launch and
-          Extensions; this is the whole plan, phase by phase, with the status of every
-          task — including the ones that are months away.{" "}
-          <Link
-            href="/changelog"
-            className="underline decoration-rule-strong underline-offset-2 hover:decoration-ink"
-          >
-            The changelog
-          </Link>{" "}
-          is the same history in date order, commit by commit.
-        </p>
+        <SectionIntro
+          level={1}
+          size="heading"
+          eyebrow="Build plan"
+          title="The full roadmap"
+          ledeClassName="max-w-[62ch]"
+          lede={
+            <>
+              {data
+                ? `${data.totals.tasks} tasks across ${data.phases.length} phases, in build order. `
+                : ""}
+              The landing page shows the three milestones — Beta, Official launch and
+              Extensions; this is the whole plan, phase by phase, with the status of every
+              task — including the ones that are months away.{" "}
+              <Link
+                href="/changelog"
+                className="underline decoration-rule-strong underline-offset-2 hover:decoration-ink"
+              >
+                The changelog
+              </Link>{" "}
+              is the same history in date order, commit by commit.
+            </>
+          }
+        />
 
         {loading && (
           <p className="mt-8 text-body text-ink-muted" role="status">
@@ -285,13 +291,12 @@ export function RoadmapExplorer() {
 
                 return (
                   <section key={milestone.key} aria-label={milestone.label}>
-                    <div className="flex flex-wrap items-baseline justify-between gap-x-4 border-b border-rule pb-2">
-                      <h2 className="font-display text-heading font-bold text-ink">{milestone.label}</h2>
-                      <span className="meta">{milestonePhaseRange(milestone)}</span>
-                    </div>
-                    <p className="mt-1.5 text-body leading-relaxed text-ink-muted">
-                      {milestone.blurb}
-                    </p>
+                    <SectionIntro
+                      title={milestone.label}
+                      trailing={milestonePhaseRange(milestone)}
+                      lede={milestone.blurb}
+                      className="border-b border-rule pb-2"
+                    />
                     <div className="mt-4 space-y-4">
                       {cards.map((phase) => (
                         <PhaseCard

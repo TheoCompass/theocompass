@@ -23,6 +23,7 @@ import {
 import { formatDay } from "../../lib/roadmap";
 import { FAMILY_COLORS } from "../../lib/taxonomy";
 import { RankCurve } from "./_RankCurve";
+import { Heading } from "./_Heading";
 
 /** Until this many runs, the panel says so rather than implying a trend. */
 const EARLY_RUNS = 200;
@@ -122,12 +123,9 @@ export function LiveStatsPanel({ stats }: { stats: QuizStats }) {
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
               <p className="meta text-cerulean-800">Collective results</p>
-              <h3
-                id="collective-results-title"
-                className="mt-1 font-display text-heading font-bold text-ink"
-              >
+              <Heading level={3} size="heading" id="collective-results-title" className="mt-1">
                 What everyone&rsquo;s answers add up to
-              </h3>
+              </Heading>
             </div>
             {early && (
               <span

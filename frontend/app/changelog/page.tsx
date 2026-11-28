@@ -12,6 +12,7 @@ import {
   type ChangelogMonth,
 } from "../../lib/changelog";
 import { APP_STAGE, APP_VERSION, formatBuildDate } from "../../lib/site";
+import { Heading, SectionIntro } from "../_components/_Heading";
 
 /**
  * What changed, and when.
@@ -133,10 +134,10 @@ function CommitEntry({ entry }: { entry: ChangelogEntry }) {
 function MonthSection({ month }: { month: ChangelogMonth }) {
   return (
     <section id={month.key} className="scroll-mt-24">
-      <h2 className="sticky top-0 z-10 -mx-5 flex items-baseline justify-between gap-3 border-b border-rule bg-paper/95 px-5 py-2 backdrop-blur-md md:-mx-8 md:px-8">
-        <span className="font-display text-heading font-bold tracking-tight text-ink">{month.label}</span>
+      <div className="sticky top-0 z-10 -mx-5 flex items-baseline justify-between gap-3 border-b border-rule bg-paper/95 px-5 py-2 backdrop-blur-md md:-mx-8 md:px-8">
+        <Heading level={2}>{month.label}</Heading>
         <span className="meta">{month.entries.length} changes</span>
-      </h2>
+      </div>
       <ol>
         {month.entries.map((entry) => (
           <CommitEntry key={entry.sha} entry={entry} />
@@ -182,15 +183,20 @@ export default function ChangelogPage() {
 
       <main className="mx-auto w-full max-w-3xl flex-1 px-5 pb-16 md:px-8 md:pb-20">
         <div className="pt-8 md:pt-12">
-          <p className="meta">Changelog</p>
-          <h1 className="mt-2 font-display text-heading font-bold leading-tight tracking-tight text-ink">
-            Every change, newest first
-          </h1>
-          <p className="mt-3 max-w-[54ch] text-body leading-relaxed text-ink-soft">
-            TheoCompass is built in the open, one commit at a time. This page is generated
-            from the history of <code className="font-mono text-meta">main</code>, so it holds
-            what actually shipped rather than what a release note remembered to mention.
-          </p>
+          <SectionIntro
+            level={1}
+            size="heading"
+            eyebrow="Changelog"
+            title="Every change, newest first"
+            ledeClassName="max-w-[54ch]"
+            lede={
+              <>
+                TheoCompass is built in the open, one commit at a time. This page is generated
+                from the history of <code className="font-mono text-meta">main</code>, so it holds
+                what actually shipped rather than what a release note remembered to mention.
+              </>
+            }
+          />
 
           <dl className="mt-5 flex flex-wrap items-baseline gap-x-6 gap-y-2 border-y border-rule py-2.5">
             <div className="flex items-baseline gap-1.5">
