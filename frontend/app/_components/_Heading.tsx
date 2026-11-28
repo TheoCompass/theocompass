@@ -34,7 +34,7 @@ export type HeadingLevel = 1 | 2 | 3;
 
 const SIZES: Record<HeadingSize, string> = {
   display: "font-display text-display font-semibold",
-  heading: "font-display text-heading font-bold",
+  heading: "font-display text-heading font-semibold",
   sub: "text-control font-semibold",
 };
 

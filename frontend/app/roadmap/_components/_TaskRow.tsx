@@ -15,7 +15,7 @@ export function StatusChip({ status }: { status: RoadmapStatus }) {
   const meta = ROADMAP_STATUS_META[status];
   return (
     <span
-      className={`inline-flex items-center gap-1.5 px-1.5 py-0.5 meta font-bold ${meta.chip}`}
+      className={`inline-flex items-center gap-1.5 px-1.5 py-0.5 meta font-semibold ${meta.chip}`}
     >
       <span className={`h-1 w-1 shrink-0 rounded-full ${meta.dot}`} aria-hidden="true" />
       {meta.label}
@@ -61,7 +61,7 @@ export function TaskRow({
         saving ? "opacity-60" : ""
       }`}
     >
-      <span className="num mt-0.5 shrink-0 font-mono text-micro text-ink-muted">{task.displayId}</span>
+      <span className="num mt-0.5 shrink-0 text-micro text-ink-muted">{task.displayId}</span>
 
       <div className="min-w-[13rem] flex-1">
         <p className="text-body font-semibold leading-snug text-ink">{task.name}</p>
@@ -104,7 +104,7 @@ export function TaskRow({
               value={task.status}
               disabled={saving}
               onChange={(event) => onChange(event.target.value as RoadmapStatus)}
-              className="num rounded-card border border-rule-strong bg-paper-raised px-1.5 py-1 meta font-mono text-ink transition-colors hover:bg-muted-soft disabled:cursor-wait"
+              className="num rounded-card border border-rule-strong bg-paper-raised px-1.5 py-1 meta text-ink transition-colors hover:bg-muted-soft disabled:cursor-wait"
             >
               {ROADMAP_STATUS_ORDER.map((status) => (
                 <option key={status} value={status}>

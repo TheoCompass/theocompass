@@ -82,7 +82,7 @@ export function HeroStats({ tone = "default" }: { tone?: keyof typeof TONE }) {
                   ·
                 </span>
               )}
-              <span className={`num font-mono text-body font-semibold ${t.figure}`}>
+              <span className={`num text-body font-semibold ${t.figure}`}>
                 {figure.value}
               </span>
               <span className={`text-meta ${t.label}`}>{figure.short}</span>

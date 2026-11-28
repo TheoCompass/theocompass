@@ -47,7 +47,7 @@ function TypeChip({ type }: { type: string }) {
   const meta = changelogTypeMeta(type);
   return (
     <span
-      className={`meta inline-flex items-center px-1.5 py-0.5 font-bold ${meta.chip}`}
+      className={`meta inline-flex items-center px-1.5 py-0.5 font-semibold ${meta.chip}`}
     >
       {meta.label}
     </span>
@@ -72,11 +72,11 @@ function CommitEntry({ entry }: { entry: ChangelogEntry }) {
       <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
         <TypeChip type={entry.type} />
         {entry.scope && (
-          <span className="font-mono text-micro text-ink-muted">{entry.scope}</span>
+          <span className="text-micro text-ink-muted">{entry.scope}</span>
         )}
         <time
           dateTime={entry.date}
-          className="num ml-auto shrink-0 font-mono text-micro text-ink-muted"
+          className="num ml-auto shrink-0 text-micro text-ink-muted"
         >
           {formatBuildDate(entry.date.slice(0, 10))}
         </time>
@@ -104,7 +104,7 @@ function CommitEntry({ entry }: { entry: ChangelogEntry }) {
         <a
           href={`#${entry.short}`}
           aria-label={`Permalink to ${entry.subject}`}
-          className="num font-mono text-micro text-ink-muted transition-colors hover:text-ink"
+          className="num text-micro text-ink-muted transition-colors hover:text-ink"
         >
           #{entry.short}
         </a>
@@ -167,7 +167,7 @@ export default function ChangelogPage() {
             lede={
               <>
                 TheoCompass is built in the open, one commit at a time. This page is generated
-                from the history of <code className="font-mono text-meta">main</code>, so it holds
+                from the history of <code className="text-meta">main</code>, so it holds
                 what actually shipped rather than what a release note remembered to mention.
               </>
             }
@@ -176,17 +176,17 @@ export default function ChangelogPage() {
           <dl className="mt-5 flex flex-wrap items-baseline gap-x-6 gap-y-2 border-y border-rule py-2.5">
             <div className="flex items-baseline gap-1.5">
               <dt className="meta">Current to</dt>
-              <dd className="num font-mono text-micro text-ink-soft">
+              <dd className="num text-micro text-ink-soft">
                 {formatBuildDate(GENERATED_AT.slice(0, 10))}
               </dd>
             </div>
             <div className="flex items-baseline gap-1.5">
               <dt className="meta">Changes</dt>
-              <dd className="num font-mono text-micro text-ink-soft">{product.length}</dd>
+              <dd className="num text-micro text-ink-soft">{product.length}</dd>
             </div>
             <div className="flex items-baseline gap-1.5">
               <dt className="meta">Build</dt>
-              <dd className="num font-mono text-micro text-ink-soft">
+              <dd className="num text-micro text-ink-soft">
                 {APP_VERSION} &middot; {APP_STAGE}
               </dd>
             </div>
@@ -201,7 +201,7 @@ export default function ChangelogPage() {
           </div>
         ) : (
           <p className="mt-8 border-t border-rule pt-4 text-body leading-relaxed text-ink-soft">
-            Nothing published yet. The first change to reach <code className="font-mono text-meta">main</code>{" "}
+            Nothing published yet. The first change to reach <code className="text-meta">main</code>{" "}
             will appear here.
           </p>
         )}

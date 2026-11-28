@@ -96,7 +96,7 @@ export function RankCurve({
     return (
       <div className={className}>
         <p className="text-meta text-ink-muted">
-          {title}, from <span className="num font-mono">{formatCount(judged)}</span> answer
+          {title}, from <span className="num">{formatCount(judged)}</span> answer
           {judged === 1 ? "" : "s"}
         </p>
         <p className="mt-2 text-meta leading-relaxed text-ink-soft">
@@ -147,7 +147,7 @@ export function RankCurve({
   return (
     <div className={className}>
       <p className="text-meta text-ink-muted">
-        {title}, from <span className="num font-mono">{formatCount(judged)}</span> answer
+        {title}, from <span className="num">{formatCount(judged)}</span> answer
         {judged === 1 ? "" : "s"}
       </p>
 
@@ -263,7 +263,7 @@ export function RankCurve({
       <p className="mt-1 text-micro leading-relaxed text-ink-muted">
         {median !== null && (
           <>
-            Median <span className="num font-mono text-ink-soft">{place(median)}</span>
+            Median <span className="num text-ink-soft">{place(median)}</span>
             {halfClause ? " · " : ""}
           </>
         )}
@@ -281,7 +281,7 @@ export function RankCurve({
         {none > 0 && (
           <>
             {" · "}
-            <span className="num font-mono">{formatCount(none)}</span> said &ldquo;{noneLabel}&rdquo;
+            <span className="num">{formatCount(none)}</span> said &ldquo;{noneLabel}&rdquo;
           </>
         )}
       </p>

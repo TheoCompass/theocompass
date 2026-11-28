@@ -243,7 +243,7 @@ function CollectiveSummary({ stats }: { stats: QuizStats }) {
         <div key={item.key} className="flex h-full flex-col">
           <dt className="meta text-cerulean-800">{item.label}</dt>
           <dd className="mt-auto flex flex-wrap items-baseline gap-x-2 gap-y-0.5 pt-1.5">
-            <span className="num font-mono text-heading font-semibold leading-none text-ink">
+            <span className="num text-heading font-semibold leading-none text-ink">
               {item.value}
             </span>
             {item.note && <span className="text-meta text-ink-muted">{item.note}</span>}
@@ -272,7 +272,7 @@ function VolumeTile({
     <article className={`flex h-full flex-col rounded-card border border-rule bg-paper p-4 md:p-5 ${className ?? ""}`}>
       <h4 className="meta">Runs recorded</h4>
       <p className="mt-2 flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
-        <span className="num font-mono text-heading font-semibold leading-none text-ink">
+        <span className="num text-heading font-semibold leading-none text-ink">
           {formatCount(stats.totalQuizzes)}
         </span>
         {since && <span className="text-meta text-ink-muted">since {since}</span>}
@@ -321,11 +321,11 @@ function VolumeTile({
       )}
 
       <p className="mt-auto pt-3 text-meta leading-relaxed text-ink-soft">
-        <span className="num font-mono font-semibold text-ink">
+        <span className="num font-semibold text-ink">
           {formatCount(stats.last7Days)}
         </span>{" "}
         in the last 7 days &middot;{" "}
-        <span className="num font-mono font-semibold text-ink">{formatCount(stats.today)}</span>{" "}
+        <span className="num font-semibold text-ink">{formatCount(stats.today)}</span>{" "}
         today
       </p>
     </article>
@@ -366,7 +366,7 @@ function FamiliesTile({ stats }: { stats: QuizStats }) {
                 <span className="min-w-0 truncate text-meta font-medium text-ink" title={row.name}>
                   {row.name}
                 </span>
-                <span className="num shrink-0 font-mono text-meta font-semibold text-ink">
+                <span className="num shrink-0 text-meta font-semibold text-ink">
                   {hasSample ? share(row.count, sample) : "—"}
                 </span>
               </div>
@@ -387,7 +387,7 @@ function FamiliesTile({ stats }: { stats: QuizStats }) {
                     }}
                   />
                 </div>
-                <span className="num w-10 shrink-0 text-right font-mono text-micro text-ink-muted">
+                <span className="num w-10 shrink-0 text-right text-micro text-ink-muted">
                   {formatCount(row.count)}
                 </span>
               </div>
@@ -495,11 +495,11 @@ function FeedbackTile({ stats, className }: { stats: QuizStats; className?: stri
           {hasRatings ? (
             <>
               <p className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
-                <span className="num font-mono text-heading font-semibold leading-none text-ink">
+                <span className="num text-heading font-semibold leading-none text-ink">
                   {feedback.averageRating === null ? "—" : formatScore(feedback.averageRating)}
                 </span>
                 <span className="text-meta text-ink-muted">
-                  out of 5, from <span className="num font-mono">{formatCount(total)}</span> rating
+                  out of 5, from <span className="num">{formatCount(total)}</span> rating
                   {total === 1 ? "" : "s"}
                 </span>
               </p>
@@ -510,7 +510,7 @@ function FeedbackTile({ stats, className }: { stats: QuizStats; className?: stri
                     const count = histogram[star - 1] ?? 0;
                     return (
                       <li key={star} className="flex items-center gap-2">
-                        <span className="num w-5 shrink-0 text-right font-mono text-micro text-ink-muted">
+                        <span className="num w-5 shrink-0 text-right text-micro text-ink-muted">
                           {star}★
                         </span>
                         <div className="h-1.5 flex-1 overflow-hidden rounded-card bg-cerulean-100">
@@ -522,7 +522,7 @@ function FeedbackTile({ stats, className }: { stats: QuizStats; className?: stri
                             }}
                           />
                         </div>
-                        <span className="num w-8 shrink-0 text-right font-mono text-micro text-ink-muted">
+                        <span className="num w-8 shrink-0 text-right text-micro text-ink-muted">
                           {share(count, total)}
                         </span>
                       </li>
@@ -540,8 +540,8 @@ function FeedbackTile({ stats, className }: { stats: QuizStats; className?: stri
 
           {stances && (
             <p className="mt-3 text-meta leading-relaxed text-ink-soft">
-              <span className="num font-mono">{formatCount(exploring)}</span> of{" "}
-              <span className="num font-mono">{formatCount(stances.judged)}</span> readers who
+              <span className="num">{formatCount(exploring)}</span> of{" "}
+              <span className="num">{formatCount(stances.judged)}</span> readers who
               answered said they were exploring — no church to compare the match against — so they
               are counted as their own answer, not as a wrong match.
             </p>
@@ -619,7 +619,7 @@ function ClosenessTile({ stats, histogram }: { stats: QuizStats; histogram: numb
       ) : (
         <>
           <p className="mt-2 flex flex-wrap items-baseline gap-x-2">
-            <span className="num font-mono text-heading font-semibold leading-none text-ink">
+            <span className="num text-heading font-semibold leading-none text-ink">
               {formatScore(headline)}
               <span className="text-body font-normal text-ink-muted">%</span>
             </span>
@@ -629,7 +629,7 @@ function ClosenessTile({ stats, histogram }: { stats: QuizStats; histogram: numb
           </p>
           {median !== null && mean !== null && (
             <p className="mt-1 text-meta text-ink-muted">
-              Mean <span className="num font-mono text-ink-soft">{formatScore(mean)}%</span>
+              Mean <span className="num text-ink-soft">{formatScore(mean)}%</span>
               {sample > 0 ? ` over ${formatCount(sample)} scored runs` : ""}
             </p>
           )}
@@ -668,10 +668,10 @@ function ClosenessTile({ stats, histogram }: { stats: QuizStats; histogram: numb
                 <span className="min-w-0 flex-1 truncate text-meta text-ink-soft">
                   {tier.label} <span className="text-ink-muted">{tier.range}</span>
                 </span>
-                <span className="num w-9 text-right font-mono text-meta font-semibold text-ink">
+                <span className="num w-9 text-right text-meta font-semibold text-ink">
                   {share(tier.count, sample)}
                 </span>
-                <span className="num w-10 text-right font-mono text-micro text-ink-muted">
+                <span className="num w-10 text-right text-micro text-ink-muted">
                   {formatCount(tier.count)}
                 </span>
               </li>
@@ -720,7 +720,7 @@ function Gauge({
     <div>
       <div className="flex items-baseline justify-between gap-2">
         <p className="meta">{label}</p>
-        <p className="num font-mono text-body font-semibold text-ink">
+        <p className="num text-body font-semibold text-ink">
           {clamped === null ? "—" : Math.round(clamped)}
           <span className="text-meta font-normal text-ink-muted">/100</span>
         </p>
@@ -808,7 +808,7 @@ function UnlockPanel({ total, className }: { total: number; className?: string }
         />
       </div>
       <p className="mt-1.5 text-micro text-ink-muted">
-        <span className="num font-mono">{formatCount(total)}</span> of {BREAKDOWN_RUNS} runs
+        <span className="num">{formatCount(total)}</span> of {BREAKDOWN_RUNS} runs
       </p>
     </div>
   );
@@ -841,7 +841,7 @@ function MethodDetails({ stats }: { stats: QuizStats }) {
                 className="flex items-baseline justify-between gap-2 border-b border-rule pb-1"
               >
                 <dt className="min-w-0 text-ink-muted">{item.label}</dt>
-                <dd className="num shrink-0 font-mono font-semibold text-ink">
+                <dd className="num shrink-0 font-semibold text-ink">
                   {formatCount(item.value)}
                 </dd>
               </div>

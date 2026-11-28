@@ -138,7 +138,7 @@ function MilestoneItem({
           is rule. */}
       <div aria-hidden="true" className="hidden md:flex md:flex-col md:items-center">
         <span
-          className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full border-2 text-meta font-bold ${MARKER[state]}`}
+          className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full border-2 text-meta font-semibold ${MARKER[state]}`}
         >
           {index + 1}
         </span>
@@ -149,7 +149,7 @@ function MilestoneItem({
         <div className="mb-1 flex flex-wrap items-center gap-2">
           <span className="meta">{milestonePhaseRange(milestone)}</span>
           <span
-            className={`meta inline-flex items-center gap-1.5 px-1.5 py-0.5 font-bold ${PILL[state]}`}
+            className={`meta inline-flex items-center gap-1.5 px-1.5 py-0.5 font-semibold ${PILL[state]}`}
           >
             {state === "live" && (
               <span className="h-1 w-1 animate-pulse-slow rounded-full bg-paper" aria-hidden="true" />
@@ -194,18 +194,18 @@ function MilestoneItem({
           <p className="mt-3 text-meta text-ink-muted">
             {counts.started === 0 ? (
               <>
-                <span className="num font-mono font-semibold text-ink-soft">{counts.tasks}</span>{" "}
+                <span className="num font-semibold text-ink-soft">{counts.tasks}</span>{" "}
                 tasks planned
               </>
             ) : (
               <>
-                <span className="num font-mono font-semibold text-ink-soft">{counts.started}</span>{" "}
-                of <span className="num font-mono font-semibold text-ink-soft">{counts.tasks}</span>{" "}
+                <span className="num font-semibold text-ink-soft">{counts.started}</span>{" "}
+                of <span className="num font-semibold text-ink-soft">{counts.tasks}</span>{" "}
                 tasks started
                 {counts.live > 0 && (
                   <>
                     {" · "}
-                    <span className="num font-mono font-semibold text-ink-soft">{counts.live}</span>{" "}
+                    <span className="num font-semibold text-ink-soft">{counts.live}</span>{" "}
                     live
                   </>
                 )}

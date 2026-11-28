@@ -67,7 +67,7 @@ export function QuizAccuracy() {
   return (
     <div className="flex items-baseline gap-1.5">
       <dt className="text-ink-muted">Top 1 match exactly right</dt>
-      <dd className="num font-mono font-semibold text-ink">
+      <dd className="num font-semibold text-ink">
         <a
           href="#collective-results"
           onClick={openCollectiveResults}
