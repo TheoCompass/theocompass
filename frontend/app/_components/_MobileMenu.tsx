@@ -83,7 +83,7 @@ export function MobileMenu({ current }: { current?: string }) {
               <IconButton label="Close menu" icon={X} size="sm" onClick={close} />
             </div>
 
-            <nav aria-label="Site" className="px-5 text-body font-medium text-ink-soft">
+            <nav aria-label="Site" className="px-5 text-control font-medium text-ink-soft">
               {SITE_NAV.map((item) => (
                 <Link
                   key={item.href}

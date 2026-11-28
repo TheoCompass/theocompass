@@ -11,7 +11,12 @@ import { cx } from "./_cx";
  *
  *   display  the landing hero's h1. Once per site, never inside a panel.
  *   heading  every other h1, and every h2.
- *   sub      an h3: body copy that happens to open a block.
+ *   sub      an h3: the 13px label that opens a block, at 600.
+ *
+ * An h3 is smaller than body text on purpose. It sits above dense rows and
+ * lists - a milestone label, a phase card's title - where the job is to name the
+ * block, not to compete with the h2 above it. At body size and 700 it read as a
+ * bold paragraph that happened to start a section.
  *
  * `level` picks the element and `size` picks the step, defaulting to the step
  * its level implies; an h1 that is not the hero says `size="heading"` instead
@@ -30,7 +35,7 @@ export type HeadingLevel = 1 | 2 | 3;
 const SIZES: Record<HeadingSize, string> = {
   display: "font-display text-display font-semibold",
   heading: "font-display text-heading font-bold",
-  sub: "text-body font-bold",
+  sub: "text-control font-semibold",
 };
 
 const DEFAULT_SIZE: Record<HeadingLevel, HeadingSize> = {

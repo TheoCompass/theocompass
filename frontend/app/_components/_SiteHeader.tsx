@@ -65,7 +65,7 @@ export function SiteHeader({
         {nav && (
           <nav
             aria-label="Site"
-            className="ml-auto hidden items-center gap-5 text-body font-medium md:flex"
+            className="ml-auto hidden items-center gap-5 text-control font-medium md:flex"
           >
             {SITE_NAV.map((item) => (
               <Link

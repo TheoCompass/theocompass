@@ -35,7 +35,7 @@ export type ButtonTone = "default" | "danger" | "inverse";
  *  already import it from here. */
 
 const BASE =
-  "inline-flex items-center justify-center gap-2 rounded-card text-body font-medium transition-colors disabled:pointer-events-none disabled:opacity-50";
+  "inline-flex items-center justify-center gap-2 rounded-card text-control font-medium transition-colors disabled:pointer-events-none disabled:opacity-50";
 
 const SIZES: Record<ButtonSize, string> = {
   sm: "h-10 px-3",

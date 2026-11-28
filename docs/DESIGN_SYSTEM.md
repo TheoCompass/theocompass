@@ -13,24 +13,40 @@ page describes, and the last section lists where they have not been migrated yet
 
 ## Type
 
-Five steps, declared in `@theme`, all in `rem` so the header's size control
+Six steps, declared in `@theme`, all in `rem` so the header's size control
 scales every one of them. A `px` step would be frozen no matter what the reader
 asks for.
 
-| token            | size                       | where                                             |
-| ---------------- | -------------------------- | ------------------------------------------------- |
-| `--text-display` | `clamp(2.125rem, …3.5rem)` | the landing hero's `h1`. Once per site.           |
-| `--text-heading` | `clamp(1.375rem, …1.75rem)`| every other `h1`, and every `h2`.                 |
-| `--text-body`    | `0.9375rem` (15px)         | prose, controls, buttons. An `h3` is body at 600. |
-| `--text-meta`    | `0.6875rem` (11px)         | the `.meta` line, dense controls, tag text.       |
-| `--text-micro`   | `0.625rem` (10px)          | chart axis labels and keyboard hints only.        |
+| token            | size                          | where                                              |
+| ---------------- | ----------------------------- | -------------------------------------------------- |
+| `--text-display` | `clamp(1.9375rem, …3.25rem)`   | the landing hero's `h1`. Once per site.            |
+| `--text-heading` | `clamp(1.25rem, …1.75rem)`    | every other `h1`, and every `h2`.                  |
+| `--text-body`    | `0.9375rem` (14.2–15.7px)     | prose and ledes.                                   |
+| `--text-control` | `max(13px, 0.8125rem)` (13px) | buttons, nav, selects, chips, table cells.         |
+| `--text-meta`    | `max(11px, 0.6875rem)` (11px) | the `.meta` line, tag text.                        |
+| `--text-micro`   | `max(10px, 0.625rem)` (10px)  | chart axis labels and keyboard hints only.         |
 
-- **Hierarchy comes from weight, case and colour**, never from inventing a sixth
-  size. Sentence case below `display`; `.meta` is the only uppercase recipe.
+- **Hierarchy comes from weight, case and colour**, never from inventing a
+  seventh size. Sentence case below `display`; `.meta` is the only uppercase
+  recipe.
+- **The small steps carry their floor in the token.** The root font-size is
+  fluid (15.1px on a phone, 16.75px from 1280px), so `0.6875rem` computes
+  10.4px on the smallest screen — under the 11px the `.meta` colour was
+  contrast-checked at. `max(11px, 0.6875rem)` holds the floor and still lets the
+  two larger density settings enlarge the step.
+- **`display` and `heading` are clamped at both ends.** Their floors used to
+  resolve to 32px and 21px on a phone: a hero `h1` larger than the one it
+  replaced, and an `h2` wide enough to fill the screen. They now land at 28.7px
+  and 18.6px at the compact setting, 30.1 and 20.0 at regular.
+- **Controls are `control`, not `body`.** A button, a nav link and a chip sit at
+  13px; body copy at 14.2. A control at body size makes every action on a page
+  the same loudness as the sentence next to it.
 - **Headings are made with `Heading`**, not with `<h2 className="…">`.
   `<Heading level={2}>` picks the element and the step together, so "this is an
   h2" and "this looks like a heading" cannot drift apart; an `h1` that is not the
-  hero says `size="heading"` instead of inventing a class.
+  hero says `size="heading"` instead of inventing a class. An `h3`
+  (`size="sub"`) is `control` at 600: it names the block above dense rows, and at
+  body size and 700 it read as a bold paragraph.
 - **A section header is `SectionIntro`**: optional caps eyebrow, heading,
   optional `.meta` figure on the same baseline, optional lede. All three
   marketing pages open with it, and `/roadmap`'s milestone groups reuse it.
@@ -92,6 +108,9 @@ allowed wherever the thing genuinely is round.
   so the same control is a touch target on a phone.
 - Destructive intent is `tone="danger"`, not a fourth variant: a red fill is still
   a primary action, it just says what it will do.
+- A navy ground is `tone="inverse"`: the primary becomes a paper plate (white on
+  navy is the most contrast a dark surface can offer), the secondary a cerulean
+  hairline, the ghost cerulean text. The hero is the only caller today.
 - Navigation stays a link (`ButtonLink`); `Button` is for actions.
 - `buttonClasses({ variant, size })` is the escape hatch for a control that has to
   stay a native element — a `<summary>`, a filter chip with `aria-pressed`.
