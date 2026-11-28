@@ -11,9 +11,35 @@
 import type { ChangelogEntry } from "./changelog";
 
 /** The newest commit's date: "the changelog is current up to here". */
-export const GENERATED_AT = "2026-11-28T13:15:28.000Z";
+export const GENERATED_AT = "2026-11-28T13:17:05.000Z";
 
 export const ENTRIES: ChangelogEntry[] = [
+  {
+    "sha": "583a80c7dbf77c3f538f9e548031a15cd20891b9",
+    "short": "583a80c",
+    "date": "2026-11-28T13:17:05.000Z",
+    "type": "fix",
+    "scope": "images",
+    "subject": "serve the artwork from public/",
+    "lead": "The app deploys as static output behind `@cloudflare/next-on-pages`, which does not implement `/_next/image`. With the optimizer on, every `<Image>` resolved to a `/_next/image?url=…&w=…` URL that nothing answers - the hero banner, the header logo, and the logo inside the export frame, where the failure is silent: a hole where a mark should be, baked into a rasterised PNG.",
+    "tasks": [],
+    "merge": false,
+    "housekeeping": false,
+    "url": "https://github.com/TheoCompass/theocompass/commit/583a80c7dbf77c3f538f9e548031a15cd20891b9"
+  },
+  {
+    "sha": "7590f5993ba79f2e0cd7b8cbeab755b64b032888",
+    "short": "7590f59",
+    "date": "2026-11-28T13:15:47.000Z",
+    "type": "chore",
+    "scope": "changelog",
+    "subject": "snapshot the three undo commits",
+    "lead": "Regenerated from git log: the banner's return, the type floors and the single corner are now entries, and the landing page's facts row moves 21 -> 24 in the last 7 days.",
+    "tasks": [],
+    "merge": false,
+    "housekeeping": true,
+    "url": "https://github.com/TheoCompass/theocompass/commit/7590f5993ba79f2e0cd7b8cbeab755b64b032888"
+  },
   {
     "sha": "a2fdef00444291992a2a82b31fa56bdd28d58e7a",
     "short": "a2fdef0",
