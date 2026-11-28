@@ -28,19 +28,6 @@ export const ENTRIES: ChangelogEntry[] = [
     "url": "https://github.com/TheoCompass/theocompass/commit/583a80c7dbf77c3f538f9e548031a15cd20891b9"
   },
   {
-    "sha": "7590f5993ba79f2e0cd7b8cbeab755b64b032888",
-    "short": "7590f59",
-    "date": "2026-11-28T13:15:47.000Z",
-    "type": "chore",
-    "scope": "changelog",
-    "subject": "snapshot the three undo commits",
-    "lead": "Regenerated from git log: the banner's return, the type floors and the single corner are now entries, and the landing page's facts row moves 21 -> 24 in the last 7 days.",
-    "tasks": [],
-    "merge": false,
-    "housekeeping": true,
-    "url": "https://github.com/TheoCompass/theocompass/commit/7590f5993ba79f2e0cd7b8cbeab755b64b032888"
-  },
-  {
     "sha": "a2fdef00444291992a2a82b31fa56bdd28d58e7a",
     "short": "a2fdef0",
     "date": "2026-11-28T13:15:28.000Z",
@@ -78,19 +65,6 @@ export const ENTRIES: ChangelogEntry[] = [
     "merge": false,
     "housekeeping": false,
     "url": "https://github.com/TheoCompass/theocompass/commit/ae3e0d4b83280550bfbd805529fb04a5bd30cd9a"
-  },
-  {
-    "sha": "1a3f8cca88233a999fa500862b3ddfb2957eb386",
-    "short": "1a3f8cc",
-    "date": "2026-11-28T12:40:32.000Z",
-    "type": "chore",
-    "scope": "changelog",
-    "subject": "refresh the snapshot through the design-system pass",
-    "lead": "Ten commits: the token layer, the marketing type sweep, `Heading`/`SectionIntro`/ `Section`, `Container`, `SiteHeader`, the button vocabulary, `/` as a server component, the 3.4MB of PNG, the drawer's modal behaviour, and the docs.",
-    "tasks": [],
-    "merge": false,
-    "housekeeping": true,
-    "url": "https://github.com/TheoCompass/theocompass/commit/1a3f8cca88233a999fa500862b3ddfb2957eb386"
   },
   {
     "sha": "dc5b715b63a430d64591137ee5e765302cfd7c3b",
@@ -275,19 +249,6 @@ export const ENTRIES: ChangelogEntry[] = [
     "url": "https://github.com/TheoCompass/theocompass/commit/4c96cbcb5353baee7470998ae23bb2a9380758df"
   },
   {
-    "sha": "a9778d4a0eb20d459252572a368e816c83633a23",
-    "short": "a9778d4",
-    "date": "2026-11-23T15:48:51.000Z",
-    "type": "chore",
-    "scope": "changelog",
-    "subject": "refresh the snapshot through the denomination-only card",
-    "lead": "`/changelog` renders `changelog.generated.ts`, not `git log`, so the release above stays off the page until someone regenerates. Regenerated from the 107 commits on main: the new entry appears with its opening paragraph as the lead, and the landing facts row moves to 16 changes in seven days and 48 in thirty. This commit is the one that has to wait for the next refresh, since a commit cannot quote its own SHA.",
-    "tasks": [],
-    "merge": false,
-    "housekeeping": true,
-    "url": "https://github.com/TheoCompass/theocompass/commit/a9778d4a0eb20d459252572a368e816c83633a23"
-  },
-  {
     "sha": "cdee554d60906e1b5984639604a3a76a7830fa88",
     "short": "cdee554",
     "date": "2026-11-23T15:48:15.000Z",
@@ -301,19 +262,6 @@ export const ENTRIES: ChangelogEntry[] = [
     "url": "https://github.com/TheoCompass/theocompass/commit/cdee554d60906e1b5984639604a3a76a7830fa88"
   },
   {
-    "sha": "d660b51eae07ae185ecb2513565355685cacdc17",
-    "short": "d660b51",
-    "date": "2026-11-23T10:24:18.000Z",
-    "type": "chore",
-    "scope": "changelog",
-    "subject": "refresh the snapshot through the rank curve and the exact-fit figure",
-    "lead": "/changelog renders `changelog.generated.ts`, not `git log`, so a product commit stays off the page until someone regenerates -- and the release above changes what the landing page claims, so it should not spend a deploy missing from it. Regenerated from the 105 commits on main: the new entry appears with its opening paragraph as the lead, and the landing facts row moves to 15 changes in seven days and 47 in thirty. This commit is the one that has to wait for the next refresh, since a commit cannot quote its own SHA.",
-    "tasks": [],
-    "merge": false,
-    "housekeeping": true,
-    "url": "https://github.com/TheoCompass/theocompass/commit/d660b51eae07ae185ecb2513565355685cacdc17"
-  },
-  {
     "sha": "72b98ff458895d3f01058dd37968536faac0023c",
     "short": "72b98ff",
     "date": "2026-11-23T10:23:35.000Z",
@@ -325,19 +273,6 @@ export const ENTRIES: ChangelogEntry[] = [
     "merge": false,
     "housekeeping": false,
     "url": "https://github.com/TheoCompass/theocompass/commit/72b98ff458895d3f01058dd37968536faac0023c"
-  },
-  {
-    "sha": "87a73ee0dd109c5e0e332ee281f076f51467f7e3",
-    "short": "87a73ee",
-    "date": "2026-11-22T19:43:28.000Z",
-    "type": "chore",
-    "scope": "changelog",
-    "subject": "refresh the snapshot through the results-leave fix",
-    "lead": "/changelog renders `changelog.generated.ts`, not `git log`, because the deploy has no history to read -- so a commit sits outside the page until someone regenerates after the push, and yesterday's fix was missing for exactly that reason. Regenerated from the 103 commits on main: two entries appear (the results-leave guard and the bullet-quoting fix), and the landing facts row moves to 14 changes in seven days and 46 in thirty.",
-    "tasks": [],
-    "merge": false,
-    "housekeeping": true,
-    "url": "https://github.com/TheoCompass/theocompass/commit/87a73ee0dd109c5e0e332ee281f076f51467f7e3"
   },
   {
     "sha": "d773eb4d9690b0e114a2984267569edc667f11f6",

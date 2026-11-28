@@ -43,6 +43,18 @@ const API_PAGE_SIZE = 100;
 export const HOUSEKEEPING_TYPES = new Set(["chore", "ci", "build"]);
 /** Merge commits GitHub and `git merge` write by themselves carry no content. */
 const NOISE_MERGE = /^Merge (pull request|branch|remote-tracking|chore)/i;
+/**
+ * The commit that writes the snapshot — `chore(changelog): …`. It is generated
+ * from the log it is part of, so keeping it makes the snapshot stale the instant
+ * it lands: regenerate, commit, run `changelog:check`, and the check now sees one
+ * commit the snapshot cannot contain. Regenerating again only moves the problem
+ * one commit forward.
+ *
+ * It is also the least interesting entry on the page: a commit whose entire
+ * content is the page's own list.
+ */
+const isSnapshotCommit = (entry) =>
+  entry.type === "chore" && (entry.scope ?? "").toLowerCase() === "changelog";
 /** `feat(scope)!: subject` — the shape every commit in this repo already uses. */
 export const CONVENTIONAL = /^([A-Za-z]+)(?:\(([^)]+)\))?!?:\s+(.+)$/;
 /** `Task: p1-03` / `Tasks: 1.3, p2-07` — the only manual input this page needs. */
@@ -309,7 +321,9 @@ export async function collectEntries({
   log(`${label}: ${local.length} commits from git log`);
 
   const unresolved = new Set();
-  const entries = [...bySha.values()].map((commit) => toEntry(commit, tasks, unresolved));
+  const entries = [...bySha.values()]
+    .map((commit) => toEntry(commit, tasks, unresolved))
+    .filter((entry) => !isSnapshotCommit(entry));
   entries.sort(compare);
 
   return { entries, unresolved, apiCount: bySha.size - local.length, gitCount: local.length };
