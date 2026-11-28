@@ -17,7 +17,10 @@ export { cx };
  *   ghost      navigation and tertiary actions (Back, Report, Close)
  *
  * Destructive intent is a `tone`, not a fourth variant: a red fill is still a
- * primary action, it just says what it will do.
+ * primary action, it just says what it will do. `inverse` is the same idea for
+ * a navy ground (the hero, the export preview's title bar): the primary becomes
+ * a paper plate, because white-on-navy is the most contrast a dark surface can
+ * offer, and a cerulean fill there competes with the ground it sits on.
  *
  * Heights are 40/44px so the same component is a touch target on a phone and a
  * comfortable control on desktop. Focus comes from the global `:focus-visible`
@@ -26,7 +29,7 @@ export { cx };
 
 export type ButtonVariant = "primary" | "secondary" | "ghost";
 export type ButtonSize = "sm" | "md";
-export type ButtonTone = "default" | "danger";
+export type ButtonTone = "default" | "danger" | "inverse";
 
 /** `cx` comes from `_cx` and is re-exported above, for the call sites that
  *  already import it from here. */
@@ -54,6 +57,20 @@ const DANGER: Record<ButtonVariant, string> = {
   ghost: "text-punch-ink hover:bg-punch-soft",
 };
 
+/** For navy grounds. The primary is a paper plate; the other two are hairlines. */
+const INVERSE: Record<ButtonVariant, string> = {
+  primary: "bg-paper text-cerulean-900 hover:bg-cerulean-100",
+  secondary:
+    "border border-cerulean-300/60 text-paper hover:border-paper hover:bg-cerulean-900/40",
+  ghost: "text-cerulean-100 hover:bg-cerulean-900/50 hover:text-paper",
+};
+
+const TONES: Record<ButtonTone, Record<ButtonVariant, string>> = {
+  default: VARIANTS,
+  danger: DANGER,
+  inverse: INVERSE,
+};
+
 /**
  * The class recipe, for the rare control that has to stay a native element
  * (a `<summary>`, a file input's label) but must still look like a button.
@@ -72,7 +89,7 @@ export function buttonClasses({
   return cx(
     BASE,
     SIZES[size],
-    tone === "danger" ? DANGER[variant] : VARIANTS[variant],
+    TONES[tone][variant],
     className,
   );
 }

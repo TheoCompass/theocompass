@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { ChevronDown } from "lucide-react";
 import { CERTAINTY_MARK, CERTAINTY_SLOTS, SURFACE } from "../lib/palette";
@@ -25,12 +26,13 @@ import { ButtonLink } from "./_components/_Button";
 /**
  * The landing page, reworked for a phone first.
  *
- * Three things were doing damage: a full-bleed photo behind a 68vh hero (slow,
- * and unreadable at 375px), a 800px vertical timeline you had to scroll past to
- * reach anything, and a "Support the Project" section that repeated a link
- * already in the footer. The photo is a dark texture from md up and an
- * uncropped 2.4:1 band below it, the roadmap is a snap carousel on phones and a
- * numbered timeline from md up, and every call to action is the same accent.
+ * Three things were doing damage: a full-bleed photo behind a 68vh hero, an
+ * 800px vertical timeline you had to scroll past to reach anything, and a
+ * "Support the Project" section that repeated a link already in the footer. The
+ * photo stays: it was a 2.4 MB PNG, and the fault was the file, not the picture,
+ * so it is back at 2400x1000 AVIF (109 KB) cropped to the viewport behind the
+ * type. The roadmap is a snap carousel on phones and a numbered timeline from
+ * md up, and every call to action is the same accent.
  *
  * The roadmap section is `<RoadmapMilestones />` rather than markup here: the
  * milestones are shared with `/roadmap`, and the hand-written phases that used
@@ -219,19 +221,38 @@ export default function Home() {
       {/* 1. Header - one chrome band, the same one every page wears */}
       <SiteHeader current="/" />
 
-      {/* 2. Hero - type on paper. It used to be a 2.4MB photograph behind a navy
-          gradient; the badge, the heading and one action say the same thing at
-          any bandwidth, and the figures under them are the argument. */}
-      <main id="main-content" className="w-full border-b border-rule bg-paper">
+      {/* 2. Hero - the banner, compressed. One artwork layer at every width,
+          cropped to the viewport, behind a navy radial and a gradient that
+          carries the type; the figures under the pitch are the argument. */}
+      <main
+        id="main-content"
+        className="relative flex w-full flex-col items-center justify-center overflow-hidden"
+      >
+        <div className="absolute inset-0 z-0 bg-[radial-gradient(120%_100%_at_50%_0%,#2c5175_0%,#1d3557_55%,#14273f_100%)]" />
+
+        {/* `fill` + `object-cover` crops the frame to the viewport rather than
+            letterboxing it: the compass sits at the centre of the artwork, so
+            the middle of the image is the part worth keeping at every width. */}
+        <div className="absolute inset-0 z-0">
+          <Image
+            src="/banner.avif"
+            alt=""
+            fill
+            sizes="100vw"
+            priority
+            className="object-cover object-center opacity-50 md:opacity-40"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-cerulean-900/45 via-cerulean-900/60 to-cerulean-900" />
+        </div>
+
         <Container
           width="article"
-          className="flex flex-col items-center py-14 text-center md:py-24"
+          className="relative z-10 flex flex-col items-center py-14 text-center md:py-24"
         >
-          {/* Punch fill, a live dot and a slow sweep - the sweep is gone with the
-              navy ground it was drawn for, and everything here is still killed by
-              the global reduced-motion guard in globals.css. */}
+          {/* Punch on navy: a 20% fill reads as a lit label instead of a chip.
+              The ping is killed by the global reduced-motion guard. */}
           <span
-            className="meta mb-5 inline-flex animate-fade-in-up items-center gap-2 border border-punch-500/40 bg-punch-50 px-3 py-1.5 text-punch-ink"
+            className="meta mb-5 inline-flex animate-fade-in-up items-center gap-2 border border-punch-500/50 bg-punch-500/20 px-3 py-1.5 font-semibold text-paper"
             style={{ animationFillMode: "both" }}
           >
             <span className="relative flex h-1.5 w-1.5" aria-hidden="true">
@@ -243,38 +264,37 @@ export default function Home() {
 
           <Heading
             level={1}
-            className="animate-fade-in-up text-ink"
+            className="animate-fade-in-up text-paper"
             style={{ animationDelay: "70ms", animationFillMode: "both" }}
           >
-            Find your theological <span className="text-cerulean-600">alignment.</span>
+            Find your theological <span className="text-cerulean-300">alignment.</span>
           </Heading>
 
           <p
-            className="mx-auto mt-5 max-w-xl animate-fade-in-up text-body leading-relaxed text-ink-soft"
+            className="mx-auto mt-5 max-w-xl animate-fade-in-up text-body leading-relaxed text-cerulean-100"
             style={{ animationDelay: "140ms", animationFillMode: "both" }}
           >
             Match your beliefs against{" "}
-            <strong className="font-bold text-ink">{DENOMINATION_COUNT} Christian denominations</strong>{" "}
+            <strong className="font-bold text-paper">
+              {DENOMINATION_COUNT} Christian denominations
+            </strong>{" "}
             across {FINGERPRINT_AXIS_COUNT} dimensions. We look at{" "}
-            <strong className="font-bold text-ink">what</strong> you believe, your certainty, and your
-            posture toward everyone else.
+            <strong className="font-bold text-paper">what</strong> you believe, your certainty, and
+            your posture toward everyone else.
           </p>
 
-          <HeroStats />
+          <HeroStats tone="inverse" />
 
           <div
             className="mt-8 flex w-full animate-fade-in-up flex-col items-center gap-3 sm:w-auto sm:flex-row"
             style={{ animationDelay: "220ms", animationFillMode: "both" }}
           >
-            <ButtonLink href="/christian-denominations" className="w-full px-6 sm:w-auto">
+            <ButtonLink href="/christian-denominations" tone="inverse" className="w-full px-6 sm:w-auto">
               Take the quiz
             </ButtonLink>
-            <Link
-              href="#roadmap"
-              className="px-4 py-3 text-center text-body font-semibold text-cerulean-900 underline decoration-cerulean-300 underline-offset-4 transition-colors hover:decoration-cerulean-900"
-            >
+            <ButtonLink href="#roadmap" variant="ghost" tone="inverse" className="w-full px-4 sm:w-auto">
               What comes next
-            </Link>
+            </ButtonLink>
           </div>
         </Container>
       </main>
