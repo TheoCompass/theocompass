@@ -174,31 +174,23 @@
   --text-meta: max(11px, 0.6875rem);     /* 11px — `.meta`, tags          */
   --text-micro: max(10px, 0.625rem);     /* 10px — axis labels, kbd hints */
 
-  /* ─── Awaiting migration ─────────────────────────────────────────────────
-     Names the quiz and results surfaces still use. They are aliases, not steps:
-     the value sits beside the canonical step it stands in for, and
-     `check:tokens` ratchets their count down — never up. Marketing pages use
-     the steps above, and the quiz follows as it is migrated.
+  /* ─── Pinned: the moderator queue ────────────────────────────────────────
+     `/mod/feedback` is the last surface on the pre-consolidation names, so its
+     two stay as literal pins: a pruned custom property can never take a size
+     with it. They are aliases, not steps, and `check:tokens` ratchets them down
+     and never up. The quiz and the results now use the six steps above; nothing
+     else in the app may use these two, and `check:tokens` says so.            */
+  --text-2xs: 0.6875rem;         /* == meta                                     */
+  --text-3xs: 0.625rem;          /* == micro                                    */
 
-     These stay literal rem on purpose: they are pins, so a pruned custom
-     property can never take a size with it. The cost is that `2xs` and `3xs`
-     compute 10.4px and 9.4px on a phone, without the floors above — which is
-     another reason the migration matters.                                    */
-  --text-2xs: 0.6875rem;         /* == meta                                 */
-  --text-3xs: 0.625rem;          /* == micro                                */
-  --text-4xs: 0.5rem;            /*  8px, no canonical step — charts only   */
-  --text-mini: 0.8125rem;        /* == control                              */
-
-  /* One serif, two names. `--font-display` is canonical; `--font-serif` is the
-     pre-consolidation name that quiz headings still carry, kept so a missing
-     token can never fall through to Georgia's default stack. Same value, and
-     the two lines must stay identical until the sweep retires the second. */
+  /* Two families and no aliases. Fraunces is the display face: headings and the
+     two page heroes, never below `heading`, never italic (the loaded subset has
+     no italic axis, so `italic` was a synthesised oblique). Archivo is
+     everything else, numerals included - `.num` gives them tabular figures, so a
+     "mono" family was a third name for the second face. `font-serif` and
+     `font-mono` are retired; `check:tokens` fails if either comes back. */
   --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--font-fraunces), ui-serif, Georgia, serif;
   --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
-  /* Scores and ranks keep tabular figures (`.num`) but use the same grotesque:
-     three families was one more than the page could justify. */
-  --font-mono: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
 
   /* ─── Shape & layout rhythm ──────────────────────────────────────────────
      One radius, and no second. Every box is `rounded-card` (6px): plates,

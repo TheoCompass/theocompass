@@ -1,21 +1,22 @@
 #!/usr/bin/env node
 /**
- * The type ratchet.
+ * The design ratchet.
  *
- * `docs/DESIGN_SYSTEM.md` says there are six type steps, one radius and one
- * serif. The tokens now back that up; this script backs up the tokens, because a
- * design system with no check is a convention, and conventions are what this
- * refactor was cleaning up after.
+ * `docs/DESIGN_SYSTEM.md` says there are six type steps, one radius, one serif
+ * and one sans. The tokens now back that up; this script backs up the tokens,
+ * because a design system with no check is a convention, and conventions are
+ * what this refactor was cleaning up after.
  *
  * It does not try to be clever. It counts class strings that cannot be part of
- * the system — a font size that is not one of the five, an arbitrary
- * `text-[0.9rem]`, a `rounded-lg`, a `font-serif`, an arbitrary `z-[60]` — and
- * compares the counts with `design-token-baseline.json`.
+ * the system — a font size that is not one of the six, an arbitrary
+ * `text-[0.9rem]`, a `rounded-lg`, a `font-serif`, a `font-mono`, an `italic`, a
+ * `font-bold`, a four-sided box with no corner — and compares the counts with
+ * `design-token-baseline.json`.
  *
- * The baseline exists because the quiz and the results surfaces still use the
- * pre-consolidation steps (`text-2xs`, `text-3xs`, `text-mini`). Those are pins,
- * not permissions: a count may fall and may never rise, so the migration can be
- * finished in its own pass without this refactor regressing behind it.
+ * The baseline exists because `/mod/feedback` still uses two of the
+ * pre-consolidation steps (`text-2xs`, `text-3xs`). Those are pins, not
+ * permissions: a count may fall and may never rise, so that surface can be
+ * finished in its own pass without this pass regressing behind it.
  *
  * Usage:
  *   node scripts/check_design_tokens.mjs           # compare with the baseline
@@ -53,20 +54,82 @@ const RULES = [
     hint: "one serif: `font-display`",
   },
   {
+    id: "font-mono",
+    re: /\bfont-mono\b/g,
+    hint: "no third family: `.num` gives tabular figures in `font-sans`",
+  },
+  {
+    id: "font-bold",
+    re: /\bfont-bold\b/g,
+    hint: "one bold per surface: 600 (`font-semibold`). 700 is for nothing",
+  },
+  {
+    id: "italic",
+    // Not `not-italic`, which is the reset, nor a class that merely ends in the
+    // word: a synthesised oblique is the bug.
+    re: /(?<![-\w])italic\b/g,
+    hint: "no italics: the loaded Fraunces has no italic axis, so this is a synthesised oblique",
+  },
+  {
     id: "stray-radius",
-    // Strip the three legal spellings first, then any `rounded` left over is a
-    // radius the system does not have: `rounded-lg`, `rounded-pill`,
-    // `rounded-t-[1px]` and a bare `rounded` all fail here. `rounded-none` is
-    // allowed, because zero is how a plate sits flush inside another, and
-    // `rounded-full` is a circle, not a corner, so it is not counted at all.
-    strip: /\brounded-(?:card|full|none)\b/g,
+    // Strip the legal spellings first, then any `rounded` left over is a radius
+    // the system does not have: `rounded-lg`, `rounded-pill`, `rounded-t-[1px]`
+    // and a bare `rounded` all fail here. `rounded-none` is allowed, because zero
+    // is how a plate sits flush inside another, `rounded-full` is a circle, not a
+    // corner, and `rounded-t-card` is a genuinely flush panel's half — the corner
+    // its `rounded-card` neighbour would otherwise square off.
+    strip: /\brounded-(?:[tblr]-)?(?:card|full|none)\b/g,
     re: /\brounded\b/g,
     hint: "one radius: `rounded-card` (6px). `rounded-full` is a circle, not a corner",
+  },
+  {
+    id: "inline-radius",
+    re: /\bborderRadius\b/g,
+    hint: "a radius in an inline style is a second radius the class check cannot see",
   },
   {
     id: "arbitrary-z",
     re: /\bz-\[/g,
     hint: "the ladder is 30 / 40 / 50; see docs/DESIGN_SYSTEM.md",
+  },
+];
+
+/** A class list, however it was written: `"…"`, `` `…` `` or `{cx("…")}`. */
+const CLASS_ATTR = /className\s*=\s*(?:\{`|\{cx\(|["'])([\s\S]*?)(?:`\}|["'])/g;
+
+/**
+ * The two rules that need the class list, not one line of it.
+ *
+ * Both are about a *combination* of classes, which a flat regex cannot see: a
+ * four-sided box needs a corner, and Fraunces has to be big. They run over every
+ * `className` attribute in the file.
+ */
+const CLASS_RULES = [
+  {
+    id: "box-without-corner",
+    test(cls) {
+      if (/\brounded/.test(cls)) return false;
+      // Not a box: invisible, a full-bleed band, a divider, or a marker/dot.
+      if (/\b(?:sr-only|absolute inset-0|h-px|w-px|-mx-|chrome-band|divide-)\b/.test(cls)) return false;
+      if (/\bh-(?:1\.5|2|2\.5|3|3\.5|4)\b/.test(cls)) return false;
+      // Four sides. `border-l-2` is a stripe on a panel, not a box; `border` and
+      // `border-2` are the outline this rule is about.
+      if (!/(?:^|\s)border(?:-[0-9])?(?:\s|$)/.test(cls)) return false;
+      const padded = /(?:^|\s)p[xytblr]?-/.test(cls);
+      const filled = /(?:^|\s)bg-(?:[a-z]|\[)/.test(cls);
+      return padded || filled;
+    },
+    hint: "a four-sided box with no corner: add `rounded-card` (and `overflow-hidden` when its children reach the edge)",
+  },
+  {
+    id: "display-off-step",
+    test(cls) {
+      if (!/\bfont-display\b/.test(cls)) return false;
+      // `sm:text-heading` counts: the wordmark is `body` on a phone and `heading`
+      // from `sm`, and that is one pairing, not a violation.
+      return !/\btext-(?:display|heading)\b/.test(cls);
+    },
+    hint: "Fraunces at heading size only: pair `font-display` with `text-heading` or `text-display`",
   },
 ];
 
@@ -77,19 +140,38 @@ function walk(dir) {
   });
 }
 
+/** Every `className` value in a file, with `${…}` holes neutralised. */
+function classStrings(text) {
+  const out = [];
+  for (const match of text.matchAll(CLASS_ATTR)) {
+    out.push(match[1].replace(/\$\{[\s\S]*?\}/g, " DYN "));
+  }
+  return out;
+}
+
 function count() {
   const counts = {};
+  const bump = (file, ruleId) => {
+    const key = `${file} ${ruleId}`;
+    counts[key] = (counts[key] ?? 0) + 1;
+  };
+
   for (const path of walk(APP)) {
     if (!/\.tsx?$/.test(path)) continue;
     // Comments are prose about the old system, not uses of it: `_Heading`'s
     // docstring names `text-2xl md:text-3xl` to explain what it replaced.
     const text = readFileSync(path, "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+    const file = relative(ROOT, path).replaceAll("\\", "/");
     for (const rule of RULES) {
       const scanned = rule.strip ? text.replace(rule.strip, " ") : text;
       const hits = scanned.match(rule.re)?.length ?? 0;
       if (hits === 0) continue;
-      const file = relative(ROOT, path).replaceAll("\\", "/");
       counts[`${file} ${rule.id}`] = hits;
+    }
+    for (const cls of classStrings(text)) {
+      for (const rule of CLASS_RULES) {
+        if (rule.test(cls)) bump(file, rule.id);
+      }
     }
   }
   return counts;

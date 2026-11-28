@@ -41,6 +41,16 @@ asks for.
 - **Controls are `control`, not `body`.** A button, a nav link and a chip sit at
   13px; body copy at 14.2. A control at body size makes every action on a page
   the same loudness as the sentence next to it.
+- **Two families, and no aliases.** `font-display` (Fraunces) is for headings and
+  page heroes only, always at 600, and never below `heading` — the subset that
+  ships has no italic axis, so `italic` on either family was the browser
+  synthesising an oblique. `font-sans` (Archivo) is text, labels **and numerals**:
+  `.num` gives scores and ranks their tabular figures, so a "mono" family was a
+  third name for the second face. `font-serif` and `font-mono` are retired;
+  `check:tokens` fails if either returns.
+- **One weight ladder: 400, 500, 600.** 700 (`font-bold`) is retired — the
+  difference between 600 and 700 at 11px is one pixel of stem, and using both
+  meant two elements at the same level could disagree about emphasis.
 - **Headings are made with `Heading`**, not with `<h2 className="…">`.
   `<Heading level={2}>` picks the element and the step together, so "this is an
   h2" and "this looks like a heading" cannot drift apart; an `h1` that is not the
@@ -60,7 +70,7 @@ utility on the same element still wins:
 
 ```tsx
 <p className="meta text-cerulean-800">Now in open beta</p>  // cerulean
-<p className="meta font-bold">Live</p>                       // bold
+<p className="meta font-semibold">Live</p>                       // emphasised
 ```
 
 That layer choice is load-bearing. In `utilities` the rule was emitted after
@@ -102,11 +112,21 @@ nowhere as a corner treatment — a chip is a box.
 
 `rounded-none` is allowed, because zero is how a plate sits flush inside another
 or bleeds to the viewport edge (the drawer is full-bleed, so it has no corner to
-round).
+round). `rounded-t-card` (and `-b`, `-l`, `-r`) is allowed for the same reason
+from the other side: the compass's plot and its detail card are two panels that
+share an edge, so one rounds its top and the other its bottom.
+
+**A four-sided box has a corner.** A bordered or filled element with padding —
+a card, a panel, an input, a button, a tag, a notice — is a box, and a box with
+square corners next to a `rounded-card` neighbour reads as a rendering bug. The
+rule cuts both ways: a box that is rounded must also clip its children
+(`overflow-hidden`) when they paint to the edge, or a tinted header strip will
+paint square corners over the radius it sits inside.
 
 Two things keep this honest. The tokens hold one radius, and `check:tokens` fails
-any `rounded` that is not `card`, `full` or `none` — including `rounded-t-[1px]`
-and a bare `rounded`. The check matters more than the token: deleting a radius
+any `rounded` that is not `card`, `full`, `none` or a side of `card` — including
+`rounded-t-[1px]` and a bare `rounded` — and fails any four-sided box that has no
+corner at all. The check matters more than the token: deleting a radius
 token does not delete the class that asks for it, and a `rounded-pill` whose token
 is gone renders a square corner with no error at all. That is how five radii
 survived one refactor.
@@ -169,29 +189,32 @@ cd frontend && npm run check:tokens
 
 `scripts/check_design_tokens.mjs` counts class strings that cannot be part of this
 system — a font size that is not one of the six, an arbitrary `text-[…]`, a
-`rounded` that is not `card` / `full` / `none`, a `font-serif`, an arbitrary
-`z-[…]` — and compares them with `scripts/design-token-baseline.json`. Comments
-are ignored: a docstring naming the old classes is prose about them, not a use of
-them.
+`rounded` that is not `card` / `full` / `none` (or a side of `card`), a
+`font-serif`, a `font-mono`, a `font-bold`, an `italic`, a `borderRadius` in an
+inline style, an arbitrary `z-[…]`, a four-sided box with no corner, and
+`font-display` at a size that is not `heading` or `display` — and compares them
+with `scripts/design-token-baseline.json`. Comments are ignored: a docstring
+naming the old classes is prose about them, not a use of them.
 
-The radius rule strips `rounded-card`, `rounded-full` and `rounded-none` before it
-counts, so whatever is left is a corner the system does not have: `rounded-lg`,
-`rounded-[3px]`, `rounded-t-[1px]` and a bare `rounded` all fail. There are none
-left in `app/` — the 239 pins that remain are the quiz's pre-consolidation type
-names.
+The last two rules read the whole class list, not one line of it, because they
+are about a combination: a box needs a corner, and Fraunces needs to be big. That
+is also why the box rule skips markers (`h-2 w-2`), dividers (`h-px`), full-bleed
+bands (`-mx-…`, `chrome-band`) and invisible ones (`sr-only`) — none of them is a
+box.
+
+The radius rule strips the legal spellings before it counts, so whatever is left
+is a corner the system does not have: `rounded-lg`, `rounded-[3px]`,
+`rounded-t-[1px]` and a bare `rounded` all fail. There are none left in `app/`.
 
 The baseline is a set of pins, not a permission: **a count may fall and may never
 rise.** After a migration step, lower the pins with
 `node scripts/check_design_tokens.mjs --update` and commit the JSON with the code
-that earned it.
+that earned it. Today it holds one surface's type names — see below.
 
 ## Deliberate exceptions
 
-- `--font-serif` is an alias of `--font-display`, kept because the quiz's headings
-  still carry it. Same value, one family.
-- `--text-2xs` / `--text-3xs` / `--text-mini` / `--text-4xs` survive as aliases for
-  the surfaces that are not migrated yet. `4xs` (8px) has no canonical step and
-  only ever labels chart axes.
+- `--text-2xs` / `--text-3xs` survive as pins for `/mod/feedback`, the one
+  surface that still uses the pre-consolidation names. Nothing else may.
 - `rounded-full` for circles — dots, rings, markers, the radio and checkbox dots.
   It is the one shape the 6px rule does not cover, because it is not a corner.
 - `_PageHeader` (the quiz) and `_ModHeader` (the feedback queue) keep their own
@@ -203,12 +226,17 @@ that earned it.
 
 ## Still to migrate
 
-`app/christian-denominations/**` (the quiz and the results surfaces) and
-`app/mod/feedback/**` still use the pre-consolidation type names. Their counts are
+`app/mod/feedback/**` still uses the pre-consolidation type names — `text-2xs`,
+`text-3xs` and a handful of `text-sm` / `text-lg` steps. Its 29 occurrences are
 pinned in `design-token-baseline.json`, so the migration can happen in its own
-pass without this one regressing behind it.
+pass without this one regressing behind it. Everything else in `app/` is on the
+six steps, one radius, one serif, one sans and one weight ladder.
 
-Their corners are already shared: this pass collapsed the quiz's `rounded-md`,
-`rounded-sm` and `rounded-[2px]` onto `rounded-card`, so the type names are the
-only thing left in those two directories.
+The quiz and the results used to be the other half of this section. This pass
+took them the last mile, and it is worth naming what was wrong, because the
+previous pass claimed more than it had done: collapsing `rounded-md` and
+`rounded-[2px]` onto `rounded-card` only rewrote the radii that already existed.
+It never *added* a corner, so roughly forty boxes — the quiz's first screen
+included — still had four square corners, and the token check could not see them
+because a missing class is not a wrong one.
 
