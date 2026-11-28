@@ -1,11 +1,15 @@
-"use client";
-
-import Image from "next/image";
+import type { Metadata } from "next";
 import Link from "next/link";
-import { useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { CERTAINTY_MARK, CERTAINTY_SLOTS, SURFACE } from "../lib/palette";
-import { APP_STAGE, APP_VERSION, formatBuildDate } from "../lib/site";
+import {
+  APP_STAGE,
+  APP_VERSION,
+  DENOMINATION_COUNT,
+  SITE_TITLE,
+  formatBuildDate,
+  siteDescription,
+} from "../lib/site";
 import { CHANGELOG_SUMMARY } from "../lib/changelog-tasks.generated";
 import { FINGERPRINT_AXIS_COUNT } from "./christian-denominations/_constants";
 import { LiveStats } from "./_components/_LiveStats";
@@ -31,7 +35,21 @@ import { ButtonLink } from "./_components/_Button";
  * The roadmap section is `<RoadmapMilestones />` rather than markup here: the
  * milestones are shared with `/roadmap`, and the hand-written phases that used
  * to live in this file disagreed with the real plan.
+ *
+ * It is a server component. The drawer is `_MobileMenu` and the feature list is
+ * four native `<details>`, which were the only two reasons it needed state.
  */
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+  openGraph: {
+    title: SITE_TITLE,
+    description: siteDescription(FINGERPRINT_AXIS_COUNT),
+    siteName: "TheoCompass",
+    type: "website",
+    url: "/",
+  },
+};
 
 
 /**
@@ -45,7 +63,7 @@ import { ButtonLink } from "./_components/_Button";
  */
 const FEATURES = [
   {
-    title: "230+ denominations",
+    title: `${DENOMINATION_COUNT} denominations`,
     body: "The full theological database, spanning every major branch of Christianity with sourced descriptions.",
   },
   {
@@ -151,8 +169,8 @@ function BetaComparePreview() {
 
 const PREVIEW_CARDS = [
   { text: "The Trinity", tier: "Core Dogma", filled: 3 },
-  { text: "Believer's baptism", tier: "Secondary", filled: 2 },
-  { text: "Women's ordination", tier: "Non-Essential", filled: 1 },
+  { text: "Believer’s baptism", tier: "Secondary", filled: 2 },
+  { text: "Women’s ordination", tier: "Non-Essential", filled: 1 },
 ];
 
 function BetaExportPreview() {
@@ -196,40 +214,24 @@ function BetaExportPreview() {
 const BETA_PREVIEWS = [BetaDatabasePreview, BetaCompassPreview, BetaComparePreview, BetaExportPreview];
 
 export default function Home() {
-  const [openFeature, setOpenFeature] = useState(0);
-
   return (
     <div className="flex min-h-screen flex-col bg-paper pb-16 font-sans text-ink md:pb-0">
       {/* 1. Header - one chrome band, the same one every page wears */}
       <SiteHeader current="/" />
 
-      {/* 2. Hero - one artwork layer at every width, cropped from the centre */}
-      <main id="main-content" className="relative flex w-full flex-col items-center justify-center overflow-hidden">
-        <div className="absolute inset-0 z-0 bg-[radial-gradient(120%_100%_at_50%_0%,#2c5175_0%,#1d3557_55%,#14273f_100%)]" />
-
-        {/* The banner is 4912x2048 and its middle third is the compass; the outer
-            thirds are empty texture. Cropping them off with `object-cover` shows
-            the part that matters, at a readable size, instead of squeezing the
-            whole frame into a letterbox band on a phone. */}
-        <div className="absolute inset-0 z-0">
-          <Image
-            src="/banner.png"
-            alt=""
-            fill
-            sizes="100vw"
-            priority
-            className="object-cover object-center opacity-50 md:opacity-40"
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-cerulean-900/45 via-cerulean-900/60 to-cerulean-900" />
-        </div>
-
-        <Container width="article" className="relative z-10 flex flex-col items-center py-12 text-center md:py-24">
-          {/* The badge used to be 10px cerulean-200 with a 40%-opacity border on
-              a navy gradient: the first thing on the page was the least visible.
-              Punch fill, a live dot, and a slow sweep — all killed by the global
-              reduced-motion guard in globals.css. */}
+      {/* 2. Hero - type on paper. It used to be a 2.4MB photograph behind a navy
+          gradient; the badge, the heading and one action say the same thing at
+          any bandwidth, and the figures under them are the argument. */}
+      <main id="main-content" className="w-full border-b border-rule bg-paper">
+        <Container
+          width="article"
+          className="flex flex-col items-center py-14 text-center md:py-24"
+        >
+          {/* Punch fill, a live dot and a slow sweep - the sweep is gone with the
+              navy ground it was drawn for, and everything here is still killed by
+              the global reduced-motion guard in globals.css. */}
           <span
-            className="relative mb-5 inline-flex animate-fade-in-up items-center gap-2 overflow-hidden border border-punch-500/50 bg-punch-500/20 px-3 py-1.5 meta text-paper"
+            className="meta mb-5 inline-flex animate-fade-in-up items-center gap-2 border border-punch-500/40 bg-punch-50 px-3 py-1.5 text-punch-ink"
             style={{ animationFillMode: "both" }}
           >
             <span className="relative flex h-1.5 w-1.5" aria-hidden="true">
@@ -237,38 +239,39 @@ export default function Home() {
               <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-punch-500" />
             </span>
             {APP_VERSION} {APP_STAGE.toLowerCase()}
-            <span aria-hidden="true" className="pointer-events-none absolute inset-0 animate-shimmer" />
           </span>
 
           <Heading
             level={1}
-            className="animate-fade-in-up text-paper"
+            className="animate-fade-in-up text-ink"
             style={{ animationDelay: "70ms", animationFillMode: "both" }}
           >
-            Find your theological <span className="text-cerulean-300">alignment.</span>
+            Find your theological <span className="text-cerulean-600">alignment.</span>
           </Heading>
 
           <p
-            className="mx-auto mt-5 max-w-xl animate-fade-in-up text-body leading-relaxed text-cerulean-100"
+            className="mx-auto mt-5 max-w-xl animate-fade-in-up text-body leading-relaxed text-ink-soft"
             style={{ animationDelay: "140ms", animationFillMode: "both" }}
           >
-            Match your beliefs against <strong className="font-bold text-paper">230+ Christian denominations</strong>{" "}
-            across {FINGERPRINT_AXIS_COUNT} dimensions. We look at <strong className="font-bold text-paper">what</strong> you believe, your
-            certainty, and your posture toward everyone else.
+            Match your beliefs against{" "}
+            <strong className="font-bold text-ink">{DENOMINATION_COUNT} Christian denominations</strong>{" "}
+            across {FINGERPRINT_AXIS_COUNT} dimensions. We look at{" "}
+            <strong className="font-bold text-ink">what</strong> you believe, your certainty, and your
+            posture toward everyone else.
           </p>
 
           <HeroStats />
 
           <div
-            className="mt-6 flex w-full animate-fade-in-up flex-col gap-3 sm:w-auto sm:flex-row"
+            className="mt-8 flex w-full animate-fade-in-up flex-col items-center gap-3 sm:w-auto sm:flex-row"
             style={{ animationDelay: "220ms", animationFillMode: "both" }}
           >
-            <ButtonLink href="/christian-denominations" className="w-full sm:w-auto">
+            <ButtonLink href="/christian-denominations" className="w-full px-6 sm:w-auto">
               Take the quiz
             </ButtonLink>
             <Link
               href="#roadmap"
-              className="px-6 py-3 text-center text-body font-semibold text-cerulean-100 underline decoration-cerulean-300/50 underline-offset-4 transition-colors hover:text-paper hover:decoration-cerulean-300"
+              className="px-4 py-3 text-center text-body font-semibold text-cerulean-900 underline decoration-cerulean-300 underline-offset-4 transition-colors hover:decoration-cerulean-900"
             >
               What comes next
             </Link>
@@ -283,7 +286,7 @@ export default function Home() {
           <SectionIntro
             eyebrow="Now in open beta"
             title="Denomination alignment quiz"
-            lede="230+ Christian denominations across history, from Apostolic to Pentecostal. Answer honestly and the compass shows where you sit, the fingerprint shows how strongly you hold it, and the label cloud names the beliefs underneath."
+            lede={`${DENOMINATION_COUNT} Christian denominations across history, from Apostolic to Pentecostal. Answer honestly and the compass shows where you sit, the fingerprint shows how strongly you hold it, and the label cloud names the beliefs underneath.`}
           />
 
           <dl className="mt-5 flex flex-wrap gap-x-6 gap-y-2 border-t border-rule pt-4 text-meta">
@@ -297,7 +300,7 @@ export default function Home() {
             </div>
             <div className="flex items-baseline gap-1.5">
               <dt className="text-ink-muted">Traditions</dt>
-              <dd className="num font-mono font-semibold text-ink">230+</dd>
+              <dd className="num font-mono font-semibold text-ink">{DENOMINATION_COUNT}</dd>
             </div>
             <div className="flex items-baseline gap-1.5">
               <dt className="text-ink-muted">Account needed</dt>
@@ -361,19 +364,21 @@ export default function Home() {
             }
           />
 
+          {/* Native disclosure, one panel at a time thanks to `name`, so the
+              section needs no state at all: the keyboard behaviour, the
+              "expanded" announcement and the exclusivity are the browser's, and
+              the page can stay a server component. */}
           <div className="mt-6 divide-y divide-rule border-y border-rule">
             {FEATURES.map((feature, index) => {
-              const isOpen = openFeature === index;
               const Preview = BETA_PREVIEWS[index];
               return (
-                <div key={feature.title}>
-                  <button
-                    type="button"
-                    onClick={() => setOpenFeature(isOpen ? -1 : index)}
-                    aria-expanded={isOpen}
-                    aria-controls={`beta-panel-${index}`}
-                    className="group flex w-full items-center gap-3 py-4 text-left"
-                  >
+                <details
+                  key={feature.title}
+                  name="beta-features"
+                  open={index === 0}
+                  className="group"
+                >
+                  <summary className="flex w-full cursor-pointer list-none items-center gap-3 py-4 text-left [&::-webkit-details-marker]:hidden">
                     <span className="num font-mono text-micro text-ink-muted">
                       {String(index + 1).padStart(2, "0")}
                     </span>
@@ -383,36 +388,17 @@ export default function Home() {
                     <ChevronDown
                       aria-hidden="true"
                       strokeWidth={2}
-                      className={`h-4 w-4 shrink-0 text-ink-muted transition-transform duration-300 motion-reduce:transition-none ${
-                        isOpen ? "rotate-180" : ""
-                      }`}
+                      className="h-4 w-4 shrink-0 text-ink-muted transition-transform duration-300 group-open:rotate-180 motion-reduce:transition-none"
                     />
-                  </button>
+                  </summary>
 
-                  {/* 0fr -> 1fr: the panel animates to its own height without a
-                      magic max-height, and simply snaps open where the
-                      transition is unsupported. */}
-                  <div
-                    id={`beta-panel-${index}`}
-                    aria-hidden={!isOpen}
-                    className={`grid transition-[grid-template-rows] duration-300 ease-out motion-reduce:transition-none ${
-                      isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
-                    }`}
-                  >
-                    <div className="overflow-hidden">
-                      <div className="grid gap-4 pb-5 pl-7 sm:grid-cols-[1fr_14rem] sm:items-center">
-                        <p className="text-body leading-relaxed text-ink-soft">{feature.body}</p>
-                        <div
-                          className={`w-full border border-rule bg-paper p-2 ${
-                            isOpen ? "animate-boot" : ""
-                          }`}
-                        >
-                          <Preview />
-                        </div>
-                      </div>
+                  <div className="grid gap-4 pb-5 pl-7 sm:grid-cols-[1fr_14rem] sm:items-center">
+                    <p className="text-body leading-relaxed text-ink-soft">{feature.body}</p>
+                    <div className="w-full animate-boot border border-rule bg-paper p-2">
+                      <Preview />
                     </div>
                   </div>
-                </div>
+                </details>
               );
             })}
           </div>

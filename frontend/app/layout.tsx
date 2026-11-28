@@ -3,6 +3,7 @@ import { Archivo, Fraunces } from "next/font/google";
 import "./globals.css";
 import ClientLayout from './ClientLayout';
 import { FINGERPRINT_AXIS_COUNT } from './christian-denominations/_constants';
+import { SITE_TITLE, siteDescription } from '../lib/site';
 
 // UI / body copy — a neutral grotesque (deliberately not Inter).
 const archivo = Archivo({
@@ -20,8 +21,8 @@ const fraunces = Fraunces({
 });
 
 export const metadata: Metadata = {
-  title: "TheoCompass | Open Beta — Match Your Beliefs to 230+ Christian Denominations",
-  description: `Discover your theological alignment. Take the quiz, match your beliefs against 230+ Christian denominations across ${FINGERPRINT_AXIS_COUNT} dimensions, and find exactly where you stand in the Christian landscape.`,
+  title: SITE_TITLE,
+  description: siteDescription(FINGERPRINT_AXIS_COUNT),
 };
 
 export const viewport: Viewport = {

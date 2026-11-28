@@ -61,17 +61,17 @@ export function HeroStats() {
           {figures.map((figure, index) => (
             <span key={figure.key} className="inline-flex items-baseline gap-1.5">
               {index > 0 && (
-                <span aria-hidden="true" className="mr-0.5 text-cerulean-300/60">
+                <span aria-hidden="true" className="mr-0.5 text-rule-strong">
                   ·
                 </span>
               )}
-              <span className="num font-mono text-body font-semibold text-paper">
+              <span className="num font-mono text-body font-semibold text-ink">
                 {figure.value}
               </span>
-              <span className="text-meta text-cerulean-100">{figure.short}</span>
+              <span className="text-meta text-ink-muted">{figure.short}</span>
             </span>
           ))}
-          <span className="sr-only text-meta text-cerulean-200 underline decoration-cerulean-300/40 underline-offset-4 transition-colors group-hover:text-paper group-hover:decoration-cerulean-300 sm:not-sr-only">
+          <span className="sr-only text-meta text-cerulean-900 underline decoration-cerulean-300 underline-offset-4 transition-colors group-hover:decoration-cerulean-900 sm:not-sr-only">
             See how that&rsquo;s counted
           </span>
         </a>

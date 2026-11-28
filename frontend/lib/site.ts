@@ -1,4 +1,27 @@
 /**
+ * How many denominations the quiz covers, as the reader sees it.
+ *
+ * The figure is on the landing hero, in the beta card, in the facts row, and in
+ * the page title and description - four places that had it typed by hand, so a
+ * taxonomy change could leave three of them advertising a number the quiz no
+ * longer has. `230+` rather than a count because it is a floor, not a census.
+ */
+export const DENOMINATION_COUNT = "230+";
+
+/**
+ * The landing page's title and description, shared by the layout default and the
+ * landing page's OpenGraph block so the two cannot say different things.
+ *
+ * `siteDescription` takes the axis count because that constant lives next to the
+ * quiz, and `lib/` must not import from `app/` to find it.
+ */
+export const SITE_TITLE = `TheoCompass | Open Beta — Match Your Beliefs to ${DENOMINATION_COUNT} Christian Denominations`;
+
+export function siteDescription(axisCount: number): string {
+  return `Discover your theological alignment. Take the quiz, match your beliefs against ${DENOMINATION_COUNT} Christian denominations across ${axisCount} dimensions, and find exactly where you stand in the Christian landscape.`;
+}
+
+/**
  * The site's own destinations, in one place.
  *
  * The landing page, `/roadmap` and `/changelog` each carried their own list, and
