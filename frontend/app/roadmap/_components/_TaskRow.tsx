@@ -85,7 +85,7 @@ export function TaskRow({
         {(task.type || task.role) && (
           <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1">
             {task.type && (
-              <span className="meta border border-rule px-1.5 py-[0.05rem]">{task.type}</span>
+              <span className="meta rounded-card border border-rule px-1.5 py-[0.05rem]">{task.type}</span>
             )}
             {task.role && (
               <span className="text-meta leading-snug text-ink-muted">
@@ -104,7 +104,7 @@ export function TaskRow({
               value={task.status}
               disabled={saving}
               onChange={(event) => onChange(event.target.value as RoadmapStatus)}
-              className="num border border-rule-strong bg-paper-raised px-1.5 py-1 meta font-mono text-ink transition-colors hover:bg-muted-soft disabled:cursor-wait"
+              className="num rounded-card border border-rule-strong bg-paper-raised px-1.5 py-1 meta font-mono text-ink transition-colors hover:bg-muted-soft disabled:cursor-wait"
             >
               {ROADMAP_STATUS_ORDER.map((status) => (
                 <option key={status} value={status}>

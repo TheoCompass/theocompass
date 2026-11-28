@@ -53,7 +53,7 @@ export function ChoiceCard({
   return (
     <div
       className={cx(
-        "rounded-md border transition-colors",
+        "rounded-card border transition-colors",
         selected
           ? "border-accent bg-accent-soft"
           : cx(
@@ -71,13 +71,13 @@ export function ChoiceCard({
           disabled={disabled}
           tabIndex={tabIndex}
           onClick={onSelect}
-          className="flex min-h-14 min-w-0 flex-1 items-start gap-4 rounded-md p-4 text-left disabled:cursor-not-allowed disabled:text-ink-muted"
+          className="flex min-h-14 min-w-0 flex-1 items-start gap-4 rounded-card p-4 text-left disabled:cursor-not-allowed disabled:text-ink-muted"
         >
           <span
             aria-hidden="true"
             className={cx(
               "mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center border transition-colors",
-              mode === "multi" ? "rounded-sm" : "rounded-full",
+              mode === "multi" ? "rounded-card" : "rounded-full",
               selected
                 ? "border-accent bg-accent text-white"
                 : "border-rule-strong bg-paper-raised",
@@ -102,7 +102,7 @@ export function ChoiceCard({
               aria-controls={infoId}
               onClick={onToggleInfo}
               className={cx(
-                "flex h-8 items-center gap-1 rounded-sm px-1 text-2xs font-medium underline decoration-rule-strong underline-offset-2 transition-colors",
+                "flex h-8 items-center gap-1 rounded-card px-1 text-2xs font-medium underline decoration-rule-strong underline-offset-2 transition-colors",
                 infoOpen
                   ? "text-accent-deep decoration-accent"
                   : "text-ink-muted hover:text-accent-deep hover:decoration-accent",

@@ -1399,7 +1399,7 @@ export default function QuizController() {
               <strong className="font-medium text-ink">Context</strong> opens a
               definition without selecting it.
             </p>
-            <div className="mt-4 rounded-md border border-rule bg-paper p-4">
+            <div className="mt-4 rounded-card border border-rule bg-paper p-4">
               <p className="meta">Sample from the quiz</p>
               <p className="mt-2 text-body font-medium text-ink">
                 {TUTORIAL_SAMPLE.question}
@@ -1583,7 +1583,7 @@ export default function QuizController() {
               className="mt-4 min-h-40 border border-rule bg-paper p-4 animate-fade-in-up"
             >
               <div className="mb-3 flex items-center gap-2">
-                <span className="num flex h-6 min-w-6 items-center justify-center rounded-sm bg-accent px-1 text-2xs font-semibold text-white">
+                <span className="num flex h-6 min-w-6 items-center justify-center rounded-card bg-accent px-1 text-2xs font-semibold text-white">
                   {tutorialStep + 1}
                 </span>
                 <h2 className="text-body font-medium text-ink">

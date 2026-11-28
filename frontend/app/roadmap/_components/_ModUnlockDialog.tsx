@@ -97,7 +97,7 @@ export function ModUnlockDialog({
           placeholder="Enter code"
           value={code}
           onChange={(event) => setCode(event.target.value)}
-          className="mt-1.5 w-full border border-rule-strong bg-paper-raised px-2.5 py-1.5 font-mono text-body text-ink placeholder:text-ink-muted"
+          className="mt-1.5 w-full rounded-card border border-rule-strong bg-paper-raised px-2.5 py-1.5 font-mono text-body text-ink placeholder:text-ink-muted"
         />
 
         {error && (

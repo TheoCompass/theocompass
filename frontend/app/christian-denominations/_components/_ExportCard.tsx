@@ -50,7 +50,7 @@ function RankRow({ rank, name, pct }: { rank: number; name: string; pct: number 
   const tier = getTierStyle(pct);
   return (
     <div className="flex items-center gap-3">
-      <span className="num flex h-6 w-6 shrink-0 items-center justify-center rounded-[2px] bg-ink font-mono text-3xs font-bold text-paper">
+      <span className="num flex h-6 w-6 shrink-0 items-center justify-center rounded-card bg-ink font-mono text-3xs font-bold text-paper">
         {rank}
       </span>
       <div className="min-w-0 flex-1">
@@ -124,7 +124,7 @@ const ExportCard = forwardRef<HTMLDivElement, ExportCardProps>(function ExportCa
 
         <p className="mt-3">
           <span
-            className="inline-block rounded-[2px] border px-2 py-0.5 text-2xs font-semibold uppercase tracking-[0.14em]"
+            className="inline-block rounded-card border px-2 py-0.5 text-2xs font-semibold uppercase tracking-[0.14em]"
             style={{ color: trophyTier.hex, borderColor: `${trophyTier.hex}55` }}
           >
             {trophyTier.badge}

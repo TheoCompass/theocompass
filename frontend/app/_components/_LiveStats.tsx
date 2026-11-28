@@ -117,7 +117,7 @@ export function LiveStatsPanel({ stats }: { stats: QuizStats }) {
       <section
         id="collective-results"
         aria-labelledby="collective-results-title"
-        className="border border-rule bg-paper-raised p-5 md:p-7"
+        className="rounded-card border border-rule bg-paper-raised p-5 md:p-7"
       >
         <header>
           <div className="flex flex-wrap items-start justify-between gap-3">
@@ -129,7 +129,7 @@ export function LiveStatsPanel({ stats }: { stats: QuizStats }) {
             </div>
             {early && (
               <span
-                className="inline-flex items-center gap-1.5 border border-rule-strong bg-paper px-2 py-1 meta font-semibold text-ink-muted"
+                className="inline-flex items-center gap-1.5 rounded-card border border-rule-strong bg-paper px-2 py-1 meta font-semibold text-ink-muted"
                 title={`Detailed breakdowns unlock at ${BREAKDOWN_RUNS} runs; this label clears at ${EARLY_RUNS}.`}
               >
                 <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-cerulean-600" />
@@ -269,7 +269,7 @@ function VolumeTile({
   const last = daily[daily.length - 1];
 
   return (
-    <article className={`flex h-full flex-col border border-rule bg-paper p-4 md:p-5 ${className ?? ""}`}>
+    <article className={`flex h-full flex-col rounded-card border border-rule bg-paper p-4 md:p-5 ${className ?? ""}`}>
       <h4 className="meta">Runs recorded</h4>
       <p className="mt-2 flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
         <span className="num font-mono text-heading font-semibold leading-none text-ink">
@@ -304,7 +304,7 @@ function VolumeTile({
                 >
                   <div
                     aria-hidden="true"
-                    className={`w-full rounded-t-[1px] ${color}`}
+                    className={`w-full ${color}`}
                     style={{ height }}
                   />
                 </div>
@@ -352,7 +352,7 @@ function FamiliesTile({ stats }: { stats: QuizStats }) {
   const max = Math.max(1, ...rows.map((row) => row.count));
 
   return (
-    <article className="flex h-full flex-col border border-rule bg-paper p-4 md:p-5">
+    <article className="flex h-full flex-col rounded-card border border-rule bg-paper p-4 md:p-5">
       <h4 className="meta">Where results land</h4>
       <p className="mt-1 text-meta text-ink-muted">Share by tradition family</p>
 
@@ -371,10 +371,10 @@ function FamiliesTile({ stats }: { stats: QuizStats }) {
                 </span>
               </div>
               <div className="mt-1 flex items-center gap-2">
-                <div className="h-2 flex-1 overflow-hidden rounded-full bg-cerulean-100">
+                <div className="h-2 flex-1 overflow-hidden rounded-card bg-cerulean-100">
                   <div
                     aria-hidden="true"
-                    className="h-full rounded-full animate-bar-grow"
+                    className="h-full rounded-card animate-bar-grow"
                     style={{
                       // Encode share of the sample, not share of the leader: the
                       // number beside the bar says 31%, so the bar must too.
@@ -482,7 +482,7 @@ function FeedbackTile({ stats, className }: { stats: QuizStats; className?: stri
   const exploring = stances?.buckets.find((bucket) => bucket.stance === "exploring")?.count ?? 0;
 
   return (
-    <article className={`flex h-full flex-col border border-rule bg-paper p-4 md:p-5 ${className ?? ""}`}>
+    <article className={`flex h-full flex-col rounded-card border border-rule bg-paper p-4 md:p-5 ${className ?? ""}`}>
       <h4 className="meta">What readers said</h4>
       <p className="mt-1 text-meta text-ink-muted">Quiz experience, 1 to 5</p>
 
@@ -513,10 +513,10 @@ function FeedbackTile({ stats, className }: { stats: QuizStats; className?: stri
                         <span className="num w-5 shrink-0 text-right font-mono text-micro text-ink-muted">
                           {star}★
                         </span>
-                        <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-cerulean-100">
+                        <div className="h-1.5 flex-1 overflow-hidden rounded-card bg-cerulean-100">
                           <div
                             aria-hidden="true"
-                            className="h-full rounded-full bg-cerulean-600"
+                            className="h-full rounded-card bg-cerulean-600"
                             style={{
                               width: `${Math.max(count === 0 ? 0 : 2, Math.round((count / max) * 100))}%`,
                             }}
@@ -611,7 +611,7 @@ function ClosenessTile({ stats, histogram }: { stats: QuizStats; histogram: numb
   const matchSample = stats.matchSample ?? 0;
 
   return (
-    <article className="flex h-full flex-col border border-rule bg-paper p-4 md:p-5">
+    <article className="flex h-full flex-col rounded-card border border-rule bg-paper p-4 md:p-5">
       <h4 className="meta">How close</h4>
 
       {headline === null ? (
@@ -643,7 +643,7 @@ function ClosenessTile({ stats, histogram }: { stats: QuizStats; histogram: numb
             aria-label={`Closest-match tiers: ${tierCounts
               .map((tier) => `${tier.label} ${share(tier.count, sample)}`)
               .join(", ")}`}
-            className="mt-4 flex h-2.5 w-full overflow-hidden rounded-full bg-cerulean-100 animate-bar-grow"
+            className="mt-4 flex h-2.5 w-full overflow-hidden rounded-card bg-cerulean-100 animate-bar-grow"
           >
             {tierCounts.map((tier) =>
               tier.count > 0 ? (
@@ -712,8 +712,8 @@ function Gauge({
   right: string;
 }) {
   const clamped = value === null ? null : Math.min(100, Math.max(0, value));
-  // Keep the marker inside the track at 0 and 100; its radius would otherwise
-  // hang over the rounded end.
+  // Keep the marker inside the track at 0 and 100; its width would otherwise
+  // hang over the track's end.
   const marker = clamped === null ? 50 : Math.min(98, Math.max(2, clamped));
 
   return (
@@ -726,7 +726,7 @@ function Gauge({
         </p>
       </div>
       <div
-        className="relative mt-2 h-1.5 rounded-full bg-cerulean-100"
+        className="relative mt-2 h-1.5 rounded-card bg-cerulean-100"
         role="img"
         aria-label={
           clamped === null
@@ -758,7 +758,7 @@ function PostureTile({ stats }: { stats: QuizStats }) {
   const hasAny = tolerance !== null || certainty !== null;
 
   return (
-    <article className="flex h-full flex-col border border-rule bg-paper p-4 md:p-5">
+    <article className="flex h-full flex-col rounded-card border border-rule bg-paper p-4 md:p-5">
       <h4 className="meta">How people answered</h4>
       <p className="mt-1 text-meta text-ink-muted">Average posture across all answers</p>
 
@@ -788,14 +788,14 @@ function UnlockPanel({ total, className }: { total: number; className?: string }
   const remaining = Math.max(0, BREAKDOWN_RUNS - total);
 
   return (
-    <div className={`border border-rule bg-paper p-4 md:p-5 ${className ?? ""}`}>
+    <div className={`rounded-card border border-rule bg-paper p-4 md:p-5 ${className ?? ""}`}>
       <p className="meta">More detail at {BREAKDOWN_RUNS} runs</p>
       <p className="mt-2 text-meta leading-relaxed text-ink-soft">
         {remaining} more run{remaining === 1 ? "" : "s"} unlock family shares, the closest-match
         distribution and the two posture averages. We wait for a sample before describing one.
       </p>
       <div
-        className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-cerulean-100"
+        className="mt-3 h-1.5 w-full overflow-hidden rounded-card bg-cerulean-100"
         role="progressbar"
         aria-valuemin={0}
         aria-valuemax={BREAKDOWN_RUNS}
@@ -803,7 +803,7 @@ function UnlockPanel({ total, className }: { total: number; className?: string }
         aria-label={`Runs until the detailed breakdown unlocks: ${clamped} of ${BREAKDOWN_RUNS}`}
       >
         <div
-          className="h-full rounded-full bg-cerulean-600 animate-bar-grow"
+          className="h-full rounded-card bg-cerulean-600 animate-bar-grow"
           style={{ width: `${pct}%` }}
         />
       </div>

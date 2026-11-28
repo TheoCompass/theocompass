@@ -306,7 +306,7 @@ function ReportForm({
               role="radio"
               aria-checked={selected}
               onClick={() => onSelectType(option.value)}
-              className={`flex w-full items-start gap-4 rounded-md border p-4 text-left transition-colors ${
+              className={`flex w-full items-start gap-4 rounded-card border p-4 text-left transition-colors ${
                 selected
                   ? "border-accent bg-accent-soft"
                   : "border-rule hover:bg-muted-soft"
@@ -340,7 +340,7 @@ function ReportForm({
         value={note}
         onChange={(event) => onChangeNote(event.target.value)}
         placeholder="What were you expecting instead?"
-        className="mt-2 w-full resize-none rounded-md border border-rule-strong bg-paper-raised p-4 text-body text-ink placeholder:text-ink-muted"
+        className="mt-2 w-full resize-none rounded-card border border-rule-strong bg-paper-raised p-4 text-body text-ink placeholder:text-ink-muted"
       />
       <div className="mt-2 flex items-baseline justify-between gap-4 text-body text-ink-muted">
         <span>No email address, no account — this note is all we get.</span>
@@ -352,7 +352,7 @@ function ReportForm({
       {failed && (
         <p
           role="alert"
-          className="mt-4 rounded-md border border-rule-strong bg-muted-soft p-4 text-body leading-snug text-ink-soft"
+          className="mt-4 rounded-card border border-rule-strong bg-muted-soft p-4 text-body leading-snug text-ink-soft"
         >
           That did not reach the server.{" "}
           <a href={mailtoHref} className="font-medium text-punch-ink underline">

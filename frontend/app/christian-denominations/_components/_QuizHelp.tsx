@@ -110,7 +110,7 @@ export function QuizHelpButton() {
 
 function Kbd({ children }: { children: ReactNode }) {
   return (
-    <kbd className="meta inline-block rounded-sm border border-rule-strong bg-paper-raised px-1 py-0.5">
+    <kbd className="meta inline-block rounded-card border border-rule-strong bg-paper-raised px-1 py-0.5">
       {children}
     </kbd>
   );

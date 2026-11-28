@@ -201,10 +201,17 @@
   --font-mono: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
 
   /* ─── Shape & layout rhythm ──────────────────────────────────────────────
-     Two radii, and no third. `card` is for plates, inputs and buttons; `pill`
-     is for chips and tags. `rounded-full` is a circle, not a corner. */
+     One radius, and no second. Every box is `rounded-card` (6px): plates,
+     cards, panels, inputs, buttons, chips, tags, dialogs, bars. `rounded-full`
+     is a circle, not a corner, and belongs only to things that are genuinely
+     round - dots, rings, compass markers.
+
+     Deleting a radius token is not enough on its own: a `rounded-pill` whose
+     token no longer exists renders a square corner with no error and no
+     warning, which is how five radii survived one refactor. `check:tokens`
+     therefore fails any `rounded` that is not `rounded-card`, `rounded-full` or
+     `rounded-none`. */
   --radius-card: 6px;
-  --radius-pill: 3px;
   --spacing-header: 3.5rem;
 
   /* ─── Spacing rhythm ─────────────────────────────────────────────────────

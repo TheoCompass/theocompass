@@ -132,7 +132,7 @@ function MilestoneItem({
   const state = milestone.state;
 
   return (
-    <li className="reveal-up relative w-[80%] shrink-0 snap-start border border-rule bg-paper-raised p-4 md:grid md:w-auto md:grid-cols-[1.75rem_1fr] md:gap-x-5 md:border-0 md:bg-transparent md:p-0 md:pb-9 md:last:pb-0">
+    <li className="reveal-up relative w-[80%] shrink-0 snap-start rounded-card border border-rule bg-paper-raised p-4 md:grid md:w-auto md:grid-cols-[1.75rem_1fr] md:gap-x-5 md:border-0 md:bg-transparent md:p-0 md:pb-9 md:last:pb-0">
       {/* Desktop rail: a numbered marker and a connector that keeps running
           between milestones, so the live stretch is visibly punch and the rest
           is rule. */}

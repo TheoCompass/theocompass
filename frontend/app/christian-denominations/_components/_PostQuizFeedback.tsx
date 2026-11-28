@@ -1068,7 +1068,7 @@ export function PostQuizFeedback({
                       aria-label={`${value} out of 5 — ${RATING_LABELS[value - 1]}`}
                       tabIndex={selected || (rating === null && value === 1) ? 0 : -1}
                       onClick={() => selectRating(value)}
-                      className="rounded p-1 transition-transform hover:scale-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cerulean-600"
+                      className="rounded-card p-1 transition-transform hover:scale-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cerulean-600"
                     >
                       <Star
                         aria-hidden="true"

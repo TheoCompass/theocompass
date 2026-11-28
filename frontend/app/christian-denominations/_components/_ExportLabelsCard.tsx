@@ -179,7 +179,7 @@ export default function ExportLabelsCard({
                   return (
                     <div
                       key={`${group.tolerance}-${idx}-${labelText(labelObj)}`}
-                      className="inline-flex max-w-full flex-wrap items-center gap-x-2 gap-y-1 rounded-[3px] border-2 py-1 pl-2 pr-1.5 text-sm text-ink"
+                      className="inline-flex max-w-full flex-wrap items-center gap-x-2 gap-y-1 rounded-card border-2 py-1 pl-2 pr-1.5 text-sm text-ink"
                       style={{ borderColor: tints.hue, backgroundColor: tints.wash }}
                     >
                       <span className="shrink-0 text-3xs font-semibold uppercase tracking-wider text-ink-soft">

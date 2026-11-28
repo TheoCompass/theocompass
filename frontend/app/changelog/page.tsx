@@ -95,7 +95,7 @@ function CommitEntry({ entry }: { entry: ChangelogEntry }) {
             href={`/roadmap#${task.id}`}
             title={task.name}
             aria-label={`Task ${task.label}: ${task.name} on the roadmap`}
-            className="meta border border-rule px-1.5 py-[0.05rem] text-ink-soft transition-colors hover:bg-muted-soft hover:text-ink"
+            className="meta rounded-card border border-rule px-1.5 py-[0.05rem] text-ink-soft transition-colors hover:bg-muted-soft hover:text-ink"
           >
             Task {task.label}
           </Link>

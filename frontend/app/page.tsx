@@ -177,7 +177,7 @@ const PREVIEW_CARDS = [
 
 function BetaExportPreview() {
   return (
-    <div className="w-full border border-rule bg-paper-raised" aria-hidden="true">
+    <div className="w-full rounded-card border border-rule bg-paper-raised" aria-hidden="true">
       <div className="flex items-center justify-between bg-cerulean-900 px-2 py-1.5">
         <span className="font-display text-micro text-paper">TheoCompass</span>
         <span className="h-1 w-1 rounded-full bg-punch-500" />
@@ -186,10 +186,10 @@ function BetaExportPreview() {
         {PREVIEW_CARDS.map((card) => (
           <div
             key={card.text}
-            className="flex flex-wrap items-center gap-x-1.5 gap-y-1 rounded-pill border border-rule bg-paper-raised px-1.5 py-1"
+            className="flex flex-wrap items-center gap-x-1.5 gap-y-1 rounded-card border border-rule bg-paper-raised px-1.5 py-1"
           >
             <span className="text-micro leading-tight text-ink">{card.text}</span>
-            <span className="shrink-0 rounded-pill bg-muted-soft px-1 py-0.5 text-micro font-semibold leading-none text-ink-soft">
+            <span className="shrink-0 rounded-card bg-muted-soft px-1 py-0.5 text-micro font-semibold leading-none text-ink-soft">
               {card.tier}
             </span>
             {/* Three ticks, matching CERTAINTY_SLOTS: three slots, four states.
@@ -302,7 +302,7 @@ export default function Home() {
 
       {/* 3. The one live product - a single card, not a pitch deck */}
       <Section id="products">
-        <div className="reveal-static border border-rule bg-paper-raised p-5 md:p-8">
+        <div className="reveal-static rounded-card border border-rule bg-paper-raised p-5 md:p-8">
           <SectionIntro
             eyebrow="Now in open beta"
             title="Denomination alignment quiz"
@@ -414,7 +414,7 @@ export default function Home() {
 
                   <div className="grid gap-4 pb-5 pl-7 sm:grid-cols-[1fr_14rem] sm:items-center">
                     <p className="text-body leading-relaxed text-ink-soft">{feature.body}</p>
-                    <div className="w-full animate-boot border border-rule bg-paper p-2">
+                    <div className="w-full animate-boot rounded-card border border-rule bg-paper p-2">
                       <Preview />
                     </div>
                   </div>

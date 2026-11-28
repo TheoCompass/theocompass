@@ -92,13 +92,24 @@ gutters.
 
 ## Shape
 
-Two radii, and no third:
+One radius: `--radius-card` (6px). Plates, cards, panels, dialogs, inputs,
+buttons, chips and tags are all the same box, and a small plate does not get a
+different corner from a large one.
 
-- `--radius-card` (6px) — plates, cards, inputs, buttons
-- `--radius-pill` (3px) — chips, tags, tiny plates
+`rounded-full` is a circle, not a corner: dots, rings, the compass markers, the
+radio and checkbox dots. It is allowed wherever the thing genuinely is round, and
+nowhere as a corner treatment — a chip is a box.
 
-`rounded-full` is a circle, not a corner: dots, rings, the compass markers. It is
-allowed wherever the thing genuinely is round.
+`rounded-none` is allowed, because zero is how a plate sits flush inside another
+or bleeds to the viewport edge (the drawer is full-bleed, so it has no corner to
+round).
+
+Two things keep this honest. The tokens hold one radius, and `check:tokens` fails
+any `rounded` that is not `card`, `full` or `none` — including `rounded-t-[1px]`
+and a bare `rounded`. The check matters more than the token: deleting a radius
+token does not delete the class that asks for it, and a `rounded-pill` whose token
+is gone renders a square corner with no error at all. That is how five radii
+survived one refactor.
 
 ## Controls
 
@@ -157,10 +168,17 @@ cd frontend && npm run check:tokens
 ```
 
 `scripts/check_design_tokens.mjs` counts class strings that cannot be part of this
-system — a font size that is not one of the five, an arbitrary `text-[…]`, a
-`rounded-lg`, a `font-serif`, an arbitrary `z-[…]` — and compares them with
-`scripts/design-token-baseline.json`. Comments are ignored: a docstring naming the
-old classes is prose about them, not a use of them.
+system — a font size that is not one of the six, an arbitrary `text-[…]`, a
+`rounded` that is not `card` / `full` / `none`, a `font-serif`, an arbitrary
+`z-[…]` — and compares them with `scripts/design-token-baseline.json`. Comments
+are ignored: a docstring naming the old classes is prose about them, not a use of
+them.
+
+The radius rule strips `rounded-card`, `rounded-full` and `rounded-none` before it
+counts, so whatever is left is a corner the system does not have: `rounded-lg`,
+`rounded-[3px]`, `rounded-t-[1px]` and a bare `rounded` all fail. There are none
+left in `app/` — the 239 pins that remain are the quiz's pre-consolidation type
+names.
 
 The baseline is a set of pins, not a permission: **a count may fall and may never
 rise.** After a migration step, lower the pins with
@@ -174,7 +192,8 @@ that earned it.
 - `--text-2xs` / `--text-3xs` / `--text-mini` / `--text-4xs` survive as aliases for
   the surfaces that are not migrated yet. `4xs` (8px) has no canonical step and
   only ever labels chart axes.
-- `rounded-full` for circles.
+- `rounded-full` for circles — dots, rings, markers, the radio and checkbox dots.
+  It is the one shape the 6px rule does not cover, because it is not a corner.
 - `_PageHeader` (the quiz) and `_ModHeader` (the feedback queue) keep their own
   chrome. The quiz header is where `SiteHeader`'s shape came from; the moderator
   queue sits behind a code and has not been rebuilt.
@@ -188,4 +207,8 @@ that earned it.
 `app/mod/feedback/**` still use the pre-consolidation type names. Their counts are
 pinned in `design-token-baseline.json`, so the migration can happen in its own
 pass without this one regressing behind it.
+
+Their corners are already shared: this pass collapsed the quiz's `rounded-md`,
+`rounded-sm` and `rounded-[2px]` onto `rounded-card`, so the type names are the
+only thing left in those two directories.
 

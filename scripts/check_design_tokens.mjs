@@ -2,7 +2,7 @@
 /**
  * The type ratchet.
  *
- * `docs/DESIGN_SYSTEM.md` says there are five type steps, two radii and one
+ * `docs/DESIGN_SYSTEM.md` says there are six type steps, one radius and one
  * serif. The tokens now back that up; this script backs up the tokens, because a
  * design system with no check is a convention, and conventions are what this
  * refactor was cleaning up after.
@@ -40,7 +40,7 @@ const RULES = [
   {
     id: "off-step-type",
     re: /\btext-(?:xs|sm|base|lg|xl|2xl|3xl|4xl|5xl)\b/g,
-    hint: "not a step in this system: use display, heading, body, meta or micro",
+    hint: "not a step in this system: use display, heading, body, control, meta or micro",
   },
   {
     id: "arbitrary-type",
@@ -54,8 +54,14 @@ const RULES = [
   },
   {
     id: "stray-radius",
-    re: /\brounded-(?:sm|md|lg|xl|2xl|3xl)\b|\brounded-\[/g,
-    hint: "two radii: `rounded-card` (6px) and `rounded-pill` (3px)",
+    // Strip the three legal spellings first, then any `rounded` left over is a
+    // radius the system does not have: `rounded-lg`, `rounded-pill`,
+    // `rounded-t-[1px]` and a bare `rounded` all fail here. `rounded-none` is
+    // allowed, because zero is how a plate sits flush inside another, and
+    // `rounded-full` is a circle, not a corner, so it is not counted at all.
+    strip: /\brounded-(?:card|full|none)\b/g,
+    re: /\brounded\b/g,
+    hint: "one radius: `rounded-card` (6px). `rounded-full` is a circle, not a corner",
   },
   {
     id: "arbitrary-z",
@@ -77,9 +83,10 @@ function count() {
     if (!/\.tsx?$/.test(path)) continue;
     // Comments are prose about the old system, not uses of it: `_Heading`'s
     // docstring names `text-2xl md:text-3xl` to explain what it replaced.
-    const source = readFileSync(path, "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+    const text = readFileSync(path, "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
     for (const rule of RULES) {
-      const hits = source.match(rule.re)?.length ?? 0;
+      const scanned = rule.strip ? text.replace(rule.strip, " ") : text;
+      const hits = scanned.match(rule.re)?.length ?? 0;
       if (hits === 0) continue;
       const file = relative(ROOT, path).replaceAll("\\", "/");
       counts[`${file} ${rule.id}`] = hits;

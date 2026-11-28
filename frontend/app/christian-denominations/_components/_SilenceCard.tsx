@@ -71,7 +71,7 @@ export function SilenceCard({
       aria-checked={selected}
       onClick={onSelect}
       className={cx(
-        "flex w-full items-start gap-4 rounded-md border p-4 text-left transition-colors",
+        "flex w-full items-start gap-4 rounded-card border p-4 text-left transition-colors",
         selected
           ? hostile
             ? "border-punch-700 bg-punch-soft"

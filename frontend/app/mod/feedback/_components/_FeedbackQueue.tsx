@@ -161,7 +161,7 @@ function Summary({
   return (
     <section
       aria-label="Queue summary"
-      className="mt-5 border border-rule bg-paper-raised p-4 md:p-5"
+      className="mt-5 rounded-card border border-rule bg-paper-raised p-4 md:p-5"
     >
       <dl className="flex flex-wrap gap-x-6 gap-y-2 text-2xs">
         {FILTERS.map((option) => (
@@ -325,7 +325,7 @@ function FeedbackCard({
     .join(" · ");
 
   return (
-    <article className="border border-rule bg-paper-raised p-4 md:p-5">
+    <article className="rounded-card border border-rule bg-paper-raised p-4 md:p-5">
       <header className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
         <p className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 text-2xs text-ink-soft">
           <span className="num font-mono text-sm font-semibold text-ink">
@@ -639,7 +639,7 @@ export function FeedbackQueuePage() {
         ) : checking ? (
           <p className="mt-6 text-2xs text-ink-muted">Loading the queue&hellip;</p>
         ) : queue && queue.feedback.length === 0 ? (
-          <p className="mt-6 border border-rule bg-paper-raised p-4 text-2xs text-ink-soft">
+          <p className="mt-6 rounded-card border border-rule bg-paper-raised p-4 text-2xs text-ink-soft">
             {filter === "commented" ? "Nobody has left a note yet." : "Nothing in this pile."}
           </p>
         ) : queue ? (

@@ -76,12 +76,12 @@ export function PhaseCard({
     <section
       id={`phase-${phase.index}`}
       aria-labelledby={`phase-${phase.index}-heading`}
-      className="border border-rule bg-paper-raised"
+      className="rounded-card border border-rule bg-paper-raised"
     >
       <header className="flex flex-wrap items-start gap-x-4 gap-y-3 border-b border-rule px-4 py-4 md:px-5">
         <span
           aria-hidden="true"
-          className="num flex h-8 w-8 shrink-0 items-center justify-center border border-rule-strong font-mono text-body font-semibold text-ink"
+          className="num flex h-8 w-8 shrink-0 items-center justify-center rounded-card border border-rule-strong font-mono text-body font-semibold text-ink"
         >
           {phase.index}
         </span>
