@@ -99,14 +99,17 @@ allowed wherever the thing genuinely is round.
 
 One ladder, in the order things must cover each other:
 
-| z  | what                                            |
-| -- | ----------------------------------------------- |
-| 30 | the masthead (`SiteHeader`), and the quiz header |
-| 40 | the consent bar, and the phone drawer           |
-| 50 | dialogs, and the skip link                      |
+| z  | what                                                      |
+| -- | --------------------------------------------------------- |
+| 30 | the masthead (`SiteHeader`) and the drawer inside it       |
+| 40 | the consent bar                                           |
+| 50 | dialogs, and the skip link                                |
 
-There is no 60. The consent bar used to need one because the landing page had a
-sticky call to action at 40; that bar is gone.
+The drawer is a child of the masthead, so it shares its 30: a modal sheet that
+belongs to the header cannot outrank the header. The drawer is at the top of the
+screen and the consent bar is at the bottom, so they do not compete — and the
+scrim paints *beneath* the consent bar, which keeps a control the reader has not
+answered yet readable and reachable.
 
 ## Modals
 

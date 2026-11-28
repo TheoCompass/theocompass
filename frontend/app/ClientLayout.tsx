@@ -11,10 +11,10 @@ import CookieConsent from 'react-cookie-consent';
  * footer strip: navy ground, hairline top, an accent button in the same caps
  * treatment as every other label.
  *
- * It sits at z-40: one rung above the masthead (z-30) and level with the drawer,
- * both of which it must cover. It used to be z-60 because the landing page's
- * sticky call to action was at z-40 and stacked a second bar over it on a first
- * visit - that bar is gone, and the ladder is in `docs/DESIGN_SYSTEM.md`.
+ * It sits at z-40: above the masthead (z-30) and the drawer inside it, below the
+ * dialogs (z-50). It used to be z-60 because the landing page's sticky call to
+ * action was at z-40 and stacked a second bar over it on a first visit - that bar
+ * is gone, and the ladder is in `docs/DESIGN_SYSTEM.md`.
  *
  * Accept-only is deliberate. Analytics loads unconditionally from `layout.tsx`,
  * so a "Decline" button here would set a cookie and change nothing - a choice
