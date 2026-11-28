@@ -2,8 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState } from "react";
-import { ArrowRight, ChevronDown } from "lucide-react";
+import { useState } from "react";
+import { ChevronDown } from "lucide-react";
 import { CERTAINTY_MARK, CERTAINTY_SLOTS, SURFACE } from "../lib/palette";
 import { APP_STAGE, APP_VERSION, formatBuildDate } from "../lib/site";
 import { CHANGELOG_SUMMARY } from "../lib/changelog-tasks.generated";
@@ -15,6 +15,7 @@ import { RoadmapMilestones } from "./_components/_RoadmapMilestones";
 import { Heading, SectionIntro } from "./_components/_Heading";
 import { Section } from "./_components/_Section";
 import { Container } from "./_components/_Container";
+import { SiteHeader } from "./_components/_SiteHeader";
 
 /**
  * The landing page, reworked for a phone first.
@@ -194,143 +195,12 @@ function BetaExportPreview() {
 const BETA_PREVIEWS = [BetaDatabasePreview, BetaCompassPreview, BetaComparePreview, BetaExportPreview];
 
 export default function Home() {
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [openFeature, setOpenFeature] = useState(0);
-
-  // Escape and a resize to desktop both close the menu. Without the second one
-  // the drawer survives a resize as an invisible open state, which the next
-  // click on the hamburger then reads as "already open".
-  useEffect(() => {
-    if (!isMenuOpen) return;
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setIsMenuOpen(false);
-    };
-    const desktop = window.matchMedia("(min-width: 48rem)");
-    const onBreakpoint = () => {
-      if (desktop.matches) setIsMenuOpen(false);
-    };
-    document.addEventListener("keydown", onKeyDown);
-    desktop.addEventListener("change", onBreakpoint);
-    return () => {
-      document.removeEventListener("keydown", onKeyDown);
-      desktop.removeEventListener("change", onBreakpoint);
-    };
-  }, [isMenuOpen]);
 
   return (
     <div className="flex min-h-screen flex-col bg-paper pb-16 font-sans text-ink md:pb-0">
-      {/* 1. Header - one row, one accent, nothing rounded */}
-      <header className="sticky top-0 z-50 border-b border-rule bg-paper/95 backdrop-blur-md">
-        <Container width="article" className="flex items-center justify-between py-2.5 md:py-3">
-        <Link href="/" className="flex items-center gap-3">
-          <Image
-            src="/logo.png"
-            alt="TheoCompass"
-            width={40}
-            height={40}
-            className="h-8 w-8 object-contain md:h-9 md:w-9"
-            priority
-          />
-          <span className="font-display text-heading font-bold tracking-tight text-ink">TheoCompass</span>
-        </Link>
-
-        <nav className="hidden items-center gap-5 text-body font-medium text-ink-muted md:flex">
-          <Link href="#products" className="transition-colors hover:text-ink">
-            The quiz
-          </Link>
-          <Link href="/roadmap" className="transition-colors hover:text-ink">
-            Roadmap
-          </Link>
-          <a
-            href="https://www.reddit.com/r/TheoCompass"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="transition-colors hover:text-ink"
-          >
-            Community
-          </a>
-          <Link
-            href="/christian-denominations"
-            className="border border-cerulean-900 bg-cerulean-900 px-3 py-1.5 text-meta font-semibold text-paper transition-colors hover:bg-cerulean-800"
-          >
-            Start the quiz
-          </Link>
-        </nav>
-
-        <button
-          type="button"
-          onClick={() => setIsMenuOpen(!isMenuOpen)}
-          aria-expanded={isMenuOpen}
-          aria-controls="mobile-menu"
-          aria-label={isMenuOpen ? "Close menu" : "Open menu"}
-          className="p-2 text-ink-soft transition-colors hover:bg-muted-soft hover:text-ink md:hidden"
-        >
-          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="h-6 w-6">
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              d={isMenuOpen ? "M6 18L18 6M6 6l12 12" : "M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"}
-            />
-          </svg>
-        </button>
-
-        {isMenuOpen && (
-          <>
-            {/* The drawer used to float over a page that kept scrolling behind
-                it, with nothing saying where it ended. A scrim closes it and
-                marks the boundary; `top-full` starts it under the header, which
-                is why it can live inside a `backdrop-blur` parent at all. */}
-            <button
-              type="button"
-              aria-label="Close menu"
-              onClick={() => setIsMenuOpen(false)}
-              className="animate-fade-in absolute left-0 top-full h-[100dvh] w-full cursor-default bg-ink/25 md:hidden"
-            />
-
-            <div
-              id="mobile-menu"
-              className="animate-fade-in absolute left-0 top-full z-10 w-full border-b border-rule bg-paper-raised md:hidden"
-            >
-              <nav className="px-4 text-body font-medium text-ink-soft">
-                <Link
-                  href="#products"
-                  onClick={() => setIsMenuOpen(false)}
-                  className="block border-b border-rule py-3 transition-colors hover:text-ink"
-                >
-                  The quiz
-                </Link>
-                <Link
-                  href="/roadmap"
-                  onClick={() => setIsMenuOpen(false)}
-                  className="block border-b border-rule py-3 transition-colors hover:text-ink"
-                >
-                  Roadmap
-                </Link>
-                <a
-                  href="https://www.reddit.com/r/TheoCompass"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => setIsMenuOpen(false)}
-                  className="block border-b border-rule py-3 transition-colors hover:text-ink"
-                >
-                  Community
-                </a>
-                <div className="py-3">
-                  <Link
-                    href="/christian-denominations"
-                    onClick={() => setIsMenuOpen(false)}
-                    className="flex items-center justify-center gap-1.5 bg-accent px-4 py-2.5 text-body font-semibold text-white transition-colors hover:bg-accent-deep"
-                  >
-                    Start the quiz
-                    <ArrowRight aria-hidden="true" className="h-4 w-4" strokeWidth={2} />
-                  </Link>
-                </div>
-              </nav>
-            </div>
-          </>
-        )}
-        </Container>
-      </header>
+      {/* 1. Header - one chrome band, the same one every page wears */}
+      <SiteHeader current="/" />
 
       {/* 2. Hero - one artwork layer at every width, cropped from the centre */}
       <main id="main-content" className="relative flex w-full flex-col items-center justify-center overflow-hidden">

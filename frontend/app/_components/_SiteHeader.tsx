@@ -1,0 +1,98 @@
+import Image from "next/image";
+import Link from "next/link";
+import type { ReactNode } from "react";
+import { Container, type ContainerWidth } from "./_Container";
+import { MobileMenu } from "./_MobileMenu";
+import { cx } from "./_cx";
+import { SITE_NAV } from "../../lib/site";
+
+/**
+ * The site's masthead: one 3.5rem band, at every width.
+ *
+ * There were three headers. The landing page's was a full-bleed row with a
+ * wordmark at `text-lg md:text-xl` and its own drawer; `/roadmap`'s was a paper
+ * band with a `text-base md:text-lg` wordmark and two moderator buttons; the
+ * changelog's was a third copy with a different link on the right. All three
+ * said "TheoCompass" at a different size above a page that used a different
+ * column width.
+ *
+ * This is the quiz's `_PageHeader` shape - `chrome-band`, `sticky`, `z-30`,
+ * `h-14`, the height the results page's sticky bar and `scroll-margin-top` are
+ * already measured against - with the marketing column inside it. The wordmark
+ * takes the quiz's own step (`body`, then `heading` from `sm`), so the site name
+ * is the same size on the quiz and around it.
+ *
+ * `section` is the one-word suffix ("Roadmap"), `actions` is whatever the page
+ * needs on the right, and `nav` is the site's three destinations plus the quiz
+ * call to action. A page whose own row is already full - `/roadmap` with its
+ * moderator controls - passes `nav={false}` and keeps the drawer, which carries
+ * the same three links on every page.
+ */
+export function SiteHeader({
+  width = "article",
+  section,
+  current,
+  nav = true,
+  actions,
+}: {
+  /** The page's own column, so the masthead and the body share a left edge. */
+  width?: ContainerWidth;
+  section?: string;
+  /** Marks the current page in the nav and the drawer. */
+  current?: string;
+  nav?: boolean;
+  actions?: ReactNode;
+}) {
+  return (
+    <header className="chrome-band sticky top-0 z-30">
+      <Container width={width} className="flex h-14 items-center gap-3">
+        <Link href="/" className="flex shrink-0 items-center gap-2.5">
+          <Image
+            src="/logo.png"
+            alt=""
+            width={28}
+            height={28}
+            className="h-7 w-7 object-contain"
+            priority
+          />
+          <span className="font-display text-body leading-tight font-bold tracking-tight text-ink sm:text-heading">
+            TheoCompass
+          </span>
+          {section && <span className="meta hidden sm:inline">{section}</span>}
+        </Link>
+
+        {nav && (
+          <nav
+            aria-label="Site"
+            className="ml-auto hidden items-center gap-5 text-body font-medium md:flex"
+          >
+            {SITE_NAV.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                aria-current={current === item.href ? "page" : undefined}
+                className={cx(
+                  "transition-colors hover:text-ink",
+                  current === item.href ? "text-ink" : "text-ink-muted",
+                )}
+              >
+                {item.label}
+              </Link>
+            ))}
+            <Link
+              href="/christian-denominations"
+              className="border border-cerulean-900 bg-cerulean-900 px-3 py-1.5 text-meta font-semibold text-paper transition-colors hover:bg-cerulean-800"
+            >
+              Start the quiz
+            </Link>
+          </nav>
+        )}
+
+        <div className={cx("flex items-center gap-1.5", nav ? undefined : "ml-auto")}>
+          {actions}
+          <MobileMenu current={current} />
+        </div>
+      </Container>
+    </header>
+  );
+}

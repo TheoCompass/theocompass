@@ -19,9 +19,10 @@ import {
 } from "../../../lib/roadmap";
 import { ModUnlockDialog } from "./_ModUnlockDialog";
 import { PhaseCard, StatusBar } from "./_PhaseCard";
-import { RoadmapHeader } from "./_RoadmapHeader";
+import { RoadmapActions } from "./_RoadmapActions";
 import { SectionIntro } from "../../_components/_Heading";
 import { Container } from "../../_components/_Container";
+import { SiteHeader } from "../../_components/_SiteHeader";
 
 /**
  * The roadmap page's one client component.
@@ -212,10 +213,18 @@ export function RoadmapExplorer() {
 
   return (
     <div className="flex min-h-screen flex-col bg-paper font-sans text-ink">
-      <RoadmapHeader
-        unlocked={Boolean(modCode)}
-        onLock={lock}
-        onUnlock={() => setUnlockOpen(true)}
+      <SiteHeader
+        width="reading"
+        section="Roadmap"
+        current="/roadmap"
+        nav={false}
+        actions={
+          <RoadmapActions
+            unlocked={Boolean(modCode)}
+            onLock={lock}
+            onUnlock={() => setUnlockOpen(true)}
+          />
+        }
       />
 
       <Container as="main" id="main-content" width="reading" className="flex-1 pb-16 pt-8 md:pt-10">

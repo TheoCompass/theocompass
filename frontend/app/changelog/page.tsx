@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import {
   ENTRIES,
   GENERATED_AT,
@@ -14,6 +13,7 @@ import {
 import { APP_STAGE, APP_VERSION, formatBuildDate } from "../../lib/site";
 import { Heading, SectionIntro } from "../_components/_Heading";
 import { Container } from "../_components/_Container";
+import { SiteHeader } from "../_components/_SiteHeader";
 
 /**
  * What changed, and when.
@@ -154,33 +154,7 @@ export default function ChangelogPage() {
 
   return (
     <div className="flex min-h-screen flex-col bg-paper font-sans text-ink">
-      <header className="border-b border-rule bg-paper/95 backdrop-blur-md">
-        <Container width="article" className="flex items-center gap-3 py-2.5 md:py-3">
-          <Link href="/" className="flex items-center gap-2.5">
-            <Image
-              src="/logo.png"
-              alt=""
-              width={32}
-              height={32}
-              className="h-7 w-7 object-contain"
-              priority
-            />
-            <span className="font-display text-heading font-bold tracking-tight text-ink">
-              TheoCompass
-            </span>
-            <span className="meta hidden sm:inline">Changelog</span>
-          </Link>
-
-          <Link
-            href="/roadmap"
-            className="ml-auto flex items-center gap-1.5 border border-rule-strong px-2.5 py-1.5 text-meta font-medium text-ink-soft transition-colors hover:bg-muted-soft hover:text-ink"
-          >
-            <ArrowLeft aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={1.75} />
-            <span className="hidden sm:inline">Roadmap</span>
-            <span className="sr-only sm:hidden">Back to the roadmap</span>
-          </Link>
-        </Container>
-      </header>
+      <SiteHeader width="article" section="Changelog" current="/changelog" />
 
       <Container as="main" id="main-content" width="article" className="flex-1 pb-16 md:pb-20">
         <div className="pt-8 md:pt-12">

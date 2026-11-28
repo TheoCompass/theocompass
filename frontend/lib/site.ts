@@ -1,4 +1,25 @@
 /**
+ * The site's own destinations, in one place.
+ *
+ * The landing page, `/roadmap` and `/changelog` each carried their own list, and
+ * the three disagreed: the landing page linked "The quiz" at an anchor that only
+ * existed on the landing page, the roadmap linked back to `/`, and the changelog
+ * linked to the roadmap but not to the quiz. One list, and a link can only be
+ * wrong for every page at once.
+ */
+export const SITE_NAV = [
+  { href: "/christian-denominations", label: "The quiz" },
+  { href: "/roadmap", label: "Roadmap" },
+  { href: "/changelog", label: "Changelog" },
+] as const;
+
+/** The community, linked wherever there is room for a fourth item. */
+export const COMMUNITY = {
+  href: "https://www.reddit.com/r/TheoCompass",
+  label: "Community",
+} as const;
+
+/**
  * The build's identity, in one place.
  *
  * The version was spelled twice and differently - "v2.0 open beta" on the
@@ -12,6 +33,7 @@
  */
 export const APP_VERSION = "v2.0";
 export const APP_STAGE = "Open beta";
+
 
 /**
  * The day this build shipped, ISO `YYYY-MM-DD`. Bump it with `APP_VERSION`.
