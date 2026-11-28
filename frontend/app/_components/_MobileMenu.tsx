@@ -50,8 +50,11 @@ export function MobileMenu({ current }: { current?: string }) {
         onClick={() => setOpen((wasOpen) => !wasOpen)}
         aria-expanded={open}
         aria-controls="mobile-menu"
-        aria-label="Open menu"
-        className="p-2 text-ink-soft transition-colors hover:bg-muted-soft hover:text-ink"
+        aria-label={open ? "Close menu" : "Open menu"}
+        /* `-mr-2` cancels the 8px inset so the icon's right edge lands on the
+           column's content edge, like the wordmark's left edge does; the hit
+           area still reaches into the gutter. */
+        className="-mr-2 rounded-card p-2 text-ink-soft transition-colors hover:bg-muted-soft hover:text-ink"
       >
         <Menu aria-hidden="true" className="h-5 w-5" strokeWidth={1.75} />
       </button>

@@ -56,7 +56,7 @@ export function SiteHeader({
             className="h-7 w-7 object-contain"
             priority
           />
-          <span className="font-display text-body leading-tight font-bold tracking-tight text-ink sm:text-heading">
+          <span className="font-display text-body leading-tight font-semibold tracking-tight text-ink sm:text-heading">
             TheoCompass
           </span>
           {section && <span className="meta hidden sm:inline">{section}</span>}
@@ -86,7 +86,10 @@ export function SiteHeader({
           </nav>
         )}
 
-        <div className={cx("flex items-center gap-1.5", nav ? undefined : "ml-auto")}>
+        {/* `ml-auto` here, and only here on a phone. The desktop nav above owns
+            it from `md` up, where the drawer is gone; giving both an auto margin
+            at that width would split the free space and centre the nav. */}
+        <div className={cx("ml-auto flex items-center gap-1.5", nav && "md:ml-0")}>
           {actions}
           <MobileMenu current={current} />
         </div>
