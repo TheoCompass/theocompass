@@ -11,9 +11,61 @@
 import type { ChangelogEntry } from "./changelog";
 
 /** The newest commit's date: "the changelog is current up to here". */
-export const GENERATED_AT = "2026-11-28T12:40:30.000Z";
+export const GENERATED_AT = "2026-11-28T13:15:28.000Z";
 
 export const ENTRIES: ChangelogEntry[] = [
+  {
+    "sha": "a2fdef00444291992a2a82b31fa56bdd28d58e7a",
+    "short": "a2fdef0",
+    "date": "2026-11-28T13:15:28.000Z",
+    "type": "fix",
+    "scope": "ds",
+    "subject": "one corner, 6px",
+    "lead": "`--radius-pill` was a second radius for chips and tags, and underneath it the app had grown five: 3px pills, 2px badges, 4px inputs, 8px dialog corners and a decorative `rounded-t-[1px]` on the daily bars. The token is gone, and every box is `rounded-card`.",
+    "tasks": [],
+    "merge": false,
+    "housekeeping": false,
+    "url": "https://github.com/TheoCompass/theocompass/commit/a2fdef00444291992a2a82b31fa56bdd28d58e7a"
+  },
+  {
+    "sha": "f8f1ab298ff9c82fad4a14d44995b9235a278fe7",
+    "short": "f8f1ab2",
+    "date": "2026-11-28T13:12:22.000Z",
+    "type": "fix",
+    "scope": "tokens",
+    "subject": "the small steps stop shrinking",
+    "lead": "The root font-size is fluid — clamp(15px, 0.32vw + 13.9px, 16.75px) — so a 375px phone has a 15.1px root and every rem step computes *under* the size it declares: meta 10.4px, micro 9.4px, body 14.2px, and the density setting then multiplies that down again. The floor now lives in the token: `max(11px, 0.6875rem)` and `max(10px, 0.625rem)` hold the designed size and still enlarge at the two larger density settings, which is what the setting is for.",
+    "tasks": [],
+    "merge": false,
+    "housekeeping": false,
+    "url": "https://github.com/TheoCompass/theocompass/commit/f8f1ab298ff9c82fad4a14d44995b9235a278fe7"
+  },
+  {
+    "sha": "ae3e0d4b83280550bfbd805529fb04a5bd30cd9a",
+    "short": "ae3e0d4",
+    "date": "2026-11-28T13:09:48.000Z",
+    "type": "fix",
+    "scope": "landing",
+    "subject": "the banner, compressed",
+    "lead": "The redesign deleted the hero photograph instead of fixing the file. It was a 2.4 MB, 4912x2048 PNG drawn at 40-50% opacity behind a navy gradient, so almost every byte in it was either downscaled or hidden, and the hero lost the one image that says what this project is.",
+    "tasks": [],
+    "merge": false,
+    "housekeeping": false,
+    "url": "https://github.com/TheoCompass/theocompass/commit/ae3e0d4b83280550bfbd805529fb04a5bd30cd9a"
+  },
+  {
+    "sha": "1a3f8cca88233a999fa500862b3ddfb2957eb386",
+    "short": "1a3f8cc",
+    "date": "2026-11-28T12:40:32.000Z",
+    "type": "chore",
+    "scope": "changelog",
+    "subject": "refresh the snapshot through the design-system pass",
+    "lead": "Ten commits: the token layer, the marketing type sweep, `Heading`/`SectionIntro`/ `Section`, `Container`, `SiteHeader`, the button vocabulary, `/` as a server component, the 3.4MB of PNG, the drawer's modal behaviour, and the docs.",
+    "tasks": [],
+    "merge": false,
+    "housekeeping": true,
+    "url": "https://github.com/TheoCompass/theocompass/commit/1a3f8cca88233a999fa500862b3ddfb2957eb386"
+  },
   {
     "sha": "dc5b715b63a430d64591137ee5e765302cfd7c3b",
     "short": "dc5b715",
