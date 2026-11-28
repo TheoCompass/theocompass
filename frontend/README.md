@@ -18,7 +18,7 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to load its two families at build time: **Archivo** for UI and body copy, **Fraunces** for display and headings. Both are declared in `app/layout.tsx` as `--font-archivo` and `--font-fraunces`, and the type scale built on them is in `docs/DESIGN_SYSTEM.md`.
 
 ## Learn More
 

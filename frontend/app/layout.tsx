@@ -56,7 +56,7 @@ export default function RootLayout({
       <body className="font-sans antialiased">
         <a
           href="#main-content"
-          className="skip-link absolute left-4 top-4 z-50 bg-ink px-4 py-2 text-sm font-medium text-paper focus:static"
+          className="skip-link absolute left-4 top-4 z-50 bg-ink px-4 py-2 text-body font-medium text-paper focus:static"
         >
           Skip to main content
         </a>

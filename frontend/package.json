@@ -9,6 +9,7 @@
     "lint": "eslint",
     "changelog": "node ../scripts/build_changelog.mjs",
     "changelog:check": "node ../scripts/build_changelog.mjs --check",
+    "check:tokens": "node ../scripts/check_design_tokens.mjs",
     "digest": "node ../scripts/reddit_digest.mjs"
   },
   "dependencies": {

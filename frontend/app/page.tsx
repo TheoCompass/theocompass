@@ -184,10 +184,10 @@ function BetaExportPreview() {
         {PREVIEW_CARDS.map((card) => (
           <div
             key={card.text}
-            className="flex flex-wrap items-center gap-x-1.5 gap-y-1 rounded-[2px] border border-rule bg-paper-raised px-1.5 py-1"
+            className="flex flex-wrap items-center gap-x-1.5 gap-y-1 rounded-pill border border-rule bg-paper-raised px-1.5 py-1"
           >
             <span className="text-micro leading-tight text-ink">{card.text}</span>
-            <span className="shrink-0 rounded-[2px] bg-muted-soft px-1 py-0.5 text-micro font-semibold leading-none text-ink-soft">
+            <span className="shrink-0 rounded-pill bg-muted-soft px-1 py-0.5 text-micro font-semibold leading-none text-ink-soft">
               {card.tier}
             </span>
             {/* Three ticks, matching CERTAINTY_SLOTS: three slots, four states.

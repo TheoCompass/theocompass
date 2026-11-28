@@ -1,0 +1,169 @@
+# The design system
+
+The rules the app is built from, in one place. `frontend/app/globals.css` is the
+implementation; this is the part an implementation cannot say out loud — which
+step to use, which recipe to reach for, and what is deliberately outside the
+system.
+
+Everything here came out of one pass over the marketing pages. Before it, the
+landing page had its own type scale (nine sizes, five spellings), three headers,
+five container widths, five calls to action and a 3.4MB hero photograph. The quiz
+and the results surfaces were already closer to a system; they are the model this
+page describes, and the last section lists where they have not been migrated yet.
+
+## Type
+
+Five steps, declared in `@theme`, all in `rem` so the header's size control
+scales every one of them. A `px` step would be frozen no matter what the reader
+asks for.
+
+| token            | size                       | where                                             |
+| ---------------- | -------------------------- | ------------------------------------------------- |
+| `--text-display` | `clamp(2.125rem, …3.5rem)` | the landing hero's `h1`. Once per site.           |
+| `--text-heading` | `clamp(1.375rem, …1.75rem)`| every other `h1`, and every `h2`.                 |
+| `--text-body`    | `0.9375rem` (15px)         | prose, controls, buttons. An `h3` is body at 600. |
+| `--text-meta`    | `0.6875rem` (11px)         | the `.meta` line, dense controls, tag text.       |
+| `--text-micro`   | `0.625rem` (10px)          | chart axis labels and keyboard hints only.        |
+
+- **Hierarchy comes from weight, case and colour**, never from inventing a sixth
+  size. Sentence case below `display`; `.meta` is the only uppercase recipe.
+- **Headings are made with `Heading`**, not with `<h2 className="…">`.
+  `<Heading level={2}>` picks the element and the step together, so "this is an
+  h2" and "this looks like a heading" cannot drift apart; an `h1` that is not the
+  hero says `size="heading"` instead of inventing a class.
+- **A section header is `SectionIntro`**: optional caps eyebrow, heading,
+  optional `.meta` figure on the same baseline, optional lede. All three
+  marketing pages open with it, and `/roadmap`'s milestone groups reuse it.
+- **No arbitrary font sizes.** `text-[0.9rem]` is how a scale becomes a habit.
+
+## `.meta`, the caps label
+
+One rule in `globals.css`: sans, 11px, `0.1em` tracking, uppercase, `ink-muted`.
+It lives in **`@layer components`**, not `utilities`, so a colour or weight
+utility on the same element still wins:
+
+```tsx
+<p className="meta text-cerulean-800">Now in open beta</p>  // cerulean
+<p className="meta font-bold">Live</p>                       // bold
+```
+
+That layer choice is load-bearing. In `utilities` the rule was emitted after
+Tailwind's own and won every tie at equal specificity, which greyed out eight
+labels that asked for another ink and killed three hover states with them.
+
+## Layout
+
+`Container` is the only page column, and a page's masthead uses the same width as
+its body — that is what makes two left edges agree at 1440px.
+
+| width     | class           | where                              |
+| --------- | --------------- | ---------------------------------- |
+| `page`    | `max-w-[84rem]` | results and dashboards             |
+| `reading` | `max-w-[64rem]` | `/roadmap`, long single columns    |
+| `prose`   | `max-w-[46rem]` | quiz questions, a form             |
+| `article` | `max-w-3xl`     | the landing page, `/changelog`     |
+| `full`    | `max-w-none`    | heroes, export canvases            |
+
+Gutters are `px-5 md:px-8 lg:px-10` for every column. **A band that bleeds to the
+viewport edge takes the negative of exactly that** (`-mx-5 md:-mx-8 lg:-mx-10`),
+or it will not sit flush with the column it belongs to — `/changelog`'s sticky
+month rows are the one place that does it.
+
+`Section` is a full-width band: the ground (`paper` or `raised`), a hairline
+underneath, and the vertical rhythm (3 on a phone, 4 from `sm` up), with the
+column already inside it. A band owns colour and space; the column owns width and
+gutters.
+
+## Shape
+
+Two radii, and no third:
+
+- `--radius-card` (6px) — plates, cards, inputs, buttons
+- `--radius-pill` (3px) — chips, tags, tiny plates
+
+`rounded-full` is a circle, not a corner: dots, rings, the compass markers. It is
+allowed wherever the thing genuinely is round.
+
+## Controls
+
+- `Button` / `ButtonLink` / `IconButton` from `_Button.tsx`. Three variants —
+  `primary` (the one action a surface exists for), `secondary` (a real
+  alternative), `ghost` (navigation, tertiary) — and two heights, 40px and 44px,
+  so the same control is a touch target on a phone.
+- Destructive intent is `tone="danger"`, not a fourth variant: a red fill is still
+  a primary action, it just says what it will do.
+- Navigation stays a link (`ButtonLink`); `Button` is for actions.
+- `buttonClasses({ variant, size })` is the escape hatch for a control that has to
+  stay a native element — a `<summary>`, a filter chip with `aria-pressed`.
+## Layers
+
+One ladder, in the order things must cover each other:
+
+| z  | what                                            |
+| -- | ----------------------------------------------- |
+| 30 | the masthead (`SiteHeader`), and the quiz header |
+| 40 | the consent bar, and the phone drawer           |
+| 50 | dialogs, and the skip link                      |
+
+There is no 60. The consent bar used to need one because the landing page had a
+sticky call to action at 40; that bar is gone.
+
+## Modals
+
+Anything that takes over the screen uses `useModalA11y` (`_useModalA11y.ts`):
+Escape closes (and a control that consumed Escape first wins), focus moves in and
+returns to the trigger, Tab stays inside, body scroll is frozen, and
+`document.body.dataset.dialogOpen` tells the quiz to stop listening for `1`–`4`.
+`Dialog` and the phone drawer both use it. A new overlay must not re-implement any
+of that.
+
+## Motion
+
+- The vocabulary is a handful of keyframes in `globals.css`:
+  `animate-fade-in-up`, `animate-boot`, `animate-bar-grow`, `animate-pulse-slow`.
+- Every one of them is disabled by the global reduced-motion guard. If you add an
+  animation, add `motion-reduce:transition-none` to any `transition-` you add with
+  it.
+- Nothing that carries meaning may depend on animation: the disclosure, the drawer
+  and the dialogs all work with motion off — and the feature list works with
+  JavaScript off, because it is four `<details>`.
+
+## The ratchet
+
+```bash
+cd frontend && npm run check:tokens
+```
+
+`scripts/check_design_tokens.mjs` counts class strings that cannot be part of this
+system — a font size that is not one of the five, an arbitrary `text-[…]`, a
+`rounded-lg`, a `font-serif`, an arbitrary `z-[…]` — and compares them with
+`scripts/design-token-baseline.json`. Comments are ignored: a docstring naming the
+old classes is prose about them, not a use of them.
+
+The baseline is a set of pins, not a permission: **a count may fall and may never
+rise.** After a migration step, lower the pins with
+`node scripts/check_design_tokens.mjs --update` and commit the JSON with the code
+that earned it.
+
+## Deliberate exceptions
+
+- `--font-serif` is an alias of `--font-display`, kept because the quiz's headings
+  still carry it. Same value, one family.
+- `--text-2xs` / `--text-3xs` / `--text-mini` / `--text-4xs` survive as aliases for
+  the surfaces that are not migrated yet. `4xs` (8px) has no canonical step and
+  only ever labels chart axes.
+- `rounded-full` for circles.
+- `_PageHeader` (the quiz) and `_ModHeader` (the feedback queue) keep their own
+  chrome. The quiz header is where `SiteHeader`'s shape came from; the moderator
+  queue sits behind a code and has not been rebuilt.
+- The export canvases (`_ExportFrame` and the three cards) are laid out at a fixed
+  960px and rasterised, so their type comes from the same tokens but their
+  geometry is in pixels by necessity rather than preference.
+
+## Still to migrate
+
+`app/christian-denominations/**` (the quiz and the results surfaces) and
+`app/mod/feedback/**` still use the pre-consolidation type names. Their counts are
+pinned in `design-token-baseline.json`, so the migration can happen in its own
+pass without this one regressing behind it.
+
