@@ -11,9 +11,48 @@
 import type { ChangelogEntry } from "./changelog";
 
 /** The newest commit's date: "the changelog is current up to here". */
-export const GENERATED_AT = "2026-11-29T14:35:32.000Z";
+export const GENERATED_AT = "2026-11-29T14:43:46.000Z";
 
 export const ENTRIES: ChangelogEntry[] = [
+  {
+    "sha": "ab3e41a21abe0d778f77151ba6ee49481581b015",
+    "short": "ab3e41a",
+    "date": "2026-11-29T14:43:46.000Z",
+    "type": "fix",
+    "scope": "footer",
+    "subject": "a phone footer that fits under the page",
+    "lead": "The verse was `text-heading` in every viewport, the links were body type, and the vertical padding was 40px rising to 48px -- so on a 375px phone the block ran to roughly 440px, two thirds of the screen, sitting directly under a results page that had just been given a density pass.",
+    "tasks": [],
+    "merge": false,
+    "housekeeping": false,
+    "url": "https://github.com/TheoCompass/theocompass/commit/ab3e41a21abe0d778f77151ba6ee49481581b015"
+  },
+  {
+    "sha": "76acfd55638464a0373c228d71229a17d25a0376",
+    "short": "76acfd5",
+    "date": "2026-11-29T14:43:46.000Z",
+    "type": "fix",
+    "scope": "share",
+    "subject": "the download sits at the row's edge on a phone",
+    "lead": "`w-auto self-start` sized each button to its label, but the button still sat under the clamped description, indented past the 48px thumbnail -- so it read as a caption on the description rather than an action on the row, and the empty space to its right was the widest thing in the card.",
+    "tasks": [],
+    "merge": false,
+    "housekeeping": false,
+    "url": "https://github.com/TheoCompass/theocompass/commit/76acfd55638464a0373c228d71229a17d25a0376"
+  },
+  {
+    "sha": "2e74133bf6845ab644e5ba945310816db311fea6",
+    "short": "2e74133",
+    "date": "2026-11-29T14:43:46.000Z",
+    "type": "fix",
+    "scope": "copy",
+    "subject": "say the exploring note and the queue intro once",
+    "lead": "Two paragraphs explained themselves twice. The stats note read \"N of M readers who answered said they were exploring -- no church to compare the match against -- so they are counted as their own answer, not as a wrong match\": the clause after the dash repeats what \"exploring\" already means, and \"their own answer, not a wrong match\" says one thing in two ways. It reads \"N of M said they were exploring -- no church to compare -- so they count as their own answer, not a miss.\"",
+    "tasks": [],
+    "merge": false,
+    "housekeeping": false,
+    "url": "https://github.com/TheoCompass/theocompass/commit/2e74133bf6845ab644e5ba945310816db311fea6"
+  },
   {
     "sha": "4b0bc75d87491a2ba8f77fea18803b96d0625d7d",
     "short": "4b0bc75",
