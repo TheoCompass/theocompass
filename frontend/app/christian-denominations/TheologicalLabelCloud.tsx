@@ -368,13 +368,15 @@ export default function TheologicalLabelCloud({ userLabels, className = "", embe
             </p>
           </div>
           
-          {/* View Toggle — restyled */}
+          {/* A segmented control fills its selected segment - that is what the
+              density dial does, and this is the same control. Navy is the ground
+              the results card is printed on, not a state a button takes. */}
           <div className="flex shrink-0 gap-1 rounded-card border border-rule bg-muted-soft p-1">
             <button
               onClick={() => setViewMode("importance")}
               className={`px-3 py-1.5 text-control font-semibold transition-colors ${
                 viewMode === "importance" 
-                  ? "bg-ink text-white" 
+                  ? "bg-accent text-white" 
                   : "text-ink-muted hover:text-ink-soft hover:bg-paper-raised/50"
               }`}
             >
@@ -384,7 +386,7 @@ export default function TheologicalLabelCloud({ userLabels, className = "", embe
               onClick={() => setViewMode("category")}
               className={`px-3 py-1.5 text-control font-semibold transition-colors ${
                 viewMode === "category" 
-                  ? "bg-ink text-white" 
+                  ? "bg-accent text-white" 
                   : "text-ink-muted hover:text-ink-soft hover:bg-paper-raised/50"
               }`}
             >
