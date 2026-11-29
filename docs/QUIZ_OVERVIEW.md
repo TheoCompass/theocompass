@@ -46,7 +46,7 @@ Two lenses on the same product: what **developers** work with, and what the **qu
 
 A single path: **mode select → tutorial → 30 questions → results dashboard.**
 
-1. **Landing / mode select.** Three cards — ⚡ Quick (30 Qs, ~30 min, "best for first-timers"), 🧭 Standard and 🔬 Deep marked *Coming Soon*. If progress exists, Quick shows a **"Resume Quiz →"** ribbon.
+1. **Landing / mode select.** Three hairline cards — ⚡ Quick (30 Qs, ~30 min, "best for first-timers"), 🧭 Standard and 🔬 Deep marked *Coming Soon*. Quick is the raised, accent-bordered card with the accent-washed icon plate and a "Start here" line (or "Resume where you left off" when progress exists); the two unbuilt modes sit on the page ground behind a dashed rule, at full type contrast rather than faded. No card is dimmed, and none carries a coloured left rail.
 
 2. **Three-step tutorial** (`currentView === "instructions"`, steps defined inline in `_QuizController.tsx`; `totalSteps` is derived from `steps.length`).
    - **1 · Choose an answer** — the real `GOD_01` question with three of its real answers, including the quiet inline **Context** link. Selecting a card and opening its context both work; nothing is scored.
