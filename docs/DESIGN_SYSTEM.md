@@ -155,6 +155,14 @@ token does not delete the class that asks for it, and a `rounded-pill` whose tok
 is gone renders a square corner with no error at all. That is how five radii
 survived one refactor.
 
+**A well is the plate inside a plate.** `.well` is the paper ground and the
+`rule` hairline: a chart's plot, a figure inside a stat panel, the question at
+the top of the quiz. It reads as recessed only because its parent is a `.card`;
+on a paper ground it is a plain box, which is what the quiz wants, so the recipe
+asks nothing of its parent. The compass plot's on-screen branch keeps its own
+class list: it shares an edge with the detail card beneath it and rounds only
+its top, and a well would round the bottom too.
+
 ## Controls
 
 - `Button` / `ButtonLink` / `IconButton` from `_Button.tsx`. Three variants —

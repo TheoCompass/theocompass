@@ -314,6 +314,17 @@
     border-radius: var(--radius-card);
   }
 
+  /* A well is the plate inside a plate: the paper ground again, so it reads as
+     recessed only because its parent is paper-raised. On a paper ground it is
+     just a box, which is what the quiz's question panel and the live stats'
+     figures want — a chart plot inside a panel, a figure inside a card, the
+     question above the answers. */
+  .well {
+    background-color: var(--color-paper);
+    border: 1px solid var(--color-rule);
+    border-radius: var(--radius-card);
+  }
+
   /* A field is a hairline, not a plate. The ground stays with the surface it
      sits on — paper inside a raised card, paper-raised on paper — because a
      raised field on a raised card has no edge to show. The edge and the focus

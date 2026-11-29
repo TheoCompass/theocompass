@@ -507,7 +507,7 @@ export default function CompassChart({ userCoords, userTolerance, userCertainty 
             </div>
 
             <div className={isExport
-                ? 'chart-grid relative w-full overflow-hidden rounded-card border border-rule bg-paper'
+                ? 'well chart-grid relative w-full overflow-hidden'
                 : 'chart-grid relative mx-auto h-[18rem] w-full max-w-[54rem] overflow-hidden rounded-t-card border border-rule bg-paper sm:h-[22rem] md:h-[26rem]'}>
                 {/* Adaptive, not square. A fixed square wasted the width of a wide
                     panel and forced a tall, thin window on a phone; the height

@@ -1427,7 +1427,7 @@ export default function QuizController() {
               <strong className="font-medium text-ink">Context</strong> opens a
               definition without selecting it.
             </p>
-            <div className="mt-4 rounded-card border border-rule bg-paper p-4">
+            <div className="well mt-4 p-4">
               <p className="meta">Sample from the quiz</p>
               <p className="mt-2 text-body font-medium text-ink">
                 {TUTORIAL_SAMPLE.question}
@@ -1479,7 +1479,7 @@ export default function QuizController() {
               <strong className="font-medium text-ink">Hold more than one?</strong>{" "}
               and pick up to {MAX_MULTI_SELECT}. It lasts for this question only.
             </p>
-            <div className="mt-4 rounded-card border border-rule bg-paper p-4">
+            <div className="well mt-4 p-4">
               <p className="meta">Sample from the quiz</p>
               <p className="mt-2 text-body font-medium text-ink">
                 {TUTORIAL_SAMPLE.question}
@@ -1547,7 +1547,7 @@ export default function QuizController() {
               defaults, so you can continue without moving them. These are live
               — drag them.
             </p>
-            <div className="mt-4 rounded-card border border-rule bg-paper p-4">
+            <div className="well mt-4 p-4">
               <AxisSlider
                 legend="How sure are you?"
                 labels={CERTAINTY_LABELS}
@@ -1667,7 +1667,7 @@ export default function QuizController() {
             
             <div
               key={tutorialStep}
-              className="mt-4 min-h-40 animate-fade-in-up rounded-card border border-rule bg-paper p-4"
+              className="well mt-4 min-h-40 animate-fade-in-up p-4"
             >
               <div className="mb-3 flex items-center gap-2">
                 <span className="num flex h-6 min-w-6 items-center justify-center rounded-card bg-accent px-1 text-meta font-semibold text-white">
@@ -1729,7 +1729,7 @@ export default function QuizController() {
             {!isLastStep && (
               <div className="mt-3">
                 {showSkipConfirm ? (
-                  <div className="rounded-card border border-rule bg-paper p-3">
+                  <div className="well p-3">
                     <p className="text-body font-medium text-ink">
                       Skip the walkthrough and start with the questions?
                     </p>

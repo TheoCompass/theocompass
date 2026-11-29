@@ -266,7 +266,7 @@ function VolumeTile({
   const last = daily[daily.length - 1];
 
   return (
-    <article className={`flex h-full flex-col rounded-card border border-rule bg-paper p-4 md:p-5 ${className ?? ""}`}>
+    <article className={`well flex h-full flex-col p-4 md:p-5 ${className ?? ""}`}>
       <Heading level={3} size="label">Runs recorded</Heading>
       <p className="mt-2 flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
         <span className="num text-heading font-semibold leading-none text-ink">
@@ -349,7 +349,7 @@ function FamiliesTile({ stats }: { stats: QuizStats }) {
   const max = Math.max(1, ...rows.map((row) => row.count));
 
   return (
-    <article className="flex h-full flex-col rounded-card border border-rule bg-paper p-4 md:p-5">
+    <article className="well flex h-full flex-col p-4 md:p-5">
       <Heading level={3} size="label">Where results land</Heading>
       <p className="mt-1 text-meta text-ink-muted">Share by tradition family</p>
 
@@ -483,7 +483,7 @@ function FeedbackTile({ stats, className }: { stats: QuizStats; className?: stri
   const max = Math.max(1, ...histogram);
 
   return (
-    <article className={`flex h-full flex-col rounded-card border border-rule bg-paper p-4 md:p-5 ${className ?? ""}`}>
+    <article className={`well flex h-full flex-col p-4 md:p-5 ${className ?? ""}`}>
       <Heading level={3} size="label">What readers said</Heading>
       <p className="mt-1 text-meta text-ink-muted">Quiz experience, 1 to 5</p>
 
@@ -591,7 +591,7 @@ function ClosenessTile({ stats, histogram }: { stats: QuizStats; histogram: numb
   const matchSample = stats.matchSample ?? 0;
 
   return (
-    <article className="flex h-full flex-col rounded-card border border-rule bg-paper p-4 md:p-5">
+    <article className="well flex h-full flex-col p-4 md:p-5">
       <Heading level={3} size="label">How close</Heading>
 
       {headline === null ? (
@@ -738,7 +738,7 @@ function PostureTile({ stats }: { stats: QuizStats }) {
   const hasAny = tolerance !== null || certainty !== null;
 
   return (
-    <article className="flex h-full flex-col rounded-card border border-rule bg-paper p-4 md:p-5">
+    <article className="well flex h-full flex-col p-4 md:p-5">
       <Heading level={3} size="label">How people answered</Heading>
       <p className="mt-1 text-meta text-ink-muted">Average posture across all answers</p>
 
@@ -768,7 +768,7 @@ function UnlockPanel({ total, className }: { total: number; className?: string }
   const remaining = Math.max(0, BREAKDOWN_RUNS - total);
 
   return (
-    <div className={`rounded-card border border-rule bg-paper p-4 md:p-5 ${className ?? ""}`}>
+    <div className={`well p-4 md:p-5 ${className ?? ""}`}>
       <p className="meta">More detail at {BREAKDOWN_RUNS} runs</p>
       <p className="mt-2 text-meta leading-relaxed text-ink-soft">
         {remaining} more run{remaining === 1 ? "" : "s"} unlock family shares, the closest-match

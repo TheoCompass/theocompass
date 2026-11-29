@@ -150,7 +150,7 @@ const NOTE_MAX = 500;
  * it has no border of its own.
  */
 const PICKER_BOX_CLASS =
-  "mt-1.5 max-w-[28rem] overflow-hidden rounded-card border border-rule bg-paper focus-within:outline focus-within:outline-2 focus-within:outline-offset-1 focus-within:outline-cerulean-600";
+  "mt-1.5 max-w-[28rem] overflow-hidden well focus-within:outline focus-within:outline-2 focus-within:outline-offset-1 focus-within:outline-cerulean-600";
 
 /**
  * Local memory of which run has been answered, so reloading the same results
@@ -989,7 +989,7 @@ export function PostQuizFeedback({
               ref={confirmationRef}
               role="status"
               tabIndex={-1}
-              className="mt-6 flex items-start gap-3 rounded-card border border-rule bg-paper p-4 focus:outline-none"
+              className="well mt-6 flex items-start gap-3 p-4 focus:outline-none"
             >
               <Check aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-cerulean-800" />
               <div>
