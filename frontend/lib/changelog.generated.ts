@@ -11,9 +11,48 @@
 import type { ChangelogEntry } from "./changelog";
 
 /** The newest commit's date: "the changelog is current up to here". */
-export const GENERATED_AT = "2026-11-29T17:00:17.000Z";
+export const GENERATED_AT = "2026-11-29T19:50:21.000Z";
 
 export const ENTRIES: ChangelogEntry[] = [
+  {
+    "sha": "8f48947bed396e277d5b8c460c145f03313ce313",
+    "short": "8f48947",
+    "date": "2026-11-29T19:50:21.000Z",
+    "type": "fix",
+    "scope": "quiz",
+    "subject": "the no-answer controls acknowledge quietly",
+    "lead": "The question screen had four ways to answer and a paragraph explaining each of them. Now it has one quiet gesture: choosing any of the three no-answer doors fades the answers to 80% and hides the sliders, and the reader comes back by pressing a row or by pressing the same door again. The \"Choose an answer instead\" button goes with the consequence lines — pressing a row was already the way back, and the button was a fourth control that existed only to undo the other three.",
+    "tasks": [],
+    "merge": false,
+    "housekeeping": false,
+    "url": "https://github.com/TheoCompass/theocompass/commit/8f48947bed396e277d5b8c460c145f03313ce313"
+  },
+  {
+    "sha": "122cb5997b175449422e45dba0d3ce9146afa688",
+    "short": "122cb59",
+    "date": "2026-11-29T19:49:03.000Z",
+    "type": "fix",
+    "scope": "quiz",
+    "subject": "the three modes are plates, not tabs",
+    "lead": "Each mode card's only border was a 2px accent rail down the left edge, so the three of them read as tabs glued to the page edge rather than as cards; and the two modes that cannot be started were the same card at 70% opacity. That fade took their blurb to 3.60:1 and their \"Coming soon\" line to 2.96:1, both under AA, and a translucent card reads as broken rather than as \"not yet\".",
+    "tasks": [],
+    "merge": false,
+    "housekeeping": false,
+    "url": "https://github.com/TheoCompass/theocompass/commit/122cb5997b175449422e45dba0d3ce9146afa688"
+  },
+  {
+    "sha": "24c4dfb47ff7ee46b53598271d5e30c4278355b9",
+    "short": "24c4dfb",
+    "date": "2026-11-29T19:48:51.000Z",
+    "type": "fix",
+    "scope": "home",
+    "subject": "the beta accordion comes off the landing page",
+    "lead": "The \"What the beta adds\" section sat between the live product card and the roadmap: four native `<details>` whose panels held a miniature of a screen one click away. It was the third telling of the same four claims — the hero makes them, the product card counts them, the changelog dates them — and it pushed the roadmap, which is the answer to \"what am I getting into?\", below a demo of the app itself.",
+    "tasks": [],
+    "merge": false,
+    "housekeeping": false,
+    "url": "https://github.com/TheoCompass/theocompass/commit/24c4dfb47ff7ee46b53598271d5e30c4278355b9"
+  },
   {
     "sha": "6f41d8f47c53b0dc2d5c18420ca15aac1036d425",
     "short": "6f41d8f",
