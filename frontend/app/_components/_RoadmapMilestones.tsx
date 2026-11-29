@@ -134,6 +134,9 @@ function MilestoneItem({
   const state = milestone.state;
 
   return (
+    /* Not `.card`: on a phone this is a raised plate, on the rail it is a
+       transparent grid row, and `.card` would set the ground `md:` has to take
+       back — the utility loses that tie to source order. */
     <li className="reveal-up relative w-[80%] shrink-0 snap-start rounded-card border border-rule bg-paper-raised p-4 md:grid md:w-auto md:grid-cols-[1.75rem_1fr] md:gap-x-5 md:border-0 md:bg-transparent md:p-0 md:pb-9 md:last:pb-0">
       {/* Desktop rail: a numbered marker and a connector that keeps running
           between milestones, so the live stretch is visibly punch and the rest

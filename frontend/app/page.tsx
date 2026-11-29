@@ -145,7 +145,7 @@ export default function Home() {
 
       {/* 3. The one live product - a single card, not a pitch deck */}
       <Section id="products">
-        <div className="reveal-static rounded-card border border-rule bg-paper-raised p-5 md:p-8">
+        <div className="card reveal-static p-5 md:p-8">
           <SectionIntro
             eyebrow="Now in open beta"
             title="Denomination alignment quiz"

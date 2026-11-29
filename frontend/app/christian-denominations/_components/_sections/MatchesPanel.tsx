@@ -56,6 +56,8 @@ export function MatchesPanel({
   const membersInFamily = selection.membersInFamily ?? [];
 
   return (
+    /* Not `.card`: the score band colours a 3px left edge, and `.card`'s border
+       shorthand would reset that width to its own 1px. */
     <article
       className="animate-fade-in overflow-hidden rounded-card border border-rule border-l-[3px] bg-paper-raised"
       style={{ borderLeftColor: tier.hex }}

@@ -61,7 +61,7 @@ function Summary({
   ];
 
   return (
-    <section aria-label="Roadmap summary" className="mt-6 rounded-card border border-rule bg-paper-raised p-4 md:p-5">
+    <section aria-label="Roadmap summary" className="card mt-6 p-4 md:p-5">
       <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
         <div>
           <p className="meta">Implemented live</p>
@@ -324,7 +324,7 @@ export function RoadmapExplorer() {
             </div>
 
             {visiblePhases.length === 0 && (
-              <div className="mt-6 rounded-card border border-rule bg-paper-raised p-4">
+              <div className="card mt-6 p-4">
                 <p className="text-body text-ink-soft">Nothing matches that filter right now.</p>
                 <button
                   type="button"

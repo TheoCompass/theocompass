@@ -971,7 +971,7 @@ export function PostQuizFeedback({
       <section
         id="feedback"
         aria-labelledby={headingId}
-        className="mt-8 max-w-[64rem] rounded-card border border-rule bg-paper-raised p-5 md:p-7"
+        className="card mt-8 max-w-[64rem] p-5 md:p-7"
       >
         <header>
           <p className="meta text-cerulean-800">Your feedback</p>

@@ -128,6 +128,16 @@ rule cuts both ways: a box that is rounded must also clip its children
 (`overflow-hidden`) when they paint to the edge, or a tinted header strip will
 paint square corners over the radius it sits inside.
 
+**A raised plate is `.card`.** Its three declarations — `paper-raised` ground,
+`rule` hairline, card radius — were written out at nineteen call sites and are
+now spelled once, in `globals.css`. The recipe sets a background *and* the whole
+border, and custom utilities are emitted after Tailwind's, so a surface that
+needs its own edge (`border-l-[3px]` on the match row) or its own ground
+(`md:bg-transparent` on the roadmap, which is a plate on a phone and a rail row
+on a wide screen) cannot be a `.card`: the override sits at the same specificity
+and loses by source order, silently. Those two keep their class lists, and say
+so at the call site.
+
 Two things keep this honest. The tokens hold one radius, and `check:tokens` fails
 any `rounded` that is not `card`, `full`, `none` or a side of `card` — including
 `rounded-t-[1px]` and a bare `rounded` — and fails any four-sided box that has no

@@ -482,7 +482,7 @@ export default function TheologicalLabelCloud({ userLabels, className = "", embe
       <div key={viewMode} className="animate-fade-in space-y-2 md:space-y-3">
         {viewMode === "importance" ? (
           allImportanceGroups.every((group) => group.labels.length === 0) ? (
-            <div className="bg-paper-raised p-8 sm:p-12 rounded-card border border-rule text-center">
+            <div className="card p-8 text-center sm:p-12">
               <p className="text-ink-muted font-medium">No labels match your current filters.</p>
               {hasActiveFilters && (
                 <button onClick={clearAllFilters} className="mt-2 text-control text-accent hover:text-accent font-medium">
@@ -546,7 +546,7 @@ export default function TheologicalLabelCloud({ userLabels, className = "", embe
             </div>
           )
         ) : categoryGroups.length === 0 ? (
-          <div className="bg-paper-raised p-8 sm:p-12 rounded-card border border-rule text-center">
+          <div className="card p-8 text-center sm:p-12">
             <p className="text-ink-muted font-medium">No labels match your current filters.</p>
             {hasActiveFilters && (
               <button onClick={clearAllFilters} className="mt-2 text-control text-accent hover:text-accent font-medium">
@@ -560,7 +560,7 @@ export default function TheologicalLabelCloud({ userLabels, className = "", embe
             {categoryGroups.map((group) => {
               const isExpanded = !collapsedGroups.has(group.title);
               return (
-                <div key={group.id} className="bg-paper-raised rounded-card border border-rule overflow-hidden transition-all">
+                <div key={group.id} className="card overflow-hidden transition-all">
                   {/* Accordion Header */}
                   <button
                     onClick={() => toggleGroup(group.title)}

@@ -105,7 +105,7 @@ export function SharePanel({
           return (
             <div
               key={artefact.key}
-              className="flex items-center gap-3 overflow-hidden rounded-card border border-rule bg-paper-raised p-2.5 md:flex-col md:items-stretch md:gap-0 md:p-0"
+              className="card flex items-center gap-3 overflow-hidden p-2.5 md:flex-col md:items-stretch md:gap-0 md:p-0"
             >
               {/* A row on a phone — thumbnail, words, download at the right edge
                   — and a stacked card from `md`: the preview strip spans the top

@@ -399,7 +399,7 @@ export function FingerprintPanel({
       {compareStats && compareDenom && (
         <div
           key={compareDenom.name}
-          className="mt-3 animate-fade-in rounded-card border border-rule bg-paper-raised p-2.5 sm:p-3"
+          className="card mt-3 animate-fade-in p-2.5 sm:p-3"
         >
           <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
             <p className="text-control text-ink-soft">

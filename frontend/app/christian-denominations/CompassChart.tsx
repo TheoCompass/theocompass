@@ -492,13 +492,13 @@ export default function CompassChart({ userCoords, userTolerance, userCertainty 
                     <div className="flex w-full flex-col gap-2 md:w-auto">
                         <div className="flex items-center justify-between gap-3">
                             <span className="meta w-14 shrink-0">Y-axis</span>
-                            <span className="max-w-[280px] truncate rounded-card border border-rule bg-paper-raised px-3 py-2 text-control font-semibold text-ink">
+                            <span className="card max-w-[280px] truncate px-3 py-2 text-control font-semibold text-ink">
                                 {yObj?.label || 'Loading...'}
                             </span>
                         </div>
                         <div className="flex items-center justify-between gap-3">
                             <span className="meta w-14 shrink-0">X-axis</span>
-                            <span className="max-w-[280px] truncate rounded-card border border-rule bg-paper-raised px-3 py-2 text-control font-semibold text-ink">
+                            <span className="card max-w-[280px] truncate px-3 py-2 text-control font-semibold text-ink">
                                 {xObj?.label || 'Loading...'}
                             </span>
                         </div>
@@ -651,7 +651,7 @@ export default function CompassChart({ userCoords, userTolerance, userCertainty 
                             const allFamiliesSelected = selectedFamilies.length === 0 || group.families.some(f => selectedFamilies.includes(f));
                             
                             return (
-                                <div key={groupKey} className="overflow-hidden rounded-card border border-rule bg-paper-raised">
+                                <div key={groupKey} className="overflow-hidden card">
                                     <button
                                         onClick={() => {
                                             if (!isExport) {
