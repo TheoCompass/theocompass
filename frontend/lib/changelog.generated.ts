@@ -11,9 +11,74 @@
 import type { ChangelogEntry } from "./changelog";
 
 /** The newest commit's date: "the changelog is current up to here". */
-export const GENERATED_AT = "2026-11-28T15:21:03.000Z";
+export const GENERATED_AT = "2026-11-29T14:35:32.000Z";
 
 export const ENTRIES: ChangelogEntry[] = [
+  {
+    "sha": "4b0bc75d87491a2ba8f77fea18803b96d0625d7d",
+    "short": "4b0bc75",
+    "date": "2026-11-29T14:35:32.000Z",
+    "type": "fix",
+    "scope": "stats",
+    "subject": "the reader ratings stay, the rank curve goes",
+    "lead": "The five-bar experience chart comes back and \"Where the closest denomination sat\" goes. The chart is the reader-experience figure the tile is named for: a reader can see whether the average is everyone at four or half at five and half at three. The curve answered a question the results page answers better -- a reader's own place in the list, beside their own match -- and cost the band twice its height for a shape most readers had to be told how to read.",
+    "tasks": [],
+    "merge": false,
+    "housekeeping": false,
+    "url": "https://github.com/TheoCompass/theocompass/commit/4b0bc75d87491a2ba8f77fea18803b96d0625d7d"
+  },
+  {
+    "sha": "5eee84f9a568cad67e03a6039f531aa174a83916",
+    "short": "5eee84f",
+    "date": "2026-11-29T14:26:16.000Z",
+    "type": "fix",
+    "scope": "roadmap",
+    "subject": "the beta's \"still in the beta\" list had already shipped",
+    "lead": "The landing page's Beta card ended with a dashed \"Still in the beta\" section listing multiple choice answers (with \"none of the above\") and reporting an issue from inside a question. Both are live: `_QuizQuestionView` caps multi-select at three and renders the none-of-the-above row, and `_ReportIssue` sits under every question. So the card said two working features did not exist yet, in the one place on the page that is specifically about what has not been built.",
+    "tasks": [],
+    "merge": false,
+    "housekeeping": false,
+    "url": "https://github.com/TheoCompass/theocompass/commit/5eee84f9a568cad67e03a6039f531aa174a83916"
+  },
+  {
+    "sha": "bd928d66e21a701e2a2e96e09492240f50c941a7",
+    "short": "bd928d6",
+    "date": "2026-11-29T14:26:14.000Z",
+    "type": "fix",
+    "scope": "footer",
+    "subject": "one footer, so the verse cannot be two fonts",
+    "lead": "The landing page and the results page each carried their own. Same verse, same links, different type: Fraunces at `text-heading` on `/`, sans at `text-body` under a result; a raised band on one and a flat `bg-paper` strip on the other; and the project line disagreed with itself - \"informed decision\" on the landing page, \"informed decisions\" after the quiz. A reader who finished the quiz met a footer that looked like a different site.",
+    "tasks": [],
+    "merge": false,
+    "housekeeping": false,
+    "url": "https://github.com/TheoCompass/theocompass/commit/bd928d66e21a701e2a2e96e09492240f50c941a7"
+  },
+  {
+    "sha": "3cb131f3b8b5f99df4139014070c3e2a372cf2e4",
+    "short": "3cb131f",
+    "date": "2026-11-29T14:25:56.000Z",
+    "type": "fix",
+    "scope": "share",
+    "subject": "let the download buttons be as wide as their labels",
+    "lead": "The three artefacts in the share panel each carried a `w-full` button. Stacked in a column that is three full-bleed controls over three lines of explanation, and on a phone they read as the primary action of the panel three times.",
+    "tasks": [],
+    "merge": false,
+    "housekeeping": false,
+    "url": "https://github.com/TheoCompass/theocompass/commit/3cb131f3b8b5f99df4139014070c3e2a372cf2e4"
+  },
+  {
+    "sha": "b92d9cacb5bc344d63b4e367d12579849cdd7673",
+    "short": "b92d9ca",
+    "date": "2026-11-29T14:25:50.000Z",
+    "type": "fix",
+    "scope": "landing",
+    "subject": "say what the quiz does, not what its results contain",
+    "lead": "The card described artefacts a first-time reader has not met: \"the fingerprint shows how strongly you hold it, and the label cloud names the beliefs underneath\". Neither is named anywhere else on the landing page, so the sentence spent its length on the results layer instead of on the invitation.",
+    "tasks": [],
+    "merge": false,
+    "housekeeping": false,
+    "url": "https://github.com/TheoCompass/theocompass/commit/b92d9cacb5bc344d63b4e367d12579849cdd7673"
+  },
   {
     "sha": "ad081feb25a2af3bfe7f296be988a5cca249c692",
     "short": "ad081fe",
