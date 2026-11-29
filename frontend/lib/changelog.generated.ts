@@ -11,9 +11,22 @@
 import type { ChangelogEntry } from "./changelog";
 
 /** The newest commit's date: "the changelog is current up to here". */
-export const GENERATED_AT = "2026-11-29T15:03:43.000Z";
+export const GENERATED_AT = "2026-11-29T16:48:10.000Z";
 
 export const ENTRIES: ChangelogEntry[] = [
+  {
+    "sha": "81090e7bc4d11509cb670954302d792c4a2058a7",
+    "short": "81090e7",
+    "date": "2026-11-29T16:48:10.000Z",
+    "type": "fix",
+    "scope": "results",
+    "subject": "the phone download rides the row, and chips stop naming their topic",
+    "lead": "The share card's download goes back to the right edge of the row on a phone and stays the card's footer from `md` up. It is one `Button` either way: the card is a row that becomes a column, so the button is its third child at every width and no breakpoint can render it twice. Placement is a flex direction, not a display toggle — `hidden` cannot switch off the button recipe's own `inline-flex`, which is how the previous square-plus-pill pair appeared.",
+    "tasks": [],
+    "merge": false,
+    "housekeeping": false,
+    "url": "https://github.com/TheoCompass/theocompass/commit/81090e7bc4d11509cb670954302d792c4a2058a7"
+  },
   {
     "sha": "54eed7ebbb682588983d26718de2673fb5a38a15",
     "short": "54eed7e",
