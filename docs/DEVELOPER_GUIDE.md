@@ -265,8 +265,8 @@ The full breakdown has three states:
 * **200+ runs** — all five tiles, label gone.
 
 The tiles are: runs (total, 14 UTC days, last 7 days, today), feedback (star
-average and its five-bar histogram, the top-1 line, and the `exploring` count —
-see below), closeness (median/mean closest match and the five-tier distribution),
+average, its five-bar histogram and the top-1 line — see below), closeness
+(median/mean closest match and the five-tier distribution),
 family shares (top five families plus an explicit "Other families" remainder), and
 posture (tolerance/certainty averages, taken only over runs that answered both
 sliders). Every percentage names its own denominator.
@@ -623,10 +623,12 @@ in the table, in the queue and in `accurateYes` / `accurateNo`, and they simply
 stop being divided. Second, the numerator changes with it: **only `fit` counts as
 a hit**, so a legacy "yes" that may have meant "close" no longer inflates it. The
 figure now measures one thing — "the #1 match is exactly where they are" — over
-one population: readers who compared the match with their own church. Both
-exclusions are printed rather than implied: the panel says `N of M said they were
-exploring`, and the sentence holding the percentage prints the `close` share
-beside it (`; another 31% called it close`).
+one population: readers who compared the match with their own church. The
+denominator is printed rather than implied — the sentence holding the percentage
+says `of 16 readers who compared` — and it prints the `close` share beside it
+(`; another 31% called it close`). The `exploring` rows are outside that
+population, so they need no note of their own: nothing in the figure is a share
+of a total they are counted in.
 
 Do not compare the new number with the old one, and do not promise a direction:
 removing an ambiguous "yes" from the numerator and legacy "no"s from the
@@ -833,10 +835,14 @@ match. What the panel keeps is the five-bar chart: one row per star, five down t
 one, each with its share of the `total` ratings the average is computed from,
 because "4.2 from 118 ratings" reads identically whether everyone said four or
 half said five and half said three.
-Besides the histogram, `stanceBreakdown()` adds one sentence — "N of M said they
-were exploring — no church to compare — so they count as their own answer, not a
-miss" — which is the only place the excluded readers are visible; without it the
-top-1 denominator would silently be a different population from the one above it.
+Besides the histogram the tile prints nothing about the stance. It used to add
+one sentence — "N of M said they were exploring — no church to compare — so they
+count as their own answer, not a miss" — and it was cut for the same reason every
+other gloss on that band went: each figure above it already names the population
+it is a share of ("out of 5, from 118 ratings", "% of 16 readers who compared"),
+so a note that explained a third denominator was explaining a number the reader
+never had to subtract. The exploring rows are still counted, in `stanceJudged`
+and in the payload; they are simply not broken out on the panel.
 A payload without `feedback` still renders nothing, and a new rating invalidates
 the 60s stats cache.
 
@@ -949,16 +955,17 @@ denomination, which is not the #1 match being right, and the old boolean had
 nowhere to put it except "yes". `exploring` (nothing to compare) and pre-0008 rows
 (a "yes" that
 cannot be split) are outside both halves of the fraction; the panel below prints
-the `close` share and the `exploring` count so the exclusions are visible rather
-than implied. A row whose denomination was #1 but whose stance was `off` is a miss
+the `close` share so the near-misses are visible rather than implied, and the
+denominator it prints is the one the figure was divided by. A row whose
+denomination was #1 but whose stance was `off` is a miss
 — still on the rank-1 point of the curve, off the numerator — which is the
 disagreement 0008 exists to record. Both this row and the panel read the payload
 through `frontend/lib/quiz-stats.ts`, so a page view makes one `/api/stats`
 request, not two; the row hides until `comparedCount()` reaches `MIN_JUDGED` (10)
 *and* the panel's own `MIN_QUIZZES` gate is met, so it never links to a panel that
-is not there. The panel it links to draws the star histogram under the average, with
-the `exploring` count beside it; the place each reader picked is no longer charted
-on the landing page, so the #1 sentence carries the comparison.
+is not there. The panel it links to draws the star histogram beside the average;
+the place each reader picked is no longer charted on the landing page, so the #1
+sentence carries the comparison.
 
 **Local demo data.** The landing tile only appears once `total >= 10`, which a
 fresh local database never reaches, so `feedback_seed.sql` holds eighteen fake
@@ -1085,7 +1092,7 @@ INSERT names `fit_stance`, so migrate first), and the discontinuity is the point
 rather than a bug: the accuracy denominator becomes "readers with a church to
 compare" instead of "readers who answered", so expect the figure to change on the
 first stance-answering day and read it from then on. Until answers arrive
-`stanceJudged` is zero, the panel's exploring sentence does not render, and every
+`stanceJudged` is zero, the panel has no compared rows to describe, and every
 row keeps the `accurate` value it already had — which is also why the migration
 needs no backfill and why a rolled-back deploy is harmless.
 

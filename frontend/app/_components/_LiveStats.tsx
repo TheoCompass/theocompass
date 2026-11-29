@@ -16,7 +16,6 @@ import {
   MIN_JUDGED,
   MIN_QUIZZES,
   OPEN_COLLECTIVE_RESULTS,
-  stanceBreakdown,
   topOneMatch,
 } from "../../lib/quiz-stats";
 import { formatDay } from "../../lib/roadmap";
@@ -435,9 +434,10 @@ function FamiliesTile({ stats }: { stats: QuizStats }) {
  * no church to compare against -- is not in the figure at all, and a pre-0008
  * row's boolean is not divided here either, because a legacy "yes" may have meant
  * "close" and nothing can split it after the fact. The `exploring` exclusion is
- * printed rather than implied: the sentence under the figures says how many of
- * the stance answers were `exploring`, so the denominator above it can be read as
- * "readers with a church to compare".
+ * carried by the denominator rather than by a footnote: the line under the
+ * figures says "% of 16 readers who compared", a population the exploring rows
+ * are outside of, so nothing has to be subtracted from a number the sentence
+ * never described.
  *
  * That split is why the gate is a union rather than a single count. Until ten
  * experience ratings exist the tile says so instead of printing a mean, but it
@@ -469,7 +469,6 @@ function FeedbackTile({ stats, className }: { stats: QuizStats; className?: stri
 
   const total = feedback.total;
   const hasRatings = total >= MIN_FEEDBACK;
-  const stances = stanceBreakdown(feedback);
   // The same figure the accuracy row in the quiz card prints, so the panel that
   // row links down to cannot quote a different percentage -- or, below ten
   // comparisons, a percentage the row refused to print at all.
@@ -482,58 +481,28 @@ function FeedbackTile({ stats, className }: { stats: QuizStats; className?: stri
   // cannot be drawn as five stars, and the average above it is still valid.
   const hasHistogram = hasRatings && histogram.length === 5;
   const max = Math.max(1, ...histogram);
-  const exploring = stances?.buckets.find((bucket) => bucket.stance === "exploring")?.count ?? 0;
 
   return (
     <article className={`flex h-full flex-col rounded-card border border-rule bg-paper p-4 md:p-5 ${className ?? ""}`}>
       <h4 className="meta">What readers said</h4>
       <p className="mt-1 text-meta text-ink-muted">Quiz experience, 1 to 5</p>
 
-      {/* Ratings on the left, the exploring note on the right. The note used to
-          sit under the histogram in a half column, with the rank curve in the
-          other half; with the curve gone the two fill the band rather than
-          leaving a column of white space beside a chart. */}
-      <div className="mt-3 grid gap-x-6 gap-y-4 md:grid-cols-2">
+      {/* The average in the left half, its histogram in the right. The band is
+          two columns wide and five rows of bars would have stretched across all
+          of it; below the gate there is no histogram, so the sentence takes the
+          whole width instead of sitting in a half column beside an empty cell. */}
+      <div className={`mt-3 grid gap-x-6 gap-y-4${hasHistogram ? " md:grid-cols-2" : ""}`}>
         <div>
           {hasRatings ? (
-            <>
-              <p className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
-                <span className="num text-heading font-semibold leading-none text-ink">
-                  {feedback.averageRating === null ? "—" : formatScore(feedback.averageRating)}
-                </span>
-                <span className="text-meta text-ink-muted">
-                  out of 5, from <span className="num">{formatCount(total)}</span> rating
-                  {total === 1 ? "" : "s"}
-                </span>
-              </p>
-
-              {hasHistogram && (
-                <ul className="mt-4 space-y-1" aria-label="Quiz experience ratings by star">
-                  {[5, 4, 3, 2, 1].map((star) => {
-                    const count = histogram[star - 1] ?? 0;
-                    return (
-                      <li key={star} className="flex items-center gap-2">
-                        <span className="num w-5 shrink-0 text-right text-micro text-ink-muted">
-                          {star}★
-                        </span>
-                        <div className="h-1.5 flex-1 overflow-hidden rounded-card bg-cerulean-100">
-                          <div
-                            aria-hidden="true"
-                            className="h-full rounded-card bg-cerulean-600"
-                            style={{
-                              width: `${Math.max(count === 0 ? 0 : 2, Math.round((count / max) * 100))}%`,
-                            }}
-                          />
-                        </div>
-                        <span className="num w-8 shrink-0 text-right text-micro text-ink-muted">
-                          {share(count, total)}
-                        </span>
-                      </li>
-                    );
-                  })}
-                </ul>
-              )}
-            </>
+            <p className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+              <span className="num text-heading font-semibold leading-none text-ink">
+                {feedback.averageRating === null ? "—" : formatScore(feedback.averageRating)}
+              </span>
+              <span className="text-meta text-ink-muted">
+                out of 5, from <span className="num">{formatCount(total)}</span> rating
+                {total === 1 ? "" : "s"}
+              </span>
+            </p>
           ) : (
             <p className="text-meta leading-relaxed text-ink-soft">
               Experience ratings are still building. The star question changed, so only answers to
@@ -542,12 +511,31 @@ function FeedbackTile({ stats, className }: { stats: QuizStats; className?: stri
           )}
         </div>
 
-        {stances && (
-          <p className="text-meta leading-relaxed text-ink-soft">
-            <span className="num">{formatCount(exploring)}</span> of{" "}
-            <span className="num">{formatCount(stances.judged)}</span> said they were exploring — no
-            church to compare — so they count as their own answer, not a miss.
-          </p>
+        {hasHistogram && (
+          <ul className="space-y-1" aria-label="Quiz experience ratings by star">
+            {[5, 4, 3, 2, 1].map((star) => {
+              const count = histogram[star - 1] ?? 0;
+              return (
+                <li key={star} className="flex items-center gap-2">
+                  <span className="num w-5 shrink-0 text-right text-micro text-ink-muted">
+                    {star}★
+                  </span>
+                  <div className="h-1.5 flex-1 overflow-hidden rounded-card bg-cerulean-100">
+                    <div
+                      aria-hidden="true"
+                      className="h-full rounded-card bg-cerulean-600"
+                      style={{
+                        width: `${Math.max(count === 0 ? 0 : 2, Math.round((count / max) * 100))}%`,
+                      }}
+                    />
+                  </div>
+                  <span className="num w-8 shrink-0 text-right text-micro text-ink-muted">
+                    {share(count, total)}
+                  </span>
+                </li>
+              );
+            })}
+          </ul>
         )}
       </div>
 

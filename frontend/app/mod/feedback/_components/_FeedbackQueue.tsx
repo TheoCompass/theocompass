@@ -576,13 +576,6 @@ export function FeedbackQueuePage() {
           </button>
         </div>
 
-        <p className="mt-2 max-w-prose text-2xs leading-relaxed text-ink-muted">
-          One reader per row. Counts and the average are published; the words never are, and
-          nothing is tied to a person. Rows marked{" "}
-          <strong className="font-semibold text-ink-soft">match fit</strong> answered the older
-          question &mdash; out of the star average, still in the yes/no.
-        </p>
-
         {queue && <Summary filter={filter} counts={queue.counts} shown={queue.feedback.length} />}
 
         <div className="mt-4 flex flex-wrap gap-1.5" role="group" aria-label="Filter the queue">
