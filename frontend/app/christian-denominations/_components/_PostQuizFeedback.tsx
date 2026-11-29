@@ -1181,7 +1181,7 @@ export function PostQuizFeedback({
                 rows={2}
                 maxLength={NOTE_MAX}
                 placeholder="One line is plenty — what felt off, or what felt right."
-                className="mt-1 w-full rounded-card border border-rule bg-paper px-3 py-2 text-control text-ink placeholder:text-ink-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-cerulean-600"
+                className="field mt-1 w-full bg-paper px-3 py-2 text-control text-ink placeholder:text-ink-muted"
               />
               <p className="mt-1 flex flex-wrap justify-between gap-2 text-micro text-ink-muted">
                 <span>Read by a moderator. Never published.</span>

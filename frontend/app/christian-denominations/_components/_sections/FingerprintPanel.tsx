@@ -361,7 +361,7 @@ export function FingerprintPanel({
               const value = event.target.value;
               onSetCompareDenomId(value === "" ? null : value);
             }}
-            className="mt-1 w-full rounded-card border border-rule-strong px-2.5 py-1.5 text-control text-ink-soft md:w-72"
+            className="field mt-1 w-full px-2.5 py-1.5 text-control text-ink-soft md:w-72"
           >
             <option value="">— None —</option>
             {allCoordinates.size > 0 ? (

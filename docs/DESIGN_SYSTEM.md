@@ -138,6 +138,15 @@ on a wide screen) cannot be a `.card`: the override sits at the same specificity
 and loses by source order, silently. Those two keep their class lists, and say
 so at the call site.
 
+**A field is a hairline, not a plate.** `.field` gives an input, select, textarea
+or picker box its `rule-strong` edge, its corner and its focus ring. The ground
+stays with the surface it sits on — a raised field on a raised card has no edge
+to show, which is why the feedback textarea is `bg-paper` inside a `card`. The
+ring is the reason the recipe exists: six of the ten fields had no focus state
+at all and one had it in the accent hue, so a reader tabbing down a form saw
+"focused" change colour between controls. It is cerulean now, and every field
+gets it.
+
 Two things keep this honest. The tokens hold one radius, and `check:tokens` fails
 any `rounded` that is not `card`, `full`, `none` or a side of `card` — including
 `rounded-t-[1px]` and a bare `rounded` — and fails any four-sided box that has no

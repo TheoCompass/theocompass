@@ -477,13 +477,13 @@ export default function CompassChart({ userCoords, userTolerance, userCertainty 
                     <div className="flex w-full flex-col gap-2 md:w-auto">
                         <label className="flex items-center gap-2">
                             <span className="meta w-12 shrink-0">Y-axis</span>
-                            <select className="w-full rounded-card border border-rule-strong bg-paper-raised px-2 py-1.5 text-control text-ink md:w-64" value={yAxis} onChange={(e) => setYAxis(e.target.value)}>
+                            <select className="field w-full bg-paper-raised px-2 py-1.5 text-control text-ink md:w-64" value={yAxis} onChange={(e) => setYAxis(e.target.value)}>
                                 {AXIS_OPTIONS.map(opt => <option key={opt.key} value={opt.key}>{opt.label}</option>)}
                             </select>
                         </label>
                         <label className="flex items-center gap-2">
                             <span className="meta w-12 shrink-0">X-axis</span>
-                            <select className="w-full rounded-card border border-rule-strong bg-paper-raised px-2 py-1.5 text-control text-ink md:w-64" value={xAxis} onChange={(e) => setXAxis(e.target.value)}>
+                            <select className="field w-full bg-paper-raised px-2 py-1.5 text-control text-ink md:w-64" value={xAxis} onChange={(e) => setXAxis(e.target.value)}>
                                 {AXIS_OPTIONS.map(opt => <option key={opt.key} value={opt.key}>{opt.label}</option>)}
                             </select>
                         </label>

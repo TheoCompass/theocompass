@@ -279,7 +279,7 @@ export function Modals({
                       setShowCustomIdInput(false);
                     }
                   }}
-                  className="num h-11 min-w-0 flex-1 rounded-card border border-rule-strong bg-paper-raised px-4 text-body text-ink placeholder:text-ink-muted"
+                  className="field num h-11 min-w-0 flex-1 bg-paper-raised px-4 text-body text-ink placeholder:text-ink-muted"
                 />
                 <button
                   type="button"
@@ -355,7 +355,7 @@ export function Modals({
                 value={devCode}
                 onChange={(event) => onSetDevCode(event.target.value)}
                 autoFocus
-                className="mt-2 h-11 w-full rounded-card border border-rule-strong bg-paper-raised px-4 text-body text-ink placeholder:text-ink-muted"
+                className="field mt-2 h-11 w-full bg-paper-raised px-4 text-body text-ink placeholder:text-ink-muted"
               />
 
               {devCode === "mod" && (

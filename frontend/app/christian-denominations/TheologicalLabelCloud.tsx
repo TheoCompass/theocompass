@@ -408,7 +408,7 @@ export default function TheologicalLabelCloud({ userLabels, className = "", embe
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search labels..."
-                className="w-full pl-9 pr-8 py-2 text-control bg-paper border border-rule rounded-card focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-accent text-ink placeholder:text-ink-muted"
+                className="field w-full bg-paper py-2 pl-9 pr-8 text-control text-ink placeholder:text-ink-muted"
               />
               {searchQuery && (
                 <button

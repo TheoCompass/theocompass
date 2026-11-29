@@ -267,7 +267,7 @@ function Gate({
             autoComplete="off"
             value={code}
             onChange={(event) => setCode(event.target.value)}
-            className="min-w-0 flex-1 rounded-card border border-rule-strong bg-paper px-3 py-2 text-sm text-ink outline-none focus:border-cerulean-900"
+            className="field min-w-0 flex-1 bg-paper px-3 py-2 text-sm text-ink"
           />
           <button
             type="submit"

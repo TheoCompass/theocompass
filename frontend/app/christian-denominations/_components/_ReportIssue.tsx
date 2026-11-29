@@ -340,7 +340,7 @@ function ReportForm({
         value={note}
         onChange={(event) => onChangeNote(event.target.value)}
         placeholder="What were you expecting instead?"
-        className="mt-2 w-full resize-none rounded-card border border-rule-strong bg-paper-raised p-4 text-body text-ink placeholder:text-ink-muted"
+        className="field mt-2 w-full resize-none bg-paper-raised p-4 text-body text-ink placeholder:text-ink-muted"
       />
       <div className="mt-2 flex items-baseline justify-between gap-4 text-body text-ink-muted">
         <span>No email address, no account — this note is all we get.</span>
