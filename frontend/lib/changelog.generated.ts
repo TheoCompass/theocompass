@@ -11,9 +11,48 @@
 import type { ChangelogEntry } from "./changelog";
 
 /** The newest commit's date: "the changelog is current up to here". */
-export const GENERATED_AT = "2026-11-29T14:43:46.000Z";
+export const GENERATED_AT = "2026-11-29T14:57:08.000Z";
 
 export const ENTRIES: ChangelogEntry[] = [
+  {
+    "sha": "8e319382de27fdf9105e728a6a7c0f09b873d4a8",
+    "short": "8e31938",
+    "date": "2026-11-29T14:57:08.000Z",
+    "type": "fix",
+    "scope": "copy",
+    "subject": "the exploring note and the queue intro go altogether",
+    "lead": "Both explained a denominator, and both denominators are already on screen. The stats band said \"N of M said they were exploring -- no church to compare -- so they count as their own answer, not a miss\" under a figure that prints its own population (\"% of 16 readers who compared\") and above an average that prints its count (\"4.2 out of 5, from 118 ratings\"). Nothing needed subtracting, so the note explained a number the reader never had to work out. The tile keeps the histogram; the exploring rows are still counted in stanceJudged and still published, they are simply not broken out.",
+    "tasks": [],
+    "merge": false,
+    "housekeeping": false,
+    "url": "https://github.com/TheoCompass/theocompass/commit/8e319382de27fdf9105e728a6a7c0f09b873d4a8"
+  },
+  {
+    "sha": "06205b090dbeb84b0ccb1c3ce1a0bc138e275571",
+    "short": "06205b0",
+    "date": "2026-11-29T14:57:08.000Z",
+    "type": "fix",
+    "scope": "share",
+    "subject": "the desktop download spans the card it belongs to",
+    "lead": "The labelled button sat inside the text column, so the card's 14px of padding made it narrower than the preview strip above it on both sides -- aligned with neither the strip nor the card: a pill floating in white space, and the first thing the eye read as \"placed wrong\".",
+    "tasks": [],
+    "merge": false,
+    "housekeeping": false,
+    "url": "https://github.com/TheoCompass/theocompass/commit/06205b090dbeb84b0ccb1c3ce1a0bc138e275571"
+  },
+  {
+    "sha": "0123ae14c60afd9d894d500b7778ec75dc16b8bc",
+    "short": "0123ae1",
+    "date": "2026-11-29T14:57:08.000Z",
+    "type": "fix",
+    "scope": "footer",
+    "subject": "the footer is one size on every screen",
+    "lead": "The desktop footer was still a masthead: at md the verse was `text-heading` in the display face -- 28px at 1440 -- the links a rung above body, 40px of padding above and below, and a 32px gap before the support paragraph. It is the last line of the page, under a page that has just asked a reader to scroll less, and it was the tallest block below the fold.",
+    "tasks": [],
+    "merge": false,
+    "housekeeping": false,
+    "url": "https://github.com/TheoCompass/theocompass/commit/0123ae14c60afd9d894d500b7778ec75dc16b8bc"
+  },
   {
     "sha": "ab3e41a21abe0d778f77151ba6ee49481581b015",
     "short": "ab3e41a",
