@@ -150,15 +150,37 @@ survived one refactor.
 - Navigation stays a link (`ButtonLink`); `Button` is for actions.
 - `buttonClasses({ variant, size })` is the escape hatch for a control that has to
   stay a native element — a `<summary>`, a filter chip with `aria-pressed`.
+- **A state is a fill or a tint, never a ground.** A control that is *on* takes a
+  fill: `bg-accent` with white on it — the density dial, the label cloud's view
+  toggle, `Button` primary. Content that is *chosen* takes a tint: a soft ground
+  with a coloured hairline, because the reader is choosing the card, not throwing
+  a switch. Navy is neither: it is the ground the results card is printed on.
+  Without this rule the same idea had four spellings, and the label cloud's
+  toggle filled with navy while the dial beside it filled with accent.
+- **White goes on `accent` and `punch-ink`; paper goes on `ink`.** The split is
+  not a preference — a fill is a surface the site painted, so its text is the one
+  pure white; navy is the site's own dark ground, and paper is the ink it was
+  checked at (11.6:1). `Button`'s `danger` uses `punch-ink` for the reason the
+  token exists: white on plain `punch` is 4.17:1, under AA at `control` size,
+  and 6.2:1 on `punch-ink`.
 ## Layers
 
-One ladder, in the order things must cover each other:
+One ladder, in the order things must cover each other. `globals.css` repeats it
+where the utilities are defined; this is what each rung means.
 
-| z  | what                                                      |
-| -- | --------------------------------------------------------- |
-| 30 | the masthead (`SiteHeader`) and the drawer inside it       |
-| 40 | the consent bar                                           |
-| 50 | dialogs, and the skip link                                |
+| z  | what                                                                       |
+| -- | -------------------------------------------------------------------------- |
+| 0  | a wash painted inside its own parent — the hero's ground, the chart grid     |
+| 10 | local stacking only: a native radio over its label, the drawer inside the masthead, `/changelog`'s sticky month rows |
+| 20 | the results page's section row, which slides under the masthead             |
+| 30 | the masthead (`SiteHeader`, `_PageHeader`), and the quiz's *progress saved* pill |
+| 40 | the consent bar                                                             |
+| 50 | dialogs, and the skip link                                                  |
+
+The results row is 20 and not 30 because it has to pass *beneath* the masthead it
+scrolls under; 30 would put the section labels over the wordmark. Nothing goes
+above 50 — `z-60` existed only for the landing page's sticky call to action, which
+is gone.
 
 The drawer is a child of the masthead, so it shares its 30: a modal sheet that
 belongs to the header cannot outrank the header. The drawer is at the top of the
