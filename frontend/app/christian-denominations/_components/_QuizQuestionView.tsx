@@ -1,7 +1,7 @@
 "use client";
 
 import { ArrowRight, ChevronLeft, X } from "lucide-react";
-import { useId, useState, type KeyboardEvent as ReactKeyboardEvent } from "react";
+import { useId, type KeyboardEvent as ReactKeyboardEvent } from "react";
 import type { Question, Answer } from "../_types";
 import {
   QUIZ_CATEGORY_COLORS,
@@ -214,30 +214,12 @@ export function QuizQuestionView({
   onDismissCategoryTransition,
 }: QuizQuestionViewProps) {
   const questionHeadingId = useId();
-  /**
-   * The reader is at one of the three no-answer controls, so the answer list
-   * above recedes to 40% while the trio stays at full strength — the move
-   * `TheologicalLabelCloud` makes when one chip fades the rest of the cloud.
-   *
-   * Latched rather than pointer-bound, and held per question:
-   *
-   * - The dimmed list sits *above* the doors. Reading it means scrolling them
-   *   out from under the pointer, which fires `pointerleave` on the card the
-   *   reader is still looking at; a per-card release cancelled the recede at
-   *   exactly the moment it was doing its job. The cards therefore only report
-   *   arrival, and this component releases once when the pointer or the focus
-   *   leaves the question.
-   * - Holding the question id instead of a boolean means Next cannot carry the
-   *   recede onto the following question, and no effect is needed to reset it.
-   *
-   * 40% is under AA, which is why this state is never persisted: a chosen door
-   * fades the list at the measured 80% (`quiet`), and pressing a control or a
-   * row releases this one so that readable state takes over.
-   */
-  const [recededQuestionId, setRecededQuestionId] = useState<string | null>(null);
-  const answersReceded = recededQuestionId === currentQuestion.id;
-  const recedeAnswers = () => setRecededQuestionId(currentQuestion.id);
-  const releaseAnswers = () => setRecededQuestionId(null);
+  /* The fade over the answer list is not state in this component: `quiet` arrives
+     with the selection (`isSilenceSelected` from the controller) and leaves when
+     the reader answers again or presses the same door twice. Nothing here watches
+     the pointer. An earlier version receded the list to 40% on hover before any
+     click — dimming the rows the reader was still reading, to preview a fade they
+     had not asked for — and the preview was worth less than the list it hid. */
   const colors =
     QUIZ_CATEGORY_COLORS[currentQuestion.category] || QUIZ_CATEGORY_COLORS_DEFAULT;
   const categoryLabel =
@@ -352,9 +334,6 @@ export function QuizQuestionView({
       <div
         role={multiSelectEnabled ? "group" : "radiogroup"}
         aria-labelledby={questionHeadingId}
-        // Keyboard reaching the list is the reader coming back to it: restore
-        // full strength before they read, rather than after they answer.
-        onFocus={releaseAnswers}
         className="flex flex-col gap-2"
         onKeyDown={
           multiSelectEnabled
@@ -380,19 +359,13 @@ export function QuizQuestionView({
               key={ans.id}
               title={ans.text}
               selected={isSelected}
-              onSelect={() => {
-                // Answering ends the hint: the row is an answer again, and the
-                // recede has nothing left to point at.
-                releaseAnswers();
-                onToggleAnswer(ans.id);
-              }}
+              onSelect={() => onToggleAnswer(ans.id)}
               mode={multiSelectEnabled ? "multi" : "single"}
               disabled={isBlocked}
               info={ans.desc}
               infoOpen={expandedInfo === ans.id}
               onToggleInfo={() => onToggleInfo(ans.id)}
               quiet={isSilenceSelected}
-              dimmed={answersReceded}
               tabIndex={
                 multiSelectEnabled
                   ? undefined
@@ -407,20 +380,16 @@ export function QuizQuestionView({
         {/* Its own answer, not a footnote: it reads as the last entry of the
             list, and only this row lights when it is chosen. Which calculation
             it feeds is a developer detail, not something to explain here.
-            It is the third of the no-answer controls, so pointing at it recedes
-            the rows above and lifts it a px — the label-cloud gesture. */}
+            It is the third of the no-answer controls, so it carries the same
+            1px hover lift as the two doors below. */}
         <ChoiceCard
           className="mt-2 hover:-translate-y-px motion-reduce:hover:translate-y-0"
           title="None of the above"
           selected={noneOfAboveSelected}
-          onSelect={() => {
-            releaseAnswers();
-            onSelectNone();
-          }}
+          onSelect={onSelectNone}
           mode={multiSelectEnabled ? "multi" : "single"}
           settle
           quiet={isSilenceSelected}
-          onAttention={recedeAnswers}
           tabIndex={
             multiSelectEnabled
               ? undefined
@@ -467,13 +436,7 @@ export function QuizQuestionView({
           selected={apatheticSelected}
           tone="apathetic"
           quiet={isSilenceSelected}
-          onAttention={recedeAnswers}
-          onSelect={() => {
-            // Picking hands the list over to the persistent `quiet` fade: the
-            // recede was a preview, and 80% is the measured, readable state.
-            releaseAnswers();
-            onSelectApathetic();
-          }}
+          onSelect={onSelectApathetic}
         />
         <SilenceCard
           title={SILENCE_COPY.hostile.title}
@@ -481,11 +444,7 @@ export function QuizQuestionView({
           selected={hostileSelected}
           tone="hostile"
           quiet={isSilenceSelected}
-          onAttention={recedeAnswers}
-          onSelect={() => {
-            releaseAnswers();
-            onSelectHostile();
-          }}
+          onSelect={onSelectHostile}
         />
       </div>
     </div>
@@ -494,18 +453,6 @@ export function QuizQuestionView({
   return (
     <main
       id="main-content"
-      // Scrolling never takes the pointer out of this box, going to the header,
-      // the help button or the page gutter does — that is when the list comes
-      // back. Keyboard leaves the same way: tabbing out of the question, not
-      // between its own controls.
-      onPointerLeave={(event) => {
-        if (event.pointerType !== "touch") releaseAnswers();
-      }}
-      onBlur={(event) => {
-        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
-          releaseAnswers();
-        }
-      }}
       className="mx-auto flex w-full max-w-[64rem] flex-grow flex-col px-5 py-8 md:px-8 md:py-12 lg:px-10"
     >
       {/* ── Progress: one thin rule, not 30 dots ──────────────────────── */}

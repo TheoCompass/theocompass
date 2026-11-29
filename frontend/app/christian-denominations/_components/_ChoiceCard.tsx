@@ -37,19 +37,14 @@ import { cx } from "../../_components/_Button";
  * 6.74:1, `ink-soft` 4.65:1 and `punch-ink` 4.75:1 at 80%, while 70% drops them
  * to 5.00 / 3.68 / 3.95 — under AA for the descriptions and the red door.
  *
- * `dimmed` is the transient version of the same gesture, and the parent owns it:
- * while the reader is at one of the three no-answer controls, the list drops to
- * `opacity-40` and the doors stay at full strength — the move
- * `TheologicalLabelCloud` makes when one chip fades the rest of the cloud.
- *
- * The recede is latched, not pointer-bound, and that is deliberate: the list sits
- * *above* the doors, so reading it means scrolling the card out from under the
- * pointer. A per-card `pointerleave` cancelled the very thing it was showing, so
- * the card only ever reports arrival (`onAttention`) and the parent releases the
- * state when the pointer or the focus leaves the question. A dimmed row offers no
- * hover restore, because hovering one is how the reader gets back to the list.
- * `dimmed` beats `quiet` in code rather than by cascade order: Tailwind emits
- * `.opacity-40` before `.opacity-80`, so class order alone would render 80%.
+ * The fade is reached by a choice and by nothing else. Pointing at one of the
+ * three no-answer controls used to recede this list to 40% as a preview, and that
+ * is gone: those doors sit *below* the list, so the pointer arrives at them while
+ * the reader may still be reading the rows above it — dimming the thing someone
+ * is looking at to advertise something they are only considering is backwards. It
+ * also cost a state nobody can see the edges of (is the pointer still on the
+ * door? did the page scroll under it?) to preview a consequence the click already
+ * delivers, once, at a readable 80%.
  */
 export interface ChoiceCardProps {
   title: string;
@@ -76,18 +71,6 @@ export interface ChoiceCardProps {
    * answer.
    */
   quiet?: boolean;
-  /**
-   * The recede that lasts while the reader is at a no-answer control: the list
-   * drops to `opacity-40`. The parent owns the state, including when to release
-   * it, so a row can never leave the list stuck here.
-   */
-  dimmed?: boolean;
-  /**
-   * The pointer or the focus arrived on this card. Reports arrival only — the
-   * parent decides when the recede ends, because a card-local `pointerleave`
-   * fires as soon as the page scrolls under a still pointer.
-   */
-  onAttention?: () => void;
   className?: string;
 }
 
@@ -103,8 +86,6 @@ export function ChoiceCard({
   tabIndex,
   settle = false,
   quiet = false,
-  dimmed = false,
-  onAttention,
   className,
 }: ChoiceCardProps) {
   const infoId = useId();
@@ -114,12 +95,6 @@ export function ChoiceCard({
 
   return (
     <div
-      onPointerEnter={(event) => {
-        // Touch has no hover to report; the row's own click is the only signal
-        // there, and a tap should not latch a recede the reader cannot undo.
-        if (event.pointerType !== "touch") onAttention?.();
-      }}
-      onFocus={() => onAttention?.()}
       className={cx(
         "rounded-card border transition motion-reduce:transition-none",
         settle && selected && "animate-quiet-settle",
@@ -129,9 +104,7 @@ export function ChoiceCard({
               "border-rule bg-paper-raised",
               !disabled && "hover:border-rule-strong",
             ),
-        dimmed
-          ? "opacity-40"
-          : quieted && "opacity-80 hover:opacity-100 focus-within:opacity-100",
+        quieted && "opacity-80 hover:opacity-100 focus-within:opacity-100",
         className,
       )}
     >

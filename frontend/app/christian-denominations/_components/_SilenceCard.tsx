@@ -21,16 +21,13 @@ import { cx } from "../../_components/_Button";
  * 80% is the measured floor: at it, `punch-ink` holds 4.75:1 and `ink-soft`
  * 4.65:1 on the faded plate; at 70% they fall to 3.95 and 3.68, under AA.
  *
- * `onAttention` is the other half of that idea: while the reader is at any of the
- * three no-answer controls, the answer list above recedes to `opacity-40` — the
- * same move `TheologicalLabelCloud` makes when one chip fades the rest of the
- * cloud. This trio never fades with it, so the reader can step from one door to
- * the next without losing their place. The card reports arrival only; the parent
- * holds the recede until the pointer or the focus leaves the question, because
- * the dimmed list sits above the doors and reading it means scrolling them out
- * from under the pointer. 40% is far under AA (1.9:1 here), which is why it is
- * never the persisted state: a chosen door still fades the rest at the measured
- * 80% (`quiet`).
+ * Hovering one changes only that card: it rises 1px, the same lift a chip in the
+ * cloud makes. It deliberately does *not* recede the answer list. An earlier
+ * version previewed the fade on hover — the pointer reaching a door dropped the
+ * rows above it to 40% — and that dimmed the very list the reader was still
+ * reading, on the way to a control they had not pressed. The fade is the
+ * consequence of a choice, not an announcement of one, so it happens on the
+ * click and nowhere else.
  *
  * Choosing one is acknowledged by the settle "None of the above" also gets: a
  * one-shot dim, because no position was recorded. It lives in `globals.css`, is
@@ -66,12 +63,6 @@ export interface SilenceCardProps {
   tone: SilenceTone;
   /** Faded while another no-answer control owns the question; still pressable. */
   quiet?: boolean;
-  /**
-   * The pointer or the focus arrived on this card, so the caller can recede the
-   * answer list. Arrival only: the caller releases it, so a scroll under a still
-   * pointer cannot cancel the recede it just started.
-   */
-  onAttention?: () => void;
   onSelect: () => void;
   className?: string;
 }
@@ -82,7 +73,6 @@ export function SilenceCard({
   selected,
   tone,
   quiet = false,
-  onAttention,
   onSelect,
   className,
 }: SilenceCardProps) {
@@ -96,12 +86,6 @@ export function SilenceCard({
       role="radio"
       aria-checked={selected}
       onClick={onSelect}
-      onPointerEnter={(event) => {
-        // A tap has no matching "leave", so it must not start a recede the
-        // reader cannot undo. Only a real pointer counts.
-        if (event.pointerType !== "touch") onAttention?.();
-      }}
-      onFocus={() => onAttention?.()}
       className={cx(
         "flex w-full items-start gap-4 rounded-card border p-4 text-left transition hover:-translate-y-px motion-reduce:transition-none motion-reduce:hover:translate-y-0",
         selected && "animate-quiet-settle",
