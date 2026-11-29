@@ -50,7 +50,7 @@ export function PageHeader({
         <button
           type="button"
           onClick={onTitleClick}
-          className="truncate font-display text-body leading-tight font-semibold text-ink transition-colors hover:text-accent sm:text-heading"
+          className="truncate font-display text-body font-semibold text-ink transition-colors hover:text-accent sm:text-heading"
         >
           TheoCompass
         </button>

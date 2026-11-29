@@ -323,7 +323,7 @@ export function ResultsDashboard({
           role="alert"
           className="mx-auto mt-16 max-w-xl rounded-card border border-punch-500/40 bg-punch-50 p-6"
         >
-          <Heading level={1} size="heading" className="leading-snug text-ink">{calcError.heading}</Heading>
+          <Heading level={1} size="heading">{calcError.heading}</Heading>
           <p className="mt-2 text-body leading-relaxed text-ink-soft">{calcError.message}</p>
           {/* Two ways out: retry in place (the answers are still in state), or
               step back into the quiz to change them. Neither can lose work. */}

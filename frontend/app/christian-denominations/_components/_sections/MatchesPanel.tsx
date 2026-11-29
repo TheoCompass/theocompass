@@ -71,7 +71,7 @@ export function MatchesPanel({
           </span>
 
           <div className="min-w-0 flex-1">
-            <Heading level={2} className="leading-tight text-ink">
+            <Heading level={2}>
               {selection.name}
             </Heading>
 
