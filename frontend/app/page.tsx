@@ -306,7 +306,7 @@ export default function Home() {
           <SectionIntro
             eyebrow="Now in open beta"
             title="Denomination alignment quiz"
-            lede={`${DENOMINATION_COUNT} Christian denominations across history, from Apostolic to Pentecostal. Answer honestly and the compass shows where you sit, the fingerprint shows how strongly you hold it, and the label cloud names the beliefs underneath.`}
+            lede={`${DENOMINATION_COUNT} Christian denominations across history, from Apostolic to Pentecostal. Answer honestly and the compass shows where you sit.`}
           />
 
           <dl className="mt-5 flex flex-wrap gap-x-6 gap-y-2 border-t border-rule pt-4 text-meta">
