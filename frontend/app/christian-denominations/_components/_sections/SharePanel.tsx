@@ -22,9 +22,13 @@ import { Button, ButtonLink, IconButton } from "../../../_components/_Button";
  * button under the description. The label version wrapped to a second line of
  * the text column, indented past the thumbnail, so it read as a caption on the
  * description instead of an action on the row — and three of them made the list
- * tall enough that the second card fell below the fold. At `md` the card turns
- * into a column and the full-width label comes back, because there the button
- * is the card's whole footer and the label is what says which file is which.
+ * tall enough that the second card fell below the fold.
+ *
+ * At `md` the labelled button is the card's footer, flush with the card's own
+ * edges. It used to sit inside the text column's padding, which left it short of
+ * the preview strip above it by 14px on each side: not aligned with the strip,
+ * not aligned with the card, a pill floating in white space. Out of the column it
+ * spans the card, and the label is what tells three downloads apart.
  */
 export function SharePanel({
   isExporting,
@@ -114,18 +118,18 @@ export function SharePanel({
                 <p className="mt-0.5 line-clamp-2 text-meta leading-snug text-ink-soft md:mt-1.5 md:line-clamp-none md:flex-1 md:text-control md:leading-relaxed">
                   {artefact.what}
                 </p>
-
-                <Button
-                  size="sm"
-                  icon={Download}
-                  loading={artefact.busy}
-                  onClick={artefact.onDownload}
-                  aria-live="polite"
-                  className="mt-1.5 hidden w-auto self-start md:mt-3 md:inline-flex md:w-full"
-                >
-                  {artefact.busy ? "Generating" : "Download PNG"}
-                </Button>
               </div>
+
+              <Button
+                size="sm"
+                icon={Download}
+                loading={artefact.busy}
+                onClick={artefact.onDownload}
+                aria-live="polite"
+                className="hidden md:mt-auto md:inline-flex md:w-full md:rounded-none"
+              >
+                {artefact.busy ? "Generating" : "Download PNG"}
+              </Button>
 
               <IconButton
                 label={
