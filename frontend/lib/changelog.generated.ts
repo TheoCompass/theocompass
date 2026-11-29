@@ -11,9 +11,22 @@
 import type { ChangelogEntry } from "./changelog";
 
 /** The newest commit's date: "the changelog is current up to here". */
-export const GENERATED_AT = "2026-11-29T16:48:10.000Z";
+export const GENERATED_AT = "2026-11-29T17:00:17.000Z";
 
 export const ENTRIES: ChangelogEntry[] = [
+  {
+    "sha": "6f41d8f47c53b0dc2d5c18420ca15aac1036d425",
+    "short": "6f41d8f",
+    "date": "2026-11-29T17:00:17.000Z",
+    "type": "fix",
+    "scope": "home",
+    "subject": "three lines come off the landing page",
+    "lead": "The hero's collective figures no longer end with \"See how that's counted\". It was the one non-numeric piece of a strip whose job is the numbers, and below `sm` it was already `sr-only` so the three figures would fit on one line. The line itself is still the link to `#collective-results`, and the words stay in the tree for the accessible name, which is where a link's purpose belongs.",
+    "tasks": [],
+    "merge": false,
+    "housekeeping": false,
+    "url": "https://github.com/TheoCompass/theocompass/commit/6f41d8f47c53b0dc2d5c18420ca15aac1036d425"
+  },
   {
     "sha": "81090e7bc4d11509cb670954302d792c4a2058a7",
     "short": "81090e7",
