@@ -11,9 +11,22 @@
 import type { ChangelogEntry } from "./changelog";
 
 /** The newest commit's date: "the changelog is current up to here". */
-export const GENERATED_AT = "2026-11-29T14:57:08.000Z";
+export const GENERATED_AT = "2026-11-29T15:03:43.000Z";
 
 export const ENTRIES: ChangelogEntry[] = [
+  {
+    "sha": "54eed7ebbb682588983d26718de2673fb5a38a15",
+    "short": "54eed7e",
+    "date": "2026-11-29T15:03:43.000Z",
+    "type": "fix",
+    "scope": "share",
+    "subject": "one download per card, not one blue and one white",
+    "lead": "A phone rendered two download controls in the same row: the labelled navy button, which was meant to be `md` and up, and the square secondary icon button that replaced it below `md`. `hidden` hid nothing -- Tailwind emits `.hidden` before `.inline-flex` in the utilities layer, so the component's own `inline-flex` base class won the cascade and the desktop button showed at every width.",
+    "tasks": [],
+    "merge": false,
+    "housekeeping": false,
+    "url": "https://github.com/TheoCompass/theocompass/commit/54eed7ebbb682588983d26718de2673fb5a38a15"
+  },
   {
     "sha": "8e319382de27fdf9105e728a6a7c0f09b873d4a8",
     "short": "8e31938",
