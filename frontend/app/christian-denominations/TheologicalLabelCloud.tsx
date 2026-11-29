@@ -75,10 +75,17 @@ interface TheologicalLabelCloudProps {
 
 type ViewMode = "importance" | "category";
 
-// Three facts per belief, one channel each, and colour is never the only one:
-//   which topic   -> the chip's BORDER, in that topic's `cat-*` hue, plus the
-//                    topic's own short word printed inside the chip (or, in the
-//                    topic view, the named heading above it)
+// Three facts per belief, one channel each:
+//   which topic   -> the chip's BORDER, in that topic's `cat-*` hue. The topic's
+//                    WORD is deliberately not on the chip: a tier card holds a
+//                    dozen beliefs from five or six topics, so the same
+//                    uppercase group name repeated down every line while the
+//                    border beside it already said the same thing. It is
+//                    written once, where it belongs - the topic view's group
+//                    header, the filter row (which doubles as the key to the
+//                    hues, in the same order) and the row that opens under a
+//                    clicked chip. The chip's accessible name carries it too, as
+//                    a reader who cannot see the hue has no other way to hear it.
 //   how essential -> the tier's own WORD, on a quiet pill on the chip, plus a
 //                    1/5 - 5/5 numeral in the heading that owns the group
 //   how sure      -> HOW MANY of three ticks are filled
@@ -240,24 +247,26 @@ export default function TheologicalLabelCloud({ userLabels, className = "", embe
   // error rather than a no-op.
   if (!userLabels || userLabels.length === 0) return null;
 
-  // One belief: its name, its topic, its certainty as a tick count, and - only
-  // when the surrounding heading does not already say it - its tier as a word.
+  // One belief: its name, its certainty as a tick count, and - only when the
+  // surrounding heading does not already say it - its tier as a word.
   //
   // That rule is why the importance view shows no tier pill: it sits inside a
   // card headed "[1/5] Core Dogma", so twelve chips each repeating "Core Dogma"
   // would be twelve lines of noise. The topic view interleaves tiers under a
-  // category heading, so there the chip must speak for itself - and by the same
-  // rule it does not restate the topic, which the accordion header just named.
+  // topic heading, so there the chip names its tier and the heading names the
+  // topic.
   //
-  // The border is the topic's hue in both views, because that is the one thing a
-  // chip in a tier card is not otherwise saying: nothing else on screen tells a
-  // Scripture conviction from a Worship one when they sit in the same group.
+  // The topic word is off the chip in both views, by the same rule read the
+  // other way: whatever the container already says once, the chip does not
+  // repeat. The border keeps the topic's hue - it is the one thing a chip in a
+  // tier card has no other way to say - and that hue is spelled out in the
+  // filter row above, in the topic view's group header, in the row below this
+  // chip when it opens, and in the chip's own accessible name.
   const renderLabelPill = (
     labelObj: Label,
     keyPrefix: string,
     idx: number,
     showTier = true,
-    showCategory = false,
   ) => {
     const actualLabelText = labelText(labelObj.label);
     const tolerance = Math.max(0, Math.min(4, labelObj.tolerance ?? 2));
@@ -281,7 +290,7 @@ export default function TheologicalLabelCloud({ userLabels, className = "", embe
           onMouseEnter={() => setHoveredLabel(actualLabelText)}
           onMouseLeave={() => setHoveredLabel(null)}
           aria-expanded={isExpandedLabel}
-          aria-label={`${actualLabelText}. ${[showCategory ? categoryName : null, certaintyWord, tierName]
+          aria-label={`${actualLabelText}. ${[categoryName, certaintyWord, tierName]
             .filter(Boolean)
             .join(", ")}.`}
           className={`inline-flex max-w-full cursor-pointer flex-wrap items-center gap-x-2 gap-y-1 rounded-card border-2 px-2 py-1 text-left text-control font-medium leading-tight text-ink transition-[translate,background-color,opacity] hover:-translate-y-px motion-reduce:hover:translate-y-0 ${
@@ -292,11 +301,6 @@ export default function TheologicalLabelCloud({ userLabels, className = "", embe
             backgroundColor: isHoveredLabel || isExpandedLabel ? tints.hoverWash : tints.wash,
           }}
         >
-          {showCategory && (
-            <span className="shrink-0 text-micro font-semibold uppercase tracking-wider text-ink-soft">
-              {categoryName}
-            </span>
-          )}
           <span className="min-w-0">{actualLabelText}</span>
           {showTier && (
             <span className="shrink-0 rounded-card bg-muted-soft px-1.5 py-0.5 text-micro font-semibold leading-none text-ink-soft">
@@ -528,9 +532,9 @@ export default function TheologicalLabelCloud({ userLabels, className = "", embe
                     <div className="px-3 py-3 sm:px-5 sm:py-4">
                       <div className="flex flex-wrap gap-2">
                         {group.labels.map((labelObj, idx) =>
-                          // No tier word (the card heading has it); the topic word
-                          // appears here because a tier card names no topic.
-                          renderLabelPill(labelObj, `imp-${group.tolerance}`, idx, false, true)
+                          // No tier word and no topic word: the card heading owns
+                          // the tier, the border owns the topic.
+                          renderLabelPill(labelObj, `imp-${group.tolerance}`, idx, false)
                         )}
                       </div>
                     </div>
@@ -587,9 +591,10 @@ export default function TheologicalLabelCloud({ userLabels, className = "", embe
                     <div className="px-3 pb-3 pt-1 sm:px-5 sm:pb-4">
                       <div className="flex flex-wrap gap-2">
                         {group.labels.map((labelObj, idx) =>
-                          // Tier word on, topic word off: the accordion header
-                          // above already names the topic and carries its dot.
-                          renderLabelPill(labelObj, `cat-${group.id}`, idx, true, false)
+                          // Tier word on: the accordion header above already
+                          // names the topic, so the chip spends its line on the
+                          // rank instead of repeating the group name.
+                          renderLabelPill(labelObj, `cat-${group.id}`, idx)
                         )}
                       </div>
                     </div>
