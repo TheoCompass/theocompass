@@ -12,7 +12,6 @@ import {
   formatScore,
   hasFeedbackFigures,
   loadQuizStats,
-  matchRankCurve,
   MIN_FEEDBACK,
   MIN_JUDGED,
   MIN_QUIZZES,
@@ -22,7 +21,6 @@ import {
 } from "../../lib/quiz-stats";
 import { formatDay } from "../../lib/roadmap";
 import { FAMILY_COLORS } from "../../lib/taxonomy";
-import { RankCurve } from "./_RankCurve";
 import { Heading } from "./_Heading";
 
 /** Until this many runs, the panel says so rather than implying a trend. */
@@ -182,12 +180,12 @@ export function LiveStatsPanel({ stats }: { stats: QuizStats }) {
                 Two columns in reading order put the tallest tile (feedback)
                 beside a short one, so the short card stretched to the tall
                 card's height and its footer sank to the bottom of a hollow
-                box. Feedback now closes the grid as a full-width band with its
-                rank curve beside the rating; the four smaller tiles pair where
-                their content is closest in size -- runs with closeness, family
-                shares with posture -- so a row's leftover space is a line or
-                two rather than half a tile. Below the gate there are only three
-                cards, and they stack as full-width bands instead. */}
+                box. Feedback closes the grid as a full-width band, because five
+                bars and a sentence do not fit a half column; the four smaller
+                tiles pair where their content is closest in size -- runs with
+                closeness, family shares with posture -- so a row's leftover
+                space is a line or two rather than half a tile. Below the gate
+                there are only three cards, and they stack as full-width bands. */}
             <div className="mt-5 grid gap-5 md:grid-cols-2">
               <VolumeTile
                 stats={stats}
@@ -413,17 +411,22 @@ function FamiliesTile({ stats }: { stats: QuizStats }) {
 }
 
 /**
- * How the quiz felt overall, where the best match sat, and how often it was #1.
+ * How the quiz felt, in five stars, and how often the #1 match was right.
  *
- * Three measurements with three different histories. The stars used to ask how
- * close the match felt and now ask about the experience, so `/api/stats` counts
- * only `rating_metric = 'experience'` rows in the average and the histogram.
- * The match question is one picker since 0007: the denomination closest to the
- * reader's church, numbered by its place in the full results list. Because the
- * picker covers the whole taxonomy it publishes a curve rather than four ranges:
- * with 230 denominations, "#4-#8" and "beyond #8" described almost everyone. The
- * curve is drawn from the places people actually picked, and only the rows that
- * answered count in it.
+ * Two measurements with two different histories. The stars used to ask how close
+ * the match felt and now ask about the experience, so `/api/stats` counts only
+ * `rating_metric = 'experience'` rows in the average and in the buckets below it.
+ * The buckets are printed as well as the mean, because "4.2 out of 5 from 118
+ * ratings" reads exactly the same whether everyone said four or half said five
+ * and half said three.
+ *
+ * The tile used to carry a second panel: the rank curve, "where the closest
+ * denomination sat". It answered a question the results page answers better --
+ * a reader's own place in the list, beside their own match -- and here it cost
+ * the band twice its height for a shape most readers had to be told how to read.
+ * The stars are the reader-experience figure, so they stay and the curve does
+ * not.
+ *
  * The top-1 line is the four-answer stance question, not the old yes/no. Only
  * `fit` -- "that's about where I am" -- counts as a hit, so a reader who said
  * "close, but not quite" is a printed near-miss rather than a hit: that is the
@@ -432,7 +435,7 @@ function FamiliesTile({ stats }: { stats: QuizStats }) {
  * no church to compare against -- is not in the figure at all, and a pre-0008
  * row's boolean is not divided here either, because a legacy "yes" may have meant
  * "close" and nothing can split it after the fact. The `exploring` exclusion is
- * printed rather than implied: the sentence under the histogram says how many of
+ * printed rather than implied: the sentence under the figures says how many of
  * the stance answers were `exploring`, so the denominator above it can be read as
  * "readers with a church to compare".
  *
@@ -444,12 +447,11 @@ function FamiliesTile({ stats }: { stats: QuizStats }) {
  * printing, and each one travels with its own denominator. An older cached
  * payload without the field renders nothing rather than a zero.
  *
- * The curve carries a denominator of its own, not the top-1 one: a "no" written
- * before 0007 never said how far off the match was, so those rows sit under the
- * headline and on no curve below it. It prints the number of answers it is made
- * of, and the escape hatch -- "none of these are close" -- is reported beside the
- * curve instead of being plotted, because it is a coverage gap rather than a
- * far-off place.
+ * The match question keeps a denominator of its own. A "no" written before 0007
+ * never said how far off the match was, so those rows count in the headline and
+ * not in the compared figure; the sentence under the figures prints how many
+ * answers its percentage is a share of, and below ten comparisons it prints the
+ * count instead of a share.
  *
  * The comments never appear here. A count is a statistic; a sentence typed by
  * one reader, shown to all of them, is not.
@@ -476,9 +478,10 @@ function FeedbackTile({ stats, className }: { stats: QuizStats; className?: stri
   const compared = comparedCount(feedback);
 
   const histogram = feedback.ratingHistogram ?? [];
+  // Five buckets or nothing: an older cached payload that predates the field
+  // cannot be drawn as five stars, and the average above it is still valid.
   const hasHistogram = hasRatings && histogram.length === 5;
   const max = Math.max(1, ...histogram);
-  const matches = matchRankCurve(feedback);
   const exploring = stances?.buckets.find((bucket) => bucket.stance === "exploring")?.count ?? 0;
 
   return (
@@ -486,12 +489,12 @@ function FeedbackTile({ stats, className }: { stats: QuizStats; className?: stri
       <h4 className="meta">What readers said</h4>
       <p className="mt-1 text-meta text-ink-muted">Quiz experience, 1 to 5</p>
 
-      {/* Rating on the left, the curve on the right. The curve is what makes
-          this tile taller than every other one, so as a full-width band it sits
-          beside the rating instead of under it. Below md the two stack in
-          reading order, which is the order the card asked the questions. */}
+      {/* Ratings on the left, the exploring note on the right. The note used to
+          sit under the histogram in a half column, with the rank curve in the
+          other half; with the curve gone the two fill the band rather than
+          leaving a column of white space beside a chart. */}
       <div className="mt-3 grid gap-x-6 gap-y-4 md:grid-cols-2">
-        <div className={matches ? undefined : "md:col-span-2"}>
+        <div>
           {hasRatings ? (
             <>
               <p className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
@@ -537,25 +540,15 @@ function FeedbackTile({ stats, className }: { stats: QuizStats; className?: stri
               the new one are averaged here.
             </p>
           )}
-
-          {stances && (
-            <p className="mt-3 text-meta leading-relaxed text-ink-soft">
-              <span className="num">{formatCount(exploring)}</span> of{" "}
-              <span className="num">{formatCount(stances.judged)}</span> readers who
-              answered said they were exploring — no church to compare the match against — so they
-              are counted as their own answer, not as a wrong match.
-            </p>
-          )}
         </div>
 
-        {matches && (
-          <div>
-            <RankCurve
-              title="Where the closest denomination sat"
-              noneLabel="none of these were close"
-              view={matches}
-            />
-          </div>
+        {stances && (
+          <p className="text-meta leading-relaxed text-ink-soft">
+            <span className="num">{formatCount(exploring)}</span> of{" "}
+            <span className="num">{formatCount(stances.judged)}</span> readers who answered said
+            they were exploring — no church to compare the match against — so they are counted as
+            their own answer, not as a wrong match.
+          </p>
         )}
       </div>
 
@@ -818,9 +811,7 @@ function MethodDetails({ stats }: { stats: QuizStats }) {
   const counts: Array<{ label: string; value: number | undefined }> = [
     { label: "Completed runs", value: stats.totalQuizzes },
     { label: "With a score", value: stats.scoreSample },
-    { label: "With a family", value: stats.familySample },
     { label: "With a named match", value: stats.matchSample },
-    { label: "With both posture answers", value: stats.posture?.sample },
     { label: "Distinct families", value: stats.distinctFamilies },
   ];
   const available = counts.filter(
@@ -832,63 +823,40 @@ function MethodDetails({ stats }: { stats: QuizStats }) {
       <summary className="cursor-pointer text-meta font-semibold text-cerulean-900">
         How these numbers are counted
       </summary>
-      <div className="mt-3 space-y-3 text-meta leading-relaxed text-ink-soft">
+      <div className="mt-3 space-y-2 text-meta leading-relaxed text-ink-soft">
         {available.length > 0 && (
-          <dl className="grid grid-cols-2 gap-x-4 gap-y-1.5 sm:grid-cols-3">
+          <dl className="flex flex-wrap gap-x-5 gap-y-1">
             {available.map((item) => (
-              <div
-                key={item.label}
-                className="flex items-baseline justify-between gap-2 border-b border-rule pb-1"
-              >
-                <dt className="min-w-0 text-ink-muted">{item.label}</dt>
-                <dd className="num shrink-0 font-semibold text-ink">
-                  {formatCount(item.value)}
-                </dd>
+              <div key={item.label} className="flex items-baseline gap-1.5">
+                <dt className="text-ink-muted">{item.label}</dt>
+                <dd className="num font-semibold text-ink">{formatCount(item.value)}</dd>
               </div>
             ))}
           </dl>
         )}
-        <ul className="list-disc space-y-1.5 pl-4">
+        {/* Four bullets, not nine. The long version explained each figure again
+            below the counters that already are its denominator; what is left is
+            the handful of rules a reader cannot infer from the numbers. */}
+        <ul className="list-disc space-y-1 pl-4">
           <li>
-            One row per completed quiz. A retry or a reloaded results page records once; the id is
-            anonymous and cannot be traced back to a person.
+            One row per completed run, anonymous. No email, IP address or user agent is stored,
+            and the only free text kept — a report or a comment — is read by a moderator and
+            never published.
           </li>
           <li>
-            Days are UTC calendar days, so &ldquo;last 7 days&rdquo; means today plus the six before
-            it, matching the last seven bars.
+            Days are UTC, so &ldquo;last 7 days&rdquo; is today plus the six before it. The tiers
+            are the results page&rsquo;s five: 90+, 75&ndash;89, 60&ndash;74, 40&ndash;59 and
+            0&ndash;39.
           </li>
           <li>
-            &ldquo;Tradition family&rdquo; is a tradition (for example, Confessional Lutheranism),
-            not a single denomination.
-          </li>
-          <li>
-            Closeness tiers are the same five used on the results page: 90+, 75&ndash;89,
-            60&ndash;74, 40&ndash;59 and 0&ndash;39.
-          </li>
-          <li>
-            The stars in the feedback card rate the quiz experience as a whole, not how close the
-            top match was. Ratings from before that question changed are kept out of the average;
-            the top-1 match figure is unaffected, because it answers a different question.
-          </li>
-          <li>
-            The rank curve counts only answers that named a place, which is why its denominator
-            can be smaller than the top-1 one: a “no” written before that question existed never
-            said how far off the match was, and the escape hatch has no place to plot.
-          </li>
-          <li>
-            Tolerance and certainty average only runs that answered both sliders, so the two figures
-            describe the same runs.
+            Stars rate the quiz, not the top match, and only answers to the current question are
+            averaged. The #1 figure counts only readers who compared the match with their own
+            church, so its denominator is smaller; the posture figures use runs that answered both
+            sliders.
           </li>
           <li>
             Detailed breakdowns appear at {BREAKDOWN_RUNS} runs; the early-data label clears at{" "}
             {EARLY_RUNS}.
-          </li>
-          <li>
-            No email, IP address or user agent is stored with a run. The only free text the site
-            ever keeps is what you choose to type: a note through a question&rsquo;s{" "}
-            <strong className="font-medium text-ink-soft">Report</strong> button, or a comment on the
-            feedback card after a run. Both are read by a moderator and never published; only
-            counts and averages appear here.
           </li>
         </ul>
       </div>

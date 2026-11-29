@@ -265,9 +265,9 @@ The full breakdown has three states:
 * **200+ runs** — all five tiles, label gone.
 
 The tiles are: runs (total, 14 UTC days, last 7 days, today), feedback (star
-average and histogram, the two rank curves, and the top-1 line — see below),
-closeness (median/mean closest match and the five-tier distribution), family
-shares (top five families plus an explicit "Other families" remainder), and
+average and its five-bar histogram, the top-1 line, and the `exploring` count —
+see below), closeness (median/mean closest match and the five-tier distribution),
+family shares (top five families plus an explicit "Other families" remainder), and
 posture (tolerance/certainty averages, taken only over runs that answered both
 sliders). Every percentage names its own denominator.
 
@@ -468,8 +468,8 @@ nearest denomination — "Baptist", whichever Baptist row is closest — puts th
 ordinary answer back on the list, and leaves `0` meaning what it says: none of the
 230 are close, because the reader is unaffiliated, of another faith, or in a
 tradition the database does not hold. That bucket is the clearest signal we have
-about what to add, so the panel prints it as its own count beside the curve rather
-than plotting it.
+about what to add, so it is counted rather than plotted: `matchRanks.none` sits in
+the payload beside the ranked places, and no page has to draw it.
 
 **The family is read, never asked.** Every denomination in the bundle is filed
 under exactly one family, and that family is a row of the list the dashboard
@@ -820,20 +820,20 @@ of 16 readers who compared said the #1 match is exactly where they are; another
 31% called it close` — so the strict numerator cannot read as a worse quiz than
 the four answers describe.
 
-The curve appears beside the histogram — "Where the closest denomination sat" —
-once `matchRankCurve()` in `frontend/lib/quiz-stats.ts` has ten answers, and is
-drawn by `frontend/app/_components/_RankCurve.tsx`. That component is hand-drawn
-SVG (no `recharts`, which is already in the bundle for the results page but not
-worth shipping here): a step ECDF over the places people actually picked, a rule at
-50% labelled with the median, and a shaded band from the deepest round place before
-the deepest pick — `#50` on an axis that ends at `#140` — labelled `% past #n`. The
-axis ends at the deepest pick rather than at the length of the list, because the
-payload does not know that length and a place nobody reached is not data; the
-caption carries the median, the interquartile range, the tail share and the `none`
-count. Screen readers get the same numbers as a sentence in the `aria-label`. The
-old bars read `#1`, `#2–#3`, `#4–#8` and `none / #9+`, and the last one was where
-nearly every real answer landed — which is exactly what the curve replaced.
-Between the histogram and the curve, `stanceBreakdown()` adds one sentence — "N of
+The tile is the histogram, not a curve. `/api/stats` still publishes the
+`matchRanks` tally — the place, in the full results list, that each reader picked
+as closest — and `matchRankCurve()` in `frontend/lib/quiz-stats.ts` with
+`frontend/app/_components/_RankCurve.tsx` still turn it into a step ECDF: a rule at
+50% labelled with the median, a shaded band `% past #n`, an axis that ends at the
+deepest pick. All of it still works and is still tested; none of it is mounted.
+It was drawn beside the histogram until the density pass, where it cost the band
+twice its height for a shape most readers had to be told how to read — and the
+place a reader's own match holds is already on the results page, next to that
+match. What the panel keeps is the five-bar chart: one row per star, five down to
+one, each with its share of the `total` ratings the average is computed from,
+because "4.2 from 118 ratings" reads identically whether everyone said four or
+half said five and half said three.
+Besides the histogram, `stanceBreakdown()` adds one sentence — "N of
 M readers who answered said they were exploring" — which is the only place the
 excluded readers are visible; without it the top-1 denominator would silently be a
 different population from the one above it. A payload without `feedback` still
@@ -955,8 +955,9 @@ disagreement 0008 exists to record. Both this row and the panel read the payload
 through `frontend/lib/quiz-stats.ts`, so a page view makes one `/api/stats`
 request, not two; the row hides until `comparedCount()` reaches `MIN_JUDGED` (10)
 *and* the panel's own `MIN_QUIZZES` gate is met, so it never links to a panel that
-is not there. The panel it links to draws the rank curve under the star histogram,
-with its own denominator and its `none` count beside it.
+is not there. The panel it links to draws the star histogram under the average, with
+the `exploring` count beside it; the place each reader picked is no longer charted
+on the landing page, so the #1 sentence carries the comparison.
 
 **Local demo data.** The landing tile only appears once `total >= 10`, which a
 fresh local database never reaches, so `feedback_seed.sql` holds eighteen fake
@@ -976,9 +977,10 @@ curve's "not listed" clause has a number behind it.
 The six deep rows (`demo-0013`…`demo-0018`) exist for the curve: family places
 6, 11, 18 and 25, church places 22, 47, 96 and 140. Without them every answer piles
 up at #1 and the ECDF is a vertical line against the left edge — the median rule
-never moves and the shaded tail is empty. With them the panel reads "Median #1 ·
-half between #1 and #6 · 7% past #20" for families and "Median #2 · half between
-#1 and #22 · 7% past #100" for churches, which is what the chart is meant to say:
+never moves and the shaded tail is empty. With them `matchRankCurve()` reads
+"Median #2 · half between #1 and #22 · 7% past #100" for churches and the family
+tally reads "Median #1 · half between #1 and #6 · 7% past #20" — which is what the
+component is written to say if it is ever mounted again:
 
 ```bash
 cd theocompass-api
