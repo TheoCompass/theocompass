@@ -11,9 +11,22 @@
 import type { ChangelogEntry } from "./changelog";
 
 /** The newest commit's date: "the changelog is current up to here". */
-export const GENERATED_AT = "2026-11-29T19:50:21.000Z";
+export const GENERATED_AT = "2026-11-29T19:57:07.000Z";
 
 export const ENTRIES: ChangelogEntry[] = [
+  {
+    "sha": "4334a2a91792e9eb9315c6e4270b45ac6571037e",
+    "short": "4334a2a",
+    "date": "2026-11-29T19:57:07.000Z",
+    "type": "fix",
+    "scope": "quiz",
+    "subject": "the answer list fades on the click, not on the hover",
+    "lead": "Pointing at one of the three no-answer controls receded the answer list to 40% before anything was pressed. The doors sit below the list, so the pointer reaches them while the reader may still be reading the rows above it: the preview dimmed the very thing it was advertising the way back from, at a step far under AA, and holding it together needed a question-scoped latch released only when the pointer or the focus left the whole question, because a per-card `pointerleave` fired as soon as the page scrolled under a still pointer.",
+    "tasks": [],
+    "merge": false,
+    "housekeeping": false,
+    "url": "https://github.com/TheoCompass/theocompass/commit/4334a2a91792e9eb9315c6e4270b45ac6571037e"
+  },
   {
     "sha": "8f48947bed396e277d5b8c460c145f03313ce313",
     "short": "8f48947",
