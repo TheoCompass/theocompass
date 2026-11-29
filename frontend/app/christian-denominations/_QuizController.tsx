@@ -239,6 +239,14 @@ export default function QuizController() {
   // the same controls the quiz uses instead of reading about them.
   const [tutorialStep, setTutorialStep] = useState(0);
   const [tutorialChoice, setTutorialChoice] = useState<string | null>(null);
+  /**
+   * The multi-select demo's own pair of switches, mirroring the quiz's opt-in:
+   * off until the reader presses the button, capped at `MAX_MULTI_SELECT`, and
+   * collapsed back to one answer when they turn it off. Kept apart from
+   * `tutorialChoice` so step 1 and step 2 cannot edit each other's demo.
+   */
+  const [tutorialMultiSelect, setTutorialMultiSelect] = useState(false);
+  const [tutorialMultiChoices, setTutorialMultiChoices] = useState<string[]>([]);
   const [tutorialInfoOpen, setTutorialInfoOpen] = useState<string | null>(null);
   const [tutorialCertainty, setTutorialCertainty] = useState(2);
   const [tutorialTolerance, setTutorialTolerance] = useState(2);
@@ -658,8 +666,13 @@ export default function QuizController() {
    * Turns multi-select on for the current question only. The caller is the
    * disclaimer dialog, which is where the reader is told what they are trading
    * away -- the collection is capped, and the mode lapses on Next.
+   *
+   * A silence is the opposite answer -- "this question is set aside" -- so
+   * asking to hold several options clears it. Otherwise the mode would switch
+   * on behind a dimmed list that still says "0 / 3 selected".
    */
   const handleEnableMultiSelect = () => {
+    if (isSilenceSelected) handleClearSilence();
     setMultiSelectEnabled(true);
     setShowMultiSelectModal(false);
   };
@@ -710,7 +723,8 @@ export default function QuizController() {
     // selections on a silenced question, so the UI must not imply otherwise.
     setSelectedAnswers([]);
     // The list stays in place; only an open Context panel closes with the
-    // selection so the fallback consequence has a clear line of sight.
+    // selection, so the panel does not sit open under a row that is now set
+    // back.
     setExpandedInfo(null);
     setIsSilenceSelected(true);
     setSilenceType(type);
@@ -1378,16 +1392,29 @@ export default function QuizController() {
     const toggleTutorialSilence = (next: "none" | "apathetic" | "hostile") => {
       setTutorialSilence((current) => (current === next ? null : next));
     };
+    /**
+     * The same three rules as `handleToggleAnswer`: a pick replaces the old one
+     * with the mode off, accumulates up to the cap with it on, and clicking a
+     * chosen card un-chooses it.
+     */
+    const toggleTutorialMultiChoice = (answerId: string) => {
+      setTutorialMultiChoices((current) => {
+        if (!tutorialMultiSelect) return [answerId];
+        if (current.includes(answerId)) {
+          return current.filter((id) => id !== answerId);
+        }
+        if (current.length >= MAX_MULTI_SELECT) return current;
+        return [...current, answerId];
+      });
+    };
+    const disableTutorialMultiSelect = () => {
+      setTutorialMultiSelect(false);
+      setTutorialMultiChoices((current) => current.slice(0, 1));
+    };
     const goToTutorialStep = (next: number) => {
       setShowSkipConfirm(false);
       setTutorialStep(next);
     };
-    const tutorialSilenceConsequence =
-      tutorialSilence === "none"
-        ? "The question applies, but no option fits."
-        : tutorialSilence
-          ? SILENCE_COPY[tutorialSilence].consequence
-          : null;
 
     const steps = [
       {
@@ -1443,6 +1470,74 @@ export default function QuizController() {
         ),
       },
       {
+        title: "Hold more than one",
+        content: (
+          <div>
+            <p className="text-body leading-relaxed text-ink-soft">
+              One answer scores sharpest. If more than one fits, press{" "}
+              <strong className="font-medium text-ink">Hold more than one?</strong>{" "}
+              and pick up to {MAX_MULTI_SELECT}. It lasts for this question only.
+            </p>
+            <div className="mt-4 rounded-card border border-rule bg-paper p-4">
+              <p className="meta">Sample from the quiz</p>
+              <p className="mt-2 text-body font-medium text-ink">
+                {TUTORIAL_SAMPLE.question}
+              </p>
+              {/* Where the real screen puts it: above the list, so the demo
+                  teaches the position as well as the control. */}
+              <div className="mt-3 flex min-h-10 flex-wrap items-center justify-between gap-2">
+                {tutorialMultiSelect ? (
+                  <>
+                    <p className="meta num" aria-live="polite">
+                      {tutorialMultiChoices.length} / {MAX_MULTI_SELECT} selected
+                    </p>
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      onClick={disableTutorialMultiSelect}
+                    >
+                      Back to one
+                    </Button>
+                  </>
+                ) : (
+                  <Button
+                    variant="secondary"
+                    size="sm"
+                    className="ml-auto"
+                    onClick={() => setTutorialMultiSelect(true)}
+                  >
+                    Hold more than one?
+                  </Button>
+                )}
+              </div>
+              <div
+                role={tutorialMultiSelect ? "group" : "radiogroup"}
+                aria-label="Sample answers"
+                className="mt-2 flex flex-col gap-2"
+              >
+                {TUTORIAL_SAMPLE.options.map((option) => {
+                  const isChosen = tutorialMultiChoices.includes(option.id);
+                  return (
+                    <ChoiceCard
+                      key={option.id}
+                      title={option.text}
+                      mode={tutorialMultiSelect ? "multi" : "single"}
+                      selected={isChosen}
+                      disabled={
+                        tutorialMultiSelect &&
+                        !isChosen &&
+                        tutorialMultiChoices.length >= MAX_MULTI_SELECT
+                      }
+                      onSelect={() => toggleTutorialMultiChoice(option.id)}
+                    />
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+        ),
+      },
+      {
         title: "Say how you hold it",
         content: (
           <div>
@@ -1489,7 +1584,9 @@ export default function QuizController() {
                   <ChoiceCard
                     title="None of the above"
                     selected={tutorialSilence === "none"}
+                    quiet={tutorialSilence !== null}
                     onSelect={() => toggleTutorialSilence("none")}
+                    className="hover:-translate-y-px motion-reduce:hover:translate-y-0"
                   />
                 </div>
               </div>
@@ -1505,6 +1602,7 @@ export default function QuizController() {
                     description={SILENCE_COPY.apathetic.description}
                     selected={tutorialSilence === "apathetic"}
                     tone="apathetic"
+                    quiet={tutorialSilence !== null}
                     onSelect={() => toggleTutorialSilence("apathetic")}
                   />
                   <SilenceCard
@@ -1512,24 +1610,12 @@ export default function QuizController() {
                     description={SILENCE_COPY.hostile.description}
                     selected={tutorialSilence === "hostile"}
                     tone="hostile"
+                    quiet={tutorialSilence !== null}
                     onSelect={() => toggleTutorialSilence("hostile")}
                   />
                 </div>
               </div>
             </div>
-            {tutorialSilenceConsequence && (
-              <p
-                role="status"
-                aria-live="polite"
-                className={`mt-3 text-body leading-snug ${
-                  tutorialSilence === "hostile"
-                    ? "text-punch-ink"
-                    : "text-ink-soft"
-                }`}
-              >
-                {tutorialSilenceConsequence}
-              </p>
-            )}
           </div>
         ),
       },
@@ -1895,7 +1981,6 @@ export default function QuizController() {
         onToggleInfo={toggleInfo}
         onSelectApathetic={() => handleSilenceClick("apathetic")}
         onSelectHostile={() => handleSilenceClick("hostile")}
-        onClearSilence={handleClearSilence}
         onSelectNone={handleNoneOfTheAbove}
         onOpenMultiSelectMode={() => setShowMultiSelectModal(true)}
         onDisableMultiSelect={handleDisableMultiSelect}

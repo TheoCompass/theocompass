@@ -1,7 +1,7 @@
 "use client";
 
 import { ArrowRight, ChevronLeft, X } from "lucide-react";
-import { useId, type KeyboardEvent as ReactKeyboardEvent } from "react";
+import { useId, useState, type KeyboardEvent as ReactKeyboardEvent } from "react";
 import type { Question, Answer } from "../_types";
 import {
   QUIZ_CATEGORY_COLORS,
@@ -13,7 +13,7 @@ import {
   TOLERANCE_SHORT,
   TOLERANCE_DESCRIPTIONS,
 } from "../_constants";
-import { Button, IconButton, cx } from "../../_components/_Button";
+import { Button, IconButton } from "../../_components/_Button";
 import { ChoiceCard } from "./_ChoiceCard";
 import { SILENCE_COPY, SilenceCard } from "./_SilenceCard";
 import { QuizHelpButton } from "./_QuizHelp";
@@ -169,8 +169,6 @@ export interface QuizQuestionViewProps {
   onSelectApathetic: () => void;
   /** The red fallback: the reader rejects the question's premise. */
   onSelectHostile: () => void;
-  /** Clears a fallback and returns this section to its neutral state. */
-  onClearSilence: () => void;
   /** The last row of the answer list: "none of these states my position". */
   onSelectNone: () => void;
   /** Opens the disclaimer dialog that turns multi-select on for this question. */
@@ -206,7 +204,6 @@ export function QuizQuestionView({
   onToggleInfo,
   onSelectApathetic,
   onSelectHostile,
-  onClearSilence,
   onSelectNone,
   onOpenMultiSelectMode,
   onDisableMultiSelect,
@@ -217,6 +214,30 @@ export function QuizQuestionView({
   onDismissCategoryTransition,
 }: QuizQuestionViewProps) {
   const questionHeadingId = useId();
+  /**
+   * The reader is at one of the three no-answer controls, so the answer list
+   * above recedes to 40% while the trio stays at full strength — the move
+   * `TheologicalLabelCloud` makes when one chip fades the rest of the cloud.
+   *
+   * Latched rather than pointer-bound, and held per question:
+   *
+   * - The dimmed list sits *above* the doors. Reading it means scrolling them
+   *   out from under the pointer, which fires `pointerleave` on the card the
+   *   reader is still looking at; a per-card release cancelled the recede at
+   *   exactly the moment it was doing its job. The cards therefore only report
+   *   arrival, and this component releases once when the pointer or the focus
+   *   leaves the question.
+   * - Holding the question id instead of a boolean means Next cannot carry the
+   *   recede onto the following question, and no effect is needed to reset it.
+   *
+   * 40% is under AA, which is why this state is never persisted: a chosen door
+   * fades the list at the measured 80% (`quiet`), and pressing a control or a
+   * row releases this one so that readable state takes over.
+   */
+  const [recededQuestionId, setRecededQuestionId] = useState<string | null>(null);
+  const answersReceded = recededQuestionId === currentQuestion.id;
+  const recedeAnswers = () => setRecededQuestionId(currentQuestion.id);
+  const releaseAnswers = () => setRecededQuestionId(null);
   const colors =
     QUIZ_CATEGORY_COLORS[currentQuestion.category] || QUIZ_CATEGORY_COLORS_DEFAULT;
   const categoryLabel =
@@ -227,13 +248,13 @@ export function QuizQuestionView({
   const canAdvance = selectedAnswers.length > 0 || isSilenceSelected;
   const isLastQuestion = currentQuestionIndex === totalQuestions - 1;
   const showConviction = selectedAnswers.length > 0 && !isSilenceSelected;
-  // A fallback is a complete answer, but it stays where it is. The selected
-  // card carries the state and shows its consequence below the list; nothing
-  // moves, so the reader does not lose their place. "None of the above" stays
-  // in the list because it is an answer there.
-  const fallbackSelected = apatheticSelected || hostileSelected;
-  const selectedSilenceTone = hostileSelected ? "hostile" : "apathetic";
-  const selectedSilenceCopy = SILENCE_COPY[selectedSilenceTone];
+  // A fallback is a complete answer, but it stays where it is. The chosen card
+  // carries the state and everything that could have been chosen instead is
+  // faded (`quiet`) — the list recedes to 80% and keeps its hues, so one control
+  // reading as "this question is set aside" beats four equally loud ones.
+  // Nothing is disabled and no "clear" button is printed: pressing any row is
+  // how the reader comes back, and pressing the chosen door again releases it.
+  // "None of the above" stays in the list because it is an answer there.
   // At the cap the remaining rows stop being offers. The controller refuses a
   // fourth tick as well; this is the visible half of the same rule.
   const selectionAtCap =
@@ -299,9 +320,41 @@ export function QuizQuestionView({
 
   const answersSection = (
     <div className="mt-8">
+      {/* The opt-in lives above the list, where the list begins: it is the one
+          control that changes what the rows are, so it cannot sit below them,
+          and it must not disappear behind a fallback either — a reader who
+          pressed "this doesn't apply" and changed their mind should still find
+          it without hunting. Secondary weight: a bordered control anyone can
+          see and press, not a link, and not a second primary competing with
+          Next. Turning it on swaps it for the running count plus "Back to one". */}
+      <div className="mb-3 flex min-h-10 flex-wrap items-center justify-between gap-2">
+        {multiSelectEnabled ? (
+          <>
+            <p className="meta num" aria-live="polite">
+              {selectedAnswers.length} / {maxSelections} selected
+            </p>
+            <Button variant="ghost" size="sm" onClick={onDisableMultiSelect}>
+              Back to one
+            </Button>
+          </>
+        ) : (
+          <Button
+            variant="secondary"
+            size="sm"
+            className="ml-auto"
+            onClick={onOpenMultiSelectMode}
+          >
+            Hold more than one?
+          </Button>
+        )}
+      </div>
+
       <div
         role={multiSelectEnabled ? "group" : "radiogroup"}
         aria-labelledby={questionHeadingId}
+        // Keyboard reaching the list is the reader coming back to it: restore
+        // full strength before they read, rather than after they answer.
+        onFocus={releaseAnswers}
         className="flex flex-col gap-2"
         onKeyDown={
           multiSelectEnabled
@@ -327,12 +380,19 @@ export function QuizQuestionView({
               key={ans.id}
               title={ans.text}
               selected={isSelected}
-              onSelect={() => onToggleAnswer(ans.id)}
+              onSelect={() => {
+                // Answering ends the hint: the row is an answer again, and the
+                // recede has nothing left to point at.
+                releaseAnswers();
+                onToggleAnswer(ans.id);
+              }}
               mode={multiSelectEnabled ? "multi" : "single"}
               disabled={isBlocked}
               info={ans.desc}
               infoOpen={expandedInfo === ans.id}
               onToggleInfo={() => onToggleInfo(ans.id)}
+              quiet={isSilenceSelected}
+              dimmed={answersReceded}
               tabIndex={
                 multiSelectEnabled
                   ? undefined
@@ -346,13 +406,21 @@ export function QuizQuestionView({
 
         {/* Its own answer, not a footnote: it reads as the last entry of the
             list, and only this row lights when it is chosen. Which calculation
-            it feeds is a developer detail, not something to explain here. */}
+            it feeds is a developer detail, not something to explain here.
+            It is the third of the no-answer controls, so pointing at it recedes
+            the rows above and lifts it a px — the label-cloud gesture. */}
         <ChoiceCard
-          className="mt-2"
+          className="mt-2 hover:-translate-y-px motion-reduce:hover:translate-y-0"
           title="None of the above"
           selected={noneOfAboveSelected}
-          onSelect={onSelectNone}
+          onSelect={() => {
+            releaseAnswers();
+            onSelectNone();
+          }}
           mode={multiSelectEnabled ? "multi" : "single"}
+          settle
+          quiet={isSilenceSelected}
+          onAttention={recedeAnswers}
           tabIndex={
             multiSelectEnabled
               ? undefined
@@ -362,30 +430,6 @@ export function QuizQuestionView({
           }
         />
       </div>
-
-      {!isSilenceSelected && (
-        <div className="mt-4 flex min-h-10 flex-wrap items-center justify-between gap-2">
-          {multiSelectEnabled ? (
-            <>
-              <p className="meta num" aria-live="polite">
-                {selectedAnswers.length} / {maxSelections} selected
-              </p>
-              <Button variant="ghost" size="sm" onClick={onDisableMultiSelect}>
-                Back to one
-              </Button>
-            </>
-          ) : (
-            <Button
-              variant="ghost"
-              size="sm"
-              className="ml-auto"
-              onClick={onOpenMultiSelectMode}
-            >
-              Hold more than one?
-            </Button>
-          )}
-        </div>
-      )}
 
       {selectionAtCap && (
         <p className="mt-2 text-body leading-snug text-ink-muted">
@@ -399,7 +443,9 @@ export function QuizQuestionView({
      different question ("does this apply?") and carry different scoring
      consequences. The red card is the one that says the premise itself is
      being rejected. This section always stays below the list; selecting a
-     fallback changes the card state, not the page order. */
+     fallback changes the card state, not the page order, and the list above is
+     faded rather than hidden — it is how the reader comes back, so no separate
+     "clear" control sits under the cards. */
   const relevanceSection = (
     <div className="mt-12 border-t border-rule pt-6">
       <div
@@ -420,51 +466,46 @@ export function QuizQuestionView({
           description={SILENCE_COPY.apathetic.description}
           selected={apatheticSelected}
           tone="apathetic"
-          quiet={fallbackSelected}
-          onSelect={onSelectApathetic}
+          quiet={isSilenceSelected}
+          onAttention={recedeAnswers}
+          onSelect={() => {
+            // Picking hands the list over to the persistent `quiet` fade: the
+            // recede was a preview, and 80% is the measured, readable state.
+            releaseAnswers();
+            onSelectApathetic();
+          }}
         />
         <SilenceCard
           title={SILENCE_COPY.hostile.title}
           description={SILENCE_COPY.hostile.description}
           selected={hostileSelected}
           tone="hostile"
-          quiet={fallbackSelected}
-          onSelect={onSelectHostile}
+          quiet={isSilenceSelected}
+          onAttention={recedeAnswers}
+          onSelect={() => {
+            releaseAnswers();
+            onSelectHostile();
+          }}
         />
       </div>
-
-      {/* The consequence line is the one place that says what the two doors do
-          to the score, and "choose an answer" is the explicit way back. */}
-      {fallbackSelected && (
-        <>
-          <p
-            role="status"
-            aria-live="polite"
-            className={cx(
-              "mt-2 text-body leading-snug",
-              selectedSilenceTone === "hostile"
-                ? "text-punch-ink"
-                : "text-ink-soft",
-            )}
-          >
-            {selectedSilenceCopy.consequence}
-          </p>
-          <Button
-            variant="ghost"
-            size="sm"
-            className="mt-3"
-            onClick={onClearSilence}
-          >
-            Choose an answer instead
-          </Button>
-        </>
-      )}
     </div>
   );
 
   return (
     <main
       id="main-content"
+      // Scrolling never takes the pointer out of this box, going to the header,
+      // the help button or the page gutter does — that is when the list comes
+      // back. Keyboard leaves the same way: tabbing out of the question, not
+      // between its own controls.
+      onPointerLeave={(event) => {
+        if (event.pointerType !== "touch") releaseAnswers();
+      }}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+          releaseAnswers();
+        }
+      }}
       className="mx-auto flex w-full max-w-[64rem] flex-grow flex-col px-5 py-8 md:px-8 md:py-12 lg:px-10"
     >
       {/* ── Progress: one thin rule, not 30 dots ──────────────────────── */}

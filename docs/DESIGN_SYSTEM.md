@@ -173,13 +173,22 @@ of that.
 ## Motion
 
 - The vocabulary is a handful of keyframes in `globals.css`:
-  `animate-fade-in-up`, `animate-boot`, `animate-bar-grow`, `animate-pulse-slow`.
+  `animate-fade-in-up`, `animate-bar-grow`, `animate-rail-open`,
+  `animate-pulse-slow`, `animate-tick-pop`, `animate-quiet-settle`.
 - Every one of them is disabled by the global reduced-motion guard. If you add an
   animation, add `motion-reduce:transition-none` to any `transition-` you add with
   it.
 - Nothing that carries meaning may depend on animation: the disclosure, the drawer
-  and the dialogs all work with motion off — and the feature list works with
-  JavaScript off, because it is four `<details>`.
+  and the dialogs all work with motion off.
+- The quiz's three no-answer controls — *None of the above*, *This question
+  doesn't apply to me* and *I reject the question* — all affirm nothing, so all
+  three settle: `animate-quiet-settle` dims the card once and returns it. The red
+  one used to recoil 3px instead; it does not any more, because two
+  acknowledgements for one idea made the red card look like a different species of
+  answer, and its colour, border and tick already say which door was taken. The
+  animation runs on the `selected` state, so it plays once per selection and
+  cannot loop, and it is never the only carrier of the answer, which is why the
+  guard can delete it without losing a word.
 
 ## The ratchet
 

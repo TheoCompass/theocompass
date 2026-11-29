@@ -11,8 +11,8 @@ import { Dialog } from "../../_components/_Dialog";
  * The screen used to explain itself in place: a shortcut bar above the first
  * question, a consequence paragraph under the fallback card, and a tolerance
  * description beside the slider. Read together they buried the question. The
- * explanations still exist — they just wait behind one control in the meta row,
- * where a reader can ask for them without the page volunteering them.
+ * parts worth keeping wait behind one control in the meta row, where a reader
+ * can ask for them without the page volunteering them.
  *
  * Nothing here changes an answer. The dialog is reference, not a step.
  */
@@ -75,11 +75,13 @@ export function QuizHelpButton() {
               </div>
             </dl>
             <p className="mt-3">
-              The two fallback cards stay below the answer list. Choosing one
-              hides the sliders and shows its consequence; choose any answer, or
-              use{" "}
-              <span className="font-medium text-ink">Choose an answer instead</span>{" "}
-              to clear it.
+              The two neutral doors record no position, so you stay out of the
+              scoring on that topic. Rejecting the premise is recorded, and
+              traditions that affirm the question match you less closely.
+            </p>
+            <p className="mt-2">
+              Choosing one fades the other options and hides the sliders. Pick
+              an answer again — or press the same door once more — to clear it.
             </p>
           </section>
 

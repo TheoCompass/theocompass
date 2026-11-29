@@ -418,6 +418,22 @@
     animation: tick-pop 0.24s cubic-bezier(0.34, 1.56, 0.64, 1) both;
   }
 
+  /* All three no-answer controls -- "None of the above", "This question doesn't
+     apply to me", "I reject the question" -- affirm nothing, so they must not
+     arrive like an answer. The card dims a step and comes back: an
+     acknowledgement, not a selection. It runs whenever the card becomes
+     selected, so a question restored from saved progress settles once on
+     arrival, which is a fine place to draw the eye. One beat for all three: the
+     red door states itself with its colour, border and tick, not with motion. */
+  @keyframes quiet-settle {
+    0% { opacity: 1; }
+    40% { opacity: 0.55; }
+    100% { opacity: 1; }
+  }
+  .animate-quiet-settle {
+    animation: quiet-settle 0.34s ease-out both;
+  }
+
   /* A bar filling from its origin. clip-path, not scaleX: these bars are
      rounded-full, and a horizontal scale turns their caps into ellipses. The
      -1px right inset keeps the end cap from being clipped flat. */
