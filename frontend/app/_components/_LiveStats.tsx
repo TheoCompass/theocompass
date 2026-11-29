@@ -545,9 +545,8 @@ function FeedbackTile({ stats, className }: { stats: QuizStats; className?: stri
         {stances && (
           <p className="text-meta leading-relaxed text-ink-soft">
             <span className="num">{formatCount(exploring)}</span> of{" "}
-            <span className="num">{formatCount(stances.judged)}</span> readers who answered said
-            they were exploring — no church to compare the match against — so they are counted as
-            their own answer, not as a wrong match.
+            <span className="num">{formatCount(stances.judged)}</span> said they were exploring — no
+            church to compare — so they count as their own answer, not a miss.
           </p>
         )}
       </div>

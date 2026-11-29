@@ -833,11 +833,12 @@ match. What the panel keeps is the five-bar chart: one row per star, five down t
 one, each with its share of the `total` ratings the average is computed from,
 because "4.2 from 118 ratings" reads identically whether everyone said four or
 half said five and half said three.
-Besides the histogram, `stanceBreakdown()` adds one sentence — "N of
-M readers who answered said they were exploring" — which is the only place the
-excluded readers are visible; without it the top-1 denominator would silently be a
-different population from the one above it. A payload without `feedback` still
-renders nothing, and a new rating invalidates the 60s stats cache.
+Besides the histogram, `stanceBreakdown()` adds one sentence — "N of M said they
+were exploring — no church to compare — so they count as their own answer, not a
+miss" — which is the only place the excluded readers are visible; without it the
+top-1 denominator would silently be a different population from the one above it.
+A payload without `feedback` still renders nothing, and a new rating invalidates
+the 60s stats cache.
 
 **Privacy line.** The `feedback` table stores no email, IP, user agent or cookie
 — the rating, its metric, the stance, the two positions, the comment and the run's

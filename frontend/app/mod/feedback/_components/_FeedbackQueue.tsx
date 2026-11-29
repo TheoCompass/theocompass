@@ -577,11 +577,10 @@ export function FeedbackQueuePage() {
         </div>
 
         <p className="mt-2 max-w-prose text-2xs leading-relaxed text-ink-muted">
-          Every row is one reader&rsquo;s answer to the card at the end of a quiz. The counts and
-          the average are published; the words never are, and nothing here is tied to a person.
-          The stars now rate the quiz experience &mdash; rows marked{" "}
+          One reader per row. Counts and the average are published; the words never are, and
+          nothing is tied to a person. Rows marked{" "}
           <strong className="font-semibold text-ink-soft">match fit</strong> answered the older
-          question and stay out of that average, though their yes/no still counts.
+          question &mdash; out of the star average, still in the yes/no.
         </p>
 
         {queue && <Summary filter={filter} counts={queue.counts} shown={queue.feedback.length} />}
