@@ -112,7 +112,7 @@ export function SharePanel({
                   loading={artefact.busy}
                   onClick={artefact.onDownload}
                   aria-live="polite"
-                  className="mt-1.5 w-full md:mt-3"
+                  className="mt-1.5 w-auto self-start md:mt-3 md:w-full"
                 >
                   {artefact.busy ? "Generating" : "Download PNG"}
                 </Button>
