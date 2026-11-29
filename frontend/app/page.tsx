@@ -11,11 +11,9 @@ import {
   formatBuildDate,
   siteDescription,
 } from "../lib/site";
-import { CHANGELOG_SUMMARY } from "../lib/changelog-tasks.generated";
 import { FINGERPRINT_AXIS_COUNT } from "./christian-denominations/_constants";
 import { LiveStats } from "./_components/_LiveStats";
 import { HeroStats } from "./_components/_HeroStats";
-import { QuizAccuracy } from "./_components/_QuizAccuracy";
 import { RoadmapMilestones } from "./_components/_RoadmapMilestones";
 import { Heading, SectionIntro } from "./_components/_Heading";
 import { Section } from "./_components/_Section";
@@ -331,13 +329,13 @@ export default function Home() {
                 row, and the most trust-relevant one: it is the claim "we keep
                 correcting this" in a form a reader can check. It comes from
                 lib/site.ts, the same constant the downloaded cards print, so a
-                stale build is visible in review instead of plausible.
+                stale build is visible in review instead of plausible, and it
+                links to /changelog, where the corrections themselves are.
 
-                The link and the count are that same claim with evidence
-                attached: the date says when, `/changelog` says what, and the
-                number makes "changes most weeks" checkable instead of
-                adjectival. Both come from the generated file, so the count
-                cannot drift from the page it points at. */}
+                A change count used to ride beside it ("N changes in 30 days").
+                It was the one figure in the row about the process rather than
+                the product, and it turned a list of facts into a dashboard; the
+                history is one click away and dated at its source. */}
             <div className="flex items-baseline gap-1.5">
               <dt className="text-ink-muted">Updated</dt>
               <dd className="num font-semibold text-ink">
@@ -346,17 +344,9 @@ export default function Home() {
                   className="underline decoration-rule-strong underline-offset-2 hover:decoration-ink"
                 >
                   {formatBuildDate()}
-                  <span className="font-sans font-normal text-ink-muted">
-                    {" · "}
-                    {CHANGELOG_SUMMARY.last30d} changes in 30 days →
-                  </span>
                 </Link>
               </dd>
             </div>
-            {/* Appears once enough readers have compared their top match with
-                their own church; see _QuizAccuracy.tsx. Shares the panel's
-                fetch. */}
-            <QuizAccuracy />
           </dl>
 
           <ButtonLink href="/christian-denominations" className="mt-5">

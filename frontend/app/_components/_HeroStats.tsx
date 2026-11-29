@@ -15,15 +15,22 @@ import {
  * The panel further down the page is thorough and quietly placed: a reader who
  * never scrolls reads the pitch and leaves without ever learning that other
  * people have already taken the quiz. This strip is the same payload stated once,
- * where the decision to take the quiz is actually made -- three figures and a
- * link to the counting behind them.
+ * where the decision to take the quiz is actually made -- three figures, with the
+ * line itself as the link to the counting behind them.
+ *
+ * The link is silent. It used to end with "See how that's counted", which below
+ * `sm` was already `sr-only` so the three figures would stay on one line, and on
+ * a wide screen was the only non-numeric piece of a strip whose job is the
+ * numbers. The words stay in the tree for the accessible name -- a link is
+ * announced with what it does, not with the figures it happens to enclose -- and
+ * the click is unchanged: the hash scrolls to the panel and
+ * `openCollectiveResults()` reopens it if the reader had collapsed it.
  *
  * It quotes `collectiveFigures()`, which is where the gates live, so the strip
  * cannot show a number the panel is still withholding: no median before
  * BREAKDOWN_RUNS, no star average before MIN_FEEDBACK ratings. The denominators
  * ("since ...", "over ... scored runs") stay in the panel's summary row -- here
- * the labels are shortened to keep the line intact, and the link is the promise
- * that the arithmetic is one click down.
+ * the labels are shortened to keep the line intact.
  *
  * Nothing is rendered below MIN_QUIZZES or when the request fails, but the slot
  * keeps its height either way: the buttons below must not be pushed down by a
@@ -35,13 +42,11 @@ const TONE = {
     figure: "text-ink",
     label: "text-ink-muted",
     rule: "text-rule-strong",
-    link: "text-cerulean-900 decoration-cerulean-300 group-hover:decoration-cerulean-900",
   },
   inverse: {
     figure: "text-paper",
     label: "text-cerulean-200",
     rule: "text-cerulean-300/40",
-    link: "text-cerulean-100 decoration-cerulean-300/60 group-hover:text-paper group-hover:decoration-cerulean-300",
   },
 } as const;
 
@@ -72,7 +77,7 @@ export function HeroStats({ tone = "default" }: { tone?: keyof typeof TONE }) {
         <a
           href="#collective-results"
           onClick={openCollectiveResults}
-          className="group flex animate-fade-in-up flex-wrap items-baseline justify-center gap-x-2 gap-y-1"
+          className="flex animate-fade-in-up flex-wrap items-baseline justify-center gap-x-2 gap-y-1"
           style={{ animationFillMode: "both" }}
         >
           {figures.map((figure, index) => (
@@ -88,11 +93,7 @@ export function HeroStats({ tone = "default" }: { tone?: keyof typeof TONE }) {
               <span className={`text-meta ${t.label}`}>{figure.short}</span>
             </span>
           ))}
-          <span
-            className={`sr-only text-meta underline decoration-cerulean-300 underline-offset-4 transition-colors sm:not-sr-only ${t.link}`}
-          >
-            See how that&rsquo;s counted
-          </span>
+          <span className="sr-only">See how that&rsquo;s counted</span>
         </a>
       )}
     </div>

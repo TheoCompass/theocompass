@@ -43,8 +43,8 @@ function shortDay(iso: string): string {
  * no polling, no per-person data, and nothing at all until MIN_QUIZZES runs are
  * on record or if the request fails.
  *
- * The request itself lives in `lib/quiz-stats.ts`, because the quiz card above
- * quotes the same payload for its accuracy row: one page view, one request.
+ * The request itself lives in `lib/quiz-stats.ts`, because the hero strip above
+ * quotes the same payload: one page view, one request.
  *
  * Every figure carries its own denominator. That is the point of the panel: a
  * percentage without "of how many runs" is a claim, not a statistic.
@@ -82,7 +82,7 @@ export function LiveStats() {
 export function LiveStatsPanel({ stats }: { stats: QuizStats }) {
   const [open, setOpen] = useState(false);
 
-  // Two ways in, both deliberate. The accuracy row in the quiz card links to
+  // Two ways in, both deliberate. The hero strip links to
   // `#collective-results`, so the browser scrolls here and the hash effect
   // opens the panel; the same click also fires a custom event, because once
   // the hash already matches, a repeat click produces no `hashchange` and
@@ -457,9 +457,9 @@ function FamiliesTile({ stats }: { stats: QuizStats }) {
  * one reader, shown to all of them, is not.
  *
  * The #1 sentence in the footer is `topOneMatch()` itself rather than a second
- * division of the same counts, so the panel always quotes the figure the accuracy
- * row links here for -- and below ten comparisons it says how many are in so far
- * instead of printing a share of three, which is the same gate the row applies.
+ * division of the same counts, so there is one definition of the published
+ * percentage -- and below ten comparisons it says how many are in so far instead
+ * of printing a share of three, which is the same gate the function applies.
  */
 function FeedbackTile({ stats, className }: { stats: QuizStats; className?: string }) {
   const feedback = stats.feedback;
@@ -469,11 +469,11 @@ function FeedbackTile({ stats, className }: { stats: QuizStats; className?: stri
 
   const total = feedback.total;
   const hasRatings = total >= MIN_FEEDBACK;
-  // The same figure the accuracy row in the quiz card prints, so the panel that
-  // row links down to cannot quote a different percentage -- or, below ten
-  // comparisons, a percentage the row refused to print at all.
+  // `topOneMatch()` is the only definition of the published percentage, so no
+  // other surface can quote a different one -- or, below ten comparisons, a
+  // percentage this panel refuses to print.
   const topOne = topOneMatch(feedback);
-  // The count the row is built on, printed while it is still short of the gate.
+  // The count that sentence is built on, printed while it is still short of the gate.
   const compared = comparedCount(feedback);
 
   const histogram = feedback.ratingHistogram ?? [];

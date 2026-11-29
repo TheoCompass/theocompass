@@ -208,20 +208,24 @@ other and can be set to `hidden` in `/mod/feedback`.
 `frontend/app/_components/_LiveStats.tsx` fetches `/api/stats` once per page view
 and renders nothing below 10 runs or if the request fails, so the landing page
 never waits on it and never shows a "0 quizzes taken" badge. The request is
-memoised in `frontend/lib/quiz-stats.ts`, because three components now quote the
-same payload — the panel, the accuracy row in the quiz card, and the hero strip —
-so a page view still makes one `/api/stats` request.
+memoised in `frontend/lib/quiz-stats.ts`, because two components now quote the
+same payload — the panel and the hero strip — so a page view still makes one
+`/api/stats` request.
 
 **Above the buttons.** `_HeroStats.tsx` states the headline figures in one line
 between the intro and "Take the quiz", because a reader who never scrolls past the
 hero would otherwise never learn that other people have already taken the quiz. It
-is deliberately compact — values with a shortened label each, no notes, and a
-"See how that's counted" link to `#collective-results` ("1,284 runs recorded ·
-74.5% median match · 4.3 / 5 quiz rating"). The denominators stay in the panel's
-summary row; a strip is a pointer, not the published table. Its slot keeps a
-reserved height (`min-h-9 sm:min-h-5`) whether or not the payload arrives, so a
-late response cannot push the two buttons down while a thumb is aiming at them.
-Like the panel it renders nothing below `MIN_QUIZZES` and nothing on failure.
+is deliberately compact — values with a shortened label each, no notes, nothing
+that is not a number ("1,284 runs recorded · 74.5% median match · 4.3 / 5 quiz
+rating"). The whole line is the link to `#collective-results` and says so only to a
+screen reader ("See how that's counted", `sr-only`): that phrase was visible from
+`sm` up, where it was the one non-numeric piece of a strip whose job is the
+numbers, and already hidden below `sm` so the three figures would fit on one line.
+The denominators stay in the panel's summary row; a strip is a pointer, not the
+published table. Its slot keeps a reserved height (`min-h-9 sm:min-h-5`) whether or
+not the payload arrives, so a late response cannot push the two buttons down while
+a thumb is aiming at them. Like the panel it renders nothing below `MIN_QUIZZES`
+and nothing on failure.
 
 **One gate, both surfaces.** The hero strip and the panel's summary row both map
 over `collectiveFigures()` in `lib/quiz-stats.ts`, which is where the thresholds
@@ -249,12 +253,13 @@ now a line or two rather than half a tile.
 Everything else is a disclosure: "See the full breakdown" expands the tiles and
 the counting notes in place, with `aria-expanded`/`aria-controls` and `inert`
 while closed, so the nested `<summary>` in the notes is not reachable by tab. The
-accuracy row in the quiz card links to `#collective-results`, and the hash opens
-the disclosure, so the figure never points at hidden content; the click also calls
+hero strip above links to `#collective-results`, and the hash opens the
+disclosure, so the figures never point at hidden content; the click also calls
 `openCollectiveResults()` from `lib/quiz-stats.ts` (which fires
 `OPEN_COLLECTIVE_RESULTS`), because a repeat click on an unchanged hash produces
-no `hashchange`. The hero strip uses the same function, so both entry points
-behave the same way.
+no `hashchange`. That strip is now the only in-page entry point — the quiz card's
+accuracy row, which used to link here too, has been removed — so the function has
+one caller and the panel one way in.
 
 The full breakdown has three states:
 
@@ -632,7 +637,7 @@ of a total they are counted in.
 
 Do not compare the new number with the old one, and do not promise a direction:
 removing an ambiguous "yes" from the numerator and legacy "no"s from the
-denominator can move it either way. Expect the row and the sentence to disappear
+denominator can move it either way. Expect the sentence to disappear
 for a while — the figure hides below ten comparisons, exactly like the rank
 curve, which on a database full of pre-0008 answers means "until ten people
 answer the four-answer question". `matchJudged` shrinks too, for its own reason:
@@ -945,27 +950,27 @@ from `sitemap.ts`, and linked only from `_RoadmapHeader`, after the roadmap is
 unlocked. Filtering is server-side (`?commented=1`, `?status=`) rather than a
 `.filter()` over one page, which would hide notes past the limit.
 
-**The landing figure.** `_QuizAccuracy.tsx` adds one row to the quiz card's
-`<dl>`: `Top 1 match exactly right` — `topOneMatch()` in
-`frontend/lib/quiz-stats.ts`, which is `fit` over `fit + close + off` — with the
-denominator printed inline (`of 16 who compared`) and the number opening the
-`#collective-results` disclosure below. Only `fit` is a hit. The four answers are
-the reason: "close, but not quite" says the right tradition and the wrong
-denomination, which is not the #1 match being right, and the old boolean had
-nowhere to put it except "yes". `exploring` (nothing to compare) and pre-0008 rows
-(a "yes" that
-cannot be split) are outside both halves of the fraction; the panel below prints
-the `close` share so the near-misses are visible rather than implied, and the
+**The #1 figure.** It used to be a `<dl>` row in the landing page's quiz card
+("Top 1 match exactly right", `of 16 who compared`); that row is gone, and the
+figure now appears once, in the feedback tile's footer sentence
+(`_LiveStats.tsx`). The arithmetic did not change: `topOneMatch()` in
+`frontend/lib/quiz-stats.ts`, which is `fit` over `fit + close + off`. Only `fit`
+is a hit. The four answers are the reason: "close, but not quite" says the right
+tradition and the wrong denomination, which is not the #1 match being right, and
+the old boolean had nowhere to put it except "yes". `exploring` (nothing to
+compare) and pre-0008 rows (a "yes" that
+cannot be split) are outside both halves of the fraction; the sentence prints the
+`close` share so the near-misses are visible rather than implied, and the
 denominator it prints is the one the figure was divided by. A row whose
 denomination was #1 but whose stance was `off` is a miss
 — still on the rank-1 point of the curve, off the numerator — which is the
-disagreement 0008 exists to record. Both this row and the panel read the payload
-through `frontend/lib/quiz-stats.ts`, so a page view makes one `/api/stats`
-request, not two; the row hides until `comparedCount()` reaches `MIN_JUDGED` (10)
-*and* the panel's own `MIN_QUIZZES` gate is met, so it never links to a panel that
-is not there. The panel it links to draws the star histogram beside the average;
-the place each reader picked is no longer charted on the landing page, so the #1
-sentence carries the comparison.
+disagreement 0008 exists to record. The panel reads the payload through
+`frontend/lib/quiz-stats.ts`, so a page view makes one `/api/stats` request, not
+two; below ten comparisons (`MIN_JUDGED`) `topOneMatch()` returns null and the
+sentence prints the count in so far instead of a share, which keeps the gate in
+the function rather than in whichever component happens to render it. The tile
+draws the star histogram beside the average; the place each reader picked is no
+longer charted on the landing page, so that sentence carries the comparison.
 
 **Local demo data.** The landing tile only appears once `total >= 10`, which a
 fresh local database never reaches, so `feedback_seed.sql` holds eighteen fake
@@ -1001,7 +1006,7 @@ is not part of `data:sync-local`. Re-running the seed is a no-op: `demo-*` hits
 the unique session index and is skipped, exactly like a retried submission. The
 insert is `ON CONFLICT DO NOTHING`, so it also can't overwrite a real row. The
 stats payload is cached for 60s per isolate, so restart `wrangler dev` (or wait a
-minute) before expecting the tile, or the top-1 row, to appear or disappear.
+minute) before expecting the tile to appear or disappear.
 
 The demo rows take the column default (`rating_metric = 'experience'`), so they
 still drive the tile. Three wrinkles for an existing local database: migration
@@ -1128,7 +1133,7 @@ answers `200` with `{"status":"TheoCompass API Active","version":"2.0"}`, so
 `POST /api/feedback` against an undeployed worker *looks* like a success and
 stores nothing. `submitQuizFeedback` therefore trusts only an explicit boolean
 `recorded`, and `/api/stats` simply has no `feedback` key, which is how the
-tile and the top-1 row stay quiet. A new frontend against an old worker is
+tile stays quiet. A new frontend against an old worker is
 quieter still: the queue has `ratingMetric` missing from every row and labels
 them all `match fit`, which is exactly what they are. Smoke-test the live worker
 with `GET /api/feedback` (a `401` means the route exists) and `POST` a rating
@@ -1185,9 +1190,11 @@ entry, sorted, with `feat(scope): …` split into its type, scope and subject an
 is a small `Partial<Record<taskId, { short, date, subject }>>` used by the
 roadmap's client bundle, so a 70 KB module of prose never ships to the browser
 that only wants "which commit last touched this row". It also carries
-`CHANGELOG_SUMMARY` (`{ last7d, last30d, latest }`): the landing page is a client
-component, so its "42 changes in 30 days" has to come from these three numbers
-rather than from the entries.
+`CHANGELOG_SUMMARY` (`{ last7d, last30d, latest }`) — three numbers where the entry
+list is 70 KB of prose. Nothing prints them since the landing page's facts row
+dropped its change count; the export stays because it is what a client component
+would reach for to answer "how much moved lately" without the list, and because
+removing it would churn a determinism-checked artifact for no reader's benefit.
 
 Reading the history itself lives in `scripts/lib/changelog-commits.mjs`
 (`collectEntries`), which `scripts/reddit_digest.mjs` imports too — one
@@ -1252,10 +1259,11 @@ points at the anchors this page emits.
 
 The page is evidence, so it is attached to claims and nowhere else:
 
-- the landing page's facts row: `Updated 21 Nov 2026 · 42 changes in 30 days →`,
-  both numbers from `CHANGELOG_SUMMARY` in `lib/changelog-tasks.generated.ts`.
-  The count is measured back from the newest commit, not from the wall clock, so
-  a rebuild with no new commits prints the same number;
+- the landing page's facts row: `Updated 21 Nov 2026`, linked, from
+  `formatBuildDate()` in `lib/site.ts` — the same constant the downloaded cards
+  print. It used to carry a change count beside it (`42 changes in 30 days`, from
+  `CHANGELOG_SUMMARY`); the row is a list of facts about the product, and that
+  number was about the process;
 - the "What the beta adds" subtitle, which says four things changed and offers
   the rest;
 - `/roadmap`, twice: the intro ("the same history in date order") and the

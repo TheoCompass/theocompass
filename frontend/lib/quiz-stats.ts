@@ -10,16 +10,15 @@ import { formatDay } from "./roadmap";
 /**
  * The landing page's shared view of `/api/stats`.
  *
- * Three things on that page quote the same payload: the collective-results panel,
- * the accuracy row in the quiz card, and the hero strip above the buttons. A
- * `useEffect` in each would mean three anonymous requests per page view for the
- * same numbers, so the request is memoised here instead -- the in-flight promise
- * is shared, and a success is kept in module scope, which outlives the page but
- * not the tab.
+ * Two things on that page quote the same payload: the collective-results panel
+ * and the hero strip above the buttons. A `useEffect` in each would mean two
+ * anonymous requests per page view for the same numbers, so the request is
+ * memoised here instead -- the in-flight promise is shared, and a success is kept
+ * in module scope, which outlives the page but not the tab.
  *
- * A *failure* is deliberately not cached: a rejection held here would keep all
- * three hidden for the rest of the visit, including after a flaky connection
- * recovers. Dropping the promise lets the next mount try again.
+ * A *failure* is deliberately not cached: a rejection held here would keep both
+ * hidden for the rest of the visit, including after a flaky connection recovers.
+ * Dropping the promise lets the next mount try again.
  */
 
 /**
@@ -32,8 +31,8 @@ export const MIN_FEEDBACK = 10;
 
 /**
  * The collective-results panel publishes nothing below this many runs, and the
- * accuracy row is gated on the same number: the figure links down to that panel,
- * so it must never appear when the panel has decided not to exist.
+ * hero strip is gated on the same number: the strip is a pointer at that panel,
+ * so it must never print a figure the panel has decided not to exist.
  */
 export const MIN_QUIZZES = 10;
 
@@ -57,19 +56,19 @@ export const BREAKDOWN_RUNS = 50;
 export const MIN_JUDGED = 10;
 
 /**
- * The accuracy row links with a hash, so the browser scrolls to the panel on
- * its own. This event lets the same click also reopen a panel the reader has
+ * The hero strip links with a hash, so the browser scrolls to the panel on its
+ * own. This event lets the same click also reopen a panel the reader has
  * collapsed: once the hash matches, `hashchange` no longer fires.
  */
 export const OPEN_COLLECTIVE_RESULTS = "theocompass:collective-results";
 
 /**
- * Ask the panel to open, from any link that points at its hash.
+ * Ask the panel to open, from the link that points at its hash.
  *
  * The hash does the scrolling on its own; the event is only needed for a click on
- * a hash that already matches, because then `hashchange` never fires. Every entry
- * point dispatches through here -- the accuracy row and the hero strip -- so they
- * cannot drift into one of them forgetting it.
+ * a hash that already matches, because then `hashchange` never fires. The hero
+ * strip dispatches through here, which is why a reader who collapsed the panel
+ * and then clicked the figures above still gets it opened rather than scrolled to.
  */
 export function openCollectiveResults(): void {
   window.dispatchEvent(new Event(OPEN_COLLECTIVE_RESULTS));
@@ -103,7 +102,7 @@ export function loadQuizStats(): Promise<QuizStats> {
   return inFlight;
 }
 
-/** The figures the accuracy row needs, or null when there are too few answers. */
+/** The figures the panel's #1 sentence needs, or null when there are too few answers. */
 export type TopOneMatch = {
   /** Of the readers who compared, the share who said the #1 match *is* where they are. */
   percent: number;
@@ -138,9 +137,9 @@ export type TopOneMatch = {
  *               only kept out of this percentage.
  *
  * Returns null rather than a number when the sample is too small to publish, so
- * both surfaces hide the figure instead of showing a placeholder that implies
- * one. On a database where the stance has only just shipped that is every
- * surface, which is the same rule the rank curve follows.
+ * the panel prints the count in so far instead of a share of three that implies
+ * a sample it does not have. On a database where the stance has only just shipped
+ * that is every payload, which is the same rule the rank curve follows.
  */
 export function topOneMatch(feedback: QuizStats["feedback"]): TopOneMatch | null {
   if (!feedback?.stanceCounts) return null;
