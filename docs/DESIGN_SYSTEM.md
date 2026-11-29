@@ -138,6 +138,15 @@ on a wide screen) cannot be a `.card`: the override sits at the same specificity
 and loses by source order, silently. Those two keep their class lists, and say
 so at the call site.
 
+**A well is the plate inside a plate.** `.well` is the paper ground and the
+`rule` hairline — a chart's plot, a figure inside a stat panel, the question at
+the top of the quiz. Thirteen plates wrote that out by hand. It reads as
+recessed only because its parent is a `.card`; on a paper ground it is a plain
+box, which is what the quiz wants, so the recipe asks nothing of its parent.
+The compass plot's on-screen branch keeps its own class list: it shares an edge
+with the detail card beneath it and rounds only its top, and a well would round
+the bottom too.
+
 **A field is a hairline, not a plate.** `.field` gives an input, select, textarea
 or picker box its `rule-strong` edge, its corner and its focus ring. The ground
 stays with the surface it sits on — a raised field on a raised card has no edge
@@ -154,14 +163,6 @@ corner at all. The check matters more than the token: deleting a radius
 token does not delete the class that asks for it, and a `rounded-pill` whose token
 is gone renders a square corner with no error at all. That is how five radii
 survived one refactor.
-
-**A well is the plate inside a plate.** `.well` is the paper ground and the
-`rule` hairline: a chart's plot, a figure inside a stat panel, the question at
-the top of the quiz. It reads as recessed only because its parent is a `.card`;
-on a paper ground it is a plain box, which is what the quiz wants, so the recipe
-asks nothing of its parent. The compass plot's on-screen branch keeps its own
-class list: it shares an edge with the detail card beneath it and rounds only
-its top, and a well would round the bottom too.
 
 ## Controls
 
@@ -295,6 +296,13 @@ that earned it. Today it holds one surface's type names — see below.
 pinned in `design-token-baseline.json`, so the migration can happen in its own
 pass without this one regressing behind it. Everything else in `app/` is on the
 six steps, one radius, one serif, one sans and one weight ladder.
+
+Three class lists are still written by hand, each for a reason the section above
+gives: the roadmap milestone and the match row, which override the ground or the
+edge `.card` sets, and the two segmented shells in the compass and the results
+dashboard — a `rule-strong` box that holds buttons rather than one field, so
+`.field` is the wrong name for it. Pills and badges keep theirs too: they share
+only a corner and a hairline with a field, and have no focus state to share.
 
 The quiz and the results used to be the other half of this section. This pass
 took them the last mile, and it is worth naming what was wrong, because the
