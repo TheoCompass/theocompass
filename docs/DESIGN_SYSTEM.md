@@ -41,13 +41,15 @@ asks for.
 - **Controls are `control`, not `body`.** A button, a nav link and a chip sit at
   13px; body copy at 14.2. A control at body size makes every action on a page
   the same loudness as the sentence next to it.
-- **Two families, and no aliases.** `font-display` (Fraunces) is for headings and
-  page heroes only, always at 600, and never below `heading` — the subset that
-  ships has no italic axis, so `italic` on either family was the browser
-  synthesising an oblique. `font-sans` (Archivo) is text, labels **and numerals**:
-  `.num` gives scores and ranks their tabular figures, so a "mono" family was a
-  third name for the second face. `font-serif` and `font-mono` are retired;
-  `check:tokens` fails if either returns.
+- **Two families, and no aliases.** `font-display` (Source Serif 4) is for headings
+  and page heroes only, always at 600, never below `heading`, and never italic —
+  the face has a real italic and we do not load it, so emphasis is weight and
+  ink, not a slant. Both families are requested with their optical-size axis
+  (`opsz`), so a 54px hero and an 11px label are two drawings rather than one
+  scaled up. `font-sans` (Inter) is text, labels **and numerals**: `.num` gives
+  scores and ranks their tabular figures, so a "mono" family was a third name for
+  the second face. `font-serif` and `font-mono` are retired; `check:tokens` fails
+  if either returns.
 - **One weight ladder: 400, 500, 600.** 700 (`font-bold`) is retired — the
   difference between 600 and 700 at 11px is one pixel of stem, and using both
   meant two elements at the same level could disagree about emphasis.

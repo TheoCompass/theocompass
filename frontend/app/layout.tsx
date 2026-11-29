@@ -1,22 +1,36 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo, Fraunces } from "next/font/google";
+import { Inter, Source_Serif_4 } from "next/font/google";
 import "./globals.css";
 import ClientLayout from './ClientLayout';
 import { FINGERPRINT_AXIS_COUNT } from './christian-denominations/_constants';
 import { SITE_TITLE, siteDescription } from '../lib/site';
 
-// UI / body copy — a neutral grotesque (deliberately not Inter).
-const archivo = Archivo({
+// UI / body copy — Inter, asked for its optical-size axis too. At 11px the caps
+// line gets the display cut and at 28px a name gets the text cut, so one family
+// covers both rungs without either being a scaled copy of the other.
+//
+// This replaces Archivo, which an earlier version of this file chose
+// "deliberately, not Inter". That was a taste call, not a constraint; the two
+// families are now Inter and one serif, and nothing else changed.
+const inter = Inter({
   subsets: ["latin"],
-  variable: "--font-archivo",
+  axes: ["opsz"],
+  variable: "--font-inter",
   display: "swap",
 });
 
-// Display / editorial headings — Fraunces is a variable serif with an optical
-// size axis, which keeps large headings from looking like scaled-up body text.
-const fraunces = Fraunces({
+// Display / editorial headings — Source Serif 4, optical sizes 8 to 60.
+//
+// `weight` is omitted on purpose. A `weight` list pins static instances, and a
+// static instance has no `opsz`; omitting it is what loads the variable font
+// carrying both axes. The face this replaces was chosen *for* an optical-size
+// axis and then declared without one, so the hero h1 at 54px and the 11px
+// labels shipped as the identical cut — the stated reason for the choice was
+// never in effect. Requesting the axis is the whole point of this swap.
+const serifDisplay = Source_Serif_4({
   subsets: ["latin"],
-  variable: "--font-fraunces",
+  axes: ["opsz"],
+  variable: "--font-serif-display",
   display: "swap",
 });
 
@@ -37,7 +51,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${archivo.variable} ${fraunces.variable}`}>
+    <html lang="en" className={`${inter.variable} ${serifDisplay.variable}`}>
       <head>
         {/* GA4 - Safe in Server Component */}
         <script async src="https://www.googletagmanager.com/gtag/js?id=G-4S4RJ1Y66Z" />

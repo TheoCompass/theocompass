@@ -8,7 +8,7 @@ import { Container } from "./_Container";
  * The site footer, in one place.
  *
  * The landing page and the results page each grew their own. Same verse, same
- * links, different type: Fraunces at `text-heading` on `/`, sans at `text-body`
+ * links, different type: the serif at `text-heading` on `/`, sans at `text-body`
  * under a result; a raised band on one and a flat `bg-paper` strip on the
  * other; and the project line disagreed with itself -- "informed decision" on
  * the landing page, "informed decisions" after the quiz. A reader who finished

@@ -183,14 +183,13 @@
   --text-2xs: 0.6875rem;         /* == meta                                     */
   --text-3xs: 0.625rem;          /* == micro                                    */
 
-  /* Two families and no aliases. Fraunces is the display face: headings and the
-     two page heroes, never below `heading`, never italic (the loaded subset has
-     no italic axis, so `italic` was a synthesised oblique). Archivo is
+  /* Two families and no aliases. The display serif (Source Serif 4) is headings
+     and the two page heroes, never below `heading`, never italic. Inter is
      everything else, numerals included - `.num` gives them tabular figures, so a
      "mono" family was a third name for the second face. `font-serif` and
      `font-mono` are retired; `check:tokens` fails if either comes back. */
-  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-serif-display), ui-serif, Georgia, serif;
 
   /* ─── Shape & layout rhythm ──────────────────────────────────────────────
      One radius, and no second. Every box is `rounded-card` (6px): plates,
@@ -278,7 +277,7 @@
   /* Small-caps metadata line — the signature detail of this design language.
      Wide tracking so labels read as instrument markings, not grey captions.
      One size only: 11px, sans, caps, ink-muted (5.2:1). The quiz uses two
-     families — Fraunces for the question, Archivo for everything else.
+     families — the serif for the question, Inter for everything else.
 
      The only uppercase recipe in the app: `text-transform` and tracking belong
      here, so a caller writes `.meta` and never `uppercase tracking-[0.14em]`.
