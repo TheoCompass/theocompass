@@ -7,14 +7,16 @@ import { ArrowLeft, Lock, Map } from "lucide-react";
 /**
  * Chrome for the moderator pages.
  *
- * Same shape as `_RoadmapHeader` -- paper band, wordmark, one way back -- with
- * one addition: a link between the two moderator surfaces. This page is not
+ * Same shape as the site header -- band, wordmark, one way back -- but static:
+ * the moderator queue is short, so nothing here has to stay pinned while it
+ * scrolls, and a static band has nothing sliding under it to blur. With one
+ * addition: a link between the two moderator surfaces. This page is not
  * linked from anywhere a reader can see, so the way *out* of it has to be
  * obvious, and the way to the other half of the job has to be too.
  */
 export function ModHeader({ unlocked, onLock }: { unlocked: boolean; onLock?: () => void }) {
   return (
-    <header className="border-b border-rule bg-paper/95 backdrop-blur-md">
+    <header className="border-b border-rule bg-paper">
       <div className="mx-auto flex w-full max-w-[64rem] items-center gap-3 px-5 py-2.5 md:px-8 md:py-3">
         <Link href="/" className="flex items-center gap-2.5">
           <Image

@@ -341,7 +341,7 @@ export function ResultsDashboard({
   return (
     <Shell width="reading" className="pb-24">
       {/* ── Sticky: where you are + how to move ───────────────────────── */}
-      <div className="chrome-band sticky top-14 z-20 -mx-5 px-5 backdrop-blur md:-mx-8 md:px-8 lg:-mx-10 lg:px-10">
+      <div className="chrome-band sticky top-14 z-20 -mx-5 px-5 md:-mx-8 md:px-8 lg:-mx-10 lg:px-10">
         <div className="flex items-center justify-between gap-4 py-3">
           <div className="min-w-0 flex-1">
             <div className="meta">Your closest match</div>

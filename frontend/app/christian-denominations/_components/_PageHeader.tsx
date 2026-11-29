@@ -29,7 +29,7 @@ export function PageHeader({
   onRestartClick,
 }: PageHeaderProps) {
   return (
-    <header className="chrome-band sticky top-0 z-30 h-14 backdrop-blur">
+    <header className="chrome-band sticky top-0 z-30 h-14">
       <div className="mx-auto flex h-full w-full max-w-[84rem] items-center gap-2 px-5 md:px-8 lg:px-10">
         <button
           type="button"

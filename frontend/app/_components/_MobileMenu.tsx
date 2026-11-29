@@ -63,8 +63,9 @@ export function MobileMenu({ current }: { current?: string }) {
         <>
           {/* The drawer used to float over a page that kept scrolling behind it,
               with nothing saying where it ended. A scrim closes it and marks the
-              boundary; `top-full` starts it under the header, which is why it can
-              live inside a `backdrop-blur` parent at all. */}
+              boundary; `top-full` starts it under the header, which is why it
+              stays anchored here even though a `backdrop-filter` parent would
+              otherwise scope any `fixed` descendant to the header's box. */}
           <div
             aria-hidden="true"
             onClick={close}

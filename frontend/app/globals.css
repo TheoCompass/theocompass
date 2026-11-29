@@ -337,7 +337,15 @@
   }
 
   /* The tinted strip behind sticky headers and tab rows — the one place a
-     gradient is allowed, because it reads as a lit surface, not as decoration. */
+     gradient is allowed, because it reads as a lit surface, not as decoration.
+     All three stops are opaque, so it never takes `backdrop-blur`: blurring an
+     opaque surface blurs nothing, while still paying for a compositing layer and
+     a new containing block for anything `fixed` inside it.
+
+     The only real glass on the site is the changelog's sticky month label —
+     `bg-paper/95 backdrop-blur-md`, with commits visibly sliding under it. That
+     pair of utilities is the recipe: copy it onto a band that needs to see
+     through, and never onto this one. */
   .chrome-band {
     background-image: linear-gradient(
       to bottom,
@@ -347,6 +355,24 @@
     );
     border-bottom: 1px solid var(--color-cerulean-300);
   }
+
+
+  /* ─── Stacking order ──────────────────────────────────────────────────────
+     Six rungs, and each means the same thing on every page. A new element that
+     stacks picks the rung whose sentence it matches — the numbers are not a
+     per-component budget, and nothing goes above 50.
+
+        0   a wash painted inside its own relative parent (hero, chart grid)
+       10   local stacking only: a native radio over its label, the drawer
+            inside the header that owns it, a page's own sticky filter bar
+       20   the results page's section row, under the site header it scrolls beneath
+       30   a sticky header (`_PageHeader`, `_SiteHeader`), and the quiz's
+            progress-saved pill: transient, but it has to clear content
+       40   the client bar pinned to the viewport bottom (toasts, consent)
+       50   anything modal: `_Dialog`, and the skip link that must precede it
+
+     `z-60` was retired with the landing page's sticky call to action; the note
+     in `ClientLayout` explains why the bar came down to 40. */
 
 
   /* Skip link: visible only while focused */
