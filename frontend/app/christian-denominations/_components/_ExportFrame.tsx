@@ -52,7 +52,7 @@ const ExportFrame = forwardRef<HTMLDivElement, ExportFrameProps>(function Export
               className="h-8 w-8 shrink-0 object-contain"
             />
             <div>
-              <p className="font-display text-heading leading-none text-ink">TheoCompass</p>
+              <p className="font-display text-heading font-semibold leading-none text-ink">TheoCompass</p>
               <p className="meta mt-1">{artefact}</p>
             </div>
           </div>

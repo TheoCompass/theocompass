@@ -10,6 +10,7 @@ import {
   getGapStyle,
 } from "../../_helpers";
 import { AXIS_LABELS, FINGERPRINT_AXIS_COUNT, FINGERPRINT_CATEGORIES } from "../../_constants";
+import { Heading } from "../../../_components/_Heading";
 
 /** A single bipolar axis, drawn as a bar that diverges from the centre. */
 function AxisRow({
@@ -342,7 +343,7 @@ export function FingerprintPanel({
   return (
     <div className="animate-fade-in">
       <div className="border-b border-rule pb-2">
-        <h2 className="font-display text-heading text-ink">Theological fingerprint</h2>
+        <Heading level={2} className="text-ink">Theological fingerprint</Heading>
         <p className="mt-0.5 text-body text-ink-soft">
           Your position on {FINGERPRINT_AXIS_COUNT} axes, grouped by area.
         </p>

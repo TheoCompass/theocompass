@@ -17,6 +17,7 @@ import {
 } from '../../lib/d1-limit';
 import { APP_STAGE } from '../../lib/site';
 import type { Question, UserResponse } from './_types';
+import { Heading } from '../_components/_Heading';
 import {
   AXIS_LABELS,
   CERTAINTY_LABELS,
@@ -1371,9 +1372,9 @@ export default function QuizController() {
         {modals}
         <main id="main-content" className="flex-grow flex flex-col items-center justify-center p-6 max-w-4xl mx-auto animate-fade-in-up">
           <span className="meta">TheoCompass · {APP_STAGE}</span>
-          <h1 className="mt-2 mb-3 text-center font-display text-heading text-ink">
+          <Heading level={1} size="heading" className="mt-2 mb-3 text-center text-ink">
             How deep do you want to go?
-          </h1>
+          </Heading>
           <p className="mb-8 max-w-xl text-center text-body leading-relaxed text-ink-soft">
             30 to 120 questions on the doctrines that separate traditions. Progress
             is saved automatically.
@@ -1640,12 +1641,12 @@ export default function QuizController() {
           className="mx-auto flex w-full max-w-[56rem] flex-grow flex-col px-4 py-6 md:px-8 md:py-10 animate-fade-in"
         >
           <div className="rounded-card border border-rule bg-paper-raised px-4 py-6 sm:px-8 sm:py-8">
-            <h1 className="font-display text-heading text-ink">
+            <Heading level={1} size="heading" className="text-ink">
               How to take the quiz
-            </h1>
+            </Heading>
             <p className="mt-3 max-w-[60ch] text-body leading-relaxed text-ink-soft">
-              TheoCompass measures not just <em>what</em> you believe, but{" "}
-              <em>how</em> you hold it.
+              TheoCompass measures not just <em className="not-italic font-semibold">what</em> you believe, but{" "}
+              <em className="not-italic font-semibold">how</em> you hold it.
             </p>
             
             {/* Progress, not navigation: the walkthrough is short enough to

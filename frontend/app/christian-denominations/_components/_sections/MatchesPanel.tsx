@@ -2,6 +2,7 @@
 
 import { ArrowRight, ChevronDown } from "lucide-react";
 import { Button } from "../../../_components/_Button";
+import { Heading } from "../../../_components/_Heading";
 import { getAlignmentSummary, getTierStyle } from "../../_helpers";
 import { MetaRow } from "../_MetaRow";
 import { MatchMeter } from "../_MatchMeter";
@@ -40,7 +41,7 @@ export function MatchesPanel({
   if (!selection) {
     return (
       <div className="card p-5 sm:p-6">
-        <p className="font-display text-heading text-ink">Nothing to show</p>
+        <Heading level={2} className="text-ink">Nothing to show</Heading>
         <p className="mt-1.5 text-body text-ink-soft">
           No {listLabel} matched the current filter. Turn off the active-only
           filter to include historical movements.
@@ -56,7 +57,7 @@ export function MatchesPanel({
 
   return (
     <article
-      className="animate-fade-in overflow-hidden rounded-card border-l-[3px] bg-paper-raised"
+      className="animate-fade-in overflow-hidden rounded-card border border-rule border-l-[3px] bg-paper-raised"
       style={{ borderLeftColor: tier.hex }}
     >
       {/* The outcome, and nothing else: name, score, band. Closest match used to
@@ -65,17 +66,14 @@ export function MatchesPanel({
           gap to #2 is often noise. Details live one tap down. */}
       <div className="px-4 py-4 sm:px-8 sm:py-6">
         <div className="flex items-start gap-2.5 sm:gap-4">
-          <span
-            className="num mt-1 shrink-0 rounded-card px-1.5 py-1 text-micro font-semibold leading-none text-white"
-            style={{ backgroundColor: tier.hex }}
-          >
+          <span className="num mt-1 shrink-0 rounded-card bg-ink px-1.5 py-1 text-micro font-semibold leading-none text-paper">
             #{String(rank).padStart(2, "0")}
           </span>
 
           <div className="min-w-0 flex-1">
-            <h2 className="font-display text-heading leading-tight text-ink">
+            <Heading level={2} className="leading-tight text-ink">
               {selection.name}
-            </h2>
+            </Heading>
 
             <div className="meta mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1">
               <span className={`inline-flex items-center gap-1.5 ${tier.textColor}`}>

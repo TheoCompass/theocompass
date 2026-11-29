@@ -3,6 +3,7 @@
 import { useId, useRef, type ReactNode } from "react";
 import { X } from "lucide-react";
 import { buttonClasses, IconButton } from "./_Button";
+import { Heading } from "./_Heading";
 import { useModalA11y } from "./_useModalA11y";
 
 export { isAnyDialogOpen } from "./_useModalA11y";
@@ -84,9 +85,9 @@ export function Dialog({
           <div className="flex items-start justify-between gap-4 border-b border-rule px-4 py-4 sm:px-6">
             <div className="min-w-0">
               <p className="meta">{eyebrow}</p>
-              <h2 id={titleId} className="mt-2 font-display text-heading text-ink">
+              <Heading level={2} id={titleId} className="mt-2 text-ink">
                 {title}
-              </h2>
+              </Heading>
             </div>
             <IconButton
               label="Close"

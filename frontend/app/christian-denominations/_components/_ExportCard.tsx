@@ -11,6 +11,7 @@ import {
 } from "../_helpers";
 import type { CoordsMap } from "../_helpers";
 import ExportFrame from "./_ExportFrame";
+import { Heading } from "../../_components/_Heading";
 
 interface ExportCardProps {
   results: any[];
@@ -115,7 +116,7 @@ const ExportCard = forwardRef<HTMLDivElement, ExportCardProps>(function ExportCa
         <p className="meta">
           {displayFamilies ? "Closest theological family" : "Closest theological alignment"}
         </p>
-        <h1 className="mt-2 font-display text-heading leading-tight text-ink">{topName}</h1>
+        <Heading level={1} size="heading" className="mt-2 leading-tight text-ink">{topName}</Heading>
 
         <div className="mt-4 inline-flex items-baseline gap-2 rounded-card border border-rule px-4 py-1.5">
           <span className="num text-heading leading-none text-ink">{topScore}%</span>

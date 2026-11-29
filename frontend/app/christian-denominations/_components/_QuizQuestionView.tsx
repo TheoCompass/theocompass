@@ -14,6 +14,7 @@ import {
   TOLERANCE_DESCRIPTIONS,
 } from "../_constants";
 import { Button, IconButton } from "../../_components/_Button";
+import { Heading } from "../../_components/_Heading";
 import { ChoiceCard } from "./_ChoiceCard";
 import { SILENCE_COPY, SilenceCard } from "./_SilenceCard";
 import { QuizHelpButton } from "./_QuizHelp";
@@ -521,12 +522,9 @@ export function QuizQuestionView({
         <div className="mt-8 lg:grid lg:grid-cols-[minmax(0,1fr)_19rem] lg:items-start lg:gap-8">
           {/* ── Question + answers ─────────────────────────────────── */}
           <div className="min-w-0">
-            <h1
-              id={questionHeadingId}
-              className="font-display text-heading text-ink"
-            >
+            <Heading level={1} size="heading" id={questionHeadingId} className="text-ink">
               {currentQuestion.question}
-            </h1>
+            </Heading>
 
             {answersSection}
             {relevanceSection}

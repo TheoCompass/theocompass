@@ -3,6 +3,7 @@ import { useState, useEffect, useMemo } from 'react';
 import { ScatterChart, Scatter, XAxis, YAxis, ZAxis, CartesianGrid, ResponsiveContainer, ReferenceArea, ReferenceLine } from 'recharts';
 import { FAMILY_COLORS, FAMILY_GROUPS, GROUP_COLORS, FAMILY_TO_GROUP, USER_MARKER_COLOR, USER_MARKER_RING } from '../../lib/taxonomy';
 import { INK } from '../../lib/palette';
+import { Heading } from '../_components/_Heading';
 
 const AXIS_OPTIONS = [
     { key: 'theol_cons_lib_avg', label: 'Theology: Progressive ↔ Orthodox', minLabel: 'Progressive', maxLabel: 'Orthodox' },
@@ -450,7 +451,7 @@ export default function CompassChart({ userCoords, userTolerance, userCertainty 
             <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-4 border-b border-rule pb-6">
                 <div>
                     <div className="flex items-center gap-4 mb-2">
-                        <h3 className="font-display text-heading text-ink">Theological compass</h3>
+                        <Heading level={3} size="heading" className="text-ink">Theological compass</Heading>
                         {!isExport && (
                             <div className="flex overflow-hidden rounded-card border border-rule-strong">
                                 <button 

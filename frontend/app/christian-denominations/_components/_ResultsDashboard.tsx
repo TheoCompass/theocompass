@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import { Download } from "lucide-react";
 import { Button } from "../../_components/_Button";
+import { Heading } from "../../_components/_Heading";
 import { Shell } from "./_Shell";
 import { SegmentedTabs } from "./_SegmentedTabs";
 import { MatchesPanel } from "./_sections/MatchesPanel";
@@ -322,7 +323,7 @@ export function ResultsDashboard({
           role="alert"
           className="mx-auto mt-16 max-w-xl rounded-card border border-punch-500/40 bg-punch-50 p-6"
         >
-          <h1 className="font-display text-heading leading-snug text-ink">{calcError.heading}</h1>
+          <Heading level={1} size="heading" className="leading-snug text-ink">{calcError.heading}</Heading>
           <p className="mt-2 text-body leading-relaxed text-ink-soft">{calcError.message}</p>
           {/* Two ways out: retry in place (the answers are still in state), or
               step back into the quiz to change them. Neither can lose work. */}

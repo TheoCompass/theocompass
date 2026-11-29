@@ -9,6 +9,7 @@ import {
   Tags,
 } from "lucide-react";
 import { Button, ButtonLink } from "../../../_components/_Button";
+import { Heading } from "../../../_components/_Heading";
 
 /**
  * Share — three visual artefacts, each with its own download.
@@ -91,7 +92,7 @@ export function SharePanel({
   return (
     <div className="animate-fade-in">
       <div className="border-b border-rule pb-2">
-        <h2 className="font-display text-heading text-ink">Keep and share your results</h2>
+        <Heading level={2} className="text-ink">Keep and share your results</Heading>
         <p className="mt-0.5 text-body text-ink-soft">
           Three separate images. Pick the one you need — nothing is uploaded.
         </p>

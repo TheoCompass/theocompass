@@ -1,6 +1,7 @@
 "use client";
 
 import { Compass, Microscope, MoveRight, Zap } from "lucide-react";
+import { Heading } from "../../_components/_Heading";
 
 interface ModeSelectCardsProps {
   savedMode: string | null;
@@ -104,13 +105,12 @@ export function ModeSelectCards({ savedMode, onSelectQuick }: ModeSelectCardsPro
 
             <div className="min-w-0 flex-1 md:mt-4 md:flex md:flex-col">
               <div className="flex items-baseline justify-between gap-2">
-                <h2
-                  className={`font-display text-heading ${
-                    isPrimary ? "text-ink" : "text-ink-soft"
-                  }`}
+                <Heading
+                  level={2}
+                  className={isPrimary ? "text-ink" : "text-ink-soft"}
                 >
                   {mode.name}
-                </h2>
+                </Heading>
                 <span className="meta num md:hidden">{mode.questions}</span>
               </div>
 

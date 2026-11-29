@@ -1,6 +1,7 @@
 "use client";
 
 import CompassChart from "../../CompassChart";
+import { Heading } from "../../../_components/_Heading";
 
 export function CompassPanel({
   userCoords,
@@ -28,7 +29,7 @@ export function CompassPanel({
   return (
     <div className="animate-fade-in">
       <div className="border-b border-rule pb-2">
-        <h2 className="font-display text-heading text-ink">Theological compass</h2>
+        <Heading level={2} className="text-ink">Theological compass</Heading>
         <p className="mt-0.5 text-body text-ink-soft">
           Traditions projected onto two axes of your choosing. Hover or tap a
           family to see its theological range.

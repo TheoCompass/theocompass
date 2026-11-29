@@ -51,7 +51,7 @@ export function RunnerUpList({
         <span className="meta num">{total} ranked</span>
       </div>
 
-      <ul className="mt-3 overflow-hidden rounded-card border-y border-rule">
+      <ul className="mt-3 overflow-hidden rounded-card border border-rule">
         {items.map((item, index) => {
           const tier = getTierStyle(item.score);
           const isOpen = expandedKey === item.key;
