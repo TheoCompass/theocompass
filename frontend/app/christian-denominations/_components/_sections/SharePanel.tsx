@@ -5,10 +5,11 @@ import {
   Download,
   ExternalLink,
   Image as ImageIcon,
+  Loader2,
   RefreshCw,
   Tags,
 } from "lucide-react";
-import { Button, ButtonLink } from "../../../_components/_Button";
+import { Button, ButtonLink, IconButton } from "../../../_components/_Button";
 
 /**
  * Share — three visual artefacts, each with its own download.
@@ -16,6 +17,14 @@ import { Button, ButtonLink } from "../../../_components/_Button";
  * The previous version was three identical text rows, so every button looked
  * like it produced the same file. Each card now previews what you get, says who
  * it is for, and downloads only that artefact.
+ *
+ * On a phone the download is a square at the row's edge rather than a labelled
+ * button under the description. The label version wrapped to a second line of
+ * the text column, indented past the thumbnail, so it read as a caption on the
+ * description instead of an action on the row — and three of them made the list
+ * tall enough that the second card fell below the fold. At `md` the card turns
+ * into a column and the full-width label comes back, because there the button
+ * is the card's whole footer and the label is what says which file is which.
  */
 export function SharePanel({
   isExporting,
@@ -112,11 +121,26 @@ export function SharePanel({
                   loading={artefact.busy}
                   onClick={artefact.onDownload}
                   aria-live="polite"
-                  className="mt-1.5 w-auto self-start md:mt-3 md:w-full"
+                  className="mt-1.5 hidden w-auto self-start md:mt-3 md:inline-flex md:w-full"
                 >
                   {artefact.busy ? "Generating" : "Download PNG"}
                 </Button>
               </div>
+
+              <IconButton
+                label={
+                  artefact.busy
+                    ? `Generating the ${artefact.title.toLowerCase()} image`
+                    : `Download the ${artefact.title.toLowerCase()} as a PNG`
+                }
+                icon={artefact.busy ? Loader2 : Download}
+                variant="secondary"
+                size="sm"
+                onClick={artefact.onDownload}
+                disabled={artefact.busy}
+                aria-busy={artefact.busy || undefined}
+                className={`shrink-0 md:hidden${artefact.busy ? " [&_svg]:animate-spin" : ""}`}
+              />
             </div>
           );
         })}
