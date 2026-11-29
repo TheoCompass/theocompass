@@ -2,7 +2,6 @@
 
 import { useState, useRef, useEffect, useMemo } from "react";
 import Image from "next/image";
-import Link from "next/link";
 import { ArrowRight, ChevronLeft } from "lucide-react";
 import html2canvas from "html2canvas-pro";
 import { DEFAULT_X_AXIS, DEFAULT_Y_AXIS } from "./CompassChart";
@@ -31,6 +30,7 @@ import {
 } from './_constants';
 import { filterDenomsByActive, filterFamiliesByActive, normalizeAxisKey } from './_helpers';
 import { Button } from '../_components/_Button';
+import { SiteFooter } from '../_components/_SiteFooter';
 import { PageHeader } from './_components/_PageHeader';
 import { isAnyDialogOpen } from '../_components/_Dialog';
 import { Modals } from './_components/_Modals';
@@ -1823,36 +1823,11 @@ export default function QuizController() {
           enabled={feedbackEnabled}
         />
 
-        {/* GLOBAL FOOTER */}
-        <footer className="mt-auto w-full border-t border-rule bg-paper py-8 px-6 text-center">
-          <div className="mx-auto flex max-w-3xl flex-col items-center">
-            <p className="mb-5 max-w-md text-body leading-relaxed text-ink-soft">
-              “He is before all things, and in him all things hold together.”
-              <span className="mt-1 block text-meta text-ink-muted">
-                Colossians 1:17
-              </span>
-            </p>
-            <div className="meta flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
-              {/* The site's own root, so it is written as a route rather than an
-                  off-site URL: an absolute `https://theocompass.com` opened a new
-                  tab and walked out of the result without asking, which is the
-                  one thing this row is supposed to prevent. Kept in the same tab
-                  so the leave dialog owns the exit. */}
-              <Link href="/" className="transition-colors hover:text-ink">TheoCompass.com</Link>
-              <a href="https://www.reddit.com/r/TheoCompass" target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-ink">r/TheoCompass</a>
-              {/* The only link in this row that answers "is this thing still
-                  being worked on?" while the reader is still in the quiz. */}
-              <Link href="/changelog" className="transition-colors hover:text-ink">Changelog</Link>
-              <a href="https://ko-fi.com/oroq" target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-accent">Support on Ko-fi</a>
-              <a href="mailto:theocompass.project@gmail.com" className="transition-colors hover:text-ink">Contact</a>
-            </div>
-            <div className="mt-6 space-y-1 border-t border-rule pt-4 text-meta text-ink-muted">
-              <p>Built for informed decisions, not persuasion.</p>
-              <p>© 2026 Oroq / TheoCompass Project</p>
-            </div>
-          </div>
-        </footer>
-
+        {/* GLOBAL FOOTER - the same component the landing page renders, so the
+            verse, the link row and the project line are one definition. The
+            links stay in-tab (`Link`, not an absolute URL) so the leave dialog
+            still owns the exit from a result. */}
+        <SiteFooter />
       </div>
     );
   }

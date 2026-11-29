@@ -78,7 +78,7 @@ const ExportFrame = forwardRef<HTMLDivElement, ExportFrameProps>(function Export
           &ldquo;He is before all things, and in him all things hold together.&rdquo; &ndash;
           Colossians 1:17
         </p>
-        <p className="mt-3 text-meta text-ink-muted">Built for informed decision, not persuasion.</p>
+        <p className="mt-3 text-meta text-ink-muted">Built for informed decisions, not persuasion.</p>
         {footnote && <p className="mt-1 text-meta text-ink-muted">{footnote}</p>}
         <div className="mx-auto my-3 h-px w-12 bg-rule-strong" />
         <p className="meta">

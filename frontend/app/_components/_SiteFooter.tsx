@@ -1,0 +1,96 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { Container } from "./_Container";
+
+/**
+ * The site footer, in one place.
+ *
+ * The landing page and the results page each grew their own. Same verse, same
+ * links, different type: Fraunces at `text-heading` on `/`, sans at `text-body`
+ * under a result; a raised band on one and a flat `bg-paper` strip on the
+ * other; and the project line disagreed with itself -- "informed decision" on
+ * the landing page, "informed decisions" after the quiz. A reader who finished
+ * the quiz met a footer that looked like a different site, which is exactly the
+ * thing this system exists to prevent. Both pages now render this component, so
+ * a change lands on both or on neither.
+ *
+ * Client, for the one link that should not point at the page you are on: the
+ * home link is dropped on `/`, and the current page in the row is marked
+ * `aria-current`. Same rule the header applies to its own nav.
+ */
+
+const LINK = "text-ink-soft transition-colors hover:text-ink";
+
+export function SiteFooter() {
+  const pathname = usePathname();
+
+  return (
+    <footer className="mt-auto w-full border-t border-rule bg-paper-raised py-10 md:py-12">
+      <Container width="article" className="flex flex-col items-center text-center">
+        <p className="max-w-[34ch] font-display text-heading leading-snug text-ink-soft md:max-w-none">
+          &ldquo;He is before all things, and in him all things hold together.&rdquo; &ndash;
+          Colossians 1:17
+        </p>
+
+        <nav className="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-body">
+          {pathname !== "/" && (
+            <Link href="/" className={LINK}>
+              Home
+            </Link>
+          )}
+          <Link
+            href="/roadmap"
+            className={LINK}
+            aria-current={pathname === "/roadmap" ? "page" : undefined}
+          >
+            Full roadmap
+          </Link>
+          <Link
+            href="/changelog"
+            className={LINK}
+            aria-current={pathname === "/changelog" ? "page" : undefined}
+          >
+            Changelog
+          </Link>
+          <a
+            href="https://www.reddit.com/r/TheoCompass"
+            target="_blank"
+            rel="noopener noreferrer"
+            className={LINK}
+          >
+            Community
+          </a>
+          <a
+            href="https://ko-fi.com/oroq"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-ink-soft transition-colors hover:text-punch-ink"
+          >
+            Support on Ko-fi
+          </a>
+          <a href="mailto:theocompass.project@gmail.com" className={LINK}>
+            Contact
+          </a>
+        </nav>
+
+        <p className="mt-6 max-w-md border-t border-rule pt-4 text-meta leading-relaxed text-ink-muted">
+          Each month is dozens of hours of research and code. If it has been useful,{" "}
+          <a
+            href="https://ko-fi.com/oroq"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline decoration-rule-strong underline-offset-2 hover:text-ink"
+          >
+            a coffee
+          </a>{" "}
+          keeps it moving.
+        </p>
+
+        <p className="mt-4 text-meta text-ink-muted">Built for informed decisions, not persuasion.</p>
+        <p className="mt-1 text-meta text-ink-muted">&copy; 2026 Oroq / TheoCompass Project</p>
+      </Container>
+    </footer>
+  );
+}

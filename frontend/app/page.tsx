@@ -21,6 +21,7 @@ import { Heading, SectionIntro } from "./_components/_Heading";
 import { Section } from "./_components/_Section";
 import { Container } from "./_components/_Container";
 import { SiteHeader } from "./_components/_SiteHeader";
+import { SiteFooter } from "./_components/_SiteFooter";
 import { ButtonLink } from "./_components/_Button";
 
 /**
@@ -441,61 +442,9 @@ export default function Home() {
       {/* 5. Roadmap - three milestones here, the eight phases on /roadmap */}
       <RoadmapMilestones />
 
-      {/* 6. Footer - the support link lives here instead of in its own section */}
-      <footer className="w-full bg-paper-raised py-10 md:py-12">
-        <Container width="article" className="flex flex-col items-center text-center">
-          <p className="max-w-[34ch] font-display text-heading leading-snug text-ink-soft md:max-w-none">
-            &ldquo;He is before all things, and in him all things hold together.&rdquo; &ndash; Colossians 1:17
-          </p>
-
-          <nav className="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-body">
-            <Link href="/roadmap" className="text-ink-soft transition-colors hover:text-ink">
-              Full roadmap
-            </Link>
-            <Link href="/changelog" className="text-ink-soft transition-colors hover:text-ink">
-              Changelog
-            </Link>
-            <a
-              href="https://www.reddit.com/r/TheoCompass"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-ink-soft transition-colors hover:text-ink"
-            >
-              Community
-            </a>
-            <a
-              href="https://ko-fi.com/oroq"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-ink-soft transition-colors hover:text-punch-ink"
-            >
-              Support on Ko-fi
-            </a>
-            <a
-              href="mailto:theocompass.project@gmail.com"
-              className="text-ink-soft transition-colors hover:text-ink"
-            >
-              Contact
-            </a>
-          </nav>
-
-          <p className="mt-6 max-w-md border-t border-rule pt-4 text-meta leading-relaxed text-ink-muted">
-            Each month is dozens of hours of research and code. If it has been useful,{" "}
-            <a
-              href="https://ko-fi.com/oroq"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="underline decoration-rule-strong underline-offset-2 hover:text-ink"
-            >
-              a coffee
-            </a>{" "}
-            keeps it moving.
-          </p>
-
-          <p className="mt-4 text-meta text-ink-muted">Built for informed decision, not persuasion.</p>
-          <p className="mt-1 text-meta text-ink-muted">&copy; 2026 Oroq / TheoCompass Project</p>
-        </Container>
-      </footer>
+      {/* 6. Footer - one component, shared with the results page, so the verse,
+          the link row and the project line cannot drift apart again. */}
+      <SiteFooter />
 
       {/*
         The sticky phone call to action used to live here: a navy bar at z-40 with
