@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ChevronDown } from "lucide-react";
-import { CERTAINTY_MARK, CERTAINTY_SLOTS, SURFACE } from "../lib/palette";
 import {
   APP_STAGE,
   APP_VERSION,
@@ -37,8 +35,16 @@ import { ButtonLink } from "./_components/_Button";
  * milestones are shared with `/roadmap`, and the hand-written phases that used
  * to live in this file disagreed with the real plan.
  *
- * It is a server component. The drawer is `_MobileMenu` and the feature list is
- * four native `<details>`, which were the only two reasons it needed state.
+ * It is a server component. The header's drawer (`_MobileMenu`) and the two
+ * stats strips are the only state on the page; everything else here is markup
+ * and links.
+ *
+ * A "What the beta adds" accordion used to sit between the live product card and
+ * the roadmap: four native `<details>`, each with a miniature of a screen the
+ * reader could reach in one click. It was a third telling of the same four
+ * claims (the hero makes them, the product card counts them, the changelog dates
+ * them), and it pushed the roadmap — the answer to "what am I getting into?" —
+ * below a demo of the app itself.
  */
 
 export const metadata: Metadata = {
@@ -52,167 +58,6 @@ export const metadata: Metadata = {
   },
 };
 
-
-/**
- * The four things the beta adds, each with a miniature of the real thing.
- *
- * This was four flat <li> rows: the plainest block on the page, describing the
- * most visual part of the product. The previews below are drawn from the same
- * palette and the same marks the app itself uses — family hues, the axis rail
- * with its gap band, the essentiality ramp — so the section shows the product
- * instead of listing it. No images, no data, nothing extra to download.
- */
-const FEATURES = [
-  {
-    title: `${DENOMINATION_COUNT} denominations`,
-    body: "The full theological database, spanning every major branch of Christianity with sourced descriptions.",
-  },
-  {
-    title: "Results you can read",
-    body: "A compass you can tap, a 14-axis fingerprint with real contrast, and a label cloud that separates how sure you are from how essential the belief is.",
-  },
-  {
-    title: "Side-by-side comparison",
-    body: "Expand any tradition to see axis-by-axis agreement with your own profile: where you overlap, and where you diverge.",
-  },
-  {
-    title: "Shareable cards",
-    body: "Download your summary, labels or fingerprint as an image. No account, no email, nothing stored.",
-  },
-] as const;
-
-const PREVIEW_HUES = ["#b56576", "#8e7ab5", "#5b7fb5", "#4f9d9b", "#6b9a58", "#cf7a45", "#c8963e"];
-
-/** Hand-placed so the swarm has gaps instead of a grid (no layout randomness). */
-const PREVIEW_DOTS: Array<[number, number]> = [
-  [6, 22], [16, 54], [26, 16], [24, 78], [34, 40], [40, 8], [44, 64], [52, 26],
-  [56, 84], [60, 46], [66, 14], [70, 70], [78, 38], [82, 58], [86, 20], [92, 78],
-  [12, 38], [30, 62], [48, 12], [64, 92], [88, 46], [96, 30],
-];
-
-function BetaDatabasePreview() {
-  return (
-    <div className="relative h-24 w-full" aria-hidden="true">
-      {PREVIEW_DOTS.map(([x, y], i) => (
-        <span
-          key={`${x}-${y}`}
-          className="absolute h-1.5 w-1.5 rounded-full"
-          style={{ left: `${x}%`, top: `${y}%`, backgroundColor: PREVIEW_HUES[i % PREVIEW_HUES.length] }}
-        />
-      ))}
-    </div>
-  );
-}
-
-function BetaCompassPreview() {
-  return (
-    <div className="chart-grid relative h-24 w-full bg-paper" aria-hidden="true">
-      <span className="absolute left-1/2 top-0 h-full w-px bg-rule" />
-      <span className="absolute left-0 top-1/2 h-px w-full bg-rule" />
-      <span className="absolute h-1.5 w-1.5 rounded-full bg-[#b56576]" style={{ left: "24%", top: "28%" }} />
-      <span className="absolute h-1.5 w-1.5 rounded-full bg-[#6b9a58]" style={{ left: "70%", top: "22%" }} />
-      <span className="absolute h-1.5 w-1.5 rounded-full bg-[#c8963e]" style={{ left: "34%", top: "72%" }} />
-      <span className="absolute h-1.5 w-1.5 rounded-full bg-cerulean-600" style={{ left: "78%", top: "66%" }} />
-      {/* You: punch fill, navy ring, and the breathing halo from the real chart */}
-      <span
-        className="halo-breathe absolute h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full border border-punch-500"
-        style={{ left: "56%", top: "50%" }}
-      />
-      <span
-        className="absolute h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-cerulean-900 bg-punch-500"
-        style={{ left: "56%", top: "50%" }}
-      />
-    </div>
-  );
-}
-
-const PREVIEW_AXES = [
-  { label: "Theology", you: 34, them: 68 },
-  { label: "Practice", you: 58, them: 51 },
-];
-
-function BetaComparePreview() {
-  return (
-    <div className="w-full space-y-3" aria-hidden="true">
-      {PREVIEW_AXES.map((axis) => {
-        const gap = Math.abs(axis.them - axis.you);
-        return (
-          <div key={axis.label}>
-            <div className="mb-1 flex items-baseline justify-between">
-              <span className="meta">{axis.label}</span>
-              <span className="text-micro text-ink-muted">{gap} apart</span>
-            </div>
-            <div className="relative h-2 w-full bg-muted-soft">
-              <span
-                className="absolute top-0 h-full"
-                style={{
-                  left: `${Math.min(axis.you, axis.them)}%`,
-                  width: `${gap}%`,
-                  backgroundColor: "#7d5ba6",
-                  opacity: 0.3,
-                }}
-              />
-              <span
-                className="absolute top-1/2 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full border border-paper bg-cerulean-900"
-                style={{ left: `${axis.you}%` }}
-              />
-              <span
-                className="absolute top-1/2 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rotate-45 border border-cerulean-900 bg-paper-raised"
-                style={{ left: `${axis.them}%` }}
-              />
-            </div>
-          </div>
-        );
-      })}
-    </div>
-  );
-}
-
-const PREVIEW_CARDS = [
-  { text: "The Trinity", tier: "Core Dogma", filled: 3 },
-  { text: "Believer’s baptism", tier: "Secondary", filled: 2 },
-  { text: "Women’s ordination", tier: "Non-Essential", filled: 1 },
-];
-
-function BetaExportPreview() {
-  return (
-    <div className="w-full overflow-hidden rounded-card border border-rule bg-paper-raised" aria-hidden="true">
-      <div className="flex items-center justify-between bg-cerulean-900 px-2 py-1.5">
-        <span className="text-micro text-paper">TheoCompass</span>
-        <span className="h-1 w-1 rounded-full bg-punch-500" />
-      </div>
-      <div className="space-y-1 p-2">
-        {PREVIEW_CARDS.map((card) => (
-          <div
-            key={card.text}
-            className="flex flex-wrap items-center gap-x-1.5 gap-y-1 rounded-card border border-rule bg-paper-raised px-1.5 py-1"
-          >
-            <span className="text-micro leading-tight text-ink">{card.text}</span>
-            <span className="shrink-0 rounded-card bg-muted-soft px-1 py-0.5 text-micro font-semibold leading-none text-ink-soft">
-              {card.tier}
-            </span>
-            {/* Three ticks, matching CERTAINTY_SLOTS: three slots, four states.
-                The colours are imported, not literals: this preview was the last
-                place in the app that spelled the cerulean out by hand. */}
-            <span className="ml-auto flex items-end gap-[2px]">
-              {Array.from({ length: CERTAINTY_SLOTS }, (_, slot) => (
-                <span
-                  key={slot}
-                  className="h-1.5 w-[3px]"
-                  style={{
-                    backgroundColor: slot < card.filled ? CERTAINTY_MARK : SURFACE.ruleStrong,
-                  }}
-                />
-              ))}
-            </span>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-const BETA_PREVIEWS = [BetaDatabasePreview, BetaCompassPreview, BetaComparePreview, BetaExportPreview];
 
 export default function Home() {
   return (
@@ -298,7 +143,6 @@ export default function Home() {
         </Container>
       </main>
 
-
       {/* 3. The one live product - a single card, not a pitch deck */}
       <Section id="products">
         <div className="reveal-static rounded-card border border-rule bg-paper-raised p-5 md:p-8">
@@ -357,82 +201,10 @@ export default function Home() {
         <LiveStats />
       </Section>
 
-      {/* 4. What the beta adds - an accordion that shows the product, not tells */}
-      <Section tone="raised">
-        <div className="reveal-static">
-          <SectionIntro
-            title="What the beta adds"
-            lede={
-              <>
-                Four things changed in this build. Open one to see what it looks like.{" "}
-                <Link
-                  href="/changelog"
-                  className="font-semibold text-cerulean-900 underline decoration-cerulean-300 underline-offset-2 hover:decoration-cerulean-900"
-                >
-                  Or read the full changelog →
-                </Link>
-              </>
-            }
-          />
-
-          {/* Native disclosure, one panel at a time thanks to `name`, so the
-              section needs no state at all: the keyboard behaviour, the
-              "expanded" announcement and the exclusivity are the browser's, and
-              the page can stay a server component. */}
-          <div className="mt-6 divide-y divide-rule border-y border-rule">
-            {FEATURES.map((feature, index) => {
-              const Preview = BETA_PREVIEWS[index];
-              return (
-                <details
-                  key={feature.title}
-                  name="beta-features"
-                  open={index === 0}
-                  className="group"
-                >
-                  <summary className="flex w-full cursor-pointer list-none items-center gap-3 py-4 text-left [&::-webkit-details-marker]:hidden">
-                    <span className="num text-micro text-ink-muted">
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-                    <span className="flex-1 text-body font-semibold text-ink transition-colors group-hover:text-accent-deep">
-                      {feature.title}
-                    </span>
-                    <ChevronDown
-                      aria-hidden="true"
-                      strokeWidth={2}
-                      className="h-4 w-4 shrink-0 text-ink-muted transition-transform duration-300 group-open:rotate-180 motion-reduce:transition-none"
-                    />
-                  </summary>
-
-                  <div className="grid gap-4 pb-5 pl-7 sm:grid-cols-[1fr_14rem] sm:items-center">
-                    <p className="text-body leading-relaxed text-ink-soft">{feature.body}</p>
-                    <div className="w-full animate-boot rounded-card border border-rule bg-paper p-2">
-                      <Preview />
-                    </div>
-                  </div>
-                </details>
-              );
-            })}
-          </div>
-
-          <p className="mt-6 text-body leading-relaxed text-ink-soft">
-            Questions, corrections or calibration arguments are welcome in the{" "}
-            <a
-              href="https://www.reddit.com/r/TheoCompass"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-semibold text-cerulean-900 underline decoration-cerulean-300 underline-offset-2 hover:decoration-cerulean-900"
-            >
-              community
-            </a>
-            .
-          </p>
-        </div>
-      </Section>
-
-      {/* 5. Roadmap - three milestones here, the eight phases on /roadmap */}
+      {/* 4. Roadmap - three milestones here, the eight phases on /roadmap */}
       <RoadmapMilestones />
 
-      {/* 6. Footer - one component, shared with the results page, so the verse,
+      {/* 5. Footer - one component, shared with the results page, so the verse,
           the link row and the project line cannot drift apart again. */}
       <SiteFooter />
 

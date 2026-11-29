@@ -1264,8 +1264,6 @@ The page is evidence, so it is attached to claims and nowhere else:
   print. It used to carry a change count beside it (`42 changes in 30 days`, from
   `CHANGELOG_SUMMARY`); the row is a list of facts about the product, and that
   number was about the process;
-- the "What the beta adds" subtitle, which says four things changed and offers
-  the rest;
 - `/roadmap`, twice: the intro ("the same history in date order") and the
   closing note, which also explains the `Task:` trailer;
 - the quiz footer's meta row, the one internal link there;
