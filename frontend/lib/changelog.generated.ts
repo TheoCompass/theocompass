@@ -11,9 +11,113 @@
 import type { ChangelogEntry } from "./changelog";
 
 /** The newest commit's date: "the changelog is current up to here". */
-export const GENERATED_AT = "2026-11-29T20:55:27.000Z";
+export const GENERATED_AT = "2026-11-29T21:31:00.000Z";
 
 export const ENTRIES: ChangelogEntry[] = [
+  {
+    "sha": "234dd018ff5fae2a70959c72966b294c47606788",
+    "short": "234dd01",
+    "date": "2026-11-29T21:31:00.000Z",
+    "type": "docs",
+    "scope": "design",
+    "subject": "the recipes in the order the stylesheet runs them",
+    "lead": "Shape names the three class lists that replaced hand-written ones — `.card`, `.well`, `.field` — in the order `globals.css` defines them, so the document and the stylesheet are read the same way: the two grounds a plate can have, then the edge-only recipe for controls.",
+    "tasks": [],
+    "merge": false,
+    "housekeeping": false,
+    "url": "https://github.com/TheoCompass/theocompass/commit/234dd018ff5fae2a70959c72966b294c47606788"
+  },
+  {
+    "sha": "5846ea5943b7e36d28011d06752f01db2d11e1d7",
+    "short": "5846ea5",
+    "date": "2026-11-29T21:29:28.000Z",
+    "type": "refactor",
+    "scope": "shape",
+    "subject": "a well is the other ground, and it has a name now",
+    "lead": "Thirteen plates wrote out `rounded-card border border-rule bg-paper` by hand: the figures inside the live-stat panel, five panels of the quiz, the feedback card's chosen row, the compass plot. The paper ground is what makes them read as cut into the surface above - a rule nobody had written down, only copied, which is why the fourteen near-misses had drifted.",
+    "tasks": [],
+    "merge": false,
+    "housekeeping": false,
+    "url": "https://github.com/TheoCompass/theocompass/commit/5846ea5943b7e36d28011d06752f01db2d11e1d7"
+  },
+  {
+    "sha": "f7ab1781ae41b2296f63320b0ee6fb86af805665",
+    "short": "f7ab178",
+    "date": "2026-11-29T21:28:31.000Z",
+    "type": "refactor",
+    "scope": "shape",
+    "subject": "a field is a hairline and a ring, and now it is one class",
+    "lead": "Ten controls wrote out `rounded-card border border-rule-strong` by hand, and disagreed about the part that matters. Two selects, a textarea and three inputs had no focus state at all - tabbing through the roadmap's unlock dialog or the chart's axis pickers showed nothing. The feedback queue's input turned its border cerulean, the label cloud's search drew a soft accent ring, and the feedback card's textarea drew a cerulean outline. Four spellings of one state, on the surfaces where a keyboard user spends the most time.",
+    "tasks": [],
+    "merge": false,
+    "housekeeping": false,
+    "url": "https://github.com/TheoCompass/theocompass/commit/f7ab1781ae41b2296f63320b0ee6fb86af805665"
+  },
+  {
+    "sha": "87bdb2fa87b674c0bd48d280661fa671118cd7d7",
+    "short": "87bdb2f",
+    "date": "2026-11-29T21:27:40.000Z",
+    "type": "refactor",
+    "scope": "shape",
+    "subject": "a raised plate is called `card`",
+    "lead": "Nineteen surfaces wrote out `rounded-card border border-rule bg-paper-raised` by hand. The utility in globals.css had said the same three things since it was added; they now say `card`, and the recipe leads the class list, the way the four surfaces that already used it did.",
+    "tasks": [],
+    "merge": false,
+    "housekeeping": false,
+    "url": "https://github.com/TheoCompass/theocompass/commit/87bdb2fa87b674c0bd48d280661fa671118cd7d7"
+  },
+  {
+    "sha": "c385ad30ba7845e62d9004672cd804ce841079ba",
+    "short": "c385ad3",
+    "date": "2026-11-29T21:24:26.000Z",
+    "type": "docs",
+    "scope": "design",
+    "subject": "a state is a fill or a tint, and the ladder has six rungs",
+    "lead": "Three commits in a row settled questions this document was meant to have answered:",
+    "tasks": [],
+    "merge": false,
+    "housekeeping": false,
+    "url": "https://github.com/TheoCompass/theocompass/commit/c385ad30ba7845e62d9004672cd804ce841079ba"
+  },
+  {
+    "sha": "28ee23c8b16aabcc0165d9260163b90dfeb6cb68",
+    "short": "28ee23c",
+    "date": "2026-11-29T21:23:53.000Z",
+    "type": "fix",
+    "scope": "tokens",
+    "subject": "a segmented control fills with accent, not with navy",
+    "lead": "The label cloud's view toggle filled its selected segment with `bg-ink`, while the density dial beside it - the same control, in the same header - fills with `bg-accent`. Two toggles, two answers to \"what does selected look like\", and the navy one was the only control on the site borrowing a ground colour: navy is the plate the results card is printed on.",
+    "tasks": [],
+    "merge": false,
+    "housekeeping": false,
+    "url": "https://github.com/TheoCompass/theocompass/commit/28ee23c8b16aabcc0165d9260163b90dfeb6cb68"
+  },
+  {
+    "sha": "8fb10b52bdb143a484bbec86e7c20b6fea5af5fd",
+    "short": "8fb10b5",
+    "date": "2026-11-29T21:23:13.000Z",
+    "type": "refactor",
+    "scope": "chrome",
+    "subject": "the band is opaque, so the blur goes",
+    "lead": "`chrome-band` is a gradient whose three stops all resolve to opaque colours, yet three surfaces asked for `backdrop-blur` over it. Blurring an opaque surface blurs nothing: it only bought a compositing layer and, in `_PageHeader`, a containing block that would have scoped any `fixed` descendant to the header.",
+    "tasks": [],
+    "merge": false,
+    "housekeeping": false,
+    "url": "https://github.com/TheoCompass/theocompass/commit/8fb10b52bdb143a484bbec86e7c20b6fea5af5fd"
+  },
+  {
+    "sha": "c311a7cd3ac1d9fc1f6f91e6b3edbc744779f48a",
+    "short": "c311a7c",
+    "date": "2026-11-29T21:22:11.000Z",
+    "type": "fix",
+    "scope": "type",
+    "subject": "serif headings keep the leading the tokens gave them",
+    "lead": "Four headings overrode the retuned leading with `leading-tight` or `leading-snug`, so the type-scale commit never reached the names it was done for: the export card's top family, the runner-up heading in Matches, the calc-error alert, and the wordmark in the results header.",
+    "tasks": [],
+    "merge": false,
+    "housekeeping": false,
+    "url": "https://github.com/TheoCompass/theocompass/commit/c311a7cd3ac1d9fc1f6f91e6b3edbc744779f48a"
+  },
   {
     "sha": "fad2eeb7471df55b5761f598dd18368b9742c8f0",
     "short": "fad2eeb",
