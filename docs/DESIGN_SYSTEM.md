@@ -58,7 +58,10 @@ asks for.
   h2" and "this looks like a heading" cannot drift apart; an `h1` that is not the
   hero says `size="heading"` instead of inventing a class. An `h3`
   (`size="sub"`) is `control` at 600: it names the block above dense rows, and at
-  body size and 700 it read as a bold paragraph.
+  body size and 700 it read as a bold paragraph. An `h3` or `h4` that is really a
+  caption — `Runs recorded`, `Choosing` — says `size="label"` and gets `.meta`,
+  colour included, because the thing is metadata that happens to sit in the
+  outline.
 - **A section header is `SectionIntro`**: optional caps eyebrow, heading,
   optional `.meta` figure on the same baseline, optional lede. All three
   marketing pages open with it, and `/roadmap`'s milestone groups reuse it.

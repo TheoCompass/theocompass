@@ -12,6 +12,9 @@ import { cx } from "./_cx";
  *   display  the landing hero's h1. Once per site, never inside a panel.
  *   heading  every other h1, and every h2.
  *   sub      an h3: the 13px label that opens a block, at 600.
+ *   label    the 11px `.meta` caps line, when the thing it labels is a heading.
+ *            "Runs recorded" over a chart is in the outline, so it needs an
+ *            element; it is also metadata, so it needs `.meta`.
  *
  * An h3 is smaller than body text on purpose. It sits above dense rows and
  * lists - a milestone label, a phase card's title - where the job is to name the
@@ -23,25 +26,34 @@ import { cx } from "./_cx";
  * of inventing a class, so "this is an h2" and "this looks like a heading"
  * cannot drift apart.
  *
- * Colour is inherited, not set. Every surface already declares its ink
- * (`text-ink` on paper, `text-paper` on the navy hero), and a heading that
- * asserted `text-ink` would need an override on exactly the surface that does
- * not use it.
+ * Colour is inherited, not set — with one exception. Every surface already
+ * declares its ink (`text-ink` on paper, `text-paper` on the navy hero), and a
+ * heading that asserted `text-ink` would need an override on exactly the surface
+ * that does not use it. `size="label"` is the exception: `.meta` is a recipe,
+ * and its ink-muted is part of what makes it a label rather than a title. Those
+ * headings are captions that happen to be structural, so the colour travels with
+ * the size.
  */
 
-export type HeadingSize = "display" | "heading" | "sub";
-export type HeadingLevel = 1 | 2 | 3;
+export type HeadingSize = "display" | "heading" | "sub" | "label";
+export type HeadingLevel = 1 | 2 | 3 | 4;
 
 const SIZES: Record<HeadingSize, string> = {
   display: "font-display text-display font-semibold",
   heading: "font-display text-heading font-semibold",
   sub: "text-control font-semibold",
+  // The caps line, as a heading: "Runs recorded", "Choosing", "Sliders". These
+  // are 11px uppercase with letterspacing, so they must be `.meta` and cannot be
+  // spelled out without re-inventing it. `.meta` also carries the one colour any
+  // heading sets - see the note on colour above.
+  label: "meta",
 };
 
 const DEFAULT_SIZE: Record<HeadingLevel, HeadingSize> = {
   1: "display",
   2: "heading",
   3: "sub",
+  4: "sub",
 };
 
 export function Heading({
@@ -60,7 +72,7 @@ export function Heading({
   style?: CSSProperties;
   children: ReactNode;
 }) {
-  const Tag = `h${level}` as "h1" | "h2" | "h3";
+  const Tag = `h${level}` as "h1" | "h2" | "h3" | "h4";
   return (
     <Tag id={id} className={cx(SIZES[size ?? DEFAULT_SIZE[level]], className)} style={style}>
       {children}

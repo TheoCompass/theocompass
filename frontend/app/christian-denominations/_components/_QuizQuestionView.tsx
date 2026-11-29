@@ -522,7 +522,7 @@ export function QuizQuestionView({
         <div className="mt-8 lg:grid lg:grid-cols-[minmax(0,1fr)_19rem] lg:items-start lg:gap-8">
           {/* ── Question + answers ─────────────────────────────────── */}
           <div className="min-w-0">
-            <Heading level={1} size="heading" id={questionHeadingId} className="text-ink">
+            <Heading level={1} size="heading" id={questionHeadingId} className="text-pretty text-ink">
               {currentQuestion.question}
             </Heading>
 

@@ -267,7 +267,7 @@ function VolumeTile({
 
   return (
     <article className={`flex h-full flex-col rounded-card border border-rule bg-paper p-4 md:p-5 ${className ?? ""}`}>
-      <h4 className="meta">Runs recorded</h4>
+      <Heading level={3} size="label">Runs recorded</Heading>
       <p className="mt-2 flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
         <span className="num text-heading font-semibold leading-none text-ink">
           {formatCount(stats.totalQuizzes)}
@@ -350,7 +350,7 @@ function FamiliesTile({ stats }: { stats: QuizStats }) {
 
   return (
     <article className="flex h-full flex-col rounded-card border border-rule bg-paper p-4 md:p-5">
-      <h4 className="meta">Where results land</h4>
+      <Heading level={3} size="label">Where results land</Heading>
       <p className="mt-1 text-meta text-ink-muted">Share by tradition family</p>
 
       {rows.length === 0 ? (
@@ -484,7 +484,7 @@ function FeedbackTile({ stats, className }: { stats: QuizStats; className?: stri
 
   return (
     <article className={`flex h-full flex-col rounded-card border border-rule bg-paper p-4 md:p-5 ${className ?? ""}`}>
-      <h4 className="meta">What readers said</h4>
+      <Heading level={3} size="label">What readers said</Heading>
       <p className="mt-1 text-meta text-ink-muted">Quiz experience, 1 to 5</p>
 
       {/* The average in the left half, its histogram in the right. The band is
@@ -592,7 +592,7 @@ function ClosenessTile({ stats, histogram }: { stats: QuizStats; histogram: numb
 
   return (
     <article className="flex h-full flex-col rounded-card border border-rule bg-paper p-4 md:p-5">
-      <h4 className="meta">How close</h4>
+      <Heading level={3} size="label">How close</Heading>
 
       {headline === null ? (
         <p className="mt-4 text-meta text-ink-soft">Closest-match scores are updating.</p>
@@ -739,7 +739,7 @@ function PostureTile({ stats }: { stats: QuizStats }) {
 
   return (
     <article className="flex h-full flex-col rounded-card border border-rule bg-paper p-4 md:p-5">
-      <h4 className="meta">How people answered</h4>
+      <Heading level={3} size="label">How people answered</Heading>
       <p className="mt-1 text-meta text-ink-muted">Average posture across all answers</p>
 
       {hasAny ? (

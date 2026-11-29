@@ -4,6 +4,7 @@ import { useState, type ReactNode } from "react";
 import { CircleHelp } from "lucide-react";
 import { Button, IconButton } from "../../_components/_Button";
 import { Dialog } from "../../_components/_Dialog";
+import { Heading } from "../../_components/_Heading";
 
 /**
  * The quiz screen's reference card.
@@ -42,7 +43,7 @@ export function QuizHelpButton() {
       >
         <div className="space-y-4">
           <section>
-            <h3 className="meta">Choosing</h3>
+            <Heading level={3} size="label">Choosing</Heading>
             <p className="mt-2">
               Pick the closest answer.{" "}
               <span className="font-medium text-ink">Context</span> opens a
@@ -55,7 +56,7 @@ export function QuizHelpButton() {
           </section>
 
           <section>
-            <h3 className="meta">When it doesn&rsquo;t fit</h3>
+            <Heading level={3} size="label">When it doesn&rsquo;t fit</Heading>
             <dl className="mt-2 space-y-2">
               <div>
                 <dt className="font-medium text-ink">None of the above</dt>
@@ -86,7 +87,7 @@ export function QuizHelpButton() {
           </section>
 
           <section>
-            <h3 className="meta">Sliders</h3>
+            <Heading level={3} size="label">Sliders</Heading>
             <p className="mt-2">
               <span className="font-medium text-ink">How sure are you?</span> sets
               certainty.{" "}
@@ -98,7 +99,7 @@ export function QuizHelpButton() {
           </section>
 
           <section>
-            <h3 className="meta">Keyboard</h3>
+            <Heading level={3} size="label">Keyboard</Heading>
             <p className="mt-2 flex flex-wrap items-center gap-x-1 gap-y-2">
               <Kbd>1</Kbd>–<Kbd>4</Kbd> select · <Kbd>Enter</Kbd> continue ·{" "}
               <Kbd>N</Kbd> none of the above.

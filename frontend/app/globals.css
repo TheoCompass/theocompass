@@ -161,13 +161,20 @@
 
      Sentence case below display; `.meta` is the only uppercase recipe. Any
      other font-size in a className is a bug, and `npm run check:tokens` says
-     so.                                                                      */
+     so.
+
+     The leading and tracking above are measured for this serif, not inherited
+     taste. Source Serif 4 sets a larger x-height and shorter ascenders than the
+     face it replaced, so display needed 1.08 rather than 1.03 to keep descenders
+     clear of the line below, and the heading step needed 1.2. Its sidebearings
+     are also tighter, so display tracking relaxed from -0.02em to -0.015em. The
+     `.meta` line went to 0.09em for the same reason, from Inter's wider caps. */
   --text-display: clamp(1.9375rem, 3.2vw + 1.2rem, 3.25rem);  /* 28.7–54.4px */
-  --text-display--line-height: 1.03;
-  --text-display--letter-spacing: -0.02em;
+  --text-display--line-height: 1.08;
+  --text-display--letter-spacing: -0.015em;
 
   --text-heading: clamp(1.25rem, 0.7vw + 1.15rem, 1.75rem);  /* 18.6–28.2px */
-  --text-heading--line-height: 1.15;
+  --text-heading--line-height: 1.2;
 
   --text-body: 0.9375rem;              /* 14.2px phone, 15.7px from 1280px */
   --text-control: max(13px, 0.8125rem);  /* 13.0–13.6px — the middle rung */
@@ -292,7 +299,7 @@
     font-family: var(--font-sans);
     font-size: var(--text-meta);
     line-height: 1.25;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.09em;
     font-weight: 500;
     text-transform: uppercase;
     color: var(--color-ink-muted);

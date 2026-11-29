@@ -2,6 +2,7 @@
 
 import { ChevronDown, GitCompareArrows } from "lucide-react";
 import { Button } from "../../../_components/_Button";
+import { Heading } from "../../../_components/_Heading";
 import { getTierStyle } from "../../_helpers";
 import { MatchMeter } from "../_MatchMeter";
 import { MetaRow } from "../_MetaRow";
@@ -45,9 +46,9 @@ export function RunnerUpList({
   return (
     <section className="mt-12" aria-labelledby="runner-ups-heading">
       <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-rule pb-2">
-        <h2 id="runner-ups-heading" className="meta">
+        <Heading level={2} size="label" id="runner-ups-heading">
           Other close {listLabel}
-        </h2>
+        </Heading>
         <span className="meta num">{total} ranked</span>
       </div>
 
