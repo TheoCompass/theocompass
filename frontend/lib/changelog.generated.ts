@@ -11,9 +11,61 @@
 import type { ChangelogEntry } from "./changelog";
 
 /** The newest commit's date: "the changelog is current up to here". */
-export const GENERATED_AT = "2026-11-29T19:57:07.000Z";
+export const GENERATED_AT = "2026-11-29T20:55:27.000Z";
 
 export const ENTRIES: ChangelogEntry[] = [
+  {
+    "sha": "fad2eeb7471df55b5761f598dd18368b9742c8f0",
+    "short": "fad2eeb",
+    "date": "2026-11-29T20:55:27.000Z",
+    "type": "fix",
+    "scope": "type",
+    "subject": "the type scale is retuned and a caption can be a heading",
+    "lead": "A face change leaves the numbers behind, and these had been tuned by eye for the old one. Source Serif 4 sets a larger x-height and shorter ascenders, so the leading that was comfortable before started to crowd: display moved from 1.03 to 1.08, and the heading step from 1.15 to 1.2. Its sidebearings are tighter, which is why display tracking *relaxed* to -0.015em instead of tightening further, and Inter's wider caps are why the 11px `.meta` line eased from 0.1em to 0.09em. The sizes themselves did not move: a scale that survives a change of face is a scale of steps, and these are the ratios inside them.",
+    "tasks": [],
+    "merge": false,
+    "housekeeping": false,
+    "url": "https://github.com/TheoCompass/theocompass/commit/fad2eeb7471df55b5761f598dd18368b9742c8f0"
+  },
+  {
+    "sha": "23bedbbe06b3436d0911f04ac800abefabb1a5ea",
+    "short": "23bedbb",
+    "date": "2026-11-29T20:54:32.000Z",
+    "type": "feat",
+    "scope": "type",
+    "subject": "Fraunces gives way to Source Serif 4, Archivo to Inter",
+    "lead": "Fraunces was picked for this app because it had an optical-size axis, and then requested without one. `axes` is empty by default in `next/font`, so the build asked Google for the weight axis alone and Google answered with a file whose `opsz` sat pinned at its default: the hero h1 at 54px and the 11px `.meta` line were the same drawing, which is the exact problem the family was chosen to solve. No stylesheet could have rescued it — `font-optical-sizing: auto` is already the default, and it adjusts an axis that is present, never one that was not requested.",
+    "tasks": [],
+    "merge": false,
+    "housekeeping": false,
+    "url": "https://github.com/TheoCompass/theocompass/commit/23bedbbe06b3436d0911f04ac800abefabb1a5ea"
+  },
+  {
+    "sha": "19bdfd719c74ce0134d5444a933508def093c7f5",
+    "short": "19bdfd7",
+    "date": "2026-11-29T20:53:15.000Z",
+    "type": "feat",
+    "scope": "tokens",
+    "subject": "the checker knows a shadow and a bare display serif",
+    "lead": "Two properties of this design system were being enforced by memory rather than by the checker, and both had already failed. Sixteen headings spelled out `font-display text-heading` and rendered at 400 because the size was right and the weight was simply forgotten — the rule the checker did have, `display-off-step`, inspects the step, and a class list that is missing one property still looks correct to it. `display-weight` closes that: a class list carrying `font-display` and no `font-semibold` is a finding. It would have had sixteen to report before the previous commit; it has none now, and the baseline stays at 28.",
+    "tasks": [],
+    "merge": false,
+    "housekeeping": false,
+    "url": "https://github.com/TheoCompass/theocompass/commit/19bdfd719c74ce0134d5444a933508def093c7f5"
+  },
+  {
+    "sha": "5c8d6fd479f38c21d83e0a26fb70f1a0e326934c",
+    "short": "5c8d6fd",
+    "date": "2026-11-29T20:52:27.000Z",
+    "type": "fix",
+    "scope": "type",
+    "subject": "the display face carries its weight everywhere",
+    "lead": "Sixteen sites wrote `font-display` by hand and not one of them said which weight, so the serif set a 400 line for the hero h1 on the export card, the compass and fingerprint panels, the dialog title, the quiz question and both halves of the mode plates. The 600 that makes a heading a heading lives in `Heading`, and `Heading` is what those sites were avoiding — so the one property the design system insisted on was the one that drifted, in exactly the places a reader looks first.",
+    "tasks": [],
+    "merge": false,
+    "housekeeping": false,
+    "url": "https://github.com/TheoCompass/theocompass/commit/5c8d6fd479f38c21d83e0a26fb70f1a0e326934c"
+  },
   {
     "sha": "4334a2a91792e9eb9315c6e4270b45ac6571037e",
     "short": "4334a2a",
