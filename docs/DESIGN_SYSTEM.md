@@ -200,16 +200,17 @@ cd frontend && npm run check:tokens
 system — a font size that is not one of the six, an arbitrary `text-[…]`, a
 `rounded` that is not `card` / `full` / `none` (or a side of `card`), a
 `font-serif`, a `font-mono`, a `font-bold`, an `italic`, a `borderRadius` in an
-inline style, an arbitrary `z-[…]`, a four-sided box with no corner, and
-`font-display` at a size that is not `heading` or `display` — and compares them
-with `scripts/design-token-baseline.json`. Comments are ignored: a docstring
-naming the old classes is prose about them, not a use of them.
+inline style, an arbitrary `z-[…]`, a `shadow`, a four-sided box with no corner,
+`font-display` at a size that is not `heading` or `display`, and `font-display`
+without `font-semibold` — and compares them with
+`scripts/design-token-baseline.json`. Comments are ignored: a docstring naming
+the old classes is prose about them, not a use of them.
 
-The last two rules read the whole class list, not one line of it, because they
-are about a combination: a box needs a corner, and Fraunces needs to be big. That
-is also why the box rule skips markers (`h-2 w-2`), dividers (`h-px`), full-bleed
-bands (`-mx-…`, `chrome-band`) and invisible ones (`sr-only`) — none of them is a
-box.
+The last rules read the whole class list, not one line of it, because they are
+about a combination: a box needs a corner, and the display serif needs its
+weight. That is also why the box rule skips markers (`h-2 w-2`), dividers
+(`h-px`), full-bleed bands (`-mx-…`, `chrome-band`) and invisible ones
+(`sr-only`) — none of them is a box.
 
 The radius rule strips the legal spellings before it counts, so whatever is left
 is a corner the system does not have: `rounded-lg`, `rounded-[3px]`,

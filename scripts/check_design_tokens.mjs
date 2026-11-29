@@ -50,12 +50,15 @@ const RULES = [
   },
   {
     id: "font-serif",
-    re: /\bfont-serif\b/g,
+    // The ban is on the *class*. A custom property may be called anything:
+    // `--font-serif-display` in `layout.tsx` names the display face, and a
+    // trailing `\b` alone counts its hyphen as the end of a word.
+    re: /(?<![-\w])font-serif(?![\w-])/g,
     hint: "one serif: `font-display`",
   },
   {
     id: "font-mono",
-    re: /\bfont-mono\b/g,
+    re: /(?<![-\w])font-mono(?![\w-])/g,
     hint: "no third family: `.num` gives tabular figures in `font-sans`",
   },
   {
@@ -68,7 +71,7 @@ const RULES = [
     // Not `not-italic`, which is the reset, nor a class that merely ends in the
     // word: a synthesised oblique is the bug.
     re: /(?<![-\w])italic\b/g,
-    hint: "no italics: the loaded Fraunces has no italic axis, so this is a synthesised oblique",
+    hint: "no italics: emphasis is weight and ink, not a slant",
   },
   {
     id: "stray-radius",
@@ -90,7 +93,16 @@ const RULES = [
   {
     id: "arbitrary-z",
     re: /\bz-\[/g,
-    hint: "the ladder is 30 / 40 / 50; see docs/DESIGN_SYSTEM.md",
+    hint: "the ladder is 0 / 10 / 20 / 30 / 40 / 50 / 60; see docs/DESIGN_SYSTEM.md",
+  },
+  {
+    id: "shadow",
+    // `shadow-none` is a reset, not a shadow — the range thumb ships with a
+    // browser drop shadow and this removes it. Stripping it first keeps the
+    // rule about *added* depth, the way `not-italic` is exempt from `italic`.
+    strip: /\S*shadow-none\b/g,
+    re: /\bshadow(?:-|\b)|drop-shadow/g,
+    hint: "depth comes from lightness, never shadow; see docs/DESIGN_SYSTEM.md",
   },
 ];
 
@@ -101,8 +113,8 @@ const CLASS_ATTR = /className\s*=\s*(?:\{`|\{cx\(|["'])([\s\S]*?)(?:`\}|["'])/g;
  * The two rules that need the class list, not one line of it.
  *
  * Both are about a *combination* of classes, which a flat regex cannot see: a
- * four-sided box needs a corner, and Fraunces has to be big. They run over every
- * `className` attribute in the file.
+ * four-sided box needs a corner, and the display serif needs its weight. They
+ * run over every `className` attribute in the file.
  */
 const CLASS_RULES = [
   {
@@ -129,7 +141,18 @@ const CLASS_RULES = [
       // from `sm`, and that is one pairing, not a violation.
       return !/\btext-(?:display|heading)\b/.test(cls);
     },
-    hint: "Fraunces at heading size only: pair `font-display` with `text-heading` or `text-display`",
+    hint: "the display serif at heading size only: pair `font-display` with `text-heading` or `text-display`",
+  },
+  {
+    id: "display-weight",
+    test(cls) {
+      if (!/\bfont-display\b/.test(cls)) return false;
+      // Sixteen headings spelled out `font-display text-heading` and rendered at
+      // 400, because the size was right and the weight was simply forgotten. The
+      // display serif is 600 wherever it appears, so the two are one recipe.
+      return !/\bfont-semibold\b/.test(cls);
+    },
+    hint: "the display serif is 600 everywhere: pair `font-display` with `font-semibold`",
   },
 ];
 
