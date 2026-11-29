@@ -116,8 +116,6 @@ export interface RoadmapMilestone {
   state: MilestoneState;
   /** What is true for a user today, or what the milestone delivers. */
   highlights: string[];
-  /** Work inside this milestone that has not landed yet, stated as such. */
-  next?: string[];
 }
 
 export const MILESTONE_STATE_LABEL: Record<MilestoneState, string> = {
@@ -139,8 +137,8 @@ export const ROADMAP_MILESTONES: RoadmapMilestone[] = [
       "230+ denominations",
       "30 denomination families",
       "14 axes, certainty included",
-    ],
-    next: [
+      // Shipped after the beta card was written, which listed both under
+      // "still in the beta". They are facts about today, so they are here.
       "Multiple choice answers, including “none of the above”",
       "Report an issue from inside a question",
     ],

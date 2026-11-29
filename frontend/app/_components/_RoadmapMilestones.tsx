@@ -28,8 +28,10 @@ import { ButtonLink } from "./_Button";
  * its task list. The one thing fetched is a count per milestone, and it renders
  * nothing if the request fails - the landing page never waits on the worker, and
  * never shows a number it cannot back up. Nothing here claims a future feature
- * is live: the beta card lists what exists today, and the beta's unfinished work
- * sits under its own "still in the beta" line.
+ * is live: the Beta card lists what exists today, which is why multiple choice
+ * and in-quiz reporting are among its bullets. They shipped after the card was
+ * written, and the "still in the beta" list they sat under was wrong the day it
+ * was read - so the list is gone rather than emptied.
  */
 
 const MARKER: Record<MilestoneState, string> = {
@@ -172,23 +174,6 @@ function MilestoneItem({
             </li>
           ))}
         </ul>
-
-        {milestone.next && (
-          <div className="mt-3 border-t border-dashed border-rule pt-2">
-            <p className="meta">Still in the beta</p>
-            <ul className="mt-1 space-y-1 text-body text-ink-muted">
-              {milestone.next.map((item) => (
-                <li key={item} className="flex gap-2">
-                  <span
-                    aria-hidden="true"
-                    className="mt-[0.4rem] h-1 w-1 shrink-0 rounded-full bg-rule-strong"
-                  />
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
 
         {counts && (
           <p className="mt-3 text-meta text-ink-muted">
