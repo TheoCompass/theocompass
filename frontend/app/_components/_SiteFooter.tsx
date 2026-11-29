@@ -19,6 +19,12 @@ import { Container } from "./_Container";
  * Client, for the one link that should not point at the page you are on: the
  * home link is dropped on `/`, and the current page in the row is marked
  * `aria-current`. Same rule the header applies to its own nav.
+ *
+ * One rung smaller on a phone. At the display size the verse ran three lines,
+ * the links wrapped to three rows and the whole block took two thirds of a phone
+ * screen below a page that had just asked a reader to scroll less. The desktop
+ * sizes are unchanged; on a phone the verse is body type and the links are
+ * `text-control`, and the paragraph spacing drops by a step with them.
  */
 
 const LINK = "text-ink-soft transition-colors hover:text-ink";
@@ -27,14 +33,14 @@ export function SiteFooter() {
   const pathname = usePathname();
 
   return (
-    <footer className="mt-auto w-full border-t border-rule bg-paper-raised py-10 md:py-12">
+    <footer className="mt-auto w-full border-t border-rule bg-paper-raised py-7 md:py-10">
       <Container width="article" className="flex flex-col items-center text-center">
-        <p className="max-w-[34ch] font-display text-heading leading-snug text-ink-soft md:max-w-none">
+        <p className="max-w-[34ch] font-display text-body leading-relaxed text-ink-soft md:max-w-none md:text-heading md:leading-snug">
           &ldquo;He is before all things, and in him all things hold together.&rdquo; &ndash;
           Colossians 1:17
         </p>
 
-        <nav className="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-body">
+        <nav className="mt-5 flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-control md:mt-6 md:gap-x-5 md:gap-y-2 md:text-body">
           {pathname !== "/" && (
             <Link href="/" className={LINK}>
               Home
@@ -75,7 +81,7 @@ export function SiteFooter() {
           </a>
         </nav>
 
-        <p className="mt-6 max-w-md border-t border-rule pt-4 text-meta leading-relaxed text-ink-muted">
+        <p className="mt-5 max-w-md border-t border-rule pt-3.5 text-meta leading-relaxed text-ink-muted md:mt-6 md:pt-4">
           Each month is dozens of hours of research and code. If it has been useful,{" "}
           <a
             href="https://ko-fi.com/oroq"
@@ -88,8 +94,8 @@ export function SiteFooter() {
           keeps it moving.
         </p>
 
-        <p className="mt-4 text-meta text-ink-muted">Built for informed decisions, not persuasion.</p>
-        <p className="mt-1 text-meta text-ink-muted">&copy; 2026 Oroq / TheoCompass Project</p>
+        <p className="mt-3 text-meta text-ink-muted">Built for informed decisions, not persuasion.</p>
+        <p className="mt-0.5 text-meta text-ink-muted">&copy; 2026 Oroq / TheoCompass Project</p>
       </Container>
     </footer>
   );
