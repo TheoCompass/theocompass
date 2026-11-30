@@ -181,14 +181,11 @@
   --text-meta: max(11px, 0.6875rem);     /* 11px — `.meta`, tags          */
   --text-micro: max(10px, 0.625rem);     /* 10px — axis labels, kbd hints */
 
-  /* ─── Pinned: the moderator queue ────────────────────────────────────────
-     `/mod/feedback` is the last surface on the pre-consolidation names, so its
-     two stay as literal pins: a pruned custom property can never take a size
-     with it. They are aliases, not steps, and `check:tokens` ratchets them down
-     and never up. The quiz and the results now use the six steps above; nothing
-     else in the app may use these two, and `check:tokens` says so.            */
-  --text-2xs: 0.6875rem;         /* == meta                                     */
-  --text-3xs: 0.625rem;          /* == micro                                    */
+  /* ─── No aliases ─────────────────────────────────────────────────────────
+     `--text-2xs` and `--text-3xs` were the last two pre-consolidation names,
+     kept as pins while `/mod/feedback` was migrated. That pass is done, so they
+     are gone: a size that is not one of the six above does not exist, and
+     `check:tokens` fails the class rather than resolving it to a leftover.    */
 
   /* Two families and no aliases. The display serif (Source Serif 4) is headings
      and the two page heroes, never below `heading`, never italic. Inter is
@@ -303,6 +300,26 @@
     font-weight: 500;
     text-transform: uppercase;
     color: var(--color-ink-muted);
+  }
+
+  /* The same caps recipe at chart size. `text-micro` is the step for
+     instrument markings - axis ticks, the poles of a scale, a report's tag -
+     and a marking is caps for the same reason a label is: it should read as
+     engraved on the instrument, not as a sentence. Ten of them wrote
+     `text-micro uppercase tracking-wide` by hand and disagreed about the
+     tracking in three different ways (wide, wider, 0.14em). So the transform
+     and the tracking are named once here, at `.meta`'s 0.09em, and weight and
+     colour stay with the caller: a pole is 600 on its strong side and
+     ink-muted on the other, and only the caller knows which.
+
+     Not `.meta` at micro: `.meta` carries its size, weight and ink, and every
+     one of these ten overrides at least two of them. `check:tokens` fails an
+     `uppercase` or a `tracking-wide` that is not these two classes. */
+  .caps {
+    font-family: var(--font-sans);
+    line-height: 1.25;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
   }
 }
 

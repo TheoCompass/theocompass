@@ -14,6 +14,8 @@ import {
 } from "../../../../lib/api";
 import { D1_LIMIT_HEADING, d1LimitMessage, isD1LimitError } from "../../../../lib/d1-limit";
 import { forgetModCode, readModCode, rememberModCode } from "../../../../lib/mod-code";
+import { Button } from "../../../../app/_components/_Button";
+import { SectionIntro } from "../../../../app/_components/_Heading";
 import { ModHeader } from "./_ModHeader";
 
 /**
@@ -163,7 +165,7 @@ function Summary({
       aria-label="Queue summary"
       className="card mt-5 p-4 md:p-5"
     >
-      <dl className="flex flex-wrap gap-x-6 gap-y-2 text-2xs">
+      <dl className="flex flex-wrap gap-x-6 gap-y-2 text-meta">
         {FILTERS.map((option) => (
           <div key={option.value} className="flex items-baseline gap-1.5">
             <dt className="text-ink-muted">{option.label}</dt>
@@ -173,7 +175,7 @@ function Summary({
           </div>
         ))}
       </dl>
-      <p className="mt-3 text-3xs leading-relaxed text-ink-muted">
+      <p className="mt-3 text-meta leading-relaxed text-ink-muted">
         Showing <span className="num font-semibold text-ink-soft">{shown}</span>
         {total > shown ? (
           <>
@@ -202,19 +204,14 @@ function ErrorPanel({
 }) {
   return (
     <div role="alert" className="mt-6 rounded-card border border-punch-500/40 bg-punch-50 p-4 md:p-5">
-      <p className="flex items-center gap-2 text-sm font-semibold text-punch-ink">
+      <p className="flex items-center gap-2 text-body font-semibold text-punch-ink">
         <AlertTriangle aria-hidden="true" className="h-4 w-4 shrink-0" strokeWidth={1.75} />
         {heading}
       </p>
-      <p className="mt-2 text-2xs leading-relaxed text-ink-soft">{message}</p>
-      <button
-        type="button"
-        onClick={onRetry}
-        className="mt-3 inline-flex items-center gap-1.5 rounded-card border border-rule-strong px-2.5 py-1.5 text-2xs font-medium text-ink-soft transition-colors hover:bg-muted-soft hover:text-ink"
-      >
-        <RotateCcw aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={1.75} />
+      <p className="mt-2 text-meta leading-relaxed text-ink-soft">{message}</p>
+      <Button variant="secondary" size="sm" icon={RotateCcw} onClick={onRetry} className="mt-3">
         Try again
-      </button>
+      </Button>
     </div>
   );
 }
@@ -243,12 +240,16 @@ function Gate({
 
   return (
     <main className="mx-auto w-full max-w-md px-5 py-12 md:py-16">
-      <p className="meta text-cerulean-800">Moderator</p>
-      <h1 className="mt-1 font-display text-heading font-semibold text-ink">The feedback queue</h1>
-      <p className="mt-3 text-sm leading-relaxed text-ink-soft">
-        The notes left at the end of a quiz, newest first, with the rating and the match they were
-        about. Same code as the roadmap.
-      </p>
+      {/* The gate is the narrowest column in the app — one field and its code —
+          so it keeps a `max-w-md` box rather than a `Container` width. Its
+          typography is the header recipe: eyebrow, h1, lede. */}
+      <SectionIntro
+        level={1}
+        size="heading"
+        eyebrow="Moderator"
+        title="The feedback queue"
+        lede="The notes left at the end of a quiz, newest first, with the rating and the match they were about. Same code as the roadmap."
+      />
 
       <form
         onSubmit={(event) => {
@@ -267,32 +268,28 @@ function Gate({
             autoComplete="off"
             value={code}
             onChange={(event) => setCode(event.target.value)}
-            className="field min-w-0 flex-1 bg-paper px-3 py-2 text-sm text-ink"
+            className="field min-w-0 flex-1 bg-paper px-3 py-2 text-body text-ink"
           />
-          <button
-            type="submit"
-            disabled={busy || !code.trim()}
-            className="shrink-0 rounded-card border border-cerulean-900 bg-cerulean-900 px-4 py-2 text-sm font-semibold text-paper transition-colors hover:bg-cerulean-800 disabled:opacity-60"
-          >
+          <Button type="submit" size="sm" disabled={busy || !code.trim()} className="shrink-0">
             {busy ? "Checking…" : "Unlock"}
-          </button>
+          </Button>
         </div>
       </form>
 
       {error && (
-        <p role="alert" className="mt-3 text-2xs font-medium text-punch-ink">
+        <p role="alert" className="mt-3 text-meta leading-snug font-medium text-punch-ink">
           {error}
         </p>
       )}
 
       {process.env.NODE_ENV === "development" && (
-        <p className="mt-4 text-3xs text-ink-muted">
+        <p className="mt-4 text-meta text-ink-muted">
           Local code: <code className="text-ink-soft">mod</code> — the worker&rsquo;s
           fallback when <code className="text-ink-soft">ADMIN_CODE</code> is unset.
         </p>
       )}
 
-      <p className="mt-8 border-t border-rule pt-3 text-3xs leading-relaxed text-ink-muted">
+      <p className="mt-8 border-t border-rule pt-3 text-meta leading-relaxed text-ink-muted">
         This page is a speed bump, not authentication: the code keeps a stranger out of the queue,
         and nothing here is personal data. It lasts for this tab, and the roadmap accepts the same
         one.
@@ -327,12 +324,12 @@ function FeedbackCard({
   return (
     <article className="card p-4 md:p-5">
       <header className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-        <p className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 text-2xs text-ink-soft">
-          <span className="num text-sm font-semibold text-ink">
+        <p className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 text-meta text-ink-soft">
+          <span className="num text-body font-semibold text-ink">
             {row.rating === null ? "—" : row.rating}
-            <span className="text-3xs text-ink-muted">/5</span>
+            <span className="text-meta text-ink-muted">/5</span>
           </span>
-          <span className="text-3xs text-ink-muted">{ratingMetricLabel(row.ratingMetric)}</span>
+          <span className="text-meta text-ink-muted">{ratingMetricLabel(row.ratingMetric)}</span>
           <span aria-hidden="true">&middot;</span>
           <span>{matchLabel(row)}</span>
           {row.topMatchName && (
@@ -350,11 +347,11 @@ function FeedbackCard({
           {row.comment}
         </blockquote>
       ) : (
-        <p className="mt-3 text-2xs text-ink-muted">No note &mdash; a rating only.</p>
+        <p className="mt-3 text-meta text-ink-muted">No note &mdash; a rating only.</p>
       )}
 
       <footer className="mt-4 flex flex-wrap items-end justify-between gap-3 border-t border-rule pt-3">
-        <p className="text-3xs text-ink-muted" aria-busy={saving}>
+        <p className="text-meta text-ink-muted" aria-busy={saving}>
           <span className="num">#{row.id}</span>
           {context ? ` · ${context}` : ""}
           {saving && <span className="ml-1.5">· saving&hellip;</span>}
@@ -374,7 +371,7 @@ function FeedbackCard({
                 onClick={() => onStatus(row, option.value)}
                 disabled={active || busy}
                 aria-pressed={active}
-                className={`rounded-card border px-2 py-1 text-3xs font-semibold uppercase tracking-wider transition-colors disabled:cursor-default ${
+                className={`meta rounded-card border px-2 py-1 transition-colors disabled:cursor-default ${
                   active
                     ? "border-cerulean-900 bg-cerulean-900 text-paper"
                     : "border-rule text-ink-soft hover:bg-muted-soft hover:text-ink"
@@ -555,25 +552,16 @@ export function FeedbackQueuePage() {
       <ModHeader unlocked onLock={lock} />
       <main className="mx-auto w-full max-w-3xl px-5 py-8 md:px-8 md:py-10">
         <div className="flex flex-wrap items-end justify-between gap-3">
-          <div>
-            <p className="meta text-cerulean-800">Moderator</p>
-            <h1 className="mt-1 font-display text-heading font-semibold text-ink">
-              Feedback queue
-            </h1>
-          </div>
-          <button
-            type="button"
+          <SectionIntro level={1} size="heading" eyebrow="Moderator" title="Feedback queue" />
+          <Button
+            variant="secondary"
+            size="sm"
+            icon={RotateCcw}
+            loading={loading}
             onClick={() => void load(code, filter)}
-            disabled={loading}
-            className="flex items-center gap-1.5 rounded-card border border-rule-strong px-2.5 py-1.5 text-2xs font-medium text-ink-soft transition-colors hover:bg-muted-soft hover:text-ink disabled:opacity-60"
           >
-            <RotateCcw
-              aria-hidden="true"
-              className={`h-3.5 w-3.5 ${loading ? "animate-spin" : ""}`}
-              strokeWidth={1.75}
-            />
-            {loading ? "Refreshing…" : "Refresh"}
-          </button>
+            Refresh
+          </Button>
         </div>
 
         {queue && <Summary filter={filter} counts={queue.counts} shown={queue.feedback.length} />}
@@ -587,7 +575,7 @@ export function FeedbackQueuePage() {
                 type="button"
                 aria-pressed={active}
                 onClick={() => setFilter(option.value)}
-                className={`flex items-center gap-1.5 rounded-card border px-2 py-1 text-3xs font-semibold uppercase tracking-wider transition-colors ${
+                className={`meta flex items-center gap-1.5 rounded-card border px-2 py-1 transition-colors ${
                   active
                     ? "border-cerulean-900 bg-cerulean-900 text-paper"
                     : "border-rule text-ink-soft hover:bg-muted-soft hover:text-ink"
@@ -612,7 +600,7 @@ export function FeedbackQueuePage() {
           <p
             role="status"
             aria-live="polite"
-            className={`mt-4 rounded-card border p-2.5 text-2xs ${
+            className={`mt-4 rounded-card border p-2.5 text-meta ${
               notice.tone === "ok"
                 ? "border-cerulean-900/30 bg-cerulean-50 text-cerulean-900"
                 : "border-punch-500/40 bg-punch-50 text-punch-ink"
@@ -629,9 +617,11 @@ export function FeedbackQueuePage() {
             onRetry={() => void load(code, filter)}
           />
         ) : checking ? (
-          <p className="mt-6 text-2xs text-ink-muted">Loading the queue&hellip;</p>
+          <p className="mt-6 text-body text-ink-muted" role="status">
+            Loading the queue&hellip;
+          </p>
         ) : queue && queue.feedback.length === 0 ? (
-          <p className="card mt-6 p-4 text-2xs text-ink-soft">
+          <p className="card mt-6 p-4 text-body text-ink-soft">
             {filter === "commented" ? "Nobody has left a note yet." : "Nothing in this pile."}
           </p>
         ) : queue ? (

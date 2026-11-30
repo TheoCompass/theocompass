@@ -340,6 +340,14 @@ export function ResultsDashboard({
 
   return (
     <Shell width="reading" className="pb-24">
+      {/* The results view's own title, once. Every panel below starts at h2 and
+          the sticky bar's "Your closest match" is a status line, not a page
+          title - so without this the document outline began at h2 and the only
+          h1 in the DOM belonged to an off-screen download card. Screen-reader
+          only on purpose: the sticky band is the visible top of the page and a
+          28px title above it would push the tabs below the fold. */}
+      <h1 className="sr-only">Your theological alignment results</h1>
+
       {/* ── Sticky: where you are + how to move ───────────────────────── */}
       <div className="chrome-band sticky top-14 z-20 -mx-5 px-5 md:-mx-8 md:px-8 lg:-mx-10 lg:px-10">
         <div className="flex items-center justify-between gap-4 py-3">

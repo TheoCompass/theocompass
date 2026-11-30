@@ -1424,12 +1424,12 @@ export default function QuizController() {
           <div>
             <p className="text-body leading-relaxed text-ink-soft">
               Pick the answer closest to what you hold.{" "}
-              <strong className="font-medium text-ink">Context</strong> opens a
+              <strong className="font-semibold text-ink">Context</strong> opens a
               definition without selecting it.
             </p>
             <div className="well mt-4 p-4">
               <p className="meta">Sample from the quiz</p>
-              <p className="mt-2 text-body font-medium text-ink">
+              <p className="mt-2 text-body font-semibold text-ink">
                 {TUTORIAL_SAMPLE.question}
               </p>
               <div
@@ -1476,12 +1476,12 @@ export default function QuizController() {
           <div>
             <p className="text-body leading-relaxed text-ink-soft">
               One answer scores sharpest. If more than one fits, press{" "}
-              <strong className="font-medium text-ink">Hold more than one?</strong>{" "}
+              <strong className="font-semibold text-ink">Hold more than one?</strong>{" "}
               and pick up to {MAX_MULTI_SELECT}. It lasts for this question only.
             </p>
             <div className="well mt-4 p-4">
               <p className="meta">Sample from the quiz</p>
-              <p className="mt-2 text-body font-medium text-ink">
+              <p className="mt-2 text-body font-semibold text-ink">
                 {TUTORIAL_SAMPLE.question}
               </p>
               {/* Where the real screen puts it: above the list, so the demo
@@ -1574,7 +1574,7 @@ export default function QuizController() {
           <div>
             <p className="text-body leading-relaxed text-ink-soft">
               Three ways to say the question doesn&rsquo;t fit.{" "}
-              <strong className="font-medium text-ink">None of the above</strong>{" "}
+              <strong className="font-semibold text-ink">None of the above</strong>{" "}
               is the last row of the answer list; the two cards below it handle
               the question itself rather than the options.
             </p>
@@ -1673,9 +1673,9 @@ export default function QuizController() {
                 <span className="num flex h-6 min-w-6 items-center justify-center rounded-card bg-accent px-1 text-meta font-semibold text-white">
                   {tutorialStep + 1}
                 </span>
-                <h2 className="text-body font-medium text-ink">
+                <Heading level={2} size="sub">
                   {steps[tutorialStep].title}
-                </h2>
+                </Heading>
               </div>
               {steps[tutorialStep].content}
             </div>
@@ -1730,7 +1730,7 @@ export default function QuizController() {
               <div className="mt-3">
                 {showSkipConfirm ? (
                   <div className="well p-3">
-                    <p className="text-body font-medium text-ink">
+                    <p className="text-body font-semibold text-ink">
                       Skip the walkthrough and start with the questions?
                     </p>
                     <div className="mt-2 flex flex-wrap gap-2">

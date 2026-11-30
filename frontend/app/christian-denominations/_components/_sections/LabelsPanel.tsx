@@ -15,7 +15,7 @@ export function LabelsPanel({ userLabels }: { userLabels: Label[] }) {
       </div>
 
       <div className="mt-4">
-        <TheologicalLabelCloud userLabels={userLabels} embedded />
+        <TheologicalLabelCloud userLabels={userLabels} />
       </div>
     </div>
   );

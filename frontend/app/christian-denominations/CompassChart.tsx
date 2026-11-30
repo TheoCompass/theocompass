@@ -450,8 +450,15 @@ export default function CompassChart({ userCoords, userTolerance, userCertainty 
         <div className={`card p-4 md:p-6 ${embedded ? "" : "mt-8"}`}>
             <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-4 border-b border-rule pb-6">
                 <div>
-                    <div className="flex items-center gap-4 mb-2">
-                        <Heading level={3} size="heading" className="text-ink">Theological compass</Heading>
+                    {/* The panel owns the title when embedded: `CompassPanel`
+                        already prints an h2 with these exact words, so the
+                        chart's own h3 reproduced it 24px lower at the same
+                        28px size. Standalone (and in the export card) the
+                        chart still names itself. */}
+                    <div className={`flex items-center gap-4${embedded ? "" : " mb-2"}`}>
+                        {!embedded && (
+                            <Heading level={3} size="heading" className="text-ink">Theological compass</Heading>
+                        )}
                         {!isExport && (
                             <div className="flex overflow-hidden rounded-card border border-rule-strong">
                                 <button 
@@ -553,10 +560,10 @@ export default function CompassChart({ userCoords, userTolerance, userCertainty 
                     </ScatterChart>
                 </ResponsiveContainer>
 
-                <div className="absolute bottom-0.5 sm:bottom-1 left-1 sm:left-2 text-micro font-semibold uppercase tracking-wide text-ink-muted bg-paper-raised/70 px-0.5 sm:px-1 pointer-events-none">{xObj?.minLabel}</div>
-                <div className="absolute bottom-0.5 sm:bottom-1 right-1 sm:right-2 text-micro font-semibold uppercase tracking-wide text-ink-muted bg-paper-raised/70 px-0.5 sm:px-1 pointer-events-none">{xObj?.maxLabel}</div>
-                <div className="absolute left-2 top-1/4 -translate-x-1/2 -translate-y-1/2 -rotate-90 whitespace-nowrap text-micro font-semibold text-ink-muted uppercase tracking-wide bg-paper-raised/70 px-0.5 sm:px-1 pointer-events-none">{yObj?.maxLabel}</div>
-                <div className="absolute left-2 top-3/4 -translate-x-1/2 -translate-y-1/2 -rotate-90 whitespace-nowrap text-micro font-semibold text-ink-muted uppercase tracking-wide bg-paper-raised/70 px-0.5 sm:px-1 pointer-events-none">{yObj?.minLabel}</div>
+                <div className="absolute bottom-0.5 sm:bottom-1 left-1 sm:left-2 caps text-micro font-semibold text-ink-muted bg-paper-raised/70 px-0.5 sm:px-1 pointer-events-none">{xObj?.minLabel}</div>
+                <div className="absolute bottom-0.5 sm:bottom-1 right-1 sm:right-2 caps text-micro font-semibold text-ink-muted bg-paper-raised/70 px-0.5 sm:px-1 pointer-events-none">{xObj?.maxLabel}</div>
+                <div className="absolute left-2 top-1/4 -translate-x-1/2 -translate-y-1/2 -rotate-90 whitespace-nowrap caps text-micro font-semibold text-ink-muted bg-paper-raised/70 px-0.5 sm:px-1 pointer-events-none">{yObj?.maxLabel}</div>
+                <div className="absolute left-2 top-3/4 -translate-x-1/2 -translate-y-1/2 -rotate-90 whitespace-nowrap caps text-micro font-semibold text-ink-muted bg-paper-raised/70 px-0.5 sm:px-1 pointer-events-none">{yObj?.minLabel}</div>
             </div>
 
             {/* One card, every screen size, and always exactly as wide as the
@@ -575,7 +582,7 @@ export default function CompassChart({ userCoords, userTolerance, userCertainty 
                                 <p className="min-w-0 break-words text-control font-semibold leading-tight text-ink">
                                     {activeNode.name}
                                     {lockedNode && (
-                                        <span className="ml-1.5 align-middle text-micro font-medium uppercase tracking-wide text-ink-muted">
+                                        <span className="ml-1.5 align-middle meta">
                                             pinned
                                         </span>
                                     )}
@@ -599,7 +606,7 @@ export default function CompassChart({ userCoords, userTolerance, userCertainty 
                                     : `${activeNode.family} family`}
                             </p>
                             {(activeNode.isFamily ? familyMetaMap[activeNode.name]?.desc : activeNode.description) && (
-                                <p className="mt-1.5 break-words text-meta leading-relaxed text-ink-soft sm:text-control">
+                                <p className="mt-1.5 break-words text-body leading-relaxed text-ink-soft">
                                     {activeNode.isFamily ? familyMetaMap[activeNode.name]?.desc : activeNode.description}
                                 </p>
                             )}
@@ -669,7 +676,7 @@ export default function CompassChart({ userCoords, userTolerance, userCertainty 
                                                 style={{ backgroundColor: groupColor }}
                                             />
                                             {group.category}
-                                            <span className="text-micro text-ink-muted font-normal ml-2">{group.families.length} traditions</span>
+                                            <span className="text-meta text-ink-muted font-normal ml-2">{group.families.length} traditions</span>
                                         </span>
                                     </button>
                                     

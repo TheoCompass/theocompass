@@ -105,6 +105,15 @@ export function ModeSelectCards({ savedMode, onSelectQuick }: ModeSelectCardsPro
 
             <div className="min-w-0 flex-1 md:mt-4 md:flex md:flex-col">
               <div className="flex items-baseline justify-between gap-2">
+                {/* An h2, so `heading` is the step the ladder assigns it — the
+                    same 28px as the page h1 above. The scale has no rung
+                    between 13 and 28, so the alternatives are both worse: an
+                    11–13px name would sit under its own blurb and under the
+                    meta line that follows it, and `display` belongs to the
+                    landing hero alone ("once per site" in DESIGN_SYSTEM.md) —
+                    the quiz's other two h1s, the question and the walkthrough,
+                    are `heading`. The screen's hierarchy is carried by the
+                    eyebrow, the centring and the icon plate instead. */}
                 <Heading
                   level={2}
                   className={isPrimary ? "text-ink" : "text-ink-soft"}

@@ -66,11 +66,16 @@ export function uniqueLabels(userLabels: Label[] | null | undefined): Label[] {
   return Array.from(map.values());
 }
 
+/**
+ * The cloud is always hosted: `LabelsPanel` is its only caller and every result
+ * is a results tab. There used to be an `embedded` flag for a standalone
+ * rendering, which dropped the outer card and printed its own h2 — the one
+ * caller passed it every time, so that branch printed nothing and was deleted
+ * rather than left as a second, unreachable layout.
+ */
 interface TheologicalLabelCloudProps {
   userLabels: Label[];
   className?: string;
-  /** When true the component is hosted inside a results panel (drops outer card). */
-  embedded?: boolean;
 }
 
 type ViewMode = "importance" | "category";
@@ -79,7 +84,7 @@ type ViewMode = "importance" | "category";
 //   which topic   -> the chip's BORDER, in that topic's `cat-*` hue. The topic's
 //                    WORD is deliberately not on the chip: a tier card holds a
 //                    dozen beliefs from five or six topics, so the same
-//                    uppercase group name repeated down every line while the
+//                    caps group name repeated down every line while the
 //                    border beside it already said the same thing. It is
 //                    written once, where it belongs - the topic view's group
 //                    header, the filter row (which doubles as the key to the
@@ -107,7 +112,7 @@ const CATEGORY_SORT_ORDER = [
 const IMPORTANCE_ORDER = [0, 1, 2, 3, 4];
 
 
-export default function TheologicalLabelCloud({ userLabels, className = "", embedded = false }: TheologicalLabelCloudProps) {
+export default function TheologicalLabelCloud({ userLabels, className = "" }: TheologicalLabelCloudProps) {
   const [viewMode, setViewMode] = useState<ViewMode>("importance");
   const [hoveredLabel, setHoveredLabel] = useState<string | null>(null);
   const [expandedLabel, setExpandedLabel] = useState<string | null>(null);
@@ -303,7 +308,7 @@ export default function TheologicalLabelCloud({ userLabels, className = "", embe
         >
           <span className="min-w-0">{actualLabelText}</span>
           {showTier && (
-            <span className="shrink-0 rounded-card bg-muted-soft px-1.5 py-0.5 text-micro font-semibold leading-none text-ink-soft">
+            <span className="shrink-0 rounded-card bg-muted-soft px-1.5 py-0.5 text-meta font-semibold leading-none text-ink-soft">
               {tierName}
             </span>
           )}
@@ -325,7 +330,7 @@ export default function TheologicalLabelCloud({ userLabels, className = "", embe
                 {certaintyWord}
               </span>
               <span className="flex items-center gap-1.5 text-meta text-ink-soft">
-                <span className="num rounded-card bg-ink px-1 py-0.5 text-micro font-semibold leading-none text-paper">
+                <span className="num rounded-card bg-ink px-1 py-0.5 text-meta font-semibold leading-none text-paper">
                   {tolerance + 1}/5
                 </span>
                 {tierName}
@@ -344,9 +349,9 @@ export default function TheologicalLabelCloud({ userLabels, className = "", embe
                 {TOLERANCE_DESCRIPTIONS[tolerance]}
               </p>
               {labelObj.desc ? (
-                <p className="text-control leading-relaxed text-ink-soft">{labelObj.desc}</p>
+                <p className="text-body leading-relaxed text-ink-soft">{labelObj.desc}</p>
               ) : (
-                <p className="text-control text-ink-muted">No additional context available.</p>
+                <p className="text-body text-ink-muted">No additional context available.</p>
               )}
             </div>
           </div>
@@ -356,13 +361,15 @@ export default function TheologicalLabelCloud({ userLabels, className = "", embe
   };
 
   return (
-    <div className={`${embedded ? "space-y-4" : "space-y-6"} ${className}`}>
+    <div className={`space-y-4 ${className}`}>
       {/* ─── HEADER: Title + View Toggle + Legend ─── */}
-      <div className={`${embedded ? "card p-4 md:p-6 sm:p-8 space-y-4" : "card p-6 space-y-5"}`}>
+      <div className="card p-4 md:p-6 sm:p-8 space-y-4">
         {/* Title Row */}
         <div className="flex flex-col sm:flex-row gap-4 justify-between items-start sm:items-center">
           <div>
-            <h3 className="font-display text-heading font-semibold text-ink">Theological Labels</h3>
+            {/* The h2 belongs to `LabelsPanel`: the cloud only ever renders
+                inside a results tab, and printing a title here too gave one tab
+                the same heading twice, in two casings. */}
             <p className="text-body text-ink-muted">
               {totalLabels} beliefs, ranked from core dogma to personal preference.
             </p>
@@ -425,7 +432,7 @@ export default function TheologicalLabelCloud({ userLabels, className = "", embe
             {/* Category Filter Chips */}
             {availableCategories.length > 1 && (
               <div className="flex flex-wrap gap-1.5 items-center">
-                <span className="text-micro font-semibold uppercase tracking-wider text-ink-muted mr-1 shrink-0">Filter:</span>
+                <span className="meta mr-1 shrink-0">Filter:</span>
                 {availableCategories.map(cat => {
                   const isActive = activeCategories.has(cat);
                   const tints = categoryTints(cat);
@@ -521,7 +528,7 @@ export default function TheologicalLabelCloud({ userLabels, className = "", embe
                       <div className="flex items-center gap-2">
                         <TierNumeral tolerance={group.tolerance} />
                         <span className="text-control font-semibold text-ink">{group.title}</span>
-                        <span className="num ml-auto text-micro text-ink-muted">
+                        <span className="num ml-auto text-meta text-ink-muted">
                           {group.labels.length} {group.labels.length === 1 ? "label" : "labels"}
                         </span>
                       </div>
@@ -574,7 +581,7 @@ export default function TheologicalLabelCloud({ userLabels, className = "", embe
                         style={{ backgroundColor: categoryTints(group.id).hue }}
                       />
                       <span className="font-semibold text-ink">{group.shortTitle}</span>
-                      <span className="rounded-card bg-muted-soft px-2 py-0.5 text-micro font-medium text-ink-muted">
+                      <span className="rounded-card bg-muted-soft px-2 py-0.5 text-meta font-medium text-ink-muted">
                         {group.labels.length}
                       </span>
                     </div>

@@ -27,8 +27,9 @@ asks for.
 | `--text-micro`   | `max(10px, 0.625rem)` (10px)  | chart axis labels and keyboard hints only.         |
 
 - **Hierarchy comes from weight, case and colour**, never from inventing a
-  seventh size. Sentence case below `display`; `.meta` is the only uppercase
-  recipe.
+  seventh size. Sentence case below `display`, and two classes own the caps:
+  `.meta` (11px label) and `.caps` (10px instrument marking). `check:tokens`
+  fails an `uppercase` or a `tracking-…` that is neither.
 - **The small steps carry their floor in the token.** The root font-size is
   fluid (15.1px on a phone, 16.75px from 1280px), so `0.6875rem` computes
   10.4px on the smallest screen — under the 11px the `.meta` colour was
@@ -52,7 +53,10 @@ asks for.
   if either returns.
 - **One weight ladder: 400, 500, 600.** 700 (`font-bold`) is retired — the
   difference between 600 and 700 at 11px is one pixel of stem, and using both
-  meant two elements at the same level could disagree about emphasis.
+  meant two elements at the same level could disagree about emphasis. `<strong>`
+  is still the right tag for emphasis and a screen reader says so, but every
+  browser renders it at 700: it has to carry `font-semibold`, and `check:tokens`
+  fails one that doesn't.
 - **Headings are made with `Heading`**, not with `<h2 className="…">`.
   `<Heading level={2}>` picks the element and the step together, so "this is an
   h2" and "this looks like a heading" cannot drift apart; an `h1` that is not the
@@ -61,17 +65,18 @@ asks for.
   body size and 700 it read as a bold paragraph. An `h3` or `h4` that is really a
   caption — `Runs recorded`, `Choosing` — says `size="label"` and gets `.meta`,
   colour included, because the thing is metadata that happens to sit in the
-  outline.
+  outline. One `h1` per page, and `check:tokens` fails a file that has a second
+  visible one.
 - **A section header is `SectionIntro`**: optional caps eyebrow, heading,
   optional `.meta` figure on the same baseline, optional lede. All three
   marketing pages open with it, and `/roadmap`'s milestone groups reuse it.
 - **No arbitrary font sizes.** `text-[0.9rem]` is how a scale becomes a habit.
 
-## `.meta`, the caps label
+## `.meta` and `.caps`, the caps recipes
 
-One rule in `globals.css`: sans, 11px, `0.1em` tracking, uppercase, `ink-muted`.
-It lives in **`@layer components`**, not `utilities`, so a colour or weight
-utility on the same element still wins:
+`.meta` is one rule in `globals.css`: sans, 11px, `0.09em` tracking, uppercase,
+`ink-muted`. It lives in **`@layer components`**, not `utilities`, so a colour or
+weight utility on the same element still wins:
 
 ```tsx
 <p className="meta text-cerulean-800">Now in open beta</p>  // cerulean
@@ -81,6 +86,15 @@ utility on the same element still wins:
 That layer choice is load-bearing. In `utilities` the rule was emitted after
 Tailwind's own and won every tie at equal specificity, which greyed out eight
 labels that asked for another ink and killed three hover states with them.
+
+`.caps` is the same transform and tracking with no size, weight or colour of its
+own — the caller sets `text-micro`. It is for instrument markings: the compass
+axis ticks, the two poles of a fingerprint rail, a tag on a printable report. All
+ten of those used to spell `text-micro uppercase tracking-wide` themselves and
+disagreed about the tracking in three ways (`wide`, `wider`, `0.14em`), which is
+the drift the recipe exists to stop. A pole is 600 on the side you lean to and
+`ink-muted` on the other, and only the caller knows which, so weight and ink stay
+outside the class.
 
 ## Layout
 
@@ -254,18 +268,24 @@ cd frontend && npm run check:tokens
 `scripts/check_design_tokens.mjs` counts class strings that cannot be part of this
 system — a font size that is not one of the six, an arbitrary `text-[…]`, a
 `rounded` that is not `card` / `full` / `none` (or a side of `card`), a
-`font-serif`, a `font-mono`, a `font-bold`, an `italic`, a `borderRadius` in an
-inline style, an arbitrary `z-[…]`, a `shadow`, a four-sided box with no corner,
+`font-serif`, a `font-mono`, a `font-bold`, an `italic`, an `uppercase` or a
+`tracking-…` outside the two caps recipes, a `borderRadius` in an inline style,
+an arbitrary `z-[…]`, a `shadow`, a four-sided box with no corner,
 `font-display` at a size that is not `heading` or `display`, and `font-display`
-without `font-semibold` — and compares them with
-`scripts/design-token-baseline.json`. Comments are ignored: a docstring naming
-the old classes is prose about them, not a use of them.
+without `font-semibold` — plus two that read elements rather than classes: a
+`<strong>` with no weight on it, and a second visible `<h1>` in one file — and
+compares them with `scripts/design-token-baseline.json`. Comments are ignored: a
+docstring naming the old classes is prose about them, not a use of them.
 
-The last rules read the whole class list, not one line of it, because they are
-about a combination: a box needs a corner, and the display serif needs its
+The last class rules read the whole class list, not one line of it, because they
+are about a combination: a box needs a corner, and the display serif needs its
 weight. That is also why the box rule skips markers (`h-2 w-2`), dividers
 (`h-px`), full-bleed bands (`-mx-…`, `chrome-band`) and invisible ones
-(`sr-only`) — none of them is a box.
+(`sr-only`) — none of them is a box. The two element rules read the opening tag
+instead, because a `<strong>`'s weight lives in a class the tag does not have to
+carry: leave it out and the browser renders 700. An `sr-only` `h1` is exempt from
+the count — the results dashboard's visible top is a sticky band, and its hidden
+title is there to give the outline a first item, not to compete with one.
 
 The radius rule strips the legal spellings before it counts, so whatever is left
 is a corner the system does not have: `rounded-lg`, `rounded-[3px]`,
@@ -274,28 +294,35 @@ is a corner the system does not have: `rounded-lg`, `rounded-[3px]`,
 The baseline is a set of pins, not a permission: **a count may fall and may never
 rise.** After a migration step, lower the pins with
 `node scripts/check_design_tokens.mjs --update` and commit the JSON with the code
-that earned it. Today it holds one surface's type names — see below.
+that earned it. It is empty today, and empty is the point: `{}` means every class
+string in `frontend/app` is on the system, and the next off-system class fails.
 
 ## Deliberate exceptions
 
-- `--text-2xs` / `--text-3xs` survive as pins for `/mod/feedback`, the one
-  surface that still uses the pre-consolidation names. Nothing else may.
+- `--text-2xs` / `--text-3xs` are gone. They were pins for `/mod/feedback`
+  while that surface was migrated; the migration deleted the classes, and then
+  the tokens with them, so nothing in `@theme` is an alias for another step.
 - `rounded-full` for circles — dots, rings, markers, the radio and checkbox dots.
   It is the one shape the 6px rule does not cover, because it is not a corner.
 - `_PageHeader` (the quiz) and `_ModHeader` (the feedback queue) keep their own
   chrome. The quiz header is where `SiteHeader`'s shape came from; the moderator
-  queue sits behind a code and has not been rebuilt.
+  queue is a narrower band with three compact controls, so it takes `SiteHeader`'s
+  wordmark recipe and `control` for its buttons without taking its 40px heights.
+- The moderator gate is `max-w-md`: one field and a lede, narrower than any page
+  column. It uses the header recipe (eyebrow, h1, lede) and the `Field`/`Button`
+  recipes; only its width is its own.
 - The export canvases (`_ExportFrame` and the three cards) are laid out at a fixed
   960px and rasterised, so their type comes from the same tokens but their
   geometry is in pixels by necessity rather than preference.
 
 ## Still to migrate
 
-`app/mod/feedback/**` still uses the pre-consolidation type names — `text-2xs`,
-`text-3xs` and a handful of `text-sm` / `text-lg` steps. Its 29 occurrences are
-pinned in `design-token-baseline.json`, so the migration can happen in its own
-pass without this one regressing behind it. Everything else in `app/` is on the
-six steps, one radius, one serif, one sans and one weight ladder.
+Nothing the check can see. `app/mod/feedback/**` was the last surface on the
+pre-consolidation names — `text-2xs`, `text-3xs` and a handful of `text-sm` /
+`text-lg` steps — and its pass rewrote them onto the six steps, took `Heading`,
+`SectionIntro` and `Button` where they applied, deleted the two alias tokens, and
+emptied the baseline. Every file in `app/` is now on the six steps, one radius,
+one serif, one sans and one weight ladder.
 
 Three class lists are still written by hand, each for a reason the section above
 gives: the roadmap milestone and the match row, which override the ground or the

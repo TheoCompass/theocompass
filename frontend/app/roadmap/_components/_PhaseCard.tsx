@@ -88,9 +88,16 @@ export function PhaseCard({
 
         <div className="min-w-[12rem] flex-1">
           <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+            {/* The `sub` step, not `heading`. A phase is a level below the
+                milestone `h2` above it, and `size="heading"` put it on exactly
+                the same 28px rung as that h2 and as the page h1 — three levels
+                rendering identically, which is the one thing a heading ladder
+                must not do. `_Heading` names "a phase card's title" as the
+                archetype for this step precisely because the header already
+                has a 32px number plate, the started count and the live figure
+                carrying the block; the title only has to name it. */}
             <Heading
               level={3}
-              size="heading"
               id={`phase-${phase.index}-heading`}
               className="leading-snug"
             >

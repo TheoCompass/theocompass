@@ -122,10 +122,10 @@ export function SharePanel({
               </div>
 
               <div className="min-w-0 flex-1 md:flex md:flex-col md:p-3.5">
-                <h3 className="text-control font-semibold text-ink">
+                <Heading level={3} size="sub">
                   {artefact.title}
-                </h3>
-                <p className="mt-0.5 line-clamp-2 text-meta leading-snug text-ink-soft md:mt-1.5 md:line-clamp-none md:flex-1 md:text-control md:leading-relaxed">
+                </Heading>
+                <p className="mt-0.5 line-clamp-2 text-body leading-snug text-ink-soft md:mt-1.5 md:line-clamp-none md:flex-1 md:leading-relaxed">
                   {artefact.what}
                 </p>
               </div>

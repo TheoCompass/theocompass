@@ -68,7 +68,7 @@ export function MatchesPanel({
           gap to #2 is often noise. Details live one tap down. */}
       <div className="px-4 py-4 sm:px-8 sm:py-6">
         <div className="flex items-start gap-2.5 sm:gap-4">
-          <span className="num mt-1 shrink-0 rounded-card bg-ink px-1.5 py-1 text-micro font-semibold leading-none text-paper">
+          <span className="num mt-1 shrink-0 rounded-card bg-ink px-1.5 py-1 text-meta font-semibold leading-none text-paper">
             #{String(rank).padStart(2, "0")}
           </span>
 
@@ -132,7 +132,7 @@ export function MatchesPanel({
           />
         </div>
 
-        <p className="mt-3 text-control leading-relaxed text-ink-soft sm:text-body">
+        <p className="mt-3 text-body leading-relaxed text-ink-soft">
           {selection.description}
         </p>
 
@@ -158,7 +158,7 @@ export function MatchesPanel({
 
         <div className="border-t border-rule px-4 py-3.5 sm:px-8">
           {summary.total > 0 && summary.widestAxis && summary.widestLeft && summary.widestRight && (
-            <p className="text-control leading-relaxed text-ink-soft">
+            <p className="text-body leading-relaxed text-ink-soft">
               Largest gap:{" "}
               <span className="text-punch-ink">
                 {summary.widestLeft} to {summary.widestRight}

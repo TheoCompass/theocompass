@@ -43,7 +43,7 @@ const SIZES: Record<HeadingSize, string> = {
   heading: "font-display text-heading font-semibold",
   sub: "text-control font-semibold",
   // The caps line, as a heading: "Runs recorded", "Choosing", "Sliders". These
-  // are 11px uppercase with letterspacing, so they must be `.meta` and cannot be
+  // are 11px caps with letterspacing, so they must be `.meta` and cannot be
   // spelled out without re-inventing it. `.meta` also carries the one colour any
   // heading sets - see the note on colour above.
   label: "meta",

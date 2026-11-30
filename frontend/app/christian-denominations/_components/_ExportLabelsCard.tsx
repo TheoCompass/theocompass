@@ -182,7 +182,7 @@ export default function ExportLabelsCard({
                       className="inline-flex max-w-full flex-wrap items-center gap-x-2 gap-y-1 rounded-card border-2 py-1 pl-2 pr-1.5 text-control text-ink"
                       style={{ borderColor: tints.hue, backgroundColor: tints.wash }}
                     >
-                      <span className="shrink-0 text-micro font-semibold uppercase tracking-wider text-ink-soft">
+                      <span className="caps shrink-0 text-micro font-semibold text-ink-soft">
                         {topic}
                       </span>
                       <span className="min-w-0 leading-tight">{labelText(labelObj)}</span>

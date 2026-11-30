@@ -98,7 +98,7 @@ function AxisRow({
         <span className="flex items-baseline justify-between gap-2">
           <span className="min-w-0">
             <span
-              className={`block text-micro uppercase leading-tight tracking-wide ${
+              className={`caps block text-micro ${
                 isLeft ? "font-semibold text-ink" : "text-ink-muted"
               }`}
             >
@@ -115,7 +115,7 @@ function AxisRow({
           </span>
           <span className="min-w-0 text-right">
             <span
-              className={`block text-micro uppercase leading-tight tracking-wide ${
+              className={`caps block text-micro ${
                 isRight ? "font-semibold text-ink" : "text-ink-muted"
               }`}
             >
@@ -176,7 +176,7 @@ function AxisRow({
         {/* The topic, always, plus the cue that says this row opens. Before
             this line there was no hint that the row did anything at all: the
             definitions lived behind an invisible tap target. */}
-        <span className="flex items-baseline justify-between gap-2 pb-1.5 text-micro">
+        <span className="flex items-baseline justify-between gap-2 pb-1.5 text-meta">
           <span className="min-w-0 text-ink-muted">{labels.desc}</span>
           <span className="inline-flex shrink-0 items-center gap-0.5 font-medium text-ink-muted underline decoration-dotted underline-offset-2">
             Details
@@ -190,7 +190,7 @@ function AxisRow({
 
         {/* Always-on verdict: colour and words, no tap required. */}
         {hasCompare && gapStyle && gap !== null && gapUnits !== null && (
-          <span className="flex items-center justify-between gap-2 pb-1.5 text-micro">
+          <span className="flex items-center justify-between gap-2 pb-1.5 text-meta">
             <span className="flex items-center gap-1 font-semibold" style={{ color: gapStyle.hex }}>
               <span
                 aria-hidden="true"
@@ -207,20 +207,20 @@ function AxisRow({
       </button>
 
       {isZoomed && (
-        <div className="mb-2 rounded-card border border-rule bg-cerulean-50 px-3 py-2.5 text-control leading-relaxed">
+        <div className="mb-2 rounded-card border border-rule bg-cerulean-50 px-3 py-2.5 text-body leading-relaxed">
           {/* Both ends, in full. The topic line above the rail names the axis;
               these two sentences say what each pole actually teaches, so a
               reader can place themselves without leaving the results. */}
           {labels.poles && (
             <dl className="border-b border-rule pb-2">
               <div>
-                <dt className="text-micro font-semibold uppercase tracking-wide text-ink-soft">
+                <dt className="meta text-ink-soft">
                   {labels.left}
                 </dt>
                 <dd className="mt-0.5 text-ink-muted">{labels.poles.left}</dd>
               </div>
               <div className="mt-1.5">
-                <dt className="text-micro font-semibold uppercase tracking-wide text-ink-soft">
+                <dt className="meta text-ink-soft">
                   {labels.right}
                 </dt>
                 <dd className="mt-0.5 text-ink-muted">{labels.poles.right}</dd>
@@ -231,22 +231,26 @@ function AxisRow({
             {isNeutral ? (
               <>
                 You sit at the midpoint, between{" "}
-                <strong className="text-ink">{labels.left}</strong> and{" "}
-                <strong className="text-ink">{labels.right}</strong>.
+                <strong className="font-semibold text-ink">{labels.left}</strong> and{" "}
+                <strong className="font-semibold text-ink">{labels.right}</strong>.
               </>
             ) : (
               <>
-                You sit at <strong className="num text-ink">{formatSigned(signed)}</strong>,
-                leaning toward <strong className="text-ink">{leanPole}</strong>, away from{" "}
-                {otherLabel}.
+                You sit at{" "}
+                <strong className="num font-semibold text-ink">{formatSigned(signed)}</strong>,
+                leaning toward <strong className="font-semibold text-ink">{leanPole}</strong>, away
+                from {otherLabel}.
               </>
             )}
           </p>
           {hasCompare && (
             <p className="mt-1 text-ink-muted">
-              <strong className="text-ink">{compareName}</strong> sits at{" "}
-              <strong className="num text-ink">{formatSigned(compareSigned)}</strong>:{" "}
-              <strong style={{ color: gapStyle?.hex }}>{gapStyle?.label}</strong>.
+              <strong className="font-semibold text-ink">{compareName}</strong> sits at{" "}
+              <strong className="num font-semibold text-ink">{formatSigned(compareSigned)}</strong>:{" "}
+              <strong className="font-semibold" style={{ color: gapStyle?.hex }}>
+                {gapStyle?.label}
+              </strong>
+              .
             </p>
           )}
         </div>
@@ -413,14 +417,16 @@ export function FingerprintPanel({
           </div>
           <div className="mt-1.5 flex flex-wrap gap-x-4 gap-y-1 text-meta text-ink-muted">
             <span>
-              <strong className="num text-ink">{compareStats.aligned}</strong> of{" "}
+              <strong className="num font-semibold text-ink">{compareStats.aligned}</strong> of{" "}
               {compareStats.total} aligned
             </span>
             <span>
-              <strong className="num text-ink">{compareStats.moderate}</strong> moderate
+              <strong className="num font-semibold text-ink">{compareStats.moderate}</strong>{" "}
+              moderate
             </span>
             <span>
-              <strong className="num text-ink">{compareStats.divergent}</strong> diverging
+              <strong className="num font-semibold text-ink">{compareStats.divergent}</strong>{" "}
+              diverging
             </span>
           </div>
         </div>
@@ -453,7 +459,7 @@ export function FingerprintPanel({
                   <span className="block truncate text-control font-medium text-ink">
                     {catData.label}
                   </span>
-                  <span className="meta block truncate normal-case tracking-normal">
+                  <span className="text-meta block truncate text-ink-muted leading-tight">
                     {catData.desc}
                   </span>
                 </span>

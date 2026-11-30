@@ -120,7 +120,7 @@ export function LiveStatsPanel({ stats }: { stats: QuizStats }) {
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
               <p className="meta text-cerulean-800">Collective results</p>
-              <Heading level={3} size="heading" id="collective-results-title" className="mt-1">
+              <Heading level={2} size="heading" id="collective-results-title" className="mt-1">
                 What everyone&rsquo;s answers add up to
               </Heading>
             </div>

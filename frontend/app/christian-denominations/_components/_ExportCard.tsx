@@ -125,7 +125,7 @@ const ExportCard = forwardRef<HTMLDivElement, ExportCardProps>(function ExportCa
 
         <p className="mt-3">
           <span
-            className="inline-block rounded-card border px-2 py-0.5 text-meta font-semibold uppercase tracking-[0.14em]"
+            className="inline-block rounded-card border px-2 py-0.5 meta font-semibold"
             style={{ color: trophyTier.hex, borderColor: `${trophyTier.hex}55` }}
           >
             {trophyTier.badge}

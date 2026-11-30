@@ -37,6 +37,15 @@ const ExportFrame = forwardRef<HTMLDivElement, ExportFrameProps>(function Export
   return (
     <div
       ref={ref}
+      /* Off-screen, not absent: html2canvas-pro has to lay the report out to
+         rasterise it. That is a rendering need, not a claim that the copy is
+         part of the page - and every report card starts with an `<h1>` for the
+         reader of the downloaded file. Left in the tree, those headings gave
+         the results view a second (invisible) h1 and shipped focusable links
+         with no visual counterpart. `inert` removes them from focus order and
+         the accessibility tree without touching layout or the capture. */
+      inert
+      aria-hidden="true"
       className="absolute w-[960px] overflow-hidden bg-paper-raised font-sans text-ink"
       style={{ left: "-9999px", top: "0" }}
     >

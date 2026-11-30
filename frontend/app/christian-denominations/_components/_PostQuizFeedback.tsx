@@ -16,6 +16,7 @@ import { createClientId, submitQuizFeedback, type FeedbackStance } from "../../.
 import { trackEvent } from "../../../lib/gtag";
 import { APP_VERSION } from "../../../lib/site";
 import { Button } from "../../_components/_Button";
+import { SectionIntro } from "../../_components/_Heading";
 import { SHELL_GUTTERS, WIDTHS } from "./_Shell";
 
 /**
@@ -627,7 +628,7 @@ function PickerBox({
           </div>
         )}
       </div>
-      <p id={statusId} role="status" className="mt-1 text-micro text-ink-muted">
+      <p id={statusId} role="status" className="mt-1 text-meta text-ink-muted">
         {status(choices.length - 1, query)}
       </p>
     </div>
@@ -974,13 +975,13 @@ export function PostQuizFeedback({
         className="card mt-8 max-w-[64rem] p-5 md:p-7"
       >
         <header>
-          <p className="meta text-cerulean-800">Your feedback</p>
-          <h2 id={headingId} className="mt-1 font-display text-heading font-semibold text-ink">
-            How did that go?
-          </h2>
-          <p className="mt-2 text-meta leading-relaxed text-ink-soft">
-            Anonymous. Nothing you type is published.
-          </p>
+          <SectionIntro
+            id={headingId}
+            level={2}
+            eyebrow="Your feedback"
+            title="How did that go?"
+            lede="Anonymous. Nothing you type is published."
+          />
         </header>
 
         {sent ? (
@@ -1110,7 +1111,7 @@ export function PostQuizFeedback({
                       className={choiceClass(fitStance === option.value)}
                     >
                       <span className="block">{option.label}</span>
-                      <span className="mt-0.5 block text-micro font-normal text-ink-muted">
+                      <span className="mt-0.5 block text-meta font-normal text-ink-muted">
                         {option.hint}
                       </span>
                     </button>
@@ -1183,7 +1184,7 @@ export function PostQuizFeedback({
                 placeholder="One line is plenty — what felt off, or what felt right."
                 className="field mt-1 w-full bg-paper px-3 py-2 text-control text-ink placeholder:text-ink-muted"
               />
-              <p className="mt-1 flex flex-wrap justify-between gap-2 text-micro text-ink-muted">
+              <p className="mt-1 flex flex-wrap justify-between gap-2 text-meta text-ink-muted">
                 <span>Read by a moderator. Never published.</span>
                 <span className="num">
                   {comment.length}/{NOTE_MAX}

@@ -48,7 +48,7 @@ function AxisRow({ axis, score }: { axis: string; score: number | undefined }) {
       <div className="flex items-baseline justify-between gap-2">
         <span className="min-w-0">
           <span
-            className={`block text-micro uppercase leading-tight tracking-wide ${
+            className={`caps block text-micro ${
               isLeft ? "font-semibold text-ink" : "text-ink-muted"
             }`}
           >
@@ -67,7 +67,7 @@ function AxisRow({ axis, score }: { axis: string; score: number | undefined }) {
         </span>
         <span className="min-w-0 text-right">
           <span
-            className={`block text-micro uppercase leading-tight tracking-wide ${
+            className={`caps block text-micro ${
               isRight ? "font-semibold text-ink" : "text-ink-muted"
             }`}
           >

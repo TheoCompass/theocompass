@@ -46,7 +46,10 @@ export function RunnerUpList({
   return (
     <section className="mt-12" aria-labelledby="runner-ups-heading">
       <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-rule pb-2">
-        <Heading level={2} size="label" id="runner-ups-heading">
+        {/* h3, not h2: this list is a sub-block of the match above it, and the
+            other four tabs' panels are h2 at 28px. Same level with an 11px
+            caption was the one place the outline and the picture disagreed. */}
+        <Heading level={3} size="label" id="runner-ups-heading">
           Other close {listLabel}
         </Heading>
         <span className="meta num">{total} ranked</span>
@@ -104,7 +107,7 @@ export function RunnerUpList({
                     >
                       {item.name}
                     </span>
-                    <span className="meta block truncate normal-case tracking-normal">
+                    <span className="text-meta block truncate text-ink-muted leading-tight">
                       {item.sublabel}
                       {item.isActive === false ? " / historical" : ""}
                     </span>

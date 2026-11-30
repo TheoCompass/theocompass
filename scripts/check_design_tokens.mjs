@@ -10,13 +10,17 @@
  * It does not try to be clever. It counts class strings that cannot be part of
  * the system — a font size that is not one of the six, an arbitrary
  * `text-[0.9rem]`, a `rounded-lg`, a `font-serif`, a `font-mono`, an `italic`, a
- * `font-bold`, a four-sided box with no corner — and compares the counts with
- * `design-token-baseline.json`.
+ * `font-bold`, an `uppercase` or a `tracking-wide` outside `.meta`/`.caps`, a
+ * `<strong>` with no weight on it, a second visible `<h1>` — and compares the
+ * counts with `design-token-baseline.json`.
  *
- * The baseline exists because `/mod/feedback` still uses two of the
- * pre-consolidation steps (`text-2xs`, `text-3xs`). Those are pins, not
- * permissions: a count may fall and may never rise, so that surface can be
- * finished in its own pass without this pass regressing behind it.
+ * The baseline is empty. It held `/mod/feedback`'s two pre-consolidation steps
+ * (`text-2xs`, `text-3xs`) and the `text-sm`/`text-lg` names beside them while
+ * that surface was migrated; that pass is done, so the pins are at zero. A pin
+ * may fall and may never rise, and zero is the floor: every class string in
+ * `frontend/app` is now on the system, and the next off-system class fails here.
+ * `--update` still exists to accept a deliberate new exception, which is the one
+ * way the JSON should ever change again.
  *
  * Usage:
  *   node scripts/check_design_tokens.mjs           # compare with the baseline
@@ -72,6 +76,25 @@ const RULES = [
     // word: a synthesised oblique is the bug.
     re: /(?<![-\w])italic\b/g,
     hint: "no italics: emphasis is weight and ink, not a slant",
+  },
+  {
+    id: "stray-caps",
+    // `normal-case` is the reset: it does not contain the word, so this fires on
+    // the *applied* transform only. Two recipes own it — `.meta` at 11px for the
+    // label line, `.caps` at whatever `text-micro` sets for instrument markings.
+    // Ten markings spelled it themselves, with three different trackings, which
+    // is why both caps rules exist.
+    re: /(?<![-\w])uppercase\b/g,
+    hint: "caps belong to `.meta` (11px label) or `.caps` (10px marking), never to a caller",
+  },
+  {
+    id: "stray-tracking",
+    // Two spellings are legal and neither adds the caps tracking: `tracking-tight`
+    // is the wordmark lockup, which is set tighter on purpose, and
+    // `tracking-normal` is the reset that takes the letterspacing back off an
+    // aside inside a `.meta` line.
+    re: /\btracking-(?!tight\b|normal\b)[\w[]/g,
+    hint: "letterspacing is part of a recipe (`0.09em` in `.meta`/`.caps`); `tracking-tight` and `tracking-normal` are the only exceptions",
   },
   {
     id: "stray-radius",
@@ -156,6 +179,47 @@ const CLASS_RULES = [
   },
 ];
 
+/**
+ * The two rules about an *element*, not a class string.
+ *
+ * A flat regex over the file cannot tell a weighted `<strong>` from an
+ * unweighted one, and the `h1` rule is about how many tags there are, not
+ * whether. Both read the opening tag.
+ */
+const ELEMENT_RULES = [
+  {
+    id: "unweighted-strong",
+    // Browsers render `<strong>` at 700, and 700 is retired: emphasis here is
+    // 600. The tag is still the right one - a screen reader announces it as
+    // emphasis - so the fix is to tell the weight, not to swap in a `span`.
+    find(text) {
+      return [...text.matchAll(/<strong\b[^>]*>/g)]
+        .map((match) => match[0])
+        .filter((tag) => !/\bfont-(?:medium|semibold|normal)\b/.test(tag));
+    },
+    hint: "`<strong>` renders at 700: add `font-semibold` (the ladder's 600) or use a `span`",
+  },
+  {
+    id: "second-h1",
+    // At most one *visible* `h1` per file, because a page has one and the file
+    // that owns it is the page. The h1 itself usually comes from
+    // `<SectionIntro level={1}>`, so most files have none and pass.
+    // `sr-only` is exempt: the results dashboard's visible top is a sticky band,
+    // and its hidden h1 is the outline's title rather than a second heading.
+    find(text) {
+      return [...text.matchAll(/<h1\b[^>]*>/g)]
+        .map((match) => match[0])
+        .filter((tag) => !/\bsr-only\b/.test(tag))
+        .slice(1);
+    },
+    hint: "one `h1` per page: a second visible one splits the outline (`sr-only` is exempt)",
+  },
+];
+
+/** The hint for an id, whichever of the two lists it came from. */
+const hintFor = (ruleId) =>
+  [...RULES, ...ELEMENT_RULES].find((rule) => rule.id === ruleId)?.hint ?? "";
+
 function walk(dir) {
   return readdirSync(dir).flatMap((entry) => {
     const path = join(dir, entry);
@@ -196,6 +260,11 @@ function count() {
         if (rule.test(cls)) bump(file, rule.id);
       }
     }
+    for (const rule of ELEMENT_RULES) {
+      const hits = rule.find(text).length;
+      if (hits === 0) continue;
+      counts[`${file} ${rule.id}`] = hits;
+    }
   }
   return counts;
 }
@@ -232,19 +301,17 @@ for (const [key, pinned] of Object.entries(baseline)) {
 
 for (const { key, pinned, n } of improvements) {
   const [file, ruleId] = key.split(" ");
-  const hint = RULES.find((rule) => rule.id === ruleId)?.hint ?? "";
-  console.log(`  lower the baseline: ${file} ${ruleId} ${pinned} -> ${n} (${hint})`);
+  console.log(`  lower the baseline: ${file} ${ruleId} ${pinned} -> ${n} (${hintFor(ruleId)})`);
 }
 
 if (regressions.length > 0) {
   console.error("design tokens: new off-system classes");
   for (const { key, pinned, n } of regressions) {
     const [file, ruleId] = key.split(" ");
-    const hint = RULES.find((rule) => rule.id === ruleId)?.hint ?? "";
-    console.error(`  ${file}: ${ruleId} ${pinned} -> ${n} - ${hint}`);
+    console.error(`  ${file}: ${ruleId} ${pinned} -> ${n} - ${hintFor(ruleId)}`);
   }
   console.error(
-    "\nUse the recipe instead (Heading, SectionIntro, Section, Container, Button, .meta),\n" +
+    "\nUse the recipe instead (Heading, SectionIntro, Section, Container, Button, .meta, .caps),\n" +
       "or lower the pin deliberately with `node scripts/check_design_tokens.mjs --update`."
   );
   process.exit(1);
