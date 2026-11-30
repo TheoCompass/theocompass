@@ -1639,7 +1639,7 @@ export default function QuizController() {
           id="main-content"
           className="mx-auto flex w-full max-w-[56rem] flex-grow flex-col px-4 py-6 md:px-8 md:py-10 animate-fade-in"
         >
-          <div className="card px-4 py-6 sm:px-8 sm:py-8">
+          <div className="card shadow-plate px-4 py-6 sm:px-8 sm:py-8">
             <Heading level={1} size="heading" className="text-ink">
               How to take the quiz
             </Heading>

@@ -424,7 +424,7 @@ export function FingerprintPanel({
       {compareStats && compareDenom && (
         <div
           key={compareDenom.name}
-          className="card mt-3 animate-fade-in p-2.5 sm:p-3"
+          className="card shadow-plate mt-3 animate-fade-in p-2.5 sm:p-3"
         >
           <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
             <p className="text-control text-ink-soft">
@@ -458,7 +458,7 @@ export function FingerprintPanel({
           const headerId = `fingerprint-header-${catKey}`;
 
           return (
-            <section key={catKey} aria-labelledby={headerId} className="card self-start">
+            <section key={catKey} aria-labelledby={headerId} className="card shadow-plate self-start">
               {/* A label, not a title: the shared `.meta` caps line is what the
                   other results surfaces use for a group name, and at 11px it
                   cannot be mistaken for the 13px row titles beneath it. The

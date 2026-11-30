@@ -177,6 +177,10 @@ at all and one had it in the accent hue, so a reader tabbing down a form saw
 "focused" change colour between controls. It is cerulean now, and every field
 gets it.
 
+It also now sits *in* its surface: a 1px navy inset inside the top edge and the
+light bottom edge a `.well` has. That is a shadow line, not a repaint, so
+`bg-paper` on a card and a field on paper still read against their parents.
+
 Two things keep this honest. The tokens hold one radius, and `check:tokens` fails
 any `rounded` that is not `card`, `full`, `none` or a side of `card` — including
 `rounded-t-[1px]` and a bare `rounded` — and fails any four-sided box that has no
@@ -197,6 +201,10 @@ survived one refactor.
   navy is the most contrast a dark surface can offer), the secondary a cerulean
   hairline, the ghost cerulean text. The hero is the only caller today.
 - Navigation stays a link (`ButtonLink`); `Button` is for actions.
+- **A filled control is a plate; a hairline one is flat.** `primary` — and its
+  `danger` and `inverse` tones — carries `shadow-plate`; every variant presses
+  1px on `:active`. `secondary` and `ghost` keep their hairline, which has no
+  thickness to lift.
 - `buttonClasses({ variant, size })` is the escape hatch for a control that has to
   stay a native element — a `<summary>`, a filter chip with `aria-pressed`.
 - **A state is a fill or a tint, never a ground.** A control that is *on* takes a
@@ -266,6 +274,76 @@ of that.
   cannot loop, and it is never the only carrier of the answer, which is why the
   guard can delete it without losing a word.
 
+## Depth
+
+Depth is a closed scale of three navy-tinted shadows plus two insets,
+defined in `globals.css` and enforced by `check:tokens`:
+
+| class | use |
+| --- | --- |
+| `shadow-plate` | a resting card or panel, a filled `Button`, a belief chip, the chosen segment of a switch |
+| `shadow-lift` | hover, keyboard focus, selection, the #1 match |
+| `shadow-float` | dialogs and the phone drawer |
+| inset in `.well` / `.field` | plots, figures, inputs |
+| inset in `.groove` | a slider track — recessed, with no ground or border |
+| `float-up` | the consent bar, the one bar that sits over content from below |
+
+The colour is navy (#1d3557) at 4-30%, never black: on honeydew a black
+shadow reads as dirt, a navy one as an edge. Offsets are short (1-2px contact,
+24-80px ambient at negative spread), so a plate looks lit rather than hovering
+in fog. The values live in `:root` as `--depth-*` rather than inside the three
+classes, because the pressed state is the plate inverted and not a fourth
+elevation.
+
+Each raised stack also carries a **bevel**: 1px of white inside the top edge
+and 1px of navy inside the bottom border, with a recess (`.well`, `.field`,
+`.groove`) turning the pair the other way, because a recess catches light where
+a raised plate loses it. The lit line only reads on a tinted plate — white on
+white is nothing — but the bottom line reads on every white card, and that is
+what separates a printed plate from a pasted one.
+
+**A card is lifted off the page; a control is pressed into it.** A filled
+`Button` stands on `shadow-plate` and, on `:active`, drops to `--depth-pressed`
+and travels 1px down (`.press`). Secondary and ghost controls stay flat — a
+hairline has no thickness to lift. `.lift:focus-within` gives a keyboard
+reader the raise a mouse gets, `.lift:active` puts the card back on the plate,
+and both the lift and the press gate their transform on
+`prefers-reduced-motion: no-preference`: the shadow change is the state and
+always ships.
+
+**Depth marks what you can take hold of, never what you measure.** The stance
+sliders are the only bars in the product with something to grab: their thumb
+stands on `--depth-plate` and the track it rides is a `.groove`, so the control
+reads as a knob in a slot. Everything that encodes a number stays flat — the
+`MatchMeter`, the `CertaintyMeter` slots, quiz and roadmap progress. A shadow's
+area grows with the length of the bar under it, so shading a bar would state the
+value twice, the second time as weight; and the export canvas is rasterised
+without box-shadow, so a depth cue on a data mark would be on screen and missing
+from the artefact people share.
+
+The fade is reached by a choice and by nothing else. Nothing in the label cloud
+recedes while the pointer crosses it; open one belief and every other chip drops
+to 80%, the measured floor at which its text and its tinted border still clear
+AA. A preview of a state puts the page's emphasis on the pointer's last position
+rather than on the decision the reader actually made.
+
+**One shadow per stack.** A plate inside a plate is a `.well`, never a second
+shadow; a card inside a card is the one arrangement this scale cannot
+describe. Gradients follow the same discipline — they may describe a lit
+surface (the `chrome-band`, the hero spotlight and grain, a `.well` or
+`.field` top shade) and never an arbitrary decoration. And a shadow never
+carries meaning alone: the chosen answer keeps its border and tick, the top
+match its rank.
+
+**A ranked ground carries no shadow.** The five tier cards in the label cloud
+stand on the `plate-1 … plate-5` ramp, and they are the one card species in the
+product with no `shadow-plate`. The ramp exists so the five read as one scale
+rather than five panels, and a shadow under each would undo exactly that; under
+`plate-1`, already the darkest ink on the card, it would also say nothing at
+all. So a control may stand on the plate it lives in — a filled `Button`, a
+belief chip, the chosen segment of a switch — but a *ground* never gets one on
+top of it.
+
 ## The ratchet
 
 ```bash
@@ -277,7 +355,7 @@ system — a font size that is not one of the six, an arbitrary `text-[…]`, a
 `rounded` that is not `card` / `full` / `none` (or a side of `card`), a
 `font-serif`, a `font-mono`, a `font-bold`, an `italic`, an `uppercase` or a
 `tracking-…` outside the two caps recipes, a `borderRadius` in an inline style,
-an arbitrary `z-[…]`, a `shadow`, a four-sided box with no corner,
+an arbitrary `z-[…]`, a `shadow` outside the elevation scale, a four-sided box with no corner,
 `font-display` at a size that is not `heading` or `display`, and `font-display`
 without `font-semibold` — plus two that read elements rather than classes: a
 `<strong>` with no weight on it, and a second visible `<h1>` in one file — and

@@ -37,7 +37,7 @@ export function SiteFooter() {
   const pathname = usePathname();
 
   return (
-    <footer className="mt-auto w-full border-t border-rule bg-paper-raised py-6 md:py-8">
+    <footer className="mt-auto w-full border-t border-rule bg-gradient-to-b from-paper-raised to-cerulean-50 py-6 md:py-8">
       <Container width="article" className="flex flex-col items-center text-center">
         <p className="max-w-[34ch] text-body leading-relaxed text-ink-soft md:max-w-none">
           &ldquo;He is before all things, and in him all things hold together.&rdquo; &ndash;

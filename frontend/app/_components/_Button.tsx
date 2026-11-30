@@ -23,8 +23,10 @@ export { cx };
  * offer, and a cerulean fill there competes with the ground it sits on.
  *
  * Heights are 40/44px so the same component is a touch target on a phone and a
- * comfortable control on desktop. Focus comes from the global `:focus-visible`
- * rule in `globals.css`; never suppress it here.
+ * comfortable control on desktop. A filled variant stands on `shadow-plate` and
+ * presses 1px into the page on `:active` (`.press`); secondary and ghost stay
+ * flat, because a hairline has no thickness to lift. Focus comes from the
+ * global `:focus-visible` rule in `globals.css`; never suppress it here.
  */
 
 export type ButtonVariant = "primary" | "secondary" | "ghost";
@@ -35,7 +37,7 @@ export type ButtonTone = "default" | "danger" | "inverse";
  *  already import it from here. */
 
 const BASE =
-  "inline-flex items-center justify-center gap-2 rounded-card text-control font-medium transition-colors disabled:pointer-events-none disabled:opacity-50";
+  "inline-flex items-center justify-center gap-2 rounded-card text-control font-medium press disabled:pointer-events-none disabled:opacity-50";
 
 const SIZES: Record<ButtonSize, string> = {
   sm: "h-10 px-3",
@@ -43,7 +45,8 @@ const SIZES: Record<ButtonSize, string> = {
 };
 
 const VARIANTS: Record<ButtonVariant, string> = {
-  primary: "bg-accent text-white hover:bg-accent-deep",
+  /** A filled control stands on the plate rung; a press drops it to the pressed one. */
+  primary: "bg-accent text-white shadow-plate hover:bg-accent-deep",
   secondary:
     "border border-rule-strong text-ink hover:border-accent hover:text-accent-deep",
   ghost: "text-ink-soft hover:bg-muted-soft hover:text-ink",
@@ -51,7 +54,7 @@ const VARIANTS: Record<ButtonVariant, string> = {
 
 /** `punch-ink` is the palette's readable red (5.9:1 on paper). */
 const DANGER: Record<ButtonVariant, string> = {
-  primary: "bg-punch-ink text-white hover:bg-punch-900",
+  primary: "bg-punch-ink text-white shadow-plate hover:bg-punch-900",
   secondary:
     "border border-punch-300 text-punch-ink hover:border-punch-ink hover:bg-punch-soft",
   ghost: "text-punch-ink hover:bg-punch-soft",
@@ -59,7 +62,7 @@ const DANGER: Record<ButtonVariant, string> = {
 
 /** For navy grounds. The primary is a paper plate; the other two are hairlines. */
 const INVERSE: Record<ButtonVariant, string> = {
-  primary: "bg-paper text-cerulean-900 hover:bg-cerulean-100",
+  primary: "bg-paper text-cerulean-900 shadow-plate hover:bg-cerulean-100",
   secondary:
     "border border-cerulean-300/60 text-paper hover:border-paper hover:bg-cerulean-900/40",
   ghost: "text-cerulean-100 hover:bg-cerulean-900/50 hover:text-paper",
@@ -217,7 +220,7 @@ export function IconButton({
       aria-label={label}
       title={label}
       className={cx(
-        "inline-flex items-center justify-center rounded-card transition-colors disabled:pointer-events-none disabled:opacity-50",
+        "inline-flex items-center justify-center rounded-card press disabled:pointer-events-none disabled:opacity-50",
         ICON_SIZES[size],
         tone === "danger" ? DANGER[variant] : VARIANTS[variant],
         className,

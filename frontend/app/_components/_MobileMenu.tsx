@@ -80,7 +80,7 @@ export function MobileMenu({ current }: { current?: string }) {
             aria-label="Site menu"
             tabIndex={-1}
             onKeyDown={trapTab}
-            className="animate-fade-in absolute inset-x-0 top-full z-10 border-b border-rule bg-paper-raised outline-none"
+            className="animate-fade-in absolute inset-x-0 top-full z-10 border-b border-rule bg-paper-raised shadow-float outline-none"
           >
             <div className="flex items-center justify-between border-b border-rule px-5 py-1.5">
               <span className="meta">Menu</span>

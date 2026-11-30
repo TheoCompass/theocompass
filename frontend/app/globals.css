@@ -4,7 +4,9 @@
    TheoCompass design tokens — "Cool Instrument"
    A precision navigational instrument: cool white ground, white plates,
    one blue (the logo's), hairline rules, blue-weighted data ramps.
-   Depth comes from lightness, never from shadow. One warm foil, used rarely.
+   Depth comes from a short, navy-tinted elevation scale - plate, lift, float -
+   each with a 1px bevel, and from gradients that read as lit surfaces. A card
+   is lifted off the page, a control is pressed into it. One warm foil.
    ========================================================================= */
 @theme {
   /* ─── Ground ──────────────────────────────────────────────────────────────
@@ -216,6 +218,47 @@
      rather than designed.                                                    */
 }
 
+/* Depth, as values. Not in `@theme`: these back hand-written classes, not
+   generated utilities, and a `--shadow-*` name would make Tailwind generate a
+   `shadow-plate` of its own that disagreed with this one. Four stacks, one
+   place; the pressed layer is not a fifth elevation, it is the plate inverted.
+
+   Each raised stack opens with a bevel: a 1px lit top edge, then a 1px navy
+   line inside the bottom border. The lit edge only reads on a tinted plate -
+   white on white is nothing - but the bottom line reads on every white one,
+   and that pair is what makes a card look printed rather than pasted. `.well`
+   inverts the pair (light at the bottom) because a recess catches light where
+   a raised plate loses it. */
+:root {
+  --depth-plate:
+    inset 0 1px 0 0 rgb(255 255 255 / 0.55),
+    inset 0 -1px 0 0 rgb(29 53 87 / 0.06),
+    0 1px 0 0 rgb(29 53 87 / 0.04),
+    0 2px 4px -2px rgb(29 53 87 / 0.10),
+    0 10px 24px -18px rgb(29 53 87 / 0.22);
+  --depth-lift:
+    inset 0 1px 0 0 rgb(255 255 255 / 0.65),
+    inset 0 -1px 0 0 rgb(29 53 87 / 0.07),
+    0 1px 0 0 rgb(29 53 87 / 0.05),
+    0 6px 14px -6px rgb(29 53 87 / 0.16),
+    0 18px 36px -26px rgb(29 53 87 / 0.22);
+  --depth-float:
+    inset 0 1px 0 0 rgb(255 255 255 / 0.75),
+    inset 0 -1px 0 0 rgb(29 53 87 / 0.08),
+    0 2px 4px -2px rgb(29 53 87 / 0.12),
+    0 12px 28px -12px rgb(29 53 87 / 0.22),
+    0 40px 80px -40px rgb(29 53 87 / 0.30);
+  /* Nothing rests here: the plate with the light taken out, for the moment a
+     filled control is held down. */
+  --depth-pressed:
+    inset 0 1px 2px 0 rgb(29 53 87 / 0.16),
+    inset 0 -1px 0 0 rgb(255 255 255 / 0.35);
+  /* A bottom bar's shadow goes up, so it cannot share `float`. */
+  --depth-rise:
+    0 -2px 4px -2px rgb(29 53 87 / 0.12),
+    0 -12px 28px -12px rgb(29 53 87 / 0.28);
+}
+
 @layer base {
   /* ── UI density ─────────────────────────────────────────────────────────
      The root font-size IS the size setting. Two multipliers combine:
@@ -335,11 +378,21 @@
      recessed only because its parent is paper-raised. On a paper ground it is
      just a box, which is what the quiz's question panel and the live stats'
      figures want — a chart plot inside a panel, a figure inside a card, the
-     question above the answers. */
+     question above the answers. The inset and top wash make the recess read
+     on paper too; both are 1-2px, so it stays quiet. */
   .well {
     background-color: var(--color-paper);
+    background-image: linear-gradient(to bottom, rgb(29 53 87 / 0.025), transparent 42%);
     border: 1px solid var(--color-rule);
     border-radius: var(--radius-card);
+    box-shadow: inset 0 1px 2px 0 rgb(29 53 87 / 0.07), inset 0 -1px 0 0 rgb(255 255 255 / 0.55);
+  }
+
+  .grain {
+    background-image: url(data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%22180%22%20height=%22180%22%3E%3Cfilter%20id=%22n%22%3E%3CfeTurbulence%20type=%22fractalNoise%22%20baseFrequency=%220.85%22%20numOctaves=%223%22%20stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect%20width=%22100%25%22%20height=%22100%25%22%20filter=%22url%28%23n%29%22/%3E%3C/svg%3E);
+    background-size: 180px 180px;
+    mix-blend-mode: overlay;
+    opacity: 0.045;
   }
 
   /* A field is a hairline, not a plate. The ground stays with the surface it
@@ -347,10 +400,19 @@
      raised field on a raised card has no edge to show. The edge and the focus
      ring are the recipe, and the ring is why it exists: six of the ten fields
      had no focus state at all, one drew its ring in cerulean and one in the
-     accent hue, so tabbing across a form changed the colour of "focused". */
+     accent hue, so tabbing across a form changed the colour of "focused".
+
+     The recess is a shadow line, not a ground: 1px of navy inside the top edge
+     and the light bottom edge `.well` has. It never repaints the field, so a
+     field on paper and a `bg-paper` field inside a card both still read against
+     their parent - which is why the ground rule above still holds. */
   .field {
     border: 1px solid var(--color-rule-strong);
     border-radius: var(--radius-card);
+    background-image: linear-gradient(to bottom, rgb(29 53 87 / 0.025), transparent 42%);
+    box-shadow:
+      inset 0 1px 2px 0 rgb(29 53 87 / 0.06),
+      inset 0 -1px 0 0 rgb(255 255 255 / 0.5);
   }
 
   .field:focus-visible {
@@ -358,10 +420,39 @@
     outline-offset: 1px;
   }
 
+  /* The one bar a reader can take hold of. A slider thumb rides in a groove and
+     stands on it, which is why it takes `--depth-plate` rather than a second
+     inset: the ambient pass of that stack is negative enough to vanish under a
+     20px puck, leaving the 2px contact shadow that says "on the track". Written
+     here, and not as an arbitrary variant beside the rest of the thumb, because
+     `check:tokens` cannot see a box-shadow written inside a pseudo-element. */
+  .range-thumb::-webkit-slider-thumb {
+    box-shadow: var(--depth-plate);
+  }
+
+  .range-thumb::-moz-range-thumb {
+    box-shadow: var(--depth-plate);
+  }
+
+  /* A rule is engraved, not drawn: the hairline plus one white pixel beneath
+     it, which is the whole difference between a divider on paper and a divider
+     in a UI kit. */
   .rule {
     height: 1px;
     width: 100%;
     background-color: var(--color-rule);
+    box-shadow: 0 1px 0 0 rgb(255 255 255 / 0.6);
+  }
+
+  /* A groove is the recess for a track. It takes no ground and no border:
+     `.well` and `.field` describe a surface and a track does not have one — at
+     4px a border would double its height. Same 1px pair as `.well`, turned
+     down. Where the fill covers the groove the groove is hidden, and that is
+     the point: a gauge is read by how far the fill has climbed the slot. */
+  .groove {
+    box-shadow:
+      inset 0 1px 1px 0 rgb(29 53 87 / 0.12),
+      inset 0 -1px 0 0 rgb(255 255 255 / 0.5);
   }
 
   /* Tabular figures for every score, rank and comparison */
@@ -398,6 +489,64 @@
       var(--color-paper) 100%
     );
     border-bottom: 1px solid var(--color-cerulean-300);
+    box-shadow: 0 1px 0 0 rgb(29 53 87 / 0.04), 0 10px 20px -18px rgb(29 53 87 / 0.24);
+  }
+
+  /* A plate that can be picked up: transform and shadow share one curve, and
+     the transform is gated so a reduced-motion reader gets the cue, no motion.
+     `:focus-within` is the keyboard's hover - a card reached with Tab raises
+     the way one reached with a mouse does. `opacity` rides the same curve
+     because a fade here is always a state a reader chose (a quiet card, a
+     belief chip opened), and it arrives with the shadow that explains it
+     rather than snapping ahead of it. */
+  .lift {
+    transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease, background-color 180ms ease, opacity 180ms ease;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .lift:hover { transform: translateY(-2px); }
+    .lift:active { transform: translateY(0); }
+    .press:active { transform: translateY(1px); }
+  }
+
+  /* A control is pressed into the page, where a card is lifted off it. This is
+     the transition only; the depth comes from the variant - a filled Button
+     carries `shadow-plate`, a hairline one carries nothing. */
+  .press {
+    transition: color 150ms ease, background-color 150ms ease,
+      border-color 150ms ease, box-shadow 150ms ease, transform 120ms ease;
+  }
+
+  .press.shadow-plate:active {
+    box-shadow: var(--depth-pressed);
+  }
+
+  .shadow-plate {
+    box-shadow: var(--depth-plate);
+  }
+
+  .shadow-lift,
+  .lift:hover,
+  .lift:focus-within {
+    box-shadow: var(--depth-lift);
+  }
+
+  /* Pressed is the resting plate, not a fourth rung, and only a card that has
+     an elevation at rest can lose one: a dashed, disabled card must not gain a
+     shadow from being clicked. Declared after the hover group so it wins the
+     tie at equal specificity when both apply. */
+  .lift.shadow-plate:active,
+  .lift.shadow-lift:active {
+    box-shadow: var(--depth-plate);
+  }
+
+  .shadow-float {
+    box-shadow: var(--depth-float);
+  }
+
+  /* A bottom bar casts upward; `float` only knows how to cast down. */
+  .float-up {
+    box-shadow: var(--depth-rise);
   }
 
 

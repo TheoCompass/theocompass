@@ -71,8 +71,8 @@ export function AxisSlider({
       </div>
 
       <div className="relative mt-4 h-12">
-        {/* track */}
-        <div className="pointer-events-none absolute inset-x-2.5 top-1/2 h-1 -translate-y-1/2 rounded-full bg-accent-soft" />
+        {/* track: a `.groove`, so the fill reads as riding inside it */}
+        <div className="groove pointer-events-none absolute inset-x-2.5 top-1/2 h-1 -translate-y-1/2 rounded-full bg-accent-soft" />
         {/* fill */}
         <div className="pointer-events-none absolute inset-x-2.5 top-1/2 h-1 -translate-y-1/2">
           <div
@@ -103,17 +103,17 @@ export function AxisSlider({
           aria-valuetext={valueLabel}
           aria-describedby={hintId}
           onChange={(event) => onChange(Number(event.target.value))}
-          className="absolute inset-0 z-10 h-12 w-full cursor-pointer appearance-none bg-transparent
+          className="range-thumb absolute inset-0 z-10 h-12 w-full cursor-pointer appearance-none bg-transparent
             [&::-webkit-slider-runnable-track]:h-12 [&::-webkit-slider-runnable-track]:bg-transparent
             [&::-webkit-slider-thumb]:mt-[14px] [&::-webkit-slider-thumb]:h-5 [&::-webkit-slider-thumb]:w-5
             [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full
             [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-paper
-            [&::-webkit-slider-thumb]:bg-accent-deep [&::-webkit-slider-thumb]:shadow-none
+            [&::-webkit-slider-thumb]:bg-accent-deep
             [&::-webkit-slider-thumb]:transition-transform [&::-webkit-slider-thumb]:hover:scale-110
             [&::-moz-range-track]:h-12 [&::-moz-range-track]:bg-transparent
             [&::-moz-range-thumb]:h-5 [&::-moz-range-thumb]:w-5 [&::-moz-range-thumb]:rounded-full
             [&::-moz-range-thumb]:border-2 [&::-moz-range-thumb]:border-paper
-            [&::-moz-range-thumb]:bg-accent-deep [&::-moz-range-thumb]:shadow-none"
+            [&::-moz-range-thumb]:bg-accent-deep"
         />
       </div>
 

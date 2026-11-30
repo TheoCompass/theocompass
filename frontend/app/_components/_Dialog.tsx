@@ -14,7 +14,7 @@ export { isAnyDialogOpen } from "./_useModalA11y";
  * Three of these existed as three copies of `bg-black/50` + `rounded-lg
  * shadow-xl`, which is the shape a dialog takes when it has not been invited
  * into the design language. The app's grammar is: white plate, hairline rule,
- * 6px corner, depth from a navy scrim rather than from a shadow, and an eyebrow
+ * 6px corner, a navy scrim under the one float shadow, and an eyebrow
  * in `.meta` above a serif title.
  *
  * Behaviour is here once so no caller can half-implement it: Escape closes, the
@@ -62,7 +62,7 @@ export function Dialog({
 
   return (
     <div
-      className="animate-fade-in fixed inset-0 z-50 overflow-y-auto bg-ink/45 backdrop-blur-[2px]"
+      className="animate-fade-in fixed inset-0 z-50 overflow-y-auto bg-ink/55 backdrop-blur-[2px]"
       onMouseDown={(event) => {
         if (event.target === event.currentTarget) onClose();
       }}
@@ -80,7 +80,7 @@ export function Dialog({
           aria-labelledby={titleId}
           tabIndex={-1}
           onKeyDown={trapTab}
-          className="card animate-fade-in-up w-full max-w-sm outline-none"
+          className="card shadow-float animate-fade-in-up w-full max-w-sm outline-none"
         >
           <div className="flex items-start justify-between gap-4 border-b border-rule px-4 py-4 sm:px-6">
             <div className="min-w-0">

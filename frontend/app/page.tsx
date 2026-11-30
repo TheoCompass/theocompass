@@ -89,6 +89,13 @@ export default function Home() {
           <div className="absolute inset-0 bg-gradient-to-b from-cerulean-900/45 via-cerulean-900/60 to-cerulean-900" />
         </div>
 
+        {/* Spotlit and grained: the artwork reads as a lit surface, not a photo. */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-0 bg-[radial-gradient(48%_40%_at_50%_16%,rgba(168,218,220,0.20),transparent_72%)]"
+        />
+        <div aria-hidden="true" className="grain pointer-events-none absolute inset-0 z-0" />
+
         <Container
           width="article"
           className="relative z-10 flex flex-col items-center py-14 text-center md:py-24"
@@ -145,7 +152,7 @@ export default function Home() {
 
       {/* 3. The one live product - a single card, not a pitch deck */}
       <Section id="products">
-        <div className="card reveal-static p-5 md:p-8">
+        <div className="card shadow-plate reveal-static p-5 md:p-8">
           <SectionIntro
             eyebrow="Now in open beta"
             title="Denomination alignment quiz"

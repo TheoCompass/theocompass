@@ -38,7 +38,7 @@ export default function ClientLayout({
         expires={365}
         sameSite="strict"
         ariaAcceptLabel="Accept analytics cookies"
-        containerClasses="fixed inset-x-0 bottom-0 z-40 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-cerulean-800 bg-ink px-4 py-3 text-body text-paper md:px-6"
+        containerClasses="fixed inset-x-0 bottom-0 z-40 float-up flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-cerulean-800 bg-ink px-4 py-3 text-body text-paper md:px-6"
         contentClasses="min-w-0 flex-1 leading-snug"
         buttonWrapperClasses="shrink-0"
         buttonClasses="bg-accent px-3 py-1.5 meta font-semibold text-white transition-colors hover:bg-accent-deep"

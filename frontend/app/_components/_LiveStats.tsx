@@ -114,7 +114,7 @@ export function LiveStatsPanel({ stats }: { stats: QuizStats }) {
       <section
         id="collective-results"
         aria-labelledby="collective-results-title"
-        className="card p-5 md:p-7"
+        className="card shadow-plate p-5 md:p-7"
       >
         <header>
           <div className="flex flex-wrap items-start justify-between gap-3">

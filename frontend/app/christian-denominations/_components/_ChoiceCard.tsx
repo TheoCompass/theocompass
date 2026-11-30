@@ -96,12 +96,12 @@ export function ChoiceCard({
   return (
     <div
       className={cx(
-        "rounded-card border transition motion-reduce:transition-none",
+        "lift rounded-card border transition motion-reduce:transition-none",
         settle && selected && "animate-quiet-settle",
         selected
-          ? "border-accent bg-accent-soft"
+          ? "border-accent bg-accent-soft shadow-lift"
           : cx(
-              "border-rule bg-paper-raised",
+              "border-rule bg-paper-raised shadow-plate",
               !disabled && "hover:border-rule-strong",
             ),
         quieted && "opacity-80 hover:opacity-100 focus-within:opacity-100",

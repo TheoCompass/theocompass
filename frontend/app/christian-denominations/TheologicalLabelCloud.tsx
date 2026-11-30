@@ -95,6 +95,19 @@ type ViewMode = "importance" | "category";
 //                    1/5 - 5/5 numeral in the heading that owns the group
 //   how sure      -> HOW MANY of three ticks are filled
 //
+// Depth is not a fourth channel - it is what the chip is. A belief chip is the
+// one thing in this panel you can pick up and open, so it stands on a plate
+// (`shadow-plate`) and the open one lifts (`shadow-lift`), the relation
+// `_ChoiceCard` has to the question card it sits in. The fade follows a choice
+// and never the pointer: nothing recedes until a chip is opened, and then every
+// other chip drops to 80%, the measured floor `_ChoiceCard` uses, where
+// `text-ink` on a 7% tint still clears AA with room to spare (6.3:1). One thing
+// on a chip would not survive that fade: the tier pill's `ink-soft` on its
+// `muted-soft` ground lands at 4.13:1, under AA, so a quiet chip re-inks the pill
+// to `ink` (6.0:1). The chip recedes; its words do not. Pointing at a chip
+// used to recede the whole cloud to 40% as a preview, which dimmed the belief a
+// reader was reading in order to advertise a state they had not chosen.
+//
 // Only the topic may be a hue, and only because a hue suits an unordered set.
 // Essentiality was colour-coded four times and reverted four times: five hues had
 // no order; a monotone navy ramp was ordered but unreadable at 3px, where its
@@ -110,6 +123,18 @@ const CATEGORY_SORT_ORDER = [
 ];
 
 const IMPORTANCE_ORDER = [0, 1, 2, 3, 4];
+
+/**
+ * The two ways to re-shelve the same beliefs.
+ *
+ * A switch, not tabs: the panel below holds the identical list, so there is no
+ * second panel to swap in and nothing for `aria-controls` to point at.
+ * `aria-pressed` is the whole state; the chosen segment is the plate.
+ */
+const VIEW_MODES: { id: ViewMode; label: string }[] = [
+  { id: "importance", label: "By importance" },
+  { id: "category", label: "By topic" },
+];
 
 
 export default function TheologicalLabelCloud({ userLabels, className = "" }: TheologicalLabelCloudProps) {
@@ -278,6 +303,8 @@ export default function TheologicalLabelCloud({ userLabels, className = "" }: Th
     const certainty = Math.max(0, Math.min(3, labelObj.certainty ?? 0));
     const isExpandedLabel = expandedLabel === actualLabelText;
     const isHoveredLabel = hoveredLabel === actualLabelText;
+    /** A different belief is open, so this chip stands back. */
+    const isQuiet = Boolean(expandedLabel) && !isExpandedLabel;
     const certaintyWord = CERTAINTY_TEXT[certainty];
     const tierName = TOLERANCE_TEXT[tolerance];
     const categoryName =
@@ -298,9 +325,9 @@ export default function TheologicalLabelCloud({ userLabels, className = "" }: Th
           aria-label={`${actualLabelText}. ${[categoryName, certaintyWord, tierName]
             .filter(Boolean)
             .join(", ")}.`}
-          className={`inline-flex max-w-full cursor-pointer flex-wrap items-center gap-x-2 gap-y-1 rounded-card border-2 px-2 py-1 text-left text-control font-medium leading-tight text-ink transition-[translate,background-color,opacity] hover:-translate-y-px motion-reduce:hover:translate-y-0 ${
-            hoveredLabel && !isHoveredLabel ? "opacity-40" : "opacity-100"
-          }`}
+          className={`lift inline-flex max-w-full cursor-pointer flex-wrap items-center gap-x-2 gap-y-1 rounded-card border-2 px-2 py-1 text-left text-control font-medium leading-tight text-ink motion-reduce:transition-none ${
+            isExpandedLabel ? "shadow-lift" : "shadow-plate"
+          } ${isQuiet ? "opacity-80" : "opacity-100"}`}
           style={{
             borderColor: tints.hue,
             backgroundColor: isHoveredLabel || isExpandedLabel ? tints.hoverWash : tints.wash,
@@ -308,7 +335,11 @@ export default function TheologicalLabelCloud({ userLabels, className = "" }: Th
         >
           <span className="min-w-0">{actualLabelText}</span>
           {showTier && (
-            <span className="shrink-0 rounded-card bg-muted-soft px-1.5 py-0.5 text-meta font-semibold leading-none text-ink-soft">
+            <span
+              className={`shrink-0 rounded-card bg-muted-soft px-1.5 py-0.5 text-meta font-semibold leading-none ${
+                isQuiet ? "text-ink" : "text-ink-soft"
+              }`}
+            >
               {tierName}
             </span>
           )}
@@ -363,7 +394,7 @@ export default function TheologicalLabelCloud({ userLabels, className = "" }: Th
   return (
     <div className={`space-y-4 ${className}`}>
       {/* ─── HEADER: Title + View Toggle + Legend ─── */}
-      <div className="card p-4 md:p-6 sm:p-8 space-y-4">
+      <div className="card shadow-plate p-4 md:p-6 sm:p-8 space-y-4">
         {/* Title Row */}
         <div className="flex flex-col sm:flex-row gap-4 justify-between items-start sm:items-center">
           <div>
@@ -375,30 +406,38 @@ export default function TheologicalLabelCloud({ userLabels, className = "" }: Th
             </p>
           </div>
           
-          {/* A segmented control fills its selected segment - that is what the
-              density dial does, and this is the same control. Navy is the ground
-              the results card is printed on, not a state a button takes. */}
-          <div className="flex shrink-0 gap-1 rounded-card border border-rule bg-muted-soft p-1">
-            <button
-              onClick={() => setViewMode("importance")}
-              className={`px-3 py-1.5 text-control font-semibold transition-colors ${
-                viewMode === "importance" 
-                  ? "bg-accent text-white" 
-                  : "text-ink-muted hover:text-ink-soft hover:bg-paper-raised/50"
-              }`}
-            >
-              By importance
-            </button>
-            <button
-              onClick={() => setViewMode("category")}
-              className={`px-3 py-1.5 text-control font-semibold transition-colors ${
-                viewMode === "category" 
-                  ? "bg-accent text-white" 
-                  : "text-ink-muted hover:text-ink-soft hover:bg-paper-raised/50"
-              }`}
-            >
-              By topic
-            </button>
+          {/* One track, one plate. The chosen segment stands on `shadow-plate` and
+              the other sits flat in the same `muted-soft` track: the relation a
+              slider thumb has to its groove, and the reason this is no longer a
+              solid navy segment - accent is this card's own ink, so a filled
+              block outranked every belief chip underneath it. Both segments
+              carry `rounded-card`, so the fill follows the track's corner
+              instead of cutting it square, and the chosen one is the darkest
+              type on the row (`ink` against `ink-muted`), the same pair the
+              section tabs use. */}
+          <div
+            role="group"
+            aria-label="Group labels by"
+            className="flex shrink-0 gap-1 rounded-card border border-rule bg-muted-soft p-1"
+          >
+            {VIEW_MODES.map((mode) => {
+              const isActive = mode.id === viewMode;
+              return (
+                <button
+                  key={mode.id}
+                  type="button"
+                  aria-pressed={isActive}
+                  onClick={() => setViewMode(mode.id)}
+                  className={`cursor-pointer rounded-card px-3 py-1.5 text-control font-medium transition ${
+                    isActive
+                      ? "bg-paper-raised text-ink shadow-plate"
+                      : "text-ink-muted hover:bg-paper-raised/70 hover:text-ink"
+                  }`}
+                >
+                  {mode.label}
+                </button>
+              );
+            })}
           </div>
         </div>
 
@@ -489,7 +528,7 @@ export default function TheologicalLabelCloud({ userLabels, className = "" }: Th
       <div key={viewMode} className="animate-fade-in space-y-2 md:space-y-3">
         {viewMode === "importance" ? (
           allImportanceGroups.every((group) => group.labels.length === 0) ? (
-            <div className="card p-8 text-center sm:p-12">
+            <div className="card shadow-plate p-8 text-center sm:p-12">
               <p className="text-ink-muted font-medium">No labels match your current filters.</p>
               {hasActiveFilters && (
                 <button onClick={clearAllFilters} className="mt-2 text-control text-accent hover:text-accent font-medium">
@@ -506,6 +545,14 @@ export default function TheologicalLabelCloud({ userLabels, className = "" }: Th
                     key={group.tolerance}
                     className={`overflow-hidden rounded-card border border-rule ${tierPlate(group.tolerance)} ${tierWeight(group.tolerance).rail}`}
                   >
+                    {/* Deliberately not `shadow-plate`, alone in this panel: the
+                        ground *is* this card's plate. `TIER_PLATE` builds it as one
+                        blue mixed into white in four even steps so the five cards
+                        read as one scale rather than five panels, and a shadow under
+                        each would deliver exactly the five panels that ramp exists to
+                        avoid - while saying nothing under `plate-1`, whose ground is
+                        already the darkest ink in the card. Depth here would be a
+                        sixth value in a five-value ramp. */}
                     {/* Card Header — the tier's place in the scale (1/5 … 5/5)
                         and its meaning, on every width. The rank is spoken three
                         times here, all three in value and never in hue: the
@@ -553,7 +600,7 @@ export default function TheologicalLabelCloud({ userLabels, className = "" }: Th
             </div>
           )
         ) : categoryGroups.length === 0 ? (
-          <div className="card p-8 text-center sm:p-12">
+          <div className="card shadow-plate p-8 text-center sm:p-12">
             <p className="text-ink-muted font-medium">No labels match your current filters.</p>
             {hasActiveFilters && (
               <button onClick={clearAllFilters} className="mt-2 text-control text-accent hover:text-accent font-medium">
@@ -567,7 +614,7 @@ export default function TheologicalLabelCloud({ userLabels, className = "" }: Th
             {categoryGroups.map((group) => {
               const isExpanded = !collapsedGroups.has(group.title);
               return (
-                <div key={group.id} className="card overflow-hidden transition-all">
+                <div key={group.id} className="card shadow-plate overflow-hidden">
                   {/* Accordion Header */}
                   <button
                     onClick={() => toggleGroup(group.title)}

@@ -120,12 +120,15 @@ const RULES = [
   },
   {
     id: "shadow",
-    // `shadow-none` is a reset, not a shadow — the range thumb ships with a
-    // browser drop shadow and this removes it. Stripping it first keeps the
-    // rule about *added* depth, the way `not-italic` is exempt from `italic`.
-    strip: /\S*shadow-none\b/g,
+    // `shadow-none` is a reset, not a shadow — a UA control ships with its own
+    // drop shadow and this removes it. Stripping it first keeps the rule about
+    // *added* depth, the way `not-italic` is exempt from `italic`. The three
+    // elevation names are the system's own scale, in globals.css. A shadow
+    // inside a pseudo-element (`::-webkit-slider-thumb`) cannot be written as a
+    // utility at all, so it lives on `.range-thumb` in globals.css instead.
+    strip: /\S*(?:shadow-none|shadow-plate|shadow-lift|shadow-float)\b/g,
     re: /\bshadow(?:-|\b)|drop-shadow/g,
-    hint: "depth comes from lightness, never shadow; see docs/DESIGN_SYSTEM.md",
+    hint: "elevation is shadow-plate, shadow-lift or shadow-float; see docs/DESIGN_SYSTEM.md",
   },
 ];
 

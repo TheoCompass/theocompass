@@ -11,12 +11,11 @@ interface ModeSelectCardsProps {
 /**
  * The first screen of the quiz.
  *
- * Same language as the rest of the flow: hairline cards, one radius, no
- * gradients, no shadow, and metadata in the small-caps line so the three modes
- * are comparable at a glance instead of three competing colours. Depth comes
- * from lightness, not weight: the modes that can be started sit on the raised
- * plate, the two that are not built yet recede onto the page ground behind a
- * dashed rule.
+ * Same language as the rest of the flow: hairline cards, one radius, one
+ * elevation rung, and metadata in the small-caps line so the three modes are
+ * comparable at a glance instead of three competing colours. The modes that
+ * can be started sit on the raised plate and lift on hover; the two that are
+ * not built yet recede onto the page ground behind a dashed rule, no shadow.
  *
  * Nothing here is dimmed. Fading the unavailable pair to 70% took their blurb to
  * 3.60:1 and their "Coming soon" line to 2.96:1 — under AA — and a translucent
@@ -82,11 +81,11 @@ export function ModeSelectCards({ savedMode, onSelectQuick }: ModeSelectCardsPro
             type="button"
             onClick={mode.onClick}
             aria-disabled={!mode.available}
-            className={`flex items-center gap-3 rounded-card border p-4 text-left transition-colors md:flex-col md:items-stretch md:gap-0 md:p-6 ${
+            className={`lift flex items-center gap-3 rounded-card border p-4 text-left transition-colors md:flex-col md:items-stretch md:gap-0 md:p-6 ${
               isPrimary
-                ? "border-accent bg-paper-raised hover:bg-accent-soft/40"
+                ? "border-accent bg-paper-raised shadow-plate hover:bg-accent-soft/40"
                 : mode.available
-                  ? "border-rule bg-paper-raised hover:border-rule-strong hover:bg-cerulean-50"
+                  ? "border-rule bg-paper-raised shadow-plate hover:border-rule-strong hover:bg-cerulean-50"
                   : "border-dashed border-rule-strong bg-paper hover:bg-muted-soft/60"
             }`}
           >

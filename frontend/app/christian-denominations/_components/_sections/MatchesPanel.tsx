@@ -40,7 +40,7 @@ export function MatchesPanel({
 }) {
   if (!selection) {
     return (
-      <div className="card p-5 sm:p-6">
+      <div className="card shadow-plate p-5 sm:p-6">
         <Heading level={2} className="text-ink">Nothing to show</Heading>
         <p className="mt-1.5 text-body text-ink-soft">
           No {listLabel} matched the current filter. Turn off the active-only
@@ -59,7 +59,7 @@ export function MatchesPanel({
     /* Not `.card`: the score band colours a 3px left edge, and `.card`'s border
        shorthand would reset that width to its own 1px. */
     <article
-      className="animate-fade-in overflow-hidden rounded-card border border-rule border-l-[3px] bg-paper-raised"
+      className="animate-fade-in overflow-hidden rounded-card border border-rule border-l-[3px] bg-paper-raised shadow-lift"
       style={{ borderLeftColor: tier.hex }}
     >
       {/* The outcome, and nothing else: name, score, band. Closest match used to
