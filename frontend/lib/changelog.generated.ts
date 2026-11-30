@@ -11,9 +11,22 @@
 import type { ChangelogEntry } from "./changelog";
 
 /** The newest commit's date: "the changelog is current up to here". */
-export const GENERATED_AT = "2026-11-29T21:31:00.000Z";
+export const GENERATED_AT = "2026-11-30T08:57:22.000Z";
 
 export const ENTRIES: ChangelogEntry[] = [
+  {
+    "sha": "31397af69b48c9bfd317910bbd17c7e944de3310",
+    "short": "31397af",
+    "date": "2026-11-30T08:57:22.000Z",
+    "type": "refactor",
+    "scope": "type",
+    "subject": "the whole app is on the six steps, and the ratchet is shut",
+    "lead": "`--text-2xs` and `--text-3xs` are gone. They were the last two pre-consolidation names, kept only because `/mod/feedback` still used them; that surface is migrated, so a size that is not one of the six no longer resolves to a leftover, and `check:tokens` reports zero pinned occurrences against an empty baseline. From here the ratchet only reads new mistakes.",
+    "tasks": [],
+    "merge": false,
+    "housekeeping": false,
+    "url": "https://github.com/TheoCompass/theocompass/commit/31397af69b48c9bfd317910bbd17c7e944de3310"
+  },
   {
     "sha": "234dd018ff5fae2a70959c72966b294c47606788",
     "short": "234dd01",
