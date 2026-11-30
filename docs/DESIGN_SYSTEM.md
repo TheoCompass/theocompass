@@ -96,6 +96,13 @@ the drift the recipe exists to stop. A pole is 600 on the side you lean to and
 `ink-muted` on the other, and only the caller knows which, so weight and ink stay
 outside the class.
 
+The fingerprint's pair sits *under* its rail rather than above it, printed as a
+marking on the instrument, and only the leaning pole keeps the `text-micro` gloss
+beneath it (both, at the midpoint). That is what keeps a fourteen-row panel from
+becoming four 10px lines per axis: the axis's own name above the rail is
+`text-control font-medium`, the row's one 13px anchor, so the eye lands on the
+name and reads the poles second.
+
 ## Layout
 
 `Container` is the only page column, and a page's masthead uses the same width as

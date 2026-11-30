@@ -53,7 +53,6 @@ export interface ResultsDashboardProps {
   activeOnly: boolean;
   compareDenomId: string | null;
   expandedAxis: string | null;
-  collapsedCategories: Record<string, boolean>;
   allCoordinates: Map<string, { name: string; family: string; dimCoords: Record<string, number>; isActive?: boolean; estMembers?: number | null }>;
   isExporting: boolean;
   isExportingLabels: boolean;
@@ -62,7 +61,6 @@ export interface ResultsDashboardProps {
   onSetActiveOnly: (val: boolean) => void;
   onSetCompareDenomId: (id: string | null) => void;
   onSetExpandedAxis: (axis: string | null) => void;
-  onSetCollapsedCategories: (cats: Record<string, boolean>) => void;
   /**
    * The compass axes. Held here rather than inside the chart so the hidden
    * export card can draw the same pair -- and so the choice survives a tab
@@ -137,7 +135,6 @@ export function ResultsDashboard({
   activeOnly,
   compareDenomId,
   expandedAxis,
-  collapsedCategories,
   allCoordinates,
   isExporting,
   isExportingLabels,
@@ -146,7 +143,6 @@ export function ResultsDashboard({
   onSetActiveOnly,
   onSetCompareDenomId,
   onSetExpandedAxis,
-  onSetCollapsedCategories,
   xAxis,
   yAxis,
   onSetXAxis,
@@ -456,8 +452,6 @@ export function ResultsDashboard({
         {tab === "fingerprint" && (
           <FingerprintPanel
             userCoords={userCoordsWithDerived}
-            collapsedCategories={collapsedCategories}
-            onSetCollapsedCategories={onSetCollapsedCategories}
             expandedAxis={expandedAxis}
             onSetExpandedAxis={onSetExpandedAxis}
             compareDenomId={compareDenomId}

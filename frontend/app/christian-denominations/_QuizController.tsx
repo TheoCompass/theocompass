@@ -188,7 +188,6 @@ export default function QuizController() {
   const [calcError, setCalcError] = useState<{ heading: string; message: string } | null>(null);
   const [compareDenomId, setCompareDenomId] = useState<string | null>(null);
   const [expandedAxis, setExpandedAxis] = useState<string | null>(null);
-  const [collapsedCategories, setCollapsedCategories] = useState<Record<string, boolean>>({});
 
   // --- COORDINATES LOOKUP (for comparison) ---
   const [allCoordinates, setAllCoordinates] = useState<Map<string, {
@@ -1873,7 +1872,6 @@ export default function QuizController() {
           showSpecific={showSpecific}
           compareDenomId={compareDenomId}
           expandedAxis={expandedAxis}
-          collapsedCategories={collapsedCategories}
           allCoordinates={allCoordinates}
           isExporting={isExporting}
           isExportingLabels={isExportingLabels}
@@ -1883,7 +1881,6 @@ export default function QuizController() {
           onSetShowSpecific={setShowSpecific}
           onSetCompareDenomId={setCompareDenomId}
           onSetExpandedAxis={setExpandedAxis}
-          onSetCollapsedCategories={setCollapsedCategories}
           xAxis={xAxis}
           yAxis={yAxis}
           onSetXAxis={setXAxis}

@@ -20,12 +20,12 @@ export interface ExportFingerprintCardProps {
  * The export used to invent its own chart - a flat rail, a dot on it, and the
  * pole names pressed against the far edges - so the PNG and the panel it was
  * exported from were two different pictures of the same fourteen numbers. This
- * mirrors `FingerprintPanel`'s `AxisRow`: pole names above the rail with your
- * score between them, and a bar that grows from the neutral centre toward
- * whichever pole you lean to.
+ * mirrors `FingerprintPanel`'s `AxisRow` band for band: the axis's name at
+ * `control` with your score beside it, the rail, then the two poles underneath
+ * it, and only the pole you lean to carrying its gloss.
  *
- * Left out are the three things that need a pointer: the hover verdict, the
- * comparison diamond, and the expanded description.
+ * Left out are the three things that need a pointer: the chevron, the
+ * comparison diamond and the expanded description.
  */
 function AxisRow({ axis, score }: { axis: string; score: number | undefined }) {
   const labels = AXIS_LABELS[axis];
@@ -46,38 +46,11 @@ function AxisRow({ axis, score }: { axis: string; score: number | undefined }) {
   return (
     <div className="border-b border-rule py-1.5 last:border-b-0">
       <div className="flex items-baseline justify-between gap-2">
-        <span className="min-w-0">
-          <span
-            className={`caps block text-micro ${
-              isLeft ? "font-semibold text-ink" : "text-ink-muted"
-            }`}
-          >
-            {labels.left}
-          </span>
-          {/* The gloss travels into the PNG too: a saved image with no hover
-              and no click needs to say what "Orthodox" means on this rail. */}
-          {labels.hints && (
-            <span className="block text-micro leading-tight text-ink-muted">
-              {labels.hints.left}
-            </span>
-          )}
+        <span className="min-w-0 text-control font-medium leading-snug text-ink">
+          {labels.desc}
         </span>
         <span className="num shrink-0 text-meta font-semibold text-ink">
           {formatSigned(signed)}
-        </span>
-        <span className="min-w-0 text-right">
-          <span
-            className={`caps block text-micro ${
-              isRight ? "font-semibold text-ink" : "text-ink-muted"
-            }`}
-          >
-            {labels.right}
-          </span>
-          {labels.hints && (
-            <span className="block text-micro leading-tight text-ink-muted">
-              {labels.hints.right}
-            </span>
-          )}
         </span>
       </div>
 
@@ -92,6 +65,40 @@ function AxisRow({ axis, score }: { axis: string; score: number | undefined }) {
           className="absolute top-1/2 h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-paper"
           style={{ left: `${pct}%`, backgroundColor: conviction.hex }}
         />
+      </div>
+
+      {/* The poles under the rail, the leaning one glossed: a saved image with no
+          hover and no tap still has to say what "Orthodox" means on this rail,
+          but it does not need four 10px lines per axis to do it. */}
+      <div className="mt-1 flex items-start justify-between gap-2">
+        <span className="min-w-0">
+          <span
+            className={`caps block text-micro ${
+              isLeft ? "font-semibold text-ink" : "text-ink-muted"
+            }`}
+          >
+            {labels.left}
+          </span>
+          {labels.hints && (isLeft || isNeutral) && (
+            <span className="block text-micro leading-tight text-ink-muted">
+              {labels.hints.left}
+            </span>
+          )}
+        </span>
+        <span className="min-w-0 text-right">
+          <span
+            className={`caps block text-micro ${
+              isRight ? "font-semibold text-ink" : "text-ink-muted"
+            }`}
+          >
+            {labels.right}
+          </span>
+          {labels.hints && (isRight || isNeutral) && (
+            <span className="block text-micro leading-tight text-ink-muted">
+              {labels.hints.right}
+            </span>
+          )}
+        </span>
       </div>
     </div>
   );
@@ -130,8 +137,9 @@ export default function ExportFingerprintCard({
       <div className="chart-grid border-b border-rule bg-paper-raised px-10 py-6 text-center">
         <p className="meta">Your 14-axis theological fingerprint</p>
         <p className="mx-auto mt-2 max-w-xl text-body leading-relaxed text-ink-soft">
-          Your position on each dimension, with a plain-language gloss under every pole.
-          The bar shows how far you sit from the midpoint; the dot is where you landed.
+          Your position on each dimension, with a plain-language gloss under the pole you
+          lean to. The bar shows how far you sit from the midpoint; the dot is where you
+          landed.
         </p>
         {/* A saved image cannot be explained by a hover, and an axis called
             "Orthodox" reads as a verdict unless it is denied once, plainly. */}
@@ -167,11 +175,14 @@ export default function ExportFingerprintCard({
         <div className="grid grid-cols-2 items-start gap-3">
           {Object.entries(FINGERPRINT_CATEGORIES).map(([catKey, catData]) => (
             <section key={catKey} className="card">
-              <div className="px-3.5 py-2">
-                <p className="text-control font-medium text-ink">{catData.label}</p>
-                <p className="meta">{catData.desc}</p>
+              {/* Same label as the panel's group heading: the caps line, with the
+                  axis count opposite. No description - the row titles beneath it
+                  already name the axes, and the PNG has no room to repeat them. */}
+              <div className="flex items-baseline justify-between gap-3 border-b border-rule px-3.5 py-2">
+                <p className="meta">{catData.label}</p>
+                <p className="meta num">{catData.axes.length} axes</p>
               </div>
-              <div className="border-t border-rule px-3 pb-1 pt-0.5">
+              <div className="px-3 pb-1 pt-0.5">
                 {catData.axes.map((axis) => (
                   <AxisRow key={axis} axis={axis} score={exportCoords[axis]} />
                 ))}
