@@ -11,9 +11,22 @@
 import type { ChangelogEntry } from "./changelog";
 
 /** The newest commit's date: "the changelog is current up to here". */
-export const GENERATED_AT = "2026-11-30T08:57:22.000Z";
+export const GENERATED_AT = "2026-11-30T10:13:43.000Z";
 
 export const ENTRIES: ChangelogEntry[] = [
+  {
+    "sha": "6a88b747a67eb044b56e23d284bd1f4238c1a327",
+    "short": "6a88b74",
+    "date": "2026-11-30T10:13:43.000Z",
+    "type": "refactor",
+    "scope": "fingerprint",
+    "subject": "the axis name is the title, and the lean keeps the only gloss",
+    "lead": "The panel skipped the middle rung of the type system. Every row printed seven runs at 10-11px - two poles, two glosses, a topic caption, a score and a \"Details\" cue - while `text-control` never appeared inside a row, so the fourteen axes read as one grey block under a 28px title.",
+    "tasks": [],
+    "merge": false,
+    "housekeeping": false,
+    "url": "https://github.com/TheoCompass/theocompass/commit/6a88b747a67eb044b56e23d284bd1f4238c1a327"
+  },
   {
     "sha": "31397af69b48c9bfd317910bbd17c7e944de3310",
     "short": "31397af",
