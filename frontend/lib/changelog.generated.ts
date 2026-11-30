@@ -11,9 +11,22 @@
 import type { ChangelogEntry } from "./changelog";
 
 /** The newest commit's date: "the changelog is current up to here". */
-export const GENERATED_AT = "2026-11-30T10:13:43.000Z";
+export const GENERATED_AT = "2026-11-30T19:57:06.000Z";
 
 export const ENTRIES: ChangelogEntry[] = [
+  {
+    "sha": "bc2c979faadef5d66f29a8bd9df2bca8c8e2e410",
+    "short": "bc2c979",
+    "date": "2026-11-30T19:57:06.000Z",
+    "type": "refactor",
+    "scope": "depth",
+    "subject": "a card stands on a plate, and controls press into it",
+    "lead": "Depth had a ratchet and no scale. `check:tokens` failed any `shadow` at all and its hint pointed at one sentence saying depth comes from lightness - but the product kept asking for a raised edge: results cards, the dialog, the phone drawer, the consent bar, a filled button, the slider thumbs. Each of those was either flat or an exception nobody had written down.",
+    "tasks": [],
+    "merge": false,
+    "housekeeping": false,
+    "url": "https://github.com/TheoCompass/theocompass/commit/bc2c979faadef5d66f29a8bd9df2bca8c8e2e410"
+  },
   {
     "sha": "6a88b747a67eb044b56e23d284bd1f4238c1a327",
     "short": "6a88b74",
