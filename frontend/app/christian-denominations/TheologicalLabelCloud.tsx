@@ -325,7 +325,7 @@ export default function TheologicalLabelCloud({ userLabels, className = "" }: Th
           aria-label={`${actualLabelText}. ${[categoryName, certaintyWord, tierName]
             .filter(Boolean)
             .join(", ")}.`}
-          className={`lift inline-flex max-w-full cursor-pointer flex-wrap items-center gap-x-2 gap-y-1 rounded-card border-2 px-2 py-1 text-left text-control font-medium leading-tight text-ink motion-reduce:transition-none ${
+          className={`lift inline-flex max-w-full flex-wrap items-center gap-x-2 gap-y-1 rounded-card border-2 px-2 py-1 text-left text-control font-medium leading-tight text-ink motion-reduce:transition-none ${
             isExpandedLabel ? "shadow-lift" : "shadow-plate"
           } ${isQuiet ? "opacity-80" : "opacity-100"}`}
           style={{
@@ -428,7 +428,7 @@ export default function TheologicalLabelCloud({ userLabels, className = "" }: Th
                   type="button"
                   aria-pressed={isActive}
                   onClick={() => setViewMode(mode.id)}
-                  className={`cursor-pointer rounded-card px-3 py-1.5 text-control font-medium transition ${
+                  className={`rounded-card px-3 py-1.5 text-control font-medium transition ${
                     isActive
                       ? "bg-paper-raised text-ink shadow-plate"
                       : "text-ink-muted hover:bg-paper-raised/70 hover:text-ink"

@@ -121,8 +121,10 @@ const CustomDot = (props: any) => {
     const strokeWidth = isUser ? 2.5 : (isActive ? 2 : 1);
     const opacity = isUser ? 1 : (isActive ? 1 : 0.75);
 
+    // Every plotted mark is clickable — a tradition dot pins the same reading a
+    // family dot does — so the whole chart takes the hand.
     return (
-        <g style={{ cursor: payload.isFamily ? 'pointer' : 'default' }}>
+        <g style={{ cursor: 'pointer' }}>
             {isUser && (
                 <circle
                     cx={cx} cy={cy} r={r + 4}
@@ -665,7 +667,7 @@ export default function CompassChart({ userCoords, userTolerance, userCertainty 
                                                 setExpandedGroups(prev => prev.includes(groupKey) ? prev.filter(g => g !== groupKey) : [...prev, groupKey]);
                                             }
                                         }}
-                                        className={`flex w-full cursor-pointer items-center justify-between px-2.5 py-1.5 text-control font-semibold transition-colors ${allFamiliesSelected ? 'text-ink hover:bg-muted-soft' : 'text-ink-muted'} `}
+                                        className={`flex w-full items-center justify-between px-2.5 py-1.5 text-control font-semibold transition-colors ${allFamiliesSelected ? 'text-ink hover:bg-muted-soft' : 'text-ink-muted'} `}
                                     >
                                         <span className="flex items-center gap-2">
                                             <svg className={`w-3 h-3 transition-transform ${isExpanded ? 'rotate-90' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">

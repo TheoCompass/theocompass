@@ -301,6 +301,24 @@
     outline-offset: 2px;
   }
 
+  /* One cursor for one promise: if it answers a click, the hand says so before
+     it is clicked. The browser already gives `a[href]` its pointer, so these are
+     the controls it leaves on the arrow. `:not(:disabled)` keeps a disabled
+     control honest — it advertises nothing, and a state that has to explain
+     itself (the choice card at the selection cap, the feedback field) still says
+     `cursor-not-allowed` at the call site. A clickable that is none of these —
+     a chart mark, a legend swatch, a `role="option"` row — carries
+     `cursor-pointer` itself, and `check:tokens` fails one that does not. */
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  summary,
+  select:not(:disabled),
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled),
+  input[type="range"]:not(:disabled) {
+    cursor: pointer;
+  }
+
   /* Native controls: explicit colours so Windows dark mode can't invert them */
   select {
     background-color: var(--color-paper-raised);

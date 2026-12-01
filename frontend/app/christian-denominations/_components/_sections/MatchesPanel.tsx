@@ -147,7 +147,7 @@ export function MatchesPanel({
       </div>
 
       <details className="group">
-        <summary className="meta flex cursor-pointer list-none items-center justify-between gap-3 border-t border-rule px-4 py-2.5 hover:bg-muted-soft sm:px-8">
+        <summary className="meta flex list-none items-center justify-between gap-3 border-t border-rule px-4 py-2.5 hover:bg-muted-soft sm:px-8">
           <span>Details</span>
           <ChevronDown
             aria-hidden="true"

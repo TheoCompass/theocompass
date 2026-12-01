@@ -108,7 +108,7 @@ export function DensityToggle({ className = "" }: { className?: string }) {
             aria-pressed={isActive}
             aria-label={`Text size: ${LABELS[option]}`}
             title={`Text size: ${LABELS[option]}`}
-            className={`flex cursor-pointer items-center justify-center px-1.5 py-1 transition-colors active:scale-95 ${
+            className={`flex items-center justify-center px-1.5 py-1 transition-colors active:scale-95 ${
               isActive
                 ? "bg-accent text-white"
                 : "text-accent-ink hover:bg-accent/15 hover:text-accent-deep"

@@ -807,7 +807,7 @@ function MethodDetails({ stats }: { stats: QuizStats }) {
 
   return (
     <details className="mt-6 border-t border-rule pt-3">
-      <summary className="cursor-pointer text-meta font-semibold text-cerulean-900">
+      <summary className="text-meta font-semibold text-cerulean-900">
         How these numbers are counted
       </summary>
       <div className="mt-3 space-y-2 text-meta leading-relaxed text-ink-soft">

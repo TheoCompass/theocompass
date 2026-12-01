@@ -207,6 +207,15 @@ survived one refactor.
   thickness to lift.
 - `buttonClasses({ variant, size })` is the escape hatch for a control that has to
   stay a native element — a `<summary>`, a filter chip with `aria-pressed`.
+- **A control carries the hand.** `globals.css` gives `button:not(:disabled)`,
+  `[role="button"]`, `summary`, `select` and the checkbox/radio/range inputs a
+  pointer in `@layer base`, and `a[href]` gets one from the browser. A clickable
+  that is none of those — the compass's chart marks and legend swatches, a
+  `role="option"` row — says `cursor-pointer` at the call site, and
+  `check:tokens` fails one that does not. A disabled control keeps the arrow,
+  unless it has to explain itself: the choice card at the selection cap says
+  `cursor-not-allowed`, and the status a moderator has already chosen says
+  `cursor-default`.
 - **A state is a fill or a tint, never a ground.** A control that is *on* takes a
   fill: `bg-accent` with white on it — the density dial, the label cloud's view
   toggle, `Button` primary. Content that is *chosen* takes a tint: a soft ground
@@ -357,18 +366,24 @@ system — a font size that is not one of the six, an arbitrary `text-[…]`, a
 `tracking-…` outside the two caps recipes, a `borderRadius` in an inline style,
 an arbitrary `z-[…]`, a `shadow` outside the elevation scale, a four-sided box with no corner,
 `font-display` at a size that is not `heading` or `display`, and `font-display`
-without `font-semibold` — plus two that read elements rather than classes: a
-`<strong>` with no weight on it, and a second visible `<h1>` in one file — and
-compares them with `scripts/design-token-baseline.json`. Comments are ignored: a
-docstring naming the old classes is prose about them, not a use of them.
+without `font-semibold` — plus three that read elements rather than classes: a
+`<strong>` with no weight on it, a second visible `<h1>` in one file, and an
+`onClick` on a non-control (a `div`, a `span`, a chart mark) with no cursor of its
+own — and compares them with `scripts/design-token-baseline.json`. Comments are
+ignored: a docstring naming the old classes is prose about them, not a use of
+them.
 
 The last class rules read the whole class list, not one line of it, because they
 are about a combination: a box needs a corner, and the display serif needs its
 weight. That is also why the box rule skips markers (`h-2 w-2`), dividers
 (`h-px`), full-bleed bands (`-mx-…`, `chrome-band`) and invisible ones
-(`sr-only`) — none of them is a box. The two element rules read the opening tag
+(`sr-only`) — none of them is a box. The element rules read the opening tag
 instead, because a `<strong>`'s weight lives in a class the tag does not have to
-carry: leave it out and the browser renders 700. An `sr-only` `h1` is exempt from
+carry: leave it out and the browser renders 700. The cursor rule reads the whole
+tag for a related reason: the `className` that answers it comes after an
+`onClick` whose arrow contains the `>` a naive pattern would stop at, and a
+component (`<Button onClick={…}>`) is not a target — its cursor belongs to
+whatever element it renders. An `sr-only` `h1` is exempt from
 the count — the results dashboard's visible top is a sticky band, and its hidden
 title is there to give the outline a first item, not to compete with one.
 

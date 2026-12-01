@@ -11,8 +11,9 @@
  * the system — a font size that is not one of the six, an arbitrary
  * `text-[0.9rem]`, a `rounded-lg`, a `font-serif`, a `font-mono`, an `italic`, a
  * `font-bold`, an `uppercase` or a `tracking-wide` outside `.meta`/`.caps`, a
- * `<strong>` with no weight on it, a second visible `<h1>` — and compares the
- * counts with `design-token-baseline.json`.
+ * `<strong>` with no weight on it, a second visible `<h1>`, an `onClick` on a
+ * non-control with no cursor — and compares the counts with
+ * `design-token-baseline.json`.
  *
  * The baseline is empty. It held `/mod/feedback`'s two pre-consolidation steps
  * (`text-2xs`, `text-3xs`) and the `text-sm`/`text-lg` names beside them while
@@ -183,11 +184,51 @@ const CLASS_RULES = [
 ];
 
 /**
- * The two rules about an *element*, not a class string.
+ * The opening tags in a file, with `>` inside `{…}` and inside quotes skipped.
+ *
+ * Intrinsic elements only: a component's name starts uppercase, and a
+ * `<Dialog onClick={…}>` hands the handler to whatever renders it, where the
+ * cursor belongs to that element's own class list.
+ *
+ * The cursor rule cannot be a flat regex: an `onClick` is usually an arrow
+ * function, and the arrow's `>` would end `/<div\b[^>]*>/` before the
+ * `className` that answers the rule.
+ */
+function jsxTags(text) {
+  const tags = [];
+  for (let i = text.indexOf("<"); i !== -1; i = text.indexOf("<", i + 1)) {
+    const opening = /^<([a-z][\w.-]*)/.exec(text.slice(i));
+    if (!opening) continue;
+    let depth = 0;
+    let quote = null;
+    let end = i + opening[0].length;
+    for (; end < text.length; end++) {
+      const ch = text[end];
+      if (quote) {
+        if (ch === quote) quote = null;
+      } else if (ch === '"' || ch === "'" || ch === "`") {
+        quote = ch;
+      } else if (ch === "{") {
+        depth++;
+      } else if (ch === "}") {
+        depth--;
+      } else if (ch === ">" && depth === 0) {
+        break;
+      }
+    }
+    tags.push(text.slice(i, end + 1));
+  }
+  return tags;
+}
+
+/**
+ * The rules that read an *element*, not a class string.
  *
  * A flat regex over the file cannot tell a weighted `<strong>` from an
  * unweighted one, and the `h1` rule is about how many tags there are, not
- * whether. Both read the opening tag.
+ * whether. The cursor rule is the same shape: `onClick` and the `className`
+ * that answers it live in one tag, and the handler's arrow contains the `>`
+ * that would end a naive match. All three read the opening tag.
  */
 const ELEMENT_RULES = [
   {
@@ -216,6 +257,24 @@ const ELEMENT_RULES = [
         .slice(1);
     },
     hint: "one `h1` per page: a second visible one splits the outline (`sr-only` is exempt)",
+  },
+  {
+    id: "clickable-without-cursor",
+    // An `onClick` on a `div` is a promise the browser does not keep: without a
+    // cursor it says the region is prose. `button`, `a`, `summary`, `select` and
+    // the inputs get their hand from `globals.css` or the browser, so only the
+    // elements with no native affordance are read. A `cursor-*` class — or an
+    // inline `cursor:` — answers the rule: the drawer's scrim is click-to-dismiss
+    // and says `cursor-default` on purpose. `onClickCapture` is delegation, not a
+    // target, and does not match `\bonClick=`.
+    find(text) {
+      return jsxTags(text).filter((tag) => {
+        const name = /^<([a-z][\w.-]*)/.exec(tag)[1];
+        if (/^(?:button|a|summary|select|input|textarea)$/.test(name)) return false;
+        return /\bonClick=/.test(tag) && !/cursor-|cursor:/.test(tag);
+      });
+    },
+    hint: "an `onClick` on an element with no native affordance: add `cursor-pointer`, or `cursor-default` when it is a dismiss scrim",
   },
 ];
 

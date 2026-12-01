@@ -208,7 +208,7 @@ export default function ChangelogPage() {
 
         {housekeeping.length > 0 && (
           <details className="mt-10 border-t border-rule pt-4">
-            <summary className="meta cursor-pointer select-none transition-colors hover:text-ink">
+            <summary className="meta select-none transition-colors hover:text-ink">
               Housekeeping ({housekeeping.length})
             </summary>
             <p className="mt-2 max-w-[54ch] text-body leading-relaxed text-ink-soft">
