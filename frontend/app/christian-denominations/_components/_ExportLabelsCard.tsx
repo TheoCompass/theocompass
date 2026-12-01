@@ -2,7 +2,7 @@
 
 import { useMemo } from "react";
 import { CERTAINTY_TEXT, categoryTints } from "../../../lib/palette";
-import { QUIZ_CATEGORY_SHORT_LABELS, TIER_DESCRIPTIONS, TIER_LABELS, tierPlate, tierWeight } from "../_constants";
+import { TIER_DESCRIPTIONS, TIER_LABELS, tierPlate, tierWeight } from "../_constants";
 import { modeLabel } from "../_helpers";
 import { labelText, uniqueLabels, type Label } from "../TheologicalLabelCloud";
 import { CertaintyMeter } from "./_CertaintyMeter";
@@ -96,8 +96,7 @@ export default function ExportLabelsCard({
           core doctrine to personal preference.
         </p>
         <p className="mx-auto mt-1 max-w-xl text-meta text-ink-muted">
-          Each line is outlined in its topic&apos;s colour and names that topic, so the
-          grouping survives a greyscale photocopy.
+          Each line is outlined in the colour of the topic it belongs to.
         </p>
 
         <div className="mt-4 inline-flex items-baseline gap-2 rounded-card border border-rule px-4 py-1.5">
@@ -105,32 +104,6 @@ export default function ExportLabelsCard({
             {labels.length}
           </span>
           <span className="meta">{labels.length === 1 ? "label" : "labels"}</span>
-        </div>
-      </div>
-
-      {/* ─── TIER SUMMARY ─── */}
-      <div className="bg-paper-raised border-b border-rule px-10 py-5">
-        <div className="space-y-1.5">
-          {groups.map((g) => {
-            const pct = labels.length > 0 ? Math.round((g.items.length / labels.length) * 100) : 0;
-            return (
-              <div key={g.tolerance} className="flex items-center gap-2">
-                <span className="num w-7 shrink-0 text-micro text-ink-muted">
-                  {g.tolerance + 1}/5
-                </span>
-                <span className="w-32 shrink-0 text-control font-semibold text-ink">{g.title}</span>
-                <div className="h-2 flex-1 bg-muted-soft">
-                  <div className="h-full bg-ink" style={{ width: `${pct}%` }} />
-                </div>
-                <span className="num w-6 shrink-0 text-right text-micro text-ink-muted">
-                  {g.items.length}
-                </span>
-                <span className="num w-8 shrink-0 text-right text-micro text-ink-muted">
-                  {pct}%
-                </span>
-              </div>
-            );
-          })}
         </div>
       </div>
 
@@ -164,27 +137,25 @@ export default function ExportLabelsCard({
                 <p className="mt-0.5 text-control text-ink-muted">{TIER_DESCRIPTIONS[group.tolerance]}</p>
               </div>
 
-              {/* Same channels as the app: a border in the topic's hue with the
-                  topic named inside it, ticks for the certainty, and the tier
-                  from the group heading above - a chip does not repeat what its
-                  container already says. A PNG cannot be hovered, so the chip
-                  spells out the certainty too. The topic has to be written out
-                  here rather than only tinted: this report is the one surface a
-                  reader may print, photocopy or paste into a greyscale slide. */}
+              {/* Same channels as the app: a border in the topic's hue, ticks for
+                  the certainty, and the tier from the group heading above - a
+                  chip does not repeat what its container already says. The topic
+                  word is off the chip here for the same reason it is off the chip
+                  on the page: the hue is the topic, and a tier card of a dozen
+                  beliefs from five topics printed the same caps word down every
+                  line. A PNG cannot be hovered, so the chip does spell out the
+                  certainty - that is the one fact the page defers to a label
+                  underneath the chip, and there is no underneath here. */}
               <div className="flex flex-wrap gap-2 px-5 py-4">
                 {group.items.map((labelObj, idx) => {
                   const certainty = Math.max(0, Math.min(3, labelObj.certainty ?? 0));
                   const tints = categoryTints(labelObj.category);
-                  const topic = QUIZ_CATEGORY_SHORT_LABELS[labelObj.category] || "General";
                   return (
                     <div
                       key={`${group.tolerance}-${idx}-${labelText(labelObj)}`}
-                      className="inline-flex max-w-full flex-wrap items-center gap-x-2 gap-y-1 rounded-card border-2 py-1 pl-2 pr-1.5 text-control text-ink"
+                      className="inline-flex max-w-full flex-wrap items-center gap-x-2 gap-y-1 rounded-card border-2 px-2 py-1 text-control text-ink"
                       style={{ borderColor: tints.hue, backgroundColor: tints.wash }}
                     >
-                      <span className="caps shrink-0 text-micro font-semibold text-ink-soft">
-                        {topic}
-                      </span>
                       <span className="min-w-0 leading-tight">{labelText(labelObj)}</span>
                       <CertaintyMeter value={certainty} size="sm" />
                       <span className="text-micro text-ink-muted">{CERTAINTY_TEXT[certainty]}</span>

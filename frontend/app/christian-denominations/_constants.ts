@@ -225,11 +225,12 @@ export const QUIZ_CATEGORY_LABELS: Record<string, string> = {
 
 /**
  * The one- or two-word form, for anywhere a full title would not fit: the
- * accordion headers, the filter chips and the belief chips themselves.
+ * accordion headers, the filter chips and the accessible name of a belief chip.
  *
  * Lives beside `QUIZ_CATEGORY_LABELS` rather than in the label cloud because the
- * exported report needs the same words — the same reason `TIER_LABELS` sits here
- * instead of being copied into each surface that prints it.
+ * accordion header and the filter row are two surfaces printing the same words —
+ * the same reason `TIER_LABELS` sits here instead of being copied into each
+ * surface that prints it.
  */
 export const QUIZ_CATEGORY_SHORT_LABELS: Record<string, string> = {
   GOD: "God & Christ",
