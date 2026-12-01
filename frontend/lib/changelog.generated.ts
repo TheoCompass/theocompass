@@ -11,9 +11,35 @@
 import type { ChangelogEntry } from "./changelog";
 
 /** The newest commit's date: "the changelog is current up to here". */
-export const GENERATED_AT = "2026-12-01T12:01:33.000Z";
+export const GENERATED_AT = "2026-12-01T20:29:02.000Z";
 
 export const ENTRIES: ChangelogEntry[] = [
+  {
+    "sha": "5d3c546eabdcbc751133c00805ff65d6071e57cc",
+    "short": "5d3c546",
+    "date": "2026-12-01T20:29:02.000Z",
+    "type": "data",
+    "scope": null,
+    "subject": "two deep questions arrive, and five answers say more exactly what they meant",
+    "lead": "A workbook export, so it carries more than the rows that prompted it. The question set grows from 123 to 125: **MET_08** (\"Which apologetic method best describes your approach?\") and **SAL_15** (\"What was the nature of Christ's suffering and abandonment on the cross?\"), both deep-only, neither with a quick or a standard slot. Standard mode grows from 58 to 60 on its own, because **MET_01** and **SCR_04** flip `Include_Standard` to TRUE — two questions that already existed but were never asked in that mode.",
+    "tasks": [],
+    "merge": false,
+    "housekeeping": false,
+    "url": "https://github.com/TheoCompass/theocompass/commit/5d3c546eabdcbc751133c00805ff65d6071e57cc"
+  },
+  {
+    "sha": "6db7c86e47cee65fb323070db27b7e88dab90f5e",
+    "short": "6db7c86",
+    "date": "2026-12-01T20:28:43.000Z",
+    "type": "refactor",
+    "scope": "labels",
+    "subject": "the export prints the page's chip, and stops summarising above it",
+    "lead": "The Belief-labels PNG is a hand-maintained replica of the results page, and a replica drifts. 81090e7 took the caps topic word off the chip in the cloud and left it in the export, so the same belief arrived one way on screen and another way in the file a reader downloads and shares; the block above the cards had drifted the same way. Both now match the page.",
+    "tasks": [],
+    "merge": false,
+    "housekeeping": false,
+    "url": "https://github.com/TheoCompass/theocompass/commit/6db7c86e47cee65fb323070db27b7e88dab90f5e"
+  },
   {
     "sha": "71153296a4c0056e5bba691f2028d3d4474cc778",
     "short": "7115329",
