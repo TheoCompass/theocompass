@@ -11,9 +11,22 @@
 import type { ChangelogEntry } from "./changelog";
 
 /** The newest commit's date: "the changelog is current up to here". */
-export const GENERATED_AT = "2026-11-30T19:57:06.000Z";
+export const GENERATED_AT = "2026-12-01T12:01:33.000Z";
 
 export const ENTRIES: ChangelogEntry[] = [
+  {
+    "sha": "71153296a4c0056e5bba691f2028d3d4474cc778",
+    "short": "7115329",
+    "date": "2026-12-01T12:01:33.000Z",
+    "type": "refactor",
+    "scope": "cursor",
+    "subject": "the hand is one rule, and a clickable cannot leave it out",
+    "lead": "The landing page was full of hands and every other page was full of arrows. The landing page is mostly links, and `a[href]` gets its pointer from the browser; Tailwind v4's preflight no longer puts one on a `button` the way v3 did, so every real control — a `<button>`, a `<select>`, a `<summary>`, a checkbox — inherited the arrow. The affordance was not wrong at a hundred call sites. It was missing at the one place it belongs.",
+    "tasks": [],
+    "merge": false,
+    "housekeeping": false,
+    "url": "https://github.com/TheoCompass/theocompass/commit/71153296a4c0056e5bba691f2028d3d4474cc778"
+  },
   {
     "sha": "bc2c979faadef5d66f29a8bd9df2bca8c8e2e410",
     "short": "bc2c979",
