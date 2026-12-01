@@ -26,7 +26,7 @@ Two lenses on the same product: what **developers** work with, and what the **qu
 - **Endpoints:** `/api/questions?mode=`, `/api/coordinates`, `/api/calculate` (core), `/api/families`, `/api/alignment`, `/api/scoring`, `/api/dev/profile?id=DENOM_XXX`, health check.
 - **Perf design:** KV (`denomination_profiles`) + D1 scoring tables are cached in **module-level V8 memory**; warm requests do zero DB I/O. The D1 cache holds the *whole* `answer_scoring` / `hidden_dimensions` / `questions` tables, never a per-request subset, because an isolate serves many users. Custom headers `X-Compute-Time-ms`, `X-D1-Rows-Read`, `X-D1-Query-Time-ms` report the cost of each call.
 - **The engine:** per-question weighted Euclidean distance on 12 axes × `certaintyAmp` × `toleranceAmp` + posture penalty, clamped by a distance ceiling → 0–100 % similarity → weighted average → top 10; plus schism drag for split denominational answers, schism drag for **multiple affirmed user options** (`src/split-scores.ts`), silence cases (both affirmed / apathetic / hostile / both silent), the 13th tolerance axis, family averages, and theological labels from `answer_options`.
-- **Data scale:** 230 denominations, 123 questions (quick 30 / standard 58 / deep 123).
+- **Data scale:** 230 denominations, 125 questions (quick 30 / standard 60 / deep 125).
 - **Tests:** `npx vitest run` in `theocompass-api` — 74 tests over 6 spec files, including `test/multiselect.spec.ts`, a real `/api/calculate` fixture (D1 + KV shims) that pins single-selection parity and the multi-select drag.
 
 ### Dev-only tools
@@ -37,7 +37,7 @@ Two lenses on the same product: what **developers** work with, and what the **qu
 ### Known gaps (current backlog)
 
 - Frontend hard-locks **Quick mode**; Standard/Deep buttons `alert("coming soon")`.
-- Mode cards say "60/120 Qs" while `manifest.json` says 58/123.
+- Mode cards say "60/120 Qs" while `manifest.json` says 60/125.
 - `_InstructionsSteps.tsx` is unused; `lib/api.ts` is only partially adopted.
 
 ---
