@@ -11,9 +11,22 @@
 import type { ChangelogEntry } from "./changelog";
 
 /** The newest commit's date: "the changelog is current up to here". */
-export const GENERATED_AT = "2026-12-01T20:29:02.000Z";
+export const GENERATED_AT = "2026-12-05T17:39:37.000Z";
 
 export const ENTRIES: ChangelogEntry[] = [
+  {
+    "sha": "0f5468db7a64769e57bf972242816ff7c3bbe406",
+    "short": "0f5468d",
+    "date": "2026-12-05T17:39:37.000Z",
+    "type": "chore",
+    "scope": "i18n",
+    "subject": "the English is in one table, and the Chinese column is blank",
+    "lead": "A source file set for a translation pass, not a translation. `data/i18n/` holds two views of the same 823 strings across 26 groups, and `scripts/extract_strings.py` holds the table both are rendered from, so the JSON and the CSV cannot disagree: `--check` fails on any drift.",
+    "tasks": [],
+    "merge": false,
+    "housekeeping": true,
+    "url": "https://github.com/TheoCompass/theocompass/commit/0f5468db7a64769e57bf972242816ff7c3bbe406"
+  },
   {
     "sha": "5d3c546eabdcbc751133c00805ff65d6071e57cc",
     "short": "5d3c546",
