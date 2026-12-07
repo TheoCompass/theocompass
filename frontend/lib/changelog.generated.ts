@@ -11,9 +11,35 @@
 import type { ChangelogEntry } from "./changelog";
 
 /** The newest commit's date: "the changelog is current up to here". */
-export const GENERATED_AT = "2026-12-05T17:39:37.000Z";
+export const GENERATED_AT = "2026-12-07T19:00:36.000Z";
 
 export const ENTRIES: ChangelogEntry[] = [
+  {
+    "sha": "8ce1fb7fcc20ea31fe72824313337394ad7234e9",
+    "short": "8ce1fb7",
+    "date": "2026-12-07T19:00:36.000Z",
+    "type": "refine",
+    "scope": "fingerprint",
+    "subject": "the rail is one sweep under both poles, and a tradition is found by typing",
+    "lead": "Each of the fourteen rows printed one pole's gloss and set the leaning pole in heavier ink, so the row stated the score twice - once in weight, once in the bar - while the two words that identify the axis sat underneath it in 10px caps. The gloss restated in miniature what opening the row says in full, and it made a midpoint row a line taller than every other row, because a midpoint row glossed both ends at once.",
+    "tasks": [],
+    "merge": false,
+    "housekeeping": false,
+    "url": "https://github.com/TheoCompass/theocompass/commit/8ce1fb7fcc20ea31fe72824313337394ad7234e9"
+  },
+  {
+    "sha": "57b2adb2d9c93a3fe838f12b39a53525110ca629",
+    "short": "57b2adb",
+    "date": "2026-12-07T19:00:31.000Z",
+    "type": "refactor",
+    "scope": "export",
+    "subject": "the PNG is painted by the browser, so it is the page",
+    "lead": "The three downloads - results, belief labels, fingerprint - went through `html2canvas-pro`'s context renderer, which rebuilds the DOM on a canvas by hand. Two things it does not honour at `scale: 2`: it rasters a gradient into a CSS-pixel offscreen canvas and commits that, so every ramp arrives at half its colour resolution, and it assigns a shadow's offset and blur in CSS pixels without multiplying by the scale, so the 16px knob's contact shadow prints at half size and the mark sinks into its rod. Both are one defect - the PNG was a repaint of the page, not a photograph of it - and on a report drawn out of fourteen fading rails neither is subtle.",
+    "tasks": [],
+    "merge": false,
+    "housekeeping": false,
+    "url": "https://github.com/TheoCompass/theocompass/commit/57b2adb2d9c93a3fe838f12b39a53525110ca629"
+  },
   {
     "sha": "0f5468db7a64769e57bf972242816ff7c3bbe406",
     "short": "0f5468d",
