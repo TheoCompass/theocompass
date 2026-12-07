@@ -3,7 +3,6 @@
 import { useState, useRef, useEffect, useMemo } from "react";
 import Image from "next/image";
 import { ArrowRight, ChevronLeft } from "lucide-react";
-import html2canvas from "html2canvas-pro";
 import { DEFAULT_X_AXIS, DEFAULT_Y_AXIS } from "./CompassChart";
 import { useRouter } from 'next/navigation';
 import { labelText, type Label } from "./TheologicalLabelCloud";
@@ -16,6 +15,7 @@ import {
   isD1LimitError,
 } from '../../lib/d1-limit';
 import { APP_STAGE } from '../../lib/site';
+import { captureExport } from '../../lib/export-capture';
 import type { Question, UserResponse } from './_types';
 import { Heading } from '../_components/_Heading';
 import {
@@ -1118,11 +1118,10 @@ export default function QuizController() {
       exportFingerprintRef.current.style.position = 'static';
       exportFingerprintRef.current.style.left = 'auto';
       
-      const canvas = await html2canvas(exportFingerprintRef.current, {
-        scale: 2, 
-        useCORS: true,
-        backgroundColor: "#ffffff",
-      });
+      // The rasteriser now lives in `lib/export-capture`: it captures through
+      // the browser's own painter, which is what makes the PNG match this page
+      // instead of being a repaint of it.
+      const canvas = await captureExport(exportFingerprintRef.current);
       
       const dataURL = canvas.toDataURL("image/png");
       const link = document.createElement("a");
@@ -1153,11 +1152,7 @@ export default function QuizController() {
       exportRef.current.style.position = 'static';
       exportRef.current.style.left = 'auto';
       
-      const canvas = await html2canvas(exportRef.current, {
-        scale: 2,
-        useCORS: true,
-        backgroundColor: "#ffffff",
-      });
+      const canvas = await captureExport(exportRef.current);
       
       const dataURL = canvas.toDataURL("image/png");
       const link = document.createElement("a");
@@ -1190,11 +1185,7 @@ export default function QuizController() {
       exportLabelsRef.current.style.position = 'static';
       exportLabelsRef.current.style.left = 'auto';
       
-      const canvas = await html2canvas(exportLabelsRef.current, {
-        scale: 2,
-        useCORS: true,
-        backgroundColor: "#ffffff",
-      });
+      const canvas = await captureExport(exportLabelsRef.current);
       
       const dataURL = canvas.toDataURL("image/png");
       const link = document.createElement("a");
