@@ -594,21 +594,32 @@ STRINGS["matches"] = {
 
 # ─── Fingerprint tab ─────────────────────────────────────────────────────────
 # Fourteen rails grouped by area, with an optional comparison row. The pole
-# labels, hints and sentences live in the `axes` group; this group is the frame
+# labels and their sentences live in the `axes` group; this group is the frame
 # around them.
 
 STRINGS["fingerprint"] = {
     "aligned_count": "{aligned} of {total} aligned",
     "axes_count": "{count} axes",
+    "clear": "Clear",
+    "clear_comparison": "Clear comparison",
     "compare_against": "Compare against",
+    "compare_loading": "Loading traditions…",
+    "compare_matches": "{shown} of {total} traditions match “{query}”.",
+    "compare_no_match": "No tradition matches “{query}”.",
+    "compare_no_traditions": "No traditions to compare against.",
+    "compare_placeholder": "Search traditions…",
+    "compare_pool": "{count} traditions.",
     "comparison": "Comparison",
     "diverging": "diverging",
-    "hint_gloss": "{left} means {left_hint}; {right} means {right_hint}.",
     "lede": "Your position on {axes} axes, grouped by area. Every rail is a spectrum, not a grade — neither end is the more faithful one.",
     "moderate": "moderate",
     "scale_note": "-100 at the left pole, +100 at the right. Open any axis for both definitions.",
-    "sentence_away_from": "You sit at {score}, leaning toward {pole}, away from {other}.",
+    "sentence_away_from": "You sit at {score}, leaning {strength} toward {pole}, away from {other}.",
     "sentence_midpoint": "You sit at the midpoint, between {left} and {right}.",
+    "strength_decisively": "decisively",
+    "strength_moderately": "moderately",
+    "strength_slightly": "slightly",
+    "strength_strongly": "strongly",
     "comparison_sentence": "{name} sits at {score}: {gap}, {points} points apart.",
     "title": "Theological fingerprint",
     "you": "You",
@@ -700,7 +711,7 @@ STRINGS["export_cards"] = {
     "all_traditions_including_historical": "All traditions, including historical",
     "closest_family": "Closest theological family",
     "closest_tradition": "Closest theological alignment",
-    "fingerprint_lede": "Your position on each dimension, with a plain-language gloss under the pole you lean to. The bar shows how far you sit from the midpoint; the dot is where you landed.",
+    "fingerprint_lede": "Your position on each dimension. The bar shows how far you sit from the midpoint; the dot is where you landed.",
     "fingerprint_report": "Fingerprint Report",
     "fingerprint_subtitle": "Your 14-axis theological fingerprint",
     "frame_tagline": "Built for informed decisions, not persuasion.",
@@ -712,7 +723,7 @@ STRINGS["export_cards"] = {
     "match_label": "match",
     "report_title": "Theological Alignment Report",
     "scale_legend": "-100 left pole · 0 neutral · +100 right pole",
-    "spectrum_note": "Every rail is a spectrum, not a grade: neither end is the more faithful one.",
+    "spectrum_note": "Every rail is a spectrum, not a grade.",
     "top_family_alignments": "Top 5 family alignments",
     "top_traditions": "Top 5 specific traditions",
     "traditions_locked": "Standard or Deep Dive mode unlocks specific tradition matches.",
@@ -785,107 +796,81 @@ STRINGS["report_issue"] = {
 
 # ─── Axes ───────────────────────────────────────────────────────────────────
 # `AXIS_LABELS` in `app/christian-denominations/_constants.ts`: every pole name,
-# its one-line gloss ("what does that word mean here"), the topic sentence, and
-# the two full definitions shown when a row is opened. These are the words on
-# the fingerprint rails, the compass axis pickers and the exported report.
+# the topic sentence, and the two full definitions shown when a row is opened.
+# These are the words on the fingerprint rails, the compass axis pickers and the
+# exported report. The `_hint_` keys that sat between a pole name and its
+# definition went with the gloss line under the leaning pole: the rows print the
+# names now, and the sentences open underneath them.
 
 STRINGS["axes"] = {
     "theolconslib_left": "Progressive",
     "theolconslib_right": "Orthodox",
     "theolconslib_desc": "How scripture and doctrine are treated",
-    "theolconslib_hint_left": "doctrine can be revised",
-    "theolconslib_hint_right": "creeds are settled authority",
     "theolconslib_pole_left": "Scripture is read alongside modern scholarship and experience, and doctrine may be revised in light of them.",
     "theolconslib_pole_right": "Scripture and the historic creeds are received as settled authority; doctrine is preserved, not rewritten.",
     "socialconslib_left": "Liberal",
     "socialconslib_right": "Conservative",
     "socialconslib_desc": "Stance on ethics, gender, and society",
-    "socialconslib_hint_left": "justice and inclusion",
-    "socialconslib_hint_right": "traditional family norms",
     "socialconslib_pole_left": "Ethics centre on justice, inclusion, and personal autonomy.",
     "socialconslib_pole_right": "Ethics centre on traditional sexual and family norms, treated as binding teaching.",
     "counterpromodern_left": "Accommodating",
     "counterpromodern_right": "Counter-Cultural",
     "counterpromodern_desc": "Relationship to secular culture",
-    "counterpromodern_hint_left": "adapt to the culture",
-    "counterpromodern_hint_right": "resist the culture",
     "counterpromodern_pole_left": "The church should restate its faith in the culture’s language and forms.",
     "counterpromodern_pole_right": "The church should stand against secular culture’s assumptions rather than adapt to them.",
     "supernat_left": "Naturalistic",
     "supernat_right": "Supernatural",
     "supernat_desc": "Expectation of miracles and spiritual forces",
-    "supernat_hint_left": "ordinary natural processes",
-    "supernat_hint_right": "miracles expected today",
     "supernat_pole_left": "God works through ordinary natural processes; miracle accounts are read as symbol or history.",
     "supernat_pole_right": "Miracles, healing, and spiritual forces are expected to be active today.",
     "cultsepeng_left": "Engaged",
     "cultsepeng_right": "Separatist",
     "cultsepeng_desc": "Approach to worldly institutions and politics",
-    "cultsepeng_hint_left": "work inside institutions",
-    "cultsepeng_hint_right": "keep your distance",
     "cultsepeng_pole_left": "Christians should work inside political and social institutions to shape them.",
     "cultsepeng_pole_right": "Christians should keep their distance from worldly institutions, politics included.",
     "clericegal_left": "Congregational",
     "clericegal_right": "Hierarchical",
     "clericegal_desc": "Where church authority sits",
-    "clericegal_hint_left": "the local church decides",
-    "clericegal_hint_right": "bishops in a chain",
     "clericegal_pole_left": "Final authority sits with the congregation or the individual believer.",
     "clericegal_pole_right": "Authority flows through an ordered chain of bishops or elders.",
     "divhumagency_left": "Human Agency",
     "divhumagency_right": "Divine Sovereignty",
     "divhumagency_desc": "Who decides salvation",
-    "divhumagency_hint_left": "your response decides",
-    "divhumagency_hint_right": "God’s choice decides",
     "divhumagency_pole_left": "Grace can be resisted; the person’s response decides whether salvation takes effect.",
     "divhumagency_pole_right": "God’s choice is decisive; salvation is God’s work from start to finish.",
     "communindiv_left": "Individualist",
     "communindiv_right": "Communitarian",
     "communindiv_desc": "Focus of faith and church life",
-    "communindiv_hint_left": "personal relationship",
-    "communindiv_hint_right": "shaped by the church",
     "communindiv_pole_left": "Faith is primarily the individual’s own relationship with God.",
     "communindiv_pole_right": "Faith is lived in a covenant community that shapes the believer.",
     "liturgspont_left": "Spontaneous",
     "liturgspont_right": "Liturgical",
     "liturgspont_desc": "Style and structure of worship",
-    "liturgspont_hint_left": "informal, Spirit-led",
-    "liturgspont_hint_right": "fixed historic order",
     "liturgspont_pole_left": "Worship is informal and led in the moment, with little fixed order.",
     "liturgspont_pole_right": "Worship follows a fixed historic order, set prayers, and a calendar.",
     "sacramfunct_left": "Functional/Symbolic",
     "sacramfunct_right": "Sacramental",
     "sacramfunct_desc": "What Baptism and Communion do",
-    "sacramfunct_hint_left": "signs of grace",
-    "sacramfunct_hint_right": "conveys the grace",
     "sacramfunct_pole_left": "Baptism and Communion are signs of a grace received elsewhere.",
     "sacramfunct_pole_right": "Baptism and Communion convey the grace they signify.",
     "literalcrit_left": "Critical",
     "literalcrit_right": "Literal",
     "literalcrit_desc": "How the Bible is read",
-    "literalcrit_hint_left": "genre and history matter",
-    "literalcrit_hint_right": "plainly factual",
     "literalcrit_pole_left": "Scripture is read with attention to genre, historical setting, and its human authors.",
     "literalcrit_pole_right": "Scripture’s factual claims are read as plainly true as written.",
     "intellectexper_left": "Experiential",
     "intellectexper_right": "Intellectual",
     "intellectexper_desc": "How God is known",
-    "intellectexper_hint_left": "encounter and feeling",
-    "intellectexper_hint_right": "doctrine and study",
     "intellectexper_pole_left": "God is known primarily through experience, feeling, and encounter.",
     "intellectexper_pole_right": "God is known primarily through doctrine, study, and reasoned teaching.",
     "tolerance_left": "Accepting",
     "tolerance_right": "Dogmatic",
     "tolerance_desc": "Openness to other Christian traditions",
-    "tolerance_hint_left": "other views are valid",
-    "tolerance_hint_right": "only this view is faithful",
     "tolerance_pole_left": "Other Christian traditions are valid expressions of the faith.",
     "tolerance_pole_right": "Only this tradition’s position is the faithful one.",
     "certainty_left": "Unsure",
     "certainty_right": "Certain",
     "certainty_desc": "How firmly you hold your beliefs",
-    "certainty_hint_left": "held provisionally",
-    "certainty_hint_right": "held firmly",
     "certainty_pole_left": "Your answers are held provisionally, open to being wrong.",
     "certainty_pole_right": "Your answers are held with confidence.",
 }
@@ -913,10 +898,6 @@ STRINGS["scales"] = {
     "certainty_short_leaning": "Leaning",
     "certainty_short_not_sure": "Not sure",
     "certainty_short_pretty_sure": "Pretty sure",
-    "conviction_extreme": "Extreme",
-    "conviction_moderate": "Moderate",
-    "conviction_neutral": "Neutral",
-    "conviction_strong": "Strong",
     "family_light_alignment": "Light Alignment",
     "family_moderate_resonance": "Moderate Resonance",
     "family_near_perfect": "Near Perfect Match",
@@ -1190,6 +1171,7 @@ SOURCE_MAP: dict[str, list[str]] = {
     ],
     "fingerprint": [
         "app/christian-denominations/_components/_sections/FingerprintPanel.tsx",
+        "app/christian-denominations/_components/_DenominationPicker.tsx",
     ],
     "compass": [
         "app/christian-denominations/CompassChart.tsx",
@@ -1282,8 +1264,7 @@ def duplicate_values() -> list[tuple[str, str, list[str]]]:
     Strings that share their English with another string in the same group.
 
     Two vocabularies can legitimately land on the same word ("Certain" is both a
-    slider step and a short form; "Moderate" is both a conviction level and a
-    match tier), so this is reported, never rejected.
+    slider step and its short form), so this is reported, never rejected.
     """
     buckets: dict[tuple[str, str], list[str]] = {}
     for group, items in STRINGS.items():

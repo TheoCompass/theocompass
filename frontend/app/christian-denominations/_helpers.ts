@@ -1,5 +1,5 @@
 import { AXIS_LABELS } from './_constants';
-import { CONVICTION_RAMP, TIER_STEPS } from '../../lib/palette';
+import { CERULEAN, PUNCH, TIER_STEPS } from '../../lib/palette';
 
 // --- API CONFIG HELPERS ---
 export function getApiUrl(): string {
@@ -20,6 +20,23 @@ export function modeLabel(mode: QuizMode | null | undefined): string {
   if (mode === "standard") return "Standard Mode";
   if (mode === "deep") return "Deep Dive";
   return "Unknown Mode";
+}
+
+// --- NAME MATCHING ---
+/**
+ * Case- and accent-insensitive, so "zwingli" finds "Zwinglian" and "presb"
+ * finds "Presbyterian". Punctuation is left alone: a name's "&" is still an "&".
+ *
+ * Lives here because both type-to-choose controls fold on it -- the feedback
+ * card's picker and the fingerprint's comparison picker. Two foldings would be
+ * two answers to "does 'baptist' find 'Baptist'", and the reader would meet one
+ * of them in a box that says no such row exists.
+ */
+export function foldName(value: string): string {
+  return value
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase();
 }
 
 // --- AXIS HELPERS ---
@@ -59,8 +76,8 @@ export function prefersReducedMotion(): boolean {
 // (certainty, raw 80) carried the same 80. Same number, opposite ends. Signing
 // the value removes the ambiguity without moving a single stored number.
 //
-// Conviction colour stays on the RAW score: getConvictionStyle buckets on
-// distance from 50, which is already pole-agnostic.
+// The strength word stays on the RAW score: getLeanAdverb buckets on distance
+// from 50, which is already pole-agnostic.
 export function axisPosition(score: number, invert?: boolean): {
   /** Dot position, 0 (left pole) to 100 (right pole). */
   pct: number;
@@ -73,66 +90,169 @@ export function axisPosition(score: number, invert?: boolean): {
   return { pct, signed };
 }
 
+// --- THE LEAN'S FOUR STEPS (one word, one place on the ramp) -----------------
+// A lean comes in four strengths and they have always had names. What is new is
+// that the name and the colour are one table: the word the opened sentence says
+// and the shade the rail is painted at that point were read together, so a row
+// could never say "strongly" and be filled pale.
+//
+// `max` is the distance from the midpoint in points of the half-track - 0 at 50,
+// 50 at a pole - which is the same quantity the old 88/72/56 cuts expressed the
+// long way round on the raw score. A cut is where one word becomes the next, and
+// it is not a stop of the sweep: the reach fades through the four stops in
+// `RAIL_SWEEP` below, so a word can span two of them (`moderately` starts in the
+// teal and finishes in the first blue) and no boundary in the colour is a
+// boundary in the language.
+//
+// The steps differ in HUE and not only in weight: the reach is 8px tall, four
+// shades of one blue cannot be resolved on it, and the reader asked for the ramp
+// the words already describe. Red is the pole and nothing else, the way it is the
+// 90+ step of the tier ramp: it takes a decision to reach it.
+export const LEAN_STEPS = [
+  { word: "slightly", max: 6, hex: CERULEAN[200] },
+  { word: "moderately", max: 22, hex: CERULEAN[400] },
+  { word: "strongly", max: 38, hex: CERULEAN[600] },
+  { word: "decisively", max: 50, hex: PUNCH[500] },
+] as const;
+
+export type LeanStep = (typeof LEAN_STEPS)[number];
+export type LeanAdverb = LeanStep["word"];
+
+/** The step a distance from the midpoint falls in, clamped to the pole. */
+export function leanStep(distance: number): LeanStep {
+  return LEAN_STEPS.find((step) => distance <= step.max) ?? LEAN_STEPS[LEAN_STEPS.length - 1];
+}
+
+// --- RAIL GEOMETRY (the reach and the knob) ----------------------------------
+// Both surfaces that draw a fingerprint rail - the live panel and the export card
+// - take their geometry and the colour the knob is filled with from here, so the
+// saved PNG cannot drift from the screen by a pixel or a hue.
+//
+// The rod grows from the centre line toward the pole you lean to, and what it
+// reveals is the axis's own sweep: `cerulean-200` (the slot itself) at the centre,
+// `cerulean-400` at 30% of the half-track, `cerulean-600` at 65%, and `punch` at
+// the pole, blended between those stops rather than cut into bands. The sweep is
+// painted across the half-track rather than across the rod, so a point on the
+// axis is the same colour on every row - which is what lets the knob take the
+// colour of its own coordinate and mean the same thing on all fourteen rows.
+
+/** Half the track, in percent of the track. The sweep spans exactly this much. */
+export const RAIL_HALF_TRACK = 50;
+
+/**
+ * The sweep's four stops: where on the half-track the colour sits (percent of the
+ * half-track, the same numbers `globals.css` writes on `.rail-reach`) and which
+ * colour. The colours are `LEAN_STEPS`' own entries, in the order the words
+ * climb, so the four hexes exist once in this file and the CSS names the palette
+ * variables for them.
+ */
+export const RAIL_SWEEP = [
+  { at: 0, hex: LEAN_STEPS[0].hex },
+  { at: 30, hex: LEAN_STEPS[1].hex },
+  { at: 65, hex: LEAN_STEPS[2].hex },
+  { at: 100, hex: LEAN_STEPS[3].hex },
+] as const;
+
+/** A straight per-channel mix, which is the arithmetic a CSS gradient does. */
+function mixHex(from: string, to: string, t: number): string {
+  const channels = (hex: string) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+  const a = channels(from);
+  const b = channels(to);
+  return `#${a
+    .map((channel, i) => Math.round(channel + (b[i] - channel) * t).toString(16).padStart(2, "0"))
+    .join("")}`;
+}
+
+/**
+ * The sweep's colour `distance` points from the centre line (0 at the midpoint, 50
+ * at a pole), mixed exactly as the browser mixes the gradient between the two
+ * stops the distance falls between.
+ *
+ * The knob does not take the nearest step's hex: on a fade that would put a
+ * `cerulean-400` disc on a band that is already half way to `cerulean-600`, which
+ * is the one thing the marker is for. Mixing here instead keeps "the disc is the
+ * colour of the ground it stands on" true at every score, and it is computed in
+ * TS rather than read off the element because the export card paints its own
+ * chrome and has no gradient to read.
+ */
+export function railSweepColor(distance: number): string {
+  const at = Math.min(Math.max(distance, 0), RAIL_HALF_TRACK) * (100 / RAIL_HALF_TRACK);
+  for (let i = 1; i < RAIL_SWEEP.length; i += 1) {
+    const from = RAIL_SWEEP[i - 1];
+    const to = RAIL_SWEEP[i];
+    if (at <= to.at) {
+      const t = to.at === from.at ? 0 : (at - from.at) / (to.at - from.at);
+      return mixHex(from.hex, to.hex, t);
+    }
+  }
+  return RAIL_SWEEP[RAIL_SWEEP.length - 1].hex;
+}
+
+/**
+ * The reach and the knob for one axis, from the rail position `pct` that
+ * `axisPosition` returns: 0 at the left pole, 100 at the right, 50 neutral.
+ *
+ * `left`/`width` are percentages of the inset track and are the only part that
+ * animates. `flip` is the `data-flip` attribute, and it follows `pct` rather than
+ * the copy's `isLeft`, which also carries the "no lean at the midpoint" rule this
+ * geometry does not have. `sweep` is how much wider than the rod the gradient has
+ * to be, in percent of the rod: the half-track over the rod, so the pole's red
+ * lands on the pole however short the reach is. `step` is the band the rod's far
+ * end lands in and `reachHex` is the sweep's colour there - the knob's fill - so
+ * the mark, its ground and the sentence's word are three readings of one number.
+ */
+export function railGeometry(pct: number): {
+  /** Left edge of the rod, in percent of the inset track. */
+  left: number;
+  /** Length of the rod, in percent of the inset track - the score itself. */
+  width: number;
+  /** True when the rod grows leftward from the centre line. */
+  flip: boolean;
+  /** Width of the sweep, in percent of the rod: the whole half-track. */
+  sweep: number;
+  /** The word for the rod's length: the lean's strength. */
+  step: LeanStep;
+  /** The sweep's colour at the rod's tip: the knob's fill and ring. */
+  reachHex: string;
+} {
+  const left = Math.min(pct, 50);
+  const width = Math.abs(pct - 50);
+  return {
+    left,
+    width,
+    flip: pct < 50,
+    // A neutral row paints nothing, and 100% is what an unsized box would take
+    // anyway; the other option would be dividing by a zero width.
+    sweep: width > 0 ? (RAIL_HALF_TRACK / width) * 100 : 100,
+    step: leanStep(width),
+    reachHex: railSweepColor(width),
+  };
+}
+
 /** `+64` / `-32` / `0` - a bare 0 must not read as "no data". */
+
 export function formatSigned(value: number): string {
   return value > 0 ? `+${value}` : String(value);
 }
 
-export function getConvictionStyle(score: number): {
-  level: string;
-  color: string;
-  bgColor: string;
-  ringColor: string;
-  animate: string;
-  hex: string;
-  /** 0 = neutral, 3 = extreme. Feed this to the fingerprint bar. */
-  step: number;
-} {
-  // Bands are a little wider than they were (90/75/60 -> 88/72/56 on the high
-  // side). The old cut-offs meant almost every axis came back "moderate" or
-  // "neutral", so the ramp never showed its top half at all.
-  if (score > 88 || score < 12) {
-    return {
-      level: "Extreme",
-      color: "text-cerulean-900",
-      bgColor: "bg-cerulean-100",
-      ringColor: "ring-punch/40",
-      animate: "",
-      hex: CONVICTION_RAMP[3],
-      step: 3,
-    };
-  }
-  if (score > 72 || score < 28) {
-    return {
-      level: "Strong",
-      color: "text-cerulean-900",
-      bgColor: "bg-cerulean-100",
-      ringColor: "ring-cerulean-600/30",
-      animate: "",
-      hex: CONVICTION_RAMP[2],
-      step: 2,
-    };
-  }
-  if (score > 56 || score < 44) {
-    return {
-      level: "Moderate",
-      color: "text-ink-soft",
-      bgColor: "bg-cerulean-50",
-      ringColor: "ring-cerulean-400",
-      animate: "",
-      hex: CONVICTION_RAMP[1],
-      step: 1,
-    };
-  }
-  return {
-    level: "Neutral",
-    color: "text-ink-muted",
-    bgColor: "bg-paper",
-    ringColor: "ring-rule",
-    animate: "",
-    hex: CONVICTION_RAMP[0],
-    step: 0,
-  };
+/**
+ * How hard a lean reads, as the one word the expanded sentence and the row's
+ * `aria-label` need.
+ *
+ * `score` is the rail position, 0-100 with 50 the midpoint - not the signed
+ * number the row prints, which counts from the middle in both directions.
+ *
+ * The word and the rail's colour are one table now (`LEAN_STEPS`). They used to
+ * be independent: this bucketed on 88/72/56 while the reach painted an unrelated
+ * continuum, so a row could be filled mid-blue and called "slightly", and the two
+ * answers to "how hard is this lean" were written in two files.
+ *
+ * Bands are a little wider than the first version's (90/75/60 -> 88/72/56 on the
+ * high side). The old cut-offs meant almost every axis came back "moderate" or
+ * "neutral", so the top of the ladder was never spoken at all.
+ */
+export function getLeanAdverb(score: number): LeanAdverb {
+  return leanStep(Math.abs(score - 50)).word;
 }
 
 // --- GAP STYLE HELPER (for comparing user vs denomination positions) ---

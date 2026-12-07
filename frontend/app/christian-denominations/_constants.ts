@@ -1,20 +1,23 @@
 // --- CHART CONFIGURATION ---
 // One entry per axis, and the only place the pole vocabulary is written down.
 //
-// `desc` is the plain-language topic, now printed on every fingerprint row.
-// `hints` are the two-to-five word answer to "what does that word mean here",
-// printed under each pole label so nobody has to open anything: "Orthodox" on
-// these rails means doctrine settled by the creeds, not Eastern Orthodoxy.
-// `poles` are the full sentences behind those hints, shown when a row is opened.
-// Both are optional so the chart, the helpers and the export card keep compiling
-// against the same map, with or without them.
+// `desc` is the plain-language topic, printed as the caption under each
+// fingerprint rail: a row leads with its two poles, and this sentence is the
+// gloss on them.
+// `poles` are the full sentences behind each pole, shown when a row is opened.
+// A two-to-five-word gloss used to sit under the leaning pole ("doctrine can be
+// revised"), and it went: at 11px under a 10px caps line it was the panel's
+// third text size in one cluster, it restated what the opened row says in full,
+// and it made a midpoint row taller than every other row because it glossed both
+// ends at once. The pole names are the row; the sentences are the detail.
+// `poles` stays optional so the chart, the helpers and the export card keep
+// compiling against the same map, with or without it.
 export const AXIS_LABELS: Record<
   string,
   {
     left: string;
     right: string;
     desc: string;
-    hints?: { left: string; right: string };
     poles?: { left: string; right: string };
     meta?: boolean;
     invert?: boolean;
@@ -24,7 +27,6 @@ export const AXIS_LABELS: Record<
     left: "Progressive",
     right: "Orthodox",
     desc: "How scripture and doctrine are treated",
-    hints: { left: "doctrine can be revised", right: "creeds are settled authority" },
     poles: {
       left: "Scripture is read alongside modern scholarship and experience, and doctrine may be revised in light of them.",
       right: "Scripture and the historic creeds are received as settled authority; doctrine is preserved, not rewritten.",
@@ -34,7 +36,6 @@ export const AXIS_LABELS: Record<
     left: "Liberal",
     right: "Conservative",
     desc: "Stance on ethics, gender, and society",
-    hints: { left: "justice and inclusion", right: "traditional family norms" },
     poles: {
       left: "Ethics centre on justice, inclusion, and personal autonomy.",
       right: "Ethics centre on traditional sexual and family norms, treated as binding teaching.",
@@ -44,7 +45,6 @@ export const AXIS_LABELS: Record<
     left: "Accommodating",
     right: "Counter-Cultural",
     desc: "Relationship to secular culture",
-    hints: { left: "adapt to the culture", right: "resist the culture" },
     poles: {
       left: "The church should restate its faith in the culture's language and forms.",
       right: "The church should stand against secular culture's assumptions rather than adapt to them.",
@@ -54,7 +54,6 @@ export const AXIS_LABELS: Record<
     left: "Naturalistic",
     right: "Supernatural",
     desc: "Expectation of miracles and spiritual forces",
-    hints: { left: "ordinary natural processes", right: "miracles expected today" },
     poles: {
       left: "God works through ordinary natural processes; miracle accounts are read as symbol or history.",
       right: "Miracles, healing, and spiritual forces are expected to be active today.",
@@ -64,7 +63,6 @@ export const AXIS_LABELS: Record<
     left: "Engaged",
     right: "Separatist",
     desc: "Approach to worldly institutions and politics",
-    hints: { left: "work inside institutions", right: "keep your distance" },
     poles: {
       left: "Christians should work inside political and social institutions to shape them.",
       right: "Christians should keep their distance from worldly institutions, politics included.",
@@ -74,7 +72,6 @@ export const AXIS_LABELS: Record<
     left: "Congregational",
     right: "Hierarchical",
     desc: "Where church authority sits",
-    hints: { left: "the local church decides", right: "bishops in a chain" },
     poles: {
       left: "Final authority sits with the congregation or the individual believer.",
       right: "Authority flows through an ordered chain of bishops or elders.",
@@ -84,7 +81,6 @@ export const AXIS_LABELS: Record<
     left: "Human Agency",
     right: "Divine Sovereignty",
     desc: "Who decides salvation",
-    hints: { left: "your response decides", right: "God's choice decides" },
     poles: {
       left: "Grace can be resisted; the person's response decides whether salvation takes effect.",
       right: "God's choice is decisive; salvation is God's work from start to finish.",
@@ -94,7 +90,6 @@ export const AXIS_LABELS: Record<
     left: "Individualist",
     right: "Communitarian",
     desc: "Focus of faith and church life",
-    hints: { left: "personal relationship", right: "shaped by the church" },
     poles: {
       left: "Faith is primarily the individual's own relationship with God.",
       right: "Faith is lived in a covenant community that shapes the believer.",
@@ -104,7 +99,6 @@ export const AXIS_LABELS: Record<
     left: "Spontaneous",
     right: "Liturgical",
     desc: "Style and structure of worship",
-    hints: { left: "informal, Spirit-led", right: "fixed historic order" },
     poles: {
       left: "Worship is informal and led in the moment, with little fixed order.",
       right: "Worship follows a fixed historic order, set prayers, and a calendar.",
@@ -114,7 +108,6 @@ export const AXIS_LABELS: Record<
     left: "Functional/Symbolic",
     right: "Sacramental",
     desc: "What Baptism and Communion do",
-    hints: { left: "signs of grace", right: "conveys the grace" },
     poles: {
       left: "Baptism and Communion are signs of a grace received elsewhere.",
       right: "Baptism and Communion convey the grace they signify.",
@@ -124,7 +117,6 @@ export const AXIS_LABELS: Record<
     left: "Critical",
     right: "Literal",
     desc: "How the Bible is read",
-    hints: { left: "genre and history matter", right: "plainly factual" },
     poles: {
       left: "Scripture is read with attention to genre, historical setting, and its human authors.",
       right: "Scripture's factual claims are read as plainly true as written.",
@@ -134,7 +126,6 @@ export const AXIS_LABELS: Record<
     left: "Experiential",
     right: "Intellectual",
     desc: "How God is known",
-    hints: { left: "encounter and feeling", right: "doctrine and study" },
     poles: {
       left: "God is known primarily through experience, feeling, and encounter.",
       right: "God is known primarily through doctrine, study, and reasoned teaching.",
@@ -145,7 +136,6 @@ export const AXIS_LABELS: Record<
     left: "Accepting",
     right: "Dogmatic",
     desc: "Openness to other Christian traditions",
-    hints: { left: "other views are valid", right: "only this view is faithful" },
     poles: {
       left: "Other Christian traditions are valid expressions of the faith.",
       right: "Only this tradition's position is the faithful one.",
@@ -162,7 +152,6 @@ export const AXIS_LABELS: Record<
     left: "Unsure",
     right: "Certain",
     desc: "How firmly you hold your beliefs",
-    hints: { left: "held provisionally", right: "held firmly" },
     poles: {
       left: "Your answers are held provisionally, open to being wrong.",
       right: "Your answers are held with confidence.",
@@ -174,10 +163,9 @@ export const AXIS_LABELS: Record<
 
 // --- FINGERPRINT CATEGORY GROUPING ---
 // 14 axes total: Theology 4 + Practice 3 + Posture 5 + Conviction 2.
-export const FINGERPRINT_CATEGORIES: Record<
-  string,
-  { axes: string[]; label: string; desc: string }
-> = {
+export type FingerprintCategory = { axes: string[]; label: string; desc: string };
+
+export const FINGERPRINT_CATEGORIES: Record<string, FingerprintCategory> = {
   Theology: {
     axes: ["theolconslib", "supernat", "literalcrit", "divhumagency"] as string[],
     label: "Theology",
@@ -199,6 +187,49 @@ export const FINGERPRINT_CATEGORIES: Record<
     desc: "How beliefs are held: openness to others, and confidence in one's own",
   },
 };
+
+// The four groups as two columns that end at about the same height.
+//
+// The counts are 4, 3, 5 and 2, so as a CSS grid every row of cards was as tall
+// as its taller card: Practice kept a blank band under itself, and Conviction -
+// two rows - a deeper one. A grid cannot close those bands without moving a
+// group out of the order the fingerprint is read in. Splitting where the
+// running axis count is closest to half (7 + 7 here) leaves both columns
+// ending level, in the declared order, and because each column is its own
+// stack, opening a row grows that column only instead of shoving a card in the
+// other column around - which is what a CSS `columns-2` masonry would do on
+// every open.
+//
+// Derived from the map, not written down, so adding an axis re-balances the
+// pair by itself, and the results panel and the exported PNG - which both read
+// this - cannot disagree about which group sits where.
+export const FINGERPRINT_COLUMNS: {
+  key: string;
+  data: FingerprintCategory;
+  /** Position in `FINGERPRINT_CATEGORIES`, for the rail-open stagger. */
+  index: number;
+}[][] = (() => {
+  const entries = Object.entries(FINGERPRINT_CATEGORIES).map(([key, data], index) => ({
+    key,
+    data,
+    index,
+  }));
+  const total = entries.reduce((count, entry) => count + entry.data.axes.length, 0);
+  let running = 0;
+  let split = entries.length;
+  let closest = Number.POSITIVE_INFINITY;
+  entries.forEach((entry, index) => {
+    running += entry.data.axes.length;
+    const distance = Math.abs(running - total / 2);
+    if (distance < closest) {
+      closest = distance;
+      split = index + 1;
+    }
+  });
+  // Filtered: with a single group the second column would be empty, and an
+  // empty flex child would still take half the width off the first.
+  return [entries.slice(0, split), entries.slice(split)].filter((column) => column.length > 0);
+})();
 
 // The only place the axis total is written down. The landing page, its SEO
 // description and the roadmap all said "13" long after the certainty axis

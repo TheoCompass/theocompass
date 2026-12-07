@@ -1,8 +1,7 @@
 "use client";
 
-import { CONVICTION_LEVELS, CONVICTION_RAMP } from "../../../lib/palette";
-import { FINGERPRINT_CATEGORIES, AXIS_LABELS } from "../_constants";
-import { getConvictionStyle, axisPosition, formatSigned, modeLabel } from "../_helpers";
+import { FINGERPRINT_COLUMNS, AXIS_LABELS } from "../_constants";
+import { axisPosition, formatSigned, modeLabel, railGeometry } from "../_helpers";
 import ExportFrame from "./_ExportFrame";
 
 export interface ExportFingerprintCardProps {
@@ -20,14 +19,60 @@ export interface ExportFingerprintCardProps {
  * The export used to invent its own chart - a flat rail, a dot on it, and the
  * pole names pressed against the far edges - so the PNG and the panel it was
  * exported from were two different pictures of the same fourteen numbers. This
- * mirrors `FingerprintPanel`'s `AxisRow` band for band: the axis's name at
- * `control` with your score beside it, the rail, then the two poles underneath
- * it, and only the pole you lean to carrying its gloss.
+ * mirrors `FingerprintPanel`'s `AxisRow` element for element: the two poles at
+ * `control` in sentence case, both `ink` at 600, pushed out to the two ends of
+ * the rail they label; the `.groove .rail-slot` track on `cerulean-200` with the
+ * `.rail-reach` riding inside it - the axis's own sweep, teal at the centre line,
+ * light blue at 30% of the half-track, blue at 65%, red at the pole, faded
+ * between those stops rather than cut into bands - and the knob standing on its
+ * end, filled and ringed in the colour the sweep has at that point (mixed by
+ * `railSweepColor`, the same stops the gradient runs through), on
+ * `.rail-marker`'s contact shadow; then
+ * the axis's sentence as a `meta` caption with your score beside it, on the line
+ * the panel's chevron also sits on.
  *
- * Left out are the three things that need a pointer: the chevron, the
- * comparison diamond and the expanded description.
+ * The two surfaces now agree down to the shadows, which is the point of this
+ * paragraph. The rail's layers used to be `background-image`s here and
+ * `box-shadow`s there, on the belief that the rasteriser behind this card dropped
+ * `box-shadow`. It does not: the capture goes through the browser's own painter
+ * (`lib/export-capture`), so these classes print exactly the shadow, the recess
+ * and the reach the panel draws, and there is no second set of values to keep in
+ * step. That is load-bearing, because the fork's other renderer - the context
+ * one, and the fallback if the capture ever has to switch back - halves every
+ * shadow at `scale: 2` and rasters a gradient at one colour per CSS pixel, which
+ * is what used to make a downloaded PNG look flatter than the page it came from.
+ * What this card still cannot carry is a transition - nothing here has one, and a
+ * saved frame has no time axis to animate on.
+ *
+ * Left out are the four things that need a pointer or a hover: the chevron, the
+ * comparison diamond, the row tint, and the expanded description.
+ *
+ * The intro carries one sentence and no legend. It used to carry a fill key as
+ * well - "the fill steps teal → blue → red as a lean grows" - which named the
+ * four stops of a ramp the reader is looking at, on rows that already wear their
+ * own step on the knob. A saved image cannot be hovered into explaining itself,
+ * but it does not need the picture narrated back to it either.
+ *
+ * Rows are separated the way the panel separates them: each row opens on the
+ * same `.deck-row` falloff - 6% navy across its top edge, spent in 10px, nothing
+ * closing it underneath - because the two surfaces are read as one design, and a
+ * line the screen does not have is a line the reader has to reconcile. This card
+ * drew a 2px `rule-strong` under each axis for years as the print-safe choice;
+ * it went the same way as the panel's seam. The falloff lands under the padding
+ * and not under the type: 6px of top padding against a 10px gradient, with the
+ * poles' caps starting below even that, so no word is drawn on more than about
+ * 1% navy and the glyphs themselves sit on white. The card's own `pb-1` foot
+ * keeps the last edge off the rounded bottom corners. The padding does not travel
+ * with it - seven rows a column have to fit a phone's width here, so a row keeps
+ * `px-3 py-1.5` instead of the panel's 16px.
  */
-function AxisRow({ axis, score }: { axis: string; score: number | undefined }) {
+function AxisRow({
+  axis,
+  score,
+}: {
+  axis: string;
+  score: number | undefined;
+}) {
   const labels = AXIS_LABELS[axis];
   if (!labels || score === undefined || score === null) return null;
 
@@ -35,69 +80,58 @@ function AxisRow({ axis, score }: { axis: string; score: number | undefined }) {
   // Same mapping as the in-app panel: the dot and the numeral come from one
   // function, so the PNG cannot drift from the screen.
   const { pct, signed } = axisPosition(score, isInverted);
-  const isNeutral = signed === 0;
-  const isLeft = pct < 50 && !isNeutral;
-  const isRight = pct > 50 && !isNeutral;
-  const conviction = getConvictionStyle(score);
-  // Bar grows from the centre (neutral) toward the pole you lean to.
-  const barLeft = Math.min(pct, 50);
-  const barWidth = Math.abs(pct - 50);
+  // Bar grows from the centre (neutral) toward the pole you lean to, and the knob
+  // is filled with the band it lands in. Both come from `railGeometry`, the same
+  // call the panel makes, so the saved roll cannot drift from the screen. The
+  // direction is an attribute so the element that animates `left` stays unmirrored.
+  const rail = railGeometry(pct);
 
   return (
-    <div className="border-b border-rule py-1.5 last:border-b-0">
+    <div className="deck-row px-3 py-1.5">
       <div className="flex items-baseline justify-between gap-2">
-        <span className="min-w-0 text-control font-medium leading-snug text-ink">
-          {labels.desc}
+        <span className="min-w-0 text-control leading-snug font-semibold text-ink">
+          {labels.left}
         </span>
+        <span className="min-w-0 text-right text-control leading-snug font-semibold text-ink">
+          {labels.right}
+        </span>
+      </div>
+
+      {/* Inset 8px at each end, as on screen: the knob at either pole lands flush
+          on the track instead of hanging over the row. */}
+      <div className="relative mt-1 h-6">
+        <div className="absolute inset-x-2 inset-y-0">
+          <div className="groove rail-slot absolute inset-x-0 top-1/2 h-2.5 -translate-y-1/2 rounded-full bg-cerulean-200" />
+          <div className="absolute inset-y-1 left-1/2 w-px -translate-x-1/2 bg-cerulean-300" />
+          <div
+            className="rail-reach absolute top-1/2 h-2 -translate-y-1/2 rounded-full"
+            data-flip={rail.flip ? "" : undefined}
+            style={{
+              left: `${rail.left}%`,
+              width: `${rail.width}%`,
+              backgroundSize: `${rail.sweep}% 100%`,
+            }}
+          />
+          <div
+            className="rail-marker absolute top-1/2 h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-2"
+            style={{
+              left: `${pct}%`,
+              backgroundColor: rail.reachHex,
+              borderColor: rail.reachHex,
+            }}
+          />
+        </div>
+      </div>
+
+      {/* The axis's sentence under the rail, with the score. A saved image has no
+          hover and no tap, so the caption carries on its own what the row is
+          about, and it is the band the panel prints it on. Tucked 2px under the
+          rail, as on screen: the rail is the instrument, and the row's air is
+          its padding. */}
+      <div className="mt-0.5 flex items-baseline justify-between gap-2">
+        <span className="min-w-0 text-meta text-ink-muted">{labels.desc}</span>
         <span className="num shrink-0 text-meta font-semibold text-ink">
           {formatSigned(signed)}
-        </span>
-      </div>
-
-      <div className="relative mt-1 h-6">
-        <div className="absolute inset-x-0 top-1/2 h-2 -translate-y-1/2 rounded-full bg-cerulean-100" />
-        <div className="absolute inset-y-1 left-1/2 w-px -translate-x-1/2 bg-cerulean-300" />
-        <div
-          className="absolute top-1/2 h-1.5 -translate-y-1/2 rounded-full"
-          style={{ left: `${barLeft}%`, width: `${barWidth}%`, backgroundColor: conviction.hex }}
-        />
-        <div
-          className="absolute top-1/2 h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-paper"
-          style={{ left: `${pct}%`, backgroundColor: conviction.hex }}
-        />
-      </div>
-
-      {/* The poles under the rail, the leaning one glossed: a saved image with no
-          hover and no tap still has to say what "Orthodox" means on this rail,
-          but it does not need four 10px lines per axis to do it. */}
-      <div className="mt-1 flex items-start justify-between gap-2">
-        <span className="min-w-0">
-          <span
-            className={`caps block text-micro ${
-              isLeft ? "font-semibold text-ink" : "text-ink-muted"
-            }`}
-          >
-            {labels.left}
-          </span>
-          {labels.hints && (isLeft || isNeutral) && (
-            <span className="block text-micro leading-tight text-ink-muted">
-              {labels.hints.left}
-            </span>
-          )}
-        </span>
-        <span className="min-w-0 text-right">
-          <span
-            className={`caps block text-micro ${
-              isRight ? "font-semibold text-ink" : "text-ink-muted"
-            }`}
-          >
-            {labels.right}
-          </span>
-          {labels.hints && (isRight || isNeutral) && (
-            <span className="block text-micro leading-tight text-ink-muted">
-              {labels.hints.right}
-            </span>
-          )}
         </span>
       </div>
     </div>
@@ -137,57 +171,61 @@ export default function ExportFingerprintCard({
       <div className="chart-grid border-b border-rule bg-paper-raised px-10 py-6 text-center">
         <p className="meta">Your 14-axis theological fingerprint</p>
         <p className="mx-auto mt-2 max-w-xl text-body leading-relaxed text-ink-soft">
-          Your position on each dimension, with a plain-language gloss under the pole you
-          lean to. The bar shows how far you sit from the midpoint; the dot is where you
-          landed.
+          Your position on each dimension. The bar shows how far you sit from the
+          midpoint; the dot is where you landed.
         </p>
         {/* A saved image cannot be explained by a hover, and an axis called
-            "Orthodox" reads as a verdict unless it is denied once, plainly. */}
+            "Orthodox" reads as a verdict unless it is denied once, plainly. The
+            fill key that used to follow this line is gone: the rails below are
+            the ramps it described, so it narrated what the reader can already
+            see. */}
         <p className="mx-auto mt-1 max-w-xl text-meta leading-relaxed text-ink-muted">
-          Every rail is a spectrum, not a grade: neither end is the more faithful one.
+          Every rail is a spectrum, not a grade.
         </p>
         {/* A saved file cannot be explained by hovering, so the scale is stated
             once: the sign names the end you lean to, the magnitude how far. */}
         <p className="num mx-auto mt-1 text-meta text-ink-muted">
           -100 left pole &middot; 0 neutral &middot; +100 right pole
         </p>
-
-        {/* The same four names, in the same descending order as the panel's own
-            key, and read straight off the ramp the rails are drawn from. */}
-        <div className="mt-3 flex flex-wrap justify-center gap-x-5 gap-y-1">
-          {[3, 2, 1, 0].map((index) => (
-            <span key={index} className="flex items-center gap-1.5">
-              <span
-                aria-hidden="true"
-                className="inline-block h-2.5 w-2.5 shrink-0 rounded-full border border-rule-strong"
-                style={{ backgroundColor: CONVICTION_RAMP[index] }}
-              />
-              <span className="text-meta text-ink-soft">{CONVICTION_LEVELS[index]}</span>
-            </span>
-          ))}
-        </div>
       </div>
 
       {/* ─── CATEGORIES ───
-          Four cards in two columns, because that is how the panel shows them:
-          fourteen full-width rails is a different diagram. */}
+          The same two stacks as the panel, split by `FINGERPRINT_COLUMNS`, so
+          the saved image cannot disagree with what the reader just saw:
+          fourteen full-width rails is a different diagram, and four cards in a
+          grid put blank bands under the short ones (Practice, Conviction).
+          The tracks stay a grid because two fixed 50% columns are what the
+          rasteriser lays out reliably; the cards stack flow-style on bottom
+          margins rather than flex `gap`, for the same reason. The cluster and
+          the separation follow the panel - same 4px/2px gaps inside a row, same
+          `.deck-row` falloff on every axis - and only the padding above and
+          below each row is smaller here: the panel asks 16px because the reader
+          is scrolling one column, while this image shows fourteen axes at once
+          and is read whole rather than row by row. Nothing closes a row, so the
+          `px-3` that used to pad this column sits on each row instead, where it
+          keeps the names off the card frame without cutting the edge short of
+          it. */}
       <div className="border-b border-rule bg-paper px-8 py-6">
         <div className="grid grid-cols-2 items-start gap-3">
-          {Object.entries(FINGERPRINT_CATEGORIES).map(([catKey, catData]) => (
-            <section key={catKey} className="card">
-              {/* Same label as the panel's group heading: the caps line, with the
-                  axis count opposite. No description - the row titles beneath it
-                  already name the axes, and the PNG has no room to repeat them. */}
-              <div className="flex items-baseline justify-between gap-3 border-b border-rule px-3.5 py-2">
-                <p className="meta">{catData.label}</p>
-                <p className="meta num">{catData.axes.length} axes</p>
-              </div>
-              <div className="px-3 pb-1 pt-0.5">
-                {catData.axes.map((axis) => (
-                  <AxisRow key={axis} axis={axis} score={exportCoords[axis]} />
-                ))}
-              </div>
-            </section>
+          {FINGERPRINT_COLUMNS.map((column) => (
+            <div key={column[0].key} className="min-w-0">
+              {column.map(({ key: catKey, data: catData }) => (
+                <section key={catKey} className="card mb-3 last:mb-0">
+                  {/* Same label as the panel's group heading: the caps line, with the
+                      axis count opposite. No description - the row titles beneath it
+                      already name the axes, and the PNG has no room to repeat them. */}
+                  <div className="flex items-baseline justify-between gap-3 border-b border-rule px-3.5 py-2">
+                    <p className="meta">{catData.label}</p>
+                    <p className="meta num">{catData.axes.length} axes</p>
+                  </div>
+                  <div className="pb-1">
+                    {catData.axes.map((axis) => (
+                      <AxisRow key={axis} axis={axis} score={exportCoords[axis]} />
+                    ))}
+                  </div>
+                </section>
+              ))}
+            </div>
           ))}
         </div>
       </div>

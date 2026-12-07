@@ -17,6 +17,7 @@ import { trackEvent } from "../../../lib/gtag";
 import { APP_VERSION } from "../../../lib/site";
 import { Button } from "../../_components/_Button";
 import { SectionIntro } from "../../_components/_Heading";
+import { foldName } from "../_helpers";
 import { SHELL_GUTTERS, WIDTHS } from "./_Shell";
 
 /**
@@ -303,17 +304,6 @@ function churchText(matchRankPos: number | null): string {
   if (matchRankPos === null) return "skipped";
   if (matchRankPos === 0) return "none of the listed denominations were close";
   return `#${matchRankPos} in the full results list`;
-}
-
-/**
- * Case- and accent-insensitive, so "zwingli" finds "Zwinglian" and "presb"
- * finds "Presbyterian". Punctuation is left alone: a name's "&" is still an "&".
- */
-function foldName(value: string): string {
-  return value
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .toLowerCase();
 }
 
 /**

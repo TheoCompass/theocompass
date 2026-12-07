@@ -89,19 +89,255 @@ labels that asked for another ink and killed three hover states with them.
 
 `.caps` is the same transform and tracking with no size, weight or colour of its
 own — the caller sets `text-micro`. It is for instrument markings: the compass
-axis ticks, the two poles of a fingerprint rail, a tag on a printable report. All
-ten of those used to spell `text-micro uppercase tracking-wide` themselves and
+axis ticks, a tag on a printable report. All ten of the call sites that
+introduced it used to spell `text-micro uppercase tracking-wide` themselves and
 disagreed about the tracking in three ways (`wide`, `wider`, `0.14em`), which is
-the drift the recipe exists to stop. A pole is 600 on the side you lean to and
-`ink-muted` on the other, and only the caller knows which, so weight and ink stay
-outside the class.
+the drift the recipe exists to stop. Weight and ink stay outside the class,
+because only the caller knows which mark is the live one.
 
-The fingerprint's pair sits *under* its rail rather than above it, printed as a
-marking on the instrument, and only the leaning pole keeps the `text-micro` gloss
-beneath it (both, at the midpoint). That is what keeps a fourteen-row panel from
-becoming four 10px lines per axis: the axis's own name above the rail is
-`text-control font-medium`, the row's one 13px anchor, so the eye lands on the
-name and reads the poles second.
+**The fingerprint's poles are the row, not a marking on it.** They lead it at
+`text-control` in sentence case, pushed apart to the two ends of the rail they
+label, because they are what the axis is a choice between — "Critical" or
+"Literal" — and the axis's own sentence ("How the Bible is read") is a gloss on
+that pair. So the sentence drops to `text-meta` under the rail, beside the
+signed score, and the row has its heaviest words at the top and its caption at
+the bottom: the eye reads the span before it reads the topic. **Both ends are set
+alike — `ink` at 600 — and weight is not allowed to carry the lean.** Muting the
+far pole to say which end you took was the older shape, and it made half of every
+pair read as a caption when the row is a choice between two names; at exactly 0 it
+also forced a special case, because neither end could be bold. The lean is on the
+instrument instead: the bar grows from the centre toward the pole you sit nearest,
+painted with the axis's own sweep — teal at the centre, light blue, blue, red at the
+pole, blended between those four stops — with the knob at the end of it filled in the
+colour it lands on, and the signed score says how far —
+spoken in the row's `aria-label`,
+written out when the row is opened. A one-line gloss used to hang beneath the
+leaning pole ("doctrine can be revised") and it went: a midpoint row glossed both
+ends at once, so it stood a line taller than every other row, and the gloss
+restated what opening the row says in full. The instrument has depth and the
+words do not: the slot is a groove, the reach sits in it, and the knob stands on a
+contact shadow, while a pole label is still a measurement rather than something to
+take hold of. Those are real shadows and the export prints them — the rasteriser
+paints `box-shadow`, inset included — which is the correction recorded in the
+depth rule below.
+
+**The rail is a slot with a reach riding in it, and the sweep the reach reveals
+is a place on the axis.** The slot is 10px and takes `.groove`'s recess with
+`.rail-slot` on top — `inset 0 1px 2px` of 18% navy along its top, 1px of 50% white
+along its bottom — so the rail is the same instrument as the stance slider's track,
+deepened, because 10px is the one track here with room for a second pixel of blur;
+the reach is 8px and sits inside it, recessed rather than lit, on the
+`--progress-fill-shadow` stack, so it reads as liquid in the slot and the knob is
+the only convex thing on the row; and the knob is the slider's thumb at 16px, filled
+and ringed with the colour the sweep has at its own coordinate, standing on
+`.rail-marker`'s contact shadow. All of it is depth drawn the way every other depth cue in the product
+is drawn, and the saved PNG prints it: this was spelled as gradients for two passes on
+the belief that the rasteriser dropped `box-shadow`, and `html2canvas-pro` 2.x parses
+and paints it — inset and outer, with spread and blur. The capture itself runs through
+the browser's own painter (`lib/export-capture` sets `foreignObjectRendering`), so the
+PNG carries what the page painted rather than a repaint of it; the fork's context
+renderer is the fallback, and it prints every blur at half size in a 2x capture.
+Hand-copying the tokens into gradients so the two idioms could not drift was the cost
+of that belief, and it is gone.
+
+The reach is painted with the axis's own sweep: `cerulean-200` — the slot's own
+colour — at the centre line, `cerulean-400` at 30% of the half-track, `cerulean-600`
+at 65%, and `punch` at each pole, mixed in a straight line between those four stops
+rather than cut into bands, stretched across the half-track and not across the rod.
+It lives in `globals.css` as `.rail-reach`, and the one per-row number is
+`background-size`, the half-track expressed in rod widths, which comes from the same
+`railGeometry` call that returns `left`, `width` and `reachHex`. A `data-flip`
+attribute reverses it for a left lean — the gradient turns from 90deg to 270deg and
+its anchor moves to the right end — because the fill's `left` and `width` are the
+animation, so the element that animates is left unmirrored; and the direction is read
+from `pct` and not from the copy's `isLeft`, which also carries the "no lean at the
+midpoint" rule the geometry does not have. What the sweep states is *position*: a
+coordinate on the axis is one colour on all fourteen rows. Because the four stops are
+the four colours `LEAN_STEPS` gives the four words, the shade still says which rung of
+the ladder a row is on in the large, and because the stops are `RAIL_SWEEP`'s axis
+coordinates and never fractions of a bar, a short reach shows the first of the sweep
+and no tip can claim a pole the score did not reach. The payoff is the knob, which is
+filled with `reachHex` — the gradient's own colour at the rod's tip, mixed in TS from
+the same four stops rather than read off the element, which is also what lets the
+export card carry the identical hex — and is therefore the exact colour of the band
+under it at every score and not only at the four stops. The knob itself is the
+constant size and it does not grow on hover: the row's control is opening it, so a
+thumb rising under the pointer would promise a drag the rail does not have.
+
+The knob is filled *and* ringed in the colour of the band it stands on, and that is a
+new failure mode for a marker: the ring used to be the stronger half of the disc, and
+now it is the body's own colour, so there is nothing inside the disc to contrast
+against. The edge therefore moves
+out of the disc and into `.rail-marker`'s contact shadow — 1px of 28% navy and 2px of
+30%, the darkest the depth scale allows rather than the softer `--depth-plate` — and the
+weakest case is the centre by construction: a disc of the slot's own teal on the
+slot's teal, 1.00:1 in the fill, where the shadow, the disc's overhang on the white card
+beside the rod and the numeral are the whole of the separation. That weakest case is
+also the point: a marker whose fill is the colour of its ground states the ground, and
+the separation is the contact shadow's job, not the fill's. The comparison diamond
+takes the same class with the gap's hex, and its worst pair is a significant gap
+(`#c1121f`) on a decisively-leaned red rod (`#e63946`), 1.49:1 — shadow-carried by design,
+which is why the class uses the full allowed depth rather than a hint of it. The two
+series stay apart by shape — circle is you, diamond is the other tradition — never by
+colour.
+
+This is the second time the rail has carried four colours, and the first attempt is worth
+recording, because it looked like more information and was less: four tints picked one per
+score — neutral, moderate, strong, extreme — in one hue, where neutral and moderate were
+one step of teal apart, so the colour was a code in front of a legend and the legend named
+a colour the row's own knob never matched. What the shipping version adds is the three
+things that failure lacked: hues that can be told apart at 8px, a knob that repeats the
+colour at the point of reading, and a sentence that says the word the fill is on its
+way to. The key is one line in the panel's header and one in the export intro, because a
+saved PNG has no expanded sentence to carry the word; magnitude is still the bar's
+length, the knob's position, and the ±100 scale.
+
+The reach has been rewritten five times, and the first two failures are worth
+keeping because they are one mistake facing opposite ways: both asked the shade to
+agree with the length. The first version began at the track's own `cerulean-200` so a
+short reach would grow out of the track with no seam at the centre — and since the
+track *was* the gradient's first half, a reach of 15–30%, which is where most axes
+sit, measured 1.00 / 1.15 / 1.44:1 against the track at 0 / 10 / 25% of the slot. A
+faint start is not a quiet start, it is no start: most rows read as empty, which is a
+worse lie than any tint ever told.
+
+The second version fixed the start by opening at white, with its stops rescaled into
+each bar — white at its base, navy at its tip, however long the bar was — so every
+row that leaned at all ended in the pole's own navy: fourteen rows claimed fourteen
+poles and the shade distinguished nothing, colour decoration in the one place a
+reader looks for a second opinion on the length. White was also the wrong start for a
+slot that is teal and not paper: the brightest pixel on the row sat in the middle of
+the track, and a knob in the middle of the row stood on a 1.4:1 body.
+
+The third version stopped asking the shade to agree with anything: one constant sweep,
+`cerulean-500` to `cerulean-800` across every reach, so nothing about the shade could
+disagree with the length. It was honest and it was mute. The shade said "this is a
+filled rod" and nothing else, and a rod of one colour cannot tell the knob which ground
+it is standing on, so the marker had to keep one set of colours for every position it
+could land in.
+
+The fourth version moved the shade off the score and onto the axis: one continuous
+`cerulean-200` to `cerulean-800` sweep stretched across the half-track, so a coordinate on
+the axis is one colour on all fourteen rows and the knob could start taking its ground.
+What it could not do was be read: most axes sit between 15 and 30% of the half-track,
+where the fill ran 1.56:1 and 2.64:1 against the slot, so a column of fourteen rows had
+no colour to scan with.
+
+The fifth version kept the fourth's coordinates and cut them into the four steps the
+words already named, and the sixth — the one shipping — keeps those four colours and
+stops cutting between them: `cerulean-200` at the centre line, `cerulean-400` at 30% of
+the half-track, `cerulean-600` at 65%, `punch` at the pole, mixed in a straight sRGB
+line. The stops are the colours `LEAN_STEPS` gives the words; the words' own cuts
+(`6 / 22 / 38` of the 50 points from the centre) are now theirs alone. The fill measured
+on the paper card and against the slot the rod grows out of:
+
+| at | from centre | fill | on white | on the slot |
+| ---: | ---: | --- | ---: | ---: |
+| 0% | 0 | `cerulean-200` | 1.37 | 1.00 |
+| 12% | 6 | `#aacfd2` | 1.67 | 1.22 |
+| 30% | 15 | `cerulean-400` | 2.31 | 1.69 |
+| 44% | 22 | `#689db0` | 2.98 | 2.18 |
+| 65% | 32.5 | `cerulean-600` | 4.59 | 3.36 |
+| 76% | 38 | `#786682` | 5.22 | 3.82 |
+| 88% | 44 | `#af5064` | 5.06 | 3.70 |
+| 100% | 50 | `punch` | 4.17 | 3.05 |
+
+Three of those numbers are the price and are accepted. The centre is the slot's own teal
+and runs 1.00:1 against it, because a slight lean is the shape of not leaning: nothing is
+painted on those rows and what carries them is the knob at the end, the reach's own
+`--progress-fill-shadow` and the numeral. The fade then spends what the fifth pass's cut
+bought — at the first word's edge the fill is 1.22:1 against the slot where a hard band
+gave 1.69:1 — and it is worth it because the shade is a coordinate now and not a fourth
+statement of the score: the length, the knob's position and the ±100 scale already say
+how far the lean goes. The leg from `cerulean-600` to `punch` crosses a mauve (`#786682`
+at 76%) because a straight blue-to-red line in sRGB has to; it holds 5.22:1 on the card,
+it occurs only past 32.5 points from the centre, and it is the stretch where red is being
+reached for. Blue to red is still the one move an 8px rod cannot fake, and it still
+happens only where the reader has actually leaned.
+
+A ramp owes the reader a key, and that cost is what sank the first attempt. It is paid now
+because the rail also carries the ramp at the point of reading: the knob is filled with
+`railSweepColor`'s mix of the same four stops, so it is the exact colour of the ground it
+stands in — not one of four discs dropped onto a fifth shade — and a reader who never
+looks at the header still learns the code from their own marker. What must not come back
+is a stop that is a fraction of a bar, which is what once turned fourteen tips into
+fourteen poles, or a gradient whose stops are rebuilt per row: every stop here is a
+coordinate on the axis, so a short reach simply shows the first of the sweep. A fade
+between two named stops is not a fifth magnitude — it is the position between two named
+ones, and the length already states position in its own unit.
+
+**Rows are held apart by space and a falloff.** 16px of padding above and below
+each axis — 32px between two of them — against 4px for the widest gap inside a
+row (poles → rail, caption → verdict) and 2px from the rail to its caption. The
+ratio is the rule, not the numbers: at 8px inside and 25px between, both breaks
+were the same size, so a column read as one field of even spacing rather than as
+fourteen rows. At this length the ratio alone is not enough either, so each row
+opens on a shadow instead of closing on a line: `.deck-row` lays 6% navy across
+the row's top edge and spends it in 10px, which is the row above passing over this
+one. At its darkest pixel that is `#f1f3f5`, 1.11:1 on white — the same weight as
+the `cerulean-50` band it replaced — but a gradient has no far side, so it reads as
+depth rather than as a second surface, and nothing is drawn on it: a row's first
+line starts 16px down, where the falloff has already reached zero. That is what
+keeps it free — `ink` 11.1:1 and `ink-muted` 5.04:1 on the edge, against 4.95:1
+and 4.63:1 on the open tint, which remains the darkest ground any word sits on;
+the only graphics near the falloff are the rail's own: the knob filled and ringed in
+its step's colour, whose weakest state is the slot's teal at 1.37:1 on white, and
+`.rail-marker`'s contact shadow standing it off the row, which on white reaches about
+1.3:1. It starts at the group
+heading's own rule, so the rule reads as casting onto the first row. The rows
+container keeps 8px of white below the last row and none above the first, which
+keeps a tint off the card's rounded corners without an `overflow-hidden` that would
+clip the rows' focus rings. **The frame stays a 1px `rule`**: `#d7e3e0` on the
+`#ffffff` card is about 1.3:1, so a 1px line of the frame's own colour drew nothing,
+and even in `rule-strong` one pixel is a hint where two read as a ruled edge. A group
+is named by its caps label and its axis count, never by line weight, which is why the
+group heading and the card edge stay lighter than the rows inside them.
+
+The falloff is the third answer to this question and the first that is an edge. The
+rows once closed on a full-bleed 2px `rule-strong` seam, which the fingerprint
+carried for one pass and which took three fixes to be seen at all: `rule` at 1.3:1
+drew nothing at 1px, `rule-strong` needed two pixels to read as a ruled edge, and a
+row's own `border-b-2` inherited the group card's `px-3.5`, so the line stopped
+14px short of the frame on both sides. Three fixes to make one line visible is the
+tell that the line was too loud for its job — the heaviest edge on the card should
+be the row's words, not the space between rows. The seam gave way to `cerulean-50`
+bands (1.07:1), and the bands were quieter but still wrong, because a band is a
+*ground*: it could not coexist with the row's own hover and open tint, so the two
+had to be composited into a third value (`#e5f1f0`, 1.08:1 off the band) that every
+later change had to keep in step. `cerulean-100` was never the answer either: at
+1.19:1 it starts to read as a second kind of row, and it drops the aligned verdict
+to 4.40:1, under AA. A falloff is drawn as a gradient and not as a `box-shadow`, and
+that is no longer the rasteriser's doing — the PNG prints shadows now. It is the
+shape: a falloff has one edge and no far side, it belongs to the row rather than to
+anything standing on it, and a shadow would need a box to cast it and would be
+clipped by the row above. `.chart-grid` is the same species of mark, a texture rather
+than an elevation.
+The PNG takes the same falloff, from the same class: it used to keep a 2px
+`border-b-2` on the grounds that an image is read whole and a tint does not survive
+greyscale print, and that divider went with the seam, because the two surfaces are
+read as one design and a line the screen does not have is a line the reader has to
+reconcile. The PNG's own `pb-1` foot keeps its last edge off the rounded corners.
+
+**A row is also a hit area, and the tint is its state.** Hover and open paint
+`cerulean-100/70` (`#e9f3f2`, 1.13:1 on white) across the whole row — the button
+*and* the definitions it opens, because the tint sits on the wrapper that holds
+both. That is what makes an open row one surface: the older shape filled the header
+and then drew the definitions in a `rounded-card` box with its own `cerulean-50`,
+so the row darkened at the top, stopped, and resumed on white 12px lower.
+Everything drawn on the tint has to stay AA: `ink-muted` reaches 4.95:1 and the
+aligned verdict's `#1f7a5f` 4.63:1. That is why the fill is 70% and not solid
+`cerulean-100`, where the same two colours fall to 4.70:1 and 4.40:1, and why
+`cerulean-200` is not the fill either (`ink-muted` 4.10:1). The rail track moved
+`cerulean-100` → `cerulean-200` in the same pass, because a track in the fill's own
+colour vanished on every row the reader touched — and the fill no longer begins in
+that colour: it begins white at the midpoint, so the track is the darker of the two
+at the centre and the loop cannot close again. Open is signalled by the rotated
+chevron and the opened sentences, never by a deeper fill: a second tint would read
+as a different kind of row rather than as the same one opened. The pointer never
+carries the state alone — the cursor, the chevron and the fact that every row is a
+button say the same thing — and a closed row is separated from the one above it by
+the falloff, which survives hover because `background-image` paints above
+`background-color` on the same element: no state has to be replaced or recomputed.
 
 ## Layout
 
@@ -125,6 +361,16 @@ month rows are the one place that does it.
 underneath, and the vertical rhythm (3 on a phone, 4 from `sm` up), with the
 column already inside it. A band owns colour and space; the column owns width and
 gutters.
+
+**A two-column list of unequal groups is a split, not a grid.** The fingerprint's
+four group cards hold 4, 3, 5 and 2 axes, and a grid row is as tall as its taller
+card, so each short group left a blank band under itself — a gap with no reason a
+reader can see. `FINGERPRINT_COLUMNS` splits the groups where the running axis
+count is closest to half (7 + 7) and each column is its own stack, so both end
+level, the declared order survives, and opening a row grows that column alone. A
+CSS `columns-2` masonry closes the same bands but re-flows cards between columns
+every time a row opens, moving the thing being read. Below `lg` the two stacks are
+one column, in the same order.
 
 ## Shape
 
@@ -229,6 +475,17 @@ survived one refactor.
   checked at (11.6:1). `Button`'s `danger` uses `punch-ink` for the reason the
   token exists: white on plain `punch` is 4.17:1, under AA at `control` size,
   and 6.2:1 on `punch-ink`.
+- **A long list is typed into, not scrolled.** A native `<select>` cannot be
+  typed into on most platforms, its type-ahead only jumps by whole prefix and it
+  cannot report which row is highlighted, so anything with a couple of hundred
+  names behind it is one plate holding a field, an answer and a list:
+  `PickerBox` in the feedback card, `DenominationPicker` in the fingerprint. The
+  answer prints inside that plate, because the field has to stay empty to be
+  typed into. The list either grows the plate (when it is the last thing in its
+  card, as in the feedback form) or hangs under it in local stacking (when the
+  content below must not move, as above the fourteen axes) — the position is the
+  only thing that differs, never the keys or the folding rule.
+
 ## Layers
 
 One ladder, in the order things must cover each other. `globals.css` repeats it
@@ -237,7 +494,7 @@ where the utilities are defined; this is what each rung means.
 | z  | what                                                                       |
 | -- | -------------------------------------------------------------------------- |
 | 0  | a wash painted inside its own parent — the hero's ground, the chart grid     |
-| 10 | local stacking only: a native radio over its label, the drawer inside the masthead, `/changelog`'s sticky month rows |
+| 10 | local stacking only: a native radio over its label, the drawer inside the masthead, a picker's list over the panel under it, `/changelog`'s sticky month rows |
 | 20 | the results page's section row, which slides under the masthead             |
 | 30 | the masthead (`SiteHeader`, `_PageHeader`), and the quiz's *progress saved* pill |
 | 40 | the consent bar                                                             |
@@ -285,8 +542,8 @@ of that.
 
 ## Depth
 
-Depth is a closed scale of three navy-tinted shadows plus two insets,
-defined in `globals.css` and enforced by `check:tokens`:
+Depth is a closed scale of three navy-tinted shadows, two insets and one gradient
+edge, defined in `globals.css` and enforced by `check:tokens`:
 
 | class | use |
 | --- | --- |
@@ -295,6 +552,9 @@ defined in `globals.css` and enforced by `check:tokens`:
 | `shadow-float` | dialogs and the phone drawer |
 | inset in `.well` / `.field` | plots, figures, inputs |
 | inset in `.groove` | a slider track — recessed, with no ground or border |
+| `--progress-fill-shadow` on `.rail-reach` | a fill's own cross-section — the fingerprint's reach, a rod in a channel, not a cast shadow |
+| contact shadow in `.rail-marker` | the fingerprint's knob and comparison diamond — a marker filled and ringed in its own colour has no rim left to carry it |
+| gradient top shade in `.deck-row` | the fingerprint's stacked rows — the row above casting onto the one below, not an elevation |
 | `float-up` | the consent bar, the one bar that sits over content from below |
 
 The colour is navy (#1d3557) at 4-30%, never black: on honeydew a black
@@ -326,9 +586,27 @@ stands on `--depth-plate` and the track it rides is a `.groove`, so the control
 reads as a knob in a slot. Everything that encodes a number stays flat — the
 `MatchMeter`, the `CertaintyMeter` slots, quiz and roadmap progress. A shadow's
 area grows with the length of the bar under it, so shading a bar would state the
-value twice, the second time as weight; and the export canvas is rasterised
-without box-shadow, so a depth cue on a data mark would be on screen and missing
-from the artefact people share.
+value twice, the second time as weight.
+
+The fingerprint rail is the one exception, and it is an exception to the letter
+and not to the reason. Its slot is a groove, its reach is recessed in the same
+direction as the slot, and its knob and comparison diamond stand on a contact shadow —
+the slider's anatomy on a mark that only reads out a number. What keeps it honest is
+that no area varies with the value: the knob is a constant 16px disc and the reach is a
+constant 8px rod, so `--progress-fill-shadow`'s 1px top edge and 2px blur are a
+cross-section rather than a cast shadow, and the score is still stated once, as length.
+
+This rule used to give a second reason — the export canvas is rasterised without
+`box-shadow`, so a depth cue would be on screen and missing from the PNG. That is
+not true of `html2canvas-pro`, which parses and paints `box-shadow`, inset and outer,
+spread and blur included, and since the capture moved to the browser's own painter
+(`lib/export-capture`) the saved fingerprint rail carries its recess, its reach and
+its markers' shadows by construction rather than by the fork's canvas painting. Two
+classes in `globals.css` were spelled as gradients to dodge
+a limitation the renderer does not have: `.rail-slot` is `.groove` with a deeper recess,
+and `.rail-reach` is the axis's sweep (its only per-row input is `background-size`, which
+is geometry, not colour). `.rail-knob-contact` is gone altogether — it was a 24px radial
+faking the shadow that `.rail-marker` now is.
 
 The fade is reached by a choice and by nothing else. Nothing in the label cloud
 recedes while the pointer crosses it; open one belief and every other chip drops
@@ -340,9 +618,19 @@ rather than on the decision the reader actually made.
 shadow; a card inside a card is the one arrangement this scale cannot
 describe. Gradients follow the same discipline — they may describe a lit
 surface (the `chrome-band`, the hero spotlight and grain, a `.well` or
-`.field` top shade) and never an arbitrary decoration. And a shadow never
-carries meaning alone: the chosen answer keeps its border and tick, the top
-match its rank.
+`.field` top shade, the `.deck-row` falloff that slides one row under the next,
+the `.rail-reach` sweep that fills an 8px rod through four stops) and never an arbitrary
+decoration. The sweep is the one gradient here allowed to be a scale of the value, and
+it is allowed because of what it is not: its stops are the four colours the row's words
+are named by, the key is one line on both surfaces, and the knob repeats the colour
+where the reader is looking. A gradient with no name for either end of it — which is
+what the rail's second and third passes were — is the failure this rule exists to
+prevent. The
+deck edge is a
+ground and not an elevation: it says where one row ends, it never says how high
+anything stands, which is why it may sit inside a `.card` where a second
+`shadow-plate` may not. And a shadow never carries meaning alone: the chosen
+answer keeps its border and tick, the top match its rank.
 
 **A ranked ground carries no shadow.** The five tier cards in the label cloud
 stand on the `plate-1 … plate-5` ramp, and they are the one card species in the

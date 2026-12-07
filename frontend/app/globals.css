@@ -257,6 +257,18 @@
   --depth-rise:
     0 -2px 4px -2px rgb(29 53 87 / 0.12),
     0 -12px 28px -12px rgb(29 53 87 / 0.28);
+  /* A fill's own light, and not an elevation: it is the cross-section of a
+     channel with something in it. The top edge loses the light and the bottom
+     keeps a hairline of it, which is the `.groove` pair a pixel further in. It is
+     allowed on a data mark because the mark's thickness never varies - the rail's
+     rod is 8px on every row - so the shaded *area* states nothing and the score
+     is still only length. `--progress-shadow` is the value; `--progress-fill-
+     shadow` is the name a fill reads, so a later meter takes the same stack
+     instead of a nearly-equal second one. */
+  --progress-shadow:
+    inset 0 1px 2px 0 rgb(29 53 87 / 0.25),
+    inset 0 -1px 0 0 rgb(255 255 255 / 0.4);
+  --progress-fill-shadow: var(--progress-shadow);
 }
 
 @layer base {
@@ -489,9 +501,262 @@
     background-size: 24px 24px;
   }
 
+  /* ─── The fingerprint rail: a slot, a reach, a knob ───────────────────────
+     Three layers on one row: a 10px `.groove` slot, an 8px reach riding inside
+     it, and a 16px knob standing on the end of the reach. Length carries the
+     score and direction carries which pole the reader leans toward. The shade of
+     the reach is the part with a history.
+
+     The reach and the slot both stop 8px short of the row - half the knob's
+     width - so a knob at either pole lands flush on the end of the track
+     instead of overhanging the row's edge. It is the stance slider's geometry
+     (`inset-x-2.5` for its 20px thumb), and it is what lets the entrance
+     animation clip this box without cutting the knob in half: the box and the
+     track are the same width.
+
+     The fill is a ramp through four stops, faded between them and not cut into
+     bands: the sixth pass. It keeps the fifth pass's four colours - the ones the
+     axes have always been named by, slightly, moderately, strongly, decisively -
+     and spells them once in `LEAN_STEPS` (`_helpers.ts`), whose `max` cuts are the
+     old adverb bands as fractions of the half-track (6/50 = 12%, 22/50 = 44%,
+     38/50 = 76%). The stops are `RAIL_SWEEP`'s in the same file: those four hexes
+     at 0 / 30 / 65 / 100% of the half-track, which is what the `linear-gradient`
+     below repeats against the palette variables. `cerulean-200` is the slot's own
+     colour, so the centre is the shape of not leaning; `punch` is the pole and
+     the only red on the rail.
+
+     The ramp has history, and the first two passes are the mistakes a stepped
+     ramp invites. Four tints picked one per score came first (neutral, moderate,
+     strong, extreme): they looked like more information and were less, because a
+     6px bar cannot be read as four steps of one hue - neutral and moderate were
+     one step of teal apart - so the tint was a code in front of a legend, and
+     the legend named a colour the row's own knob never matched. Then three
+     continuations of it, each wrong in its own way.
+
+     Pass one opened at the slot's own `cerulean-200` so a short reach would leave
+     the slot with no seam, and it measured 1.00 / 1.15 / 1.44:1 against the slot
+     along the way out: most axes read as empty, and a faint start is not a quiet
+     start, it is no start. Pass two answered by opening at white and closing on
+     `cerulean-900` at the pole, with the stops rescaled into each bar - white at
+     the base, navy at the tip, however long the bar - so every row that leaned at
+     all ended in the pole's navy and fourteen rows claimed fourteen poles; white
+     was also the wrong start for a slot that is teal and not paper. Pass three
+     settled on one constant sweep, `cerulean-500` to `cerulean-800` across every
+     reach: honest, but the shade said only "this is a rod", and a rod of one
+     colour cannot tell the knob which ground it is standing on.
+
+     Pass four moved the shade off the score and onto the axis - one continuous
+     `cerulean-200` to `cerulean-800` sweep painted across the half-track, so a
+     coordinate is one colour on all fourteen rows and the knob could start
+     taking its ground. It fixed the meaning and left the reach a tint: most axes
+     sit at 15-30% of the half-track, where the fill ran 1.56:1 and 2.64:1 against
+     the slot, and a reader scanning fourteen rows had no colour to scan with.
+     The fade is measured the way the fifth pass's bands were, on the paper card
+     and against the slot the rod grows out of. The four stop colours and the
+     blends between them, at the coordinates most axes land on:
+
+     | at  | from centre | fill                  | on white | on the slot |
+     | --- | ----------: | --------------------- | -------: | ----------: |
+     | 0%  |           0 | cerulean-200 `#c6e2e0` |     1.37 |        1.00 |
+     | 12% |           6 | `#aacfd2`             |     1.67 |        1.22 |
+     | 30% |          15 | cerulean-400 `#7fb3bd` |     2.31 |        1.69 |
+     | 44% |          22 | `#689db0`             |     2.98 |        2.18 |
+     | 65% |        32.5 | cerulean-600 `#457b9d` |     4.59 |        3.36 |
+     | 76% |          38 | `#786682`             |     5.22 |        3.82 |
+     | 88% |          44 | `#af5064`             |     5.06 |        3.70 |
+     | 100%|          50 | punch `#e63946`        |     4.17 |        3.05 |
+
+     Three of those numbers are the price and are accepted. The centre is the
+     slot's own teal, 1.00:1 against it, because a lean of nothing is the shape of
+     not leaning, and a short reach is now a soft tint on the slot - 1.22:1 at the
+     first word's edge instead of the hard cut's 1.69:1. That is the trade the fade
+     makes, and it is made on purpose: the length, the knob's position and the
+     numeral already state magnitude on these rows, and the shade is a coordinate
+     here rather than a fourth copy of the score. The leg from `cerulean-600` to
+     `punch` crosses a mauve (`#786682` at 76%) because a straight blue-to-red line
+     in sRGB has to: it stays above 5:1 on white, it appears only past 32.5 points
+     from the centre, and it is the one stretch of the axis where red is being
+     reached for rather than worn.
+
+     A ramp owes the reader a key, and this one pays it twice: one line in the
+     panel's header, one in the export card's intro. The key is affordable
+     *because* the knob carries the ramp at the point of reading - a reader who
+     never looks at the header still learns the code from the disc at the end of
+     their own rod - and the disc is the reason the fade is safe: it is filled
+     with `railSweepColor`'s mix of these same four stops, so it is the exact
+     colour of the ground it stands on at every score, and not one of four discs
+     dropped onto a fifth shade.
+
+     What must not come back is a ramp rescaled into each rod, or a stop that is a
+     fraction of a bar: every stop here is a coordinate on the axis (0 / 30 / 65 /
+     100% of the half-track), so a short reach shows the first of it and no row's
+     tip can claim a pole the score did not reach. A fade between two of these
+     stops is not a fifth magnitude - it is the position between two named ones,
+     which the length states in its own unit - but a gradient whose stops are
+     rebuilt per row would be, and that is the difference this paragraph exists to
+     hold.
+
+     The ramp's direction is a `data-flip` attribute and not a mirrored
+     `background-image` per side. The fill's `left` and `width` are the animation,
+     so flipping the element that is animating would only make every later reader
+     unflip it; the attribute turns the gradient (90deg to 270deg) and moves its
+     anchor from the left end to the right, where the centre line is, and leaves
+     the box alone. One inline value survives and it has to: `background-size`, the
+     half-track expressed in rod widths, which is per-row geometry in the same
+     sense `left` and `width` are. The four stops are never rebuilt per row - they
+     are coordinates, so the rod's length decides how much of the sweep is shown
+     and never what it is made of. The only colour computed in JS is the knob's,
+     from those same four stops, so that the disc can be the one thing on the row
+     that is *exactly* the shade beneath it.
+
+     The fill is 8px inside a 10px slot rather than a 6px bar laid on the page,
+     and the slot is the product's `.groove` with the recess turned up
+     (`.rail-slot`): the same recess the slider's track takes, deepened, because
+     10px is the one track on the site with room for a second pixel of blur. The
+     reach is recessed with it and not lit - it sits in the slot the way liquid
+     does, and its own shadow is `--progress-fill-shadow`, that recess a pixel
+     deeper - so the knob is the only convex thing on the row. The knob does not
+     grow on hover, because a rail has fourteen of them and the numeral beside
+     each one is where the value is read.
+
+     The knob departs from `.range-thumb` in one respect and it is the important
+     one: the slider's thumb wears a navy rim on a pale track because its ring is
+     the only thing separating it from the track, while this disc is filled *and*
+     ringed in the colour of the sweep under it, so its ring is not an edge at
+     all. A disc of its own fill colour needs a contact shadow instead, and it
+     takes the darkest the depth scale allows - 28% navy at 1px, 30% at 2px -
+     against the softer `--depth-plate`. The weakest case is the centre by
+     construction: the disc is the slot's own teal on the slot's own teal, 1.00:1
+     in the fill, which is also exactly what it is for - a marker that states the
+     colour it is standing on - so the shadow, the disc's 4px overhang on the white
+     card beside the rod and the numeral are what separate them. The comparison
+     diamond takes the same class with the gap's own hex, and its worst pair is a
+     significant gap (#c1121f) on a decisively-leaned red rod (#e63946), 1.49:1 -
+     carried by the shadow by design, which is why the class uses the full allowed
+     depth rather than a hint of it.
+
+     All three layers are real shadows: `.rail-slot` recesses the slot, the reach
+     takes `--progress-fill-shadow` for its cross-section, and `.rail-marker`
+     stands the knob and the comparison diamond on them. The depth rule allows
+     three stacks on a data mark here for one reason: the knob is a constant 16px
+     disc and the fill is a constant 8px rod, so no shadow's *area* encodes
+     anything and length is still stated once.
+
+     They were spelled as gradients for two passes because `html2canvas` drops
+     `box-shadow`. That is not true of this product's rasteriser:
+     `html2canvas-pro` 2.x parses and paints `box-shadow`, inset and outer, with
+     spread and blur, and it paints these three classes into the saved PNG today.
+     Since the capture moved to the browser's own painter (`lib/export-capture`)
+     that is now literally what happens; the fork's context renderer, which is
+     the fallback, would print every blur at half size in a 2x capture.
+     The gradient copies were reproducing values the canvas could already draw,
+     and keeping them in step with `--depth-plate` by hand was the cost. What the
+     export still cannot do is animate: the panel transitions `left`/`width` and
+     the knob's colour, and the card declares no transition at all.
+
+     `.rail-knob-contact` went with the correction. It was a 24px radial under
+     the knob, standing in for a blur the rasteriser was not supposed to print,
+     and its name existed only because `check:tokens` reads any `shadow` in a
+     class name as a banned utility. `.rail-marker` is the honest version of the
+     same idea, and it is a real shadow rather than a radial cut-out.
+
+     The entrance animation opens the rail from its centre line and must not
+     leave a clip behind. `backwards` and not `both`: the `to` keyframe exists to
+     be interpolated toward, and a fill mode of `both` keeps `inset(0)` on the
+     element forever, which cut the knob flat at either pole and would cut a
+     focus ring on the next pass. */
+
+  .rail-slot {
+    box-shadow:
+      inset 0 1px 2px 0 rgb(29 53 87 / 0.18),
+      inset 0 -1px 0 0 rgb(255 255 255 / 0.5);
+  }
+
+  /* The axis's sweep, painted across the half-track: `cerulean-200` (the slot's
+     own colour) at the centre line, `cerulean-400` at 30%, `cerulean-600` at 65%
+     and `punch` at the pole, with the colour mixed in a straight sRGB line
+     between those four stops rather than cut into bands. The stops are
+     `RAIL_SWEEP`'s in `_helpers.ts`, and the colours are the same four palette
+     entries `LEAN_STEPS` gives the words - nothing here is a hex.
+     The fade is deliberate: the length states the magnitude, so the shade states
+     position on the axis, a coordinate the reader can read at any resolution
+     instead of a boundary they have to learn. What keeps the marker honest is
+     `railSweepColor`, which mixes the same four stops, so the knob is filled with
+     the exact colour of the ground it stands on at every score.
+     The one per-row input is `background-size` (the half-track expressed in rod
+     widths), which is geometry, not colour. */
+  .rail-reach {
+    background-image: linear-gradient(
+      90deg,
+      var(--color-cerulean-200) 0%,
+      var(--color-cerulean-400) 30%,
+      var(--color-cerulean-600) 65%,
+      var(--color-punch) 100%
+    );
+    background-repeat: no-repeat;
+    background-position: left center;
+    box-shadow: var(--progress-fill-shadow);
+  }
+
+  /* A left lean runs the same ramp the other way instead of scaling a mirrored
+     element: `left` and `width` are the animation here, so the element that
+     animates is left unmirrored, the stop direction turns (90deg -> 270deg) and
+     the background's anchor moves to the right end, where the centre line is. */
+  .rail-reach[data-flip] {
+    background-image: linear-gradient(
+      270deg,
+      var(--color-cerulean-200) 0%,
+      var(--color-cerulean-400) 30%,
+      var(--color-cerulean-600) 65%,
+      var(--color-punch) 100%
+    );
+    background-position: right center;
+  }
+
+  /* The knob and the comparison diamond are filled and ringed in their own
+     colour, so the ring cannot be the edge the slider's navy rim is - there is
+     nothing left in the disc to contrast with. Its edge is therefore a contact
+     shadow, and this is the one mark that gets the full allowed depth (30% navy
+     at the larger blur) instead of `--depth-plate`: on the first step the disc is
+     the slot's own teal and the shadow is the only thing drawing its outline.
+     Not a second ring, because a second border around a `border-2` marker is two
+     outlines for one shape. */
+  .rail-marker {
+    box-shadow:
+      0 1px 1px 0 rgb(29 53 87 / 0.28),
+      0 2px 4px -1px rgb(29 53 87 / 0.3);
+  }
+
+  /* ─── A deck of rows ──────────────────────────────────────────────────────
+     Two rows in a full-bleed list do not need a line between them: they need
+     one to sit under the other. `.deck-row` lays a short navy falloff across
+     the row's own top edge — the shadow the row above would cast on it if the
+     rows were cards stacked with their lower edges showing — and closes the row
+     with nothing at all. 6% navy over white is `#f1f3f5`: 1.11:1 at the edge,
+     which is the weight the `cerulean-50` band these rows used to alternate had
+     (1.07:1), but a gradient is spent in 10px. Same peak, no far side, so it
+     reads as one row going under another rather than as a second surface.
+
+     It is a gradient and not a `box-shadow`, and no longer for the rasteriser
+     reason this paragraph used to give - `html2canvas-pro` prints shadows. The
+     reason is the shape itself: this is a band with one edge and no far side,
+     belonging to the row rather than to anything standing on it, and a shadow
+     would have to be cast by a box that does not exist and clipped by the row
+     above. `.chart-grid` is the same kind of mark, a texture rather than an
+     elevation.
+
+     `background-image` paints above `background-color` on the same element, so
+     a hovered or opened row keeps its edge under the tint. Put the tint and its
+     state on one element and keep every child's ground transparent, or the tint
+     stops where the child starts. */
+  .deck-row {
+    background-image: linear-gradient(to bottom, rgb(29 53 87 / 0.06), rgb(29 53 87 / 0) 10px);
+  }
+
   /* The tinted strip behind sticky headers and tab rows — the one place a
-     gradient is allowed, because it reads as a lit surface, not as decoration.
-     All three stops are opaque, so it never takes `backdrop-blur`: blurring an
+     gradient fills a band of its own, because it reads as a lit surface rather
+     than as decoration. All three stops are opaque, so it never takes
+     `backdrop-blur`: blurring an
      opaque surface blurs nothing, while still paying for a compositing layer and
      a new containing block for anything `fixed` inside it.
 
@@ -575,7 +840,8 @@
 
         0   a wash painted inside its own relative parent (hero, chart grid)
        10   local stacking only: a native radio over its label, the drawer
-            inside the header that owns it, a page's own sticky filter bar
+            inside the header that owns it, a picker's list over the panel
+            beneath it, a page's own sticky filter bar
        20   the results page's section row, under the site header it scrolls beneath
        30   a sticky header (`_PageHeader`, `_SiteHeader`), and the quiz's
             progress-saved pill: transient, but it has to clear content
@@ -689,13 +955,16 @@
   }
 
   /* A fingerprint rail opening outward from the neutral centre line, so its
-     markers arrive where the signed scale says they belong. */
+     markers arrive where the signed scale says they belong.
+     `backwards`, not `both`: `both` holds the final `inset(0)` clip on the rail
+     for the rest of the row's life, which is what was cutting the knob in half
+     at either pole. The `to` keyframe is only a place to animate toward. */
   @keyframes rail-open {
     from { clip-path: inset(0 50% 0 50%); }
     to { clip-path: inset(0 0 0 0); }
   }
   .animate-rail-open {
-    animation: rail-open 0.55s cubic-bezier(0.22, 0.75, 0.28, 1) both;
+    animation: rail-open 0.55s cubic-bezier(0.22, 0.75, 0.28, 1) backwards;
   }
 }
 

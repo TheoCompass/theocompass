@@ -81,8 +81,8 @@ The four steps are defined inline in `_QuizController.tsx` (`totalSteps` is deri
 The step dots are progress only, not navigation. The footer uses the quiz's Back / Next pattern: Back is hidden on the first step, Next advances through the demo, and on the last step the same right-hand slot becomes "Start quiz", disabled until the questions load. The early exit is an inline "Skip tutorial" confirmation. The quiz's own shortcuts remain `1–4`, `Enter` and `N`.
 
 ### The axis vocabulary (`AXIS_LABELS`)
-`_constants.ts` is the only place the fingerprint's pole words live, and each entry carries four layers: `left` / `right` (the names on the rail), `desc` (the axis's name — the row's 13px title, and the only sentence-case line in it), `hints` (the two-to-five word gloss printed under the pole you lean to, and under both at the midpoint) and `poles` (the full sentences shown when a row is opened). The panel, the export PNG and the denomination loader in `_QuizController` (which uses the keys to accept or drop a coordinate) all read the same map, so a new axis is one entry and nothing else.
-Two rules keep the rails honest. Treat `hints` as mandatory even though the type marks them optional (that is what let the chart and the export card compile untouched): "Orthodox" on a rail reads as a denomination or as a verdict, so the row has to say *creeds are settled authority* before anyone clicks. And a row must never claim a lean at exactly 0 — `AxisRow` treats `signed === 0` as its own case, bolds neither pole, and says "you sit at the midpoint"; the export card mirrors that.
+`_constants.ts` is the only place the fingerprint's pole words live, and each entry carries three layers: `left` / `right` (the two names that lead a row, pushed out to the ends of the rail), `desc` (the axis's topic, printed as the `meta` caption under the rail — it is no longer the row's title) and `poles` (the full sentences shown when a row is opened). The panel, the export PNG and the denomination loader in `_QuizController` (which uses the keys to accept or drop a coordinate) all read the same map, so a new axis is one entry and nothing else.
+Two rules keep the rails honest. A pole name can read as a verdict — "Orthodox" on a rail says a denomination or a judgement — so the row never lets one stand alone: the axis's own `desc` under the rail says what is being measured, and opening the row prints both poles as full sentences. And **a row must never claim a lean in its type**: `AxisRow` sets both poles at `ink`/600 whatever the score, so a midpoint row is not a special case with a different pair of weights. The lean lives on the instrument — the bar grows from the centre toward the pole you sit nearest, the dot sits there — and in the signed score, with `signed === 0` handled by copy that says "you sit at the midpoint". The export card mirrors both rules, band for band.
 
 ### The belief chip (`TheologicalLabelCloud`)
 A belief chip states three independent facts, and the topic is the only one allowed to be a colour:
@@ -530,9 +530,26 @@ taking the highlighted row — always `preventDefault`-ed, because the field sit
 inside a `<form>` and Enter there would otherwise submit the card before a row was
 picked. Nothing is highlighted until the reader types or arrows, so Enter in an
 untouched field cannot record whoever happens to be first as their answer.
-`frontend` has no headless UI dependency, so this is the one control in the app
-whose ARIA contract is written by hand — which is why the roles and the keys are
-spelled out here as well as in the component.
+`frontend` has no headless UI dependency, so the controls with a hand-written
+ARIA contract are the two type-to-choose boxes — this one and the fingerprint's
+comparison picker — which is why the roles and the keys are spelled out here as
+well as in the components.
+
+The fingerprint's comparison picker (`_DenominationPicker.tsx`) is the second one,
+and it is deliberately not a copy of this one. Same roles, same keys, same
+folding rule (`foldName` in `_helpers.ts`, so the two can never disagree about
+whether "baptist" finds "Baptist"), but two things differ. Its list **hangs under
+the plate** instead of growing inside it, because everything below that field is
+the fourteen axes and their summary card: a list that pushed them down would move
+the page under the reader on every focus, so it overlays in local stacking
+(`z-10`) and a sticky header still paints over it. And it is **alphabetical with
+prefix matches lifted to the top** rather than ranked, because a comparison
+target is looked up by its name and not by its place in a result — typing "bap"
+puts the Baptist rows above "American Baptist…" without hiding either. It also
+replaced a `<select>` of 230 rows, which is the same argument this card's picker
+makes; `Clear` is its way back to comparing nothing, so no row in its list means
+"none". A third type-to-choose box should pick whichever of the two shapes it is
+closer to rather than invent a third.
 
 The field narrows the *options* only: the value on the wire is still a position
 read off the list, matched on a folded name (NFD, accents stripped, lowercased), so

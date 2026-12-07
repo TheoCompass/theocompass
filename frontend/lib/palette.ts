@@ -71,34 +71,6 @@ export const TIER_STEPS = [
   { min: 0, hex: INK.muted, label: "Light", range: "0-39" },
 ] as const;
 
-/**
- * Conviction strength along an axis (neutral → extreme), used as bar/dot fill.
- *
- * These were four tints of one blue whose weakest step was #c6e2e0 drawn on a
- * #e0eeed track: about 1.1:1, i.e. a neutral axis looked empty, and moderate
- * and strong were hard to tell apart. The ramp now spans hue as well as
- * lightness - slate, teal, blue, deep navy - so every step clears 3:1 against
- * the track (neutral 3.4:1, extreme 11:1) and "strong" is visibly not
- * "extreme".
- */
-export const CONVICTION_RAMP = [
-  "#6f808f", /* neutral  */
-  "#4f8fa0", /* moderate */
-  "#2f5f9e", /* strong   */
-  "#12324f", /* extreme  */
-] as const;
-
-/**
- * Index-aligned with `CONVICTION_RAMP`, and the same words
- * `getConvictionStyle` returns as `level`.
- *
- * The fingerprint export used to draw its legend from four `purple-*` classes
- * while the dots used this ramp: the key named colours that appeared nowhere on
- * the chart, in an order that did not match either. A legend that cannot be
- * matched back to the marks is worse than no legend, so it now reads the ramp.
- */
-export const CONVICTION_LEVELS = ["Neutral", "Moderate", "Strong", "Extreme"] as const;
-
 /* ─── Colour maths (for generated family palettes) ───────────────────────── */
 
 function hexToRgb(hex: string): [number, number, number] {
