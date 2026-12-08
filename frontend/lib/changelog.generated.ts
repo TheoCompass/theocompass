@@ -11,9 +11,22 @@
 import type { ChangelogEntry } from "./changelog";
 
 /** The newest commit's date: "the changelog is current up to here". */
-export const GENERATED_AT = "2026-12-08T13:55:09.000Z";
+export const GENERATED_AT = "2026-12-08T17:00:16.000Z";
 
 export const ENTRIES: ChangelogEntry[] = [
+  {
+    "sha": "1bd089ef86d2e5d7419f072a4cb9dbd91e001b3f",
+    "short": "1bd089e",
+    "date": "2026-12-08T17:00:16.000Z",
+    "type": "fix",
+    "scope": "export",
+    "subject": "the footer stays in the PNG, because the crop is the clone's own box",
+    "lead": "The bottom of an export PNG was intermittently short a line. Not a media query - `_ExportFrame`, `_ExportLabelsCard` and `_ExportFingerprintCard` carry no breakpoint classes at all - and not an ancestor's `overflow: hidden`. The crop was measured in the page and applied to the clone.",
+    "tasks": [],
+    "merge": false,
+    "housekeeping": false,
+    "url": "https://github.com/TheoCompass/theocompass/commit/1bd089ef86d2e5d7419f072a4cb9dbd91e001b3f"
+  },
   {
     "sha": "174347c44f8f02bda6fd347264f2b1d1b72bb106",
     "short": "174347c",
