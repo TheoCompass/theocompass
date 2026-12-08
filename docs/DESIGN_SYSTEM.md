@@ -316,6 +316,21 @@ elevation the system reserves for the #1 match, and the only shadow the card
 casts, because it is the only thing on it that stands above another surface —
 with the rank badge, which is the cue a shadow is never allowed to carry alone.
 
+That rank badge is desktop-only, and the heading beside it is `break-words`. Rank was
+already stated on a phone by `#1 of {total}`, which closes the meta line, and the plate
+cost the name 32px of a column that only has 193px at 375px. A tradition's name is a
+proper noun, so it gives the line no soft wrap points, and `(Unprogrammed/Liberal)` is
+22 characters wide at `text-heading`: its tail painted past the heading's box and under
+the `ScoreArc`'s ring, which is a later sibling and therefore drew on top of the
+letters. That is the phone-only failure mode to keep in mind here — the same heading
+reads perfectly at desktop, where it has ~560px, so the card has to be checked at 375px
+and not at a wide window. Where a word cannot be broken differently, the heading breaks
+it: a name set over two lines is the accepted outcome, letters under the ring is not.
+The earlier rule still holds below `sm` — a shadow is never the only cue to rank, and
+`#1 of {total}` is the cue, in words. The sticky bar carries this same string at
+`line-clamp-2 break-words` for the same reason, after a name was cut to
+"Independent/Liberal Cat…" beside the download button.
+
 The runner-up list is that deck in a plain card, and it was the last block on the
 page built to a different recipe: a rule under its heading, a `border-b` under
 every row, a `cerulean-50` band behind the front three and a `border-t` over the

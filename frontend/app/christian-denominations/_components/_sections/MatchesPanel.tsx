@@ -69,12 +69,28 @@ export function MatchesPanel({
           gap to #2 is often noise. Details live one tap down. */}
       <div className="px-4 py-4 sm:px-8 sm:py-6">
         <div className="flex items-start gap-2.5 sm:gap-4">
-          <span className="num mt-1 shrink-0 rounded-card bg-ink px-1.5 py-1 text-meta font-semibold leading-none text-paper">
+          {/* Desktop-only. On a phone this plate said "rank 1" a second time —
+              the meta line below already closes on `#1 of {total}` — and it cost
+              the name 32px of the 193px the column had at 375px. That is what
+              broke the longest tradition names: `(Unprogrammed/Liberal)` is 22
+              unbreakable characters, wider than 193px at `text-heading`, so its
+              tail painted past the heading's box and under the `ScoreArc`'s
+              ring, the arc being a later sibling. A flex item is blockified, so
+              `sm:block` restores the display this span already had; nothing
+              about the desktop row changes. */}
+          <span className="num mt-1 hidden shrink-0 rounded-card bg-ink px-1.5 py-1 text-meta font-semibold leading-none text-paper sm:block">
             #{String(rank).padStart(2, "0")}
           </span>
 
           <div className="min-w-0 flex-1">
-            <Heading level={2}>
+            {/* `break-words`, because this is a proper noun and gives the line
+                no break opportunity of its own. The sticky bar in
+                `_ResultsDashboard` renders the same string at `line-clamp-2
+                break-words` after a tradition name was cut to "Independent/
+                Liberal Cat…" beside the download button; the h2, which has less
+                room than that bar, never got the same treatment. Breaking a word
+                is the fallback we accept here — overlapping the arc is not. */}
+            <Heading level={2} className="break-words">
               {selection.name}
             </Heading>
 
