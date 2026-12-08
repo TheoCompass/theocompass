@@ -11,9 +11,22 @@
 import type { ChangelogEntry } from "./changelog";
 
 /** The newest commit's date: "the changelog is current up to here". */
-export const GENERATED_AT = "2026-12-08T11:56:17.000Z";
+export const GENERATED_AT = "2026-12-08T13:55:09.000Z";
 
 export const ENTRIES: ChangelogEntry[] = [
+  {
+    "sha": "174347c44f8f02bda6fd347264f2b1d1b72bb106",
+    "short": "174347c",
+    "date": "2026-12-08T13:55:09.000Z",
+    "type": "fix",
+    "scope": "export",
+    "subject": "the download is the frame itself, at screen resolution, and it arrives",
+    "lead": "The three PNGs were a worse picture than the panel they came from, and on iOS one of them was no picture at all. The softness had one cause: the capture asked `html2canvas-pro` for one CSS pixel per pixel, so a 960px report exported as a 960px raster that every retina screen then upscaled - hairlines, rods, captions and the knob's ring all landed on half-pixels. 1:1 was not a preference, it was a workaround for two 2.0.2 defects that only bite at `scale: 2`: shadow offset and blur were assigned in CSS pixels without multiplying by the capture scale (canvas shadows ignore the transformation matrix, so every shadow printed at half size and the knob sank into its rod), and type was drawn at `bounds.top + fontSize` instead of on a measured baseline.",
+    "tasks": [],
+    "merge": false,
+    "housekeeping": false,
+    "url": "https://github.com/TheoCompass/theocompass/commit/174347c44f8f02bda6fd347264f2b1d1b72bb106"
+  },
   {
     "sha": "db85ad4363180430a909bb4b614265c97b2a5d33",
     "short": "db85ad4",
