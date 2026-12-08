@@ -1118,10 +1118,11 @@ export default function QuizController() {
 
     try {
       // Nothing is moved on screen first: `_ExportFrame` keeps the report laid
-      // out at the document origin, which is the crop `captureExport` asks for.
-      // The rasteriser lives in `lib/export-capture`, and what it returns is the
-      // frame alone at screen resolution - two device pixels per CSS pixel -
-      // whichever browser ran it.
+      // out at the document origin, so the clone it becomes is already where a
+      // capture can measure it. The crop is that clone's own box. The rasteriser
+      // lives in `lib/export-capture`, and what it returns is the frame alone at
+      // screen resolution - two device pixels per CSS pixel - whichever browser
+      // ran it.
       const canvas = await captureExport(frame);
 
       await downloadCanvas(canvas, "TheoCompass-Fingerprint.png");

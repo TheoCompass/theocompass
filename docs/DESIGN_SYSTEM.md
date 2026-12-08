@@ -778,7 +778,14 @@ string in `frontend/app` is on the system, and the next off-system class fails.
   recipes; only its width is its own.
 - The export canvases (`_ExportFrame` and the three cards) are laid out at a fixed
   960px and rasterised, so their type comes from the same tokens but their
-  geometry is in pixels by necessity rather than preference.
+  geometry is in pixels by necessity rather than preference. The rasteriser is
+  handed that 960px as the viewport of the copy it paints, which makes a viewport
+  breakpoint inside an export always the wrong question: the frame is not the
+  screen. An exported report takes the wide value outright, through `isExport` —
+  `compact` in `CompassChart` is where that rule is written down. It used to be
+  honoured only for the plot and the pole labels, and the `md:` padding and header
+  row that were left behind laid the report out one way on a phone and another in
+  the PNG.
 
 ## Still to migrate
 

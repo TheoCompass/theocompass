@@ -214,7 +214,10 @@ export default function CompassChart({ userCoords, userTolerance, userCertainty 
      * a 14px margin around a 440px-tall chart, inside the PNG. The `sm:`
      * variants on the pole labels below make the same mistake - a breakpoint is
      * the viewport, not the frame - so those take the wide-screen value outright
-     * when `isExport`.
+     * when `isExport`. The card's own `md:` padding, the header's `md:` row and
+     * the axis pills' `md:w-auto` were the same bug and are fixed the same way,
+     * which is also what keeps the captured frame's height equal to the height
+     * the panel laid out: the crop used to be taken from the page.
      */
     const compact = isMobile && !isExport;
 
@@ -461,8 +464,8 @@ export default function CompassChart({ userCoords, userTolerance, userCertainty 
     }
 
     return (
-        <div className={`card p-4 md:p-6 ${embedded ? "" : "mt-8"}`}>
-            <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-4 border-b border-rule pb-6">
+        <div className={`card ${isExport ? "p-6" : "p-4 md:p-6"} ${embedded ? "" : "mt-8"}`}>
+            <div className={`flex justify-between mb-6 gap-4 border-b border-rule pb-6 ${isExport ? "flex-row items-center" : "flex-col md:flex-row items-start md:items-center"}`}>
                 <div>
                     {/* The panel owns the title when embedded: `CompassPanel`
                         already prints an h2 with these exact words, so the
@@ -510,7 +513,7 @@ export default function CompassChart({ userCoords, userTolerance, userCertainty 
                         </label>
                     </div>
                 ) : (
-                    <div className="flex w-full flex-col gap-2 md:w-auto">
+                    <div className="flex w-auto flex-col gap-2">
                         <div className="flex items-center justify-between gap-3">
                             <span className="meta w-14 shrink-0">Y-axis</span>
                             <span className="card max-w-[280px] truncate px-3 py-2 text-control font-semibold text-ink">

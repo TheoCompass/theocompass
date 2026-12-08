@@ -63,7 +63,31 @@ import html2canvas from "html2canvas-pro";
  * the download arrived as a blank sheet; on a desktop it was simply a
  * ~2880 x 16000 raster of the page with the report at the top of it, which is
  * both the slowness and the "artifacts". `captureExport` therefore crops to the
- * frame's own box.
+ * frame's own box - and asks the renderer for that box instead of measuring it
+ * first.
+ *
+ * That last distinction is the whole of the mobile footer bug. The crop is read
+ * out of the *clone* (`parseBounds`, `:635`) into `x`/`y`/`width`/`height`, and
+ * every container is then painted only inside `new Bounds(x, y, width, height)`
+ * (`:13413`). Measuring the frame on the page and handing those numbers over
+ * therefore crops one layout to another layout's size - and the differences
+ * between the two all run the same way, with the clone taller, which puts the
+ * footer, being last, past the bottom edge:
+ *
+ * - the clone is laid out against `windowWidth`, a viewport we choose, while the
+ *   page resolves its media queries against the device's (`:8110`);
+ * - the clone's boxes are measured in whatever face has arrived by parse time.
+ *   The library awaits `documentClone.fonts.ready` and *then* calls `onclone`
+ *   (`:8381`, `:8387`), so the `@font-face` block this file injects is outside
+ *   that wait, and fallback metrics wrap a line somewhere else;
+ * - on WebKit the clone may not hold the scroll position it was given, and the
+ *   library compensates by moving the origin it reports bounds against
+ *   (`:8388-8392`) - a compensation that only works if `x`/`y` stay the
+ *   library's to compute.
+ *
+ * Unset, the crop and the content are the same measurement, so nothing can be cut
+ * whatever moved. `windowWidth` is pinned to the frame for the same reason: the
+ * clone is the report, not a photograph of the screen that asked for it.
  */
 
 /**
@@ -424,23 +448,27 @@ async function exportImageDataUris(element: HTMLElement): Promise<Map<string, st
 /**
  * Rasterise one export frame into a canvas the size of the frame.
  *
- * The frame lays itself out at the document origin (`_ExportFrame`), and that is
- * the geometry the crop wants: the renderer measures the cloned tree in document
- * coordinates and translates the canvas by `-x`/`-y`, so a frame parked at
- * `left: -9999px` is measured 9999px outside the box it was given and the
- * capture comes back empty. Zero `x`/`y` over the frame's own box is therefore
- * both the fix for a blank capture and the reason nothing has to be shuffled
- * into view before a download starts.
+ * The frame lays itself out at the document origin (`_ExportFrame`), which is
+ * what lets a capture happen at all: the renderer measures the cloned tree in
+ * document coordinates and translates the canvas by `-x`/`-y`, so a frame parked
+ * at `left: -9999px` is measured 9999px outside the box it was given and the
+ * capture comes back empty. The frame's own box is still not *passed in* - the
+ * crop is the clone's box, measured by the library (`:635`, `:14561-14564`), for
+ * the reasons the header gives. The page's box is read here for two other jobs
+ * only: the scale, and refusing to capture a frame that is not laid out.
+ * `scrollX`/`scrollY` stay zeroed because they are the clone's starting viewport,
+ * not the reader's.
  */
 export async function captureExport(element: HTMLElement): Promise<HTMLCanvasElement> {
   // Both rewrites are prepared before the clone exists: the fetches overlap each
-  // other and the capture, and `onclone` stays a synchronous mutation of a
-  // subtree that exists only for the duration of one call.
+  // other and the capture, and `onclone` stays a short mutation of a subtree that
+  // exists only for the duration of one call.
   const [fontCss, images] = await Promise.all([
     exportFontFaceCss(element).catch(() => ""),
     exportImageDataUris(element).catch(() => new Map<string, string>()),
   ]);
 
+  // The frame as the *page* laid it out. Only the scale comes from this.
   const box = element.getBoundingClientRect();
   const width = Math.ceil(box.width);
   const height = Math.ceil(box.height);
@@ -465,17 +493,21 @@ export async function captureExport(element: HTMLElement): Promise<HTMLCanvasEle
     scale,
     useCORS: true,
     backgroundColor: "#ffffff",
-    // The report's own box is the whole picture...
-    x: 0,
-    y: 0,
-    width,
-    height,
-    // ...measured from the top of the clone rather than from wherever the reader
-    // has scrolled to on a page the report is only one part of.
+    // No `x`, `y`, `width` or `height`: the crop is the clone's own box, so it
+    // cannot disagree with the layout it is cutting. Passing the page's numbers
+    // here is what printed the footer past the bottom edge of a phone's PNG.
+    //
+    // The clone still starts at the top of the document rather than wherever the
+    // reader has scrolled to on a page the report is only one part of.
     scrollX: 0,
     scrollY: 0,
-    windowWidth: Math.max(width, window.innerWidth),
-    windowHeight: Math.max(height, window.innerHeight),
+    // The clone's viewport, which decides every media query in the report and
+    // nothing else. Pinned to the frame on both axes, so the same report exports
+    // identically from a phone and from a desktop: inheriting the device's window
+    // laid the 960px report out against a 1440px viewport on a laptop and a 960px
+    // one on a phone, i.e. as two different pictures of one report.
+    windowWidth: width,
+    windowHeight: height,
     // Nothing outside the frame's own branch of the tree is worth cloning: every
     // node kept is a style read and a layout box, and without this the capture
     // pays that for the entire results view - chart cards, feedback form,
@@ -492,7 +524,7 @@ export async function captureExport(element: HTMLElement): Promise<HTMLCanvasEle
         element.contains(node) ||
         head.contains(node)
       ),
-    onclone: (clonedDocument, clonedElement) => {
+    onclone: async (clonedDocument, clonedElement) => {
       if (fontCss) {
         // Inside the captured element rather than the cloned `<head>`: the clone
         // measures and draws type in its own document, and these are data URIs,
@@ -514,14 +546,50 @@ export async function captureExport(element: HTMLElement): Promise<HTMLCanvasEle
         image.removeAttribute("srcset");
         image.removeAttribute("sizes");
       }
+
+      // The faces injected above are the one set the library never waited for:
+      // it awaits the clone's own `fonts.ready` *before* it calls this (`:8381`,
+      // `:8387`). Glyphs are drawn in the page's document, which always has its
+      // fonts, but every element's *box* is read out of the clone - so a report
+      // parsed in the fallback face is a report cropped to fallback metrics.
+      // Awaiting here costs one layout and takes the guess out of it; the library
+      // awaits what this returns (`:8387`), which is why it is async.
+      await clonedDocument.fonts.ready;
+
+      const clonedHeight = Math.ceil(clonedElement.getBoundingClientRect().height);
+      if (Math.abs(clonedHeight - height) > 2) {
+        // Not a failure any more - the crop follows the clone - but this is the
+        // one place a report can be laid out differently from the panel it was
+        // exported from, so it is worth naming rather than discovering in a PNG.
+        console.warn(
+          `Export clone is ${clonedHeight}px tall against the page's ${height}px; the report was laid out differently from the panel`
+        );
+      }
     },
   });
 
+  if (canvas.width <= 0 || canvas.height <= 0) {
+    // Handing a 0x0 canvas to the download path produces an empty file, which
+    // reads as a broken product rather than as a failed capture.
+    throw new Error(`Export capture came back ${canvas.width}x${canvas.height}`);
+  }
+  if (
+    canvas.width > MAX_CANVAS_SIDE ||
+    canvas.height > MAX_CANVAS_SIDE ||
+    canvas.width * canvas.height > MAX_CANVAS_AREA
+  ) {
+    // Only reachable if the clone outgrew the box the scale was chosen from, and
+    // then only by a little. Said out loud because a canvas past these lines is a
+    // blank sheet on iOS rather than a large file.
+    console.warn(
+      `Export capture is ${canvas.width}x${canvas.height}, past the ${MAX_CANVAS_SIDE}px a phone will allocate`
+    );
+  }
   if (isBlank(canvas)) {
     // A blank sheet downloads like any other file, so it is worth saying out
     // loud. Nothing here can retry it: the renderer is the only one every engine
     // has, so a flat canvas means the frame itself was empty.
-    console.warn(`Export capture drew nothing (${width}x${height})`);
+    console.warn(`Export capture drew nothing (${canvas.width}x${canvas.height})`);
   }
   return canvas;
 }
