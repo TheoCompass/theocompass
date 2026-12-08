@@ -11,9 +11,22 @@
 import type { ChangelogEntry } from "./changelog";
 
 /** The newest commit's date: "the changelog is current up to here". */
-export const GENERATED_AT = "2026-12-07T19:00:36.000Z";
+export const GENERATED_AT = "2026-12-08T11:56:17.000Z";
 
 export const ENTRIES: ChangelogEntry[] = [
+  {
+    "sha": "db85ad4363180430a909bb4b614265c97b2a5d33",
+    "short": "db85ad4",
+    "date": "2026-12-08T11:56:17.000Z",
+    "type": "refine",
+    "scope": "matches",
+    "subject": "the runner-up list is the deck, and the bars sit in a slot",
+    "lead": "The runner-up list was the last block on the page built to a different recipe than the fingerprint above it: a rule under its heading, a `border-b` under every row, a `cerulean-50` band behind the front three, a coloured bar down each name and a `border-t` over the opened body - four dividers where the fingerprint draws none, and a second species of card sitting directly under the first. It is now that deck: a `.card` on `shadow-plate`, the caps heading inside the frame over one hairline so no tint can reach the top corners, `pb-2` of white under the last row so an `overflow-hidden` is unnecessary and every focus ring stays whole, and one row per tradition carrying hover and open on the same `cerulean-100/70` under its `.deck-row` falloff. What marks ranks 02 and 03 is weight - `font-semibold text-ink` against `font-medium text-ink-soft` - because a band made a front runner a different species of row rather than the same row, better.",
+    "tasks": [],
+    "merge": false,
+    "housekeeping": false,
+    "url": "https://github.com/TheoCompass/theocompass/commit/db85ad4363180430a909bb4b614265c97b2a5d33"
+  },
   {
     "sha": "8ce1fb7fcc20ea31fe72824313337394ad7234e9",
     "short": "8ce1fb7",
