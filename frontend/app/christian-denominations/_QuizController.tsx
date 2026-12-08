@@ -16,6 +16,7 @@ import {
 } from '../../lib/d1-limit';
 import { APP_STAGE } from '../../lib/site';
 import { captureExport } from '../../lib/export-capture';
+import { downloadCanvas } from '../../lib/export-download';
 import type { Question, UserResponse } from './_types';
 import { Heading } from '../_components/_Heading';
 import {
@@ -1111,23 +1112,19 @@ export default function QuizController() {
   };
 
   const handleDownloadFingerprint = async () => {
-    if (!exportFingerprintRef.current) return;
+    const frame = exportFingerprintRef.current;
+    if (!frame) return;
     setIsExportingFingerprint(true);
-    
+
     try {
-      exportFingerprintRef.current.style.position = 'static';
-      exportFingerprintRef.current.style.left = 'auto';
-      
-      // The rasteriser now lives in `lib/export-capture`: it captures through
-      // the browser's own painter, which is what makes the PNG match this page
-      // instead of being a repaint of it.
-      const canvas = await captureExport(exportFingerprintRef.current);
-      
-      const dataURL = canvas.toDataURL("image/png");
-      const link = document.createElement("a");
-      link.download = "TheoCompass-Fingerprint.png";
-      link.href = dataURL;
-      link.click();
+      // Nothing is moved on screen first: `_ExportFrame` keeps the report laid
+      // out at the document origin, which is the crop `captureExport` asks for.
+      // The rasteriser lives in `lib/export-capture`, and what it returns is the
+      // frame alone at screen resolution - two device pixels per CSS pixel -
+      // whichever browser ran it.
+      const canvas = await captureExport(frame);
+
+      await downloadCanvas(canvas, "TheoCompass-Fingerprint.png");
 
       trackEvent('download_fingerprint_image', {
         quiz_mode: selectedMode || 'quick',
@@ -1136,29 +1133,19 @@ export default function QuizController() {
     } catch (err) {
       console.error("Failed to generate fingerprint image", err);
     } finally {
-      if (exportFingerprintRef.current) {
-        exportFingerprintRef.current.style.position = 'absolute';
-        exportFingerprintRef.current.style.left = '-9999px';
-      }
       setIsExportingFingerprint(false);
     }
   };
 
   const handleDownloadImage = async () => {
-    if (!exportRef.current) return;
+    const frame = exportRef.current;
+    if (!frame) return;
     setIsExporting(true);
-    
+
     try {
-      exportRef.current.style.position = 'static';
-      exportRef.current.style.left = 'auto';
-      
-      const canvas = await captureExport(exportRef.current);
-      
-      const dataURL = canvas.toDataURL("image/png");
-      const link = document.createElement("a");
-      link.download = "TheoCompass-Results.png";
-      link.href = dataURL;
-      link.click();
+      const canvas = await captureExport(frame);
+
+      await downloadCanvas(canvas, "TheoCompass-Results.png");
 
       trackEvent('download_results_image', {
         top_match: results[0]?.name || 'unknown',
@@ -1169,29 +1156,19 @@ export default function QuizController() {
     } catch (err) {
       console.error("Failed to generate image", err);
     } finally {
-      if (exportRef.current) {
-        exportRef.current.style.position = 'absolute';
-        exportRef.current.style.left = '-9999px';
-      }
       setIsExporting(false);
     }
   };
 
   const handleDownloadLabels = async () => {
-    if (!exportLabelsRef.current) return;
+    const frame = exportLabelsRef.current;
+    if (!frame) return;
     setIsExportingLabels(true);
-    
+
     try {
-      exportLabelsRef.current.style.position = 'static';
-      exportLabelsRef.current.style.left = 'auto';
-      
-      const canvas = await captureExport(exportLabelsRef.current);
-      
-      const dataURL = canvas.toDataURL("image/png");
-      const link = document.createElement("a");
-      link.download = "TheoCompass-Belief-Labels.png";
-      link.href = dataURL;
-      link.click();
+      const canvas = await captureExport(frame);
+
+      await downloadCanvas(canvas, "TheoCompass-Belief-Labels.png");
 
       trackEvent('download_labels_image', {
         quiz_mode: selectedMode || 'quick',
@@ -1203,10 +1180,6 @@ export default function QuizController() {
     } catch (err) {
       console.error("Failed to generate labels image", err);
     } finally {
-      if (exportLabelsRef.current) {
-        exportLabelsRef.current.style.position = 'absolute';
-        exportLabelsRef.current.style.left = '-9999px';
-      }
       setIsExportingLabels(false);
     }
   };
@@ -1777,11 +1750,6 @@ export default function QuizController() {
   // ==========================================
   if (currentView === 'results') {
     const displayFamilies = selectedMode === "quick" && !showSpecific && familyMatches.length > 0;
-    const exportCoordsWithTolerance: Record<string, number> = {
-      ...userCoords,
-      tolerance: userTolerance,
-      certainty: userCertainty,
-    };
 
     /*
      * One condition for two places: the feedback card below the dashboard and

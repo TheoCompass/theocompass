@@ -206,6 +206,18 @@ export default function CompassChart({ userCoords, userTolerance, userCertainty 
     const [expandedGroups, setExpandedGroups] = useState<string[]>([]);
     const [isMobile, setIsMobile] = useState(false);
 
+    /**
+     * Phone spacing and shrunken dots are for the live chart only.
+     *
+     * The export frame is 960px wide whatever device lays it out, so a phone
+     * capture was drawing the small-plot version of a wide plot: dots at 65% and
+     * a 14px margin around a 440px-tall chart, inside the PNG. The `sm:`
+     * variants on the pole labels below make the same mistake - a breakpoint is
+     * the viewport, not the frame - so those take the wide-screen value outright
+     * when `isExport`.
+     */
+    const compact = isMobile && !isExport;
+
     useEffect(() => {
         const check = () => setIsMobile(window.innerWidth < 640);
         check();
@@ -524,7 +536,7 @@ export default function CompassChart({ userCoords, userTolerance, userCertainty 
                     the identical max-width, so the two always line up. */}
                 <ResponsiveContainer width="100%" height={isExport ? 440 : '100%'}>
                     <ScatterChart 
-                        margin={isMobile ? { top: 14, right: 8, bottom: 14, left: 8 } : { top: 22, right: 16, bottom: 16, left: 16 }}
+                        margin={compact ? { top: 14, right: 8, bottom: 14, left: 8 } : { top: 22, right: 16, bottom: 16, left: 16 }}
                         onClick={() => {
                             if (lockedNode) setLockedNode(null);
                         }}
@@ -546,7 +558,7 @@ export default function CompassChart({ userCoords, userTolerance, userCertainty 
                         
                         <Scatter 
                             data={chartData} 
-                            shape={(props) => <CustomDot {...props} activeNodeName={activeNode?.name} isMobile={isMobile} viewMode={viewMode} />} 
+                            shape={(props) => <CustomDot {...props} activeNodeName={activeNode?.name} isMobile={compact} viewMode={viewMode} />} 
                             isAnimationActive={false}
                             onMouseEnter={(data: any) => {
                                 if (data?.payload) setHoveredNode(data.payload);
@@ -562,10 +574,10 @@ export default function CompassChart({ userCoords, userTolerance, userCertainty 
                     </ScatterChart>
                 </ResponsiveContainer>
 
-                <div className="absolute bottom-0.5 sm:bottom-1 left-1 sm:left-2 caps text-micro font-semibold text-ink-muted bg-paper-raised/70 px-0.5 sm:px-1 pointer-events-none">{xObj?.minLabel}</div>
-                <div className="absolute bottom-0.5 sm:bottom-1 right-1 sm:right-2 caps text-micro font-semibold text-ink-muted bg-paper-raised/70 px-0.5 sm:px-1 pointer-events-none">{xObj?.maxLabel}</div>
-                <div className="absolute left-2 top-1/4 -translate-x-1/2 -translate-y-1/2 -rotate-90 whitespace-nowrap caps text-micro font-semibold text-ink-muted bg-paper-raised/70 px-0.5 sm:px-1 pointer-events-none">{yObj?.maxLabel}</div>
-                <div className="absolute left-2 top-3/4 -translate-x-1/2 -translate-y-1/2 -rotate-90 whitespace-nowrap caps text-micro font-semibold text-ink-muted bg-paper-raised/70 px-0.5 sm:px-1 pointer-events-none">{yObj?.minLabel}</div>
+                <div className={`absolute caps text-micro font-semibold text-ink-muted bg-paper-raised/70 pointer-events-none ${isExport ? 'bottom-1 left-2 px-1' : 'bottom-0.5 left-1 px-0.5 sm:bottom-1 sm:left-2 sm:px-1'}`}>{xObj?.minLabel}</div>
+                <div className={`absolute caps text-micro font-semibold text-ink-muted bg-paper-raised/70 pointer-events-none ${isExport ? 'bottom-1 right-2 px-1' : 'bottom-0.5 right-1 px-0.5 sm:bottom-1 sm:right-2 sm:px-1'}`}>{xObj?.maxLabel}</div>
+                <div className={`absolute top-1/4 left-2 -translate-x-1/2 -translate-y-1/2 -rotate-90 whitespace-nowrap caps text-micro font-semibold text-ink-muted bg-paper-raised/70 pointer-events-none ${isExport ? 'px-1' : 'px-0.5 sm:px-1'}`}>{yObj?.maxLabel}</div>
+                <div className={`absolute top-3/4 left-2 -translate-x-1/2 -translate-y-1/2 -rotate-90 whitespace-nowrap caps text-micro font-semibold text-ink-muted bg-paper-raised/70 pointer-events-none ${isExport ? 'px-1' : 'px-0.5 sm:px-1'}`}>{yObj?.minLabel}</div>
             </div>
 
             {/* One card, every screen size, and always exactly as wide as the

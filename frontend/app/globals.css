@@ -644,11 +644,13 @@
 
      They were spelled as gradients for two passes because `html2canvas` drops
      `box-shadow`. That is not true of this product's rasteriser:
-     `html2canvas-pro` 2.x parses and paints `box-shadow`, inset and outer, with
+     `html2canvas-pro` parses and paints `box-shadow`, inset and outer, with
      spread and blur, and it paints these three classes into the saved PNG today.
-     Since the capture moved to the browser's own painter (`lib/export-capture`)
-     that is now literally what happens; the fork's context renderer, which is
-     the fallback, would print every blur at half size in a 2x capture.
+     The capture runs on the fork's context renderer (`lib/export-capture`), the
+     one renderer every engine can run, at two device pixels per CSS pixel - so
+     these shadows print at the size the page draws them. 2.0.2 halved every blur
+     in a 2x capture, which is why the rails were captured at 1:1 for a while;
+     2.6.6 scales canvas shadow and filter metrics to device space.
      The gradient copies were reproducing values the canvas could already draw,
      and keeping them in step with `--depth-plate` by hand was the cost. What the
      export still cannot do is animate: the panel transitions `left`/`width` and

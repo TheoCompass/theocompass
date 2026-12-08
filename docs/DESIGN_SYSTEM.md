@@ -133,10 +133,12 @@ and ringed with the colour the sweep has at its own coordinate, standing on
 `.rail-marker`'s contact shadow. All of it is depth drawn the way every other depth cue in the product
 is drawn, and the saved PNG prints it: this was spelled as gradients for two passes on
 the belief that the rasteriser dropped `box-shadow`, and `html2canvas-pro` 2.x parses
-and paints it — inset and outer, with spread and blur. The capture itself runs through
-the browser's own painter (`lib/export-capture` sets `foreignObjectRendering`), so the
-PNG carries what the page painted rather than a repaint of it; the fork's context
-renderer is the fallback, and it prints every blur at half size in a 2x capture.
+and paints it — inset and outer, with spread and blur. The capture runs on the fork's
+context renderer (`lib/export-capture`), the one renderer every engine can run, at two
+device pixels per CSS pixel — so the rail prints at the size the page draws it. 2.0.2
+printed every blur at half size in a 2x capture, which is why the rails were captured at
+1:1 for a while; 2.6.6 scales shadow and filter metrics to device space, and the
+fingerprint is captured at screen resolution again.
 Hand-copying the tokens into gradients so the two idioms could not drift was the cost
 of that belief, and it is gone.
 
@@ -670,9 +672,10 @@ reading as a fill at all.
 This rule used to give a second reason — the export canvas is rasterised without
 `box-shadow`, so a depth cue would be on screen and missing from the PNG. That is
 not true of `html2canvas-pro`, which parses and paints `box-shadow`, inset and outer,
-spread and blur included, and since the capture moved to the browser's own painter
-(`lib/export-capture`) the saved fingerprint rail carries its recess, its reach and
-its markers' shadows by construction rather than by the fork's canvas painting. Two
+spread and blur included, and the capture in `lib/export-capture` runs on the fork's
+context renderer at two device pixels per CSS pixel, so the saved fingerprint rail
+carries its recess, its reach and its markers' shadows by construction rather than by
+a second set of values the two surfaces could drift apart on. Two
 classes in `globals.css` were spelled as gradients to dodge
 a limitation the renderer does not have: `.rail-slot` is `.groove` with a deeper recess,
 and `.rail-reach` is the axis's sweep (its only per-row input is `background-size`, which

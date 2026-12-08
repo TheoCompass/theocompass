@@ -34,15 +34,15 @@ export interface ExportFingerprintCardProps {
  * The two surfaces now agree down to the shadows, which is the point of this
  * paragraph. The rail's layers used to be `background-image`s here and
  * `box-shadow`s there, on the belief that the rasteriser behind this card dropped
- * `box-shadow`. It does not: the capture goes through the browser's own painter
- * (`lib/export-capture`), so these classes print exactly the shadow, the recess
- * and the reach the panel draws, and there is no second set of values to keep in
- * step. That is load-bearing, because the fork's other renderer - the context
- * one, and the fallback if the capture ever has to switch back - halves every
- * shadow at `scale: 2` and rasters a gradient at one colour per CSS pixel, which
- * is what used to make a downloaded PNG look flatter than the page it came from.
- * What this card still cannot carry is a transition - nothing here has one, and a
- * saved frame has no time axis to animate on.
+ * `box-shadow`. It does not: `lib/export-capture` runs the fork's context
+ * renderer at two device pixels per CSS pixel, so these classes print exactly the
+ * shadow, the recess and the reach the panel draws, and there is no second set of
+ * values to keep in step. That is load-bearing, because at 1:1 the same renderer
+ * is what made a downloaded PNG look softer than the page it came from - a 960px
+ * frame upscaled by every retina screen that opened it - and on 2.0.2 at
+ * `scale: 2` it halved every shadow, which is why the capture was pinned to 1:1
+ * for as long as it was. What this card still cannot carry is a transition -
+ * nothing here has one, and a saved frame has no time axis to animate on.
  *
  * Left out are the four things that need a pointer or a hover: the chevron, the
  * comparison diamond, the row tint, and the expanded description.
