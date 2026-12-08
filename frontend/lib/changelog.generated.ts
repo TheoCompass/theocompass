@@ -11,9 +11,22 @@
 import type { ChangelogEntry } from "./changelog";
 
 /** The newest commit's date: "the changelog is current up to here". */
-export const GENERATED_AT = "2026-12-08T17:00:16.000Z";
+export const GENERATED_AT = "2026-12-08T17:27:44.000Z";
 
 export const ENTRIES: ChangelogEntry[] = [
+  {
+    "sha": "0c60de6525940d7c701a040e6642debf95627e0f",
+    "short": "0c60de6",
+    "date": "2026-12-08T17:27:44.000Z",
+    "type": "fix",
+    "scope": "results",
+    "subject": "the #1 name breaks where it used to paint under the arc",
+    "lead": "On a phone the closest match's name looked like it had collided with itself: it was fine on a desktop and wrong on every narrow screen. It is not the leading. The heading is `min-w-0 flex-1` in a row with the `#01` plate and a `shrink-0` 58px `ScoreArc`, and at 375px that column is 193px:",
+    "tasks": [],
+    "merge": false,
+    "housekeeping": false,
+    "url": "https://github.com/TheoCompass/theocompass/commit/0c60de6525940d7c701a040e6642debf95627e0f"
+  },
   {
     "sha": "1bd089ef86d2e5d7419f072a4cb9dbd91e001b3f",
     "short": "1bd089e",
