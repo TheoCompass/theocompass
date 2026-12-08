@@ -1,11 +1,20 @@
 import { getTierStyle } from "../_helpers";
 
 /**
- * A 3px rule + tabular score. The whole visual language for "how well does this
- * match" — replaces the tier badges, gradient bars and coloured pills.
+ * A recessed track, a tier-coloured rod in it, and a tabular score. The whole
+ * visual language for "how well does this match" — replaces the tier badges,
+ * gradient bars and coloured pills.
  *
- * The track is `bg-blue-100`, not a neutral rule, so the bar reads as "how much
- * blue" — and the faintest tier stays visible against it.
+ * The track is `cerulean-100`, not a neutral rule, so the bar reads as "how much
+ * blue" — and the faintest tier stays visible against it. `cerulean-200` is the
+ * rail's slot colour and is not the track here: the light tier sits too close to
+ * it to read as a fill at 8px.
+ *
+ * The depth is the fingerprint rail's, at meter scale: `.groove` recesses the
+ * track, `--progress-fill-shadow` (via `.gauge-fill`) gives the fill its own
+ * cross-section, so the rod sits *in* the channel rather than on it. Both are
+ * constant-thickness measurements, so the shade encodes nothing and length is
+ * still the only thing stated — see the Depth section of docs/DESIGN_SYSTEM.md.
  */
 export function MatchMeter({
   score,
@@ -33,13 +42,13 @@ export function MatchMeter({
 
   return (
     <div className={`flex items-center gap-2.5 ${className}`}>
-      <div className={`relative ${height} w-full overflow-hidden rounded-full bg-cerulean-100`}>
+      <div className={`groove relative ${height} w-full overflow-hidden rounded-full bg-cerulean-100`}>
         {/* `transition-[width]` alone was here first, but on mount there is no
             previous width to transition from, so the bar simply appeared full.
             The clip-path animation handles the arrival; the width transition
             still glides when a score changes without a remount. */}
         <div
-          className="h-full rounded-full transition-[width] duration-500 ease-out animate-bar-grow"
+          className="gauge-fill h-full rounded-full transition-[width] duration-500 ease-out animate-bar-grow"
           style={{
             width: `${Math.max(0, Math.min(100, score))}%`,
             backgroundColor: tier.hex,

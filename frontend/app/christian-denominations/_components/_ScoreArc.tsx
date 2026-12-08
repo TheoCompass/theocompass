@@ -9,10 +9,19 @@ import { prefersReducedMotion } from "../_helpers";
  * Used exactly once, on the #1 match. Runner-up rows keep the thin bar, so the
  * arc reads as "this is the answer" rather than as one of many gauges.
  *
- * The arc is an SVG stroke (gradient from accent-deep → accent) on a blue-100
- * track, so it inherits the palette without a single hardcoded colour. The
- * stroke and the figure inside are driven by one eased rAF, so the number
- * counts up as the ring closes; under reduced motion both land instantly.
+ * The arc is an SVG stroke (gradient from accent-deep → accent) on a
+ * `cerulean-200` track, so it inherits the palette without a single hardcoded
+ * colour. The stroke and the figure inside are driven by one eased rAF, so the
+ * number counts up as the ring closes; under reduced motion both land instantly.
+ *
+ * `.groove` is laid over the ring as a sibling, which recesses it. It has to be a
+ * sibling and not a parent: an inset shadow on the container would paint *under*
+ * the svg. It lands on the stroke's outer 1-2px because the stroke is centred on
+ * the circle's edge — `radius = (size - stroke) / 2` puts its outer half exactly
+ * on the box — so the track reads as a channel with the arc riding in it, which
+ * is the rail's slot-and-reach relationship at ring scale. The groove is a
+ * constant width, so its shade encodes nothing and the score is still only how
+ * far the arc has closed.
  */
 const DEFAULT_SIZE = 108;
 
@@ -122,7 +131,7 @@ export function ScoreArc({
           cy={size / 2}
           r={radius}
           fill="none"
-          stroke="var(--color-cerulean-100)"
+          stroke="var(--color-cerulean-200)"
           strokeWidth={stroke}
         />
         <circle
@@ -137,6 +146,10 @@ export function ScoreArc({
           strokeDashoffset={offset}
         />
       </svg>
+
+      {/* See the note above: sibling of the svg, because an inset on its parent
+          paints beneath it. `rounded-full` because the box is a circle. */}
+      <span aria-hidden="true" className="groove pointer-events-none absolute inset-0 rounded-full" />
 
       <div className="absolute inset-0 flex flex-col items-center justify-center">
         <span

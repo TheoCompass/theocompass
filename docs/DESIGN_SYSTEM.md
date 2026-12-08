@@ -293,6 +293,41 @@ and even in `rule-strong` one pixel is a hint where two read as a ruled edge. A 
 is named by its caps label and its axis count, never by line weight, which is why the
 group heading and the card edge stay lighter than the rows inside them.
 
+The #1 match is not a deck. It is the one card on the page whose inside has no
+edge at all: the header, the `Details` summary and the body that summary opens
+are one plate, parted by nothing but whitespace and the `meta` labels — no
+`border-t` between them, no `.deck-row` falloff on either, and `open:` on the
+`<details>` keeps the summary and its body one tinted surface while it is open.
+The body used to sit on `paper-raised` under a tinted summary, so the block
+darkened, stopped and resumed below a hairline, and the falloff that replaced
+the hairline was no better: the 6% navy band `.deck-row` paints across a block's
+top 10px belongs to the deck, where it is a group frame passing onto its first
+row. Here it landed across the top of the word "Details" and, one block down,
+immediately above the button row, where it read as a shadow lying over the text
+rather than as an edge between two blocks — and a shadow with nothing casting it
+is just dirt on the page. The 3px band that coloured the score's tier down the
+card's left
+edge went the same way: the tier is already the dot, the badge word and the
+arc's tone, and a band down one side said it a fourth time in a currency no other
+card in the product uses. What is left is `.card` and `shadow-lift` — the
+elevation the system reserves for the #1 match, and the only shadow the card
+casts, because it is the only thing on it that stands above another surface —
+with the rank badge, which is the cue a shadow is never allowed to carry alone.
+
+The runner-up list is that deck in a plain card, and it was the last block on the
+page built to a different recipe: a rule under its heading, a `border-b` under
+every row, a `cerulean-50` band behind the front three and a `border-t` over the
+opened body — four ways of drawing a divider where the fingerprint has one. The
+heading moved inside the frame, over that single rule, so the rows begin on the
+same falloff the group cards use; `pb-2` keeps the last row's tint off the bottom
+corners exactly as the fingerprint's rows container does; every row is a
+`.deck-row` carrying hover and open on the same `cerulean-100/70`. What marks
+ranks 02 and 03 now is weight — `font-semibold text-ink` against `font-medium
+text-ink-soft` — and nothing else, which is the fingerprint's argument again: a
+band would have made the front runner a different species of row rather than the
+same row, better. The row's `px-3.5` is the only left edge in the block: the meter
+gave up a 1.6rem indent and the opened body gave up a third.
+
 The falloff is the third answer to this question and the first that is an edge. The
 rows once closed on a full-bleed 2px `rule-strong` seam, which the fingerprint
 carried for one pass and which took three fixes to be seen at all: `rule` at 1.3:1
@@ -399,11 +434,12 @@ paint square corners over the radius it sits inside.
 `rule` hairline, card radius — were written out at nineteen call sites and are
 now spelled once, in `globals.css`. The recipe sets a background *and* the whole
 border, and custom utilities are emitted after Tailwind's, so a surface that
-needs its own edge (`border-l-[3px]` on the match row) or its own ground
-(`md:bg-transparent` on the roadmap, which is a plate on a phone and a rail row
-on a wide screen) cannot be a `.card`: the override sits at the same specificity
-and loses by source order, silently. Those two keep their class lists, and say
-so at the call site.
+needs its own ground (`md:bg-transparent` on the roadmap, which is a plate on a
+phone and a rail row on a wide screen) cannot be a `.card`: the override sits at
+the same specificity and loses by source order, silently. That one keeps its
+class list, and says so at the call site. The match row used to be the second
+exception, on a `border-l-[3px]` that coloured the score's tier down one side;
+the band went, and with it the exception.
 
 **A well is the plate inside a plate.** `.well` is the paper ground and the
 `rule` hairline — a chart's plot, a figure inside a stat panel, the question at
@@ -450,7 +486,12 @@ survived one refactor.
 - **A filled control is a plate; a hairline one is flat.** `primary` — and its
   `danger` and `inverse` tones — carries `shadow-plate`; every variant presses
   1px on `:active`. `secondary` and `ghost` keep their hairline, which has no
-  thickness to lift.
+  thickness to lift. `elevated={false}` takes the plate off a filled control that
+  sits on a surface already standing on a rung (the #1 match's buttons); the fill
+  still says what kind of action it is. Not `className="shadow-none"`:
+  `.shadow-plate` is hand-written in `@layer utilities`, after Tailwind's own, so
+  a plain `shadow-none` loses at equal specificity — the same trap `.meta`'s
+  comment records.
 - `buttonClasses({ variant, size })` is the escape hatch for a control that has to
   stay a native element — a `<summary>`, a filter chip with `aria-pressed`.
 - **A control carries the hand.** `globals.css` gives `button:not(:disabled)`,
@@ -551,10 +592,11 @@ edge, defined in `globals.css` and enforced by `check:tokens`:
 | `shadow-lift` | hover, keyboard focus, selection, the #1 match |
 | `shadow-float` | dialogs and the phone drawer |
 | inset in `.well` / `.field` | plots, figures, inputs |
-| inset in `.groove` | a slider track — recessed, with no ground or border |
+| inset in `.groove` | a track — the stance sliders', the `MatchMeter`'s, and the `ScoreArc`'s ring channel. Recessed, with no ground or border |
 | `--progress-fill-shadow` on `.rail-reach` | a fill's own cross-section — the fingerprint's reach, a rod in a channel, not a cast shadow |
+| `--progress-fill-shadow` on `.gauge-fill` | the same cross-section on a meter's rod: the rail's recipe without its sweep and without its width transition |
 | contact shadow in `.rail-marker` | the fingerprint's knob and comparison diamond — a marker filled and ringed in its own colour has no rim left to carry it |
-| gradient top shade in `.deck-row` | the fingerprint's stacked rows — the row above casting onto the one below, not an elevation |
+| gradient top shade in `.deck-row` | the fingerprint's stacked rows and the runner-up list's — the row above casting onto the one below, not an elevation. A touch target just under a panel edge is not a row in a deck; that band on the #1 match read as a shadow over its text and was removed |
 | `float-up` | the consent bar, the one bar that sits over content from below |
 
 The colour is navy (#1d3557) at 4-30%, never black: on honeydew a black
@@ -580,21 +622,50 @@ and both the lift and the press gate their transform on
 `prefers-reduced-motion: no-preference`: the shadow change is the state and
 always ships.
 
-**Depth marks what you can take hold of, never what you measure.** The stance
-sliders are the only bars in the product with something to grab: their thumb
-stands on `--depth-plate` and the track it rides is a `.groove`, so the control
-reads as a knob in a slot. Everything that encodes a number stays flat — the
-`MatchMeter`, the `CertaintyMeter` slots, quiz and roadmap progress. A shadow's
-area grows with the length of the bar under it, so shading a bar would state the
-value twice, the second time as weight.
+**Depth does not stack.** One surface is one rung: a card that already stands on
+`shadow-lift` or `shadow-plate` does not have a control inside it cast a second
+plate a pixel below the first, because the eye reads the pair as one soft edge
+under the fill rather than as two heights. A filled button on such a card says
+`elevated={false}` and keeps its fill; the 1px `:active` press is left, since a
+control still moves when pressed even where nothing lifts. The plate is the only
+thing that goes — a raised card inside a raised card is the same mistake, which
+is why the #1 match holds one plate from its header down through the `Details`
+body and never a second surface inside it.
 
-The fingerprint rail is the one exception, and it is an exception to the letter
-and not to the reason. Its slot is a groove, its reach is recessed in the same
-direction as the slot, and its knob and comparison diamond stand on a contact shadow —
-the slider's anatomy on a mark that only reads out a number. What keeps it honest is
-that no area varies with the value: the knob is a constant 16px disc and the reach is a
-constant 8px rod, so `--progress-fill-shadow`'s 1px top edge and 2px blur are a
-cross-section rather than a cast shadow, and the score is still stated once, as length.
+**Depth marks what you can take hold of, or a slot with a rod in it — never the
+value itself.** A shadow's area grows with the length of the bar under it, so
+shading a bar's *fill* would state the value twice, the second time as weight.
+What a recess may mark is the channel and whatever runs in it, because both have
+a fixed cross-section: the shade is a profile, no pixel of it is gained or lost as
+the number moves, and length stays the only thing stated.
+
+Two conditions, and a mark needs both — the slot is recessed *and* the thing in it
+is a constant thickness. Where either fails the mark stays flat. That is why the
+stance sliders are the only bars with something to grab: their thumb stands on
+`--depth-plate` and the track it rides is a `.groove`, so the control reads as a
+knob in a slot. The `MatchMeter` and the #1 match's `ScoreArc` take the same
+anatomy at their own scale — a `.groove` track, a fill carrying
+`--progress-fill-shadow` as its cross-section (`.gauge-fill`), 8px of rod and 3-5px
+of stroke — so a score reads as an instrument rather than as a diagram, and
+neither bar nor ring gains a pixel of shade as the value climbs. The
+`CertaintyMeter` slots, the quiz's progress bar and the roadmap's stay flat: they
+are the same kind of measurement without the instrument, and a bar that is not a
+slot gets nothing.
+
+The fingerprint rail is where that anatomy came from rather than an exception to
+it — slot, recessed reach, contact-shadowed knob, all three at a constant size
+(the knob a 16px disc, the reach an 8px rod), which is what makes
+`--progress-fill-shadow`'s 1px top edge and 2px blur a cross-section and not a
+cast shadow. The arc comes by its recess a different way, because an inset on its
+container would paint *beneath* the svg: a `.groove` is laid over the ring as a
+sibling, and lands on the stroke's outer edge only because the stroke is centred
+on the circle (`radius = (size - stroke) / 2` puts its outer half exactly on the
+box) — 1px of a 3px stroke at 12%, which is enough to sit the ring down and not
+enough to swallow its tone. Its track moved `cerulean-100` → `cerulean-200` with
+the rail's, since `cerulean-200` is the slot colour. The meter kept
+`cerulean-100`: it is 8px tall, and the faintest tier has to stay visible against
+the track, where against `cerulean-200` (1.37:1 on white) the light tier stops
+reading as a fill at all.
 
 This rule used to give a second reason — the export canvas is rasterised without
 `box-shadow`, so a depth cue would be on screen and missing from the PNG. That is
@@ -629,7 +700,10 @@ prevent. The
 deck edge is a
 ground and not an elevation: it says where one row ends, it never says how high
 anything stands, which is why it may sit inside a `.card` where a second
-`shadow-plate` may not. And a shadow never carries meaning alone: the chosen
+`shadow-plate` may not — provided there is a deck for it to align with. A graded
+band over a body that has no row under it is a shadow with nothing casting it,
+which is what it became on the #1 match and why it was taken off that card. And a
+shadow never carries meaning alone: the chosen
 answer keeps its border and tick, the top match its rank.
 
 **A ranked ground carries no shadow.** The five tier cards in the label cloud

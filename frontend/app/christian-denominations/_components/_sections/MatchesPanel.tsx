@@ -56,12 +56,13 @@ export function MatchesPanel({
   const membersInFamily = selection.membersInFamily ?? [];
 
   return (
-    /* Not `.card`: the score band colours a 3px left edge, and `.card`'s border
-       shorthand would reset that width to its own 1px. */
-    <article
-      className="animate-fade-in overflow-hidden rounded-card border border-rule border-l-[3px] bg-paper-raised shadow-lift"
-      style={{ borderLeftColor: tier.hex }}
-    >
+    /* `.card`, because there is no coloured edge left to protect: the tinted
+       3px left band is gone and the tier is stated by the dot, the badge and
+       the arc. `shadow-lift` is the elevation the system reserves for the #1
+       match. Nothing inside it is lifted, decked or divided: the header, the
+       `Details` summary and the body it opens are one plate, and the tints are
+       the only thing that says where a block starts. */
+    <article className="card shadow-lift animate-fade-in overflow-hidden">
       {/* The outcome, and nothing else: name, score, band. Closest match used to
           carry its own fingerprint, compass link and axes summary, which pushed
           rank 2 below the fold on a phone and made #1 look certain when the
@@ -146,8 +147,16 @@ export function MatchesPanel({
         />
       </div>
 
-      <details className="group">
-        <summary className="meta flex list-none items-center justify-between gap-3 border-t border-rule px-4 py-2.5 hover:bg-muted-soft sm:px-8">
+      {/* `open:` on the `<details>`, so the summary and its body are one surface
+          while it is open. The body used to sit on `paper-raised` under a tinted
+          summary, so the block darkened, stopped, and resumed below a hairline —
+          which is the shape the fingerprint's rows lost two passes ago. The
+          summary carries no `.deck-row`: that gradient is the deck's frame
+          falling onto its first row, and over a body this small and tinted it
+          read as a shadow lying across the word "Details" and across the
+          buttons under it rather than as an edge. */}
+      <details className="group transition-colors open:bg-cerulean-100/70">
+        <summary className="meta flex list-none items-center justify-between gap-3 px-4 py-2.5 hover:bg-cerulean-100/70 sm:px-8">
           <span>Details</span>
           <ChevronDown
             aria-hidden="true"
@@ -156,7 +165,12 @@ export function MatchesPanel({
           />
         </summary>
 
-        <div className="border-t border-rule px-4 py-3.5 sm:px-8">
+        {/* No top padding: the summary's 10px is the gap, exactly as the
+            fingerprint's opened body has none. No `.deck-row` either — the band
+            it paints across the top edge landed immediately above the button
+            row, where it looked like a shadow under the header rather than like
+            the seam between two blocks. */}
+        <div className="px-4 pb-4 sm:px-8">
           {summary.total > 0 && summary.widestAxis && summary.widestLeft && summary.widestRight && (
             <p className="text-body leading-relaxed text-ink-soft">
               Largest gap:{" "}
@@ -166,9 +180,14 @@ export function MatchesPanel({
             </p>
           )}
 
+          {/* The primary gives up its plate: this card already stands on
+              `shadow-lift`, and a second shadow a pixel below the first read as
+              a smudge under the fill on the tinted body rather than as height.
+              The fill and the 1px `:active` press still carry the control. */}
           <div className="mt-3 flex flex-wrap items-center gap-2">
             <Button
               size="sm"
+              elevated={false}
               icon={ArrowRight}
               iconPosition="end"
               onClick={() => {
@@ -185,33 +204,37 @@ export function MatchesPanel({
             </Button>
           </div>
 
+          {/* A `meta` label over an ordinary row, not a box: the bordered
+              `cerulean-50` panel inside the tinted body was a second ground, and
+              it made the closest denomination look unlike the five rows under
+              it, which answer the same question at more resolution. What
+              separates it now is weight — `text-ink` and `font-medium`. */}
           {isFamily && selection.closestDenom && (
-            <div className="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-card border border-rule bg-cerulean-50 px-3 py-3">
-              <div className="min-w-0">
-                <div className="meta">Closest specific denomination</div>
-                <div className="mt-1 truncate text-control font-medium text-ink">
-                  {selection.closestDenom.name}
-                </div>
-              </div>
-              <div className="w-full sm:w-48">
-                <MatchMeter
-                  score={selection.closestDenom.matchPercentage}
-                  size="sm"
-                  delay={160}
-                />
-              </div>
+            <div className="mt-4">
+              <div className="meta">Closest specific denomination</div>
+              <ul className="mt-1.5">
+                <li className="flex items-center gap-3 py-2">
+                  <span className="min-w-0 flex-1 truncate text-control font-medium text-ink">
+                    {selection.closestDenom.name}
+                  </span>
+                  <span className="w-28 shrink-0">
+                    <MatchMeter
+                      score={selection.closestDenom.matchPercentage}
+                      size="sm"
+                      delay={160}
+                    />
+                  </span>
+                </li>
+              </ul>
             </div>
           )}
 
           {isFamily && membersInFamily.length > 1 && (
-            <div className="mt-3">
+            <div className="mt-4">
               <div className="meta">Top {Math.min(5, membersInFamily.length)} in this family</div>
               <ul className="mt-1.5">
                 {membersInFamily.slice(0, 5).map((denom, index) => (
-                  <li
-                    key={denom.name}
-                    className="flex items-center gap-3 border-b border-rule py-2 last:border-b-0"
-                  >
+                  <li key={denom.name} className="flex items-center gap-3 py-2">
                     <span className="min-w-0 flex-1 truncate text-control text-ink-soft">
                       {denom.name}
                     </span>

@@ -698,6 +698,17 @@
     box-shadow: var(--progress-fill-shadow);
   }
 
+  /* The cross-section a fill takes inside a gauge's slot: the rail's rod recipe
+     without the sweep (a meter's fill is one flat tier colour) and without the
+     width transition (the meter animates with `.animate-bar-grow`). The stack is
+     `--progress-fill-shadow` and not a nearly-equal second one - that name was
+     written as "the value a later meter reads", and the match meter is it.
+     Allowed on a data mark for the rail's reason: the rod is a constant 8-12px,
+     so the shaded *area* states nothing and the value is still only length. */
+  .gauge-fill {
+    box-shadow: var(--progress-fill-shadow);
+  }
+
   /* A left lean runs the same ramp the other way instead of scaling a mirrored
      element: `left` and `width` are the animation here, so the element that
      animates is left unmirrored, the stop direction turns (90deg -> 270deg) and
