@@ -1,0 +1,16 @@
+{
+  "name": "@theocompass/rules",
+  "version": "0.1.0",
+  "private": true,
+  "description": "The TheoCompass validation rules, shared by the DSH validator plugin, the Cloudflare Worker and the admin editor.",
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./labels": "./labels.js",
+    "./answers": "./answers.js",
+    "./axes": "./axes.js",
+    "./families": "./families.js"
+  },
+  "license": "MIT"
+}

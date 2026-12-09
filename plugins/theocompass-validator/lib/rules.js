@@ -11,14 +11,29 @@
 
 import {
   AXES,
-  CERTAINTY_VALUES,
   OPTIONAL_AXES,
-  TOLERANCE_VALUES,
   axisOf,
   denominationQuestionIds,
   normalize,
 } from './schema.js';
 import { Table, answerTextsByQuestion } from './table.js';
+// Every rule below is defined once, in `shared/rules`, because the Cloudflare
+// Worker and the admin form validate the same records. This file keeps only the
+// table orchestration (which cell of which CSV) and re-exports the two helpers
+// the plugin's public API had exposed since v0.1.
+import {
+  activeDescriptionError,
+  answerTextError,
+  axisValueError,
+  fail,
+  familyError,
+  judgementErrors,
+  questionError,
+  splitMultiSelect,
+  isActive,
+} from '../../../shared/rules/index.js';
+
+export { splitMultiSelect, isActive };
 
 /** Human labels for the rule ids, used in summaries. */
 export const RULE_LABELS = {
@@ -37,139 +52,6 @@ export const RULE_LABELS = {
   axis_numeric: 'axis values numeric',
   axis_range: 'axis values within 0-100',
 };
-
-/** Longest answer cell the multi-select splitter will examine. */
-const MAX_SPLIT_INPUT = 2000;
-
-/** Separators the exports have used between multi-select answers. */
-const SPLIT_SEPARATORS = ['', ', ', '; '];
-
-/**
- * Create an error record.
- * @param {number} row Row line (0 = file level).
- * @param {string} column Column header name ('' = not column specific).
- * @param {string} rule Rule id.
- * @param {string} message Human explanation.
- * @returns {{row: number, column: string, rule: string, message: string}} Error.
- */
-function fail(row, column, rule, message) {
-  return { row, column, rule, message };
-}
-
-/**
- * Quote a value for a message, truncating long cells.
- * @param {string} value Raw value.
- * @param {number} [limit] Max characters.
- * @returns {string} Quoted preview.
- */
-function preview(value, limit = 80) {
-  const text = value.replace(/\s+/g, ' ').trim();
-  return JSON.stringify(text.length > limit ? `${text.slice(0, limit)}...` : text);
-}
-
-/**
- * Case-insensitive hint for a value close to an allowed label.
- * @param {string} value Unknown value.
- * @param {string[]} allowed Allowed labels.
- * @returns {string} Hint fragment (empty when nothing is close).
- */
-function didYouMean(value, allowed) {
-  const lower = value.toLowerCase();
-  /** @type {{label: string, score: number} | null} */
-  let best = null;
-  for (const label of allowed) {
-    const target = label.toLowerCase();
-    const score =
-      target === lower
-        ? 0
-        : lower.length >= 4 && (target.startsWith(lower) || lower.startsWith(target))
-          ? 1
-          : editDistance(lower, target) <= 2
-            ? 2
-            : Infinity;
-    if (score < (best?.score ?? Infinity)) best = { label, score };
-  }
-  return best === null ? '' : ` Did you mean ${JSON.stringify(best.label)}?`;
-}
-
-/**
- * Levenshtein distance for short label comparisons.
- * @param {string} left First string.
- * @param {string} right Second string.
- * @returns {number} Edit distance.
- */
-function editDistance(left, right) {
-  let previous = Array.from({ length: right.length + 1 }, (_, index) => index);
-  for (let row = 1; row <= left.length; row += 1) {
-    const current = [row];
-    for (let column = 1; column <= right.length; column += 1) {
-      current[column] = Math.min(
-        previous[column] + 1,
-        current[column - 1] + 1,
-        previous[column - 1] + (left[row - 1] === right[column - 1] ? 0 : 1),
-      );
-    }
-    previous = current;
-  }
-  return previous[right.length];
-}
-
-/**
- * Split a multi-select answer cell into known answer texts.
- *
- * The exports join several selected options in one cell with `", "` (and the
- * legacy SQL seed used `|`, which never appears in the current files). Answer
- * texts themselves contain commas, so the split re-uses the option list and
- * requires every segment to be an exact option text.
- *
- * @param {string} text Cell text.
- * @param {string[]} options Option texts for that question.
- * @returns {string[] | null} Segments, or `null` when the cell is not a
- *   concatenation of known options.
- */
-export function splitMultiSelect(text, options) {
-  if (text.length > MAX_SPLIT_INPUT || options.length === 0) return null;
-  const ordered = [...options].sort((left, right) => right.length - left.length);
-  /** @type {Map<number, string[] | null>} */
-  const memo = new Map();
-
-  /**
-   * @param {number} position Offset in the cell.
-   * @returns {string[] | null} Remaining segments.
-   */
-  const walk = (position) => {
-    if (position === text.length) return [];
-    if (memo.has(position)) return memo.get(position);
-    memo.set(position, null);
-    for (const option of ordered) {
-      if (!text.startsWith(option, position)) continue;
-      const end = position + option.length;
-      for (const separator of SPLIT_SEPARATORS) {
-        if (separator !== '' && !text.startsWith(separator, end)) continue;
-        const rest = walk(end + separator.length);
-        if (rest !== null) {
-          const result = [option, ...rest];
-          memo.set(position, result);
-          return result;
-        }
-      }
-    }
-    return null;
-  };
-
-  const segments = walk(0);
-  return segments !== null && segments.length > 1 ? segments : null;
-}
-
-/**
- * Whether an is_active cell means the row is active.
- * @param {string} value Raw cell.
- * @returns {boolean} Active flag.
- */
-export function isActive(value) {
-  const flag = value.trim().toLowerCase();
-  return flag === 'true' || flag === '1' || flag === 'yes' || flag === 'y' || flag === 't';
-}
 
 /**
  * Report parser-level problems (syntax and row width) for a table.
@@ -304,14 +186,8 @@ function checkDenominationQuestions(table, questionIds, known) {
   for (const questionId of questionIds) {
     if (known.has(questionId)) continue;
     const label = table.labels.find((name) => normalize(name) === normalize(`${questionId}_Answer`));
-    errors.push(
-      fail(
-        1,
-        label ?? `${questionId}_Answer`,
-        'denomination_question_exists',
-        `question ${JSON.stringify(questionId)} does not exist in questions.id`,
-      ),
-    );
+    const finding = questionError(questionId);
+    errors.push(fail(1, label ?? `${questionId}_Answer`, finding.rule, finding.message));
   }
   return errors;
 }
@@ -337,20 +213,9 @@ function checkSelectedAnswers(table, questionIds, options) {
     for (const record of table.records) {
       const raw = Table.at(record, position).trim();
       if (raw === '') continue;
-      if (candidates.includes(raw)) continue;
-      if (splitMultiSelect(raw, candidates) !== null) continue;
-      const detail =
-        candidates.length === 0
-          ? `no answer_options rows exist for question ${JSON.stringify(questionId)}`
-          : `${JSON.stringify(questionId)} has ${candidates.length} answer options and none of them (nor a ", "-joined combination) matches`;
-      errors.push(
-        fail(
-          record.line,
-          columnName,
-          'denomination_answer_text_matches_option',
-          `answer ${preview(raw)} was not found: ${detail}`,
-        ),
-      );
+      const finding = answerTextError(questionId, raw, candidates);
+      if (finding === null) continue;
+      errors.push(fail(record.line, columnName, finding.rule, finding.message));
     }
   }
   return errors;
@@ -384,46 +249,9 @@ function checkJudgements(table, questionIds) {
     for (const record of table.records) {
       const certainty = Table.at(record, certaintyPosition).trim();
       const tolerance = Table.at(record, tolerancePosition).trim();
-      if (certainty === '' && tolerance === '') continue;
-
-      if (certainty === '') {
-        errors.push(
-          fail(
-            record.line,
-            certaintyName,
-            'certainty_allowed',
-            `certainty is empty while ${questionId} has a tolerance; use one of ${CERTAINTY_VALUES.join(', ')}`,
-          ),
-        );
-      } else if (!CERTAINTY_VALUES.includes(certainty)) {
-        errors.push(
-          fail(
-            record.line,
-            certaintyName,
-            'certainty_allowed',
-            `unknown certainty ${JSON.stringify(certainty)}; allowed: ${CERTAINTY_VALUES.join(', ')}.${didYouMean(certainty, CERTAINTY_VALUES)}`,
-          ),
-        );
-      }
-
-      if (tolerance === '') {
-        errors.push(
-          fail(
-            record.line,
-            toleranceName,
-            'tolerance_allowed',
-            `tolerance is empty while ${questionId} has a certainty; use one of ${TOLERANCE_VALUES.join(', ')}`,
-          ),
-        );
-      } else if (!TOLERANCE_VALUES.includes(tolerance)) {
-        errors.push(
-          fail(
-            record.line,
-            toleranceName,
-            'tolerance_allowed',
-            `unknown tolerance ${JSON.stringify(tolerance)}; allowed: ${TOLERANCE_VALUES.join(', ')}.${didYouMean(tolerance, TOLERANCE_VALUES)}`,
-          ),
-        );
+      for (const finding of judgementErrors(questionId, certainty, tolerance)) {
+        const column = finding.suffix === 'Certainty' ? certaintyName : toleranceName;
+        errors.push(fail(record.line, column, finding.rule, finding.message));
       }
     }
   }
@@ -442,30 +270,12 @@ function checkFamilies(table, families) {
   const columnName = table.labels[position];
   /** @type {Array<object>} */
   const errors = [];
-  const lowered = families === null ? null : new Set([...families].map((name) => name.toLowerCase()));
 
   for (const record of table.records) {
     const family = Table.at(record, position).trim();
-    if (family === '') {
-      errors.push(
-        fail(record.line, columnName, 'denomination_family_known', 'family is empty'),
-      );
-      continue;
-    }
-    if (families === null) continue;
-    if (families.has(family)) continue;
-    const caseOnly =
-      lowered !== null && lowered.has(family.toLowerCase())
-        ? ` It matches a known family apart from letter case.`
-        : '';
-    errors.push(
-      fail(
-        record.line,
-        columnName,
-        'denomination_family_known',
-        `family ${JSON.stringify(family)} is not a denomination_families.family_name.${caseOnly}`,
-      ),
-    );
+    const finding = familyError(family, families);
+    if (finding === null) continue;
+    errors.push(fail(record.line, columnName, finding.rule, finding.message));
   }
   return errors;
 }
@@ -482,15 +292,12 @@ function checkActiveDescriptions(table) {
   /** @type {Array<object>} */
   const errors = [];
   for (const record of table.records) {
-    if (!isActive(Table.at(record, activePosition))) continue;
-    if (Table.at(record, descriptionPosition).trim() !== '') continue;
+    const active = Table.at(record, activePosition);
+    const description = Table.at(record, descriptionPosition).trim();
+    const finding = activeDescriptionError(active, description);
+    if (finding === null) continue;
     errors.push(
-      fail(
-        record.line,
-        table.labels[descriptionPosition],
-        'active_description_empty',
-        'row is active (is_active = 1) but Description is empty',
-      ),
+      fail(record.line, table.labels[descriptionPosition], finding.rule, finding.message),
     );
   }
   return errors;
@@ -544,36 +351,12 @@ function checkAxes(table) {
  * @param {Array<object>} errors Error sink.
  * @returns {void}
  */
-const AXIS_NOT_APPLICABLE = /^n\/a$/i;
-
 function checkAxisValues(table, canonical, position, errors) {
   const label = table.labels[position];
   for (const record of table.records) {
-    const raw = Table.at(record, position).trim();
-    if (raw === '') {
-      errors.push(fail(record.line, label, 'axis_numeric', `${canonical} is empty`));
-      continue;
-    }
-    // `N/A` is the master data's explicit "axis not applicable" sentinel; the
-    // seed builder omits the column (null) rather than writing a zero score.
-    if (AXIS_NOT_APPLICABLE.test(raw)) continue;
-    if (!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(raw)) {
-      errors.push(
-        fail(record.line, label, 'axis_numeric', `${canonical} is not a number: ${preview(raw, 24)}`),
-      );
-      continue;
-    }
-    const value = Number(raw);
-    if (!Number.isFinite(value) || value < 0 || value > 100) {
-      errors.push(
-        fail(
-          record.line,
-          label,
-          'axis_range',
-          `${canonical} is ${JSON.stringify(raw)}, outside the 0-100 range`,
-        ),
-      );
-    }
+    const finding = axisValueError(canonical, Table.at(record, position));
+    if (finding === null) continue;
+    errors.push(fail(record.line, label, finding.rule, finding.message));
   }
 }
 
