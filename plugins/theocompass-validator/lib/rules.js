@@ -23,6 +23,8 @@ import { Table, answerTextsByQuestion } from './table.js';
 // the plugin's public API had exposed since v0.1.
 import {
   activeDescriptionError,
+  answerOptionsPairingError,
+  answerScoringPairingError,
   answerTextError,
   axisValueError,
   fail,
@@ -146,28 +148,16 @@ function checkAnswerPairing(table, kind) {
   for (const [key, entry] of optionRows) {
     const id = key.slice('answer_options:'.length);
     if (scoreRows.length === 0) continue;
-    if (scoreIds.has(id)) continue;
-    errors.push(
-      fail(
-        entry.lines[0],
-        entry.column,
-        'answer_option_scoring_pairing',
-        `answer_options id ${JSON.stringify(id)} has no answer_scoring row`,
-      ),
-    );
+    const finding = answerScoringPairingError(id, scoreIds.has(id));
+    if (finding === null) continue;
+    errors.push(fail(entry.lines[0], entry.column, finding.rule, finding.message));
   }
   for (const [key, entry] of scoreRows) {
     const id = key.slice('answer_scoring:'.length);
     if (optionRows.length === 0) continue;
-    if (optionIds.has(id)) continue;
-    errors.push(
-      fail(
-        entry.lines[0],
-        entry.column,
-        'answer_option_scoring_pairing',
-        `answer_scoring answer_id ${JSON.stringify(id)} has no answer_options row`,
-      ),
-    );
+    const finding = answerOptionsPairingError(id, optionIds.has(id));
+    if (finding === null) continue;
+    errors.push(fail(entry.lines[0], entry.column, finding.rule, finding.message));
   }
   return errors;
 }

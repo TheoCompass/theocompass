@@ -6,6 +6,12 @@ import {
   handleGetAdminDenominations,
   handleSaveAdminDenomination,
 } from "./admin-denominations";
+import {
+  handleCreateAdminQuestion,
+  handleGetAdminQuestion,
+  handleGetAdminQuestions,
+  handleSaveAdminQuestion,
+} from "./admin-questions";
 import { handleGetStats, handlePostQuizEvent } from "./quiz-stats";
 import {
   handleGetIssueReports,
@@ -483,6 +489,46 @@ export default {
         }
         if (request.method === "POST" || request.method === "PATCH") {
           return await handleSaveAdminDenomination(request, env, corsHeaders, denominationId);
+        }
+        return new Response(JSON.stringify({ ok: false, error: "Method not allowed." }), {
+          status: 405,
+          headers: corsHeaders,
+        });
+      }
+
+      // -----------------------------------------------------------------
+      // ENDPOINT 12: Admin question editor (slice 2)
+      // -----------------------------------------------------------------
+      // Questions and their answer options only: scoring vectors, the hidden
+      // dimensions row and precompute are slice 3. Same X-Admin-Code gate.
+      const adminQuestionMatch = /^\/api\/admin\/questions(?:\/([A-Za-z0-9_-]{1,64}))?$/.exec(
+        url.pathname,
+      );
+      if (adminQuestionMatch) {
+        if (!hasValidAdminCode(request, env)) {
+          return new Response(JSON.stringify({ ok: false, error: "Invalid admin code." }), {
+            status: 401,
+            headers: corsHeaders,
+          });
+        }
+        const questionId = adminQuestionMatch[1];
+        if (questionId === undefined) {
+          if (request.method === "GET") {
+            return await handleGetAdminQuestions(env, corsHeaders, url);
+          }
+          if (request.method === "POST") {
+            return await handleCreateAdminQuestion(request, env, corsHeaders);
+          }
+          return new Response(JSON.stringify({ ok: false, error: "Method not allowed." }), {
+            status: 405,
+            headers: corsHeaders,
+          });
+        }
+        if (request.method === "GET") {
+          return await handleGetAdminQuestion(env, corsHeaders, questionId);
+        }
+        if (request.method === "PATCH") {
+          return await handleSaveAdminQuestion(request, env, corsHeaders, questionId);
         }
         return new Response(JSON.stringify({ ok: false, error: "Method not allowed." }), {
           status: 405,

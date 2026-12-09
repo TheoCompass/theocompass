@@ -23,6 +23,13 @@ import { isActive, judgementErrors } from './labels.js';
 import { fail } from './text.js';
 
 export { splitMultiSelect, matchesAnswerText, answerTextError } from './answers.js';
+export { answerScoringPairingError, answerOptionsPairingError } from './pairing.js';
+export {
+  MODE_FLAGS,
+  filledAxisCount,
+  isScoringFilled,
+  validateQuestion,
+} from './questions.js';
 export { AXIS_NOT_APPLICABLE, AXIS_NUMBER, axisValueError } from './axes.js';
 export { familyError } from './families.js';
 export {

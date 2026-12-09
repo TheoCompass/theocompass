@@ -10,7 +10,9 @@
     "./labels": "./labels.js",
     "./answers": "./answers.js",
     "./axes": "./axes.js",
-    "./families": "./families.js"
+    "./families": "./families.js",
+    "./pairing": "./pairing.js",
+    "./questions": "./questions.js"
   },
   "license": "MIT"
 }
