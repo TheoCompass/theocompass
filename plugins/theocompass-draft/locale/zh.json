@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "TheoCompass 草稿",
+    "description": "使用当前模型起草教派答案，按调用方提供的允许值校验每个问题 id 与枚举值，并且不向 D1 写入任何数据。",
+    "detail": "docs/DETAIL.md"
+  }
+}

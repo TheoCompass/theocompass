@@ -1,0 +1,25 @@
+# theocompass-draft bundle patch.
+#
+# Inserts one Host plugin row that registers the drafting-only tool
+# draft_denomination. The tool asks the selected model for a JSON draft and
+# validates it against caller-supplied id and enum allow-lists. It has no D1
+# client and cannot write to the database.
+#
+# By default the tool follows the harness default model. To pin a route, add
+# provider and model to this row's config (both together, never one alone):
+#
+#   - id: theocompass-draft
+#     config:
+#       provider: 'deepseek'
+#       model: 'deepseek-chat'
+#       # optional:
+#       # maxTokens: 4096
+#       # temperature: 0.2
+#
+# Override the installed row by targeting its id; do NOT add a second
+# `insert`, which would load the plugin twice.
+#
+- insert:
+    - id: theocompass-draft
+      name: 'theocompass-draft'
+      config: {}

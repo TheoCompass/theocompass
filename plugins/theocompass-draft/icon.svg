@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="TheoCompass Draft">
+  <rect width="64" height="64" rx="14" fill="#0f766e"/>
+  <path d="M19 45 41 17l5 4-22 28z" fill="#ffffff"/>
+  <path d="m19 45 11-4-7-7z" fill="#99f6e4"/>
+  <circle cx="43" cy="44" r="7" fill="none" stroke="#ffffff" stroke-width="2.5"/>
+  <path d="M43 39v2M43 47v2M38 44h2M46 44h2" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+</svg>

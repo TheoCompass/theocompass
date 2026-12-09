@@ -1,0 +1,44 @@
+{
+  "name": "theocompass-draft",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Drafting-only TheoCompass denomination tool: asks the selected model for a JSON draft, validates it against caller-supplied allow-lists, and never writes to D1.",
+  "type": "module",
+  "license": "MIT",
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "lib",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "icon.svg",
+    "README.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "engines": {
+    "dsh": ">=0.2.2-0 <0.3.0",
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "plugin",
+    "theocompass",
+    "draft",
+    "denomination",
+    "llm"
+  ]
+}

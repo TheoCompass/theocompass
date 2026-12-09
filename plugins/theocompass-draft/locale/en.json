@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "TheoCompass Draft",
+    "description": "Draft denomination answers with the selected model, validate every question id and enum against caller-supplied allow-lists, and write nothing to D1.",
+    "detail": "docs/DETAIL.md"
+  }
+}
