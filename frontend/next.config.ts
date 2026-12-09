@@ -1,3 +1,4 @@
+import path from "node:path";
 import type { NextConfig } from "next";
 
 // Deployment note: this app is built for Cloudflare Pages with the
@@ -22,6 +23,17 @@ const nextConfig: NextConfig = {
    * read without decoding anything exotic.
    */
   images: { unoptimized: true },
+
+  /**
+   * The quiz rules live in `shared/rules` at the repository root so the worker
+   * and this app import one implementation (see `shared/rules/index.js`). The
+   * moderator editor under `app/admin/denominations` imports that module
+   * directly; Turbopack refuses to resolve above its root, which defaults to
+   * the folder holding this lockfile. Pointing the root one level up makes the
+   * cross-folder import resolve in `next dev` and in `next build` without
+   * copying a rule into the app.
+   */
+  turbopack: { root: path.join(process.cwd(), "..") },
 };
 
 export default nextConfig;

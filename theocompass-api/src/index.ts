@@ -1,6 +1,11 @@
 // Add KV to your Env interface
 import { computeCertaintyAxis } from "./axis-scores";
-import { handleGetRoadmap, handlePatchRoadmapTask, handleUnlockRoadmap } from "./roadmap";
+import { handleGetRoadmap, handlePatchRoadmapTask, handleUnlockRoadmap, hasValidAdminCode } from "./roadmap";
+import {
+  handleGetAdminDenomination,
+  handleGetAdminDenominations,
+  handleSaveAdminDenomination,
+} from "./admin-denominations";
 import { handleGetStats, handlePostQuizEvent } from "./quiz-stats";
 import {
   handleGetIssueReports,
@@ -445,6 +450,44 @@ export default {
           });
         }
         return await handlePatchFeedback(request, env, corsHeaders, feedbackId);
+      }
+
+      // -----------------------------------------------------------------
+      // ENDPOINT 11: Admin denomination editor (slice 1)
+      // -----------------------------------------------------------------
+      // The list/detail pages and the save handler all read the same
+      // shared/rules validation, so the browser and the Worker agree on what
+      // "ok" means. Guarded by the same X-Admin-Code as the queues above.
+      const adminDenominationMatch = /^\/api\/admin\/denominations(?:\/([A-Za-z0-9_-]{1,64}))?$/.exec(
+        url.pathname,
+      );
+      if (adminDenominationMatch) {
+        if (!hasValidAdminCode(request, env)) {
+          return new Response(JSON.stringify({ ok: false, error: "Invalid admin code." }), {
+            status: 401,
+            headers: corsHeaders,
+          });
+        }
+        const denominationId = adminDenominationMatch[1];
+        if (denominationId === undefined) {
+          if (request.method === "GET") {
+            return await handleGetAdminDenominations(env, corsHeaders, url);
+          }
+          return new Response(JSON.stringify({ ok: false, error: "Method not allowed." }), {
+            status: 405,
+            headers: corsHeaders,
+          });
+        }
+        if (request.method === "GET") {
+          return await handleGetAdminDenomination(env, corsHeaders, denominationId);
+        }
+        if (request.method === "POST" || request.method === "PATCH") {
+          return await handleSaveAdminDenomination(request, env, corsHeaders, denominationId);
+        }
+        return new Response(JSON.stringify({ ok: false, error: "Method not allowed." }), {
+          status: 405,
+          headers: corsHeaders,
+        });
       }
 
       // -----------------------------------------------------------------
