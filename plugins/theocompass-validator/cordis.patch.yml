@@ -1,0 +1,11 @@
+# theocompass-validator bundle patch.
+#
+# Inserts one Host plugin row that registers the `validate_theocompass_csv`
+# tool. The row is keyed by id `theocompass-validator`; override its config
+# from your own profile patch by targeting that id (do not add a second
+# `insert`, which would register the tool twice). The plugin reads no config,
+# so no `config` keys are needed.
+- insert:
+    - id: theocompass-validator
+      name: 'theocompass-validator'
+      config: {}

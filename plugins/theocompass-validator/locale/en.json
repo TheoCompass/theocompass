@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "TheoCompass CSV validator",
+    "description": "Checks a TheoCompass master export with a strict RFC 4180 reader and lists every rule violation with its row and column: answer/option pairing, question and family references, certainty and tolerance labels, active descriptions, and 0-100 axis values.",
+    "detail": "docs/DETAIL.md"
+  }
+}

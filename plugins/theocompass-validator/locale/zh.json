@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "TheoCompass CSV 校验器",
+    "description": "用严格的 RFC 4180 解析器检查 TheoCompass 主数据导出，按行号和列名列出所有规则问题：答案与选项配对、问题与家族引用、确定度与容忍度标签、启用行的描述、以及 0–100 的轴数值。",
+    "detail": "docs/DETAIL.md"
+  }
+}
