@@ -5,16 +5,16 @@ Welcome to the data management hub for TheoCompass. This architecture is powered
 **👋 Are you a developer contributing to the project?**
 Start by reading our [Developer Architecture Guide](./docs/DEVELOPER_GUIDE.md) to understand the tech stack, data flow, and current state of the backend. Then, read the [Methodology Guide](./docs/METHODOLOGY_GUIDE.md) to understand the 14-axis scoring algorithm that powers the quiz results. For a high-level summary of the whole quiz (developer view + quiz-taker view), see the [Quiz Overview](./docs/QUIZ_OVERVIEW.md).
 
-This document outlines the streamlined, 4-step workflow to push theological data updates from your raw CSV spreadsheets directly to the live production database.
+This document outlines the streamlined workflow that pushes theological data updates from the raw master exports in `/data` to the live production database, plus the local DeepSeek Harness plugins that validate and draft that data.
 
 ---
 
 ## The 4-Step Update Workflow
 
-Whenever you make theological tweaks, correct typos, or add new denominations to the master CSVs, follow this exact workflow to push those changes live.
+Whenever you make theological tweaks, correct typos, or add new denominations to the master exports, follow this workflow to push those changes live. Run the validator plugin (see [Developer Plugins](#developer-plugins-deepseek-harness)) after Step 1 and before Step 2; it catches the export defects that would otherwise surface as a bad seed.
 
-### Step 1: Update the Raw CSVs (Source of Truth)
-Edit your master Google Sheets and export/overwrite the CSV files in the `/data` folder. 
+### Step 1: Update the Master Exports (Source of Truth)
+Edit your master Google Sheets and export/overwrite the files in the `/data` folder. Keep the format each export already uses: the denominations matrix is tab-separated (`.tsv`) because its answer texts contain commas.
 
 **Required Files:**
 - `TheoCompass (v2.0) - QUESTION_MASTER.csv`
@@ -31,12 +31,12 @@ Because the multi-dimensional alignment math is too complex for real-time SQL ge
 node scripts/build_precomputed.js
 ```
 **What this does:** 
-- Reads the raw CSVs.
+- Reads the raw master exports.
 - Calculates theological distances (accounting for certainty/tolerance/silence mechanics).
 - Outputs the results into the `/precomputed` folder (importantly, `denomination_profiles.json` and `denomination_mode_summary.csv`).
 
 ### Step 3: Generate the SQL Seed File
-Next, we convert the raw CSVs and the precomputed math into a massive list of relational database commands.
+Next, we convert the raw master exports and the precomputed math into a massive list of relational database commands.
 
 ```bash
 python scripts/generate_sql_seed.py
@@ -97,13 +97,86 @@ seed in one go.
 
 ---
 
+## Developer Plugins (DeepSeek Harness)
+
+`/plugins` contains three local DeepSeek Harness (DSH) tool bundles. A bundle is a small local package (`package.json`, `index.js`, `cordis.patch.yml`) that registers tools with the harness; it is not an npm dependency of the app. They are **developer tooling**, not application code: the Next.js frontend and the Cloudflare Worker never import them, and installing or changing a plugin requires no site or API deploy. They make the data workflow above checkable from the same harness session where you edit the exports. The plugins are optional — `build_precomputed.js` and `generate_sql_seed.py` remain the source of truth — but they catch problems before those scripts turn them into a seed.
+
+| Bundle | Tool(s) | What it is for |
+| --- | --- | --- |
+| `theocompass-validator` | `validate_theocompass_csv` | Strict RFC 4180 parsing plus the cross-table rules that tie the master exports together: answer/option pairing, question and family references, certainty and tolerance labels, active descriptions, and axis values. |
+| `theocompass-draft` | `draft_denomination` | Drafts a denomination from caller-supplied allow-lists and returns the draft with every violation. It has no D1 client and no write path. |
+| `theocompass-d1-schema` | `tc_dataset_summary`, `tc_audit_denominations`, `tc_audit_selected_options`, `tc_stale_denominations` | Read-only Cloudflare D1 audits: dataset version and row counts, quick-mode coverage, selected-option integrity, and stale compass coordinates. |
+
+### Install the bundles
+
+Install each bundle once in a DSH session, passing its absolute path. Replace `/path/to/TheoCompass` with this checkout's location:
+
+```
+plugin_manager install_bundle /path/to/TheoCompass/plugins/theocompass-validator
+plugin_manager install_bundle /path/to/TheoCompass/plugins/theocompass-draft
+plugin_manager install_bundle /path/to/TheoCompass/plugins/theocompass-d1-schema
+```
+
+Each bundle's `cordis.patch.yml` inserts exactly one plugin row. Do not add a second `insert` for the same id — override the existing row in your own profile patch instead, for example to pin a draft model or point the D1 audits at a staging database.
+
+### Validate an export
+
+```
+validate_theocompass_csv({
+  filePath: "data/TheoCompass (v2.0) - Denominations & Doctrines_EXPORT.tsv"
+})
+```
+
+Relative paths resolve against the session working directory. The tool recognises the dataset from its **header row**, not its file name, and finds sibling exports in the same folder, its `data/` child, and the parent's `data/` folder. `ok: true` means zero errors. Each finding carries the physical line, the column as written, a stable rule id, and a message naming the offending value; the list is capped at 500 with the true total in `summary`.
+
+### Draft a denomination
+
+```
+draft_denomination({
+  denominationName: "Grace Fellowship",
+  questionIds: ["CHR_01", "SAL_01"],
+  allowedFamilies: ["Baptist"],
+  allowedCertainty: ["Certain", "Pretty Sure", "Leaning", "Not Sure"],
+  allowedTolerance: ["Discerning", "Charitable", "Extremely Accepting", "Opposed", "Salvation issue"]
+})
+```
+
+All five arguments are required. The tool makes one model call and returns `{ draft, violations }`; it reports bad values rather than silently mapping them, and every requested `question_id` must appear exactly once. Missing and duplicate ids are violations. Review the draft and persist it through the normal export → precompute → seed path — the plugin never writes to D1.
+
+### Audit D1
+
+Set the two Cloudflare credentials before launching the harness. They are read at call time and never stored in plugin config:
+
+```
+export CLOUDFLARE_ACCOUNT_ID="<32-hex account id>"
+export CLOUDFLARE_D1_TOKEN="<read-only D1 token>"
+```
+
+The bundle patch targets the production database id already declared in `theocompass-api/wrangler.jsonc`. Then call:
+
+- `tc_dataset_summary()` — `app_meta.dataset_version` and row counts for the seven schema tables.
+- `tc_audit_denominations()` — active denominations, answer counts, and quick-mode gaps.
+- `tc_audit_selected_options()` — selected `answer_text` values with no matching option for the same question (at most 100 rows, with `truncated`).
+- `tc_stale_denominations()` — active denominations missing quick-mode compass coordinates.
+
+All four run fixed `SELECT`s and accept no SQL; they cannot modify the database.
+
+### Run the plugin tests
+
+```
+for p in plugins/theocompass-*; do (cd "$p" && npm test); done
+```
+
+---
+
 ## Folder Architecture
 
 - **`/docs`**: Contains developer onboarding and architecture documentation.
-- **`/data`**: Contains the raw, source-of-truth CSV files.
+- **`/data`**: Contains the raw, source-of-truth CSV and TSV exports.
 - **`/scripts`**: Contains the Node.js and Python ETL pipeline scripts.
 - **`/precomputed`**: Temporary cache folder generated by Step 2. **Git-ignored** — regenerate with `node scripts/build_precomputed.js`; never commit it.
 - **`/theocompass-api`**: The Cloudflare Worker codebase. This serves endpoints like `/api/calculate` and `/api/dev/profile` directly to the Next.js frontend by querying D1 and KV.
+- **`/plugins`**: Local DeepSeek Harness tool bundles for validating the master exports, drafting denominations, and auditing D1. Developer-only — not part of the website or Worker build.
 
 ---
 
