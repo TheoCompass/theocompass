@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "TheoCompass D1 架构审计",
+    "description": "四个只读的 Cloudflare D1 工具，用于审计 TheoCompass 架构：启用教派的答题覆盖、已选选项完整性、数据集版本与各表行数、以及快速模式的罗盘坐标覆盖。查询均为固定 SELECT，并统一包在 LIMIT 1001 行数保护中。",
+    "detail": "docs/DETAIL.md"
+  }
+}

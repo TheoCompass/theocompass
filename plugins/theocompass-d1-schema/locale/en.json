@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "TheoCompass D1 schema audit",
+    "description": "Four read-only Cloudflare D1 tools for the TheoCompass schema: active-denomination answer coverage, selected-option integrity, dataset version and row counts, and quick-mode compass coverage. Queries are fixed SELECTs guarded by a LIMIT 1001 wrapper.",
+    "detail": "docs/DETAIL.md"
+  }
+}

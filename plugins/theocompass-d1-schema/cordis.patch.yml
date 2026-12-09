@@ -1,0 +1,26 @@
+# theocompass-d1-schema bundle patch.
+#
+# Inserts one Host plugin row that registers four read-only audit tools:
+# tc_audit_denominations, tc_audit_selected_options, tc_dataset_summary and
+# tc_stale_denominations.
+#
+# The row ships the production D1 id from
+# theocompass-api/wrangler.jsonc (database_name: theocompass-db). Override it
+# from your own profile patch by targeting this row id — do NOT add a second
+# `insert`, which would load the plugin twice:
+#
+#   - id: theocompass-d1-schema
+#     config:
+#       databaseId: '<the target D1 database UUID>'
+#
+# Credentials are never part of config. Set both environment variables in the
+# environment that launches the harness:
+#
+#   CLOUDFLARE_ACCOUNT_ID  — 32-hex Cloudflare account id
+#   CLOUDFLARE_D1_TOKEN    — API token allowed to read the D1 database
+#
+- insert:
+    - id: theocompass-d1-schema
+      name: 'theocompass-d1-schema'
+      config:
+        databaseId: '256b4e36-633c-46fa-8ec7-9e79eba91823'
