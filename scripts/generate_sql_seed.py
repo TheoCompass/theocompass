@@ -14,6 +14,7 @@ SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 ROOT_DIR = os.path.join(SCRIPT_DIR, '..')
 DATA_DIR = os.path.join(ROOT_DIR, 'data')
 PRECOMP_DIR = os.path.join(ROOT_DIR, 'precomputed')
+MIGRATIONS_DIR = os.path.join(ROOT_DIR, 'theocompass-api', 'migrations')
 
 # Build the absolute paths for every required file
 FILES = {
@@ -118,6 +119,31 @@ def compute_dataset_version():
     return f"{datetime.utcnow().strftime('%Y.%m.%d')}-{h.hexdigest()[:8]}"
 
 
+def backfill_selected_options_sql():
+    """0010's selected-option backfill, extracted so there is exactly one copy.
+
+    Reads the block between the BEGIN/END BACKFILL_SELECTED_OPTIONS markers in
+    migrations/0010_selected_option_fk.sql and returns it for the seed to append
+    after the inserts. A missing marker is fatal: seeding rows with a NULL
+    answer_option_id and no way to notice is the failure 0010 exists to prevent.
+    """
+    path = os.path.join(MIGRATIONS_DIR, '0010_selected_option_fk.sql')
+    with open(path, 'r', encoding='utf-8') as fh:
+        text = fh.read()
+    match = re.search(
+        r'^-- BEGIN BACKFILL_SELECTED_OPTIONS\n(.*?)^-- END BACKFILL_SELECTED_OPTIONS$',
+        text,
+        re.S | re.M,
+    )
+    if not match:
+        raise SystemExit(
+            f"generate_sql_seed: no BEGIN/END BACKFILL_SELECTED_OPTIONS markers in {path}; "
+            "refusing to emit selected-option rows with no answer_option_id."
+        )
+    header = "-- BACKFILL: selected-option ids (extracted verbatim from migrations/0010)"
+    return header + "\n" + match.group(1).rstrip() + "\n"
+
+
 def main():
     print("🚀 Starting SQL Seed Generation...")
     sql_statements = []
@@ -135,7 +161,11 @@ def main():
     DROP TABLE IF EXISTS questions;
     DROP TABLE IF EXISTS answer_options;
     DROP TABLE IF EXISTS denomination_answers;
-    DROP TABLE IF EXISTS denomination_selected_options;
+    -- denomination_selected_options is deliberately NOT dropped: migration 0010
+    -- adds answer_option_id/answer_option_ids to it and D1 records 0010 as
+    -- applied, so dropping the table here silently destroyed those columns on
+    -- every seed while the migration never re-ran. Its rows are still replaced
+    -- below (DELETE + re-insert) and the ids are re-derived from 0010's backfill.
     DROP TABLE IF EXISTS denomination_compass_coordinates;
     DROP TABLE IF EXISTS hidden_dimensions;
     DROP TABLE IF EXISTS answer_scoring;
@@ -162,7 +192,9 @@ def main():
     
     CREATE TABLE denomination_answers (denomination_id TEXT, question_id TEXT, certainty REAL, tolerance REAL, PRIMARY KEY (denomination_id, question_id));
     
-    CREATE TABLE denomination_selected_options (denomination_id TEXT, question_id TEXT, answer_text TEXT);
+    CREATE TABLE IF NOT EXISTS denomination_selected_options (denomination_id TEXT, question_id TEXT, answer_text TEXT, answer_option_id TEXT, answer_option_ids TEXT);
+    CREATE INDEX IF NOT EXISTS idx_dso_option ON denomination_selected_options(answer_option_id);
+    DELETE FROM denomination_selected_options;
     
     CREATE TABLE denomination_compass_coordinates (denomination_id TEXT, mode TEXT, family TEXT, tolerance_score REAL, certainty_score REAL, theol_cons_lib_avg REAL, social_cons_lib_avg REAL, counter_pro_modern_avg REAL, super_nat_avg REAL, cult_sep_eng_avg REAL, cleric_egal_avg REAL, div_hum_agency_avg REAL, commun_indiv_avg REAL, liturg_spont_avg REAL, sacram_funct_avg REAL, literal_crit_avg REAL, intellect_exper_avg REAL, PRIMARY KEY (denomination_id, mode));
     
@@ -341,6 +373,10 @@ def main():
                 clean_split = clean_str(split_ans)
                 sql_split = f"INSERT OR REPLACE INTO denomination_selected_options (denomination_id, question_id, answer_text) VALUES ({d_id}, {sql_q_id}, {clean_split});"
                 sql_statements.append(sql_split)
+
+    # 4b. Re-derive answer_option_id / answer_option_ids after the rows are replaced.
+    # The block is 0010's own, extracted from the migration rather than copied here.
+    sql_statements.append(backfill_selected_options_sql())
 
     # 0.3: finalize per-denomination certainty coordinate (0-100 scale)
     certainty_lookup = {}

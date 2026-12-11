@@ -162,7 +162,7 @@ beforeAll(async () => {
       display_order_deep REAL
     )`),
     env.DB.prepare(
-      'CREATE TABLE answer_options (id TEXT PRIMARY KEY, question_id TEXT, answer_text TEXT, theological_label TEXT, description TEXT)'
+      'CREATE TABLE IF NOT EXISTS answer_options (id TEXT PRIMARY KEY, question_id TEXT, answer_text TEXT, theological_label TEXT, description TEXT)'
     ),
     env.DB.prepare(
       `CREATE TABLE hidden_dimensions (question_id TEXT PRIMARY KEY, ${DIMENSION_COLUMNS.join(
