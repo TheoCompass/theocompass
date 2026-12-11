@@ -1,0 +1,278 @@
+# Foundations audit — 2026-12-12
+
+Read-only audit of unenforced rules in this repository, run on 2026-12-12.
+Measured against the working tree, which was substantially dirty at the time, not against a clean checkout of `main`.
+"Enforced" means a local command would go red if someone ran it; the repository has no CI and no git hook.
+The 40-claim checklist, the enforcement baseline and the gap-hunt plan were produced at the plan gate and are not reproduced here; each finding names the claim it tests.
+Next action: F1 — `scripts/generate_sql_seed.py` drops the table `0010` alters, so `0009` and `0010` stay uncommitted until that is fixed.
+
+## Baseline measured at audit time
+
+| Check | Command | Result |
+|---|---|---|
+| API suite | `cd theocompass-api && npm test` | exit 0 — **20 files / 233 tests passed** |
+| 3 plugin suites | `npm test` in each | exit 0 — d1-schema **15/15**, draft **15/15**, validator **26/26** |
+| Design ratchet | `cd frontend && npm run check:tokens` | exit 0 — `design tokens: 0 pinned occurrences, no regressions` |
+| Changelog gate | `cd frontend && npm run changelog:check` | **exit 1** — `changelog: snapshot is stale; run node scripts/build_changelog.mjs` |
+
+Suite status is recorded as a baseline only. It is not evidence that any claim is enforced.
+
+## Ranked findings
+
+**3 high / 7 medium / 5 low — 15 findings**
+
+| # | Sev | Blast | Area |
+|---|---|---|---|
+| F1 | high | silent | data / migrations |
+| F2 | high | silent | security gate |
+| F3 | high | silent | data ingestion |
+| F4 | med | silent→loud | migrations |
+| F5 | med | silent | auth |
+| F6 | med | silent | scoring |
+| F7 | med | silent | rules ownership |
+| F8 | med | loud-if-run | changelog |
+| F9 | med | silent | governance |
+| F10 | med | silent | roadmap |
+| F11 | low | loud | design tokens |
+| F12 | low | silent | dev surface |
+| F13 | low | silent | exporters |
+| F14 | low | loud | local sync |
+| F15 | low | silent | commit hygiene |
+
+## Findings
+
+### F1 — high — a re-seed silently deletes migration 0010's schema (Candidate 1: confirmed)
+
+- **What** — The seed generator drops `denomination_selected_options` and recreates it without the two id columns migration 0010 adds, while D1 records 0010 as already applied.
+- **Where** — `scripts/generate_sql_seed.py:138` and `:165`; `theocompass-api/reset.sql:1`; contradicted by `theocompass-api/migrations/0010_selected_option_fk.sql:14`.
+- **Claim** — 0010:14-15: *"denomination_selected_options is preserved across a re-seed (see reset.sql), so this backfill runs once against live data."*
+- **Gap** — No check compares the seeder's `CREATE TABLE` shape with the migrations' `ALTER TABLE` list. `data:sync-local|remote` runs migrate (0010 already recorded → skipped) → reset (drops the table) → seed (recreates it bare).
+- **Evidence** —
+  ```
+  $ grep -nE 'DROP TABLE|CREATE TABLE denomination_selected_options' scripts/generate_sql_seed.py
+  138:    DROP TABLE IF EXISTS denomination_selected_options;
+  165:    CREATE TABLE denomination_selected_options (denomination_id TEXT, question_id TEXT, answer_text TEXT);
+  $ sed -n '1p' theocompass-api/reset.sql
+  DROP TABLE IF EXISTS denomination_selected_options;
+  $ stat -f '%Sm %N' theocompass-api/seed.sql theocompass-api/migrations/0010_selected_option_fk.sql
+  Dec 10 14:24  theocompass-api/seed.sql
+  Dec 10 14:14  theocompass-api/migrations/0010_selected_option_fk.sql
+  ```
+  The generated `seed.sql` post-dates 0010 and still omits `answer_option_id`/`answer_option_ids`. Third corroboration: `theocompass-api/test/setup.ts:17` filters `!migration.name.startsWith('0010_')` with the comment *"Applying it to an empty database would either fail on the missing tables or pre-create them with the wrong shape"* — the harness works around exactly this divergence.
+- **Blast radius** — **Silent.** The FK, the `idx_dso_option` index and the backfill vanish; `shared/rules/answers.js` falls back to exact-text matching, `src/selected-options.ts` probes with `PRAGMA table_info` and quietly uses the legacy 3-column insert, and admin responses emit `answer_option_ids: null`. No error, no red test. Every multi-select join that 0010 normalised degrades back to string matching.
+- **Enforce by** — One test: apply `migrations/*` to a blank D1, run the seeder's `schema_sql` block on top, assert `PRAGMA table_info(denomination_selected_options)` contains both id columns — or make the seeder emit the ALTERs. Cheapest gate today: a grep assertion that `generate_sql_seed.py`'s `CREATE TABLE denomination_selected_options` matches 0010's column list.
+
+### F2 — high — the admin gate's default password is `mod`, the code printed in the README
+
+- **What** — `ADMIN_CODE` falls back to the literal `"mod"` when unset; that same gate now protects 16 admin/moderator call sites, not just the roadmap.
+- **Where** — `theocompass-api/src/roadmap.ts:69`; comment `src/index.ts:57-59`; 16 sites across `index.ts` (11), `feedback.ts` (2), `issue-reports.ts` (2), `roadmap.ts` (1).
+- **Claim** — `index.ts:57-59`: *"when unset the worker falls back to 'mod' so a fresh clone can edit locally. It only guards the roadmap, never anything sensitive."*
+- **Gap** — Nothing checks that production sets the secret, and the comment's scope claim is false: the same fallback guards `/api/admin/denominations*`, `/api/admin/questions*`, the feedback moderation PATCH and the issue-report queue. Every test asserts `const ADMIN_CODE = 'mod'` (5 specs), so the suite passes *because* the default is the dev code.
+- **Evidence** —
+  ```
+  $ sed -n '67,70p' theocompass-api/src/roadmap.ts
+  function expectedAdminCode(env: { ADMIN_CODE?: string }): string {
+    const configured = env.ADMIN_CODE?.trim();
+    return configured ? configured : "mod";
+  $ grep -rn "ADMIN_CODE = " theocompass-api/test/*.ts | head -2
+  admin-denominations.spec.ts:7:const ADMIN_CODE = 'mod';
+  admin-questions.spec.ts:7:const ADMIN_CODE = 'mod';
+  ```
+  README.md:298 publishes `mod` as the in-app dev unlock code.
+- **Blast radius** — **Silent, security boundary.** If `wrangler secret put ADMIN_CODE` was never run, anyone who has read the README can rewrite denominations, questions, scoring and moderation state.
+- **Enforce by** — Refuse the admin surface when `ADMIN_CODE` is unset outside tests (loud 503), plus one test asserting a worker with no `ADMIN_CODE` binding rejects rather than accepts `mod`. Add a startup assertion that production has the secret.
+
+### F3 — high — the master CSV → seed path bypasses every rule, and an invalid axis silently becomes N/A
+
+- **What** — `generate_sql_seed.py` calls no validator: any non-numeric axis cell is coerced to `NULL`, and out-of-range numbers pass through unchanged.
+- **Where** — `scripts/generate_sql_seed.py:41-47` (`clean_num`), `:0` validator usage.
+- **Claim** — README.md:18-19 (*"Run the validator plugin … it catches the export defects that would otherwise surface as a bad seed"*); INVARIANTS.md:6 (N/A is a semantic marker, **never** a catch-all).
+- **Gap** — The rule module is *not* consulted on the inbound path. The outbound exporters do consult it (`export_scoring_csv.py:241-269` spawns `node` and imports `shared/rules`, refusing to write on failure); the inbound seeder does not. So rules are enforced D1→CSV and violated CSV→D1.
+- **Evidence** —
+  ```
+  $ grep -c validate scripts/generate_sql_seed.py
+  0
+  $ sed -n '41,47p' scripts/generate_sql_seed.py
+  def clean_num(val):
+      if pd.isna(val) or val == 'N/A' or str(val).strip() == '':
+          return 'NULL'
+      try:
+          return str(float(val))
+      except ValueError:
+          return 'NULL'
+  ```
+- **Blast radius** — **Silent.** A typo (`1O0`) and a deliberate `N/A` both become `NULL`, i.e. the same legal value the schema uses for "axis not applicable"; `150` is stored as `150.0` and never range-checked. The seed then replaces live reference data.
+- **Enforce by** — Have the seeder shell out to the same `shared/rules` check the exporters use (or call the validator plugin) and `SystemExit` on any finding; add one fixture test with a typo'd and an out-of-range cell asserting a non-zero exit.
+
+### F4 — medium — the migration directory is not the schema, and two migrations are untracked
+
+- **What** — 10 migration files on disk, 8 tracked; the 10 reference tables the app cannot run without are created by the seed generator, not by any migration.
+- **Where** — `theocompass-api/migrations/` (0009, 0010 untracked); `scripts/generate_sql_seed.py:146-214`.
+- **Claim** — INVARIANTS.md:8 (*"Migrations live in `theocompass-api/migrations/`"*); README.md:118 (*"New tables need migrations first"*); `migrations/0009:7-8` (*"reset.sql never drops it … See the header of reset.sql"* — `reset.sql` has no header, 8 bare DROP lines).
+- **Gap** — No check that the directory is clean, that every table has a migration, or that `reset.sql`'s drop list matches. `0009` cites documentation that does not exist.
+- **Evidence** —
+  ```
+  $ ls theocompass-api/migrations | wc -l   → 10
+  $ git ls-files theocompass-api/migrations | wc -l   → 8
+  $ git status --short | grep migrations
+  ?? theocompass-api/migrations/0009_source_refs.sql
+  ?? theocompass-api/migrations/0010_selected_option_fk.sql
+  ```
+- **Blast radius** — **Silent.** A clone gets a schema without `source_refs` (the provenance feature) and without 0010; the on-disk suite reads the working tree, so it cannot see the difference.
+- **Enforce by** — A tracked-file assertion in a check script (`git ls-files --error-unmatch migrations/*`) plus a "every `CREATE TABLE` in `generate_sql_seed.py` has a migration" grep test.
+
+### F5 — medium — admin auth is 16 copy-pasted guards with no route-level assertion
+
+- **What** — Authorisation is a per-handler call, not a table; a new admin route that forgets `hasValidAdminCode` is silently public.
+- **Where** — `theocompass-api/src/{index,feedback,issue-reports,roadmap}.ts`, 16 call sites; regex dispatch at `index.ts:532-780`.
+- **Claim** — `issue-reports.ts:370` and `feedback.ts:512` (*"Same lock as the roadmap editor"*); per-route tests asserting 401.
+- **Gap** — Nothing enumerates mutating routes and asserts each one rejects a request without the code. The tests prove the guarded routes are guarded; nothing proves unguarded routes don't exist.
+- **Evidence** — `$ grep -c hasValidAdminCode theocompass-api/src/index.ts` → `11`; routes are matched by ad-hoc regexes (`/^\/api\/admin\/denominations\/matrix$/` …), each repeating the same 4-line reject block.
+- **Blast radius** — **Silent.** A future admin endpoint added without the block is writable by anyone; the suite stays green.
+- **Enforce by** — A table-driven test that iterates every mutating `pathname`+method pair and asserts a 403/401 without `X-Admin-Code` — the guard then exists once, as data.
+
+### F6 — medium — "two places that must stay in agreement" has no test that compares them
+
+- **What** — Tolerance and Certainty are computed in `build_precomputed.js` and again in the worker; the docs demand agreement, the suite tests one side.
+- **Where** — `scripts/build_precomputed.js:383` (`computeToleranceScore`), `:416` (`computeCertaintyScore`, rounds to 3dp), `theocompass-api/src/axis-scores.ts:42` (`computeCertaintyAxis`, rounds to 1dp), `theocompass-api/src/index.ts:1216-1242` (tolerance, inline).
+- **Claim** — METHODOLOGY_GUIDE.md:87-89: *"Both axes are computed in two places that must stay in agreement."*
+- **Gap** — No test loads `build_precomputed.js`. `certainty-axis.spec.ts` imports only `../src/axis-scores`.
+- **Evidence** — `$ git ls-files | xargs grep -ln build_precomputed` → README, docs, `changelog.generated.ts`, `generate_sql_seed.py`, `index.ts` — **no test file**. The two implementations already differ in rounding (`.toFixed(3)` vs `.toFixed(1)`).
+- **Blast radius** — **Silent.** Denominations and users diverge on the same axis; matches shift by fractions that no one can attribute.
+- **Enforce by** — A cross-check test comparing `computeCertaintyScore`'s output with `computeCertaintyAxis`'s on shared fixtures (and the same for tolerance), or a single shared module both import.
+
+### F7 — medium — `shared/rules` is "the only rule implementation" — and three copies of the label/axis sets agree only by luck
+
+- **What** — The certainty labels, tolerance labels and 12 axis keys exist in `shared/rules/labels.js`, again in the validator's `schema.js`, and a display-ordered third time in the frontend's `_constants.ts`.
+- **Where** — `shared/rules/labels.js:17-53`; `plugins/theocompass-validator/lib/schema.js:20-46`; `frontend/app/christian-denominations/_constants.ts:313,476`.
+- **Claim** — INVARIANTS.md:7 (*"`shared/rules` is the only rule implementation; consumers do not copy rules"*); `labels.js:7-9` promises the rule logic reads the sets from there.
+- **Gap** — No equality check. `labels.js:7-9` is a promise in a comment; `schema.js` keeps its own exported copies "for the plugin's public shape".
+- **Evidence** —
+  ```
+  $ node --input-type=module -e '… compare …'
+  certainty equal: true
+  tolerance equal: true
+  axis keys equal: true
+  ```
+  Equal **today**, in an untracked comparison I wrote; no repository check does this, and the frontend's order (`["Not Sure","Leaning","Pretty Sure","Certain"]`) deliberately differs.
+- **Blast radius** — **Silent.** Adding or renaming a label in one file makes the admin form accept a value the quiz never sends (or vice versa) with a 422 at the edge.
+- **Enforce by** — One test importing both modules and asserting set equality (order-insensitive), plus a grep assertion that `_constants.ts`'s label arrays are re-exports.
+
+### F8 — medium — the changelog gate is red today and nothing runs it
+
+- **What** — The committed changelog snapshot is stale; `changelog:check` exists but is invoked by no script, hook or build.
+- **Where** — `scripts/build_changelog.mjs:20-28` (*"`--check` turns the staleness into a red build once someone wires it up"*); `frontend/package.json:11`.
+- **Claim** — README.md:236-239 (*"After a push, `cd frontend && npm run changelog` in the same commit"*).
+- **Gap** — The Pages build command regenerates the deployed page, so staleness is invisible in production and never checked in the commit.
+- **Evidence** — `$ cd frontend && npm run changelog:check` → `changelog: 180 entries (170 product, 10 housekeeping, 0 linked to a task)` / `changelog: snapshot is stale…` → **exit 1**. `$ git ls-files | xargs grep -n 'changelog:check'` → only README + DEVELOPER_GUIDE prose.
+- **Blast radius** — **Loud if run, silent otherwise.** The audit tool found it red on the first try; the deploy path hides it.
+- **Enforce by** — Add `npm run changelog:check` to the Pages build command (or a pre-push hook); today it would fail, which is the point.
+
+### F9 — medium — `INVARIANTS.md` §4 is an unfilled placeholder, and `AGENTS.md` makes the file authoritative
+
+- **What** — The fourth invariant is still `"<fill in — e.g. "PR to main, no direct pushes">"`, while README:222-224 states real branch rules.
+- **Where** — `INVARIANTS.md:9-10`.
+- **Claim** — root `AGENTS.md` (*"Read it before planning any change, and treat a conflict … as a stop condition"*).
+- **Gap** — The file is load-bearing by policy and one of its four entries is a template prompt. Nothing validates that the invariants file is complete.
+- **Evidence** — `$ sed -n '9,10p' INVARIANTS.md` → `- Branch and PR convention for this repository: `<fill in — e.g. "PR to main,` / `  no direct pushes">`.` vs `git branch -a` / `main` + short-lived `feat/*` in README.
+- **Blast radius** — **Silent.** An agent follows a rule that does not exist, or invents one.
+- **Enforce by** — A grep assertion that `INVARIANTS.md` contains no `<fill in` / `TODO`, added to whichever script becomes the repo's check entry point.
+
+### F10 — medium — the roadmap generator's two invariants are unenforced by any test
+
+- **What** — "The upsert never writes `status`" and "`updated_at` moves only when content changed" are implemented correctly, but no test covers them and the Python has no harness.
+- **Where** — `scripts/generate_roadmap_seed.py:112-128`.
+- **Claim** — README.md:110-114.
+- **Gap** — Zero test coverage for any of the four Python generators; the property lives in the shape of a SQL string nobody asserts.
+- **Evidence** — `$ git ls-files | grep -E 'test.*\.py|\.py.*test'` → none; `generate_roadmap_seed.py:118` `update = [f"{column} = excluded.{column}" for column in content_columns]` with `status` appended only under `--reset-status`.
+- **Blast radius** — **Silent.** A refactor that adds `status` to `content_columns` re-dates and resets every moderator edit on the next sync.
+- **Enforce by** — A fixture test: run the generator over `data/roadmap.json` and assert the emitted SQL contains no `status = excluded.status`, plus a second run asserting no `updated_at` change.
+
+### F11 — low — the design ratchet is wired to nothing (but fails loudly when it can)
+
+- **What** — `check:tokens` exists, passes, and is invoked by no CI, hook, or build step.
+- **Where** — `frontend/package.json:12`; `scripts/check_design_tokens.mjs`.
+- **Claim** — `docs/DESIGN_SYSTEM.md` cites `check:tokens` as what keeps the system honest (8 references).
+- **Gap** — No invoker. The baseline is `{}` (empty), so the ratchet is at its floor: every class today is legal.
+- **Evidence** — `$ npm run check:tokens` → `design tokens: 0 pinned occurrences, no regressions` (exit 0); the missing-baseline branch is **loud** (`catch { console.error("no baseline…"); process.exit(1) }`, lines 349-353), so the "empty baseline silently passes" seed does *not* apply here. `$ git ls-files | xargs grep -n 'check:tokens'` → docs and README only.
+- **Blast radius** — **Loud when run.** Drift accumulates exactly as it did before the ratchet existed.
+- **Enforce by** — Call it from the same place the changelog check should be called; one line in the Pages build.
+
+### F12 — low — `/api/dev/profile` is a public, unauthenticated production route
+
+- **What** — A dev-only endpoint that returns a denomination's per-question answer profile is live in production with no env gate and no auth.
+- **Where** — `theocompass-api/src/index.ts:297`; called from `frontend/lib/api.ts:109` and `_QuizController.tsx:1012`.
+- **Claim** — README.md:294-306: dev tools are "hidden in the UI" and "intended for testing purposes only".
+- **Gap** — The hiding is client-side only; the route has no `ENVIRONMENT`/auth check.
+- **Evidence** — `if (url.pathname === '/api/dev/profile' && request.method === 'GET')` — no `hasValidAdminCode`, no env branch.
+- **Blast radius** — **Silent, low value.** It serves reference data already reachable via `/api/alignment`; the real cost is a permanent dev surface in the production bundle.
+- **Enforce by** — Gate it on a dev binding (a test asserting 404 without it).
+
+### F13 — low — the exporters' "byte-identical for an unchanged export" claim is untested
+
+- **What** — The strongest guarantee in the export bridge is asserted in prose and nowhere else.
+- **Where** — `scripts/export_scoring_csv.py` (`csv_text`, `sheet_text`), `export_denominations_csv.py`, `export_questions_csv.py`.
+- **Claim** — README.md:44-51: *"leaves an unchanged export byte-identical to the committed file."*
+- **Gap** — No test. The scripts also *parse other modules' source* with regex (`AXIS_KEYS` out of `labels.js:68`, `QUIZ_CATEGORY_LABELS` out of `_constants.ts:92`) — a rename fails loudly, which is good, but the byte-identity property has no check at all.
+- **Evidence** — `raise ExportError('AXIS_KEYS not found in shared/rules/labels.js')` (line 68) proves the coupling; no test file references any exporter.
+- **Blast radius** — **Silent.** A formatting change (float repr, spacing preservation) rewrites 230 rows of a source-of-truth export and looks like a data edit.
+- **Enforce by** — `npm run data:export-all -- --local --dry-run` in CI plus `git diff --exit-code data/`: an unchanged D1 must produce an empty diff.
+
+### F14 — low — `data:sync-local` on a fresh clone wipes first and fails second
+
+- **What** — The sync runs migrate → reset (drops) → seed, and the seed files are gitignored and absent on a clone.
+- **Where** — `theocompass-api/package.json:26`; `.gitignore:31-33`.
+- **Claim** — README.md:118: `data:sync-local` runs migrations, reference seed and roadmap seed "in one go".
+- **Gap** — No precondition check that `seed.sql` / `roadmap_seed.sql` exist before the destructive `reset`.
+- **Evidence** — `"data:sync-local": "npm run db:migrate-local && npm run db:reset-local && npm run db:seed-local && …"`; `git ls-files theocompass-api/*.sql` → only `reset.sql` and `feedback_seed.sql`.
+- **Blast radius** — **Loud, local only.** The local D1 is emptied, then `wrangler … --file=./seed.sql` errors on a missing file.
+- **Enforce by** — A `[ -f seed.sql ] || exit 1` guard before the reset step.
+
+### F15 — low — published commit messages: the scrubbing is implemented, never tested
+
+- **What** — "no author emails on the page" and "chore/ci/build collapse into Housekeeping" are done in code with no test.
+- **Where** — `scripts/lib/changelog-commits.mjs:43,62,204`.
+- **Claim** — README.md:230-234.
+- **Gap** — `DROPPED_TRAILER` and `HOUSEKEEPING_TYPES` are exactly the kind of constant that a later edit inverts; nothing would notice.
+- **Evidence** — `const DROPPED_TRAILER = /^(Co-authored-by|Signed-off-by):/i;` and the comment at :204 *"Author emails are never carried over"* — no test file references `changelog-commits.mjs`.
+- **Blast radius** — **Silent**, public page.
+- **Enforce by** — One fixture entry with a `Co-authored-by:` trailer asserting it is absent from the output.
+
+## Candidates already visible at the plan gate
+
+Reproduced verbatim from the plan-gate reply, written before the audit ran. The audit confirmed the first; the other four remain observations about the same governance surface.
+
+1. **A re-seed deletes what migration 0010 claims is preserved.** `migrations/0010:14` says `denomination_selected_options` survives a re-seed; `scripts/generate_sql_seed.py:138` emits `DROP TABLE IF EXISTS denomination_selected_options` and recreates it without `answer_option_id`/`answer_option_ids`. D1 records 0010 as applied, so it never re-runs. Silent schema regression on every `data:sync-*`.
+2. **`reset.sql` has no header, but `migrations/0009:8` cites "the header of reset.sql"** for the invariant that user tables are never dropped — and `reset.sql:1` drops a table 0010 says is preserved.
+3. **Two of ten migrations are untracked** (`0009_source_refs.sql`, `0010_selected_option_fk.sql`), along with ~35 other working-tree files, while the test suite reads the on-disk migrations. The committed repo is not the tested repo.
+4. **`INVARIANTS.md` §4 is a literal placeholder** (`<fill in — e.g. "PR to main, no direct pushes">`) while README:222-224 states real branch rules. The four invariants are the whole enforcement doctrine, and one of them does not exist.
+5. **No CI and no hooks**: `check:tokens` (empty baseline `{}`) and `changelog:check` are wired to nothing, so a missing/ignored baseline and a stale changelog both pass.
+
+## What I did not look at
+
+- **`legacy/app.js`** — dead single-file ancestor; no import path from any build. Only checked for inbound imports (none).
+- **`.serena/`, `.vscode/`, `.venv/`, `.DS_Store`** — tooling state, not repo rules.
+- **`data/*.csv|tsv` cell contents** — I audited the parsers and validators that constrain them, not 230×107 cells.
+- **`data/TheoCompass Roadmap.xlsx`, `data/reddit_digest.json`, `precomputed/*`** — binary/provenance/untracked artifacts.
+- **CSS and Tailwind beyond the token rules** — pixel work is a design review, not an enforcement audit.
+- **Cloudflare account state** — Pages build settings, the D1 remote database, KV contents, whether `ADMIN_CODE` is actually set in production. Not inspectable read-only; F2 is therefore `UNVERIFIED` at the deployment layer.
+- **`wrangler types` freshness** (`worker-configuration.d.ts` vs `wrangler.jsonc`) — regenerating is a write; R22 is `UNVERIFIED`.
+- **The three DSH plugins' runtime behaviour** — only their unit tests and the source-level claims.
+- **`scripts/reddit_digest.mjs` selection rules and `docs/DEVELOPER_GUIDE.md` §15**, **`scripts/extract_strings.py`**, **`scripts/tSNE_taxonomy_script.py`** — prose-only manual steps with no check I could falsify statically.
+- **Frontend UI behaviour** — no browser; the admin editors, quiz, `/changelog` and `/roadmap` rendering are unaudited. Their APIs are covered.
+- **`frontend/app/sitemap.ts`** — orphan-route claims would need a crawl.
+
+**Consider** — One property test over the export round-trip (D1 → CSV → diff must be empty) would protect the "byte-identical" invariant that F13 says is unenforced today.
+
+**Risk** — The working tree is dirty (48 modified/untracked paths, including the two newest migrations and 12 new test files), so "enforced" is measured against **on-disk code**, not against what a clone of `main` would contain. Nothing was reconciled or written; no remote state was inspected.
+
+## Completion report
+
+```text
+Status: PASS
+Result: 15 findings — 3 high / 7 medium / 5 low; Candidate 1 confirmed (F1); 40-claim checklist audited against on-disk code
+Changed: none
+Checks: cd theocompass-api && npm test -> exit 0, 20 files / 233 tests; plugins npm test x3 -> exit 0, 15/15/26; frontend npm run check:tokens -> exit 0, 0 pinned; frontend npm run changelog:check -> exit 1, snapshot stale; node label/axis equality probe -> all true (untracked probe, no repo check)
+Skipped: git-level/remote verification (ADMIN_CODE in production, Pages settings, wrangler types), browser UI, Python generators never executed (mutating), legacy/app.js
+Risk: measured against a dirty working tree (48 paths), not against a clean checkout; 10 migrations on disk vs 8 tracked means the committed repo differs from what was tested
+```
