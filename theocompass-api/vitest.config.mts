@@ -20,7 +20,12 @@ export default defineWorkersConfig({
 				miniflare: {
 					kvNamespaces: ['THEOCOMPASS_CACHE'],
 					d1Databases: ['DB'],
-					bindings: { TEST_MIGRATIONS: migrations },
+					bindings: {
+						TEST_MIGRATIONS: migrations,
+						// Declared here so every spec starts with a code the worker accepts;
+						// test/admin-gate.spec.ts removes it to prove the fail-closed path.
+						ADMIN_CODE: 'mod',
+					},
 				},
 			},
 		},

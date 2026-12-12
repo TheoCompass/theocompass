@@ -81,6 +81,7 @@ Suite status is recorded as a baseline only. It is not evidence that any claim i
   README.md:298 publishes `mod` as the in-app dev unlock code.
 - **Blast radius** — **Silent, security boundary.** If `wrangler secret put ADMIN_CODE` was never run, anyone who has read the README can rewrite denominations, questions, scoring and moderation state.
 - **Enforce by** — Refuse the admin surface when `ADMIN_CODE` is unset outside tests (loud 503), plus one test asserting a worker with no `ADMIN_CODE` binding rejects rather than accepts `mod`. Add a startup assertion that production has the secret.
+- **Status** — **Fixed.** An unset `ADMIN_CODE` on a non-local host now answers `503` with `code: "admin_code_unset"`; the documented `mod` survives only for requests on localhost / 127.0.0.1 / [::1], so `wrangler dev` and the two dev hints stay true. One gate (`adminGate`, plus `adminGateFromBody` for unlock) replaces the 16 copy-pasted guards, `vitest.config.mts` declares the test code instead of inheriting a production default, and `test/admin-gate.spec.ts` proves the unset/wrong/right cases on both paths.
 
 ### F3 — high — the master CSV → seed path bypasses every rule, and an invalid axis silently becomes N/A
 

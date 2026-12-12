@@ -1,6 +1,6 @@
 import { EmailMessage } from "cloudflare:email";
 
-import { hasValidAdminCode } from "./roadmap";
+import { adminGate } from "./roadmap";
 
 /**
  * In-quiz "report an issue" flags, and the triage queue behind them.
@@ -376,9 +376,8 @@ export async function handleGetIssueReports(
   env: IssueReportEnv,
   headers: HeadersInit
 ): Promise<Response> {
-  if (!hasValidAdminCode(request, env)) {
-    return jsonError("Invalid access code.", 401, headers);
-  }
+  const denied = adminGate(request, env, headers);
+  if (denied) return denied;
 
   const params = new URL(request.url).searchParams;
   const statusParam = params.get("status");
@@ -424,9 +423,8 @@ export async function handlePatchIssueReport(
   headers: HeadersInit,
   id: number
 ): Promise<Response> {
-  if (!hasValidAdminCode(request, env)) {
-    return jsonError("Invalid access code.", 401, headers);
-  }
+  const denied = adminGate(request, env, headers);
+  if (denied) return denied;
 
   let body: { status?: unknown };
   try {

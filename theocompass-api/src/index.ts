@@ -1,6 +1,6 @@
 // Add KV to your Env interface
 import { computeCertaintyAxis } from "./axis-scores";
-import { handleGetRoadmap, handlePatchRoadmapTask, handleUnlockRoadmap, hasValidAdminCode } from "./roadmap";
+import { adminGate, handleGetRoadmap, handlePatchRoadmapTask, handleUnlockRoadmap } from "./roadmap";
 import {
   handleGetAdminDenomination,
   handleGetAdminDenominations,
@@ -533,12 +533,8 @@ export default {
         url.pathname,
       );
       if (adminDenominationMatrixMatch) {
-        if (!hasValidAdminCode(request, env)) {
-          return new Response(JSON.stringify({ ok: false, error: "Invalid admin code." }), {
-            status: 401,
-            headers: corsHeaders,
-          });
-        }
+        const denied = adminGate(request, env, corsHeaders);
+        if (denied) return denied;
         if (request.method === "GET") {
           return await handleGetDenominationMatrix(env, corsHeaders, url);
         }
@@ -556,12 +552,8 @@ export default {
       const adminDenominationImportMatch =
         /^\/api\/admin\/denominations\/([A-Za-z0-9_-]{1,64})\/import$/.exec(url.pathname);
       if (adminDenominationImportMatch) {
-        if (!hasValidAdminCode(request, env)) {
-          return new Response(JSON.stringify({ ok: false, error: "Invalid admin code." }), {
-            status: 401,
-            headers: corsHeaders,
-          });
-        }
+        const denied = adminGate(request, env, corsHeaders);
+        if (denied) return denied;
         if (request.method !== "POST") {
           return new Response(JSON.stringify({ ok: false, error: "Method not allowed." }), {
             status: 405,
@@ -580,12 +572,8 @@ export default {
         url.pathname,
       );
       if (adminDenominationMatch) {
-        if (!hasValidAdminCode(request, env)) {
-          return new Response(JSON.stringify({ ok: false, error: "Invalid admin code." }), {
-            status: 401,
-            headers: corsHeaders,
-          });
-        }
+        const denied = adminGate(request, env, corsHeaders);
+        if (denied) return denied;
         const denominationId = adminDenominationMatch[1];
         if (denominationId === undefined) {
           if (request.method === "GET") {
@@ -619,12 +607,8 @@ export default {
           url.pathname,
         );
       if (adminOptionScoringMatch) {
-        if (!hasValidAdminCode(request, env)) {
-          return new Response(JSON.stringify({ ok: false, error: "Invalid admin code." }), {
-            status: 401,
-            headers: corsHeaders,
-          });
-        }
+        const denied = adminGate(request, env, corsHeaders);
+        if (denied) return denied;
         if (request.method !== "PATCH") {
           return new Response(JSON.stringify({ ok: false, error: "Method not allowed." }), {
             status: 405,
@@ -643,12 +627,8 @@ export default {
       const adminQuestionMatrixMatch =
         /^\/api\/admin\/questions\/([A-Za-z0-9_-]{1,64})\/scoring$/.exec(url.pathname);
       if (adminQuestionMatrixMatch) {
-        if (!hasValidAdminCode(request, env)) {
-          return new Response(JSON.stringify({ ok: false, error: "Invalid admin code." }), {
-            status: 401,
-            headers: corsHeaders,
-          });
-        }
+        const denied = adminGate(request, env, corsHeaders);
+        if (denied) return denied;
         if (request.method !== "PATCH") {
           return new Response(JSON.stringify({ ok: false, error: "Method not allowed." }), {
             status: 405,
@@ -666,12 +646,8 @@ export default {
       const adminHiddenMatch =
         /^\/api\/admin\/questions\/([A-Za-z0-9_-]{1,64})\/hidden$/.exec(url.pathname);
       if (adminHiddenMatch) {
-        if (!hasValidAdminCode(request, env)) {
-          return new Response(JSON.stringify({ ok: false, error: "Invalid admin code." }), {
-            status: 401,
-            headers: corsHeaders,
-          });
-        }
+        const denied = adminGate(request, env, corsHeaders);
+        if (denied) return denied;
         if (request.method !== "PATCH") {
           return new Response(JSON.stringify({ ok: false, error: "Method not allowed." }), {
             status: 405,
@@ -684,12 +660,8 @@ export default {
       const adminQuestionImportMatch =
         /^\/api\/admin\/questions\/([A-Za-z0-9_-]{1,64})\/import$/.exec(url.pathname);
       if (adminQuestionImportMatch) {
-        if (!hasValidAdminCode(request, env)) {
-          return new Response(JSON.stringify({ ok: false, error: "Invalid admin code." }), {
-            status: 401,
-            headers: corsHeaders,
-          });
-        }
+        const denied = adminGate(request, env, corsHeaders);
+        if (denied) return denied;
         if (request.method !== "POST") {
           return new Response(JSON.stringify({ ok: false, error: "Method not allowed." }), {
             status: 405,
@@ -708,12 +680,8 @@ export default {
         url.pathname,
       );
       if (adminQuestionMatch) {
-        if (!hasValidAdminCode(request, env)) {
-          return new Response(JSON.stringify({ ok: false, error: "Invalid admin code." }), {
-            status: 401,
-            headers: corsHeaders,
-          });
-        }
+        const denied = adminGate(request, env, corsHeaders);
+        if (denied) return denied;
         const questionId = adminQuestionMatch[1];
         if (questionId === undefined) {
           if (request.method === "GET") {
@@ -749,12 +717,8 @@ export default {
         url.pathname,
       );
       if (adminSourceRefItemMatch) {
-        if (!hasValidAdminCode(request, env)) {
-          return new Response(JSON.stringify({ ok: false, error: "Invalid admin code." }), {
-            status: 401,
-            headers: corsHeaders,
-          });
-        }
+        const denied = adminGate(request, env, corsHeaders);
+        if (denied) return denied;
         if (request.method === "PATCH") {
           return await handleUpdateSourceRef(
             request,
@@ -774,12 +738,8 @@ export default {
 
       const adminSourceRefMatch = /^\/api\/admin\/source-refs$/.exec(url.pathname);
       if (adminSourceRefMatch) {
-        if (!hasValidAdminCode(request, env)) {
-          return new Response(JSON.stringify({ ok: false, error: "Invalid admin code." }), {
-            status: 401,
-            headers: corsHeaders,
-          });
-        }
+        const denied = adminGate(request, env, corsHeaders);
+        if (denied) return denied;
         if (request.method === "GET") {
           return await handleListSourceRefs(env, corsHeaders, url);
         }

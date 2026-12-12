@@ -7,9 +7,10 @@
  *
  * Content comes from the spreadsheet and is loaded by roadmap_seed.sql; the only
  * writable column is `roadmap_tasks.status`. The moderator code is read from the
- * ADMIN_CODE secret and falls back to "mod" so a fresh clone works without
- * setup -- it is a speed bump, not authentication, and must not protect
- * anything sensitive.
+ * ADMIN_CODE secret. When the secret is unset only requests on a local host may
+ * use the documented "mod" fallback; a deployment that never set the secret
+ * answers 503 instead of guessing. It is a speed bump, not authentication, and
+ * must not protect anything sensitive.
  */
 
 export const ROADMAP_STATUSES = [
@@ -64,9 +65,84 @@ function codesMatch(provided: string, expected: string): boolean {
   return diff === 0;
 }
 
-function expectedAdminCode(env: { ADMIN_CODE?: string }): string {
+/**
+ * The code printed in the README. It is honoured only for requests that
+ * arrived on a local host (`wrangler dev`), never for a deployment that forgot
+ * to set the secret -- otherwise "no ADMIN_CODE" quietly meant "the code
+ * anyone can read in the README", which is not a gate at all.
+ */
+const DEV_ADMIN_CODE = "mod";
+
+function isLocalRequest(request: Request): boolean {
+  try {
+    const host = new URL(request.url).hostname;
+    return host === "localhost" || host === "127.0.0.1" || host === "[::1]";
+  } catch {
+    return false;
+  }
+}
+
+/** The accepted code, or null when the worker must refuse to guess. */
+function expectedAdminCode(request: Request, env: { ADMIN_CODE?: string }): string | null {
   const configured = env.ADMIN_CODE?.trim();
-  return configured ? configured : "mod";
+  if (configured) return configured;
+  return isLocalRequest(request) ? DEV_ADMIN_CODE : null;
+}
+
+export type AdminGateFailure = {
+  status: 401 | 503;
+  error: string;
+  code?: "admin_code_unset";
+};
+
+/** Null when the request may pass, otherwise what to answer with. */
+function adminGateFailure(
+  request: Request,
+  env: { ADMIN_CODE?: string },
+  provided: string
+): AdminGateFailure | null {
+  const expected = expectedAdminCode(request, env);
+  if (expected === null) {
+    return {
+      status: 503,
+      error: "The moderator surface is disabled: this worker has no ADMIN_CODE secret.",
+      code: "admin_code_unset",
+    };
+  }
+  if (codesMatch(provided, expected)) return null;
+  return { status: 401, error: "Invalid admin code." };
+}
+
+function adminRefusal(failure: AdminGateFailure, headers: HeadersInit): Response {
+  const body: { ok: false; error: string; code?: string } = { ok: false, error: failure.error };
+  if (failure.code) body.code = failure.code;
+  return new Response(JSON.stringify(body), { status: failure.status, headers });
+}
+
+/** Header guard for the moderator surfaces; null means allowed. */
+export function adminGate(
+  request: Request,
+  env: { ADMIN_CODE?: string },
+  headers: HeadersInit
+): Response | null {
+  const failure = adminGateFailure(request, env, request.headers.get("x-admin-code") ?? "");
+  return failure ? adminRefusal(failure, headers) : null;
+}
+
+/** Body-code guard (unlock and the preview endpoints); null means allowed. */
+export async function adminGateFromBody(
+  request: Request,
+  env: { ADMIN_CODE?: string },
+  headers: HeadersInit
+): Promise<Response | null> {
+  let code = "";
+  try {
+    code = await readAdminCode(request);
+  } catch {
+    code = "";
+  }
+  const failure = adminGateFailure(request, env, code);
+  return failure ? adminRefusal(failure, headers) : null;
 }
 
 async function readAdminCode(request: Request): Promise<string> {
@@ -79,15 +155,6 @@ async function readAdminCode(request: Request): Promise<string> {
   } catch {
     return "";
   }
-}
-
-/**
- * Header-only check, for endpoints that never take a code in the body (the
- * issue-report queue). Same comparison, same fallback, so one secret unlocks
- * both moderator surfaces.
- */
-export function hasValidAdminCode(request: Request, env: { ADMIN_CODE?: string }): boolean {
-  return codesMatch(request.headers.get("x-admin-code") ?? "", expectedAdminCode(env));
 }
 
 export async function handleGetRoadmap(env: RoadmapEnv, headers: HeadersInit): Promise<Response> {
@@ -159,16 +226,8 @@ export async function handleUnlockRoadmap(
   env: RoadmapEnv,
   headers: HeadersInit
 ): Promise<Response> {
-  let code = "";
-  try {
-    code = await readAdminCode(request);
-  } catch {
-    code = "";
-  }
-
-  if (!codesMatch(code, expectedAdminCode(env))) {
-    return jsonError("Invalid access code.", 401, headers);
-  }
+  const denied = await adminGateFromBody(request, env, headers);
+  if (denied) return denied;
   return new Response(JSON.stringify({ status: "success", data: { unlocked: true } }), { headers });
 }
 
@@ -178,9 +237,8 @@ export async function handlePatchRoadmapTask(
   headers: HeadersInit,
   taskId: string
 ): Promise<Response> {
-  if (!hasValidAdminCode(request, env)) {
-    return jsonError("Invalid access code.", 401, headers);
-  }
+  const denied = adminGate(request, env, headers);
+  if (denied) return denied;
 
   let body: { status?: unknown };
   try {

@@ -1,4 +1,4 @@
-import { hasValidAdminCode } from "./roadmap";
+import { adminGate } from "./roadmap";
 import { invalidateStatsCache } from "./quiz-stats";
 import {
   loadVocabulary,
@@ -518,9 +518,8 @@ export async function handleGetFeedback(
   env: FeedbackEnv,
   headers: HeadersInit
 ): Promise<Response> {
-  if (!hasValidAdminCode(request, env)) {
-    return jsonError("Invalid access code.", 401, headers);
-  }
+  const denied = adminGate(request, env, headers);
+  if (denied) return denied;
 
   const params = new URL(request.url).searchParams;
   const statusParam = params.get("status");
@@ -594,9 +593,8 @@ export async function handlePatchFeedback(
   headers: HeadersInit,
   id: number
 ): Promise<Response> {
-  if (!hasValidAdminCode(request, env)) {
-    return jsonError("Invalid access code.", 401, headers);
-  }
+  const denied = adminGate(request, env, headers);
+  if (denied) return denied;
   if (!Number.isInteger(id) || id <= 0) {
     return jsonError("Expected a numeric feedback id.", 400, headers);
   }
