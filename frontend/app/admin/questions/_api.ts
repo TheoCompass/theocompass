@@ -56,7 +56,8 @@ export type QuestionFilter =
   | "standard"
   | "deep"
   | "needs-scoring"
-  | "missing-options";
+  | "missing-options"
+  | "errors";
 
 export interface QuestionSummary {
   id: string;
@@ -105,6 +106,12 @@ export interface QuestionRecordView {
   option_count: number;
   scored_count: number;
   validation: ValidationSummary;
+  /**
+   * The question's hidden-dimensions vector, canonical keys, `null` for N/A.
+   * `null` when the row does not exist yet. Optional because the question
+   * save (POST/PATCH) does not load it — only the GET does.
+   */
+  hidden_dimensions?: ScoringVector | null;
 }
 
 export interface QuestionDetail {
@@ -205,4 +212,119 @@ export async function saveQuestion(
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(payload),
   });
+}
+
+/** One axis value on the wire: a weight, or the explicit `N/A` marker. */
+export type ScoringAxisInput = number | string;
+
+/** The 12 axis values a scoring PATCH carries, keyed the way the wire spells them. */
+export type ScoringAxes = Record<string, ScoringAxisInput>;
+
+/** 200 from PATCH .../options/:answerId/scoring. */
+export interface SavedOptionScoring {
+  ok: boolean;
+  record: {
+    answer_id: string;
+    question_id: string;
+    /** `null` only if the row could not be read back; canonical keys, null = N/A. */
+    scoring: ScoringVector | null;
+  };
+  errors: RuleFinding[];
+  warnings: RuleFinding[];
+}
+
+/** 200 from PATCH .../hidden. A first save creates the row. */
+export interface SavedHiddenDimensions {
+  ok: boolean;
+  record: {
+    question_id: string;
+    /** Canonical keys, null = N/A; `null` when the question has no row. */
+    hidden_dimensions: ScoringVector | null;
+  };
+  errors: RuleFinding[];
+  warnings: RuleFinding[];
+}
+
+/**
+ * PATCH /api/admin/questions/:id/options/:answerId/scoring.
+ *
+ * A 422 throws `RuleErrors` (the shared vector rule the worker ran), so the
+ * editor can print the same findings it would have computed itself.
+ */
+export function saveOptionScoring(
+  code: string,
+  questionId: string,
+  answerId: string,
+  axes: ScoringAxes,
+): Promise<SavedOptionScoring> {
+  return request<SavedOptionScoring>(
+    `/api/admin/questions/${encodeURIComponent(questionId)}/options/${encodeURIComponent(answerId)}/scoring`,
+    code,
+    {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ axes }),
+    },
+  );
+}
+
+/**
+ * PATCH /api/admin/questions/:id/hidden. Upserts the single hidden-dimensions
+ * row — the editor's first save is what creates it.
+ */
+export function saveHiddenDimensions(
+  code: string,
+  questionId: string,
+  axes: ScoringAxes,
+): Promise<SavedHiddenDimensions> {
+  return request<SavedHiddenDimensions>(
+    `/api/admin/questions/${encodeURIComponent(questionId)}/hidden`,
+    code,
+    {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ axes }),
+    },
+  );
+}
+
+/**
+ * The question's whole scoring matrix, saved in one request: one scoring
+ * vector for every answer option. The worker validates all of them before
+ * writing any, so a 422 leaves the stored matrix untouched.
+ */
+export interface SavedQuestionMatrix {
+  ok: boolean;
+  record: {
+    question_id: string;
+    options: Array<{
+      answer_id: string;
+      answer_text: string;
+      scoring: ScoringVector;
+    }>;
+  };
+  errors: RuleFinding[];
+  warnings: RuleFinding[];
+}
+
+/**
+ * PATCH /api/admin/questions/:id/scoring.
+ *
+ * Unlike the old per-option route this replaces the matrix for the whole
+ * question: every option id must be present, or the worker answers 422.
+ */
+export function saveQuestionScoringMatrix(
+  code: string,
+  questionId: string,
+  options: Record<string, ScoringAxes>,
+): Promise<SavedQuestionMatrix> {
+  return request<SavedQuestionMatrix>(
+    `/api/admin/questions/${encodeURIComponent(questionId)}/scoring`,
+    code,
+    {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ options }),
+    },
+  );
 }

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { BackButton } from "./_BackButton";
 import { Container, type ContainerWidth } from "./_Container";
 import { ButtonLink } from "./_Button";
 import { MobileMenu } from "./_MobileMenu";
@@ -47,7 +48,9 @@ export function SiteHeader({
   return (
     <header className="chrome-band sticky top-0 z-30">
       <Container width={width} className="flex h-14 items-center gap-3">
-        <Link href="/" className="flex shrink-0 items-center gap-2.5">
+        <BackButton />
+
+        <Link href="/" aria-label="TheoCompass home" className="flex shrink-0 items-center gap-2.5">
           <Image
             src="/logo.png"
             alt=""
@@ -59,13 +62,22 @@ export function SiteHeader({
           <span className="font-display text-body leading-tight font-semibold tracking-tight text-ink sm:text-heading">
             TheoCompass
           </span>
-          {section && <span className="meta hidden sm:inline">{section}</span>}
+          {/* The suffix is the page's name for the width where the nav cannot
+              say it. From `md` the nav is on the row and marks the current page
+              with `aria-current`, so the suffix is a second copy of the same
+              word — and the row is four destinations plus the quiz button now,
+              which is wider than the `article` column holds. A page that passes
+              `nav={false}` (`/roadmap`'s own row of controls takes that place)
+              keeps the suffix at every width, because nothing else names it. */}
+          {section && (
+            <span className={cx("meta hidden whitespace-nowrap sm:inline", nav && "lg:hidden")}>{section}</span>
+          )}
         </Link>
 
         {nav && (
           <nav
             aria-label="Site"
-            className="ml-auto hidden items-center gap-5 text-control font-medium md:flex"
+            className="ml-auto hidden items-center gap-5 text-control font-medium lg:flex"
           >
             {SITE_NAV.map((item) => (
               <Link
@@ -73,14 +85,14 @@ export function SiteHeader({
                 href={item.href}
                 aria-current={current === item.href ? "page" : undefined}
                 className={cx(
-                  "transition-colors hover:text-ink",
+                  "shrink-0 whitespace-nowrap transition-colors hover:text-ink",
                   current === item.href ? "text-ink" : "text-ink-muted",
                 )}
               >
                 {item.label}
               </Link>
             ))}
-            <ButtonLink href="/christian-denominations" size="sm">
+            <ButtonLink href="/christian-denominations" size="sm" className="shrink-0 whitespace-nowrap">
               Start the quiz
             </ButtonLink>
           </nav>
@@ -89,7 +101,7 @@ export function SiteHeader({
         {/* `ml-auto` here, and only here on a phone. The desktop nav above owns
             it from `md` up, where the drawer is gone; giving both an auto margin
             at that width would split the free space and centre the nav. */}
-        <div className={cx("ml-auto flex items-center gap-1.5", nav && "md:ml-0")}>
+        <div className={cx("ml-auto flex items-center gap-1.5", nav && "lg:ml-0")}>
           {actions}
           <MobileMenu current={current} />
         </div>

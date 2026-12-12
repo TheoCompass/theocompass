@@ -13,6 +13,7 @@ import { FINGERPRINT_AXIS_COUNT } from "./christian-denominations/_constants";
 import { LiveStats } from "./_components/_LiveStats";
 import { HeroStats } from "./_components/_HeroStats";
 import { RoadmapMilestones } from "./_components/_RoadmapMilestones";
+import { TraditionsPreview } from "./_components/_TraditionsPreview";
 import { Heading, SectionIntro } from "./_components/_Heading";
 import { Section } from "./_components/_Section";
 import { Container } from "./_components/_Container";
@@ -63,7 +64,7 @@ export default function Home() {
   return (
     <div className="flex min-h-screen flex-col bg-paper font-sans text-ink">
       {/* 1. Header - one chrome band, the same one every page wears */}
-      <SiteHeader current="/" />
+      <SiteHeader width="page" current="/" />
 
       {/* 2. Hero - the banner, compressed. One artwork layer at every width,
           cropped to the viewport, behind a navy radial and a gradient that
@@ -115,7 +116,7 @@ export default function Home() {
 
           <Heading
             level={1}
-            className="animate-fade-in-up text-paper"
+            className="animate-fade-in-up text-balance text-paper"
             style={{ animationDelay: "70ms", animationFillMode: "both" }}
           >
             Find your theological <span className="text-cerulean-300">alignment.</span>
@@ -200,18 +201,18 @@ export default function Home() {
             </div>
           </dl>
 
-          <ButtonLink href="/christian-denominations" className="mt-5">
-            Start the quiz
-          </ButtonLink>
         </div>
 
         <LiveStats />
       </Section>
 
-      {/* 4. Roadmap - three milestones here, the eight phases on /roadmap */}
+      {/* 4. The traditions - families from the public API, one request after mount */}
+      <TraditionsPreview />
+
+      {/* 5. Roadmap - three milestones here, the eight phases on /roadmap */}
       <RoadmapMilestones />
 
-      {/* 5. Footer - one component, shared with the results page, so the verse,
+      {/* 6. Footer - one component, shared with the results page, so the verse,
           the link row and the project line cannot drift apart again. */}
       <SiteFooter />
 

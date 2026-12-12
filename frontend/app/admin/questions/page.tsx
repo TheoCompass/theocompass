@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { QuestionList } from "./_components/_QuestionList";
 
@@ -13,5 +14,9 @@ export const metadata: Metadata = {
 };
 
 export default function QuestionsRoute() {
-  return <QuestionList />;
+  return (
+    <Suspense fallback={<p className="meta mx-auto max-w-md px-5 py-12">Loading&hellip;</p>}>
+      <QuestionList />
+    </Suspense>
+  );
 }

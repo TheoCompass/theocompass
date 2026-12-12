@@ -159,6 +159,9 @@ export function SharePanel({
         <Button variant="secondary" icon={RefreshCw} onClick={onRetake}>
           Retake the quiz
         </Button>
+        <ButtonLink variant="ghost" href="/denominations">
+          Browse all traditions
+        </ButtonLink>
       </div>
     </div>
   );

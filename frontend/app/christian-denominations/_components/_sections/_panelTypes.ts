@@ -15,6 +15,10 @@ export type ResultsTabId =
 /** One row in the runner-up list. */
 export interface RunnerUpItem {
   key: string;
+  /** Whether the row names a tradition or a family; the record link differs. */
+  kind: "denomination" | "family";
+  /** The theological family, for a family row's browse link. */
+  family?: string;
   rank: number;
   name: string;
   sublabel?: string;

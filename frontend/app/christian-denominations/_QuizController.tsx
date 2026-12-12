@@ -1138,9 +1138,14 @@ export default function QuizController() {
     }
   };
 
-  const handleDownloadImage = async () => {
+  /**
+   * Resolves `true` when a PNG reached the browser and `false` when it did not.
+   * The results page's "keep a copy" dialog uses the answer to decide whether it
+   * may navigate away; ordinary download buttons ignore it.
+   */
+  const handleDownloadImage = async (): Promise<boolean> => {
     const frame = exportRef.current;
-    if (!frame) return;
+    if (!frame) return false;
     setIsExporting(true);
 
     try {
@@ -1154,8 +1159,10 @@ export default function QuizController() {
         quiz_mode: selectedMode || 'quick'
       });
 
+      return true;
     } catch (err) {
       console.error("Failed to generate image", err);
+      return false;
     } finally {
       setIsExporting(false);
     }

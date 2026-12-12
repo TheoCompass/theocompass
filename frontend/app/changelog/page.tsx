@@ -154,7 +154,7 @@ export default function ChangelogPage() {
 
   return (
     <div className="flex min-h-screen flex-col bg-paper font-sans text-ink">
-      <SiteHeader width="article" section="Changelog" current="/changelog" />
+      <SiteHeader width="page" section="Changelog" current="/changelog" />
 
       <Container as="main" id="main-content" width="article" className="flex-1 pb-16 md:pb-20">
         <div className="pt-8 md:pt-12">

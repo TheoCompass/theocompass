@@ -14,9 +14,15 @@ export const metadata: Metadata = {
 
 export default async function QuestionRoute({
   params,
+  searchParams,
 }: {
   params: Promise<{ id: string }>;
+  searchParams: Promise<{ from?: string | string[] }>;
 }) {
   const { id } = await params;
-  return <QuestionEditorPage id={id} />;
+  const query = await searchParams;
+  const from = Array.isArray(query.from) ? query.from[0] : query.from;
+  // Only a path inside the admin area can become a "back" destination.
+  const backHref = from?.startsWith("/admin/") ? from : undefined;
+  return <QuestionEditorPage id={id} mode="edit" backHref={backHref} />;
 }

@@ -32,6 +32,7 @@ export function siteDescription(axisCount: number): string {
  */
 export const SITE_NAV = [
   { href: "/christian-denominations", label: "The quiz" },
+  { href: "/denominations", label: "Denominations" },
   { href: "/roadmap", label: "Roadmap" },
   { href: "/changelog", label: "Changelog" },
 ] as const;

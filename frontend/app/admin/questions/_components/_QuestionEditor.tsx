@@ -1,15 +1,18 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import Link from "next/link";
+import { Fragment, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { AlertTriangle, Info, Plus, Trash2 } from "lucide-react";
+import { Breadcrumbs } from "../../../_components/_Breadcrumbs";
 import { Button } from "../../../_components/_Button";
 import { Container } from "../../../_components/_Container";
 import { SectionIntro } from "../../../_components/_Heading";
 import { ModHeader } from "../../../mod/feedback/_components/_ModHeader";
 import { forgetModCode } from "../../../../lib/mod-code";
-import { filledAxisCount, MODE_FLAGS, validateQuestion } from "../../../../../shared/rules/index.js";
+import {
+  MODE_FLAGS,
+  validateQuestion,
+} from "../../../../../shared/rules/index.js";
 import {
   CODE_REFUSED,
   RuleErrors,
@@ -18,21 +21,33 @@ import {
   type QuestionRecordView,
   type RuleFinding,
   type SaveQuestionPayload,
+  type ScoringVector,
 } from "../_api";
+import {
+  HiddenScoringMatrix,
+  SCORING_PRECOMPUTE_NOTE,
+  ScoringMatrix,
+} from "./_ScoringMatrix";
+import { SourcesPanel } from "./_SourcesPanel";
+import { useUnsavedChanges } from "../../_components/_useUnsavedChanges";
 
 /**
  * The single-question editor, shared by the create page and the edit page.
  *
- * Two sections: the metadata fields, then the answer options. The 12-axis
- * scoring vectors are shown but not editable — slice 3 owns them — so each
- * option carries a read-only `12 axes, N filled` preview and the save never
- * sends a scoring value.
+ * Three sections: the metadata fields, the question's hidden-dimensions vector,
+ * then the answer options with one scoring matrix below them. The matrix writes
+ * the whole question in one PATCH, so the batch save below still never sends a
+ * scoring value and cannot overwrite a vector someone just changed.
  *
  * Validation is the shared/rules module the worker imports. It runs on every
  * change here and again inside the worker before the one batch write, so "ok"
  * means the same thing in both places. Warnings are first-class: the save is
  * allowed with them, they are never turned into a 422, and the panel lists them
  * next to the errors instead of hiding them behind a disclosure.
+ *
+ * `mode` is the view seam: the admin route passes "edit" explicitly, and a
+ * future public surface can reuse this component with mode="view" for a
+ * read-only rendering. View mode removes every input, button and save control.
  */
 
 const FIELD_INPUT = "field w-full bg-paper px-3 py-2 text-control text-ink";
@@ -113,14 +128,19 @@ export function QuestionEditor({
   initial,
   categories,
   onLock,
+  mode = "edit",
+  backHref,
 }: {
   code: string;
   /** Null on the create page; the record on the edit page. */
   initial: QuestionRecordView | null;
   categories: string[];
   onLock: () => void;
+  mode?: "edit" | "view";
+  backHref?: string;
 }) {
   const router = useRouter();
+  const readOnly = mode === "view";
   const [fields, setFields] = useState<DraftFields>(() => fieldsFrom(initial));
   const [options, setOptions] = useState<OptionDraft[]>(() => optionsFrom(initial));
   const [nextKey, setNextKey] = useState(0);
@@ -129,6 +149,18 @@ export function QuestionEditor({
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [savedAt, setSavedAt] = useState<string | null>(null);
+  /** The question's hidden-dimensions vector; null until the row exists. */
+  const [hidden, setHidden] = useState<ScoringVector | null>(
+    () => initial?.hidden_dimensions ?? null,
+  );
+
+  const initialSnapshot = useMemo(
+    () => JSON.stringify({ fields: fieldsFrom(initial), options: optionsFrom(initial) }),
+    [initial],
+  );
+  const [savedSnapshot, setSavedSnapshot] = useState(initialSnapshot);
+  const dirty = !readOnly && JSON.stringify({ fields, options }) !== savedSnapshot;
+  useUnsavedChanges(dirty);
 
   const categoryOptions = useMemo(() => {
     const list = [...categories];
@@ -192,7 +224,7 @@ export function QuestionEditor({
     setOptions((current) => [
       ...current,
       {
-        key: `new-${nextKey}`,
+        key: "new-" + String(nextKey),
         id: "",
         answer_text: "",
         theological_label: "",
@@ -250,11 +282,14 @@ export function QuestionEditor({
       setSavedAt(new Date().toISOString());
       setServerWarnings(saved.warnings);
       if (initial === null) {
-        router.push(`/admin/questions/${encodeURIComponent(saved.record.id)}`);
+        router.push("/admin/questions/" + encodeURIComponent(saved.record.id));
         return;
       }
-      setFields(fieldsFrom(saved.record));
-      setOptions(optionsFrom(saved.record));
+      const nextFields = fieldsFrom(saved.record);
+      const nextOptions = optionsFrom(saved.record);
+      setFields(nextFields);
+      setOptions(nextOptions);
+      setSavedSnapshot(JSON.stringify({ fields: nextFields, options: nextOptions }));
     } catch (caught) {
       if (caught instanceof RuleErrors) {
         setServerErrors(caught.errors);
@@ -272,39 +307,68 @@ export function QuestionEditor({
     }
   }
 
-  const axisTotal = 12;
-
   return (
     <>
-      <ModHeader unlocked onLock={onLock} />
+      <ModHeader
+        unlocked
+        onLock={onLock}
+        section={initial === null ? "New question" : "Question"}
+        width="reading"
+      />
       <main className="py-10 md:py-12">
         <Container width="reading">
-          <div className="flex flex-wrap items-baseline justify-between gap-3">
+          <Breadcrumbs
+            items={[
+              { href: "/admin", label: "Moderator" },
+              { href: backHref ?? "/admin/questions", label: "Questions" },
+              { label: initial?.id ?? "New question" },
+            ]}
+          />
+          <div className="mt-6 flex flex-wrap items-baseline justify-between gap-3">
             <SectionIntro
               level={1}
               size="heading"
               eyebrow="Moderator"
-              title={initial === null ? "New question" : "Edit question"}
+              title={
+                readOnly
+                  ? "Question"
+                  : initial === null
+                    ? "New question"
+                    : "Edit question"
+              }
               lede={
-                initial === null
-                  ? "A question needs its text, a known category and at least two options. It is saved as a draft until slice 3 fills its scoring vectors."
-                  : "Edit the text, the mode flags and the options. The 12-axis scoring vectors are read-only here; slice 3 owns them."
+                readOnly
+                  ? "Read-only view of the question, its answer options and the 12-axis scoring behind them."
+                  : initial === null
+                    ? "A question needs its text, a known category and at least two options. Its 12-axis scoring matrix is available once the question has an id."
+                    : "Edit the text, the mode flags and the options. The scoring matrix below the options saves the whole question's vectors in one write."
               }
               trailing={initial?.id}
             />
-            <Link
-              href="/admin/questions"
-              className="text-control font-medium text-ink-soft underline-offset-2 hover:text-accent-deep hover:underline"
-            >
-              Back to list
-            </Link>
+            {!readOnly && (
+              <Button
+                type="button"
+                size="sm"
+                onClick={() => void save()}
+                disabled={saving || !panelOk}
+                data-testid="admin-save-question"
+              >
+                {saving
+                  ? "Saving"
+                  : initial === null
+                    ? "Create question"
+                    : "Save question"}
+              </Button>
+            )}
           </div>
 
           <form
             className="mt-8"
             onSubmit={(event) => {
               event.preventDefault();
-              void save();
+              if (!readOnly) {
+                void save();
+              }
             }}
           >
             <section aria-labelledby="metadata-heading">
@@ -319,8 +383,9 @@ export function QuestionEditor({
                   <textarea
                     id="field-full-text"
                     rows={3}
-                    className={`${FIELD_INPUT} leading-relaxed`}
+                    className={FIELD_INPUT + " leading-relaxed"}
                     value={fields.full_text}
+                    readOnly={readOnly}
                     onChange={(event) => updateFields({ full_text: event.target.value })}
                   />
                 </div>
@@ -333,6 +398,7 @@ export function QuestionEditor({
                     id="field-category"
                     className={FIELD_INPUT}
                     value={fields.category_code}
+                    disabled={readOnly}
                     onChange={(event) => updateFields({ category_code: event.target.value })}
                   >
                     <option value="">&mdash; select a category &mdash;</option>
@@ -353,6 +419,7 @@ export function QuestionEditor({
                     className={FIELD_INPUT}
                     inputMode="decimal"
                     value={fields.priority_score}
+                    readOnly={readOnly}
                     onChange={(event) => updateFields({ priority_score: event.target.value })}
                   />
                 </div>
@@ -367,6 +434,7 @@ export function QuestionEditor({
                     step="any"
                     className={FIELD_INPUT}
                     value={fields.display_order_quick}
+                    readOnly={readOnly}
                     onChange={(event) =>
                       updateFields({ display_order_quick: event.target.value })
                     }
@@ -383,6 +451,7 @@ export function QuestionEditor({
                     step="any"
                     className={FIELD_INPUT}
                     value={fields.display_order_standard}
+                    readOnly={readOnly}
                     onChange={(event) =>
                       updateFields({ display_order_standard: event.target.value })
                     }
@@ -399,6 +468,7 @@ export function QuestionEditor({
                     step="any"
                     className={FIELD_INPUT}
                     value={fields.display_order_deep}
+                    readOnly={readOnly}
                     onChange={(event) =>
                       updateFields({ display_order_deep: event.target.value })
                     }
@@ -412,6 +482,7 @@ export function QuestionEditor({
                       <input
                         type="checkbox"
                         checked={fields.include_quick}
+                        disabled={readOnly}
                         onChange={(event) =>
                           updateFields({ include_quick: event.target.checked })
                         }
@@ -423,6 +494,7 @@ export function QuestionEditor({
                       <input
                         type="checkbox"
                         checked={fields.include_standard}
+                        disabled={readOnly}
                         onChange={(event) =>
                           updateFields({ include_standard: event.target.checked })
                         }
@@ -434,6 +506,7 @@ export function QuestionEditor({
                       <input
                         type="checkbox"
                         checked={fields.include_deep}
+                        disabled={readOnly}
                         onChange={(event) =>
                           updateFields({ include_deep: event.target.checked })
                         }
@@ -446,8 +519,22 @@ export function QuestionEditor({
               </div>
             </section>
 
+            {initial !== null && !readOnly ? (
+              <div className="mt-4">
+                <SourcesPanel
+                  code={code}
+                  tableName="questions"
+                  rowId={initial.id}
+                  onLock={onLock}
+                />
+              </div>
+            ) : null}
+
             <div
-              className={`card sticky top-0 z-10 mt-6 p-3 ${panelOk ? "" : "border-punch-ink"}`}
+              className={
+                "card sticky top-24 z-20 mt-6 p-3 " +
+                (panelOk ? "" : "border-punch-ink")
+              }
               aria-live="polite"
             >
               <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1 text-meta text-ink-soft">
@@ -477,10 +564,10 @@ export function QuestionEditor({
               </p>
 
               {errors.length > 0 && (
-                <ul className="mt-2 space-y-1">
+                <ul className="mt-2 space-y-1" data-testid="admin-question-errors">
                   {errors.slice(0, 3).map((finding, index) => (
                     <li
-                      key={`error-${finding.column}-${finding.rule}-${index}`}
+                      key={"error-" + finding.column + "-" + finding.rule + "-" + String(index)}
                       data-severity="error"
                       className="flex items-start gap-2 text-meta leading-snug text-punch-ink"
                     >
@@ -504,7 +591,7 @@ export function QuestionEditor({
                 <ul className="mt-2 space-y-1">
                   {warnings.map((finding, index) => (
                     <li
-                      key={`warning-${finding.column}-${finding.rule}-${index}`}
+                      key={"warning-" + finding.column + "-" + finding.rule + "-" + String(index)}
                       data-severity="warning"
                       className="flex items-start gap-2 text-meta leading-snug text-ink-muted"
                     >
@@ -521,6 +608,44 @@ export function QuestionEditor({
                 </ul>
               )}
             </div>
+
+            <div className="card mt-6 flex items-start gap-2.5 p-3">
+              <Info
+                aria-hidden="true"
+                className="mt-0.5 h-4 w-4 shrink-0 text-accent-deep"
+                strokeWidth={1.75}
+              />
+              <p className="text-meta leading-snug text-ink-soft">{SCORING_PRECOMPUTE_NOTE}</p>
+            </div>
+
+            <section aria-labelledby="hidden-heading" className="mt-10">
+              <h2 id="hidden-heading" className="text-control font-semibold text-ink">
+                Hidden dimensions
+              </h2>
+              <p className="mt-1 text-meta leading-snug text-ink-muted">
+                One vector per question, stored apart from the answer options. A question with no
+                row starts at zero, and its first save creates it.
+              </p>
+
+              {initial === null ? (
+                <p className="mt-3 text-meta text-ink-muted">
+                  Create the question first &mdash; the hidden row needs its id.
+                </p>
+              ) : (
+                <HiddenScoringMatrix
+                  code={code}
+                  questionId={initial.id}
+                  value={hidden}
+                  readOnly={readOnly}
+                  onSaved={(vector) => {
+                    setServerErrors([]);
+                    setServerWarnings([]);
+                    setHidden(vector);
+                  }}
+                  onLock={onLock}
+                />
+              )}
+            </section>
 
             <section aria-labelledby="options-heading" className="mt-10">
               <h2 id="options-heading" className="text-control font-semibold text-ink">
@@ -544,18 +669,20 @@ export function QuestionEditor({
                       <th scope="col" className="meta px-3 py-2.5 font-normal">
                         Description
                       </th>
-                      <th scope="col" className="meta px-3 py-2.5 font-normal">
-                        Scoring
-                      </th>
-                      <th scope="col" className="meta px-3 py-2.5 text-right font-normal">
-                        Remove
-                      </th>
+                      {!readOnly && (
+                        <th scope="col" className="meta px-3 py-2.5 text-right font-normal">
+                          Remove
+                        </th>
+                      )}
                     </tr>
                   </thead>
                   <tbody>
                     {options.length === 0 && (
                       <tr>
-                        <td colSpan={5} className="px-3 py-4 text-meta text-ink-muted">
+                        <td
+                          colSpan={readOnly ? 3 : 4}
+                          className="px-3 py-4 text-meta text-ink-muted"
+                        >
                           No options yet. Add at least two before saving.
                         </td>
                       </tr>
@@ -563,86 +690,127 @@ export function QuestionEditor({
                     {options.map((option, index) => (
                       <tr key={option.key} className="border-b border-rule last:border-b-0">
                         <td className="px-3 py-2.5 align-top">
-                          <label className="sr-only" htmlFor={`option-text-${option.key}`}>
+                          <label className="sr-only" htmlFor={"option-text-" + option.key}>
                             Option {index + 1} answer text
                           </label>
                           <input
-                            id={`option-text-${option.key}`}
+                            id={"option-text-" + option.key}
                             className={FIELD_INPUT}
                             value={option.answer_text}
+                            readOnly={readOnly}
                             onChange={(event) =>
                               updateOption(option.key, { answer_text: event.target.value })
                             }
                           />
                         </td>
                         <td className="px-3 py-2.5 align-top">
-                          <label className="sr-only" htmlFor={`option-label-${option.key}`}>
+                          <label className="sr-only" htmlFor={"option-label-" + option.key}>
                             Option {index + 1} theological label
                           </label>
                           <input
-                            id={`option-label-${option.key}`}
+                            id={"option-label-" + option.key}
                             className={FIELD_INPUT}
                             value={option.theological_label}
+                            readOnly={readOnly}
                             onChange={(event) =>
                               updateOption(option.key, { theological_label: event.target.value })
                             }
                           />
                         </td>
                         <td className="px-3 py-2.5 align-top">
-                          <label className="sr-only" htmlFor={`option-description-${option.key}`}>
+                          <label className="sr-only" htmlFor={"option-description-" + option.key}>
                             Option {index + 1} description
                           </label>
                           <textarea
-                            id={`option-description-${option.key}`}
+                            id={"option-description-" + option.key}
                             rows={2}
-                            className={`${FIELD_INPUT} leading-relaxed`}
+                            className={FIELD_INPUT + " leading-relaxed"}
                             value={option.description}
+                            readOnly={readOnly}
                             onChange={(event) =>
                               updateOption(option.key, { description: event.target.value })
                             }
                           />
                         </td>
-                        <td className="px-3 py-2.5 align-top">
-                          <span className="num text-meta text-ink-soft">
-                            {axisTotal} axes, {filledAxisCount(option.scoring)} filled
-                          </span>
-                          <span className="mt-1 block text-micro text-ink-muted">
-                            edited in slice 3
-                          </span>
-                        </td>
-                        <td className="px-3 py-2.5 text-right align-top">
-                          <Button
-                            variant="ghost"
-                            tone="danger"
-                            size="sm"
-                            icon={Trash2}
-                            onClick={() => removeOption(option.key)}
-                          >
-                            Remove
-                          </Button>
-                        </td>
+                        {!readOnly && (
+                          <td className="px-3 py-2.5 text-right align-top">
+                            <Button
+                              variant="ghost"
+                              tone="danger"
+                              size="sm"
+                              icon={Trash2}
+                              onClick={() => removeOption(option.key)}
+                            >
+                              Remove
+                            </Button>
+                          </td>
+                        )}
                       </tr>
                     ))}
                   </tbody>
                 </table>
               </div>
 
-              <div className="mt-3">
-                <Button variant="secondary" size="sm" icon={Plus} onClick={addOption}>
-                  Add option
-                </Button>
-              </div>
+              {!readOnly && (
+                <div className="mt-3">
+                  <Button variant="secondary" size="sm" icon={Plus} onClick={addOption}>
+                    Add option
+                  </Button>
+                </div>
+              )}
+
+              {initial === null ? (
+                <p className="mt-4 text-meta text-ink-muted">
+                  The scoring matrix opens once the question exists &mdash; options need ids
+                  before their 12-axis vectors can be saved.
+                </p>
+              ) : (
+                <ScoringMatrix
+                  code={code}
+                  questionId={initial.id}
+                  options={options}
+                  readOnly={readOnly}
+                  onSaved={(savedOptions) => {
+                    setServerErrors([]);
+                    setServerWarnings([]);
+                    setOptions((current) =>
+                      current.map((option) => {
+                        const saved = savedOptions.find(
+                          (entry) => entry.answer_id === option.id,
+                        );
+                        return saved === undefined
+                          ? option
+                          : { ...option, scoring: saved.scoring };
+                      }),
+                    );
+                  }}
+                  onLock={onLock}
+                />
+              )}
             </section>
 
-            <div className="mt-8 flex flex-wrap items-center gap-3">
-              <Button type="submit" size="sm" disabled={saving || !panelOk}>
-                {saving ? "Saving" : initial === null ? "Create question" : "Save question"}
-              </Button>
-              <p className="text-meta text-ink-muted" aria-busy={saving}>
-                One batch write: the question and its options commit together. Scoring vectors
-                are inserted at 0 and stay in the slice 3 work queue.
+            {!readOnly && (
+              <div className="mt-8 flex flex-wrap items-center gap-3">
+                <Button
+                  type="submit"
+                  size="sm"
+                  disabled={saving || !panelOk}
+                  data-testid="admin-save-question-bottom"
+                >
+                  {saving ? "Saving" : initial === null ? "Create question" : "Save question"}
+                </Button>
+                <p className="text-meta text-ink-muted" aria-busy={saving}>
+                  One batch write: the question and its options commit together. The scoring
+                  matrix has its own Save above, so this button never overwrites it.
+                </p>
+              </div>
+            )}
+
+            {readOnly && (
+              <p className="mt-8 text-meta text-ink-muted">
+                Read-only view &mdash; nothing on this page can be changed.
               </p>
-            </div>
+            )}
 
             {error !== null && (
               <p role="alert" className="mt-3 text-meta leading-snug font-medium text-punch-ink">

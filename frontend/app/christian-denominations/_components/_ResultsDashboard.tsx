@@ -1,8 +1,10 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { useRouter } from "next/navigation";
 import { Download } from "lucide-react";
 import { Button } from "../../_components/_Button";
+import { Dialog } from "../../_components/_Dialog";
 import { Heading } from "../../_components/_Heading";
 import { Shell } from "./_Shell";
 import { SegmentedTabs } from "./_SegmentedTabs";
@@ -70,7 +72,8 @@ export interface ResultsDashboardProps {
   yAxis: string;
   onSetXAxis: (key: string) => void;
   onSetYAxis: (key: string) => void;
-  onDownloadImage: () => void;
+  /** Resolves `false` when the image could not be produced, so the dialog can keep itself open. */
+  onDownloadImage: () => void | Promise<unknown>;
   onDownloadLabels: () => void;
   onDownloadFingerprint: () => void;
   onRetake: () => void;
@@ -152,9 +155,74 @@ export function ResultsDashboard({
   onDownloadFingerprint,
   onRetake,
 }: ResultsDashboardProps) {
+  const router = useRouter();
   const [tab, setTab] = useState<ResultsTabId>("matches");
   const [showAll, setShowAll] = useState(false);
   const [expandedKey, setExpandedKey] = useState<string | null>(null);
+
+  /**
+   * Leaving the results for a tradition's full record is the one exit that can
+   * lose the downloaded copy: the results live in this tab's storage, and a
+   * reader who clears site data on the next device has nothing. So the first
+   * exit in a tab session asks whether to keep a PNG first; after that the same
+   * reader has already answered and is not interrupted again.
+   */
+  const [pendingRecord, setPendingRecord] = useState<{ href: string; label: string } | null>(null);
+  const [downloadError, setDownloadError] = useState<string | null>(null);
+  const [downloadBusy, setDownloadBusy] = useState(false);
+
+  const ACK_KEY = "theocompass_results_exit_ack";
+
+  function acknowledgeExit() {
+    try {
+      window.sessionStorage.setItem(ACK_KEY, "1");
+    } catch {
+      /* private mode: the prompt will simply appear again next time */
+    }
+  }
+
+  function openRecord(href: string, label: string) {
+    let acknowledged = false;
+    try {
+      acknowledged = window.sessionStorage.getItem(ACK_KEY) === "1";
+    } catch {
+      acknowledged = false;
+    }
+    if (acknowledged) {
+      router.push(href);
+      return;
+    }
+    setDownloadError(null);
+    setPendingRecord({ href, label });
+  }
+
+  async function downloadAndContinue() {
+    if (!pendingRecord) return;
+    setDownloadBusy(true);
+    setDownloadError(null);
+    try {
+      const result = await onDownloadImage();
+      if (result === false) {
+        setDownloadError("The image could not be generated. You can still continue without it.");
+        return;
+      }
+      acknowledgeExit();
+      setPendingRecord(null);
+      router.push(pendingRecord.href);
+    } catch {
+      setDownloadError("The image could not be generated. You can still continue without it.");
+    } finally {
+      setDownloadBusy(false);
+    }
+  }
+
+  function continueWithoutDownload() {
+    if (!pendingRecord) return;
+    acknowledgeExit();
+    const href = pendingRecord.href;
+    setPendingRecord(null);
+    router.push(href);
+  }
 
   // Tolerance and certainty are separate meta-axes computed server-side.
   const userCoordsWithDerived: Record<string, number> = {
@@ -243,6 +311,8 @@ export function ResultsDashboard({
       const shown = showAll ? rest : rest.slice(0, PAGE_SIZE);
       return shown.map((fam: any, index: number) => ({
         key: fam.family,
+        kind: "family",
+        family: fam.family,
         rank: index + 2,
         name: fam.family,
         sublabel: fam.topDenomination?.name
@@ -260,6 +330,8 @@ export function ResultsDashboard({
     const shown = showAll ? rest : rest.slice(0, PAGE_SIZE);
     return shown.map((denom: any, index: number) => ({
       key: denom.id,
+      kind: "denomination",
+      family: denom.family,
       rank: index + 2,
       name: denom.name,
       sublabel: denom.family,
@@ -429,6 +501,7 @@ export function ResultsDashboard({
               onStartCompare={onSetCompareDenomId}
               onOpenFingerprint={() => setTab("fingerprint")}
               onOpenCompass={() => setTab("compass")}
+              onOpenRecord={openRecord}
             />
 
             <RunnerUpList
@@ -445,6 +518,7 @@ export function ResultsDashboard({
               onOpenFingerprint={() => setTab("fingerprint")}
               listLabel={listLabel}
               pageSize={PAGE_SIZE}
+              onOpenRecord={openRecord}
             />
           </>
         )}
@@ -495,6 +569,45 @@ export function ResultsDashboard({
         </span>
         <span className="meta">{uniqueLabelCount} beliefs in your profile</span>
       </div>
+
+      <Dialog
+        open={pendingRecord !== null}
+        onClose={() => setPendingRecord(null)}
+        eyebrow="Before you go"
+        title="Keep a copy of your results?"
+        footer={
+          <>
+            <Button onClick={downloadAndContinue} loading={downloadBusy}>
+              Download and continue
+            </Button>
+            <Button variant="secondary" onClick={continueWithoutDownload} disabled={downloadBusy}>
+              Continue without downloading
+            </Button>
+            <Button
+              variant="ghost"
+              onClick={() => setPendingRecord(null)}
+              disabled={downloadBusy}
+            >
+              Stay here
+            </Button>
+          </>
+        }
+      >
+        <p>
+          Your results are saved in this browser. A download keeps them if you clear site data
+          or switch devices.
+        </p>
+        {pendingRecord && (
+          <p className="meta mt-3">
+            Opening {pendingRecord.label}
+          </p>
+        )}
+        {downloadError && (
+          <p className="mt-3 text-control text-punch-ink" role="alert">
+            {downloadError}
+          </p>
+        )}
+      </Dialog>
     </Shell>
   );
 }

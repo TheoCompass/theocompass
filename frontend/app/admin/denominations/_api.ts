@@ -178,3 +178,157 @@ export async function saveDenomination(
   );
   return body.data;
 }
+
+/* ---- Slice 5: the denomination matrix ------------------------------------
+ *
+ * The matrix is a filtered view: the filter travels with every read and every
+ * write, so a save can only touch a cell the author was shown. These types
+ * mirror the worker payload in admin-denomination-matrix.ts.
+ */
+
+export type MatrixFilterMode = "quick" | "standard" | "deep" | "all";
+
+export interface MatrixFilter {
+  mode: MatrixFilterMode;
+  category: string;
+  qtext: string;
+  active: boolean;
+  family: string;
+  name: string;
+  denomination: string;
+}
+
+export interface MatrixRow {
+  id: string;
+  name: string;
+  family: string;
+  is_active: boolean;
+}
+
+export interface MatrixColumn {
+  id: string;
+  category_code: string;
+  full_text: string;
+}
+
+export interface MatrixOption {
+  id: string;
+  answer_text: string;
+}
+
+export interface MatrixCell {
+  denomination_id: string;
+  question_id: string;
+  answer_text: string;
+  option_id: string | null;
+  certainty: string | null;
+  tolerance: string | null;
+  matched: boolean;
+}
+
+export interface MatrixWarning {
+  denomination_id: string;
+  question_id: string;
+  answer_text: string;
+  rule: string;
+  message: string;
+}
+
+export interface MatrixCellError {
+  denomination_id: string;
+  question_id: string;
+  rule: string;
+  message: string;
+}
+
+export interface MatrixPayload {
+  ok: boolean;
+  filter: MatrixFilter;
+  rows: MatrixRow[];
+  columns: MatrixColumn[];
+  cells: MatrixCell[];
+  options: Record<string, MatrixOption[]>;
+  families: string[];
+  categories: string[];
+  warnings: MatrixWarning[];
+}
+
+export interface MatrixChange {
+  denomination_id: string;
+  question_id: string;
+  option_id: string;
+  certainty: string;
+  tolerance: string;
+}
+
+/** Thrown for the matrix 422, whose per-cell errors are not the CSV row/column shape. */
+export class MatrixRuleErrors extends Error {
+  readonly errors: MatrixCellError[];
+
+  constructor(errors: MatrixCellError[]) {
+    super(errors[0]?.message ?? "That save did not pass validation.");
+    this.name = "MatrixRuleErrors";
+    this.errors = errors;
+  }
+}
+
+/** The same filter terms the worker parses, as a query string. */
+export function matrixQuery(filter: MatrixFilter): string {
+  const params = new URLSearchParams();
+  params.set("mode", filter.mode);
+  params.set("active", filter.active ? "1" : "0");
+  if (filter.category !== "") params.set("category", filter.category);
+  if (filter.qtext !== "") params.set("qtext", filter.qtext);
+  if (filter.family !== "") params.set("family", filter.family);
+  if (filter.name !== "") params.set("q", filter.name);
+  if (filter.denomination !== "") params.set("denomination", filter.denomination);
+  return params.toString();
+}
+
+export function fetchDenominationMatrix(
+  code: string,
+  filter: MatrixFilter,
+): Promise<MatrixPayload> {
+  return request<MatrixPayload>(
+    "/api/admin/denominations/matrix?" + matrixQuery(filter),
+    code,
+  );
+}
+
+/** PATCH every changed cell in one request; the worker derives the answer text. */
+export async function saveDenominationMatrix(
+  code: string,
+  changes: MatrixChange[],
+  filter: MatrixFilter,
+): Promise<{ updated: number; warnings: MatrixWarning[] }> {
+  const response = await fetch(getApiUrl() + "/api/admin/denominations/matrix", {
+    method: "PATCH",
+    headers: {
+      "Content-Type": "application/json",
+      "X-Admin-Code": code,
+    },
+    body: JSON.stringify({ changes, filter }),
+  });
+  if (response.status === 401) {
+    throw new Error(CODE_REFUSED);
+  }
+  const body = (await response.json().catch(() => null)) as
+    | {
+        ok?: boolean;
+        error?: string;
+        errors?: MatrixCellError[];
+        warnings?: MatrixWarning[];
+        updated?: number;
+      }
+    | null;
+  if (!response.ok) {
+    if (body?.errors && body.errors.length > 0) {
+      throw new MatrixRuleErrors(body.errors);
+    }
+    throw new Error(body?.error ?? "The save failed.");
+  }
+  if (body === null) {
+    throw new Error("The response was empty.");
+  }
+  return { updated: body.updated ?? 0, warnings: body.warnings ?? [] };
+}

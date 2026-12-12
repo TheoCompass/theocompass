@@ -89,7 +89,7 @@ export function QuestionCreatePage() {
   if (categories === null) {
     return (
       <>
-        <ModHeader unlocked onLock={lock} />
+        <ModHeader unlocked onLock={lock} section="New question" width="reading" />
         <main className="py-10 md:py-12">
           <Container width="reading">
             <p role="alert" className="text-body leading-relaxed text-punch-ink">

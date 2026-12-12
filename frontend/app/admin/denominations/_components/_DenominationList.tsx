@@ -1,7 +1,8 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { AlertTriangle, RotateCcw } from "lucide-react";
 import { Button } from "../../../_components/_Button";
 import { Container } from "../../../_components/_Container";
@@ -16,17 +17,29 @@ import {
   type DenominationSummary,
 } from "../_api";
 import { AdminGate } from "./_AdminGate";
+import { AdminPager } from "../../_components/_AdminPager";
+import { SortHeader, type SortDir } from "../../_components/_SortHeader";
+import {
+  FilterBar,
+  FilterChips,
+  FilterInput,
+  FilterSelect,
+  readFilter,
+  writeFilter,
+} from "../../_components/_TableFilters";
 
 /**
  * The denomination index: one row per record, with the validation column the
  * worker computes from shared/rules on load.
  *
- * The page never validates anything itself — it renders what the worker
- * returned — so the list, the editor and the CSV validator cannot disagree
+ * The page never validates anything itself -- it renders what the worker
+ * returned -- so the list, the editor and the CSV validator cannot disagree
  * about whether a record is clean. The list is capped at 250 rows by the API;
  * the filters are the way to narrow 230+ records down to the ones that need
  * work during the expansion.
  */
+
+const PAGE_SIZE = 50;
 
 const FILTERS: Array<{ value: DenominationFilter; label: string }> = [
   { value: "all", label: "All" },
@@ -34,6 +47,71 @@ const FILTERS: Array<{ value: DenominationFilter; label: string }> = [
   { value: "errors", label: "Errors" },
   { value: "missing_quick", label: "Missing quick" },
 ];
+
+const FILTER_KEYS = [
+  "did",
+  "name",
+  "family",
+  "active",
+  "answers",
+  "quick",
+  "validation",
+] as const;
+
+type ColumnKey = (typeof FILTER_KEYS)[number];
+
+const CHIP_LABELS: Record<ColumnKey, string> = {
+  did: "Id",
+  name: "Name",
+  family: "Family",
+  active: "Active",
+  answers: "Answers",
+  quick: "Quick",
+  validation: "Validation",
+};
+
+const CHIP_VALUES: Partial<Record<ColumnKey, Record<string, string>>> = {
+  active: { active: "Active", historic: "Historic" },
+  answers: { none: "None", some: "1 or more" },
+  quick: { complete: "Complete", incomplete: "Incomplete", none: "None answered" },
+  validation: { errors: "Errors", clean: "Clean" },
+};
+
+function parsePreset(value: string | null): DenominationFilter {
+  return FILTERS.some((option) => option.value === value)
+    ? (value as DenominationFilter)
+    : "all";
+}
+
+function matchesColumnFilters(row: DenominationSummary, filters: Record<ColumnKey, string>) {
+  const id = filters.did.toLowerCase();
+  if (id !== "" && !row.id.toLowerCase().includes(id)) return false;
+
+  const name = filters.name.toLowerCase();
+  if (name !== "" && !row.name.toLowerCase().includes(name)) return false;
+
+  if (filters.family !== "" && row.family !== filters.family) return false;
+
+  if (filters.active === "active" && !row.is_active) return false;
+  if (filters.active === "historic" && row.is_active) return false;
+
+  if (filters.answers === "none" && row.answer_count !== 0) return false;
+  if (filters.answers === "some" && row.answer_count === 0) return false;
+
+  if (filters.quick === "complete" && row.quick_answered < row.quick_total) return false;
+  if (
+    filters.quick === "incomplete" &&
+    !(row.quick_total > 0 && row.quick_answered > 0 && row.quick_answered < row.quick_total)
+  ) {
+    return false;
+  }
+  if (filters.quick === "none" && row.quick_answered !== 0) return false;
+
+  if (filters.validation === "errors" && row.validation.error_count === 0) return false;
+  if (filters.validation === "clean" && row.validation.error_count > 0) return false;
+
+  return true;
+}
 
 function validationCell(row: DenominationSummary) {
   if (row.validation.ok) {
@@ -49,12 +127,71 @@ function validationCell(row: DenominationSummary) {
   );
 }
 
+function sortValue(row: DenominationSummary, key: ColumnKey): string | number {
+  switch (key) {
+    case "did":
+      return row.id;
+    case "name":
+      return row.name === "" ? row.id : row.name;
+    case "family":
+      return row.family;
+    case "active":
+      return row.is_active ? 1 : 0;
+    case "answers":
+      return row.answer_count;
+    case "quick":
+      return row.quick_total === 0 ? -1 : row.quick_answered / row.quick_total;
+    case "validation":
+      return row.validation.error_count;
+  }
+}
+
+function compareRows(a: DenominationSummary, b: DenominationSummary, key: ColumnKey, dir: SortDir) {
+  const left = sortValue(a, key);
+  const right = sortValue(b, key);
+
+  if (typeof left === "number" && typeof right === "number") {
+    if (left === right) return a.id.localeCompare(b.id);
+    return dir === "asc" ? left - right : right - left;
+  }
+
+  const leftText = String(left);
+  const rightText = String(right);
+  if (leftText === "" && rightText !== "") return 1;
+  if (rightText === "" && leftText !== "") return -1;
+  if (leftText !== rightText) {
+    const compared = leftText.localeCompare(rightText, undefined, {
+      numeric: true,
+      sensitivity: "base",
+    });
+    if (compared !== 0) return dir === "asc" ? compared : -compared;
+  }
+  return a.id.localeCompare(b.id);
+}
+
 export function DenominationList() {
+  const router = useRouter();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+  const filter = parsePreset(searchParams.get("filter"));
+  const columnFilters = useMemo(
+    () =>
+      Object.fromEntries(
+        FILTER_KEYS.map((key) => [key, readFilter(searchParams, key)]),
+      ) as Record<ColumnKey, string>,
+    [searchParams],
+  );
+  const rawSort = readFilter(searchParams, "sort");
+  const sort: ColumnKey = FILTER_KEYS.includes(rawSort as ColumnKey)
+    ? (rawSort as ColumnKey)
+    : "name";
+  const dir: SortDir = readFilter(searchParams, "dir") === "desc" ? "desc" : "asc";
+  const rawPage = Number.parseInt(readFilter(searchParams, "page"), 10);
+
   const [code, setCode] = useState<string | null>(null);
   const [booting, setBooting] = useState(true);
   const [gateBusy, setGateBusy] = useState(false);
   const [list, setList] = useState<DenominationList | null>(null);
-  const [filter, setFilter] = useState<DenominationFilter>("all");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -76,24 +213,24 @@ export function DenominationList() {
       }
     } finally {
       setLoading(false);
+      setGateBusy(false);
     }
   }, []);
 
   useEffect(() => {
-    const stored = readModCode();
-    if (stored !== null) {
-      setCode(stored);
-      void load(stored, "all").finally(() => setBooting(false));
-    } else {
-      setBooting(false);
-    }
-  }, [load]);
+    setCode(readModCode());
+    setBooting(false);
+  }, []);
+
+  useEffect(() => {
+    if (code === null) return;
+    void load(code, filter);
+  }, [code, filter, load]);
 
   function unlock(nextCode: string) {
     setGateBusy(true);
     rememberModCode(nextCode);
     setCode(nextCode);
-    void load(nextCode, "all").finally(() => setGateBusy(false));
   }
 
   function lock() {
@@ -103,10 +240,77 @@ export function DenominationList() {
     setError(null);
   }
 
-  function changeFilter(nextFilter: DenominationFilter) {
-    setFilter(nextFilter);
-    if (code !== null) void load(code, nextFilter);
+  function updateParams(next: URLSearchParams) {
+    const query = next.toString();
+    router.replace(query === "" ? pathname : `${pathname}?${query}`, { scroll: false });
   }
+
+  function changeFilter(nextFilter: DenominationFilter) {
+    const next = new URLSearchParams(searchParams.toString());
+    if (nextFilter === "all") next.delete("filter");
+    else next.set("filter", nextFilter);
+    next.delete("page");
+    updateParams(next);
+  }
+
+  function changeColumn(key: ColumnKey, value: string) {
+    const next = writeFilter(searchParams, key, value);
+    next.delete("page");
+    updateParams(next);
+  }
+
+  function clearColumns() {
+    const next = new URLSearchParams(searchParams.toString());
+    for (const key of FILTER_KEYS) next.delete(key);
+    next.delete("page");
+    updateParams(next);
+  }
+
+  function changeSort(column: string) {
+    const next = new URLSearchParams(searchParams.toString());
+    if (next.get("sort") === column) {
+      next.set("dir", dir === "asc" ? "desc" : "asc");
+    } else {
+      next.set("sort", column);
+      next.delete("dir");
+    }
+    next.delete("page");
+    updateParams(next);
+  }
+
+  function setPage(page: number) {
+    const next = new URLSearchParams(searchParams.toString());
+    if (page <= 1) next.delete("page");
+    else next.set("page", String(page));
+    updateParams(next);
+  }
+
+  const families = useMemo(
+    () =>
+      Array.from(new Set((list?.data ?? []).map((row) => row.family).filter(Boolean))).sort(
+        (a, b) => a.localeCompare(b),
+      ),
+    [list],
+  );
+  const visibleRows = useMemo(
+    () =>
+      (list?.data ?? []).filter((row) => matchesColumnFilters(row, columnFilters)),
+    [list, columnFilters],
+  );
+  const sortedRows = useMemo(
+    () => [...visibleRows].sort((a, b) => compareRows(a, b, sort, dir)),
+    [visibleRows, sort, dir],
+  );
+  const pageCount = Math.max(1, Math.ceil(sortedRows.length / PAGE_SIZE));
+  const page = Math.min(Math.max(1, Number.isFinite(rawPage) ? rawPage : 1), pageCount);
+  const pageRows = sortedRows.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
+  const hasColumnFilters = FILTER_KEYS.some((key) => columnFilters[key] !== "");
+  const chips = FILTER_KEYS.filter((key) => columnFilters[key] !== "").map((key) => ({
+    key,
+    label: CHIP_LABELS[key],
+    value: CHIP_VALUES[key]?.[columnFilters[key]] ?? columnFilters[key],
+  }));
+  const fromPath = `${pathname}${searchParams.toString() ? `?${searchParams.toString()}` : ""}`;
 
   if (booting) {
     return (
@@ -130,16 +334,15 @@ export function DenominationList() {
 
   return (
     <>
-      <ModHeader unlocked onLock={lock} />
+      <ModHeader unlocked onLock={lock} section="Denominations" />
       <main className="py-10 md:py-12">
-        <Container width="reading">
+        <Container width="page">
           <SectionIntro
             level={1}
             size="heading"
             eyebrow="Moderator"
             title="Denominations"
-            lede="Every row is validated by shared/rules before it is rendered. Errors point at the record that needs work; the counts say how far its quick answers have got."
-            trailing={list === null ? undefined : `${list.total} shown`}
+            lede="Every row is validated by shared/rules before it is rendered. Filter any column, open a record, and come back to the same table."
           />
 
           <div role="group" aria-label="Filter denominations" className="mt-5 flex flex-wrap gap-1.5">
@@ -173,6 +376,85 @@ export function DenominationList() {
             </Button>
           </div>
 
+          <FilterBar>
+            <FilterInput
+              label="Id contains"
+              value={columnFilters.did}
+              onChange={(value) => changeColumn("did", value)}
+            />
+            <FilterInput
+              label="Name contains"
+              value={columnFilters.name}
+              onChange={(value) => changeColumn("name", value)}
+            />
+            <FilterSelect
+              label="Family"
+              value={columnFilters.family}
+              onChange={(value) => changeColumn("family", value)}
+              options={[
+                { value: "", label: "Any" },
+                ...families.map((family) => ({ value: family, label: family })),
+              ]}
+            />
+            <FilterSelect
+              label="Active"
+              value={columnFilters.active}
+              onChange={(value) => changeColumn("active", value)}
+              options={[
+                { value: "", label: "Any" },
+                { value: "active", label: "Active" },
+                { value: "historic", label: "Historic" },
+              ]}
+            />
+            <FilterSelect
+              label="Answers"
+              value={columnFilters.answers}
+              onChange={(value) => changeColumn("answers", value)}
+              options={[
+                { value: "", label: "Any" },
+                { value: "none", label: "None" },
+                { value: "some", label: "1 or more" },
+              ]}
+            />
+            <FilterSelect
+              label="Quick coverage"
+              value={columnFilters.quick}
+              onChange={(value) => changeColumn("quick", value)}
+              options={[
+                { value: "", label: "Any" },
+                { value: "complete", label: "Complete" },
+                { value: "incomplete", label: "Incomplete" },
+                { value: "none", label: "None answered" },
+              ]}
+            />
+            <FilterSelect
+              label="Validation"
+              value={columnFilters.validation}
+              onChange={(value) => changeColumn("validation", value)}
+              options={[
+                { value: "", label: "Any" },
+                { value: "errors", label: "Errors" },
+                { value: "clean", label: "Clean" },
+              ]}
+            />
+          </FilterBar>
+
+          {(hasColumnFilters || list !== null) && (
+            <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
+              <p className="meta">
+                {list === null
+                  ? "Loading\u2026"
+                  : `Showing ${sortedRows.length === 0 ? 0 : (page - 1) * PAGE_SIZE + 1}\u2013${Math.min(page * PAGE_SIZE, sortedRows.length)} of ${sortedRows.length}`}
+              </p>
+              <FilterChips chips={chips} onRemove={(key) => changeColumn(key as ColumnKey, "")} />
+              {hasColumnFilters && (
+                <Button variant="ghost" size="sm" onClick={clearColumns}>
+                  Clear filters
+                </Button>
+              )}
+            </div>
+          )}
+
           {error !== null && (
             <p
               role="alert"
@@ -184,74 +466,117 @@ export function DenominationList() {
           )}
 
           {list !== null && list.data.length === 0 && !loading && (
-            <p className="mt-6 text-body text-ink-muted">No denominations match this filter.</p>
+            <div className="well mt-6 p-8 text-center">
+              <p className="text-body text-ink">No denominations match this filter.</p>
+              <Button variant="secondary" size="sm" className="mt-3" onClick={() => changeFilter("all")}>
+                Show every record
+              </Button>
+            </div>
           )}
 
-          {list !== null && list.data.length > 0 && (
-            <div className="card mt-5 overflow-x-auto p-0">
-              <table className="w-full min-w-[46rem] border-collapse text-left">
-                <thead>
-                  <tr className="border-b border-rule">
-                    <th scope="col" className="meta px-4 py-2.5 font-normal">
-                      Id
-                    </th>
-                    <th scope="col" className="meta px-4 py-2.5 font-normal">
-                      Name
-                    </th>
-                    <th scope="col" className="meta px-4 py-2.5 font-normal">
-                      Family
-                    </th>
-                    <th scope="col" className="meta px-4 py-2.5 text-right font-normal">
-                      Active
-                    </th>
-                    <th scope="col" className="meta px-4 py-2.5 text-right font-normal">
-                      Answers
-                    </th>
-                    <th scope="col" className="meta px-4 py-2.5 text-right font-normal">
-                      Quick
-                    </th>
-                    <th scope="col" className="meta px-4 py-2.5 font-normal">
-                      Validation
-                    </th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {list.data.map((row) => (
-                    <tr key={row.id} className="border-b border-rule last:border-b-0 hover:bg-muted-soft">
-                      <td className="px-4 py-2.5">
-                        <span className="num text-meta text-ink-muted">{row.id}</span>
-                      </td>
-                      <td className="px-4 py-2.5">
-                        <Link
-                          href={`/admin/denominations/${encodeURIComponent(row.id)}`}
-                          className="text-control font-medium text-ink underline-offset-2 hover:text-accent-deep hover:underline"
-                        >
-                          {row.name === "" ? row.id : row.name}
-                        </Link>
-                      </td>
-                      <td className="px-4 py-2.5 text-meta text-ink-soft">{row.family}</td>
-                      <td className="num px-4 py-2.5 text-right text-meta text-ink-soft">
-                        {row.is_active ? "yes" : "no"}
-                      </td>
-                      <td className="num px-4 py-2.5 text-right text-meta text-ink-soft">
-                        {row.answer_count}
-                      </td>
-                      <td className="num px-4 py-2.5 text-right text-meta text-ink-soft">
-                        {row.quick_answered}/{row.quick_total}
-                      </td>
-                      <td className="px-4 py-2.5">{validationCell(row)}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+          {list !== null && list.data.length > 0 && visibleRows.length === 0 && (
+            <div className="well mt-6 p-8 text-center">
+              <p className="text-body text-ink">No rows match these column filters.</p>
+              <Button variant="secondary" size="sm" className="mt-3" onClick={clearColumns}>
+                Clear filters
+              </Button>
             </div>
+          )}
+
+          {pageRows.length > 0 && (
+            <>
+              <ul className="mt-4 space-y-2 md:hidden">
+                {pageRows.map((row) => (
+                  <li key={row.id}>
+                    <Link
+                      href={`/admin/denominations/${encodeURIComponent(row.id)}?from=${encodeURIComponent(fromPath)}`}
+                      className="card lift block p-3 shadow-plate hover:bg-paper"
+                    >
+                      <span className="flex items-start justify-between gap-3">
+                        <span className="min-w-0 text-control font-medium text-ink">
+                          {row.name === "" ? row.id : row.name}
+                        </span>
+                        <span className="num shrink-0 text-meta text-ink-muted">{row.id}</span>
+                      </span>
+                      <dl className="mt-2 grid grid-cols-2 gap-x-3 gap-y-1.5">
+                        <div>
+                          <dt className="meta">Family</dt>
+                          <dd className="text-control text-ink-soft">{row.family}</dd>
+                        </div>
+                        <div>
+                          <dt className="meta">Answers</dt>
+                          <dd className="num text-control text-ink-soft">{row.answer_count}</dd>
+                        </div>
+                        <div>
+                          <dt className="meta">Quick</dt>
+                          <dd className="num text-control text-ink-soft">
+                            {row.quick_answered}/{row.quick_total}
+                          </dd>
+                        </div>
+                        <div>
+                          <dt className="meta">Validation</dt>
+                          <dd className="text-control">{validationCell(row)}</dd>
+                        </div>
+                      </dl>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+
+              <div className="card mt-4 hidden max-h-[70vh] overflow-auto shadow-plate md:block">
+                <table className="w-full min-w-[46rem] border-collapse text-left">
+                  <thead className="sticky top-0 z-20 bg-paper-raised">
+                    <tr>
+                      <SortHeader label="Id" column="did" sort={sort} dir={dir} onSort={changeSort} />
+                      <SortHeader label="Name" column="name" sort={sort} dir={dir} onSort={changeSort} />
+                      <SortHeader label="Family" column="family" sort={sort} dir={dir} onSort={changeSort} />
+                      <SortHeader label="Active" column="active" sort={sort} dir={dir} onSort={changeSort} align="right" />
+                      <SortHeader label="Answers" column="answers" sort={sort} dir={dir} onSort={changeSort} align="right" />
+                      <SortHeader label="Quick" column="quick" sort={sort} dir={dir} onSort={changeSort} align="right" />
+                      <SortHeader label="Validation" column="validation" sort={sort} dir={dir} onSort={changeSort} />
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {pageRows.map((row) => (
+                      <tr key={row.id} className="border-b border-rule last:border-b-0 hover:bg-muted-soft">
+                        <td className="px-3 py-2.5">
+                          <span className="num text-meta text-ink-muted">{row.id}</span>
+                        </td>
+                        <td className="px-3 py-2.5">
+                          <Link
+                            href={`/admin/denominations/${encodeURIComponent(row.id)}?from=${encodeURIComponent(fromPath)}`}
+                            className="text-control font-medium text-ink underline-offset-2 hover:text-accent-deep hover:underline"
+                          >
+                            {row.name === "" ? row.id : row.name}
+                          </Link>
+                        </td>
+                        <td className="px-3 py-2.5 text-meta text-ink-soft">{row.family}</td>
+                        <td className="num px-3 py-2.5 text-right text-meta text-ink-soft">
+                          {row.is_active ? "yes" : "no"}
+                        </td>
+                        <td className="num px-3 py-2.5 text-right text-meta text-ink-soft">
+                          {row.answer_count}
+                        </td>
+                        <td className="num px-3 py-2.5 text-right text-meta text-ink-soft">
+                          {row.quick_answered}/{row.quick_total}
+                        </td>
+                        <td className="px-3 py-2.5">{validationCell(row)}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+
+              <AdminPager page={page} pageSize={PAGE_SIZE} total={sortedRows.length} onPage={setPage} />
+            </>
           )}
 
           {loading && list === null && <p className="meta mt-6">Loading&hellip;</p>}
 
           <p className="mt-6 text-meta leading-snug text-ink-muted">
-            The API returns at most 250 rows per request and filters run server-side, so the
-            errors and missing-quick views stay cheap while the record count grows.
+            The API returns at most 250 rows per request; the presets narrow the request and
+            the column filters narrow the loaded rows. Filter, sort and page keys live in the
+            URL, so opening a record and coming back restores the same table.
           </p>
         </Container>
       </main>

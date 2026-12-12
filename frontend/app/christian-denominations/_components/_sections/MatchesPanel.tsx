@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { ArrowRight, ChevronDown } from "lucide-react";
 import { Button } from "../../../_components/_Button";
 import { Heading } from "../../../_components/_Heading";
@@ -27,6 +28,7 @@ export function MatchesPanel({
   onStartCompare,
   onOpenFingerprint,
   onOpenCompass,
+  onOpenRecord,
 }: {
   selection: ResultSelection | null;
   rank: number;
@@ -37,6 +39,7 @@ export function MatchesPanel({
   onStartCompare: (id: string | null) => void;
   onOpenFingerprint: () => void;
   onOpenCompass: () => void;
+  onOpenRecord: (href: string, label: string) => void;
 }) {
   if (!selection) {
     return (
@@ -161,6 +164,22 @@ export function MatchesPanel({
             selection.members ? selection.members : null,
           ]}
         />
+
+        <button
+          type="button"
+          onClick={() =>
+            onOpenRecord(
+              isFamily
+                ? `/denominations?family=${encodeURIComponent(selection.key)}&from=results`
+                : `/denominations/${encodeURIComponent(selection.key)}?from=results`,
+              selection.name,
+            )
+          }
+          className="mt-3 inline-flex items-center gap-1.5 text-control font-medium text-cerulean-900 underline decoration-cerulean-300 underline-offset-2 transition-colors hover:decoration-cerulean-900"
+        >
+          {isFamily ? "Browse this family" : "Read the full record"}
+          <ArrowRight aria-hidden className="h-4 w-4" />
+        </button>
       </div>
 
       {/* `open:` on the `<details>`, so the summary and its body are one surface
@@ -218,6 +237,12 @@ export function MatchesPanel({
             <Button variant="secondary" size="sm" onClick={onOpenCompass}>
               Find it on the compass
             </Button>
+            <Link
+              href="/denominations"
+              className="text-control font-medium text-ink-muted underline decoration-rule-strong underline-offset-2 transition-colors hover:text-ink"
+            >
+              Browse all traditions
+            </Link>
           </div>
 
           {/* A `meta` label over an ordinary row, not a box: the bordered

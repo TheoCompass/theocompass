@@ -34,6 +34,7 @@ export function RunnerUpList({
   onOpenFingerprint,
   listLabel,
   pageSize,
+  onOpenRecord,
 }: {
   items: RunnerUpItem[];
   total: number;
@@ -47,6 +48,7 @@ export function RunnerUpList({
   listLabel: string;
   /** Collapsed page size, so "Show fewer" can agree with the caller. */
   pageSize: number;
+  onOpenRecord: (href: string, label: string) => void;
 }) {
   if (items.length === 0) return null;
 
@@ -174,6 +176,20 @@ export function RunnerUpList({
                     />
 
                     <div className="mt-3 flex flex-wrap items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          onOpenRecord(
+                            item.kind === "family"
+                              ? `/denominations?family=${encodeURIComponent(item.family ?? item.name)}&from=results`
+                              : `/denominations/${encodeURIComponent(item.key)}?from=results`,
+                            item.name,
+                          )
+                        }
+                        className="text-control font-medium text-cerulean-900 underline decoration-cerulean-300 underline-offset-2 transition-colors hover:decoration-cerulean-900"
+                      >
+                        {item.kind === "family" ? "Browse this family" : "Read the full record"}
+                      </button>
                       {item.dimCoords && (
                         <Button
                           variant="secondary"

@@ -16,7 +16,16 @@ import { QuestionEditor } from "./_QuestionEditor";
  * between the gate, a load error and the form, and a 401 locks back to the gate
  * instead of showing a form whose save would fail.
  */
-export function QuestionEditorPage({ id }: { id: string }) {
+export function QuestionEditorPage({
+  id,
+  mode = "edit",
+  backHref,
+}: {
+  id: string;
+  mode?: "edit" | "view";
+  /** The filtered list the record was opened from, already validated by the route. */
+  backHref?: string;
+}) {
   const [code, setCode] = useState<string | null>(null);
   const [record, setRecord] = useState<QuestionRecordView | null>(null);
   const [categories, setCategories] = useState<string[]>([]);
@@ -82,7 +91,7 @@ export function QuestionEditorPage({ id }: { id: string }) {
     return (
       <AdminGate
         title={id}
-        lede="Unlocking opens this question and its answer options. The 12-axis scoring vectors below are read-only in this slice."
+        lede="Unlocking opens this question, its answer options, its hidden-dimensions row and one 12-axis scoring matrix. The matrix saves the whole question in one write."
         onSubmit={unlock}
         busy={gateBusy}
         error={error}
@@ -93,7 +102,7 @@ export function QuestionEditorPage({ id }: { id: string }) {
   if (record === null) {
     return (
       <>
-        <ModHeader unlocked onLock={lock} />
+        <ModHeader unlocked onLock={lock} section="Question" width="reading" />
         <main className="py-10 md:py-12">
           <Container width="reading">
             <p role="alert" className="text-body leading-relaxed text-punch-ink">
@@ -113,5 +122,14 @@ export function QuestionEditorPage({ id }: { id: string }) {
     );
   }
 
-  return <QuestionEditor code={code} initial={record} categories={categories} onLock={lock} />;
+  return (
+    <QuestionEditor
+      code={code}
+      initial={record}
+      categories={categories}
+      onLock={lock}
+      mode={mode}
+      backHref={backHref}
+    />
+  );
 }

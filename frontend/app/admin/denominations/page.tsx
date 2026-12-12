@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { DenominationList } from "./_components/_DenominationList";
 
@@ -17,5 +18,9 @@ export const metadata: Metadata = {
 };
 
 export default function DenominationsRoute() {
-  return <DenominationList />;
+  return (
+    <Suspense fallback={<p className="meta mx-auto max-w-md px-5 py-12">Loading&hellip;</p>}>
+      <DenominationList />
+    </Suspense>
+  );
 }
