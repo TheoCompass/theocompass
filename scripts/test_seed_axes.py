@@ -72,3 +72,29 @@ assert 'axis_range' in stderr.getvalue(), stderr.getvalue()
 assert 'fixture:9:Super_Nat' in stderr.getvalue(), stderr.getvalue()
 
 print('✅ gate: invalid cell exits 1 and leaves seed.sql byte-identical')
+
+# Schema lives in migrations/0011_reference_schema.sql; the generated seed may
+# only DELETE and INSERT. Reintroducing a DROP or CREATE here would let a seed
+# destroy a column a migration added (0010's answer_option_id), which is the
+# exact failure this file's neighbours exist to prevent.
+GENERATOR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'generate_sql_seed.py')
+SOURCE = open(GENERATOR, encoding='utf-8').read()
+for ddl in ('DROP TABLE', 'CREATE TABLE', 'ALTER TABLE', 'CREATE INDEX'):
+    assert ddl not in SOURCE, f'{ddl} belongs in migrations/, not the seed generator'
+
+print('✅ ownership: the generator emits DDL for no table')
+
+# Every migration on disk must be tracked, or a clone silently lacks schema it
+# needs (0009 and 0010 were both untracked until F1 committed them).
+import subprocess
+MIGRATIONS = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'theocompass-api', 'migrations')
+on_disk = sorted(name for name in os.listdir(MIGRATIONS) if name.endswith('.sql'))
+REPO_ROOT = os.path.dirname(os.path.dirname(MIGRATIONS))
+tracked = subprocess.run(
+    ['git', 'ls-files', '--', 'theocompass-api/migrations'],
+    cwd=REPO_ROOT, capture_output=True, text=True, check=True,
+).stdout.split()
+untracked = sorted(set(on_disk) - {os.path.basename(path) for path in tracked})
+assert not untracked, f'untracked migration(s): {", ".join(untracked)}'
+
+print(f'✅ migrations: all {len(on_disk)} files are tracked')

@@ -275,59 +275,28 @@ def main(check_only=False):
     sql_statements.append("-- INITIALIZE SCHEMAS")
     sql_statements.append("-- ==========================================")
     
-    # We added the 6 sequence columns to the questions table here!
-    schema_sql = """
-    -- 1. Wipe existing tables clean to prevent schema conflicts
-    DROP TABLE IF EXISTS denominations;
-    DROP TABLE IF EXISTS questions;
-    DROP TABLE IF EXISTS answer_options;
-    DROP TABLE IF EXISTS denomination_answers;
-    -- denomination_selected_options is deliberately NOT dropped: migration 0010
-    -- adds answer_option_id/answer_option_ids to it and D1 records 0010 as
-    -- applied, so dropping the table here silently destroyed those columns on
-    -- every seed while the migration never re-ran. Its rows are still replaced
-    -- below (DELETE + re-insert) and the ids are re-derived from 0010's backfill.
-    DROP TABLE IF EXISTS denomination_compass_coordinates;
-    DROP TABLE IF EXISTS hidden_dimensions;
-    DROP TABLE IF EXISTS answer_scoring;
-    DROP TABLE IF EXISTS denomination_families;
-    DROP TABLE IF EXISTS app_meta;
-
-    -- 2. Recreate tables with correct schemas
-    CREATE TABLE denominations (id TEXT PRIMARY KEY, name TEXT, family TEXT, founded_year TEXT, region_origin TEXT, description TEXT, is_active INTEGER DEFAULT 1, est_members_global REAL);
-    
-    CREATE TABLE questions (
-        id TEXT PRIMARY KEY, 
-        category_code TEXT, 
-        priority_score REAL, 
-        full_text TEXT,
-        include_quick INTEGER,
-        display_order_quick REAL,
-        include_standard INTEGER,
-        display_order_standard REAL,
-        include_deep INTEGER,
-        display_order_deep REAL
-    );
-    
-    CREATE TABLE answer_options (id TEXT PRIMARY KEY, question_id TEXT, answer_text TEXT, theological_label TEXT, description TEXT);
-    
-    CREATE TABLE denomination_answers (denomination_id TEXT, question_id TEXT, certainty REAL, tolerance REAL, PRIMARY KEY (denomination_id, question_id));
-    
-    CREATE TABLE IF NOT EXISTS denomination_selected_options (denomination_id TEXT, question_id TEXT, answer_text TEXT, answer_option_id TEXT, answer_option_ids TEXT);
-    CREATE INDEX IF NOT EXISTS idx_dso_option ON denomination_selected_options(answer_option_id);
-    DELETE FROM denomination_selected_options;
-    
-    CREATE TABLE denomination_compass_coordinates (denomination_id TEXT, mode TEXT, family TEXT, tolerance_score REAL, certainty_score REAL, theol_cons_lib_avg REAL, social_cons_lib_avg REAL, counter_pro_modern_avg REAL, super_nat_avg REAL, cult_sep_eng_avg REAL, cleric_egal_avg REAL, div_hum_agency_avg REAL, commun_indiv_avg REAL, liturg_spont_avg REAL, sacram_funct_avg REAL, literal_crit_avg REAL, intellect_exper_avg REAL, PRIMARY KEY (denomination_id, mode));
-    
-    CREATE TABLE hidden_dimensions (question_id TEXT PRIMARY KEY, theol_cons_lib REAL, social_cons_lib REAL, counter_pro_modern REAL, super_nat REAL, cult_sep_eng REAL, cleric_egal REAL, div_hum_agency REAL, commun_indiv REAL, liturg_spont REAL, sacram_funct REAL, literal_crit REAL, intellect_exper REAL);
-    
-    CREATE TABLE answer_scoring (answer_id TEXT PRIMARY KEY, theol_cons_lib REAL, social_cons_lib REAL, counter_pro_modern REAL, super_nat REAL, cult_sep_eng REAL, cleric_egal REAL, div_hum_agency REAL, commun_indiv REAL, liturg_spont REAL, sacram_funct REAL, literal_crit REAL, intellect_exper REAL);
-
-    CREATE TABLE app_meta (key TEXT PRIMARY KEY, value TEXT);
-    """
-
-    
-    sql_statements.append(schema_sql)
+    # Schema is owned by migrations/0011_reference_schema.sql. The seed replaces
+    # rows only: it emits no DROP and no CREATE, so re-seeding can never destroy
+    # a column a migration added — the class of bug where 0010's
+    # answer_option_id/answer_option_ids columns vanished on every seed while D1
+    # still recorded 0010 as applied, so the migration never re-ran.
+    #
+    # Children before parents. No foreign keys are declared in D1, so this order
+    # is for determinism and copy-paste safety, not constraint order.
+    sql_statements.append("-- 1. Clear reference rows (schema lives in migrations/)")
+    for table in (
+        "denomination_selected_options",
+        "denomination_answers",
+        "denomination_compass_coordinates",
+        "answer_scoring",
+        "hidden_dimensions",
+        "answer_options",
+        "questions",
+        "denominations",
+        "denomination_families",
+        "app_meta",
+    ):
+        sql_statements.append(f"DELETE FROM {table};")
 
     # 0.6 Dataset version stamp (used by API responses + feedback/report tagging)
     dataset_version = compute_dataset_version()
@@ -362,16 +331,6 @@ def main(check_only=False):
     df_families = pd.read_csv(FILES['families'])
     
     sql_statements.append("-- TABLE denomination_families")
-    sql_statements.append("DROP TABLE IF EXISTS denomination_families;")
-    sql_statements.append("""
-    CREATE TABLE denomination_families (
-        family_name TEXT PRIMARY KEY,
-        century TEXT,
-        region_origin TEXT,
-        approx_members TEXT,
-        description TEXT
-    );
-    """)
     
     for _, row in df_families.iterrows():
         name = clean_str(row['Family_Name'])

@@ -148,34 +148,11 @@ function axisValues(
 }
 
 beforeAll(async () => {
+  // The reference schema comes from migrations/0011_reference_schema.sql (the
+  // database is migrated, never seeded); this file only writes fixture rows.
+  // Do not add CREATE TABLE here — a spec that owns its own copy of the schema
+  // would pass even if a migration stopped creating the table.
   await env.DB.batch([
-    env.DB.prepare(`CREATE TABLE questions (
-      id TEXT PRIMARY KEY,
-      category_code TEXT,
-      priority_score REAL,
-      full_text TEXT,
-      include_quick INTEGER,
-      display_order_quick REAL,
-      include_standard INTEGER,
-      display_order_standard REAL,
-      include_deep INTEGER,
-      display_order_deep REAL
-    )`),
-    env.DB.prepare(
-      'CREATE TABLE IF NOT EXISTS answer_options (id TEXT PRIMARY KEY, question_id TEXT, answer_text TEXT, theological_label TEXT, description TEXT)'
-    ),
-    env.DB.prepare(
-      `CREATE TABLE hidden_dimensions (question_id TEXT PRIMARY KEY, ${DIMENSION_COLUMNS.join(
-        ' REAL, '
-      )} REAL)`
-    ),
-    env.DB.prepare(
-      `CREATE TABLE answer_scoring (answer_id TEXT PRIMARY KEY, ${DIMENSION_COLUMNS.join(
-        ' REAL, '
-      )} REAL)`
-    ),
-    env.DB.prepare('CREATE TABLE app_meta (key TEXT PRIMARY KEY, value TEXT)'),
-
     env.DB.prepare(insertRow('app_meta', { key: 'dataset_version', value: 'test-dataset' })),
     env.DB.prepare(
       insertRow('questions', {

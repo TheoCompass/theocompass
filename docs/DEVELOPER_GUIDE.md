@@ -424,8 +424,8 @@ npx wrangler d1 execute theocompass-db --remote \
 Migration `migrations/0004_issue_reports.sql` extends the `issue_reports` table
 created in `0001` with `flag_id`, `status`, `mode`, `question_index`,
 `app_version`, `notified_at` and `updated_at`, plus the flag/created/question/
-status indexes. `reset.sql` drops reference tables only, so a `data:sync-remote`
-re-seed keeps every report. `test/issue-reports.spec.ts` pins the happy path,
+status indexes. `reset.sql` clears reference rows only (it never drops a table), so a
+`data:sync-remote` re-seed keeps every report. `test/issue-reports.spec.ts` pins the happy path,
 idempotency, validation, note truncation, the hourly cap, the code on the read
 and write queue endpoints, the `404`/`400` ids, and the raw MIME the mail channel
 sends (a `Message-ID` that is present and unique per send).

@@ -4,7 +4,7 @@ Read-only audit of unenforced rules in this repository, run on 2026-12-12.
 Measured against the working tree, which was substantially dirty at the time, not against a clean checkout of `main`.
 "Enforced" means a local command would go red if someone ran it; the repository has no CI and no git hook.
 The 40-claim checklist, the enforcement baseline and the gap-hunt plan were produced at the plan gate and are not reproduced here; each finding names the claim it tests.
-Next action: F1 — `scripts/generate_sql_seed.py` drops the table `0010` alters, so `0009` and `0010` stay uncommitted until that is fixed.
+Next action: F5 — admin authorisation is 16 copy-pasted guards with no route-level assertion. F1–F4 and F16 are fixed; each row's `**Status**` line says how.
 
 ## Baseline measured at audit time
 
@@ -122,6 +122,7 @@ Suite status is recorded as a baseline only. It is not evidence that any claim i
   ```
 - **Blast radius** — **Silent.** A clone gets a schema without `source_refs` (the provenance feature) and without 0010; the on-disk suite reads the working tree, so it cannot see the difference.
 - **Enforce by** — A tracked-file assertion in a check script (`git ls-files --error-unmatch migrations/*`) plus a "every `CREATE TABLE` in `generate_sql_seed.py` has a migration" grep test.
+- **Status** — **Fixed.** `migrations/0011_reference_schema.sql` creates all ten reference tables (and `idx_dso_option`) with `IF NOT EXISTS`, so a blank database now has the schema after `migrations apply` and nothing to do on production; the seeder emits only `DELETE`/`INSERT`, and `scripts/test_seed_axes.py` fails if `DROP TABLE`/`CREATE TABLE` returns to it. `reset.sql` clears rows instead of dropping tables and now carries the header `0009` cites ("user data is never touched"), making that citation true. `test/schema.spec.ts` applies the migrations to an empty D1 and asserts the ten tables, both 0010 columns and the index — it fails against the pre-fix tree. Both migrations are tracked (0009/0010 landed with F1) and the tracked-file assertion is now part of `test_seed_axes.py`. The `multiselect` spec, which hand-rolled a third copy of the schema, now only writes fixture rows.
 
 ### F5 — medium — admin auth is 16 copy-pasted guards with no route-level assertion
 
