@@ -1,5 +1,5 @@
 // Add KV to your Env interface
-import { computeCertaintyAxis } from "./axis-scores";
+import { computeCertaintyAxis, computeToleranceAxis } from "./axis-scores";
 import { adminGate, handleGetRoadmap, handlePatchRoadmapTask, handleUnlockRoadmap } from "./roadmap";
 import {
   handleGetAdminDenomination,
@@ -1174,32 +1174,25 @@ results.sort((a: any, b: any) => b.matchPercentage - a.matchPercentage);
     });
 
 // 2. Calculate the 13th Axis: Tolerance Score
-let tolWeightedSum = 0;
-let tolTotalWeight = 0;
-
+//     The arithmetic lives in shared/rules/axis-scores.js, the same module the
+//     precompute engine imports for the denomination calibration CSV.
 console.log("--- STARTING TOLERANCE CALC ---");
 
-userAnswersArray.forEach(userAns => {
-  const uPosture = getPosture(userAns.isSilence, userAns.silenceType);
-  if (uPosture !== 'affirmed') return;
+const tolAxis = computeToleranceAxis(
+  userAnswersArray.map(userAns => {
+    const convinced = getPosture(userAns.isSilence, userAns.silenceType) === 'affirmed';
+    const cVal = Number(userAns.certainty ?? 2);
+    const tVal = Number(userAns.tolerance ?? 2);
+    if (convinced) {
+      console.log(`QID: ${userAns.questionId} | C: ${cVal} | T: ${tVal}`);
+    }
+    return { certainty: cVal, tolerance: tVal, isSilence: !convinced };
+  })
+);
 
-  const cVal = Number(userAns.certainty ?? 2);
-  const tVal = Number(userAns.tolerance ?? 2);
-
-  const severityMultiplier = 1 + Math.pow(Math.abs(tVal - 2), 1.5);
-  const wT = (1 + cVal) * severityMultiplier;
-
-  console.log(`QID: ${userAns.questionId} | C: ${cVal} | T: ${tVal} | wT: ${wT.toFixed(2)}`);
-
-  tolWeightedSum += (tVal * wT);
-  tolTotalWeight += wT;
-});
-
-let userTolerance = 50;
-if (tolTotalWeight > 0) {
-  const averageTValue = tolWeightedSum / tolTotalWeight;
-  userTolerance = Number((averageTValue * 25).toFixed(1));
-  console.log(`FINAL TOLERANCE -> Sum: ${tolWeightedSum.toFixed(2)} | Weight: ${tolTotalWeight.toFixed(2)} | Score: ${userTolerance}`);
+const userTolerance = tolAxis.score;
+if (tolAxis.totalWeight > 0) {
+  console.log(`FINAL TOLERANCE -> Sum: ${tolAxis.weightedSum.toFixed(2)} | Weight: ${tolAxis.totalWeight.toFixed(2)} | Score: ${userTolerance}`);
 }
 
 // 2b. Calculate the 14th Axis: Certainty Score (0-3 scale mapped to 0-100)

@@ -10,6 +10,10 @@ const ROOT = path.join(__dirname, '..');
 const DATA_DIR = path.join(ROOT, 'data'); // Look for CSVs here
 const OUT_DIR = path.join(ROOT, 'precomputed'); // Save results here
 
+// One copy of the axis arithmetic, shared with the Worker (see F6 in
+// docs/audits/2026-12-12-deterministic-foundations.md).
+const { certaintyScore, toleranceScore } = require(path.join(ROOT, 'shared', 'rules', 'axis-scores.js'));
+
 // Helper to easily read and parse a CSV file
 function readCSV(filename) {
   const filePath = path.join(DATA_DIR, filename); // Updated to use DATA_DIR
@@ -381,52 +385,40 @@ function computeDimCoords(profileAnswers, activeQids = null) {
 }
 
 function computeToleranceScore(profileAnswers, activeQids = null) {
-  let weightedSum = 0, totalWeight = 0;
+  // The arithmetic lives in shared/rules/axis-scores.js -- the same module the
+  // Worker imports, so the calibration CSV and the API cannot drift apart.
+  const samples = [];
   for (const question of theoData.questions) {
     if (activeQids && !activeQids.has(question.Question_ID)) continue;
     const entry = profileAnswers[question.Question_ID];
     if (!entry || entry.posture !== TC.POSTURE.AFFIRMED) continue;
-    
-    const cVal = entry.C ?? 0;
-    const tVal = entry.T ?? 2;
-    
-    // NEW LOGIC: Weight scales up exponentially as T moves away from neutral (2)
-    const severityMultiplier = 1 + Math.pow(Math.abs(tVal - 2), 1.5);
-    const wT = (1 + cVal) * severityMultiplier;
-    
-    weightedSum += tVal * wT;
-    totalWeight += wT;
+    // A blank stance is inferred as apathetic silence, hence C = 0.
+    samples.push({ certainty: entry.C ?? 0, tolerance: entry.T ?? 2 });
   }
-  return totalWeight > 0 ? Math.round((weightedSum / totalWeight) * 25 * 1000) / 1000 : 50;
+  return toleranceScore(samples).score;
 }
 
 /**
- * The 14th Axis: Certainty (0-3 scale mapped to 0-100).
+ * The 14th Axis: Certainty (0-3 mapped to 0-100). Affirmed-only, weighted by
+ * the QUESTION's priority instead of by tolerance severity -- being certain
+ * about the Trinity outranks being certain about a minor question. A
+ * denomination that answers "Certain" everywhere scores exactly 100 regardless
+ * of weights; that is semantically correct, not a tie-break bug.
  *
- * Mirrors computeToleranceScore's shape (affirmed-only weighted average), but
- * weights each affirmed answer by the QUESTION's priority instead of by
- * tolerance severity. Being certain about the Trinity should outweigh being
- * certain about a minor question.
- *
- * Note: a denomination that answers "Certain" to every question will always
- * score exactly 100, regardless of weights -- that is semantically correct,
- * not a tie-break bug. Priority weighting only re-ranks traditions that are
- * selectively certain.
+ * Formula and rounding: shared/rules/axis-scores.js.
  */
 function computeCertaintyScore(profileAnswers, activeQids = null) {
-  let weightedSum = 0, totalWeight = 0;
+  const samples = [];
   for (const question of theoData.questions) {
     if (activeQids && !activeQids.has(question.Question_ID)) continue;
     const entry = profileAnswers[question.Question_ID];
     if (!entry || entry.posture !== TC.POSTURE.AFFIRMED) continue;
-
-    const cVal = entry.C ?? 0;                            // 0 Not Sure -> 3 Certain
-    const wC = baseWeight(question.Priority_Score ?? 5);  // same baseWeight as the dims
-
-    weightedSum += cVal * wC;
-    totalWeight += wC;
+    samples.push({
+      certainty: entry.C ?? 0,
+      weight: baseWeight(question.Priority_Score ?? 5),
+    });
   }
-  return totalWeight > 0 ? Math.round((weightedSum / totalWeight) * (100 / 3) * 1000) / 1000 : 50;
+  return certaintyScore(samples).score;
 }
 
 

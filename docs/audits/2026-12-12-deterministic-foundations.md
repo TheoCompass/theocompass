@@ -4,7 +4,7 @@ Read-only audit of unenforced rules in this repository, run on 2026-12-12.
 Measured against the working tree, which was substantially dirty at the time, not against a clean checkout of `main`.
 "Enforced" means a local command would go red if someone ran it; the repository has no CI and no git hook.
 The 40-claim checklist, the enforcement baseline and the gap-hunt plan were produced at the plan gate and are not reproduced here; each finding names the claim it tests.
-Next action: F5 — admin authorisation is 16 copy-pasted guards with no route-level assertion. F1–F4 and F16 are fixed; each row's `**Status**` line says how.
+Next action: F7 — `shared/rules` calls itself the only rule implementation while `labels.js`, the validator schema and `_constants.ts` each carry a copy of the label/axis sets. F1–F6 and F16 are fixed; each row's `**Status**` line says how.
 
 ## Baseline measured at audit time
 
@@ -144,6 +144,7 @@ Suite status is recorded as a baseline only. It is not evidence that any claim i
 - **Evidence** — `$ git ls-files | xargs grep -ln build_precomputed` → README, docs, `changelog.generated.ts`, `generate_sql_seed.py`, `index.ts` — **no test file**. The two implementations already differ in rounding (`.toFixed(3)` vs `.toFixed(1)`).
 - **Blast radius** — **Silent.** Denominations and users diverge on the same axis; matches shift by fractions that no one can attribute.
 - **Enforce by** — A cross-check test comparing `computeCertaintyScore`'s output with `computeCertaintyAxis`'s on shared fixtures (and the same for tolerance), or a single shared module both import.
+- **Status** — **Fixed.** The arithmetic now lives once, in `shared/rules/axis-scores.js`: `certaintyScore` (affirmed-only, caller-weighted, ×100/3) and `toleranceScore` (severity-weighted, ×25), both at 3 dp with an unrounded `mean` beside it. `scripts/build_precomputed.js` keeps only data adapters and imports the module; `theocompass-api/src/axis-scores.ts` delegates and applies the documented 1 dp API boundary (`toFixed(1)` on `mean`), and the inline 13th-axis loop in `theocompass-api/src/index.ts` is now `computeToleranceAxis`. Two caller-owned differences are deliberate and documented in the module header, not drift: a blank priority (`?? 5` vs `|| 5`) and a missing slider (`C = 0` vs `2`), because a blank stance reads as apathetic silence on the CSV side. Proof: regenerating with the shared module left `precomputed/` byte-identical (`git status --short precomputed/` empty); `test/axis-scores.spec.ts` pins hand-computed vectors at 3 dp and asserts the API equals `round(mean, 1)`; `scripts/check_axis_single_source.py` (`npm run check:axis-source`) exits 1 when either consumer reintroduces its own arithmetic (verified by injecting `weightedSum += 1`, then restoring the file).
 
 ### F7 — medium — `shared/rules` is "the only rule implementation" — and three copies of the label/axis sets agree only by luck
 

@@ -8,6 +8,7 @@
     "denominations:export": "python3 scripts/export_denominations_csv.py",
     "data:export-all": "sh -c 'python3 scripts/export_scoring_csv.py \"$@\" && python3 scripts/export_questions_csv.py \"$@\" && python3 scripts/export_denominations_csv.py \"$@\"' --",
     "data:check": "python3 scripts/generate_sql_seed.py --check-only && python3 scripts/test_seed_axes.py",
-    "check:admin-guards": "python3 scripts/check_admin_guards.py"
+    "check:admin-guards": "python3 scripts/check_admin_guards.py",
+    "check:axis-source": "python3 scripts/check_axis_single_source.py"
   }
 }
