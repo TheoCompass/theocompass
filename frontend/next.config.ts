@@ -34,6 +34,14 @@ const nextConfig: NextConfig = {
    * copying a rule into the app.
    */
   turbopack: { root: path.join(process.cwd(), "..") },
+  /**
+   * The Cloudflare Pages adapter runs a Vercel build that sets its own
+   * `outputFileTracingRoot` to this folder. That conflicts with the Turbopack
+   * root above, so `npm run build` uses webpack (`next build --webpack`) for
+   * production. Webpack needs `externalDir` to resolve the same cross-folder
+   * `shared/rules` import; the module is bundled, so it needs no runtime copy.
+   */
+  experimental: { externalDir: true },
 };
 
 export default nextConfig;

@@ -7,6 +7,8 @@ import { QuestionEditorPage } from "../_components/_QuestionEditorPage";
  * The id comes from the path so a record can be linked to directly from the
  * list. Everything below the gate is loaded in the browser.
  */
+export const runtime = "edge";
+
 export const metadata: Metadata = {
   title: "Edit question | TheoCompass",
   robots: { index: false, follow: false },

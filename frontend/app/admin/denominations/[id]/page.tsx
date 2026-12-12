@@ -9,6 +9,8 @@ import { DenominationEditorPage } from "../_components/_DenominationEditorPage";
  * keeps the only database connection. ?tab=matrix opens the same record on the
  * matrix view instead of the form; the tab is a URL so it survives a reload.
  */
+export const runtime = "edge";
+
 export const metadata: Metadata = {
   title: "Edit denomination | TheoCompass",
   robots: { index: false, follow: false },

@@ -42,6 +42,8 @@ import {
  */
 
 export const dynamic = "force-dynamic";
+// Cloudflare Pages has no Node server; serve the record from the edge.
+export const runtime = "edge";
 
 interface DenominationPageProps {
   params: Promise<{ id: string }>;

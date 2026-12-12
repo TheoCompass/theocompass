@@ -35,6 +35,8 @@ import { FilterDisclosure } from "./_FilterDisclosure";
  */
 
 export const dynamic = "force-dynamic";
+// Cloudflare Pages has no Node server; serve the directory from the edge.
+export const runtime = "edge";
 
 export const metadata: Metadata = {
   title: "Denominations | TheoCompass",
