@@ -22,7 +22,13 @@ import { familyError } from './families.js';
 import { isActive, judgementErrors } from './labels.js';
 import { fail } from './text.js';
 
-export { splitMultiSelect, matchesAnswerText, answerTextError } from './answers.js';
+export {
+  splitMultiSelect,
+  matchesAnswerText,
+  answerTextError,
+  selectedOptionIds,
+  selectedOptionText,
+} from './answers.js';
 export { answerScoringPairingError, answerOptionsPairingError } from './pairing.js';
 export {
   MODE_FLAGS,
@@ -40,6 +46,22 @@ export {
   isActive,
   judgementErrors,
 } from './labels.js';
+export {
+  AXIS_DISPLAY_NAMES,
+  AXIS_NA_SENTINEL,
+  AXIS_OPTIONS,
+  AXIS_ROWS,
+  SCORING_MODES,
+  isAxisNA,
+  scoringVector,
+  validateScoring,
+} from './scoring.js';
+export {
+  SOURCE_TABLES,
+  isHttpUrl,
+  isIsoDate,
+  validateSourceRef,
+} from './provenance.js';
 export { fail, preview, didYouMean, editDistance } from './text.js';
 
 /**

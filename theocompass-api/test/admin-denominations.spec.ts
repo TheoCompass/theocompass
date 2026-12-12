@@ -201,6 +201,23 @@ describe('GET /api/admin/denominations', () => {
 		expect(errorsOnly.data[0]?.id).toBe('DENOM_032');
 		expect(errorsOnly.data[0]?.validation.first_error).toContain('was not found');
 	});
+
+	it('reads a non-empty scoring vector for each selected answer', async () => {
+		// D1 answers with lowercase column names while shared/rules speaks the
+		// canonical spelling; before the case-insensitive read every axis came
+		// back null, which no other assertion here noticed.
+		const response = await dispatch(adminRequest('/api/admin/denominations/DENOM_032'));
+		expect(response.status).toBe(200);
+		const body = (await response.json()) as {
+			data: { scoring: Record<string, Record<string, number | null>> };
+		};
+		const vectors = Object.values(body.data.scoring ?? {});
+		expect(vectors.length).toBeGreaterThan(0);
+		const nonZero = vectors.some((vector) =>
+			Object.values(vector).some((value) => typeof value === 'number' && value !== 0)
+		);
+		expect(nonZero).toBe(true);
+	});
 });
 
 describe('save /api/admin/denominations/:id', () => {

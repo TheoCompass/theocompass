@@ -77,6 +77,9 @@ async function ensureSchema(): Promise<void> {
 			`CREATE TABLE IF NOT EXISTS answer_scoring (answer_id TEXT PRIMARY KEY, ${AXES.join(', ')})`
 		),
 		env.DB.prepare(
+			`CREATE TABLE IF NOT EXISTS hidden_dimensions (question_id TEXT PRIMARY KEY, ${AXES.join(', ')})`
+		),
+		env.DB.prepare(
 			'CREATE TABLE IF NOT EXISTS denomination_selected_options (denomination_id TEXT, question_id TEXT, answer_text TEXT)'
 		),
 	]);
@@ -249,12 +252,9 @@ describe('admin question create', () => {
 		expect(body.errors).toEqual([]);
 		expect(body.record.id).toBe('GOD_02');
 		expect(body.record.option_count).toBe(2);
-		expect(body.record.scored_count).toBe(0);
+		expect(body.record.scored_count).toBe(2);
 		expect(body.record.validation.ok).toBe(true);
-		expect(body.warnings.map((warning) => warning.rule)).toEqual([
-			'scoring_not_filled',
-			'scoring_not_filled',
-		]);
+		expect(body.warnings).toEqual([]);
 		expect(body.record.options.map((option) => option.answer_text)).toEqual([
 			'Option one',
 			'Option two',
@@ -288,14 +288,16 @@ describe('admin question create', () => {
 			expect(AXES.map((axis) => scoring?.[axis])).toEqual(AXES.map(() => 0));
 		}
 
-		// The draft appears in the needs-scoring filter with 0 of 2 scored.
-		const listed = await dispatch(adminRequest('/api/admin/questions?filter=needs-scoring'));
+		// Zero is a valid vector, so a new question is already complete: it is
+		// listed as scored rather than parked in the missing-vector queue.
+		const listed = await dispatch(adminRequest('/api/admin/questions'));
 		const listBody = (await listed.json()) as {
 			data: Array<{ id: string; scored_count: number; option_count: number }>;
 		};
-		expect(listBody.data.map((row) => row.id)).toEqual(['GOD_02']);
-		expect(listBody.data[0].scored_count).toBe(0);
-		expect(listBody.data[0].option_count).toBe(2);
+		const created = listBody.data.find((row) => row.id === 'GOD_02')!;
+		expect(created).toBeDefined();
+		expect(created.scored_count).toBe(2);
+		expect(created.option_count).toBe(2);
 
 		const detail = await dispatch(adminRequest('/api/admin/questions/GOD_02'));
 		const detailBody = (await detail.json()) as {
@@ -398,7 +400,7 @@ describe('admin question edit', () => {
 			};
 		};
 		expect(body.record.option_count).toBe(4);
-		expect(body.record.scored_count).toBe(3);
+		expect(body.record.scored_count).toBe(4);
 		const added = body.record.options.find((option) => option.answer_text === 'Answer D');
 		expect(added).toBeDefined();
 		expect(added?.id).toBe('GOD_01_A04');

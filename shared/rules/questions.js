@@ -54,10 +54,11 @@ function axisWeight(raw) {
 }
 
 /**
- * How many of the 12 axes carry a deliberate value.
+ * How many of the 12 axes carry a value.
  *
- * Seed rows start at 0.0 on every axis, which means "not filled yet", so a zero
- * does not count. The `N/A` sentinel does: it is an answered axis.
+ * A zero is a real position on an axis, not an empty cell: the compass places a
+ * tradition at an extreme just as legitimately as at the midpoint. The blank
+ * cell and the malformed cell are what do not count; the `N/A` sentinel does.
  * @param {Record<string, unknown> | null | undefined} scoring Axis values.
  * @returns {number} Count in 0-12.
  */
@@ -67,32 +68,19 @@ export function filledAxisCount(scoring) {
   for (const axis of AXIS_KEYS) {
     const raw = String(scoring[axis] ?? '').trim();
     if (raw === '') continue;
-    if (AXIS_NOT_APPLICABLE.test(raw) || axisWeight(raw) !== 0) count += 1;
+    if (AXIS_NOT_APPLICABLE.test(raw) || axisWeight(raw) !== null) count += 1;
   }
   return count;
 }
 
 /**
- * Whether a scoring vector has been filled in at all (any non-zero axis or an
- * explicit N/A).
+ * Whether a scoring vector is complete: all 12 axes present and valid, whether
+ * numeric (including 0) or an explicit N/A.
  * @param {Record<string, unknown> | null | undefined} scoring Axis values.
- * @returns {boolean} True when at least one axis is scored.
+ * @returns {boolean} True when all 12 axes are answered.
  */
 export function isScoringFilled(scoring) {
-  return filledAxisCount(scoring) > 0;
-}
-
-/**
- * Whether every one of the 12 axes is the numeric 0 the seed writes.
- * @param {Record<string, unknown> | null | undefined} scoring Axis values.
- * @returns {boolean} True for the "scoring not filled yet" state.
- */
-function allAxesZero(scoring) {
-  if (scoring === null || typeof scoring !== 'object') return false;
-  for (const axis of AXIS_KEYS) {
-    if (axisWeight(scoring[axis]) !== 0) return false;
-  }
-  return true;
+  return filledAxisCount(scoring) === AXIS_KEYS.length;
 }
 
 /**
@@ -118,7 +106,7 @@ function modeFlag(value) {
  *
  * An option with no `id` is new: the save handler inserts its zeroed
  * `answer_scoring` row in the same batch, so the pairing rule does not apply
- * to it yet, and it is reported as `scoring_not_filled` (a warning) instead.
+ * to it yet, and it is reported as `scoring_missing` (a warning) instead.
  *
  * @param {QuestionRecord} record Question plus its options.
  * @param {QuestionContext} context Known category codes and mode flags.
@@ -266,16 +254,10 @@ export function validateQuestion(record, context) {
       }
     }
 
-    if (id === '' || allAxesZero(scoring)) {
-      warnings.push(
-        fail(
-          row,
-          'answer_scoring',
-          'scoring_not_filled',
-          `option ${text === '' ? index + 1 : preview(text)} has all 12 axes at 0; scoring is not filled yet`,
-        ),
-      );
-    }
+    // A new option (no id yet) gets its zeroed answer_scoring row inserted in
+    // the same batch, and an all-zero vector is a complete vector: zero is a
+    // position on the compass, not a missing value. There is nothing to warn
+    // about here.
   });
 
   return { ok: errors.length === 0, errors, warnings };

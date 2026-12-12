@@ -1,0 +1,11 @@
+{
+  "name": "theocompass",
+  "private": true,
+  "description": "Root scripts for the TheoCompass data pipeline.",
+  "scripts": {
+    "scoring:export": "python3 scripts/export_scoring_csv.py",
+    "questions:export": "python3 scripts/export_questions_csv.py",
+    "denominations:export": "python3 scripts/export_denominations_csv.py",
+    "data:export-all": "sh -c 'python3 scripts/export_scoring_csv.py \"$@\" && python3 scripts/export_questions_csv.py \"$@\" && python3 scripts/export_denominations_csv.py \"$@\"' --"
+  }
+}

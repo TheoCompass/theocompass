@@ -4,14 +4,34 @@ import { handleGetRoadmap, handlePatchRoadmapTask, handleUnlockRoadmap, hasValid
 import {
   handleGetAdminDenomination,
   handleGetAdminDenominations,
+  handleImportDenomination,
   handleSaveAdminDenomination,
 } from "./admin-denominations";
 import {
   handleCreateAdminQuestion,
   handleGetAdminQuestion,
   handleGetAdminQuestions,
+  handleImportQuestion,
   handleSaveAdminQuestion,
+  handleSaveHiddenDimensions,
+  handleSaveOptionScoring,
+  handleSaveQuestionMatrix,
 } from "./admin-questions";
+import {
+  handleCreateSourceRef,
+  handleDeleteSourceRef,
+  handleListSourceRefs,
+  handleUpdateSourceRef,
+} from "./admin-source-refs";
+import {
+  handleGetDenominationMatrix,
+  handleSaveDenominationMatrix,
+} from "./admin-denomination-matrix";
+import {
+  handleGetPublicDenomination,
+  handleListPublicDenominations,
+  handleListPublicFamilies,
+} from "./public-denominations";
 import { handleGetStats, handlePostQuizEvent } from "./quiz-stats";
 import {
   handleGetIssueReports,
@@ -459,11 +479,103 @@ export default {
       }
 
       // -----------------------------------------------------------------
-      // ENDPOINT 11: Admin denomination editor (slice 1)
+      // ENDPOINT 11: Public denomination explorer
+      // -----------------------------------------------------------------
+      // Read-only, no code, no scoring. Both responses are cached for five
+      // minutes because the data changes when a moderator saves, not per
+      // request, and the free-tier D1 allowance makes every read count.
+      const publicFamiliesMatch = /^\/api\/denominations\/families$/.exec(url.pathname);
+      if (publicFamiliesMatch) {
+        if (request.method !== "GET") {
+          return new Response(JSON.stringify({ ok: false, error: "Method not allowed." }), {
+            status: 405,
+            headers: corsHeaders,
+          });
+        }
+        return await handleListPublicFamilies(env, corsHeaders);
+      }
+
+      const publicDenominationItemMatch = /^\/api\/denominations\/([A-Za-z0-9_-]{1,64})$/.exec(
+        url.pathname,
+      );
+      if (publicDenominationItemMatch) {
+        if (request.method !== "GET") {
+          return new Response(JSON.stringify({ ok: false, error: "Method not allowed." }), {
+            status: 405,
+            headers: corsHeaders,
+          });
+        }
+        return await handleGetPublicDenomination(
+          env,
+          corsHeaders,
+          publicDenominationItemMatch[1],
+        );
+      }
+
+      const publicDenominationMatch = /^\/api\/denominations$/.exec(url.pathname);
+      if (publicDenominationMatch) {
+        if (request.method !== "GET") {
+          return new Response(JSON.stringify({ ok: false, error: "Method not allowed." }), {
+            status: 405,
+            headers: corsHeaders,
+          });
+        }
+        return await handleListPublicDenominations(env, corsHeaders);
+      }
+
+      // -----------------------------------------------------------------
+      // ENDPOINT 12: Admin denomination editor (slice 1)
       // -----------------------------------------------------------------
       // The list/detail pages and the save handler all read the same
       // shared/rules validation, so the browser and the Worker agree on what
       // "ok" means. Guarded by the same X-Admin-Code as the queues above.
+      const adminDenominationMatrixMatch = /^\/api\/admin\/denominations\/matrix$/.exec(
+        url.pathname,
+      );
+      if (adminDenominationMatrixMatch) {
+        if (!hasValidAdminCode(request, env)) {
+          return new Response(JSON.stringify({ ok: false, error: "Invalid admin code." }), {
+            status: 401,
+            headers: corsHeaders,
+          });
+        }
+        if (request.method === "GET") {
+          return await handleGetDenominationMatrix(env, corsHeaders, url);
+        }
+        if (request.method === "PATCH") {
+          return await handleSaveDenominationMatrix(request, env, corsHeaders);
+        }
+        return new Response(JSON.stringify({ ok: false, error: "Method not allowed." }), {
+          status: 405,
+          headers: corsHeaders,
+        });
+      }
+
+      // Import is matched before the record route: the two share a prefix and
+      // the import body is a whole document with its own dry-run contract.
+      const adminDenominationImportMatch =
+        /^\/api\/admin\/denominations\/([A-Za-z0-9_-]{1,64})\/import$/.exec(url.pathname);
+      if (adminDenominationImportMatch) {
+        if (!hasValidAdminCode(request, env)) {
+          return new Response(JSON.stringify({ ok: false, error: "Invalid admin code." }), {
+            status: 401,
+            headers: corsHeaders,
+          });
+        }
+        if (request.method !== "POST") {
+          return new Response(JSON.stringify({ ok: false, error: "Method not allowed." }), {
+            status: 405,
+            headers: corsHeaders,
+          });
+        }
+        return await handleImportDenomination(
+          request,
+          env,
+          corsHeaders,
+          adminDenominationImportMatch[1],
+        );
+      }
+
       const adminDenominationMatch = /^\/api\/admin\/denominations(?:\/([A-Za-z0-9_-]{1,64}))?$/.exec(
         url.pathname,
       );
@@ -497,10 +609,101 @@ export default {
       }
 
       // -----------------------------------------------------------------
-      // ENDPOINT 12: Admin question editor (slice 2)
+      // ENDPOINT 12: Admin question editor (slice 2) and scoring (slice 3)
       // -----------------------------------------------------------------
-      // Questions and their answer options only: scoring vectors, the hidden
-      // dimensions row and precompute are slice 3. Same X-Admin-Code gate.
+      // The two scoring sub-paths are matched before the question path so a
+      // PATCH to .../options/:answerId/scoring or .../hidden never falls
+      // through to the health check. Same X-Admin-Code gate as everything else.
+      const adminOptionScoringMatch =
+        /^\/api\/admin\/questions\/([A-Za-z0-9_-]{1,64})\/options\/([A-Za-z0-9_-]{1,64})\/scoring$/.exec(
+          url.pathname,
+        );
+      if (adminOptionScoringMatch) {
+        if (!hasValidAdminCode(request, env)) {
+          return new Response(JSON.stringify({ ok: false, error: "Invalid admin code." }), {
+            status: 401,
+            headers: corsHeaders,
+          });
+        }
+        if (request.method !== "PATCH") {
+          return new Response(JSON.stringify({ ok: false, error: "Method not allowed." }), {
+            status: 405,
+            headers: corsHeaders,
+          });
+        }
+        return await handleSaveOptionScoring(
+          request,
+          env,
+          corsHeaders,
+          adminOptionScoringMatch[1],
+          adminOptionScoringMatch[2],
+        );
+      }
+
+      const adminQuestionMatrixMatch =
+        /^\/api\/admin\/questions\/([A-Za-z0-9_-]{1,64})\/scoring$/.exec(url.pathname);
+      if (adminQuestionMatrixMatch) {
+        if (!hasValidAdminCode(request, env)) {
+          return new Response(JSON.stringify({ ok: false, error: "Invalid admin code." }), {
+            status: 401,
+            headers: corsHeaders,
+          });
+        }
+        if (request.method !== "PATCH") {
+          return new Response(JSON.stringify({ ok: false, error: "Method not allowed." }), {
+            status: 405,
+            headers: corsHeaders,
+          });
+        }
+        return await handleSaveQuestionMatrix(
+          request,
+          env,
+          corsHeaders,
+          adminQuestionMatrixMatch[1],
+        );
+      }
+
+      const adminHiddenMatch =
+        /^\/api\/admin\/questions\/([A-Za-z0-9_-]{1,64})\/hidden$/.exec(url.pathname);
+      if (adminHiddenMatch) {
+        if (!hasValidAdminCode(request, env)) {
+          return new Response(JSON.stringify({ ok: false, error: "Invalid admin code." }), {
+            status: 401,
+            headers: corsHeaders,
+          });
+        }
+        if (request.method !== "PATCH") {
+          return new Response(JSON.stringify({ ok: false, error: "Method not allowed." }), {
+            status: 405,
+            headers: corsHeaders,
+          });
+        }
+        return await handleSaveHiddenDimensions(request, env, corsHeaders, adminHiddenMatch[1]);
+      }
+
+      const adminQuestionImportMatch =
+        /^\/api\/admin\/questions\/([A-Za-z0-9_-]{1,64})\/import$/.exec(url.pathname);
+      if (adminQuestionImportMatch) {
+        if (!hasValidAdminCode(request, env)) {
+          return new Response(JSON.stringify({ ok: false, error: "Invalid admin code." }), {
+            status: 401,
+            headers: corsHeaders,
+          });
+        }
+        if (request.method !== "POST") {
+          return new Response(JSON.stringify({ ok: false, error: "Method not allowed." }), {
+            status: 405,
+            headers: corsHeaders,
+          });
+        }
+        return await handleImportQuestion(
+          request,
+          env,
+          corsHeaders,
+          adminQuestionImportMatch[1],
+        );
+      }
+
       const adminQuestionMatch = /^\/api\/admin\/questions(?:\/([A-Za-z0-9_-]{1,64}))?$/.exec(
         url.pathname,
       );
@@ -529,6 +732,59 @@ export default {
         }
         if (request.method === "PATCH") {
           return await handleSaveAdminQuestion(request, env, corsHeaders, questionId);
+        }
+        return new Response(JSON.stringify({ ok: false, error: "Method not allowed." }), {
+          status: 405,
+          headers: corsHeaders,
+        });
+      }
+
+      // -----------------------------------------------------------------
+      // ENDPOINT 13: Provenance (slice 4)
+      // -----------------------------------------------------------------
+      // Citations are user data: they survive re-seeds and record edits, and
+      // each endpoint validates with shared/rules/provenance.js. Same
+      // X-Admin-Code gate as the editors that render them.
+      const adminSourceRefItemMatch = /^\/api\/admin\/source-refs\/(\d{1,10})$/.exec(
+        url.pathname,
+      );
+      if (adminSourceRefItemMatch) {
+        if (!hasValidAdminCode(request, env)) {
+          return new Response(JSON.stringify({ ok: false, error: "Invalid admin code." }), {
+            status: 401,
+            headers: corsHeaders,
+          });
+        }
+        if (request.method === "PATCH") {
+          return await handleUpdateSourceRef(
+            request,
+            env,
+            corsHeaders,
+            adminSourceRefItemMatch[1],
+          );
+        }
+        if (request.method === "DELETE") {
+          return await handleDeleteSourceRef(env, corsHeaders, adminSourceRefItemMatch[1]);
+        }
+        return new Response(JSON.stringify({ ok: false, error: "Method not allowed." }), {
+          status: 405,
+          headers: corsHeaders,
+        });
+      }
+
+      const adminSourceRefMatch = /^\/api\/admin\/source-refs$/.exec(url.pathname);
+      if (adminSourceRefMatch) {
+        if (!hasValidAdminCode(request, env)) {
+          return new Response(JSON.stringify({ ok: false, error: "Invalid admin code." }), {
+            status: 401,
+            headers: corsHeaders,
+          });
+        }
+        if (request.method === "GET") {
+          return await handleListSourceRefs(env, corsHeaders, url);
+        }
+        if (request.method === "POST") {
+          return await handleCreateSourceRef(request, env, corsHeaders);
         }
         return new Response(JSON.stringify({ ok: false, error: "Method not allowed." }), {
           status: 405,

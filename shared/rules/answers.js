@@ -94,3 +94,85 @@ export function answerTextError(questionId, raw, options) {
     message: `answer ${preview(raw)} was not found: ${detail}`,
   };
 }
+
+/**
+ * Read the selected option ids for one stored answer row.
+ *
+ * `denomination_selected_options` keeps a denormalised `answer_text` display
+ * column alongside the normalized reference. The ids win when present; legacy
+ * rows that predate the reference fall back to the shared text matcher so the
+ * editor, the matrix, intake and the export all resolve the same way.
+ *
+ * @param {{answer_option_id?: string | null, answer_option_ids?: string | string[] | null, answer_text?: string | null}} row
+ *   Stored selection row (or a payload shaped like one).
+ * @param {{options?: Array<{id: string, answer_text: string}>} | Array<{id: string, answer_text: string}>} [context]
+ *   That question's options — either `{ options }` or the array itself.
+ * @returns {string[]} Option ids in stored order; empty when nothing resolves.
+ */
+export function selectedOptionIds(row, context = {}) {
+  const options = Array.isArray(context) ? context : (context?.options ?? []);
+  const known = new Set(options.map((option) => String(option.id)));
+
+  const fromStored = (value) => {
+    let parsed = value;
+    if (typeof value === 'string') {
+      const text = value.trim();
+      if (text === '') return [];
+      try {
+        parsed = JSON.parse(text);
+      } catch {
+        return [];
+      }
+    }
+    if (!Array.isArray(parsed)) return [];
+    const ids = [];
+    for (const entry of parsed) {
+      const id = String(entry);
+      if (known.size > 0 && !known.has(id)) continue;
+      if (!ids.includes(id)) ids.push(id);
+    }
+    return ids;
+  };
+
+  const storedArray = fromStored(row?.answer_option_ids);
+  if (storedArray.length > 0) return storedArray;
+
+  const storedSingle = row?.answer_option_id;
+  if (typeof storedSingle === 'string' && storedSingle !== '') {
+    if (known.size === 0 || known.has(storedSingle)) return [storedSingle];
+  }
+
+  const raw = typeof row?.answer_text === 'string' ? row.answer_text.trim() : '';
+  if (raw === '' || options.length === 0) return [];
+
+  const idByText = new Map(
+    options.map((option) => [String(option.answer_text).trim(), String(option.id)]),
+  );
+  const exact = idByText.get(raw);
+  if (exact !== undefined) return [exact];
+
+  const segments = splitMultiSelect(raw, [...idByText.keys()]);
+  if (segments === null) return [];
+  const ids = [];
+  for (const segment of segments) {
+    const id = idByText.get(segment);
+    if (id !== undefined && !ids.includes(id)) ids.push(id);
+  }
+  return ids;
+}
+
+/**
+ * Join selected option ids back into the denormalised display text.
+ * @param {string[]} ids Option ids.
+ * @param {Array<{id: string, answer_text: string}>} options That question's options.
+ * @returns {string} `", "`-joined texts for the ids that exist; empty when none do.
+ */
+export function selectedOptionText(ids, options) {
+  const textById = new Map(options.map((option) => [String(option.id), option.answer_text]));
+  const texts = [];
+  for (const id of ids) {
+    const text = textById.get(String(id));
+    if (text !== undefined && !texts.includes(text)) texts.push(text);
+  }
+  return texts.join(', ');
+}

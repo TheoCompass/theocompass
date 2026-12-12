@@ -12,7 +12,9 @@
     "./axes": "./axes.js",
     "./families": "./families.js",
     "./pairing": "./pairing.js",
-    "./questions": "./questions.js"
+    "./questions": "./questions.js",
+    "./scoring": "./scoring.js",
+    "./provenance": "./provenance.js"
   },
   "license": "MIT"
 }

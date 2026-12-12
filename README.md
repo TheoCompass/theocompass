@@ -24,6 +24,34 @@ Edit your master Google Sheets and export/overwrite the files in the `/data` fol
 - `TheoCompass (v2.0) - QUIZ_SEQUENCE.csv`
 - `TheoCompass (v2.0) - FAMILIES.csv`
 
+**Edits made in the admin tool have to come back to `/data` first.** The admin editors at `/admin/questions` and `/admin/denominations` save straight to D1, not to the master exports, so a re-seed from stale files silently reverts those edits. Three bridges export the D1 state back into the exports; each keeps the previous header as the column-order authority, refuses to write a row the shared rules reject, prints the drift before writing, and leaves an unchanged export byte-identical to the committed file:
+
+```bash
+npm run scoring:export        # python3 scripts/export_scoring_csv.py
+npm run questions:export      # python3 scripts/export_questions_csv.py
+npm run denominations:export  # python3 scripts/export_denominations_csv.py
+
+npm run data:export-all       # the three above, in this order
+```
+
+`data:export-all` forwards its arguments to every step, so `npm run data:export-all -- --local --dry-run` runs the whole bridge against the local D1 that `wrangler dev` seeds and writes nothing. Each script takes the two flags on its own too; without `--local` they read the remote database.
+
+| Export | Rewritten from D1 | Kept from the master file, because D1 has no column for it |
+| --- | --- | --- |
+| Scoring | `answer_scoring`'s 12 axes per answer and `hidden_dimensions`; an N/A axis stays `N/A` | — |
+| Questions | `questions`: id, category code, priority score, full text; Hidden Dimensions from `hidden_dimensions` joined to `questions` | `Differentiation_Power`, `User_Familiarity`, `Theological_Importance`, `Category_Priority_Rank`, `Logical_Order_Deep` (blank for a new question) |
+| Denominations | the ten record columns, the answer cell rebuilt from the selected answer option ids, certainty and tolerance | `Founded_Century`, `Major_Proponents`, the sheet's spelling of `Est_Members_Global` (e.g. `~1.3 Billion`), and the certainty/tolerance of a question whose answer is empty (the seeder writes no row there) |
+| FAMILIES | family name, founded century, region, members and description | `Family_ID`; a newly added family gets a derived `F###` and a printed note |
+
+Several answer options in one cell are joined with a pipe (the separator `generate_sql_seed.py` splits on). A cell whose selection has not changed keeps the sheet's own spelling — that is why an untouched export round-trips byte for byte — and a run that does change something prints the drift first, for example:
+
+```
+denominations: 230 rows, 107 columns, 32 question triplets
+  drift: 0 added; 0 removed; 1 changed; first change DENOM_032: GOD_01_Answer …
+```
+
+`QUIZ_SEQUENCE.csv` is not exported: its `Include_Quick` / `Include_Standard` / `Include_Deep` and `Display_Order_Quick/Standard/Deep` columns are still edited by hand (D1 stores copies, but no bridge writes them back yet), as are the handwritten question columns above.
+
 ### Step 2: Run the Math Precompute Engine
 Because the multi-dimensional alignment math is too complex for real-time SQL generation and requires strict Euclidean distance mapping, we run a Node.js script to calculate the baselines and format the JSON objects.
 
