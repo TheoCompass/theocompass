@@ -133,6 +133,7 @@ Suite status is recorded as a baseline only. It is not evidence that any claim i
 - **Evidence** — `$ grep -c hasValidAdminCode theocompass-api/src/index.ts` → `11`; routes are matched by ad-hoc regexes (`/^\/api\/admin\/denominations\/matrix$/` …), each repeating the same 4-line reject block.
 - **Blast radius** — **Silent.** A future admin endpoint added without the block is writable by anyone; the suite stays green.
 - **Enforce by** — A table-driven test that iterates every mutating `pathname`+method pair and asserts a 403/401 without `X-Admin-Code` — the guard then exists once, as data.
+- **Status** — **Fixed.** F2 already collapsed the 16 guards into `adminGate` / `adminGateFromBody`; what remained was that nothing knew the route set. `test/admin-routes.spec.ts` now requests all ten `/api/admin/*` branches on a non-local host with `ADMIN_CODE` absent and expects `503 admin_code_unset`, and on localhost with the documented `mod` expects the gate to let them through. `scripts/check_admin_guards.py` (`npm run check:admin-guards`) parses the route literals out of `src/index.ts` and fails in both directions — a branch with no table row, a row with no branch — and fails when a branch's `if` block contains no gate call; removing one gate makes it exit 1 with the branch named.
 
 ### F6 — medium — "two places that must stay in agreement" has no test that compares them
 
