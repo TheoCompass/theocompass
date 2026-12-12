@@ -3,6 +3,9 @@ import math
 import re
 import os
 import hashlib
+import json
+import subprocess
+import sys
 
 # ==========================================
 # CONFIGURATION - Dynamic File Paths
@@ -31,6 +34,116 @@ FILES = {
 
 # Drop the final seed file directly into the API folder for Wrangler
 OUTPUT_FILE = os.path.join(ROOT_DIR, 'theocompass-api', 'seed.sql')
+
+# --- axis validation ----------------------------------------------------------
+#
+# The axis-value rule lives in shared/rules/axes.js: a cell is a number in 0-100
+# or the explicit `N/A` sentinel, and anything else is an error. Re-implementing
+# it here is how the seed path drifted from the exports, so the seeder calls the
+# rule instead. `keep_default_na=False` matters: pandas turns the literal "N/A"
+# into NaN by default, which would hide exactly the sentinel the rule defines.
+
+RULES_MODULE = 'shared/rules/index.js'
+
+AXIS_VALIDATOR_JS = """
+import { readFileSync } from 'node:fs';
+import { pathToFileURL } from 'node:url';
+const payload = JSON.parse(readFileSync(0, 'utf8'));
+const rule = await import(pathToFileURL(payload.module).href);
+const findings = [];
+for (const cell of payload.cells) {
+  const error = rule.validateAxisValue(cell.axis, cell.raw);
+  if (error) findings.push({ where: cell.where, rule: error.rule, message: error.message });
+}
+process.stdout.write(JSON.stringify(findings));
+"""
+
+# file -> {csv column: canonical axis key}
+AXIS_COLUMNS = {
+    FILES['hidden_dims']: {
+        'Theol_Cons_Lib': 'theol_cons_lib',
+        'Social_Cons_Lib': 'social_cons_lib',
+        'Counter_Pro_Modernity': 'counter_pro_modern',
+        'Supernatural_Natural': 'super_nat',
+        'Cultural_Sep_Eng': 'cult_sep_eng',
+        'Clerical_Egal': 'cleric_egal',
+        'Divine_Human_Agency': 'div_hum_agency',
+        'Communal_Individual': 'commun_indiv',
+        'Liturgical_Spontaneous': 'liturg_spont',
+        'Sacramental_Functional': 'sacram_funct',
+        'Literal_Critical': 'literal_crit',
+        'Intellectual_Experiential': 'intellect_exper',
+    },
+    FILES['answers']: {
+        'Theol_Cons_Lib': 'theol_cons_lib',
+        'Social_Cons_Lib': 'social_cons_lib',
+        'Counter_Pro_Modern': 'counter_pro_modern',
+        'Super_Nat': 'super_nat',
+        'Cult_Sep_Eng': 'cult_sep_eng',
+        'Cleric_Egal': 'cleric_egal',
+        'Div_Hum_Agency': 'div_hum_agency',
+        'Commun_Indiv': 'commun_indiv',
+        'Liturg_Spont': 'liturg_spont',
+        'Sacram_Funct': 'sacram_funct',
+        'Literal_Crit': 'literal_crit',
+        'Intellect_Exper': 'intellect_exper',
+    },
+    FILES['mode_summary']: {
+        'Theol_Cons_Lib_avg': 'theol_cons_lib',
+        'Social_Cons_Lib_avg': 'social_cons_lib',
+        'Counter_Pro_Modern_avg': 'counter_pro_modern',
+        'Super_Nat_avg': 'super_nat',
+        'Cult_Sep_Eng_avg': 'cult_sep_eng',
+        'Cleric_Egal_avg': 'cleric_egal',
+        'Div_Hum_Agency_avg': 'div_hum_agency',
+        'Commun_Indiv_avg': 'commun_indiv',
+        'Liturg_Spont_avg': 'liturg_spont',
+        'Sacram_Funct_avg': 'sacram_funct',
+        'Literal_Crit_avg': 'literal_crit',
+        'Intellect_Exper_avg': 'intellect_exper',
+    },
+}
+
+
+def axis_cells():
+    """Every axis cell in the master data, as raw text plus a file:row:column label."""
+    cells = []
+    for path, columns in AXIS_COLUMNS.items():
+        frame = pd.read_csv(path, dtype=str, keep_default_na=False)
+        for offset, row in enumerate(frame.itertuples(index=False), start=2):
+            values = dict(zip(frame.columns, row))
+            for csv_col, axis in columns.items():
+                if csv_col in values:
+                    cells.append({
+                        'axis': axis,
+                        'raw': values[csv_col],
+                        'where': f'{os.path.relpath(path, ROOT_DIR)}:{offset}:{csv_col}',
+                    })
+    return cells
+
+
+def validate_axis_cells(cells):
+    """Run shared/rules/axes.js over the cells; returns the findings."""
+    if not cells:
+        return []
+    result = subprocess.run(
+        ['node', '--input-type=module', '-e', AXIS_VALIDATOR_JS],
+        cwd=ROOT_DIR,
+        input=json.dumps({'module': RULES_MODULE, 'cells': cells}),
+        capture_output=True,
+        text=True,
+    )
+    if result.returncode != 0:
+        raise SystemExit('the axis rule failed to run: ' + (result.stderr.strip() or result.stdout.strip()))
+    return json.loads(result.stdout or '[]')
+
+
+def report_axis_findings(findings):
+    """Print every finding and stop; a bad cell must never reach seed.sql."""
+    print(f'❌ {len(findings)} axis cell(s) are invalid; seed.sql was not written.', file=sys.stderr)
+    for finding in findings:
+        print(f"  {finding['where']} — {finding['rule']}: {finding['message']}", file=sys.stderr)
+    sys.exit(1)
 
 def clean_str(val):
     if pd.isna(val):
@@ -144,7 +257,15 @@ def backfill_selected_options_sql():
     return header + "\n" + match.group(1).rstrip() + "\n"
 
 
-def main():
+def main(check_only=False):
+    cells = axis_cells()
+    findings = validate_axis_cells(cells)
+    if findings:
+        report_axis_findings(findings)
+    print(f'✅ Axis rule: {len(cells)} cells valid.')
+    if check_only:
+        print('✅ --check-only: seed.sql left untouched.')
+        return
     print("🚀 Starting SQL Seed Generation...")
     sql_statements = []
 
@@ -328,7 +449,9 @@ def main():
     sql_statements.append("-- TABLES: denomination_answers & selected_options")
     sql_statements.append("-- ==========================================")
     
-    # We only process columns that end with _Answer, _Certainty, _Tolerance
+    # We only process columns that end with _Answer, _Certainty, _Tolerance.
+    # Sorted, not a bare set: set iteration order is hash-randomised per process,
+    # so the same master data used to produce a different seed.sql every run.
     q_ids = set()
     for col in df_denoms.columns:
         if col.endswith('_Answer'):
@@ -341,7 +464,7 @@ def main():
     for _, row in df_denoms.iterrows():
         d_id = clean_str(row['Denomination_ID'])
         
-        for q_id in q_ids:
+        for q_id in sorted(q_ids):
             ans_col = f"{q_id}_Answer"
             cert_col = f"{q_id}_Certainty"
             tol_col = f"{q_id}_Tolerance"
@@ -507,4 +630,4 @@ def main():
     print(f"\n✅ Success! Wrote {len(sql_statements)} SQL statements to {OUTPUT_FILE}")
 
 if __name__ == '__main__':
-    main()
+    main(check_only='--check-only' in sys.argv[1:])

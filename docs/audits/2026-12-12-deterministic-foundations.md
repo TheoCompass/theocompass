@@ -104,6 +104,7 @@ Suite status is recorded as a baseline only. It is not evidence that any claim i
   ```
 - **Blast radius** — **Silent.** A typo (`1O0`) and a deliberate `N/A` both become `NULL`, i.e. the same legal value the schema uses for "axis not applicable"; `150` is stored as `150.0` and never range-checked. The seed then replaces live reference data.
 - **Enforce by** — Have the seeder shell out to the same `shared/rules` check the exporters use (or call the validator plugin) and `SystemExit` on any finding; add one fixture test with a typo'd and an out-of-range cell asserting a non-zero exit.
+- **Status** — **Fixed.** `generate_sql_seed.py` now runs `shared/rules/axes.js` over all 11 328 axis cells before the first write: invalid cells print `file:row:column — rule: message`, exit 1 and leave `seed.sql` untouched; `--check-only` validates without writing, and `scripts/test_seed_axes.py` covers the empty / `N/A` / out-of-range branches plus a write-blocking case. The data needed no change: the seven CHR_19 "blanks" a first probe reported are the literal `N/A`, which `pandas.read_csv` had turned into NaN through its default `na_values` — the validation reads raw text for exactly that reason.
 
 ### F4 — medium — the migration directory is not the schema, and two migrations are untracked
 
@@ -238,6 +239,17 @@ Suite status is recorded as a baseline only. It is not evidence that any claim i
 - **Evidence** — `const DROPPED_TRAILER = /^(Co-authored-by|Signed-off-by):/i;` and the comment at :204 *"Author emails are never carried over"* — no test file references `changelog-commits.mjs`.
 - **Blast radius** — **Silent**, public page.
 - **Enforce by** — One fixture entry with a `Co-authored-by:` trailer asserting it is absent from the output.
+
+### F16 — medium — regenerating `seed.sql` from unchanged data produced a different file
+
+- **What** — the seeder iterates the question columns from a Python `set`, whose order is hash-randomised per process, so two runs over the same master emit the same statements in different orders.
+- **Where** — `scripts/generate_sql_seed.py:454` (`q_ids = set()`) and the loop below it.
+- **Claim** — the pipeline is treated as reproducible: `compute_dataset_version()` is a hash meant to identify one dataset, and the outbound side is reviewed for "byte-identical for an unchanged export" (F13).
+- **Gap** — nothing checked that regeneration is stable. `dataset_version` hashes the *source* files, so an unchanged version with a different `seed.sql` was invisible.
+- **Evidence** — `python3 scripts/generate_sql_seed.py` twice in a row: `8d9e4bac…` then `231d6b90…`; `diff` between the two runs showed 20 854 changed lines while `diff <(sort a) <(sort b)` was empty (same 16 102 statements).
+- **Blast radius** — **Silent.** Every regeneration rewrites ~13% of the file, so a diff review cannot tell a data change from noise, and a damaged seed looks exactly like a healthy one.
+- **Enforce by** — Sorted iteration, plus a check that two generations are byte-identical.
+- **Status** — **Fixed.** `for q_id in sorted(q_ids)`; two consecutive runs now hash `35cb4bcd…`, and `data:sync-local` re-applied the file (16 097 statements, DB counts unchanged).
 
 ## Candidates already visible at the plan gate
 
