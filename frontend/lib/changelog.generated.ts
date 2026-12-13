@@ -11,9 +11,22 @@
 import type { ChangelogEntry } from "./changelog";
 
 /** The newest commit's date: "the changelog is current up to here". */
-export const GENERATED_AT = "2026-12-13T22:06:44.000Z";
+export const GENERATED_AT = "2026-12-13T22:49:27.000Z";
 
 export const ENTRIES: ChangelogEntry[] = [
+  {
+    "sha": "ad61e68148902169bcb8ea2611a6c8bd5725ea78",
+    "short": "ad61e68",
+    "date": "2026-12-13T22:49:27.000Z",
+    "type": "feat",
+    "scope": "web",
+    "subject": "add record feedback, sources, and save-on-exit gate",
+    "lead": "Add a per-record and per-answer feedback dialog with copy and email fallbacks. Show a source row on every answer, with Coming soon and Suggest a source when the data has none. Always ask before leaving results for a record, and make those record links proper buttons.",
+    "tasks": [],
+    "merge": false,
+    "housekeeping": false,
+    "url": "https://github.com/TheoCompass/theocompass/commit/ad61e68148902169bcb8ea2611a6c8bd5725ea78"
+  },
   {
     "sha": "be8f0a9571f6a235447e0309917e9d5366f0fe15",
     "short": "be8f0a9",
