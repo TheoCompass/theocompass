@@ -1,6 +1,7 @@
 "use client";
 
-import { Fragment, useMemo, useState } from "react";
+import { Fragment, useEffect, useMemo, useRef, useState } from "react";
+import type { ChangeEvent } from "react";
 import { useRouter } from "next/navigation";
 import { AlertTriangle, Info, Plus, Trash2 } from "lucide-react";
 import { Breadcrumbs } from "../../../_components/_Breadcrumbs";
@@ -52,6 +53,54 @@ import { useUnsavedChanges } from "../../_components/_useUnsavedChanges";
 
 const FIELD_INPUT = "field w-full bg-paper px-3 py-2 text-control text-ink";
 const FIELD_LABEL = "meta block";
+
+/**
+ * A textarea that grows to its content.
+ *
+ * The options are prose, not codes: an answer, a label and a description can
+ * each run past a single line. A fixed rows value clips them, and the old table
+ * hid the rest behind horizontal scroll. Growing in place keeps every character
+ * visible without adding a second control.
+ */
+function AutoGrowTextarea({
+  id,
+  value,
+  readOnly,
+  onChange,
+  className = "",
+}: {
+  id: string;
+  value: string;
+  readOnly: boolean;
+  onChange: (event: ChangeEvent<HTMLTextAreaElement>) => void;
+  className?: string;
+}) {
+  const ref = useRef<HTMLTextAreaElement>(null);
+
+  useEffect(() => {
+    const node = ref.current;
+    if (node === null) return;
+    const resize = () => {
+      node.style.height = "auto";
+      node.style.height = `${node.scrollHeight}px`;
+    };
+    resize();
+    window.addEventListener("resize", resize);
+    return () => window.removeEventListener("resize", resize);
+  }, [value]);
+
+  return (
+    <textarea
+      ref={ref}
+      id={id}
+      rows={1}
+      className={`${FIELD_INPUT} resize-none overflow-hidden break-words ${className}`}
+      value={value}
+      readOnly={readOnly}
+      onChange={onChange}
+    />
+  );
+}
 
 interface DraftFields {
   full_text: string;
@@ -656,99 +705,70 @@ export function QuestionEditor({
                 no display_order column, so there is no reordering here.
               </p>
 
-              <div className="card mt-4 overflow-x-auto p-0">
-                <table className="w-full min-w-[64rem] border-collapse text-left">
-                  <thead>
-                    <tr className="border-b border-rule">
-                      <th scope="col" className="meta px-3 py-2.5 font-normal">
-                        Answer text
-                      </th>
-                      <th scope="col" className="meta px-3 py-2.5 font-normal">
-                        Theological label
-                      </th>
-                      <th scope="col" className="meta px-3 py-2.5 font-normal">
-                        Description
-                      </th>
+              <div className="mt-4 space-y-3">
+                {options.length === 0 && (
+                  <p className="card p-4 text-meta text-ink-muted">
+                    No options yet. Add at least two before saving.
+                  </p>
+                )}
+
+                {options.map((option, index) => (
+                  <div key={option.key} className="card p-4">
+                    <div className="flex items-start justify-between gap-3">
+                      <p className="meta">Option {index + 1}</p>
                       {!readOnly && (
-                        <th scope="col" className="meta px-3 py-2.5 text-right font-normal">
-                          Remove
-                        </th>
-                      )}
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {options.length === 0 && (
-                      <tr>
-                        <td
-                          colSpan={readOnly ? 3 : 4}
-                          className="px-3 py-4 text-meta text-ink-muted"
+                        <Button
+                          variant="ghost"
+                          tone="danger"
+                          size="sm"
+                          icon={Trash2}
+                          onClick={() => removeOption(option.key)}
                         >
-                          No options yet. Add at least two before saving.
-                        </td>
-                      </tr>
-                    )}
-                    {options.map((option, index) => (
-                      <tr key={option.key} className="border-b border-rule last:border-b-0">
-                        <td className="px-3 py-2.5 align-top">
-                          <label className="sr-only" htmlFor={"option-text-" + option.key}>
-                            Option {index + 1} answer text
-                          </label>
-                          <input
-                            id={"option-text-" + option.key}
-                            className={FIELD_INPUT}
-                            value={option.answer_text}
-                            readOnly={readOnly}
-                            onChange={(event) =>
-                              updateOption(option.key, { answer_text: event.target.value })
-                            }
-                          />
-                        </td>
-                        <td className="px-3 py-2.5 align-top">
-                          <label className="sr-only" htmlFor={"option-label-" + option.key}>
-                            Option {index + 1} theological label
-                          </label>
-                          <input
-                            id={"option-label-" + option.key}
-                            className={FIELD_INPUT}
-                            value={option.theological_label}
-                            readOnly={readOnly}
-                            onChange={(event) =>
-                              updateOption(option.key, { theological_label: event.target.value })
-                            }
-                          />
-                        </td>
-                        <td className="px-3 py-2.5 align-top">
-                          <label className="sr-only" htmlFor={"option-description-" + option.key}>
-                            Option {index + 1} description
-                          </label>
-                          <textarea
-                            id={"option-description-" + option.key}
-                            rows={2}
-                            className={FIELD_INPUT + " leading-relaxed"}
-                            value={option.description}
-                            readOnly={readOnly}
-                            onChange={(event) =>
-                              updateOption(option.key, { description: event.target.value })
-                            }
-                          />
-                        </td>
-                        {!readOnly && (
-                          <td className="px-3 py-2.5 text-right align-top">
-                            <Button
-                              variant="ghost"
-                              tone="danger"
-                              size="sm"
-                              icon={Trash2}
-                              onClick={() => removeOption(option.key)}
-                            >
-                              Remove
-                            </Button>
-                          </td>
-                        )}
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
+                          Remove
+                        </Button>
+                      )}
+                    </div>
+
+                    <div className="mt-3 grid gap-3 lg:grid-cols-2">
+                      <label className="min-w-0">
+                        <span className={FIELD_LABEL + " mb-1.5"}>Answer text</span>
+                        <AutoGrowTextarea
+                          id={"option-text-" + option.key}
+                          value={option.answer_text}
+                          readOnly={readOnly}
+                          onChange={(event) =>
+                            updateOption(option.key, { answer_text: event.target.value })
+                          }
+                        />
+                      </label>
+
+                      <label className="min-w-0">
+                        <span className={FIELD_LABEL + " mb-1.5"}>Theological label</span>
+                        <AutoGrowTextarea
+                          id={"option-label-" + option.key}
+                          value={option.theological_label}
+                          readOnly={readOnly}
+                          onChange={(event) =>
+                            updateOption(option.key, { theological_label: event.target.value })
+                          }
+                        />
+                      </label>
+
+                      <label className="min-w-0 lg:col-span-2">
+                        <span className={FIELD_LABEL + " mb-1.5"}>Description</span>
+                        <AutoGrowTextarea
+                          id={"option-description-" + option.key}
+                          value={option.description}
+                          readOnly={readOnly}
+                          onChange={(event) =>
+                            updateOption(option.key, { description: event.target.value })
+                          }
+                          className="leading-relaxed"
+                        />
+                      </label>
+                    </div>
+                  </div>
+                ))}
               </div>
 
               {!readOnly && (

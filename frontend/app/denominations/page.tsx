@@ -294,6 +294,27 @@ export default async function DenominationsPage({ searchParams }: DenominationsP
           </div>
         </div>
 
+        {family !== "" && (
+          <div
+            role="status"
+            className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-card border border-cerulean-200 bg-cerulean-50 px-3 py-2"
+          >
+            <p className="min-w-0 text-control text-ink">
+              <span className="meta mr-2">Family filter</span>
+              <span className="font-semibold">{family}</span>
+              <span className="ml-2 text-meta text-ink-muted">
+                Showing {visible.length} {visible.length === 1 ? "tradition" : "traditions"}
+              </span>
+            </p>
+            <Link
+              href={href({ family: null, page: null })}
+              className="inline-flex min-h-8 items-center text-control font-medium text-ink underline decoration-rule underline-offset-2 transition-colors hover:decoration-ink"
+            >
+              Clear
+            </Link>
+          </div>
+        )}
+
         <div className="grid gap-8 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-10">
           <aside className="hidden lg:block">
             <div className="lg:sticky lg:top-20 lg:max-h-[calc(100vh-6rem)] lg:self-start lg:overflow-y-auto lg:pr-1">
@@ -304,7 +325,7 @@ export default async function DenominationsPage({ searchParams }: DenominationsP
                   aria-current={family === "" ? "true" : undefined}
                   className={`flex items-center justify-between gap-2 rounded-card border-l-2 px-2.5 py-1.5 text-control transition-colors ${
                     family === ""
-                      ? "border-cerulean-900 bg-muted-soft font-medium text-ink"
+                      ? "border-cerulean-900 bg-cerulean-200 font-semibold text-ink"
                       : "border-transparent text-ink-soft hover:bg-muted-soft hover:text-ink"
                   }`}
                 >
@@ -320,7 +341,7 @@ export default async function DenominationsPage({ searchParams }: DenominationsP
                       aria-current={active ? "true" : undefined}
                       className={`flex items-center justify-between gap-2 rounded-card border-l-2 px-2.5 py-1.5 text-control transition-colors ${
                         active
-                          ? "border-cerulean-900 bg-muted-soft font-medium text-ink"
+                          ? "border-cerulean-900 bg-cerulean-200 font-semibold text-ink"
                           : "border-transparent text-ink-soft hover:bg-muted-soft hover:text-ink"
                       }`}
                     >
@@ -347,7 +368,7 @@ export default async function DenominationsPage({ searchParams }: DenominationsP
                 aria-current={family === "" ? "true" : undefined}
                 className={`shrink-0 rounded-card border px-2.5 py-1.5 text-control transition-colors ${
                   family === ""
-                    ? "border-cerulean-900 bg-muted-soft font-medium text-ink"
+                    ? "border-cerulean-900 bg-cerulean-200 font-semibold text-ink"
                     : "border-rule bg-paper-raised text-ink-soft hover:text-ink"
                 }`}
               >
@@ -362,7 +383,7 @@ export default async function DenominationsPage({ searchParams }: DenominationsP
                     aria-current={active ? "true" : undefined}
                     className={`shrink-0 rounded-card border px-2.5 py-1.5 text-control transition-colors ${
                       active
-                        ? "border-cerulean-900 bg-muted-soft font-medium text-ink"
+                        ? "border-cerulean-900 bg-cerulean-200 font-semibold text-ink"
                         : "border-rule bg-paper-raised text-ink-soft hover:text-ink"
                     }`}
                   >

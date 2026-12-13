@@ -1,0 +1,58 @@
+"use client";
+
+import { useId, useState } from "react";
+import { ChevronDown } from "lucide-react";
+
+export interface StanceLabelEntry {
+  label: string;
+  description: string;
+}
+
+/**
+ * The theological label and its description, folded away until a reader asks.
+ *
+ * The answer itself is the finding; the label and its description are the
+ * interpretive frame around it. Keeping both behind a compact disclosure
+ * means a long record stays scannable while the full frame remains one click
+ * away. The trigger is deliberately a quiet inline control, not a section
+ * heading, so a closed answer stays close to the height of its text.
+ */
+export function StanceLabel({ entries }: { entries: StanceLabelEntry[] }) {
+  const [open, setOpen] = useState(false);
+  const panelId = useId();
+  const plural = entries.length > 1;
+
+  return (
+    <div className="mt-1.5">
+      <button
+        type="button"
+        aria-expanded={open}
+        aria-controls={panelId}
+        onClick={() => setOpen((current) => !current)}
+        className="inline-flex min-h-6 items-center gap-1 rounded-card text-meta font-medium normal-case tracking-normal text-ink-muted transition-colors hover:text-ink"
+      >
+        <span>
+          {plural ? `Labels & descriptions (${entries.length})` : "Label & description"}
+        </span>
+        <ChevronDown
+          aria-hidden
+          strokeWidth={1.75}
+          className={`h-3 w-3 shrink-0 transition-transform ${open ? "rotate-180" : ""}`}
+        />
+      </button>
+
+      <dl id={panelId} hidden={!open} className="mt-2 space-y-3">
+        {entries.map((entry, index) => (
+          <div key={`${entry.label}-${index}`}>
+            <dt className="text-control font-semibold text-ink">{entry.label}</dt>
+            {entry.description !== "" && (
+              <dd className="mt-0.5 max-w-[62ch] text-control leading-relaxed text-ink-soft">
+                {entry.description}
+              </dd>
+            )}
+          </div>
+        ))}
+      </dl>
+    </div>
+  );
+}

@@ -15,8 +15,10 @@ import {
   QUIZ_CATEGORY_SHORT_LABELS,
   TIER_DESCRIPTIONS,
   TIER_LABELS,
+  tierPlate,
 } from "../../christian-denominations/_constants";
 import { ExpandAll } from "./_ExpandAll";
+import { StanceLabel } from "./_StanceLabel";
 import {
   fetchPublicDenomination,
   fetchPublicDenominations,
@@ -72,8 +74,6 @@ interface StanceGroup {
   count: number;
   /** Tailwind accent classes taken from the category ramp. */
   dot: string;
-  border: string;
-  badge: string;
   stances: PublicStance[];
 }
 
@@ -94,8 +94,6 @@ function groupByImportance(stances: PublicStance[]): StanceGroup[] {
     description: TIER_DESCRIPTIONS[tier],
     count: 0,
     dot: tier === 0 ? "bg-ink" : "bg-ink-muted",
-    border: tier === 0 ? "border-l-ink" : "border-l-rule-strong",
-    badge: tier === 0 ? "bg-ink text-paper" : "bg-muted-soft text-ink-soft",
     stances: [],
   }));
 
@@ -105,8 +103,6 @@ function groupByImportance(stances: PublicStance[]): StanceGroup[] {
     description: "No importance has been recorded for these answers yet.",
     count: 0,
     dot: "bg-ink-muted",
-    border: "border-l-rule-strong",
-    badge: "bg-muted-soft text-ink-soft",
     stances: [],
   };
 
@@ -136,8 +132,6 @@ function groupByTopic(stances: PublicStance[]): StanceGroup[] {
         description: "",
         count: 0,
         dot: tone.dot,
-        border: tone.border,
-        badge: tone.badge,
         stances: [],
       };
       groups.set(code, group);
@@ -249,7 +243,7 @@ function Citation({
   );
 }
 
-function StanceRow({ stance }: { stance: PublicStance }) {
+function StanceRow({ stance, showCategory }: { stance: PublicStance; showCategory: boolean }) {
   const sources = stance.sources ?? { answer: [], certainty: [], importance: [] };
   const importance =
     typeof stance.importance === "number" ? stance.importance : null;
@@ -267,55 +261,50 @@ function StanceRow({ stance }: { stance: PublicStance }) {
   const hasBadges = !blank && (stance.certainty !== "" || importanceLabel !== null);
 
   return (
-    <li className={`border-t border-rule border-l-2 py-4 pl-3 sm:pl-4 ${tone.border}`}>
-      <div className="flex flex-wrap items-center gap-2">
-        <span className={`meta rounded-card px-1.5 py-[0.05rem] ${tone.badge}`}>{category}</span>
-      </div>
-
-      <div className="mt-2 grid gap-3 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-8">
-        <p className="text-control font-medium leading-relaxed text-ink">
-          {stance.question_text}
-        </p>
-
+    <li className="rounded-card border border-rule bg-paper-raised p-4 shadow-plate sm:p-5">
+      <div className="grid gap-4 lg:grid-cols-[minmax(0,0.78fr)_minmax(0,1.22fr)] lg:gap-10">
         <div className="min-w-0">
+          {showCategory && (
+            <p className="meta flex items-center gap-1.5">
+              <span aria-hidden className={`h-1.5 w-1.5 shrink-0 rounded-full ${tone.dot}`} />
+              {category}
+            </p>
+          )}
+          <p
+            className={[
+              "text-control font-medium leading-relaxed text-ink-soft",
+              showCategory ? "mt-2" : "",
+            ].join(" ")}
+          >
+            {stance.question_text}
+          </p>
+        </div>
+
+        <div className={`min-w-0 border-l-2 ${tone.border} pl-4 sm:pl-5`}>
+          <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+            <p className="meta">Their answer</p>
+            {!blank && <Citation sources={sources.answer} label="Citation for answer" />}
+          </div>
+
           {blank ? (
-            <div>
-              <p className="text-body leading-relaxed text-ink-muted">No answer recorded</p>
-              <p className="meta mt-1 leading-relaxed">
+            <>
+              <p className="mt-1 text-body font-semibold leading-relaxed text-ink-muted">
+                No answer recorded
+              </p>
+              <p className="mt-1 max-w-[62ch] text-control leading-relaxed text-ink-muted">
                 Treated as neutral in the match: midpoint 50 on every axis, certainty 0, importance 2.
               </p>
-              <Citation sources={sources.answer} label="Citation for answer" />
-            </div>
+            </>
           ) : (
             <>
-              <div className="flex flex-wrap items-start gap-x-2 gap-y-1">
-                <p className="min-w-0 flex-1 text-body leading-relaxed text-ink-soft">
-                  {stance.answer_text}
-                </p>
-                <Citation sources={sources.answer} label="Citation for answer" />
-              </div>
+              <p className="mt-1 max-w-[62ch] text-body font-semibold leading-relaxed text-ink">
+                {stance.answer_text}
+              </p>
 
-              {labelled.length > 0 && (
-                <dl className="mt-3 space-y-2.5">
-                  {labelled.map((entry, index) => (
-                    <div key={`${entry.label}-${index}`}>
-                      <dt>
-                        <span className={`meta rounded-card px-1.5 py-[0.05rem] ${tone.badge}`}>
-                          {entry.label}
-                        </span>
-                      </dt>
-                      {entry.description !== "" && (
-                        <dd className="mt-1 max-w-[62ch] text-control leading-relaxed text-ink-soft">
-                          {entry.description}
-                        </dd>
-                      )}
-                    </div>
-                  ))}
-                </dl>
-              )}
+              {labelled.length > 0 && <StanceLabel entries={labelled} />}
 
               {hasBadges && (
-                <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1.5">
+                <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-rule pt-2.5">
                   {stance.certainty !== "" && (
                     <span className="flex items-center gap-1.5">
                       <span className="meta">Certainty</span>
@@ -327,8 +316,11 @@ function StanceRow({ stance }: { stance: PublicStance }) {
                   {importance !== null && importanceLabel !== null && (
                     <span className="flex items-center gap-1.5">
                       <span className="meta">Importance</span>
-                      <span title={TIER_DESCRIPTIONS[importance]}>
-                        <Badge>{importanceLabel}</Badge>
+                      <span
+                        title={TIER_DESCRIPTIONS[importance]}
+                        className={`meta rounded-card border border-rule px-1.5 py-[0.05rem] text-ink ${tierPlate(importance)}`}
+                      >
+                        {importanceLabel}
                       </span>
                       <Citation sources={sources.importance} label="Citation for importance" />
                     </span>
@@ -665,7 +657,7 @@ export default async function DenominationPage({ params, searchParams }: Denomin
                         id={group.id}
                         data-stance-group
                         open={index === 0}
-                        className="group scroll-mt-24 rounded-card border border-rule bg-paper-raised open:shadow-plate"
+                        className="group scroll-mt-24 rounded-card border border-rule bg-paper-raised"
                       >
                         <summary className="flex cursor-pointer list-none items-start gap-3 p-4 [&::-webkit-details-marker]:hidden">
                           <span
@@ -692,9 +684,13 @@ export default async function DenominationPage({ params, searchParams }: Denomin
                           />
                         </summary>
 
-                        <ul className="px-4 pb-2">
+                        <ul className="space-y-3 rounded-b-card border-t border-rule bg-muted-soft p-3 sm:p-4">
                           {group.stances.map((stance) => (
-                            <StanceRow key={stance.question_id} stance={stance} />
+                            <StanceRow
+                              key={stance.question_id}
+                              stance={stance}
+                              showCategory={view === "importance"}
+                            />
                           ))}
                         </ul>
                       </details>
