@@ -18,6 +18,7 @@ import {
   tierPlate,
 } from "../../christian-denominations/_constants";
 import { ExpandAll } from "./_ExpandAll";
+import { DenominationFeedback } from "./_DenominationFeedback";
 import { StanceLabel } from "./_StanceLabel";
 import {
   fetchPublicDenomination,
@@ -35,8 +36,8 @@ import {
  * order is the default reading: five essentiality bands, each internally in
  * topic order, with a By topic switch for readers who want the older shape. The
  * second is that the page never invents a claim of its own — a stance with a
- * citation links to it, a stance without one simply has no link, and there is no
- * placeholder standing where a source would be.
+ * citation links to it, and a stance without one says "Coming soon" and offers a
+ * route to send the missing source, rather than looking silently uncited.
  *
  * The groups are native details with the first band open, so a 125-stance record
  * stays scannable without a client component driving it. The rail on the left is
@@ -243,7 +244,17 @@ function Citation({
   );
 }
 
-function StanceRow({ stance, showCategory }: { stance: PublicStance; showCategory: boolean }) {
+function StanceRow({
+  stance,
+  showCategory,
+  denominationId,
+  denominationName,
+}: {
+  stance: PublicStance;
+  showCategory: boolean;
+  denominationId: string;
+  denominationName: string;
+}) {
   const sources = stance.sources ?? { answer: [], certainty: [], importance: [] };
   const importance =
     typeof stance.importance === "number" ? stance.importance : null;
@@ -258,8 +269,6 @@ function StanceRow({ stance, showCategory }: { stance: PublicStance; showCategor
   const labelled = labels
     .map((label, index) => ({ label: label.trim(), description: (descriptions[index] ?? "").trim() }))
     .filter((entry) => entry.label !== "");
-  const hasBadges = !blank && (stance.certainty !== "" || importanceLabel !== null);
-
   return (
     <li className="rounded-card border border-rule bg-paper-raised p-4 shadow-plate sm:p-5">
       <div className="grid gap-4 lg:grid-cols-[minmax(0,0.78fr)_minmax(0,1.22fr)] lg:gap-10">
@@ -281,10 +290,7 @@ function StanceRow({ stance, showCategory }: { stance: PublicStance; showCategor
         </div>
 
         <div className={`min-w-0 border-l-2 ${tone.border} pl-4 sm:pl-5`}>
-          <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-            <p className="meta">Their answer</p>
-            {!blank && <Citation sources={sources.answer} label="Citation for answer" />}
-          </div>
+          <p className="meta">Their answer</p>
 
           {blank ? (
             <>
@@ -303,30 +309,48 @@ function StanceRow({ stance, showCategory }: { stance: PublicStance; showCategor
 
               {labelled.length > 0 && <StanceLabel entries={labelled} />}
 
-              {hasBadges && (
-                <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-rule pt-2.5">
-                  {stance.certainty !== "" && (
-                    <span className="flex items-center gap-1.5">
-                      <span className="meta">Certainty</span>
-                      <Badge>{stance.certainty}</Badge>
-                      <Citation sources={sources.certainty} label="Citation for certainty" />
-                    </span>
-                  )}
+              <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-rule pt-2.5">
+                {stance.certainty !== "" && (
+                  <span className="flex items-center gap-1.5">
+                    <span className="meta">Certainty</span>
+                    <Badge>{stance.certainty}</Badge>
+                    <Citation sources={sources.certainty} label="Citation for certainty" />
+                  </span>
+                )}
 
-                  {importance !== null && importanceLabel !== null && (
-                    <span className="flex items-center gap-1.5">
-                      <span className="meta">Importance</span>
-                      <span
-                        title={TIER_DESCRIPTIONS[importance]}
-                        className={`meta rounded-card border border-rule px-1.5 py-[0.05rem] text-ink ${tierPlate(importance)}`}
-                      >
-                        {importanceLabel}
-                      </span>
-                      <Citation sources={sources.importance} label="Citation for importance" />
+                {importance !== null && importanceLabel !== null && (
+                  <span className="flex items-center gap-1.5">
+                    <span className="meta">Importance</span>
+                    <span
+                      title={TIER_DESCRIPTIONS[importance]}
+                      className={`meta rounded-card border border-rule px-1.5 py-[0.05rem] text-ink ${tierPlate(importance)}`}
+                    >
+                      {importanceLabel}
                     </span>
+                    <Citation sources={sources.importance} label="Citation for importance" />
+                  </span>
+                )}
+
+                <span className="flex items-center gap-1.5">
+                  <span className="meta">Sources</span>
+                  {sources.answer.length > 0 ? (
+                    <Citation sources={sources.answer} label="Citation for answer" />
+                  ) : (
+                    <>
+                      <span className="text-meta text-ink-muted">Coming soon</span>
+                      <DenominationFeedback
+                        denominationId={denominationId}
+                        denominationName={denominationName}
+                        questionId={stance.question_id}
+                        questionText={stance.question_text}
+                        initialField="source"
+                        trigger="link"
+                        label="Suggest a source"
+                      />
+                    </>
                   )}
-                </div>
-              )}
+                </span>
+              </div>
             </>
           )}
         </div>
@@ -512,11 +536,11 @@ export default async function DenominationPage({ params, searchParams }: Denomin
                 ? countLabel(groups.length, "area", "areas")
                 : countLabel(groups.length, "band", "bands")}
             </span>
-            {citations > 0 && (
-              <>
-                <span aria-hidden>·</span>
-                <span>{countLabel(citations, "citation", "citations")}</span>
-              </>
+            <span aria-hidden>·</span>
+            {citations > 0 ? (
+              <span>{countLabel(citations, "citation", "citations")}</span>
+            ) : (
+              <span>Sources coming soon</span>
             )}
           </p>
 
@@ -551,6 +575,14 @@ export default async function DenominationPage({ params, searchParams }: Denomin
                   </Link>
                 );
               })}
+            </div>
+            <div className="ml-auto">
+              <DenominationFeedback
+                denominationId={denomination.id}
+                denominationName={denomination.name === "" ? denomination.id : denomination.name}
+                trigger="button"
+                label="Feedback"
+              />
             </div>
           </div>
         </header>
@@ -690,6 +722,10 @@ export default async function DenominationPage({ params, searchParams }: Denomin
                               key={stance.question_id}
                               stance={stance}
                               showCategory={view === "importance"}
+                              denominationId={denomination.id}
+                              denominationName={
+                                denomination.name === "" ? denomination.id : denomination.name
+                              }
                             />
                           ))}
                         </ul>

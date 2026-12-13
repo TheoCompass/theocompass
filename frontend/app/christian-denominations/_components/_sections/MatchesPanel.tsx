@@ -165,21 +165,26 @@ export function MatchesPanel({
           ]}
         />
 
-        <button
-          type="button"
-          onClick={() =>
-            onOpenRecord(
-              isFamily
-                ? `/denominations?family=${encodeURIComponent(selection.key)}&from=results`
-                : `/denominations/${encodeURIComponent(selection.key)}?from=results`,
-              selection.name,
-            )
-          }
-          className="mt-3 inline-flex items-center gap-1.5 text-control font-medium text-cerulean-900 underline decoration-cerulean-300 underline-offset-2 transition-colors hover:decoration-cerulean-900"
-        >
-          {isFamily ? "Browse this family" : "Read the full record"}
-          <ArrowRight aria-hidden className="h-4 w-4" />
-        </button>
+        <div className="mt-3">
+          <Button
+            type="button"
+            variant="secondary"
+            size="sm"
+            icon={ArrowRight}
+            iconPosition="end"
+            elevated={false}
+            onClick={() =>
+              onOpenRecord(
+                isFamily
+                  ? `/denominations?family=${encodeURIComponent(selection.key)}&from=results`
+                  : `/denominations/${encodeURIComponent(selection.key)}?from=results`,
+                selection.name,
+              )
+            }
+          >
+            {isFamily ? "Browse this family" : "Open full record"}
+          </Button>
+        </div>
       </div>
 
       {/* `open:` on the `<details>`, so the summary and its body are one surface

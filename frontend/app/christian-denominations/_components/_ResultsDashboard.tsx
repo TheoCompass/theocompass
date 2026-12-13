@@ -161,37 +161,16 @@ export function ResultsDashboard({
   const [expandedKey, setExpandedKey] = useState<string | null>(null);
 
   /**
-   * Leaving the results for a tradition's full record is the one exit that can
-   * lose the downloaded copy: the results live in this tab's storage, and a
-   * reader who clears site data on the next device has nothing. So the first
-   * exit in a tab session asks whether to keep a PNG first; after that the same
-   * reader has already answered and is not interrupted again.
+   * Leaving the results for a tradition's full record can lose the downloaded
+   * copy: the results live in this tab's storage, and a reader who clears site
+   * data on the next device has nothing. Ask on every exit, not once per tab,
+   * so the choice is always theirs and a returning reader is not skipped.
    */
   const [pendingRecord, setPendingRecord] = useState<{ href: string; label: string } | null>(null);
   const [downloadError, setDownloadError] = useState<string | null>(null);
   const [downloadBusy, setDownloadBusy] = useState(false);
 
-  const ACK_KEY = "theocompass_results_exit_ack";
-
-  function acknowledgeExit() {
-    try {
-      window.sessionStorage.setItem(ACK_KEY, "1");
-    } catch {
-      /* private mode: the prompt will simply appear again next time */
-    }
-  }
-
   function openRecord(href: string, label: string) {
-    let acknowledged = false;
-    try {
-      acknowledged = window.sessionStorage.getItem(ACK_KEY) === "1";
-    } catch {
-      acknowledged = false;
-    }
-    if (acknowledged) {
-      router.push(href);
-      return;
-    }
     setDownloadError(null);
     setPendingRecord({ href, label });
   }
@@ -206,7 +185,6 @@ export function ResultsDashboard({
         setDownloadError("The image could not be generated. You can still continue without it.");
         return;
       }
-      acknowledgeExit();
       setPendingRecord(null);
       router.push(pendingRecord.href);
     } catch {
@@ -218,7 +196,6 @@ export function ResultsDashboard({
 
   function continueWithoutDownload() {
     if (!pendingRecord) return;
-    acknowledgeExit();
     const href = pendingRecord.href;
     setPendingRecord(null);
     router.push(href);
@@ -574,21 +551,21 @@ export function ResultsDashboard({
         open={pendingRecord !== null}
         onClose={() => setPendingRecord(null)}
         eyebrow="Before you go"
-        title="Keep a copy of your results?"
+        title="Save a copy before you open the record?"
         footer={
           <>
             <Button onClick={downloadAndContinue} loading={downloadBusy}>
-              Download and continue
+              Download &amp; open
             </Button>
             <Button variant="secondary" onClick={continueWithoutDownload} disabled={downloadBusy}>
-              Continue without downloading
+              Open without saving
             </Button>
             <Button
               variant="ghost"
               onClick={() => setPendingRecord(null)}
               disabled={downloadBusy}
             >
-              Stay here
+              Stay on results
             </Button>
           </>
         }
@@ -611,4 +588,3 @@ export function ResultsDashboard({
     </Shell>
   );
 }
-

@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronDown, GitCompareArrows } from "lucide-react";
+import { ArrowRight, ChevronDown, GitCompareArrows } from "lucide-react";
 import { Button } from "../../../_components/_Button";
 import { Heading } from "../../../_components/_Heading";
 import { MatchMeter } from "../_MatchMeter";
@@ -176,8 +176,13 @@ export function RunnerUpList({
                     />
 
                     <div className="mt-3 flex flex-wrap items-center gap-2">
-                      <button
+                      <Button
                         type="button"
+                        variant="secondary"
+                        size="sm"
+                        icon={ArrowRight}
+                        iconPosition="end"
+                        elevated={false}
                         onClick={() =>
                           onOpenRecord(
                             item.kind === "family"
@@ -186,10 +191,9 @@ export function RunnerUpList({
                             item.name,
                           )
                         }
-                        className="text-control font-medium text-cerulean-900 underline decoration-cerulean-300 underline-offset-2 transition-colors hover:decoration-cerulean-900"
                       >
-                        {item.kind === "family" ? "Browse this family" : "Read the full record"}
-                      </button>
+                        {item.kind === "family" ? "Browse this family" : "Open full record"}
+                      </Button>
                       {item.dimCoords && (
                         <Button
                           variant="secondary"
