@@ -1,6 +1,6 @@
 // Add KV to your Env interface
 import { computeCertaintyAxis, computeToleranceAxis, toleranceImportance } from "./axis-scores";
-import { adminGate, handleGetRoadmap, handlePatchRoadmapTask, handleUnlockRoadmap } from "./roadmap";
+import { adminGate, handleGetRoadmap, handlePatchRoadmapTask, handleUnlockRoadmap, isLocalRequest } from "./roadmap";
 import {
   handleGetAdminDenomination,
   handleGetAdminDenominations,
@@ -295,6 +295,11 @@ export default {
     // DEV ENDPOINT: Fetch a Denomination's Profile
     // -----------------------------------------------------------------
     if (url.pathname === '/api/dev/profile' && request.method === 'GET') {
+      // Dev tool: answers only on a local host. The modal that calls it is
+      // hidden in the UI on a deployment, but the route itself was public.
+      if (!isLocalRequest(request)) {
+        return new Response(JSON.stringify({ error: "Not found" }), { status: 404, headers: corsHeaders });
+      }
       const denomId = url.searchParams.get('id');
       if (!denomId) return new Response(JSON.stringify({ error: "Missing id parameter" }), { status: 400, headers: corsHeaders });
 

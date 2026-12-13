@@ -73,7 +73,7 @@ function codesMatch(provided: string, expected: string): boolean {
  */
 const DEV_ADMIN_CODE = "mod";
 
-function isLocalRequest(request: Request): boolean {
+export function isLocalRequest(request: Request): boolean {
   try {
     const host = new URL(request.url).hostname;
     return host === "localhost" || host === "127.0.0.1" || host === "[::1]";

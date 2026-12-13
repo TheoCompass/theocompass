@@ -4,7 +4,7 @@ Read-only audit of unenforced rules in this repository, run on 2026-12-12.
 Measured against the working tree, which was substantially dirty at the time, not against a clean checkout of `main`.
 "Enforced" means a local command would go red if someone ran it; the repository has no CI and no git hook.
 The 40-claim checklist, the enforcement baseline and the gap-hunt plan were produced at the plan gate and are not reproduced here; each finding names the claim it tests.
-Next action: F12 — `/api/dev/profile` is a public, unauthenticated production route. F1–F11, F16 and F17 are fixed; each row's `**Status**` line says how.
+Next action: F13 — the exporters' "byte-identical for an unchanged export" claim is untested. F1–F12, F16 and F17 are fixed; each row's `**Status**` line says how.
 
 ## Baseline measured at audit time
 
@@ -218,7 +218,8 @@ Suite status is recorded as a baseline only. It is not evidence that any claim i
 - **Gap** — The hiding is client-side only; the route has no `ENVIRONMENT`/auth check.
 - **Evidence** — `if (url.pathname === '/api/dev/profile' && request.method === 'GET')` — no `hasValidAdminCode`, no env branch.
 - **Blast radius** — **Silent, low value.** It serves reference data already reachable via `/api/alignment`; the real cost is a permanent dev surface in the production bundle.
-- **Enforce by** — Gate it on a dev binding (a test asserting 404 without it).
+- **Enforce by** — `isLocalRequest` guards the route; `test/admin-gate.spec.ts` asserts 404 on a deployment host before any D1 query, 400 without `id` on localhost, and the DB path on localhost.
+- **Status** — **Fixed.** `src/index.ts:297-305` returns `404 { error: "Not found" }` for a non-local host; `isLocalRequest` is now exported from `roadmap.ts:73`. Three new tests (admin-gate.spec.ts, 5 → 8) prove the split, and the modal's existing non-ok branch renders the 404 as an error card.
 
 ### F13 — low — the exporters' "byte-identical for an unchanged export" claim is untested
 

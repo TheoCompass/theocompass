@@ -304,7 +304,7 @@ During development or testing, you might want to skip the 30-120 question quiz a
 4. A **"🚀 Unlock Dev Tools"** button will appear. 
 5. Click it to open a menu where you can instantly generate random answers, or dynamically pull a specific denomination's perfect answers (e.g., `DENOM_032`) directly from the D1 database to test the 100% match accuracy.
 
-*Note: This feature is intended for testing purposes only.*
+*Note: This feature is intended for testing purposes only. The `GET /api/dev/profile` endpoint it calls answers only on a local host (`wrangler dev`); on a deployment it returns 404, so the modal degrades to an error card rather than exposing data.*
 
 ---
 

@@ -114,3 +114,26 @@ describe('a worker with ADMIN_CODE set', () => {
 		expect((await unlock({}, API)).status).toBe(401);
 	});
 });
+
+describe('the dev profile route', () => {
+	const devProfile = (base: string, query = '?id=DENOM_001') =>
+		dispatch(new IncomingRequest(`${base}/api/dev/profile${query}`, { method: 'GET' }));
+
+	it('is 404 on a deployment host, before it touches the database', async () => {
+		const response = await devProfile(API);
+		expect(response.status).toBe(404);
+		expect(await response.json()).toEqual({ error: 'Not found' });
+	});
+
+	it('still answers on localhost', async () => {
+		const response = await devProfile(LOCAL, '');
+		expect(response.status).toBe(400);
+		expect(await response.json()).toEqual({ error: 'Missing id parameter' });
+	});
+
+	it('reaches the database path on localhost and 404s an unknown id', async () => {
+		const response = await devProfile(LOCAL, '?id=NOT_A_DENOMINATION');
+		expect(response.status).toBe(404);
+		expect((await response.json() as { error?: string }).error).toContain('NOT_A_DENOMINATION');
+	});
+});
