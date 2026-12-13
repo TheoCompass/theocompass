@@ -1,6 +1,10 @@
 import { env } from 'cloudflare:test';
 import { describe, expect, it } from 'vitest';
 
+// The generated seed, inlined the same way test/seed-splitter.spec.ts does it:
+// tests run inside workerd, so a runtime `readFileSync` cannot see the repo.
+import seedSql from '../seed.sql?raw';
+
 // The reference schema is owned by migrations/0011_reference_schema.sql.
 //
 // test/setup.ts applies the real migrations to an empty database and never
@@ -54,5 +58,16 @@ describe('reference schema comes from migrations alone', () => {
 			"SELECT name FROM sqlite_master WHERE type = 'index' AND name = 'idx_dso_option'",
 		).all<{ name: string }>();
 		expect(results).toHaveLength(1);
+	});
+});
+
+// seed.sql is generated and gitignored. It pins the property the F1 fix bought:
+// the seeder writes rows only, and re-derives the two columns 0010 added.
+describe('the generated seed is rows, not schema', () => {
+	it('never creates or drops a table, and re-derives the 0010 columns', () => {
+		expect(seedSql).not.toMatch(/^\s*(CREATE|DROP)\s+(TABLE|INDEX)\b/im);
+		expect(seedSql).toMatch(/INSERT OR REPLACE INTO denomination_selected_options/i);
+		expect(seedSql).toMatch(/SET answer_option_id\s*=/i);
+		expect(seedSql).toMatch(/SET answer_option_ids\s*=/i);
 	});
 });

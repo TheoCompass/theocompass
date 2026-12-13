@@ -54,6 +54,17 @@ def main():
                         f"({pattern!r}); use {SHARED}"
                     )
 
+        for name in ("toleranceImportance(", "certaintyImportance("):
+            if name not in text:
+                problems.append(
+                    f"{PRECOMPUTE}: no longer uses the shared {name[:-1]} amplitude (F17)"
+                )
+        for name in ("certAmp", "tolAmp"):
+            if f"function {name}(" in text:
+                problems.append(
+                    f"{PRECOMPUTE}: re-introduced its own {name} amplitude; use {SHARED}"
+                )
+
     wrapper = ROOT / "theocompass-api/src/axis-scores.ts"
     if not wrapper.exists():
         problems.append("theocompass-api/src/axis-scores.ts: missing")

@@ -36,6 +36,8 @@ npm run data:export-all       # the three above, in this order
 
 `data:export-all` forwards its arguments to every step, so `npm run data:export-all -- --local --dry-run` runs the whole bridge against the local D1 that `wrangler dev` seeds and writes nothing. Each script takes the two flags on its own too; without `--local` they read the remote database.
 
+The Python steps need pandas from `requirements.txt`: `python3 -m venv .venv && .venv/bin/pip install -r requirements.txt`, then activate that venv (or call `.venv/bin/python3` directly) before any `npm run data:*` / `check:*` command. A bare `python3` without pandas fails `npm run data:check` before it tests anything.
+
 | Export | Rewritten from D1 | Kept from the master file, because D1 has no column for it |
 | --- | --- | --- |
 | Scoring | `answer_scoring`'s 12 axes per answer and `hidden_dimensions`; an N/A axis stays `N/A` | — |

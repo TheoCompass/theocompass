@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
@@ -14,19 +15,29 @@ import {
 } from '../lib/queries.js';
 
 /**
- * The seed is the repo's canonical D1 fixture. The test skips (rather than
- * fails) when this bundle is copied outside the TheoCompass checkout.
+ * The seed is the repo's canonical D1 fixture, but since migration 0011 owns the
+ * table definitions it only contains rows. The test applies the migrations in
+ * order first, the same way `test/setup.ts` does for the Worker suite, then the
+ * seed. It skips (rather than fails) when this bundle is copied outside the
+ * TheoCompass checkout.
  */
-const seedPath = fileURLToPath(
-  new URL('../../../theocompass-api/seed.sql', import.meta.url),
-);
+const apiPath = fileURLToPath(new URL('../../../theocompass-api/', import.meta.url));
+const seedPath = join(apiPath, 'seed.sql');
+const migrationsPath = join(apiPath, 'migrations');
 
-const skip = existsSync(seedPath) ? false : 'theocompass-api/seed.sql is not present';
+const missing = [seedPath, migrationsPath].filter((path) => !existsSync(path));
+const skip = missing.length ? missing.join(', ') + ' not present' : false;
 
 /** @type {DatabaseSync | undefined} */
 let db;
 if (!skip) {
   db = new DatabaseSync(':memory:');
+  const migrations = readdirSync(migrationsPath)
+    .filter((name) => name.endsWith('.sql'))
+    .sort();
+  for (const name of migrations) {
+    db.exec(readFileSync(join(migrationsPath, name), 'utf8'));
+  }
   db.exec(readFileSync(seedPath, 'utf8'));
 }
 

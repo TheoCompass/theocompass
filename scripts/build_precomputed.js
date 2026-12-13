@@ -12,7 +12,12 @@ const OUT_DIR = path.join(ROOT, 'precomputed'); // Save results here
 
 // One copy of the axis arithmetic, shared with the Worker (see F6 in
 // docs/audits/2026-12-12-deterministic-foundations.md).
-const { certaintyScore, toleranceScore } = require(path.join(ROOT, 'shared', 'rules', 'axis-scores.js'));
+const {
+  certaintyImportance,
+  certaintyScore,
+  toleranceImportance,
+  toleranceScore,
+} = require(path.join(ROOT, 'shared', 'rules', 'axis-scores.js'));
 
 // Helper to easily read and parse a CSV file
 function readCSV(filename) {
@@ -233,9 +238,9 @@ function postureFactor(posture) {
   return 0.20;
 }
 
-function certAmp(C) { return 1 + (C / 3); }
-function tolAmp(T) { return 0.5 + (4 - T) * (2.5 / 4); }
-function importanceSide(posture, C, T) { return postureFactor(posture) * tolAmp(T) * certAmp(C); }
+function importanceSide(posture, C, T) {
+  return postureFactor(posture) * toleranceImportance(T) * certaintyImportance(C);
+}
 function baseWeight(priorityScore) { return Math.pow((priorityScore ?? 5) / 10, TC.P_EXP); }
 
 function getSilenceCase(postureA, postureB) {
@@ -370,7 +375,7 @@ function computeDimCoords(profileAnswers, activeQids = null) {
       if (!answers.length) continue;
       const bw = baseWeight(question.Priority_Score ?? 5);
       const dimWLin = (dimWRaw / 100) * bw;
-      const postureW = postureFactor(entry.posture ?? TC.POSTURE.AFFIRMED) * tolAmp(entry.T ?? 2) * certAmp(entry.C ?? 0);
+      const postureW = postureFactor(entry.posture ?? TC.POSTURE.AFFIRMED) * toleranceImportance(entry.T ?? 2) * certaintyImportance(entry.C ?? 0);
       for (const ans of answers) {
         const dimScore = getAnswerDimScores(qid, ans)[dim];
         if (dimScore == null) continue;
@@ -476,7 +481,7 @@ function aggregateDimensionStats(profileAnswers, activeQids = null) {
       if (!answers.length) continue;
       const bw = baseWeight(question.Priority_Score ?? 5);
       const dimWLin = (dimWRaw / 100) * bw;
-      const postureW = postureFactor(entry.posture ?? TC.POSTURE.AFFIRMED) * tolAmp(entry.T ?? 2) * certAmp(entry.C ?? 0);
+      const postureW = postureFactor(entry.posture ?? TC.POSTURE.AFFIRMED) * toleranceImportance(entry.T ?? 2) * certaintyImportance(entry.C ?? 0);
       for (const ans of answers) {
         const v = getAnswerDimScores(qid, ans)[dim];
         if (v == null) continue;

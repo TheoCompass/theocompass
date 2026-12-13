@@ -272,7 +272,7 @@ def main(check_only=False):
     # 0. Create Database Schemas
     print("Generating Schema Creation Statements...")
     sql_statements.append("-- ==========================================")
-    sql_statements.append("-- INITIALIZE SCHEMAS")
+    sql_statements.append("-- RESET AND INSERT ROWS (schema lives in migrations/)")
     sql_statements.append("-- ==========================================")
     
     # Schema is owned by migrations/0011_reference_schema.sql. The seed replaces

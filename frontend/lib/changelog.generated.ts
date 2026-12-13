@@ -11,9 +11,22 @@
 import type { ChangelogEntry } from "./changelog";
 
 /** The newest commit's date: "the changelog is current up to here". */
-export const GENERATED_AT = "2026-12-13T16:25:20.000Z";
+export const GENERATED_AT = "2026-12-13T16:28:02.000Z";
 
 export const ENTRIES: ChangelogEntry[] = [
+  {
+    "sha": "bc12f6699f12421b4026ac52fbd5b93eae6be119",
+    "short": "bc12f66",
+    "date": "2026-12-13T16:28:02.000Z",
+    "type": "docs",
+    "scope": "audit",
+    "subject": "close out F1 and the next-action line",
+    "lead": "",
+    "tasks": [],
+    "merge": false,
+    "housekeeping": false,
+    "url": "https://github.com/TheoCompass/theocompass/commit/bc12f6699f12421b4026ac52fbd5b93eae6be119"
+  },
   {
     "sha": "8252fa6719acc89f3e93980cfbb2a95096c21b4a",
     "short": "8252fa6",

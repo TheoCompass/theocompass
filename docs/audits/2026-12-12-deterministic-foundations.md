@@ -315,3 +315,16 @@ Checks: cd theocompass-api && npm test -> exit 0, 20 files / 233 tests; plugins 
 Skipped: git-level/remote verification (ADMIN_CODE in production, Pages settings, wrangler types), browser UI, Python generators never executed (mutating), legacy/app.js
 Risk: measured against a dirty working tree (48 paths), not against a clean checkout; 10 migrations on disk vs 8 tracked means the committed repo differs from what was tested
 ```
+
+## Follow-up review (2026-12-13)
+
+An independent read-only review of the 17 fixes found two blockers and four residual gaps. All six are now closed in the tree:
+
+- **Blocker 1 — the plugin suite was red at HEAD.** F1 moved the DDL into `migrations/0011` and made `seed.sql` rows-only, but `plugins/theocompass-d1-schema/test/queries.test.mjs` still applied the seed to an empty `node:sqlite` database (`no such table: denomination_selected_options`). It now applies `migrations/*.sql` in order before the seed, like `test/setup.ts` does (15/15 pass).
+- **Blocker 2 — a clean checkout of HEAD failed `npm run build`.** The docs commit `bc12f66` landed after the last snapshot refresh, so `changelog --check` exited 1. Snapshot refreshed; the gate was working as designed.
+- **`check_admin_guards.py` could be satisfied by a comment.** A gate written as `// adminGate(request, env, corsHeaders)` passed both the substring window and the call count, and a branch written as `if (url.pathname === '/api/admin/…')` was invisible to all three checks. The guard now ignores comment lines and fails on any `/api/admin/` path literal that is not one of the parsed routes (both proved with `/tmp` fixtures).
+- **F17 was incomplete.** `scripts/build_precomputed.js` still carried its own `tolAmp`/`certAmp`. Both amplitudes now come from `shared/rules/axis-scores.js` (`toleranceImportance`, new `certaintyImportance`); `precomputed/` regenerates byte-identically, and `check_axis_single_source.py` fails if either helper is redefined.
+- **F1's property had no test.** `test/schema.spec.ts` now asserts, against the inlined `seed.sql`, that it contains no `CREATE`/`DROP TABLE|INDEX`, inserts into `denomination_selected_options`, and re-derives both 0010 columns (mutation-proved by appending a `CREATE TABLE`).
+- **`data:check` needed an undocumented environment.** `requirements.txt` pins `pandas==3.1.1` and the README names the venv step; a bare `python3` fails the gate before it tests anything.
+
+Still true and deliberately not changed: the guards are local (no CI, no hooks), and the route guard is a text heuristic — a route created by a mechanism other than the two shapes it parses would need the spec table updated by hand.

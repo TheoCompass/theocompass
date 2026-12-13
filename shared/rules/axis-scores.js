@@ -42,6 +42,20 @@ export function toleranceImportance(tolerance) {
   return 0.5 + ((4 - tVal) * 2.5) / 4;
 }
 
+/**
+ * C_amp(C): importance multiplier for one side of a certainty comparison --
+ * `1 + C/3`, so a certain (C = 3) side counts twice a leaning (C = 0) one.
+ * Exported so the calibration engine and the Worker stop carrying their own
+ * copy (F17).
+ *
+ * @param {unknown} certainty
+ */
+export function certaintyImportance(certainty) {
+  const cVal = Number(certainty);
+  if (!Number.isFinite(cVal)) return 1;
+  return 1 + cVal / 3;
+}
+
 export const AXIS_FALLBACK = 50;
 
 const SCALE = 1000;
