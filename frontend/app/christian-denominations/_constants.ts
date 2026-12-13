@@ -309,8 +309,12 @@ export const QUIZ_CATEGORY_COLORS_DEFAULT: {
 };
 
 
-// Certainty slider labels
-export const CERTAINTY_LABELS = ["Not Sure", "Leaning", "Pretty Sure", "Certain"];
+// Certainty slider labels. The set is owned by `shared/rules/labels.js`; this
+// surface only decides the display order (least → most certain), so the two
+// can never disagree about membership.
+import { CERTAINTY_LABELS as CANONICAL_CERTAINTY_LABELS } from "../../../shared/rules/labels.js";
+
+export const CERTAINTY_LABELS: string[] = [...CANONICAL_CERTAINTY_LABELS].reverse();
 // Compact value labels — the current step is printed beside the slider.
 export const CERTAINTY_SHORT = ["Not sure", "Leaning", "Pretty sure", "Certain"];
 

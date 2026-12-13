@@ -10,39 +10,46 @@
  * @module theocompass-validator/schema
  */
 
-/** Certainty labels present in the master exports (blank = unanswered). */
-export const CERTAINTY_VALUES = ['Certain', 'Pretty Sure', 'Leaning', 'Not Sure'];
-
-/** Tolerance labels present in the master exports (blank = unanswered). */
-export const TOLERANCE_VALUES = [
-  'Discerning',
-  'Charitable',
-  'Extremely Accepting',
-  'Opposed',
-  'Salvation issue',
-];
+import {
+  AXIS_KEYS,
+  CERTAINTY_LABELS,
+  TOLERANCE_LABELS,
+} from '../../../shared/rules/labels.js';
 
 /**
- * Every axis the workbook stores per answer. The 14-axis model also uses
- * Tolerance and Certainty as coordinates, but those are per-denomination
- * judgements, not per-answer scores, so they are not stored axis columns.
- *
- * `aliases` covers the long-form names used by the Hidden Dimensions sheet.
+ * Certainty labels (blank = unanswered). The set is owned by
+ * `shared/rules/labels.js`; these exports keep the plugin's public shape.
  */
-export const AXES = [
-  { canonical: 'Theol_Cons_Lib', aliases: ['theolconslib', 'theologicalconservativeliberal'] },
-  { canonical: 'Social_Cons_Lib', aliases: ['socialconslib', 'socialconservativeliberal'] },
-  { canonical: 'Counter_Pro_Modern', aliases: ['counterpromodern', 'counterpromodernity'] },
-  { canonical: 'Super_Nat', aliases: ['supernat', 'supernaturalnatural'] },
-  { canonical: 'Cult_Sep_Eng', aliases: ['cultsepeng', 'culturalsepeng', 'culturalseparationengagement'] },
-  { canonical: 'Cleric_Egal', aliases: ['clericegal', 'clericalegal', 'clericalegalitarian'] },
-  { canonical: 'Div_Hum_Agency', aliases: ['divhumagency', 'divinehumanagency'] },
-  { canonical: 'Commun_Indiv', aliases: ['communindiv', 'communalindividual'] },
-  { canonical: 'Liturg_Spont', aliases: ['liturgspont', 'liturgicalspontaneous'] },
-  { canonical: 'Sacram_Funct', aliases: ['sacramfunct', 'sacramentalfunctional'] },
-  { canonical: 'Literal_Crit', aliases: ['literalcrit', 'literalcritical'] },
-  { canonical: 'Intellect_Exper', aliases: ['intellectexper', 'intellectualexperiential'] },
-];
+export const CERTAINTY_VALUES = Object.freeze([...CERTAINTY_LABELS]);
+
+/** Tolerance labels (blank = unanswered), same owner as the certainty set. */
+export const TOLERANCE_VALUES = Object.freeze([...TOLERANCE_LABELS]);
+
+/**
+ * Aliases are plugin-local knowledge: the workbook's long-form header variants.
+ * The canonical keys and their order come from `AXIS_KEYS`, so a key added
+ * there appears here too (with no alias) instead of silently diverging.
+ */
+const AXIS_ALIASES = {
+  Theol_Cons_Lib: ['theolconslib', 'theologicalconservativeliberal'],
+  Social_Cons_Lib: ['socialconslib', 'socialconservativeliberal'],
+  Counter_Pro_Modern: ['counterpromodern', 'counterpromodernity'],
+  Super_Nat: ['supernat', 'supernaturalnatural'],
+  Cult_Sep_Eng: ['cultsepeng', 'culturalsepeng', 'culturalseparationengagement'],
+  Cleric_Egal: ['clericegal', 'clericalegal', 'clericalegalitarian'],
+  Div_Hum_Agency: ['divhumagency', 'divinehumanagency'],
+  Commun_Indiv: ['communindiv', 'communalindividual'],
+  Liturg_Spont: ['liturgspont', 'liturgicalspontaneous'],
+  Sacram_Funct: ['sacramfunct', 'sacramentalfunctional'],
+  Literal_Crit: ['literalcrit', 'literalcritical'],
+  Intellect_Exper: ['intellectexper', 'intellectualexperiential'],
+};
+
+/** Every stored per-answer axis, in workbook order. */
+export const AXES = AXIS_KEYS.map((canonical) => ({
+  canonical,
+  aliases: AXIS_ALIASES[canonical] ?? [],
+}));
 
 /**
  * Optional per-answer score columns. The v2.0 exports store the twelve score

@@ -10,26 +10,24 @@ import { after, describe, it } from 'node:test';
 import { mkdtempSync, rmSync, writeFileSync, mkdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { detectKind, normalize } from '../lib/schema.js';
+import {
+  AXES as AXIS_TABLE,
+  CERTAINTY_VALUES,
+  TOLERANCE_VALUES,
+  detectKind,
+  normalize,
+} from '../lib/schema.js';
+import {
+  AXIS_KEYS,
+  CERTAINTY_LABELS,
+  TOLERANCE_LABELS,
+} from '../../../shared/rules/labels.js';
 import { parseDelimited } from '../lib/csv.js';
 import { loadTable } from '../lib/table.js';
 import { splitMultiSelect } from '../lib/rules.js';
 import { validateFile } from '../lib/validate.js';
 
-const AXES = [
-  'Theol_Cons_Lib',
-  'Social_Cons_Lib',
-  'Counter_Pro_Modern',
-  'Super_Nat',
-  'Cult_Sep_Eng',
-  'Cleric_Egal',
-  'Div_Hum_Agency',
-  'Commun_Indiv',
-  'Liturg_Spont',
-  'Sacram_Funct',
-  'Literal_Crit',
-  'Intellect_Exper',
-];
+const AXES = [...AXIS_KEYS];
 
 const ROOT = join(import.meta.dirname, '..');
 const DATA = join(ROOT, '..', '..', 'data');
@@ -135,6 +133,20 @@ function writeDenominationRefs(root, { questionIds, answersByQuestion, families,
   }
   void activeQuestions;
 }
+
+describe('one definition of the label and axis sets', () => {
+  it('schema name sets are the shared sets, not copies', () => {
+    assert.deepEqual([...CERTAINTY_VALUES], [...CERTAINTY_LABELS]);
+    assert.deepEqual([...TOLERANCE_VALUES], [...TOLERANCE_LABELS]);
+  });
+
+  it('the stored axis table follows the shared key order', () => {
+    assert.deepEqual(AXIS_TABLE.map((axis) => axis.canonical), [...AXIS_KEYS]);
+    for (const axis of AXIS_TABLE) {
+      assert.ok(axis.aliases.length > 0, `${axis.canonical} lost its aliases`);
+    }
+  });
+});
 
 describe('RFC 4180 reader', async () => {
   it('keeps quoted delimiters, doubled quotes and newlines inside one field', async () => {

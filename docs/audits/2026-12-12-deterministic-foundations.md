@@ -4,7 +4,7 @@ Read-only audit of unenforced rules in this repository, run on 2026-12-12.
 Measured against the working tree, which was substantially dirty at the time, not against a clean checkout of `main`.
 "Enforced" means a local command would go red if someone ran it; the repository has no CI and no git hook.
 The 40-claim checklist, the enforcement baseline and the gap-hunt plan were produced at the plan gate and are not reproduced here; each finding names the claim it tests.
-Next action: F7 — `shared/rules` calls itself the only rule implementation while `labels.js`, the validator schema and `_constants.ts` each carry a copy of the label/axis sets. F1–F6, F16 and F17 are fixed; each row's `**Status**` line says how.
+Next action: F8 — the changelog gate is stale and nothing invokes it. F1–F7, F16 and F17 are fixed; each row's `**Status**` line says how.
 
 ## Baseline measured at audit time
 
@@ -151,9 +151,9 @@ Suite status is recorded as a baseline only. It is not evidence that any claim i
 ### F7 — medium — `shared/rules` is "the only rule implementation" — and three copies of the label/axis sets agree only by luck
 
 - **What** — The certainty labels, tolerance labels and 12 axis keys exist in `shared/rules/labels.js`, again in the validator's `schema.js`, and a display-ordered third time in the frontend's `_constants.ts`.
-- **Where** — `shared/rules/labels.js:17-53`; `plugins/theocompass-validator/lib/schema.js:20-46`; `frontend/app/christian-denominations/_constants.ts:313,476`.
+- **Where** — `shared/rules/labels.js:17-53` is now the only definition; `plugins/theocompass-validator/lib/schema.js:13-45` re-exports it; `frontend/app/christian-denominations/_constants.ts:312-318` derives the display order from it.
 - **Claim** — INVARIANTS.md:7 (*"`shared/rules` is the only rule implementation; consumers do not copy rules"*); `labels.js:7-9` promises the rule logic reads the sets from there.
-- **Gap** — No equality check. `labels.js:7-9` is a promise in a comment; `schema.js` keeps its own exported copies "for the plugin's public shape".
+- **Gap** — Was: no equality check, three literal copies. Now: `schema.js` imports the shared sets and derives `AXES` from `AXIS_KEYS` (aliases stay plugin-local), `_constants.ts` imports the canonical set and reverses it for display, and the plugin test suite asserts the parity, so a drift fails `node --test` instead of reaching the edge as a 422.
 - **Evidence** —
   ```
   $ node --input-type=module -e '… compare …'
@@ -163,7 +163,8 @@ Suite status is recorded as a baseline only. It is not evidence that any claim i
   ```
   Equal **today**, in an untracked comparison I wrote; no repository check does this, and the frontend's order (`["Not Sure","Leaning","Pretty Sure","Certain"]`) deliberately differs.
 - **Blast radius** — **Silent.** Adding or renaming a label in one file makes the admin form accept a value the quiz never sends (or vice versa) with a 422 at the edge.
-- **Enforce by** — One test importing both modules and asserting set equality (order-insensitive), plus a grep assertion that `_constants.ts`'s label arrays are re-exports.
+- **Enforce by** — `plugins/theocompass-validator/test/validator.test.mjs` — `one definition of the label and axis sets` (2 tests): schema's `CERTAINTY_VALUES`/`TOLERANCE_VALUES` deep-equal the shared arrays, and `AXES.map(canonical)` deep-equals `AXIS_KEYS` with every alias retained. The frontend copy is gone, so there is nothing left to grep.
+- **Status** — **Fixed.** Derived, not tested-in-parallel: the plugin schema and the frontend constant are now views of `shared/rules/labels.js` (`schema.js` keeps its public export names). The plugin test suite's own fixture `AXES` literal is also gone (it imports `AXIS_KEYS`), so an axis added to the master fails the validator tests until its aliases are declared.
 
 ### F8 — medium — the changelog gate is red today and nothing runs it
 
