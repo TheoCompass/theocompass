@@ -11,9 +11,61 @@
 import type { ChangelogEntry } from "./changelog";
 
 /** The newest commit's date: "the changelog is current up to here". */
-export const GENERATED_AT = "2026-12-13T16:12:41.000Z";
+export const GENERATED_AT = "2026-12-13T16:25:20.000Z";
 
 export const ENTRIES: ChangelogEntry[] = [
+  {
+    "sha": "8252fa6719acc89f3e93980cfbb2a95096c21b4a",
+    "short": "8252fa6",
+    "date": "2026-12-13T16:25:20.000Z",
+    "type": "test",
+    "scope": "changelog",
+    "subject": "pin the scrub rules",
+    "lead": "",
+    "tasks": [],
+    "merge": false,
+    "housekeeping": false,
+    "url": "https://github.com/TheoCompass/theocompass/commit/8252fa6719acc89f3e93980cfbb2a95096c21b4a"
+  },
+  {
+    "sha": "1dd180004b2dcff18e34f46f64994883fc8cad15",
+    "short": "1dd1800",
+    "date": "2026-12-13T16:23:24.000Z",
+    "type": "fix",
+    "scope": "seed",
+    "subject": "refuse to reset a database whose seed files are missing",
+    "lead": "",
+    "tasks": [],
+    "merge": false,
+    "housekeeping": false,
+    "url": "https://github.com/TheoCompass/theocompass/commit/1dd180004b2dcff18e34f46f64994883fc8cad15"
+  },
+  {
+    "sha": "8d4bd57bd047234fea650fd9684ba977e9ca131e",
+    "short": "8d4bd57",
+    "date": "2026-12-13T16:21:45.000Z",
+    "type": "feat",
+    "scope": "export",
+    "subject": "prove the CSV bridge round-trips byte for byte",
+    "lead": "",
+    "tasks": [],
+    "merge": false,
+    "housekeeping": false,
+    "url": "https://github.com/TheoCompass/theocompass/commit/8d4bd57bd047234fea650fd9684ba977e9ca131e"
+  },
+  {
+    "sha": "17e8fc6a50c2f06d194522f1b7512f68ca91fc8c",
+    "short": "17e8fc6",
+    "date": "2026-12-13T16:17:49.000Z",
+    "type": "fix",
+    "scope": "dev-profile",
+    "subject": "answer only on a local host",
+    "lead": "",
+    "tasks": [],
+    "merge": false,
+    "housekeeping": false,
+    "url": "https://github.com/TheoCompass/theocompass/commit/17e8fc6a50c2f06d194522f1b7512f68ca91fc8c"
+  },
   {
     "sha": "b06be50d60c237798c182a04b1730c654b666464",
     "short": "b06be50",
