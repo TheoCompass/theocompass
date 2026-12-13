@@ -4,7 +4,7 @@ Read-only audit of unenforced rules in this repository, run on 2026-12-12.
 Measured against the working tree, which was substantially dirty at the time, not against a clean checkout of `main`.
 "Enforced" means a local command would go red if someone ran it; the repository has no CI and no git hook.
 The 40-claim checklist, the enforcement baseline and the gap-hunt plan were produced at the plan gate and are not reproduced here; each finding names the claim it tests.
-Next action: F14 — `data:sync-local` wipes the local database before it checks that the seed files exist. F1–F13, F16 and F17 are fixed; each row's `**Status**` line says how.
+Next action: F15 — the published-changelog scrubbing (`DROPPED_TRAILER`, housekeeping collapse) has no test. F1–F14, F16 and F17 are fixed; each row's `**Status**` line says how.
 
 ## Baseline measured at audit time
 
@@ -240,7 +240,8 @@ Suite status is recorded as a baseline only. It is not evidence that any claim i
 - **Gap** — No precondition check that `seed.sql` / `roadmap_seed.sql` exist before the destructive `reset`.
 - **Evidence** — `"data:sync-local": "npm run db:migrate-local && npm run db:reset-local && npm run db:seed-local && …"`; `git ls-files theocompass-api/*.sql` → only `reset.sql` and `feedback_seed.sql`.
 - **Blast radius** — **Loud, local only.** The local D1 is emptied, then `wrangler … --file=./seed.sql` errors on a missing file.
-- **Enforce by** — A `[ -f seed.sql ] || exit 1` guard before the reset step.
+- **Enforce by** — `scripts/check_seed_inputs.py`, prepended to `db:reset-local` **and** `db:reset-remote`: both require `seed.sql` and `roadmap_seed.sql` to exist, be non-empty and start with `INSERT`, and print the rebuild command per missing file. Because `data:sync-local`/`-remote` call the reset scripts, every caller is guarded, not just the documented one.
+- **Status** — **Fixed.** Guard exits 0 on the checkout; `--root /tmp/tc-empty` exits 1 naming both files and their generators, before any `wrangler` call runs (`db:reset-local` now begins with the guard).
 
 ### F15 — low — published commit messages: the scrubbing is implemented, never tested
 
