@@ -4,7 +4,7 @@ Read-only audit of unenforced rules in this repository, run on 2026-12-12.
 Measured against the working tree, which was substantially dirty at the time, not against a clean checkout of `main`.
 "Enforced" means a local command would go red if someone ran it; the repository has no CI and no git hook.
 The 40-claim checklist, the enforcement baseline and the gap-hunt plan were produced at the plan gate and are not reproduced here; each finding names the claim it tests.
-Next action: F9 — `INVARIANTS.md` §4 is an unfilled placeholder while `AGENTS.md` makes the file authoritative. F1–F8, F16 and F17 are fixed; each row's `**Status**` line says how.
+Next action: F10 — the roadmap generator's two invariants (the upsert never writes `status`; `updated_at` moves only when content changed) have no test. F1–F9, F16 and F17 are fixed; each row's `**Status**` line says how.
 
 ## Baseline measured at audit time
 
@@ -177,15 +177,16 @@ Suite status is recorded as a baseline only. It is not evidence that any claim i
 - **Enforce by** — `frontend/package.json` `build` = `node ../scripts/build_changelog.mjs --check && next build --webpack`, so `npm run build` fails on a stale snapshot. The Pages command keeps regenerating (a deploy must never fail on its own history), so the gate lives where a contributor sees it.
 - **Status** — **Fixed.** Snapshot regenerated (192 entries; was 180), `npm run changelog:check` exits 0, `npm run build` runs the check and completes, and an unverifiable history now exits 1.
 
-### F9 — medium — `INVARIANTS.md` §4 is an unfilled placeholder, and `AGENTS.md` makes the file authoritative
+### F9 — medium — `INVARIANTS.md` §4 was an unfilled placeholder, and `AGENTS.md` makes the file authoritative
 
-- **What** — The fourth invariant is still `"<fill in — e.g. "PR to main, no direct pushes">"`, while README:222-224 states real branch rules.
-- **Where** — `INVARIANTS.md:9-10`.
+- **What** — At audit time the fourth invariant was `"<fill in — e.g. "PR to main, no direct pushes">"` while README:222-224 states real branch rules. **Corrected after investigation:** the governance commit that landed this document (`799ec8c`) also filled that line in, so the row was stale the moment it was committed and stayed wrong for two days — a good example of a claim about the repo that nothing checks.
+- **Where** — `INVARIANTS.md:9-10` then; `INVARIANTS.md:9` now (the branch/PR rule).
 - **Claim** — root `AGENTS.md` (*"Read it before planning any change, and treat a conflict … as a stop condition"*).
-- **Gap** — The file is load-bearing by policy and one of its four entries is a template prompt. Nothing validates that the invariants file is complete.
-- **Evidence** — `$ sed -n '9,10p' INVARIANTS.md` → `- Branch and PR convention for this repository: `<fill in — e.g. "PR to main,` / `  no direct pushes">`.` vs `git branch -a` / `main` + short-lived `feat/*` in README.
+- **Gap** — The file is load-bearing by policy. The live gap is a regression one: nothing stops a `<fill in` or `TODO` from coming back, and nothing checks this document's own claims against the repository.
+- **Evidence** — `$ git log --oneline -- INVARIANTS.md` → `799ec8c chore(governance): split agent policy, fill invariants, record foundations audit`; `$ sed -n '9p' INVARIANTS.md` → `- Branch/PR: short-lived branches off `main` (`feat/`, `fix/`, `chore/`), merged via `--no-ff`; no direct pushes to `main`.`
 - **Blast radius** — **Silent.** An agent follows a rule that does not exist, or invents one.
-- **Enforce by** — A grep assertion that `INVARIANTS.md` contains no `<fill in` / `TODO`, added to whichever script becomes the repo's check entry point.
+- **Enforce by** — `plugins/theocompass-validator/test/invariants.test.mjs` (node:test, runs with `npm test` in that folder): no `<fill in` / `TODO` / `TBD` / `FIXME`, at least four non-empty bullet invariants.
+- **Status** — **Fixed.** The placeholder was already gone through `799ec8c`; the regression guard is new (2 tests, plugin suite 28 → 30). It lives in the validator's suite, so an API-only or frontend-only run will not see it.
 
 ### F10 — medium — the roadmap generator's two invariants are unenforced by any test
 
