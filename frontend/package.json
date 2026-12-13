@@ -4,13 +4,14 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "node ../scripts/build_changelog.mjs --check && node ../scripts/check_design_tokens.mjs && next build --webpack",
+    "build": "node ../scripts/build_changelog.mjs --check && node --test ../scripts/test-changelog-commits.test.mjs && node ../scripts/check_design_tokens.mjs && next build --webpack",
     "start": "next start",
     "lint": "eslint",
     "changelog": "node ../scripts/build_changelog.mjs",
     "changelog:check": "node ../scripts/build_changelog.mjs --check",
     "check:tokens": "node ../scripts/check_design_tokens.mjs",
-    "digest": "node ../scripts/reddit_digest.mjs"
+    "digest": "node ../scripts/reddit_digest.mjs",
+    "changelog:test": "node --test ../scripts/test-changelog-commits.test.mjs"
   },
   "dependencies": {
     "html2canvas-pro": "^2.6.6",

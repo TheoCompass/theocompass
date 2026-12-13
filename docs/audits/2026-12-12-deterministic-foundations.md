@@ -4,7 +4,7 @@ Read-only audit of unenforced rules in this repository, run on 2026-12-12.
 Measured against the working tree, which was substantially dirty at the time, not against a clean checkout of `main`.
 "Enforced" means a local command would go red if someone ran it; the repository has no CI and no git hook.
 The 40-claim checklist, the enforcement baseline and the gap-hunt plan were produced at the plan gate and are not reproduced here; each finding names the claim it tests.
-Next action: F15 — the published-changelog scrubbing (`DROPPED_TRAILER`, housekeeping collapse) has no test. F1–F14, F16 and F17 are fixed; each row's `**Status**` line says how.
+Next action: none — F1–F17 are fixed; every row carries the check that now enforces it. The repository has no CI or git hook, so all of these run when someone runs them. each row's `**Status**` line says how.
 
 ## Baseline measured at audit time
 
@@ -251,7 +251,8 @@ Suite status is recorded as a baseline only. It is not evidence that any claim i
 - **Gap** — `DROPPED_TRAILER` and `HOUSEKEEPING_TYPES` are exactly the kind of constant that a later edit inverts; nothing would notice.
 - **Evidence** — `const DROPPED_TRAILER = /^(Co-authored-by|Signed-off-by):/i;` and the comment at :204 *"Author emails are never carried over"* — no test file references `changelog-commits.mjs`.
 - **Blast radius** — **Silent**, public page.
-- **Enforce by** — One fixture entry with a `Co-authored-by:` trailer asserting it is absent from the output.
+- **Enforce by** — `scripts/test-changelog-commits.test.mjs` (node:test, wired into the frontend `build` after `build_changelog --check`): pins `HOUSEKEEPING_TYPES` to exactly `chore/ci/build`, the four `NOISE_MERGE` prefixes against a content merge, the two dropped trailers on a body with no blank line before them (the only shape that could leak into `lead`), the absence of any author field on the entry, `Tasks:` resolution with an unresolved token, the epoch date fallback, and conventional prefix parsing.
+- **Status** — **Fixed.** 7/7 pass; each rule is proven to bite by mutation: collapsing the housekeeping set fails the first test, replacing `DROPPED_TRAILER` fails the trailer test (an earlier, weaker fixture with a blank line before the trailer did *not* fail — the opening-paragraph rule hid it). `npm run build` now runs the test before `next build` and exits 0.
 
 ### F16 — medium — regenerating `seed.sql` from unchanged data produced a different file
 
