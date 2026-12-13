@@ -11,9 +11,35 @@
 import type { ChangelogEntry } from "./changelog";
 
 /** The newest commit's date: "the changelog is current up to here". */
-export const GENERATED_AT = "2026-12-13T16:01:33.000Z";
+export const GENERATED_AT = "2026-12-13T16:12:41.000Z";
 
 export const ENTRIES: ChangelogEntry[] = [
+  {
+    "sha": "b06be50d60c237798c182a04b1730c654b666464",
+    "short": "b06be50",
+    "date": "2026-12-13T16:12:41.000Z",
+    "type": "test",
+    "scope": "roadmap",
+    "subject": "assert the generator never writes status and only re-dates changed rows",
+    "lead": "",
+    "tasks": [],
+    "merge": false,
+    "housekeeping": false,
+    "url": "https://github.com/TheoCompass/theocompass/commit/b06be50d60c237798c182a04b1730c654b666464"
+  },
+  {
+    "sha": "ac1de87434f4f59c11542cf7ba408fb6520ff4be",
+    "short": "ac1de87",
+    "date": "2026-12-13T16:09:24.000Z",
+    "type": "chore",
+    "scope": "governance",
+    "subject": "guard the invariants file against placeholders and correct F9",
+    "lead": "",
+    "tasks": [],
+    "merge": false,
+    "housekeeping": true,
+    "url": "https://github.com/TheoCompass/theocompass/commit/ac1de87434f4f59c11542cf7ba408fb6520ff4be"
+  },
   {
     "sha": "b344e47f9c63372cd81653b289507cecd011a2fe",
     "short": "b344e47",

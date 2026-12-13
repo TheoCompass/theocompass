@@ -4,7 +4,7 @@ Read-only audit of unenforced rules in this repository, run on 2026-12-12.
 Measured against the working tree, which was substantially dirty at the time, not against a clean checkout of `main`.
 "Enforced" means a local command would go red if someone ran it; the repository has no CI and no git hook.
 The 40-claim checklist, the enforcement baseline and the gap-hunt plan were produced at the plan gate and are not reproduced here; each finding names the claim it tests.
-Next action: F11 — `check:tokens` exists, passes, and is invoked by no CI, hook, or build step. F1–F10, F16 and F17 are fixed; each row's `**Status**` line says how.
+Next action: F12 — `/api/dev/profile` is a public, unauthenticated production route. F1–F11, F16 and F17 are fixed; each row's `**Status**` line says how.
 
 ## Baseline measured at audit time
 
@@ -207,7 +207,8 @@ Suite status is recorded as a baseline only. It is not evidence that any claim i
 - **Gap** — No invoker. The baseline is `{}` (empty), so the ratchet is at its floor: every class today is legal.
 - **Evidence** — `$ npm run check:tokens` → `design tokens: 0 pinned occurrences, no regressions` (exit 0); the missing-baseline branch is **loud** (`catch { console.error("no baseline…"); process.exit(1) }`, lines 349-353), so the "empty baseline silently passes" seed does *not* apply here. `$ git ls-files | xargs grep -n 'check:tokens'` → docs and README only.
 - **Blast radius** — **Loud when run.** Drift accumulates exactly as it did before the ratchet existed.
-- **Enforce by** — Call it from the same place the changelog check should be called; one line in the Pages build.
+- **Enforce by** — `frontend/package.json:7` runs it in `build`, between the changelog check and `next build`.
+- **Status** — **Fixed.** `npm run build` now prints `design tokens: 0 pinned occurrences, no regressions` before `next build` (full build exit 0). The earlier false assumption is recorded above: the missing-baseline path is loud, so the audit's "empty baseline" seed was wrong for this check.
 
 ### F12 — low — `/api/dev/profile` is a public, unauthenticated production route
 
@@ -279,7 +280,7 @@ Reproduced verbatim from the plan-gate reply, written before the audit ran. The 
 2. **`reset.sql` has no header, but `migrations/0009:8` cites "the header of reset.sql"** for the invariant that user tables are never dropped — and `reset.sql:1` drops a table 0010 says is preserved.
 3. **Two of ten migrations are untracked** (`0009_source_refs.sql`, `0010_selected_option_fk.sql`), along with ~35 other working-tree files, while the test suite reads the on-disk migrations. The committed repo is not the tested repo.
 4. **`INVARIANTS.md` §4 is a literal placeholder** (`<fill in — e.g. "PR to main, no direct pushes">`) while README:222-224 states real branch rules. The four invariants are the whole enforcement doctrine, and one of them does not exist.
-5. **No CI and no hooks**: `check:tokens` (empty baseline `{}`) and `changelog:check` are wired to nothing, so a missing/ignored baseline and a stale changelog both pass.
+5. **No CI and no hooks**: both checks are now wired into `frontend`'s `build` (F8, F11), so a stale changelog or an off-system class fails a local build — but there is still no CI and no hook, so only someone who runs the build sees it. The missing-baseline path was already loud (`check_design_tokens.mjs:349-353`).
 
 ## What I did not look at
 
