@@ -4,7 +4,7 @@ Read-only audit of unenforced rules in this repository, run on 2026-12-12.
 Measured against the working tree, which was substantially dirty at the time, not against a clean checkout of `main`.
 "Enforced" means a local command would go red if someone ran it; the repository has no CI and no git hook.
 The 40-claim checklist, the enforcement baseline and the gap-hunt plan were produced at the plan gate and are not reproduced here; each finding names the claim it tests.
-Next action: F10 — the roadmap generator's two invariants (the upsert never writes `status`; `updated_at` moves only when content changed) have no test. F1–F9, F16 and F17 are fixed; each row's `**Status**` line says how.
+Next action: F11 — `check:tokens` exists, passes, and is invoked by no CI, hook, or build step. F1–F10, F16 and F17 are fixed; each row's `**Status**` line says how.
 
 ## Baseline measured at audit time
 
@@ -196,7 +196,8 @@ Suite status is recorded as a baseline only. It is not evidence that any claim i
 - **Gap** — Zero test coverage for any of the four Python generators; the property lives in the shape of a SQL string nobody asserts.
 - **Evidence** — `$ git ls-files | grep -E 'test.*\.py|\.py.*test'` → none; `generate_roadmap_seed.py:118` `update = [f"{column} = excluded.{column}" for column in content_columns]` with `status` appended only under `--reset-status`.
 - **Blast radius** — **Silent.** A refactor that adds `status` to `content_columns` re-dates and resets every moderator edit on the next sync.
-- **Enforce by** — A fixture test: run the generator over `data/roadmap.json` and assert the emitted SQL contains no `status = excluded.status`, plus a second run asserting no `updated_at` change.
+- **Enforce by** — `scripts/test_roadmap_seed.py`, wired into `npm run data:check`: drives the generator into a temp dir and executes its SQL against a temp SQLite database built from `0002_roadmap.sql`. Asserts `status` never appears in the `ON CONFLICT … SET` list, an unchanged re-run leaves a patched `status` and `updated_at` alone, a content change moves only that row's date, `--reset-status` overwrites deliberately, and two runs over `data/roadmap.json` are byte-identical.
+- **Status** — **Fixed.** 6 assertions pass; proven to fail by temporarily adding `status` to `content_columns` ("status is watched by the CASE") and by making `updated_at` unconditional, then reverting. `npm run data:check` (via `.venv/bin/python3`) now runs it after the axis and migration checks and passes.
 
 ### F11 — low — the design ratchet is wired to nothing (but fails loudly when it can)
 
