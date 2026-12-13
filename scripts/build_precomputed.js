@@ -413,10 +413,7 @@ function computeCertaintyScore(profileAnswers, activeQids = null) {
     if (activeQids && !activeQids.has(question.Question_ID)) continue;
     const entry = profileAnswers[question.Question_ID];
     if (!entry || entry.posture !== TC.POSTURE.AFFIRMED) continue;
-    samples.push({
-      certainty: entry.C ?? 0,
-      weight: baseWeight(question.Priority_Score ?? 5),
-    });
+    samples.push({ certainty: entry.C ?? 0, tolerance: entry.T ?? 2 });
   }
   return certaintyScore(samples).score;
 }

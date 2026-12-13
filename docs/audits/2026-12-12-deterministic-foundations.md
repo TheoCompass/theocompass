@@ -4,7 +4,7 @@ Read-only audit of unenforced rules in this repository, run on 2026-12-12.
 Measured against the working tree, which was substantially dirty at the time, not against a clean checkout of `main`.
 "Enforced" means a local command would go red if someone ran it; the repository has no CI and no git hook.
 The 40-claim checklist, the enforcement baseline and the gap-hunt plan were produced at the plan gate and are not reproduced here; each finding names the claim it tests.
-Next action: F7 — `shared/rules` calls itself the only rule implementation while `labels.js`, the validator schema and `_constants.ts` each carry a copy of the label/axis sets. F1–F6 and F16 are fixed; each row's `**Status**` line says how.
+Next action: F7 — `shared/rules` calls itself the only rule implementation while `labels.js`, the validator schema and `_constants.ts` each carry a copy of the label/axis sets. F1–F6, F16 and F17 are fixed; each row's `**Status**` line says how.
 
 ## Baseline measured at audit time
 
@@ -19,7 +19,7 @@ Suite status is recorded as a baseline only. It is not evidence that any claim i
 
 ## Ranked findings
 
-**3 high / 7 medium / 5 low — 15 findings**
+**3 high / 8 medium / 5 low — 16 findings**
 
 | # | Sev | Blast | Area |
 |---|---|---|---|
@@ -38,6 +38,8 @@ Suite status is recorded as a baseline only. It is not evidence that any claim i
 | F13 | low | silent | exporters |
 | F14 | low | loud | local sync |
 | F15 | low | silent | commit hygiene |
+| F16 | med | silent | reproducibility |
+| F17 | med | silent | scoring |
 
 ## Findings
 
@@ -144,7 +146,7 @@ Suite status is recorded as a baseline only. It is not evidence that any claim i
 - **Evidence** — `$ git ls-files | xargs grep -ln build_precomputed` → README, docs, `changelog.generated.ts`, `generate_sql_seed.py`, `index.ts` — **no test file**. The two implementations already differ in rounding (`.toFixed(3)` vs `.toFixed(1)`).
 - **Blast radius** — **Silent.** Denominations and users diverge on the same axis; matches shift by fractions that no one can attribute.
 - **Enforce by** — A cross-check test comparing `computeCertaintyScore`'s output with `computeCertaintyAxis`'s on shared fixtures (and the same for tolerance), or a single shared module both import.
-- **Status** — **Fixed.** The arithmetic now lives once, in `shared/rules/axis-scores.js`: `certaintyScore` (affirmed-only, caller-weighted, ×100/3) and `toleranceScore` (severity-weighted, ×25), both at 3 dp with an unrounded `mean` beside it. `scripts/build_precomputed.js` keeps only data adapters and imports the module; `theocompass-api/src/axis-scores.ts` delegates and applies the documented 1 dp API boundary (`toFixed(1)` on `mean`), and the inline 13th-axis loop in `theocompass-api/src/index.ts` is now `computeToleranceAxis`. Two caller-owned differences are deliberate and documented in the module header, not drift: a blank priority (`?? 5` vs `|| 5`) and a missing slider (`C = 0` vs `2`), because a blank stance reads as apathetic silence on the CSV side. Proof: regenerating with the shared module left `precomputed/` byte-identical (`git status --short precomputed/` empty); `test/axis-scores.spec.ts` pins hand-computed vectors at 3 dp and asserts the API equals `round(mean, 1)`; `scripts/check_axis_single_source.py` (`npm run check:axis-source`) exits 1 when either consumer reintroduces its own arithmetic (verified by injecting `weightedSum += 1`, then restoring the file).
+- **Status** — **Fixed, then corrected against the methodology document.** The arithmetic now lives once, in `shared/rules/axis-scores.js`. Both axes are affirmed-only weighted means that own their weights: tolerance `w = (1 + C) * (1 + |T - 2|^1.5)` (×25) and certainty `w = (1 + T) * (1 + |C - 1.5|^1.5)` (×100/3, midpoint 1.5 on the 0-3 scale) — certainty mirrors tolerance, and neither reads question priority. `scripts/build_precomputed.js` keeps only data adapters and imports the module; `theocompass-api/src/axis-scores.ts` delegates and applies the documented 1 dp API boundary (`toFixed(1)` on the unrounded `mean`); the inline 13th-axis loop in `theocompass-api/src/index.ts` is now `computeToleranceAxis`. Only the meaning of a blank cell stays caller-owned (an omitted slider is apathetic silence, `C = 0`, on the CSV side and the neutral midpoint, `2`, in the Worker), and the module header says so. `test/axis-scores.spec.ts` pins hand-computed vectors at 3 dp and asserts the API equals `round(mean, 1)`; `scripts/check_axis_single_source.py` (`npm run check:axis-source`) exits 1 when either consumer reintroduces its own arithmetic (verified by injecting `weightedSum += 1`, then restoring the file). Regenerating `precomputed/` after the correction changes `CertaintyScore` on 606 of 690 rows (mean +0.804, range -12.7...+8.1) and leaves `ToleranceScore` untouched; that directory is gitignored, so a "no git diff" proof of reproducibility is vacuous and is not claimed here.
 
 ### F7 — medium — `shared/rules` is "the only rule implementation" — and three copies of the label/axis sets agree only by luck
 
@@ -253,6 +255,17 @@ Suite status is recorded as a baseline only. It is not evidence that any claim i
 - **Blast radius** — **Silent.** Every regeneration rewrites ~13% of the file, so a diff review cannot tell a data change from noise, and a damaged seed looks exactly like a healthy one.
 - **Enforce by** — Sorted iteration, plus a check that two generations are byte-identical.
 - **Status** — **Fixed.** `for q_id in sorted(q_ids)`; two consecutive runs now hash `35cb4bcd…`, and `data:sync-local` re-applied the file (16 097 statements, DB counts unchanged).
+
+### F17 — medium — the user-side tolerance importance curve disagreed with the document and the calibration engine
+
+- **What** — the 13th axis weights each side by `T_amp_side(T)`, but the Worker used a 0.4 slope while the methodology document and `build_precomputed.js` use 0.625.
+- **Where** — `theocompass-api/src/index.ts:873` before the fix, now `:875` (`0.5 + ((4 - T) * 2.5 / 4)`) against `scripts/build_precomputed.js:237` (`0.5 + (4 - T) * (2.5 / 4)`).
+- **Claim** — Methodology v2.0 §III.2 defines `T_amp_side(T) = 0.5 + (4 - T) x (2.5/4)` (restated in the step-4 rejection penalty); F6's premise was that the two sides only differed in rounding, so a formula-level difference was not suspected.
+- **Gap** — nothing compared the Worker's curve with the precompute engine's: `test/axis-scores.spec.ts` tests the shared arithmetic on explicit `(C, T)` samples, but the importance curve lived inline in `index.ts` and never reached a shared module or a test.
+- **Evidence** — pre-fix line, read before editing: `const tolAmp = (T: number) => 0.5 + ((4 - T) / 2.5);` (was `index.ts:873`, now `:875` after the fix). The document and `scripts/build_precomputed.js:237` both give `0.5 + (4 - T) * (2.5 / 4)`. At `T = 0` that is 2.1 versus 3.0 - 43% more importance for a dogmatic answer.
+- **Blast radius** — **Silent.** A user's Tolerance Score and derived coordinates shift by up to a few percent, enough to reorder near-tied traditions, with no failing check anywhere.
+- **Enforce by** — Either move the curve into `shared/rules/axis-scores.js` beside the weights, or a table test asserting `tolAmp(0) = 3.0`, `tolAmp(2) = 1.75`, `tolAmp(4) = 0.5`.
+- **Status** — **Fixed.** `T_amp_side` now lives in `shared/rules/axis-scores.js` as `toleranceImportance` (0.625 slope, neutral fallback 1.75), re-exported by `theocompass-api/src/axis-scores.ts`; `index.ts` uses it for both the pairwise importance and the per-side weighting. `test/axis-scores.spec.ts` pins the table (`T = 0` → 3.0, `1` → 2.375, `2` → 1.75, `3` → 1.125, `4` → 0.5) and the missing-slider fallback, so the curve cannot drift from the document again.
 
 ## Candidates already visible at the plan gate
 

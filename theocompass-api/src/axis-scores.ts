@@ -7,10 +7,10 @@
  * serves axis scores with one decimal, while the shared module keeps three
  * decimals for the calibration CSV.
  *
- * The weights are still derived by the caller, on purpose: a blank priority is
- * inferred differently here (`priority || 5`) and in the precompute engine
- * (`priority ?? 5`), and an absent slider defaults to the neutral midpoint
- * here but reads as apathetic silence in the CSV profile. See F6 in
+ * Both axes derive their own weights from (C, T) — see the shared module. Only
+ * the meaning of a blank slider is caller-owned: the Worker defaults it to the
+ * neutral midpoint (2) while the precompute engine reads an omitted slider as
+ * apathetic silence (C = 0, T = 2). See F6 in
  * docs/audits/2026-12-12-deterministic-foundations.md.
  */
 
@@ -18,7 +18,10 @@ import {
   AXIS_FALLBACK,
   certaintyScore,
   toleranceScore,
+  toleranceImportance,
 } from "../../shared/rules/axis-scores.js";
+
+export { toleranceImportance };
 
 export interface AxisAnswerInput {
   certainty?: number | null;
@@ -27,10 +30,10 @@ export interface AxisAnswerInput {
   silenceType?: "apathetic" | "hostile";
 }
 
-/** A certainty observation already weighted by its question's priority. */
+/** One affirmed answer: the 0-3 certainty and the 0-4 tolerance it carries. */
 export interface WeightedCertaintySample {
   certainty: number;
-  weight: number;
+  tolerance: number;
   isSilence?: boolean;
 }
 
@@ -64,12 +67,10 @@ function toResult(sample: {
 }
 
 /**
- * Certainty axis: affirmed-only, priority-weighted mean of the 0-3 slider
- * values, mapped to 0-100 via x(100/3).
- *
- * A tradition that answers "Certain" everywhere scores exactly 100 regardless
- * of weights -- that is semantically correct, not a tie-break failure.
- * Priority weighting only re-ranks traditions that are selectively certain.
+ * Certainty axis: affirmed-only weighted mean of the 0-3 slider values, mapped
+ * to 0-100 via x(100/3). Mirrors the tolerance shape on the 0-3 scale:
+ * w = (1 + T) * (1 + |C - 1.5|^1.5). A tradition that answers "Certain"
+ * everywhere scores exactly 100 regardless of the other slider.
  */
 export function computeCertaintyAxis(
   samples: WeightedCertaintySample[]

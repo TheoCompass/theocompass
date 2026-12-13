@@ -3,69 +3,95 @@
  * one shared module, `shared/rules/axis-scores.js`, for both the precompute
  * engine (3-decimal calibration CSV) and the Worker (1-decimal API payload).
  *
- * The expected values below are hand-computed from the documented formula, not
- * copied out of the implementation, so they pin the arithmetic rather than the
- * code's output.
+ * Both axes derive their own weights from (C, T), mirroring each other:
+ *   - Tolerance: w = (1 + C) * (1 + |T - 2|^1.5)
+ *   - Certainty: w = (1 + T) * (1 + |C - 1.5|^1.5)   (0-3 scale, midpoint 1.5)
+ *
+ * The expected values below are hand-computed from that formula, not copied out
+ * of the implementation, so they pin the arithmetic rather than the code output.
  */
 import { describe, expect, it } from "vitest";
-import { computeCertaintyAxis, computeToleranceAxis } from "../src/axis-scores";
+import {
+  computeCertaintyAxis,
+  computeToleranceAxis,
+  toleranceImportance,
+} from "../src/axis-scores";
 import {
   certaintyScore,
   toleranceScore,
 } from "../../shared/rules/axis-scores.js";
 
-type Sample = { certainty: number; weight: number; isSilence?: boolean };
+type Sample = { certainty: number; tolerance: number; isSilence?: boolean };
 
-const s = (certainty: number, weight: number, isSilence = false): Sample => ({
+const s = (certainty: number, tolerance: number, isSilence = false): Sample => ({
   certainty,
-  weight,
+  tolerance,
   isSilence,
 });
 
 const api = (mean: number) => Number(mean.toFixed(1));
+const SEV15 = Math.pow(1.5, 1.5); // 1.8371173...
 
 describe("shared certainty arithmetic", () => {
   it("maps a uniform 'Pretty Sure' (C=2) profile to 200/3, kept at 3 decimals", () => {
-    const result = certaintyScore([s(2, 1), s(2, 1), s(2, 1), s(2, 1)]);
+    const result = certaintyScore([s(2, 2), s(2, 2), s(2, 2), s(2, 2)]);
     expect(result.score).toBe(66.667);
     expect(result.mean).toBeCloseTo(66.6666667, 6);
     expect(result.count).toBe(4);
   });
 
   it("saturates at 100 when every answer is 'Certain' (C=3)", () => {
-    expect(certaintyScore([s(3, 4), s(3, 1), s(3, 9)]).score).toBe(100);
+    expect(certaintyScore([s(3, 2), s(3, 0), s(3, 4)]).score).toBe(100);
   });
 
   it("floors at 0 when every answer is 'Not Sure' (C=0)", () => {
-    expect(certaintyScore([s(0, 4), s(0, 2)]).score).toBe(0);
+    expect(certaintyScore([s(0, 2), s(0, 4)]).score).toBe(0);
   });
 
-  it("weights by priority: (C3, w4) (C1, w1) (C0, w3) (C2, w3) -> 1900/33", () => {
-    const result = certaintyScore([s(3, 4), s(1, 1), s(0, 3), s(2, 3)]);
-    expect(result.weightedSum).toBeCloseTo(19, 10);
-    expect(result.totalWeight).toBeCloseTo(11, 10);
-    expect(result.score).toBe(57.576);
-    expect(result.count).toBe(4);
+  it("mirrors tolerance: (C3,T2) and (C1,T0) -> 90.853", () => {
+    // severity: |3-1.5|^1.5 = 1.8371173 ; |1-1.5|^1.5 = 0.3535534
+    // weights: (1+2)*(1+1.8371) = 8.5113519 ; (1+0)*(1+0.3535534) = 1.3535534
+    // mean = (3*8.5113519 + 1*1.3535534) / (8.5113519 + 1.3535534) = 2.72558
+    // score = 2.72558 * 100/3 = 90.8527... -> 90.853
+    const result = certaintyScore([s(3, 2), s(1, 0)]);
+    expect(result.weightedSum).toBeCloseTo(3 * 3 * (1 + SEV15) + (1 + 0.3535533905932737), 10);
+    expect(result.totalWeight).toBeCloseTo(3 * (1 + SEV15) + (1 + 0.3535533905932737), 10);
+    expect(result.score).toBe(90.853);
+    expect(result.mean).toBeCloseTo(90.852736, 5);
   });
 
-  it("excludes silenced answers even with huge weights", () => {
-    const affirmed = certaintyScore([s(3, 4), s(1, 1), s(0, 3), s(2, 3)]);
-    const withSilence = certaintyScore([
-      s(3, 4),
-      s(1, 1),
-      s(0, 3),
-      s(2, 3),
-      s(3, 100, true),
-    ]);
+  it("tolerance amplifies an answer's importance across differing C", () => {
+    // (C3,T4) weight (1+4)*(1+1.8371)=14.185587 ; (C1,T0) weight 1.353553
+    // mean = (3*14.185587 + 1*1.353553) / 15.53914 = 2.825789 -> 94.193
+    expect(certaintyScore([s(3, 4), s(1, 0)]).score).toBe(94.193);
+  });
+
+  it("is symmetric for a C=0 / C=3 pair (both severities equal) -> 50", () => {
+    expect(certaintyScore([s(0, 2), s(3, 2)]).score).toBe(50);
+  });
+
+  it("no longer reads a priority weight: a legacy weight field is ignored", () => {
+    // The ruling was that the 14th axis is not priority-weighted; an injected
+    // `weight` must not move the score off the C/T mirror.
+    const withLegacyWeights = [
+      { certainty: 3, tolerance: 2, weight: 1 },
+      { certainty: 0, tolerance: 2, weight: 100 },
+    ];
+    expect(certaintyScore(withLegacyWeights as Sample[]).score).toBe(50);
+  });
+
+  it("excludes silenced answers even with hostile sliders", () => {
+    const affirmed = certaintyScore([s(3, 2), s(1, 0)]);
+    const withSilence = certaintyScore([s(3, 2), s(1, 0), s(3, 4, true)]);
     expect(withSilence.score).toBe(affirmed.score);
     expect(withSilence.count).toBe(affirmed.count);
   });
 
-  it("ignores zero / non-finite weights instead of poisoning the average", () => {
-    expect(certaintyScore([s(3, 0), s(1, 0)]).score).toBe(50);
+  it("ignores non-finite sliders instead of poisoning the average", () => {
     expect(certaintyScore([]).score).toBe(50);
     expect(certaintyScore([]).count).toBe(0);
-    expect(certaintyScore([{ certainty: Number.NaN, weight: 1 }]).score).toBe(50);
+    expect(certaintyScore([s(Number.NaN, 2), s(3, 2)]).score).toBe(100);
+    expect(certaintyScore([s(3, Number.NaN)]).score).toBe(50);
   });
 });
 
@@ -104,10 +130,10 @@ describe("shared tolerance arithmetic", () => {
 
 describe("the Worker applies one rounding boundary over the shared mean", () => {
   const certaintyVectors: Sample[][] = [
-    [s(2, 1), s(2, 1), s(2, 1), s(2, 1)],
-    [s(3, 4), s(1, 1), s(0, 3), s(2, 3)],
-    [s(0, 4), s(2, 1), s(3, 3), s(1, 3)],
-    [s(3, 9), s(0, 1)],
+    [s(2, 2), s(2, 2), s(2, 2), s(2, 2)],
+    [s(3, 2), s(1, 0)],
+    [s(0, 4), s(2, 2), s(3, 4), s(1, 0)],
+    [s(3, 4), s(0, 4)],
     [],
   ];
 
@@ -138,7 +164,24 @@ describe("the Worker applies one rounding boundary over the shared mean", () => 
   );
 
   it("keeps the documented one-decimal API values", () => {
-    expect(computeCertaintyAxis([s(3, 4), s(1, 1), s(0, 3), s(2, 3)]).score).toBe(57.6);
-    expect(computeCertaintyAxis([s(3, 4), s(1, 1), s(0, 3), s(2, 3)]).count).toBe(4);
+    expect(computeCertaintyAxis([s(3, 2), s(1, 0)]).score).toBe(90.9);
+    expect(computeCertaintyAxis([s(3, 2), s(1, 0)]).count).toBe(2);
+    expect(computeCertaintyAxis([s(2, 2), s(2, 2)]).score).toBe(66.7);
+  });
+});
+
+describe("tolerance importance curve (F17)", () => {
+  it("matches the methodology's 0.625 slope table", () => {
+    // T_amp_side(T) = 0.5 + (4 - T) * (2.5 / 4)
+    expect(toleranceImportance(0)).toBe(3.0);
+    expect(toleranceImportance(1)).toBeCloseTo(2.375, 10);
+    expect(toleranceImportance(2)).toBe(1.75);
+    expect(toleranceImportance(3)).toBeCloseTo(1.125, 10);
+    expect(toleranceImportance(4)).toBe(0.5);
+  });
+
+  it("falls back to the neutral weight when the slider is missing", () => {
+    expect(toleranceImportance(undefined)).toBe(1.75);
+    expect(toleranceImportance(Number.NaN)).toBe(1.75);
   });
 });

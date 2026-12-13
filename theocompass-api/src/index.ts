@@ -1,5 +1,5 @@
 // Add KV to your Env interface
-import { computeCertaintyAxis, computeToleranceAxis } from "./axis-scores";
+import { computeCertaintyAxis, computeToleranceAxis, toleranceImportance } from "./axis-scores";
 import { adminGate, handleGetRoadmap, handlePatchRoadmapTask, handleUnlockRoadmap } from "./roadmap";
 import {
   handleGetAdminDenomination,
@@ -870,7 +870,9 @@ async function handleCalculate(request: Request, env: Env, corsHeaders: Record<s
     const getPosture = (isSilence: boolean, sType?: string) => isSilence ? (sType === 'hostile' ? 'hostile' : 'apathetic') : 'affirmed';
     const postureFactor = (posture: string) => posture === 'affirmed' ? 1.00 : (posture === 'hostile' ? 0.75 : 0.20);
     const certAmp = (C: number) => 1 + (C / 3);
-    const tolAmp = (T: number) => 0.5 + ((4 - T) / 2.5);
+    // T_amp_side(T) lives in shared/rules/axis-scores.js (F17): 0.625 slope,
+    // matching the methodology and the precompute engine.
+    const tolAmp = toleranceImportance;
     const importanceSide = (p: string, C: number, T: number) => postureFactor(p) * tolAmp(T) * certAmp(C);
     const baseWeight = (priority: number) => Math.pow((priority || 5) / 10, 3);
 
@@ -1196,19 +1198,15 @@ if (tolAxis.totalWeight > 0) {
 }
 
 // 2b. Calculate the 14th Axis: Certainty Score (0-3 scale mapped to 0-100)
-//     Affirmed-only, priority-weighted mean of the user's C values -- the same
-//     shape the precompute engine uses for denominations (computeCertaintyScore
-//     in scripts/build_precomputed.js), so user and tradition are comparable.
+//     Affirmed-only weighted mean of the user's C values -- the same shape the
+//     precompute engine uses for denominations (computeCertaintyScore in
+//     scripts/build_precomputed.js), so user and tradition are comparable.
 const certAxis = computeCertaintyAxis(
-  userAnswersArray.map(userAns => {
-    const qMeta = qMap[userAns.questionId];
-    const priority = Number(qMeta?.priorityscore || qMeta?.priority_score || 5);
-    return {
-      certainty: Number(userAns.certainty ?? 2),
-      weight: baseWeight(priority),
-      isSilence: userAns.isSilence,
-    };
-  })
+  userAnswersArray.map(userAns => ({
+    certainty: Number(userAns.certainty ?? 2),
+    tolerance: Number(userAns.tolerance ?? 2),
+    isSilence: userAns.isSilence,
+  }))
 );
 
 const userCertainty = certAxis.score;
