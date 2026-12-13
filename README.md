@@ -279,9 +279,11 @@ The frontend deploys to Cloudflare Pages with the `@cloudflare/next-on-pages` ad
 itself. Without it the page still builds, from the last committed snapshot; it just does not
 include the push that triggered the build. The generator reads `git log` for the commit being
 built and the public GitHub API for the older history, and it fails soft (no network, a rate
-limit, no `git` → a warning and the previous snapshot), so it can never break a deploy. Locally:
-`npm run changelog` in `frontend/` to refresh, `npm run changelog:check` to see whether the
-committed snapshot is stale.
+limit, no `git` → a warning and the previous snapshot), so it can never break a deploy.
+Locally the check is chained into the build: `npm run build` in `frontend/` runs
+`changelog:check` first and fails if the committed snapshot is stale, so the local build
+catches what the deploy (which regenerates) would hide. `npm run changelog` refreshes the
+snapshot and `npm run changelog:check` is the same gate on its own.
 
 **Why `frontend/.npmrc` exists:** `npx @cloudflare/next-on-pages@1` re-resolves dependencies on every build and pulls the latest `wrangler`, which now requires `@cloudflare/workers-types@^5`, while `next-on-pages` requires `^4`. That mismatch aborts the build with `ERESOLVE`. `frontend/.npmrc` sets `legacy-peer-deps=true` so the build proceeds.
 

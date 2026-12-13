@@ -136,8 +136,14 @@ async function main() {
   const { entries, unresolved } = await collectEntries({ offline: OFFLINE, log, warn });
 
   if (entries.length === 0) {
-    warn("no commits found; leaving the snapshot untouched");
-    return 0;
+    // An empty history means the check cannot verify anything. Exiting 0 would
+    // turn "I could not see the commits" into "the snapshot is current".
+    warn(
+      CHECK
+        ? "no commits found; cannot verify the snapshot (is this a shallow clone?)"
+        : "no commits found; leaving the snapshot untouched"
+    );
+    return CHECK ? 1 : 0;
   }
 
   const product = entries.filter((entry) => !entry.housekeeping).length;

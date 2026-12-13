@@ -4,7 +4,7 @@ Read-only audit of unenforced rules in this repository, run on 2026-12-12.
 Measured against the working tree, which was substantially dirty at the time, not against a clean checkout of `main`.
 "Enforced" means a local command would go red if someone ran it; the repository has no CI and no git hook.
 The 40-claim checklist, the enforcement baseline and the gap-hunt plan were produced at the plan gate and are not reproduced here; each finding names the claim it tests.
-Next action: F8 — the changelog gate is stale and nothing invokes it. F1–F7, F16 and F17 are fixed; each row's `**Status**` line says how.
+Next action: F9 — `INVARIANTS.md` §4 is an unfilled placeholder while `AGENTS.md` makes the file authoritative. F1–F8, F16 and F17 are fixed; each row's `**Status**` line says how.
 
 ## Baseline measured at audit time
 
@@ -171,10 +171,11 @@ Suite status is recorded as a baseline only. It is not evidence that any claim i
 - **What** — The committed changelog snapshot is stale; `changelog:check` exists but is invoked by no script, hook or build.
 - **Where** — `scripts/build_changelog.mjs:20-28` (*"`--check` turns the staleness into a red build once someone wires it up"*); `frontend/package.json:11`.
 - **Claim** — README.md:236-239 (*"After a push, `cd frontend && npm run changelog` in the same commit"*).
-- **Gap** — The Pages build command regenerates the deployed page, so staleness is invisible in production and never checked in the commit.
-- **Evidence** — `$ cd frontend && npm run changelog:check` → `changelog: 180 entries (170 product, 10 housekeeping, 0 linked to a task)` / `changelog: snapshot is stale…` → **exit 1**. `$ git ls-files | xargs grep -n 'changelog:check'` → only README + DEVELOPER_GUIDE prose.
+- **Gap** — Was: the Pages build command regenerates the deployed page, so staleness was invisible in production and nothing checked the commit; and under `--check` an empty history (shallow clone) exited **0**, turning "could not verify" into "current". Now: `frontend`'s `build` script runs `changelog:check` first (local builds go red), the empty-history case exits 1 under `--check`, and the snapshot is regenerated in the same commit.
+- **Evidence** — Before: `$ cd frontend && npm run changelog:check` → `changelog: 180 entries …` / `snapshot is stale…` → **exit 1**. After: same command → `192 entries (181 product, 11 housekeeping)` / `snapshot already current` → exit 0; `frontend` `build` → exits 0 after the check and `next build --webpack`.
 - **Blast radius** — **Loud if run, silent otherwise.** The audit tool found it red on the first try; the deploy path hides it.
-- **Enforce by** — Add `npm run changelog:check` to the Pages build command (or a pre-push hook); today it would fail, which is the point.
+- **Enforce by** — `frontend/package.json` `build` = `node ../scripts/build_changelog.mjs --check && next build --webpack`, so `npm run build` fails on a stale snapshot. The Pages command keeps regenerating (a deploy must never fail on its own history), so the gate lives where a contributor sees it.
+- **Status** — **Fixed.** Snapshot regenerated (192 entries; was 180), `npm run changelog:check` exits 0, `npm run build` runs the check and completes, and an unverifiable history now exits 1.
 
 ### F9 — medium — `INVARIANTS.md` §4 is an unfilled placeholder, and `AGENTS.md` makes the file authoritative
 
