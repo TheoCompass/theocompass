@@ -11,9 +11,22 @@
 import type { ChangelogEntry } from "./changelog";
 
 /** The newest commit's date: "the changelog is current up to here". */
-export const GENERATED_AT = "2026-12-13T16:41:39.000Z";
+export const GENERATED_AT = "2026-12-13T22:06:44.000Z";
 
 export const ENTRIES: ChangelogEntry[] = [
+  {
+    "sha": "be8f0a9571f6a235447e0309917e9d5366f0fe15",
+    "short": "be8f0a9",
+    "date": "2026-12-13T22:06:44.000Z",
+    "type": "feat",
+    "scope": "web",
+    "subject": "polish the tradition record and moderation editor",
+    "lead": "",
+    "tasks": [],
+    "merge": false,
+    "housekeeping": false,
+    "url": "https://github.com/TheoCompass/theocompass/commit/be8f0a9571f6a235447e0309917e9d5366f0fe15"
+  },
   {
     "sha": "e12ad01ac48b606ce2eb06df1baa1b0199a884f3",
     "short": "e12ad01",
