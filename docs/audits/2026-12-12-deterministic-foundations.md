@@ -4,7 +4,7 @@ Read-only audit of unenforced rules in this repository, run on 2026-12-12.
 Measured against the working tree, which was substantially dirty at the time, not against a clean checkout of `main`.
 "Enforced" means a local command would go red if someone ran it; the repository has no CI and no git hook.
 The 40-claim checklist, the enforcement baseline and the gap-hunt plan were produced at the plan gate and are not reproduced here; each finding names the claim it tests.
-Next action: none — F1–F17 are fixed; every row carries the check that now enforces it. The repository has no CI or git hook, so all of these run when someone runs them. each row's `**Status**` line says how.
+Next action: none — F1–F17 are fixed; each row's `**Status**` line names the check that now enforces it. The repository has no CI or git hook, so these run when someone runs them.
 
 ## Baseline measured at audit time
 
@@ -62,7 +62,8 @@ Suite status is recorded as a baseline only. It is not evidence that any claim i
   ```
   The generated `seed.sql` post-dates 0010 and still omits `answer_option_id`/`answer_option_ids`. Third corroboration: `theocompass-api/test/setup.ts:17` filters `!migration.name.startsWith('0010_')` with the comment *"Applying it to an empty database would either fail on the missing tables or pre-create them with the wrong shape"* — the harness works around exactly this divergence.
 - **Blast radius** — **Silent.** The FK, the `idx_dso_option` index and the backfill vanish; `shared/rules/answers.js` falls back to exact-text matching, `src/selected-options.ts` probes with `PRAGMA table_info` and quietly uses the legacy 3-column insert, and admin responses emit `answer_option_ids: null`. No error, no red test. Every multi-select join that 0010 normalised degrades back to string matching.
-- **Enforce by** — One test: apply `migrations/*` to a blank D1, run the seeder's `schema_sql` block on top, assert `PRAGMA table_info(denomination_selected_options)` contains both id columns — or make the seeder emit the ALTERs. Cheapest gate today: a grep assertion that `generate_sql_seed.py`'s `CREATE TABLE denomination_selected_options` matches 0010's column list.
+- **Enforce by** — `theocompass-api/test/schema.spec.ts` applies `migrations/*` to a blank D1, then runs the seeder's SQL, and asserts the seeded tables carry exactly the columns and indexes the migrations define (including both `denomination_selected_options` id columns and `idx_dso_option`).
+- **Status** — **Fixed.** `migrations/0011_core_schema.sql` now creates the ten core tables, `generate_sql_seed.py` only inserts (its `DROP TABLE`/`CREATE TABLE` block is gone), `reset.sql` deletes rows instead of dropping schema and carries the header, and `schema.spec.ts` is part of the API suite (236 tests).
 
 ### F2 — high — the admin gate's default password is `mod`, the code printed in the README
 
