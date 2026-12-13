@@ -4,7 +4,7 @@ Read-only audit of unenforced rules in this repository, run on 2026-12-12.
 Measured against the working tree, which was substantially dirty at the time, not against a clean checkout of `main`.
 "Enforced" means a local command would go red if someone ran it; the repository has no CI and no git hook.
 The 40-claim checklist, the enforcement baseline and the gap-hunt plan were produced at the plan gate and are not reproduced here; each finding names the claim it tests.
-Next action: F13 — the exporters' "byte-identical for an unchanged export" claim is untested. F1–F12, F16 and F17 are fixed; each row's `**Status**` line says how.
+Next action: F14 — `data:sync-local` wipes the local database before it checks that the seed files exist. F1–F13, F16 and F17 are fixed; each row's `**Status**` line says how.
 
 ## Baseline measured at audit time
 
@@ -229,7 +229,8 @@ Suite status is recorded as a baseline only. It is not evidence that any claim i
 - **Gap** — No test. The scripts also *parse other modules' source* with regex (`AXIS_KEYS` out of `labels.js:68`, `QUIZ_CATEGORY_LABELS` out of `_constants.ts:92`) — a rename fails loudly, which is good, but the byte-identity property has no check at all.
 - **Evidence** — `raise ExportError('AXIS_KEYS not found in shared/rules/labels.js')` (line 68) proves the coupling; no test file references any exporter.
 - **Blast radius** — **Silent.** A formatting change (float repr, spacing preservation) rewrites 230 rows of a source-of-truth export and looks like a data edit.
-- **Enforce by** — `npm run data:export-all -- --local --dry-run` in CI plus `git diff --exit-code data/`: an unchanged D1 must produce an empty diff.
+- **Enforce by** — `scripts/check_export_roundtrip.py`, wired as `npm run data:export-check`: copies `data/` into a temp dir, points each exporter's `DATA_DIR` there, runs it for real against local D1, records every `write_csv`/`write_tsv` call, and compares the written bytes with the committed file. `--data-dir` points the comparison at a copy for the failure proof.
+- **Status** — **Fixed.** All six written files are byte-identical (scoring 2, questions 2, denominations 1 TSV + 1 CSV), exit 0; a copy with one trailing space on line 2 of the scoring sheet fails with the first differing line, exit 1, and the repository's `data/` is never touched.
 
 ### F14 — low — `data:sync-local` on a fresh clone wipes first and fails second
 
@@ -297,7 +298,7 @@ Reproduced verbatim from the plan-gate reply, written before the audit ran. The 
 - **Frontend UI behaviour** — no browser; the admin editors, quiz, `/changelog` and `/roadmap` rendering are unaudited. Their APIs are covered.
 - **`frontend/app/sitemap.ts`** — orphan-route claims would need a crawl.
 
-**Consider** — One property test over the export round-trip (D1 → CSV → diff must be empty) would protect the "byte-identical" invariant that F13 says is unenforced today.
+**Consider** — The export round-trip (D1 → CSV → byte diff) is now a deterministic check rather than a property test; if the schema grows, property-based generation over answer-option subsets would be the next step.
 
 **Risk** — The working tree is dirty (48 modified/untracked paths, including the two newest migrations and 12 new test files), so "enforced" is measured against **on-disk code**, not against what a clone of `main` would contain. Nothing was reconciled or written; no remote state was inspected.
 
