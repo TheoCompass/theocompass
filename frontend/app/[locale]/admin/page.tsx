@@ -10,6 +10,9 @@ import { AdminLanding } from "./_components/_AdminLanding";
  * component because the code lives in `sessionStorage` and the redirect runs in
  * the router.
  */
+// Cloudflare Pages has no Node server; this route must run on the edge.
+export const runtime = "edge";
+
 export const metadata: Metadata = {
   title: "Moderator | TheoCompass",
   description: "The moderator's way in to the denomination records, the question bank and the matrix.",

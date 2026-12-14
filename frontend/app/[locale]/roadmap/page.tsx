@@ -12,6 +12,9 @@ import { RoadmapExplorer } from "./_components/_RoadmapExplorer";
  * worker and can be edited in place by a moderator.
  */
 
+// Cloudflare Pages has no Node server; this route must run on the edge.
+export const runtime = "edge";
+
 export async function generateMetadata({
   params,
 }: {

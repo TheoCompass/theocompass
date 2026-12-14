@@ -29,6 +29,9 @@ import { SiteHeader } from "../_components/_SiteHeader";
  * page is a view of the repository, not a document about it.
  */
 
+// Cloudflare Pages has no Node server; this route must run on the edge.
+export const runtime = "edge";
+
 export const metadata: Metadata = {
   title: "Changelog | TheoCompass",
   description:

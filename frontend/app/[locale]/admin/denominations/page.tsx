@@ -11,6 +11,9 @@ import { DenominationList } from "./_components/_DenominationList";
  * validation column is computed by the worker from shared/rules, so this page
  * renders the same verdict the CSV validator reports.
  */
+// Cloudflare Pages has no Node server; this route must run on the edge.
+export const runtime = "edge";
+
 export const metadata: Metadata = {
   title: "Denominations | TheoCompass",
   description: "Moderator index of the denomination records behind the quiz.",

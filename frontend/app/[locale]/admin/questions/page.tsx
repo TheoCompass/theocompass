@@ -8,6 +8,9 @@ import { QuestionList } from "./_components/_QuestionList";
  * Static shell; the table itself is loaded in the browser behind the moderator
  * code, because the worker keeps the only database connection.
  */
+// Cloudflare Pages has no Node server; this route must run on the edge.
+export const runtime = "edge";
+
 export const metadata: Metadata = {
   title: "Questions | TheoCompass",
   robots: { index: false, follow: false },

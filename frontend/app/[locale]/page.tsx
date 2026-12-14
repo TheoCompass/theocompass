@@ -50,6 +50,9 @@ import { QuizEntryButton } from "./_components/_QuizEntryButton";
  * below a demo of the app itself.
  */
 
+// Cloudflare Pages has no Node server; this route must run on the edge.
+export const runtime = "edge";
+
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
   openGraph: {
