@@ -33,6 +33,8 @@ export interface PublicStance {
   question_text: string;
   category_code: string;
   answer_text: string;
+  /** The selected options, split into individual answers. Older API responses omit this. */
+  answer_parts?: string[];
   /** Theological labels for the resolved options, parallel to the answer text. */
   answer_labels: string[];
   /** Plain-language descriptions for those labels, parallel to `answer_labels`. */

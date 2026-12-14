@@ -1,10 +1,8 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { useRouter } from "next/navigation";
 import { Download } from "lucide-react";
 import { Button } from "../../_components/_Button";
-import { Dialog } from "../../_components/_Dialog";
 import { Heading } from "../../_components/_Heading";
 import { Shell } from "./_Shell";
 import { SegmentedTabs } from "./_SegmentedTabs";
@@ -76,6 +74,7 @@ export interface ResultsDashboardProps {
   onDownloadImage: () => void | Promise<unknown>;
   onDownloadLabels: () => void;
   onDownloadFingerprint: () => void;
+  onOpenRecord: (href: string, label: string) => void;
   onRetake: () => void;
 }
 
@@ -153,53 +152,12 @@ export function ResultsDashboard({
   onDownloadImage,
   onDownloadLabels,
   onDownloadFingerprint,
+  onOpenRecord,
   onRetake,
 }: ResultsDashboardProps) {
-  const router = useRouter();
   const [tab, setTab] = useState<ResultsTabId>("matches");
   const [showAll, setShowAll] = useState(false);
   const [expandedKey, setExpandedKey] = useState<string | null>(null);
-
-  /**
-   * Leaving the results for a tradition's full record can lose the downloaded
-   * copy: the results live in this tab's storage, and a reader who clears site
-   * data on the next device has nothing. Ask on every exit, not once per tab,
-   * so the choice is always theirs and a returning reader is not skipped.
-   */
-  const [pendingRecord, setPendingRecord] = useState<{ href: string; label: string } | null>(null);
-  const [downloadError, setDownloadError] = useState<string | null>(null);
-  const [downloadBusy, setDownloadBusy] = useState(false);
-
-  function openRecord(href: string, label: string) {
-    setDownloadError(null);
-    setPendingRecord({ href, label });
-  }
-
-  async function downloadAndContinue() {
-    if (!pendingRecord) return;
-    setDownloadBusy(true);
-    setDownloadError(null);
-    try {
-      const result = await onDownloadImage();
-      if (result === false) {
-        setDownloadError("The image could not be generated. You can still continue without it.");
-        return;
-      }
-      setPendingRecord(null);
-      router.push(pendingRecord.href);
-    } catch {
-      setDownloadError("The image could not be generated. You can still continue without it.");
-    } finally {
-      setDownloadBusy(false);
-    }
-  }
-
-  function continueWithoutDownload() {
-    if (!pendingRecord) return;
-    const href = pendingRecord.href;
-    setPendingRecord(null);
-    router.push(href);
-  }
 
   // Tolerance and certainty are separate meta-axes computed server-side.
   const userCoordsWithDerived: Record<string, number> = {
@@ -478,7 +436,7 @@ export function ResultsDashboard({
               onStartCompare={onSetCompareDenomId}
               onOpenFingerprint={() => setTab("fingerprint")}
               onOpenCompass={() => setTab("compass")}
-              onOpenRecord={openRecord}
+              onOpenRecord={onOpenRecord}
             />
 
             <RunnerUpList
@@ -495,7 +453,7 @@ export function ResultsDashboard({
               onOpenFingerprint={() => setTab("fingerprint")}
               listLabel={listLabel}
               pageSize={PAGE_SIZE}
-              onOpenRecord={openRecord}
+              onOpenRecord={onOpenRecord}
             />
           </>
         )}
@@ -547,44 +505,6 @@ export function ResultsDashboard({
         <span className="meta">{uniqueLabelCount} beliefs in your profile</span>
       </div>
 
-      <Dialog
-        open={pendingRecord !== null}
-        onClose={() => setPendingRecord(null)}
-        eyebrow="Before you go"
-        title="Save a copy before you open the record?"
-        footer={
-          <>
-            <Button onClick={downloadAndContinue} loading={downloadBusy}>
-              Download &amp; open
-            </Button>
-            <Button variant="secondary" onClick={continueWithoutDownload} disabled={downloadBusy}>
-              Open without saving
-            </Button>
-            <Button
-              variant="ghost"
-              onClick={() => setPendingRecord(null)}
-              disabled={downloadBusy}
-            >
-              Stay on results
-            </Button>
-          </>
-        }
-      >
-        <p>
-          Your results are saved in this browser. A download keeps them if you clear site data
-          or switch devices.
-        </p>
-        {pendingRecord && (
-          <p className="meta mt-3">
-            Opening {pendingRecord.label}
-          </p>
-        )}
-        {downloadError && (
-          <p className="mt-3 text-control text-punch-ink" role="alert">
-            {downloadError}
-          </p>
-        )}
-      </Dialog>
     </Shell>
   );
 }

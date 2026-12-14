@@ -17,6 +17,7 @@ import { trackEvent } from "../../../lib/gtag";
 import { APP_VERSION } from "../../../lib/site";
 import { Button } from "../../_components/_Button";
 import { SectionIntro } from "../../_components/_Heading";
+import { SupportCallout } from "../../_components/_SupportCallout";
 import { foldName } from "../_helpers";
 import { SHELL_GUTTERS, WIDTHS } from "./_Shell";
 
@@ -1004,6 +1005,7 @@ export function PostQuizFeedback({
               </Link>
               .
             </p>
+            <SupportCallout compact className="mt-4" />
           </>
         ) : phase === "failed" ? (
           <div className="mt-6 rounded-card border border-punch-500/40 bg-punch-50 p-4">
@@ -1202,4 +1204,3 @@ export function PostQuizFeedback({
     </div>
   );
 }
-

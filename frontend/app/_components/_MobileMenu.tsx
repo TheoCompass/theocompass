@@ -4,8 +4,9 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, Menu, X } from "lucide-react";
 import { COMMUNITY, SITE_NAV } from "../../lib/site";
-import { ButtonLink, IconButton } from "./_Button";
+import { IconButton } from "./_Button";
 import { cx } from "./_cx";
+import { QuizEntryButton } from "./_QuizEntryButton";
 import { useModalA11y } from "./_useModalA11y";
 
 /**
@@ -112,15 +113,14 @@ export function MobileMenu({ current }: { current?: string }) {
                 {COMMUNITY.label}
               </a>
               <div className="py-3">
-                <ButtonLink
-                  href="/christian-denominations"
+                <QuizEntryButton
                   icon={ArrowRight}
                   iconPosition="end"
                   onClick={close}
                   className="w-full"
                 >
                   Start the quiz
-                </ButtonLink>
+                </QuizEntryButton>
               </div>
             </nav>
           </div>
@@ -129,4 +129,3 @@ export function MobileMenu({ current }: { current?: string }) {
     </div>
   );
 }
-

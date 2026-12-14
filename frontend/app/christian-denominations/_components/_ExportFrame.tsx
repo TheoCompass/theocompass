@@ -92,7 +92,7 @@ const ExportFrame = forwardRef<HTMLDivElement, ExportFrameProps>(function Export
             navy, measured 2.2:1 - i.e. invisible). Same order and wording as the
             landing footer: verse, then the project line, then the colophon. */}
         <footer className="border-t border-rule bg-paper px-10 py-6 text-center">
-          <p className="text-body leading-snug text-ink-soft">
+          <p className="verse text-body leading-snug text-ink-soft">
             &ldquo;He is before all things, and in him all things hold together.&rdquo; &ndash;
             Colossians 1:17
           </p>

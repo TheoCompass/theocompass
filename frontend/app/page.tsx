@@ -19,14 +19,16 @@ import { Section } from "./_components/_Section";
 import { Container } from "./_components/_Container";
 import { SiteHeader } from "./_components/_SiteHeader";
 import { SiteFooter } from "./_components/_SiteFooter";
+import { SupportCallout } from "./_components/_SupportCallout";
 import { ButtonLink } from "./_components/_Button";
+import { QuizEntryButton } from "./_components/_QuizEntryButton";
 
 /**
  * The landing page, reworked for a phone first.
  *
  * Three things were doing damage: a full-bleed photo behind a 68vh hero, an
  * 800px vertical timeline you had to scroll past to reach anything, and a
- * "Support the Project" section that repeated a link already in the footer. The
+ * support section tucked out of sight. The
  * photo stays: it was a 2.4 MB PNG, and the fault was the file, not the picture,
  * so it is back at 2400x1000 AVIF (109 KB) cropped to the viewport behind the
  * type. The roadmap is a snap carousel on phones and a numbered timeline from
@@ -141,9 +143,9 @@ export default function Home() {
             className="mt-8 flex w-full animate-fade-in-up flex-col items-center gap-3 sm:w-auto sm:flex-row"
             style={{ animationDelay: "220ms", animationFillMode: "both" }}
           >
-            <ButtonLink href="/christian-denominations" tone="inverse" className="w-full px-6 sm:w-auto">
+            <QuizEntryButton tone="inverse" className="w-full px-6 sm:w-auto">
               Take the quiz
-            </ButtonLink>
+            </QuizEntryButton>
             <ButtonLink href="#roadmap" variant="ghost" tone="inverse" className="w-full px-4 sm:w-auto">
               What comes next
             </ButtonLink>
@@ -206,13 +208,16 @@ export default function Home() {
         <LiveStats />
       </Section>
 
-      {/* 4. The traditions - families from the public API, one request after mount */}
+      {/* 4. Support - a small, direct invitation before the traditions */}
+      <SupportCallout />
+
+      {/* 5. The traditions - families from the public API, one request after mount */}
       <TraditionsPreview />
 
-      {/* 5. Roadmap - three milestones here, the eight phases on /roadmap */}
+      {/* 6. Roadmap - three milestones here, the eight phases on /roadmap */}
       <RoadmapMilestones />
 
-      {/* 6. Footer - one component, shared with the results page, so the verse,
+      {/* 7. Footer - one component, shared with the results page, so the verse,
           the link row and the project line cannot drift apart again. */}
       <SiteFooter />
 
@@ -226,4 +231,3 @@ export default function Home() {
     </div>
   );
 }
-

@@ -11,9 +11,22 @@
 import type { ChangelogEntry } from "./changelog";
 
 /** The newest commit's date: "the changelog is current up to here". */
-export const GENERATED_AT = "2026-12-13T22:49:27.000Z";
+export const GENERATED_AT = "2026-12-14T14:22:12.000Z";
 
 export const ENTRIES: ChangelogEntry[] = [
+  {
+    "sha": "4d75c807e6d52d8071fda560ebdb62258a0d44ac",
+    "short": "4d75c80",
+    "date": "2026-12-14T14:22:12.000Z",
+    "type": "feat",
+    "scope": "web",
+    "subject": "polish record feedback and saved-results flow",
+    "lead": "Add answer-specific feedback types, readable split answers, and clearer record navigation. Save results from the leave dialog, reflect saved state in quiz CTAs, and surface Ko-fi support contextually.",
+    "tasks": [],
+    "merge": false,
+    "housekeeping": false,
+    "url": "https://github.com/TheoCompass/theocompass/commit/4d75c807e6d52d8071fda560ebdb62258a0d44ac"
+  },
   {
     "sha": "ad61e68148902169bcb8ea2611a6c8bd5725ea78",
     "short": "ad61e68",

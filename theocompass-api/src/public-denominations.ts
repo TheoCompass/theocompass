@@ -88,6 +88,7 @@ type PublicStance = {
   question_text: string;
   category_code: string;
   answer_text: string;
+  answer_parts: string[];
   answer_labels: string[];
   answer_descriptions: string[];
   certainty: string;
@@ -371,6 +372,12 @@ export async function handleGetPublicDenomination(
               .filter((option): option is OptionRow => option !== undefined);
       const answerLabels = resolvedOptions.map((option) => option.theological_label ?? "");
       const answerDescriptions = resolvedOptions.map((option) => option.description ?? "");
+      const answerParts =
+        resolvedOptions.length > 0
+          ? resolvedOptions
+              .map((option) => (option.answer_text ?? "").trim())
+              .filter((text) => text !== "")
+          : texts;
       const answer = answersByQuestion.get(questionId);
       const sourceRows = sourcesByRow.get(`${denominationId}|${questionId}`) ?? [];
       const sources = {
@@ -392,6 +399,7 @@ export async function handleGetPublicDenomination(
         question_text: question?.full_text ?? "",
         category_code: question?.category_code ?? "",
         answer_text: answerText,
+        answer_parts: answerParts,
         answer_labels: answerLabels,
         answer_descriptions: answerDescriptions,
         certainty: answer?.certainty ?? "",
@@ -463,6 +471,7 @@ export const PUBLIC_DENOMINATION_KEYS = [
 export const PUBLIC_STANCE_KEYS = [
   "answer_descriptions",
   "answer_labels",
+  "answer_parts",
   "answer_text",
   "category_code",
   "certainty",

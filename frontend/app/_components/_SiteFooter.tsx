@@ -2,6 +2,8 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { Coffee } from "lucide-react";
+import { ButtonLink } from "./_Button";
 import { Container } from "./_Container";
 
 /**
@@ -24,11 +26,10 @@ import { Container } from "./_Container";
  * the display face, and at the display size it ran three lines on a phone and was
  * the tallest thing below the fold on a desktop, sitting under a page that had just
  * asked a reader to scroll less. A footer is the last line of the page, not a
- * second masthead, so the verse is `text-body` in the text face at every width,
- * the links are `text-control`, the padding is 24px against 40px (32px against
- * 48px at `md`), and the two meta rows close up to `mt-2.5` and `mt-0.5`. The
- * display face stays out of it: a display rung is a pairing with `text-heading`,
- * and this block is no longer at that step.
+ * second masthead, so the verse is `text-body` in the display face, italic at
+ * every width. The links are `text-control`, the support action is a real
+ * button rather than another quiet link, and the padding is 24px against 40px
+ * (32px against 48px at `md`).
  */
 
 const LINK = "text-ink-soft transition-colors hover:text-ink";
@@ -39,7 +40,7 @@ export function SiteFooter() {
   return (
     <footer className="mt-auto w-full border-t border-rule bg-gradient-to-b from-paper-raised to-cerulean-50 py-6 md:py-8">
       <Container width="article" className="flex flex-col items-center text-center">
-        <p className="max-w-[34ch] text-body leading-relaxed text-ink-soft md:max-w-none">
+        <p className="verse max-w-[34ch] text-body leading-relaxed text-ink-soft md:max-w-none">
           &ldquo;He is before all things, and in him all things hold together.&rdquo; &ndash;
           Colossians 1:17
         </p>
@@ -72,30 +73,27 @@ export function SiteFooter() {
           >
             Community
           </a>
-          <a
-            href="https://ko-fi.com/oroq"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-ink-soft transition-colors hover:text-punch-ink"
-          >
-            Support on Ko-fi
-          </a>
           <a href="mailto:theocompass.project@gmail.com" className={LINK}>
             Contact
           </a>
         </nav>
 
+        <ButtonLink
+          href="https://ko-fi.com/oroq"
+          target="_blank"
+          rel="noopener noreferrer"
+          variant="secondary"
+          size="sm"
+          icon={Coffee}
+          className="mt-4 border-punch-300 text-punch-ink hover:border-punch-ink hover:bg-punch-soft"
+          aria-label="Support TheoCompass on Ko-fi (opens in a new tab)"
+        >
+          Support on Ko-fi
+        </ButtonLink>
+
         <p className="mt-4 max-w-md border-t border-rule pt-3 text-meta leading-relaxed text-ink-muted md:mt-5 md:pt-3.5">
-          Each month is dozens of hours of research and code. If it has been useful,{" "}
-          <a
-            href="https://ko-fi.com/oroq"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="underline decoration-rule-strong underline-offset-2 hover:text-ink"
-          >
-            a coffee
-          </a>{" "}
-          keeps it moving.
+          Each month is dozens of hours of research and code. Reader support keeps it
+          moving.
         </p>
 
         <p className="mt-2.5 text-meta text-ink-muted">Built for informed decisions, not persuasion.</p>

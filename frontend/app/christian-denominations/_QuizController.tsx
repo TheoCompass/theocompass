@@ -454,6 +454,24 @@ export default function QuizController() {
     return target;
   };
 
+  /**
+   * The results-screen links carry `from=results` so the destination can offer
+   * "Back to your results". There is nothing to go back to once the reader
+   * chooses not to save, so do not keep that promise in the URL we navigate to.
+   */
+  const withoutFromResults = (target: string) => {
+    try {
+      const url = new URL(target, window.location.origin);
+      if (url.origin !== window.location.origin || url.searchParams.get("from") !== "results") {
+        return target;
+      }
+      url.searchParams.delete("from");
+      return `${url.pathname}${url.search}${url.hash}`;
+    } catch {
+      return target;
+    }
+  };
+
   const handleConfirmBack = () => {
     // Every exit that opens this dialog remembers where it was going: the header
     // asks for the home page, a link on the page asks for its own destination.
@@ -492,7 +510,7 @@ export default function QuizController() {
     skipResultsSaveRef.current = true;
     localStorage.removeItem('theocompass_final_results');
     localStorage.removeItem('theocompass_quiz_progress');
-    router.push(takeLeaveTarget());
+    router.push(withoutFromResults(takeLeaveTarget()));
   };
 
   /**
@@ -1855,6 +1873,7 @@ export default function QuizController() {
           onDownloadImage={handleDownloadImage}
           onDownloadLabels={handleDownloadLabels}
           onDownloadFingerprint={handleDownloadFingerprint}
+          onOpenRecord={requestLeaveResults}
           onRetake={() => setShowRestartModal(true)}
         />
 

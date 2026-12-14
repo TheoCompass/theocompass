@@ -3,8 +3,8 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { BackButton } from "./_BackButton";
 import { Container, type ContainerWidth } from "./_Container";
-import { ButtonLink } from "./_Button";
 import { MobileMenu } from "./_MobileMenu";
+import { QuizEntryButton } from "./_QuizEntryButton";
 import { cx } from "./_cx";
 import { SITE_NAV } from "../../lib/site";
 
@@ -92,9 +92,9 @@ export function SiteHeader({
                 {item.label}
               </Link>
             ))}
-            <ButtonLink href="/christian-denominations" size="sm" className="shrink-0 whitespace-nowrap">
+            <QuizEntryButton size="sm" className="shrink-0 whitespace-nowrap">
               Start the quiz
-            </ButtonLink>
+            </QuizEntryButton>
           </nav>
         )}
 

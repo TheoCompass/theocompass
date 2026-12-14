@@ -192,7 +192,7 @@ export function RunnerUpList({
                           )
                         }
                       >
-                        {item.kind === "family" ? "Browse this family" : "Open full record"}
+                        {item.kind === "family" ? "Browse this family" : "View its beliefs"}
                       </Button>
                       {item.dimCoords && (
                         <Button
