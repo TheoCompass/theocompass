@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, BookOpen, ChevronDown, ChevronRight } from "lucide-react";
-import { ButtonLink } from "../../_components/_Button";
 import { Container } from "../../_components/_Container";
 import { Heading } from "../../_components/_Heading";
 import { ModeratorLink } from "../../_components/_ModeratorLink";
+import { QuizEntryButton } from "../../_components/_QuizEntryButton";
 import { SiteFooter } from "../../_components/_SiteFooter";
 import { SiteHeader } from "../../_components/_SiteHeader";
 import {
@@ -264,6 +264,11 @@ function StanceRow({
     QUIZ_CATEGORY_SHORT_LABELS[stance.category_code] ??
     (stance.category_code === "" ? "General" : stance.category_code);
   const blank = stance.answer_text.trim() === "";
+  const answerParts = (stance.answer_parts ?? [])
+    .map((part) => part.trim())
+    .filter((part) => part !== "");
+  const shownAnswerParts =
+    answerParts.length > 0 ? answerParts : blank ? [] : [stance.answer_text];
   const labels = stance.answer_labels ?? [];
   const descriptions = stance.answer_descriptions ?? [];
   const labelled = labels
@@ -290,7 +295,21 @@ function StanceRow({
         </div>
 
         <div className={`min-w-0 border-l-2 ${tone.border} pl-4 sm:pl-5`}>
-          <p className="meta">Their answer</p>
+          <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+            <p className="meta">Their answer</p>
+            {!blank && (
+              <DenominationFeedback
+                denominationId={denominationId}
+                denominationName={denominationName}
+                questionId={stance.question_id}
+                questionText={stance.question_text}
+                answerParts={shownAnswerParts}
+                initialField="inaccurate"
+                trigger="link"
+                label="Feedback on this answer"
+              />
+            )}
+          </div>
 
           {blank ? (
             <>
@@ -303,9 +322,17 @@ function StanceRow({
             </>
           ) : (
             <>
-              <p className="mt-1 max-w-[62ch] text-body font-semibold leading-relaxed text-ink">
-                {stance.answer_text}
-              </p>
+              {shownAnswerParts.length > 1 ? (
+                <ul className="mt-1 max-w-[62ch] list-disc space-y-1.5 pl-5 text-body font-semibold leading-relaxed text-ink marker:text-ink-muted">
+                  {shownAnswerParts.map((part, index) => (
+                    <li key={`${index}-${part}`}>{part}</li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="mt-1 max-w-[62ch] text-body font-semibold leading-relaxed text-ink">
+                  {shownAnswerParts[0] ?? stance.answer_text}
+                </p>
+              )}
 
               {labelled.length > 0 && <StanceLabel entries={labelled} />}
 
@@ -343,6 +370,7 @@ function StanceRow({
                         denominationName={denominationName}
                         questionId={stance.question_id}
                         questionText={stance.question_text}
+                        answerParts={shownAnswerParts}
                         initialField="source"
                         trigger="link"
                         label="Suggest a source"
@@ -551,9 +579,9 @@ export default async function DenominationPage({ params, searchParams }: Denomin
           )}
 
           <div className="mt-4 lg:hidden">
-            <ButtonLink href="/christian-denominations" size="sm">
+            <QuizEntryButton size="sm">
               Take the quiz
-            </ButtonLink>
+            </QuizEntryButton>
           </div>
 
           <div className="mt-4 flex flex-wrap items-center gap-2">

@@ -161,6 +161,7 @@ describe('GET /api/denominations/:id', () => {
       expect(Object.keys(stance).sort()).toEqual([
         'answer_descriptions',
         'answer_labels',
+        'answer_parts',
         'answer_text',
         'category_code',
         'certainty',
@@ -179,6 +180,7 @@ describe('GET /api/denominations/:id', () => {
 
     const god = stances.find((stance) => stance.question_id === 'GOD_01')!;
     expect(god.answer_text).toBe('One God in three persons');
+    expect(god.answer_parts).toEqual(['One God in three persons']);
     expect(god.answer_labels).toEqual(['Trinitarianism']);
     expect(god.answer_descriptions).toEqual([
       'God is one being in three co-equal and co-eternal persons.',
@@ -199,6 +201,10 @@ describe('GET /api/denominations/:id', () => {
 
     const church = stances.find((stance) => stance.question_id === 'CHR_01')!;
     expect(church.answer_text).toBe('A visible institution, A gathered congregation');
+    expect(church.answer_parts).toEqual([
+      'A visible institution',
+      'A gathered congregation',
+    ]);
     expect(church.answer_labels).toEqual(['', '']);
     expect(church.answer_descriptions).toEqual(['', '']);
     expect(church.importance).toBe(3);
@@ -277,6 +283,7 @@ describe('GET /api/denominations/:id', () => {
     expect(stances.map((stance) => stance.question_id)).toEqual(['GOD_01', 'CHR_01', 'MET_99']);
     const blank = stances[2]!;
     expect(blank.answer_text).toBe('');
+    expect(blank.answer_parts).toEqual([]);
     expect(blank.answer_labels).toEqual([]);
     expect(blank.answer_descriptions).toEqual([]);
     expect(blank.importance).toBeNull();

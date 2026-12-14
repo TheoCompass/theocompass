@@ -351,6 +351,16 @@
 }
 
 @layer components {
+  /* The closing verse is the one deliberate serif italic in the UI. The design
+     system otherwise reserves the display serif for headings and avoids slant,
+     but this quotation is a product-directed exception shared by every footer.
+     Keeping it here means neither footer can drift back to body sans, and no
+     caller needs to reintroduce the off-system `font-display` / `italic` pair. */
+  .verse {
+    font-family: var(--font-display);
+    font-style: italic;
+  }
+
   /* Small-caps metadata line — the signature detail of this design language.
      Wide tracking so labels read as instrument markings, not grey captions.
      One size only: 11px, sans, caps, ink-muted (5.2:1). The quiz uses two
@@ -1046,4 +1056,3 @@
     scroll-behavior: auto !important;
   }
 }
-

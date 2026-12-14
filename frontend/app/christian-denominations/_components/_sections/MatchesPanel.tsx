@@ -182,7 +182,7 @@ export function MatchesPanel({
               )
             }
           >
-            {isFamily ? "Browse this family" : "Open full record"}
+            {isFamily ? "Browse this family" : "View its beliefs"}
           </Button>
         </div>
       </div>

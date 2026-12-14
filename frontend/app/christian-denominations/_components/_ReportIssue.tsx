@@ -4,6 +4,7 @@ import { useId, useRef, useState, useSyncExternalStore } from "react";
 import { Check, Flag } from "lucide-react";
 import { IconButton } from "../../_components/_Button";
 import { DIALOG_BUTTON, Dialog } from "../../_components/_Dialog";
+import { SupportCallout } from "../../_components/_SupportCallout";
 import { createClientId, reportQuestionIssue, type IssueType } from "../../../lib/api";
 import { trackEvent } from "../../../lib/gtag";
 import { APP_VERSION } from "../../../lib/site";
@@ -230,11 +231,14 @@ export function ReportIssueButton({
         <ReportContext question={question} mode={mode} questionIndex={questionIndex} />
 
         {phase === "sent" ? (
-          <p className="mt-4">
-            Your report is filed. It lands in the same queue as the roadmap tasks and is
-            read before the next data update. Nothing about you is stored with it — no
-            email address, no account, no location.
-          </p>
+          <>
+            <p className="mt-4">
+              Your report is filed. It lands in the same queue as the roadmap tasks and is
+              read before the next data update. Nothing about you is stored with it — no
+              email address, no account, no location.
+            </p>
+            <SupportCallout compact className="mt-4" />
+          </>
         ) : (
           <ReportForm
             issueType={issueType}

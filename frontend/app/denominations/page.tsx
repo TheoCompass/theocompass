@@ -13,6 +13,7 @@ import { SiteHeader } from "../_components/_SiteHeader";
 import { SiteFooter } from "../_components/_SiteFooter";
 import { Button, ButtonLink, buttonClasses } from "../_components/_Button";
 import { ModeratorLink } from "../_components/_ModeratorLink";
+import { QuizEntryButton } from "../_components/_QuizEntryButton";
 import { DENOMINATION_COUNT } from "../../lib/site";
 import {
   fetchPublicDenominations,
@@ -255,9 +256,9 @@ export default async function DenominationsPage({ searchParams }: DenominationsP
 
           {error === null && (
             <div className="mt-4 lg:hidden">
-              <ButtonLink href="/christian-denominations" variant="secondary" size="sm">
+              <QuizEntryButton variant="secondary" size="sm">
                 Take the quiz
-              </ButtonLink>
+              </QuizEntryButton>
             </div>
           )}
         </Container>
