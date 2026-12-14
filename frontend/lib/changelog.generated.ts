@@ -11,9 +11,22 @@
 import type { ChangelogEntry } from "./changelog";
 
 /** The newest commit's date: "the changelog is current up to here". */
-export const GENERATED_AT = "2026-12-14T14:22:12.000Z";
+export const GENERATED_AT = "2026-12-14T15:44:44.000Z";
 
 export const ENTRIES: ChangelogEntry[] = [
+  {
+    "sha": "11dd3113b50ee7bc9af6de5c813f2f8c20c65c76",
+    "short": "11dd311",
+    "date": "2026-12-14T15:44:44.000Z",
+    "type": "feat",
+    "scope": "i18n",
+    "subject": "add keyed message catalog and Chinese translation handoff",
+    "lead": "Add next-intl routing with English at existing URLs and a noindex zh-Hans preview, migrate the roadmap and shared UI to message keys, and add CSV export/import tooling, glossary seed and translator docs.",
+    "tasks": [],
+    "merge": false,
+    "housekeeping": false,
+    "url": "https://github.com/TheoCompass/theocompass/commit/11dd3113b50ee7bc9af6de5c813f2f8c20c65c76"
+  },
   {
     "sha": "4d75c807e6d52d8071fda560ebdb62258a0d44ac",
     "short": "4d75c80",
