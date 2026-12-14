@@ -4,6 +4,10 @@ import { ScatterChart, Scatter, XAxis, YAxis, ZAxis, CartesianGrid, ResponsiveCo
 import { FAMILY_COLORS, FAMILY_GROUPS, GROUP_COLORS, FAMILY_TO_GROUP, USER_MARKER_COLOR, USER_MARKER_RING } from '../../../lib/taxonomy';
 import { INK } from '../../../lib/palette';
 import { Heading } from '../_components/_Heading';
+import type { RankedFamily } from './_helpers';
+import type { DenominationMatch } from './_types';
+import type { CoordinateRow } from '../../../lib/api-types';
+import { quickCoordinateRows, type FamilyMetaMap } from '../../../lib/compass-data';
 
 const AXIS_OPTIONS = [
     { key: 'theol_cons_lib_avg', label: 'Theology: Progressive ↔ Orthodox', minLabel: 'Progressive', maxLabel: 'Orthodox' },
@@ -31,6 +35,51 @@ const AXIS_OPTIONS = [
  */
 export const DEFAULT_X_AXIS = 'theol_cons_lib_avg';
 export const DEFAULT_Y_AXIS = 'liturg_spont_avg';
+
+/** A point plotted on the compass: a tradition, a family average, or the user. */
+interface CompassPoint {
+    id: string;
+    name: string;
+    family: string;
+    origin?: string | null;
+    year?: string | number | null;
+    description?: string | null;
+    isUser: boolean;
+    isFamily?: boolean;
+    count?: number;
+    is_active?: number | boolean | null;
+    z?: number;
+    [axis: string]: unknown;
+}
+
+/** A deduplicated tradition while its duplicate rows are being averaged. */
+interface AccumulatedPoint extends CompassPoint {
+    sums: Record<string, number>;
+    count: number;
+}
+
+/** A family centroid while its members are being aggregated. */
+interface FamilyAccumulator extends CompassPoint {
+    isFamily: true;
+    count: number;
+    sums: Record<string, number>;
+    values: Record<string, number[]>;
+}
+
+interface CustomDotProps {
+    cx?: number;
+    cy?: number;
+    payload?: unknown;
+    activeNodeName?: string;
+    isMobile?: boolean;
+    viewMode?: 'families' | 'denominations';
+}
+
+const isCompassPoint = (value: unknown): value is CompassPoint =>
+    typeof value === 'object' &&
+    value !== null &&
+    'id' in value && typeof value.id === 'string' &&
+    'name' in value && typeof value.name === 'string';
 
 // Transitional shim: maps old D1 family_name values → new taxonomy keys
 // Remove this after the Beta D1 re-seed in Phase 2
@@ -71,39 +120,10 @@ const getFamilyColor = (family: string, viewMode?: 'families' | 'denominations')
     return FAMILY_COLORS[key] || '#556a7e';
 };
 
-// Family metadata now fetched live from /api/families instead of static FAMILY_METADATA
-const useFamilyMeta = () => {
-    const [metaMap, setMetaMap] = useState<Record<string, { century: string; region: string; members: string; desc: string }>>({});
-
-    useEffect(() => {
-        async function load() {
-            try {
-                const apiUrl = process.env.NEXT_PUBLIC_API_URL!;
-                const res = await fetch(`${apiUrl}/api/families`);
-                const rows: any[] = await res.json();
-                const map: Record<string, { century: string; region: string; members: string; desc: string }> = {};
-                rows.forEach((row: any) => {
-                    map[row.family_name] = {
-                        century: row.century || '',
-                        region: row.region_origin || '',
-                        members: row.approx_members || '',
-                        desc: row.description || ''
-                    };
-                });
-                setMetaMap(map);
-            } catch {
-                // silently fail; tooltip will just not show meta
-            }
-        }
-        load();
-    }, []);
-
-    return metaMap;
-};
-
-const CustomDot = (props: any) => {
+const CustomDot = (props: CustomDotProps) => {
     const { cx, cy, payload, activeNodeName, isMobile, viewMode } = props;
     if (!cx || !cy) return null;
+    if (!isCompassPoint(payload)) return null;
 
     const isUser = payload.isUser;
     const isActive = activeNodeName === payload.name;
@@ -157,14 +177,24 @@ interface CompassProps {
     userCertainty?: number;
     isExport?: boolean;
     selectedMode?: string | null;
-    familyMatches?: any[];
+    familyMatches?: RankedFamily[];
     displayFamilies?: boolean;
-    matches?: any[];
+    matches?: DenominationMatch[];
     showRings?: boolean;
     showTrails?: boolean;
     onToggleRings?: () => void;
     onToggleTrails?: () => void;
     hideInactive?: boolean;
+    /**
+     * The landscape, loaded once by the results page. `null` means the one
+     * shared request has not settled yet; an empty list means it failed, which
+     * is the same pair of states this chart used to own itself. Every chart
+     * instance (live compass, hidden export card) reads from these props, so
+     * the page makes one `/api/coordinates` and one `/api/families` request
+     * no matter how many copies mount or which tab is open.
+     */
+    coordinateRows: CoordinateRow[] | null;
+    familyMeta: FamilyMetaMap;
     /** When true the component drops its own outer card (the panel supplies it). */
     embedded?: boolean;
     /**
@@ -183,11 +213,10 @@ interface CompassProps {
     onSetYAxis?: (key: string) => void;
 }
 
-export default function CompassChart({ userCoords, userTolerance, userCertainty = 50, isExport = false, selectedMode = 'quick', familyMatches = [], hideInactive = false, embedded = false, xAxis: xAxisProp, yAxis: yAxisProp, onSetXAxis, onSetYAxis }: CompassProps) {
-    const rawFamilyMetaMap = useFamilyMeta();
-    const familyMetaMap = useMemo(() => rawFamilyMetaMap, [rawFamilyMetaMap]);
-    const [rawMapData, setRawMapData] = useState<any[]>([]);
-    const [loading, setLoading] = useState(true);
+export default function CompassChart({ userCoords, userTolerance, userCertainty = 50, isExport = false, selectedMode = 'quick', familyMatches = [], hideInactive = false, embedded = false, coordinateRows, familyMeta, xAxis: xAxisProp, yAxis: yAxisProp, onSetXAxis, onSetYAxis }: CompassProps) {
+    const familyMetaMap = familyMeta;
+    const rawMapData = useMemo(() => quickCoordinateRows(coordinateRows ?? []), [coordinateRows]);
+    const loading = coordinateRows === null;
     const [viewMode, setViewMode] = useState<'families' | 'denominations'>('denominations');
     
     // Uncontrolled fallback: only used when no caller supplies the axes.
@@ -198,8 +227,8 @@ export default function CompassChart({ userCoords, userTolerance, userCertainty 
     const setXAxis = onSetXAxis ?? setFallbackXAxis;
     const setYAxis = onSetYAxis ?? setFallbackYAxis;
 
-    const [hoveredNode, setHoveredNode] = useState<any>(null);
-    const [lockedNode, setLockedNode] = useState<any>(null);
+    const [hoveredNode, setHoveredNode] = useState<CompassPoint | null>(null);
+    const [lockedNode, setLockedNode] = useState<CompassPoint | null>(null);
     const activeNode = lockedNode || hoveredNode;
 
     const [selectedFamilies, setSelectedFamilies] = useState<string[]>([]);
@@ -228,44 +257,23 @@ export default function CompassChart({ userCoords, userTolerance, userCertainty 
         return () => window.removeEventListener('resize', check);
     }, []);
 
-    useEffect(() => {
+    // Switching between families and traditions clears the incidental chart
+    // state (hover, pinned node, selected groups) in the same event that
+    // switches the mode, instead of in an effect after a wasted render.
+    const changeViewMode = (next: 'families' | 'denominations') => {
+        if (next === viewMode) return;
+        setViewMode(next);
         setHoveredNode(null);
         setLockedNode(null);
-        setSelectedFamilies([]); 
-    }, [viewMode]);
-
-    useEffect(() => {
-        async function fetchLandscape() {
-            try {
-                const apiUrl = process.env.NEXT_PUBLIC_API_URL!;
-                const coordRes = await fetch(apiUrl + '/api/coordinates?mode=quick');
-                const rawCoords = await coordRes.json();
-                setRawMapData(rawCoords);
-                if (process.env.NODE_ENV === 'development') {
-                    const families = [...new Set((rawCoords as any[]).map((r: any) => r.family))].sort();
-                    const nullCount = (rawCoords as any[]).filter((r: any) => !r.family || r.family === 'Unknown').length;
-                    console.table({
-                        'Total denomination rows': (rawCoords as any[]).length,
-                        'Unique families found': families.length,
-                        'Rows with null/Unknown family': nullCount,
-                    });
-                    console.log('[TheoCompass] Families from API:', families);
-                }
-            } catch (e) {
-                console.error('Failed to load compass coordinates', e);
-            } finally {
-                setLoading(false);
-            }
-        }
-        fetchLandscape();
-    }, []);
+        setSelectedFamilies([]);
+    };
 
     const chartData = useMemo(() => {
         if (!rawMapData.length) return [];
 
         // Step 1: Format raw API rows
         // Use denomination_id as the canonical identity key, name is display-only
-        const formattedData = rawMapData.map((coordRow: any) => ({
+        const formattedData: CompassPoint[] = rawMapData.map((coordRow) => ({
             ...coordRow,
             // FIXED: use denomination_id as the unique key, not name
             id:     coordRow.denomination_id,
@@ -278,12 +286,12 @@ export default function CompassChart({ userCoords, userTolerance, userCertainty 
 
         // Step 2: Deduplicate by denomination_id (not name)
         // API should return 1 row per denom for the requested mode, but guard anyway
-        const mergedMap = new Map<string, any>();
-        formattedData.forEach((item: any) => {
+        const mergedMap = new Map<string, AccumulatedPoint>();
+        formattedData.forEach((item) => {
             const key = item.id; // FIXED: was item.name
-            if (mergedMap.has(key)) {
+            const existing = mergedMap.get(key);
+            if (existing) {
                 // If duplicates exist, average their axis values
-                const existing = mergedMap.get(key);
                 existing.count += 1; // FIXED: count once per duplicate row, not per axis
                 AXIS_OPTIONS.forEach(axis => {
                     if (item[axis.key] !== undefined && item[axis.key] !== null) {
@@ -301,8 +309,8 @@ export default function CompassChart({ userCoords, userTolerance, userCertainty 
             }
         });
 
-        const cleanData = Array.from(mergedMap.values()).map((item: any) => {
-            const averagedItem: any = { ...item };
+        const cleanData = Array.from(mergedMap.values()).map((item) => {
+            const averagedItem: CompassPoint = { ...item };
             AXIS_OPTIONS.forEach(axis => {
                 if (item.sums[axis.key] !== undefined) {
                     averagedItem[axis.key] = item.sums[axis.key] / item.count;
@@ -316,32 +324,33 @@ export default function CompassChart({ userCoords, userTolerance, userCertainty 
 
         // 0.5 Filter: optionally hide inactive / historical traditions from the map
         const visibleData = hideInactive
-            ? cleanData.filter((d: any) => d.is_active === 1 || d.is_active === true)
+            ? cleanData.filter((d) => d.is_active === 1 || d.is_active === true)
             : cleanData;
 
         if (process.env.NODE_ENV === 'development') {
-            console.log(`[TheoCompass] cleanData: ${cleanData.length} denominations across ${new Set(cleanData.map((d: any) => d.family)).size} families`);
+            console.log(`[TheoCompass] cleanData: ${cleanData.length} denominations across ${new Set(cleanData.map((d) => d.family)).size} families`);
         }
 
         // Step 3: Build family centroids OR use individual dots
-        let finalBackgroundData = visibleData;
+        let finalBackgroundData: CompassPoint[] = visibleData;
 
         if (viewMode === 'families') {
-            const familyGroups = new Map<string, any>();
+            const familyGroups = new Map<string, FamilyAccumulator>();
 
-            visibleData.forEach((item: any) => {
+            visibleData.forEach((item) => {
                 const fam = item.family ?? 'Unknown';
-                if (!familyGroups.has(fam)) {
-                    familyGroups.set(fam, {
+                let group = familyGroups.get(fam);
+                if (!group) {
+                    group = {
                         ...item,
                         name: fam,
                         isFamily: true,
                         count: 0,
                         sums: {},
                         values: {},
-                    });
+                    };
+                    familyGroups.set(fam, group);
                 }
-                const group = familyGroups.get(fam);
                 group.count += 1;
                 AXIS_OPTIONS.forEach(opt => {
                     if (item[opt.key] !== undefined && item[opt.key] !== null) {
@@ -353,8 +362,8 @@ export default function CompassChart({ userCoords, userTolerance, userCertainty 
                 });
             });
 
-            finalBackgroundData = Array.from(familyGroups.values()).map((group: any) => {
-                const averaged: any = { ...group };
+            finalBackgroundData = Array.from(familyGroups.values()).map((group) => {
+                const averaged: CompassPoint = { ...group };
                 AXIS_OPTIONS.forEach(opt => {
                     if (group.sums[opt.key] !== undefined) {
                         averaged[opt.key] = group.sums[opt.key] / group.count;
@@ -386,7 +395,7 @@ export default function CompassChart({ userCoords, userTolerance, userCertainty 
             'literal_crit':       'literalcrit',
             'intellect_exper':    'intellectexper',
         };
-        const userPoint = {
+        const userPoint: CompassPoint = {
             id: 'USER',
             name: 'You Are Here',
             family: 'Your Profile',
@@ -435,8 +444,10 @@ export default function CompassChart({ userCoords, userTolerance, userCertainty 
     const rawX = xAxis.replace('_avg', '');
     const rawY = yAxis.replace('_avg', '');
     const topFamily = familyMatches?.[0];
-    
-    const hasFamilyBounds = selectedMode === 'quick' && topFamily?.coordinates?.[rawX] && topFamily?.coordinates?.[rawY];
+
+    const familyXBounds = topFamily?.coordinates?.[rawX];
+    const familyYBounds = topFamily?.coordinates?.[rawY];
+    const hasFamilyBounds = selectedMode === 'quick' && Boolean(familyXBounds && familyYBounds);
     // The box is context, not a selection: it used to disappear the moment a
     // family was hovered (which is also what made an orange square flicker on
     // top of the plot). It stays put now.
@@ -479,14 +490,14 @@ export default function CompassChart({ userCoords, userTolerance, userCertainty 
                         {!isExport && (
                             <div className="flex overflow-hidden rounded-card border border-rule-strong">
                                 <button 
-                                    onClick={() => setViewMode('families')}
+                                    onClick={() => changeViewMode('families')}
                                     aria-pressed={viewMode === 'families'}
                                     className={`px-2.5 py-1 text-control font-medium transition-colors ${viewMode === 'families' ? 'bg-cerulean-900 text-white' : 'text-ink-muted hover:bg-cerulean-50 hover:text-ink'}`}
                                 >
                                     Families
                                 </button>
                                 <button 
-                                    onClick={() => setViewMode('denominations')}
+                                    onClick={() => changeViewMode('denominations')}
                                     aria-pressed={viewMode === 'denominations'}
                                     className={`px-2.5 py-1 text-control font-medium transition-colors ${viewMode === 'denominations' ? 'bg-cerulean-900 text-white' : 'text-ink-muted hover:bg-cerulean-50 hover:text-ink'}`}
                                 >
@@ -548,10 +559,10 @@ export default function CompassChart({ userCoords, userTolerance, userCertainty 
                         <XAxis type="number" dataKey={xAxis} domain={[0, 100]} reversed={xReversed} hide />
                         <YAxis type="number" dataKey={yAxis} domain={[0, 100]} reversed={yReversed} hide />
                         <ZAxis type="number" dataKey="z" range={[60, 400]} />
-                        {showDefaultBounds && (
+                        {showDefaultBounds && familyXBounds && familyYBounds && (
                             <ReferenceArea 
-                                x1={topFamily.coordinates[rawX].min} x2={topFamily.coordinates[rawX].max}
-                                y1={topFamily.coordinates[rawY].min} y2={topFamily.coordinates[rawY].max}
+                                x1={familyXBounds.min} x2={familyXBounds.max}
+                                y1={familyYBounds.min} y2={familyYBounds.max}
                                 fillOpacity={0.10} fill="#457b9d" stroke="#457b9d" strokeOpacity={0.3} strokeDasharray="3 3"
                             />
                         )}
@@ -563,13 +574,13 @@ export default function CompassChart({ userCoords, userTolerance, userCertainty 
                             data={chartData} 
                             shape={(props) => <CustomDot {...props} activeNodeName={activeNode?.name} isMobile={compact} viewMode={viewMode} />} 
                             isAnimationActive={false}
-                            onMouseEnter={(data: any) => {
-                                if (data?.payload) setHoveredNode(data.payload);
+                            onMouseEnter={(data) => {
+                                if (isCompassPoint(data?.payload)) setHoveredNode(data.payload);
                             }}
                             onMouseLeave={() => setHoveredNode(null)}
-                            onClick={(data: any, index: number, event: any) => {
+                            onClick={(data, index, event) => {
                                 event.stopPropagation();
-                                if (data?.payload) {
+                                if (isCompassPoint(data?.payload)) {
                                     setLockedNode(lockedNode?.name === data.payload.name ? null : data.payload);
                                 }
                             }}

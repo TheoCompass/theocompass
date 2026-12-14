@@ -9,8 +9,8 @@ import { Container } from "../../../_components/_Container";
 import { SectionIntro } from "../../../_components/_Heading";
 import { ModHeader } from "../../../mod/feedback/_components/_ModHeader";
 import { forgetModCode, readModCode, rememberModCode } from "../../../../../lib/mod-code";
+import { isCodeRefused } from "../../../../../lib/http";
 import {
-  CODE_REFUSED,
   fetchQuestions,
   type QuestionFilter,
   type QuestionList,
@@ -290,12 +290,12 @@ export function QuestionList() {
       setList(await fetchQuestions(adminCode, nextFilter));
     } catch (caught) {
       const message = caught instanceof Error ? caught.message : "Could not load the questions.";
-      if (message === CODE_REFUSED) {
+      if (isCodeRefused(caught)) {
         forgetModCode();
         setCode(null);
         setList(null);
         setGateBusy(false);
-        setError(CODE_REFUSED);
+        setError(message);
       } else {
         setError(message);
       }

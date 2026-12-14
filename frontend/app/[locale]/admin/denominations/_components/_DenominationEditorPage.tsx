@@ -6,9 +6,10 @@ import { Button } from "../../../_components/_Button";
 import { Container } from "../../../_components/_Container";
 import { SectionIntro } from "../../../_components/_Heading";
 import { ModHeader } from "../../../mod/feedback/_components/_ModHeader";
-import { forgetModCode, readModCode, rememberModCode } from "../../../../../lib/mod-code";
+import { forgetModCode, rememberModCode, useModCode } from "../../../../../lib/mod-code";
+import { useHydrated } from "../../../../../lib/use-hydrated";
+import { CODE_REFUSED_MESSAGE, isCodeRefused } from "../../../../../lib/http";
 import {
-  CODE_REFUSED,
   fetchDenomination,
   type DenominationDetail,
 } from "../_api";
@@ -34,25 +35,24 @@ export function DenominationEditorPage({
   /** The filtered list the record was opened from, already validated by the route. */
   backHref?: string;
 }) {
-  const [code, setCode] = useState<string | null>(null);
+  const code = useModCode();
+  const hydrated = useHydrated();
   const [detail, setDetail] = useState<DenominationDetail["data"] | null>(null);
-  const [booting, setBooting] = useState(true);
   const [gateBusy, setGateBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   const load = useCallback(
     async (adminCode: string) => {
-      setError(null);
       try {
         const response = await fetchDenomination(adminCode, id);
         setDetail(response.data);
+        setError(null);
       } catch (caught) {
         const message = caught instanceof Error ? caught.message : "Could not load the record.";
-        if (message === CODE_REFUSED) {
+        if (isCodeRefused(caught)) {
           forgetModCode();
-          setCode(null);
           setDetail(null);
-          setError(CODE_REFUSED);
+          setError(CODE_REFUSED_MESSAGE);
         } else {
           setError(message);
         }
@@ -61,26 +61,33 @@ export function DenominationEditorPage({
     [id],
   );
 
+  // One load per code: the stored code once hydration finishes, then each unlock.
+  // The effect cleanup drops the gate spinner of a load that was superseded.
   useEffect(() => {
-    const stored = readModCode();
-    if (stored === null) {
-      setBooting(false);
-      return;
-    }
-    setCode(stored);
-    void load(stored).finally(() => setBooting(false));
-  }, [load]);
+    if (!hydrated || code === null) return;
+    let cancelled = false;
+    void (async () => {
+      await load(code);
+      if (!cancelled) setGateBusy(false);
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [hydrated, code, load]);
+
+  // Still deciding: before hydration, or loading the first record behind the
+  // gate. An unlock in flight keeps the gate up (busy) instead of this splash.
+  const booting =
+    !hydrated ||
+    (code !== null && detail === null && error === null && !gateBusy);
 
   function unlock(nextCode: string) {
     setGateBusy(true);
     rememberModCode(nextCode);
-    setCode(nextCode);
-    void load(nextCode).finally(() => setGateBusy(false));
   }
 
   function lock() {
     forgetModCode();
-    setCode(null);
     setDetail(null);
     setError(null);
   }

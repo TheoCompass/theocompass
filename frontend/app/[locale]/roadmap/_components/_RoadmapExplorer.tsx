@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { AlertTriangle, RotateCcw } from "lucide-react";
 import { Link } from "../../../../i18n/navigation";
 import { fetchRoadmap, updateRoadmapTask } from "../../../../lib/api";
+import { isCodeRefused } from "../../../../lib/http";
 import { D1_LIMIT_HEADING, d1LimitMessage, isD1LimitError } from "../../../../lib/d1-limit";
 import { forgetModCode, readModCode, rememberModCode } from "../../../../lib/mod-code";
 import {
@@ -205,7 +206,7 @@ export function RoadmapExplorer() {
       setData(previous);
       const message = err instanceof Error ? err.message : t("save_failed");
       setNotice(message);
-      if (message.includes("no longer accepted")) lock();
+      if (isCodeRefused(err)) lock();
     } finally {
       setSavingId(null);
     }

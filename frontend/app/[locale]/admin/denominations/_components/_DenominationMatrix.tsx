@@ -221,6 +221,29 @@ function parsePaste(
   return { edits, problems };
 }
 
+/**
+ * Identity of the loaded matrix content: row ids, column ids and every cell's
+ * value. The page uses it as the component `key`, so fresh server data resets
+ * local drafts by remounting instead of an effect clearing state after render.
+ */
+export function matrixSignature(
+  rows: MatrixRow[],
+  columns: MatrixColumn[],
+  cells: MatrixCell[],
+): string {
+  return (
+    rows.map((row) => row.id).join(",") +
+    "//" +
+    columns.map((column) => column.id).join(",") +
+    "//" +
+    cells
+      .map((cell) =>
+        [cell.denomination_id, cell.question_id, cell.option_id ?? "", cell.certainty ?? "", cell.tolerance ?? ""].join("~"),
+      )
+      .join(",")
+  );
+}
+
 export function DenominationMatrix({
   mode,
   rows,
@@ -278,26 +301,6 @@ export function DenominationMatrix({
   const snapshot = useRef<Draft | null>(null);
   const editorRef = useRef<HTMLDivElement | null>(null);
   const buttonRefs = useRef(new Map<string, HTMLButtonElement>());
-
-  const signature = useMemo(
-    () =>
-      rows.map((row) => row.id).join(",") +
-      "//" +
-      columns.map((column) => column.id).join(",") +
-      "//" +
-      cells
-        .map((cell) =>
-          [cell.denomination_id, cell.question_id, cell.option_id ?? "", cell.certainty ?? "", cell.tolerance ?? ""].join("~"),
-        )
-        .join(","),
-    [rows, columns, cells],
-  );
-
-  useEffect(() => {
-    setEdits({});
-    setOpenKey(null);
-    setPage(0);
-  }, [signature]);
 
   useEffect(() => {
     if (openKey === null) return;

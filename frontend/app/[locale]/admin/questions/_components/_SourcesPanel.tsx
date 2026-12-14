@@ -5,7 +5,8 @@ import { AlertTriangle, ExternalLink, Info, Trash2 } from "lucide-react";
 
 import { Button } from "../../../_components/_Button";
 import { forgetModCode } from "../../../../../lib/mod-code";
-import { CODE_REFUSED, RuleErrors, type RuleFinding } from "../_api";
+import { isCodeRefused } from "../../../../../lib/http";
+import { RuleErrors, type RuleFinding } from "../_api";
 import {
   createSourceRef,
   deleteSourceRef,
@@ -106,7 +107,7 @@ export function SourcesPanel({
           return;
         }
         const message = messageOf(caught);
-        if (message === CODE_REFUSED) {
+        if (isCodeRefused(caught)) {
           forgetModCode();
           onLockRef.current();
           return;
@@ -168,7 +169,7 @@ export function SourcesPanel({
         setWarnings(caught.warnings);
       } else {
         const message = messageOf(caught);
-        if (message === CODE_REFUSED) {
+        if (isCodeRefused(caught)) {
           forgetModCode();
           onLockRef.current();
           return;
@@ -196,7 +197,7 @@ export function SourcesPanel({
         setWarnings(caught.warnings);
       } else {
         const message = messageOf(caught);
-        if (message === CODE_REFUSED) {
+        if (isCodeRefused(caught)) {
           forgetModCode();
           onLockRef.current();
           return;

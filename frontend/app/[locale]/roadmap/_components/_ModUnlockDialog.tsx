@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Dialog, DIALOG_BUTTON } from "../../_components/_Dialog";
 import { unlockRoadmap } from "../../../../lib/api";
+import { isCodeRefused } from "../../../../lib/http";
 
 const FORM_ID = "roadmap-unlock-form";
 
@@ -48,15 +49,17 @@ export function ModUnlockDialog({
     setBusy(true);
     setError(null);
     try {
-      const accepted = await unlockRoadmap(candidate);
-      if (!accepted) {
-        setError(t("mod_code_rejected"));
-        return;
-      }
+      await unlockRoadmap(candidate);
       onUnlocked(candidate);
       onClose();
     } catch (err) {
-      setError(err instanceof Error ? err.message : t("mod_api_unreachable"));
+      setError(
+        isCodeRefused(err)
+          ? t("mod_code_rejected")
+          : err instanceof Error
+            ? err.message
+            : t("mod_api_unreachable")
+      );
     } finally {
       setBusy(false);
     }

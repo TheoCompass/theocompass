@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect } from "react";
 
 /**
  * Warn before a dirty editor is left by refresh, close, or an in-app link.
@@ -12,19 +12,17 @@ export function useUnsavedChanges(
   dirty: boolean,
   message = "You have unsaved changes. Leave this page?",
 ): void {
-  const dirtyRef = useRef(dirty);
-  dirtyRef.current = dirty;
-
   useEffect(() => {
+    if (!dirty) return;
+
     function onBeforeUnload(event: BeforeUnloadEvent) {
-      if (!dirtyRef.current) return;
       event.preventDefault();
       event.returnValue = message;
       return message;
     }
 
     function onClick(event: MouseEvent) {
-      if (!dirtyRef.current || event.defaultPrevented) return;
+      if (event.defaultPrevented) return;
       const target = event.target;
       if (!(target instanceof Element)) return;
       const anchor = target.closest("a");
@@ -57,5 +55,5 @@ export function useUnsavedChanges(
       window.removeEventListener("beforeunload", onBeforeUnload);
       document.removeEventListener("click", onClick, true);
     };
-  }, [message]);
+  }, [dirty, message]);
 }

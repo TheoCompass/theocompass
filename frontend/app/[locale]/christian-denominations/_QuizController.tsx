@@ -1,50 +1,54 @@
 "use client";
 
-import { useState, useRef, useEffect, useMemo } from "react";
-import Image from "next/image";
-import { ArrowRight, ChevronLeft } from "lucide-react";
+import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from "react";
 import { DEFAULT_X_AXIS, DEFAULT_Y_AXIS } from "./CompassChart";
 import { useRouter } from 'next/navigation';
 import { labelText, type Label } from "./TheologicalLabelCloud";
 import { trackEvent } from '../../../lib/gtag';
-import { calculateResults, createQuizSessionId, fetchQuestions, recordQuizCompletion } from '../../../lib/api';
+import {
+  calculateResults,
+  createQuizSessionId,
+  fetchCoordinateRows,
+  fetchDevProfile,
+  fetchFamilyMeta,
+  fetchQuestions,
+  recordQuizCompletion,
+} from '../../../lib/api';
+import { buildCoordinateMap, buildFamilyMetaMap, type FamilyMetaMap } from '../../../lib/compass-data';
+import type { CoordinateRow } from '../../../lib/api-types';
+import { isNetworkError } from '../../../lib/http';
 import {
   D1_LIMIT_HEADING,
   D1_LIMIT_QUIZ_NOTE,
   d1LimitMessage,
   isD1LimitError,
 } from '../../../lib/d1-limit';
-import { APP_STAGE } from '../../../lib/site';
 import { captureExport } from '../../../lib/export-capture';
 import { downloadCanvas } from '../../../lib/export-download';
 import type { Question, UserResponse } from './_types';
-import { Heading } from '../_components/_Heading';
+import { AXIS_LABELS, QUIZ_CATEGORY_LABELS } from './_constants';
 import {
-  AXIS_LABELS,
-  CERTAINTY_LABELS,
-  CERTAINTY_SHORT,
-  FINGERPRINT_CATEGORIES,
-  MAX_MULTI_SELECT,
-  QUIZ_CATEGORY_LABELS,
-  TOLERANCE_LABELS,
-  TOLERANCE_SHORT,
-  TOLERANCE_DESCRIPTIONS,
-} from './_constants';
-import { filterDenomsByActive, filterFamiliesByActive, normalizeAxisKey } from './_helpers';
-import { Button } from '../_components/_Button';
-import { SiteFooter } from '../_components/_SiteFooter';
+  FINAL_RESULTS_KEY,
+  QUIZ_PROGRESS_KEY,
+  isQuizMode,
+  removeStored,
+  writeStored,
+} from './_storage';
+import { initialQuizState, quizReducer, recordAnswer } from './_quiz-state';
+import { useQuizPersistence } from './_useQuizPersistence';
 import { PageHeader } from './_components/_PageHeader';
 import { isAnyDialogOpen } from '../_components/_Dialog';
 import { Modals } from './_components/_Modals';
-import { ModeSelectCards } from './_components/_ModeSelectCards';
-import { ChoiceCard } from './_components/_ChoiceCard';
-import { SILENCE_COPY, SilenceCard } from './_components/_SilenceCard';
-import { AxisSlider, QuizQuestionView } from './_components/_QuizQuestionView';
-import { ResultsDashboard } from './_components/_ResultsDashboard';
-import { PostQuizFeedback } from './_components/_PostQuizFeedback';
-import ExportCard from './_components/_ExportCard';
-import ExportLabelsCard from './_components/_ExportLabelsCard';
-import ExportFingerprintCard from './_components/_ExportFingerprintCard';
+import { ModeSelectView } from './_components/_ModeSelectView';
+import { InstructionsView } from './_components/_InstructionsView';
+import { ResultsView } from './_components/_ResultsView';
+import { QuizView } from './_components/_QuizView';
+
+/**
+ * The moderator shortcuts are a development affordance; production builds
+ * hide their entry point in the restart dialog and refuse to run them.
+ */
+const DEV_TOOLS_ENABLED = process.env.NODE_ENV !== "production";
 
 /**
  * The one definition of what a finished quiz looks like in localStorage.
@@ -62,13 +66,12 @@ function persistFinalResults(snapshot: {
   selectedMode: "quick" | "standard" | "deep" | null;
   answeredCount: number;
 }) {
-  try {
-    localStorage.setItem(
-      "theocompass_final_results",
-      JSON.stringify({ ...snapshot, timestamp: new Date().getTime() })
-    );
-  } catch (err) {
-    console.error("Failed to save results", err);
+  const saved = writeStored(
+    FINAL_RESULTS_KEY,
+    JSON.stringify({ ...snapshot, timestamp: new Date().getTime() })
+  );
+  if (!saved) {
+    console.error("Failed to save results: browser storage is unavailable or full");
   }
 }
 
@@ -106,63 +109,54 @@ function describeCalculationError(error: unknown): { heading: string; message: s
  * reaches here: it is answered with a reset time, further down.
  */
 function describeQuestionsError(error: unknown): string {
-  if (error instanceof TypeError) {
+  if (isNetworkError(error)) {
     return "We couldn't reach TheoCompass. Check your connection, then try again.";
   }
   return "The questions could not be loaded just now. Please try again in a moment.";
 }
 
-/**
- * The tutorial's sample question, copied verbatim from GOD_01.
- *
- * The reader is about to operate the real controls: a picture of a radio card
- * teaches nothing about the Context disclosure. Three of the ten real answers
- * keep the demo compact without inventing placeholder copy.
- */
-const TUTORIAL_SAMPLE = {
-  question: "Which statement best describes your understanding of the Godhead?",
-  options: [
-    {
-      id: "GOD_01_A01",
-      text: "One God existing as three distinct, co-equal persons",
-      desc: "God is one being in three co-equal, co-eternal, and consubstantial persons: Father, Son, and Holy Spirit.",
-    },
-    {
-      id: "GOD_01_A02",
-      text: "One God who plays three different roles or modes",
-      desc: "God is one person who has manifested in three different modes or roles: Father, Son, and Holy Spirit.",
-    },
-    {
-      id: "GOD_01_A03",
-      text: "Two divine persons (Father & Son); the Spirit is power",
-      desc: "The Godhead consists of two co-eternal persons, the Father and the Son, while the Holy Spirit is God's power or influence.",
-    },
-  ],
-} as const;
-
 export default function QuizController() {
-  // --- APP STATE ---
-  const [currentView, setCurrentView] = useState<"mode-select" | "instructions" | "quiz" | "results">("mode-select");
-  const [selectedMode, setSelectedMode] = useState<"quick" | "standard" | "deep" | null>(null);
-  const [isMounted, setIsMounted] = useState(false);
+  // --- QUIZ STATE ---
+  // Everything that decides what the quiz shows and remembers lives in the pure
+  // reducer (`_quiz-state.ts`). This component keeps only presentation state:
+  // modals, export spinners and transient request flags. The walkthrough demo's
+  // own state lives in `_InstructionsView`.
+  const [quiz, dispatch] = useReducer(quizReducer, null, initialQuizState);
+  const {
+    view: currentView,
+    mode: selectedMode,
+    questions,
+    currentQuestionIndex,
+    answers: userAnswers,
+    draft,
+    results: quizResults,
+    answeredCount: answeredQuestionCount,
+  } = quiz;
+  const {
+    selectedAnswers,
+    expandedInfo,
+    isSilenceSelected,
+    silenceType,
+    silenceSource,
+    multiSelectEnabled,
+    certainty,
+    tolerance,
+  } = draft;
+  // Raw matches from the calculation. `results` (below, in the derived block)
+  // is the enriched view every handler and panel reads.
+  const {
+    matches: matchResults,
+    familyMatches,
+    userCoords,
+    userTolerance,
+    userCertainty,
+    userLabels,
+  } = quizResults;
 
-  // --- DATA STATE ---
-  const [questions, setQuestions] = useState<Question[]>([]);
-  const [answeredQuestionCount, setAnsweredQuestionCount] = useState(0);
+  // --- TRANSIENT UI STATE ---
+  const [isMounted, setIsMounted] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-
-  // --- QUIZ STATE ---
-  const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
-  const [userAnswers, setUserAnswers] = useState<Record<string, UserResponse>>({}); 
-
-  // --- LOCAL STORAGE & HYDRATION STATE ---
-  const [isLoaded, setIsLoaded] = useState(false);
-
-  // --- RESULTS STATE ---
-  const [results, setResults] = useState<any[]>([]);
-  const [familyMatches, setFamilyMatches] = useState<any[]>([]);
-  const [userCoords, setUserCoords] = useState<Record<string, number>>({});
   const [showSpecific, setShowSpecific] = useState(true);
   // 0.5: global "active only" filter, shared by the results page AND the export image
   const [activeOnly, setActiveOnly] = useState(false);
@@ -176,10 +170,6 @@ export default function QuizController() {
    */
   const [xAxis, setXAxis] = useState(DEFAULT_X_AXIS);
   const [yAxis, setYAxis] = useState(DEFAULT_Y_AXIS);
-  const [userTolerance, setUserTolerance] = useState<number>(50);
-  // 14th axis: separate meta-axis computed server-side (priority-weighted avg of C).
-  const [userCertainty, setUserCertainty] = useState<number>(50);
-  const [userLabels, setUserLabels] = useState<Label[]>([]);
   const [isCalculating, setIsCalculating] = useState(false);
   /**
    * Why the calculation failed, when it did. The results view renders this
@@ -190,14 +180,11 @@ export default function QuizController() {
   const [compareDenomId, setCompareDenomId] = useState<string | null>(null);
   const [expandedAxis, setExpandedAxis] = useState<string | null>(null);
 
-  // --- COORDINATES LOOKUP (for comparison) ---
-  const [allCoordinates, setAllCoordinates] = useState<Map<string, {
-    name: string;
-    family: string;
-    dimCoords: Record<string, number>;
-    isActive?: boolean;
-    estMembers?: number | null;
-  }>>(new Map());
+  // --- COMPASS LANDSCAPE (loaded once for the results view) ---
+  // `coordinateRows` stays null until the one shared request settles; an
+  // empty list means it failed, which is what the chart reports as no data.
+  const [coordinateRows, setCoordinateRows] = useState<CoordinateRow[] | null>(null);
+  const [familyMeta, setFamilyMeta] = useState<FamilyMetaMap>({});
 
   // --- SCREENSHOT REFS ---
   const exportRef = useRef<HTMLDivElement>(null);
@@ -214,6 +201,12 @@ export default function QuizController() {
   const [showRestartModal, setShowRestartModal] = useState(false); 
   const [devCode, setDevCode] = useState("");
   const [showSaveToast, setShowSaveToast] = useState(false);
+  const triggerSaveToast = useCallback(() => {
+    setShowSaveToast(true);
+    setTimeout(() => setShowSaveToast(false), 1600);
+  }, []);
+  // Reads saved results/progress on mount and autosaves progress afterwards.
+  useQuizPersistence(quiz, dispatch, triggerSaveToast);
   /**
    * Set when the user leaves the results without saving, so a calculation that
    * is still in flight cannot write the result back after the fact.
@@ -236,49 +229,10 @@ export default function QuizController() {
    */
   const completionSourceRef = useRef<"quiz" | "dev">("quiz");
 
-  // Instructions view state. Every demo is live, so the reader practices on
-  // the same controls the quiz uses instead of reading about them.
-  const [tutorialStep, setTutorialStep] = useState(0);
-  const [tutorialChoice, setTutorialChoice] = useState<string | null>(null);
-  /**
-   * The multi-select demo's own pair of switches, mirroring the quiz's opt-in:
-   * off until the reader presses the button, capped at `MAX_MULTI_SELECT`, and
-   * collapsed back to one answer when they turn it off. Kept apart from
-   * `tutorialChoice` so step 1 and step 2 cannot edit each other's demo.
-   */
-  const [tutorialMultiSelect, setTutorialMultiSelect] = useState(false);
-  const [tutorialMultiChoices, setTutorialMultiChoices] = useState<string[]>([]);
-  const [tutorialInfoOpen, setTutorialInfoOpen] = useState<string | null>(null);
-  const [tutorialCertainty, setTutorialCertainty] = useState(2);
-  const [tutorialTolerance, setTutorialTolerance] = useState(2);
-  const [tutorialSilence, setTutorialSilence] = useState<
-    "none" | "apathetic" | "hostile" | null
-  >(null);
-  const [showSkipConfirm, setShowSkipConfirm] = useState(false);
-
-  // Current question temporary state
-  const [selectedAnswers, setSelectedAnswers] = useState<string[]>([]);
-  const [expandedInfo, setExpandedInfo] = useState<string | null>(null);
-  const [isSilenceSelected, setIsSilenceSelected] = useState(false);
-  const [silenceType, setSilenceType] = useState<"apathetic" | "hostile" | null>(null);
-  /**
-   * Multi-select is opt-in and dies with the question: off here, opened by a
-   * disclaimer dialog, and turned off again for the next question by
-   * `resetQuestionState`. Never persisted -- `restoreQuestionState` re-derives
-   * it from the saved answer set.
-   */
-  const [multiSelectEnabled, setMultiSelectEnabled] = useState(false);
+  // The per-question draft (selection, silence, certainty, tolerance and the
+  // opt-in multi-select) belongs to the reducer. Only the disclaimer dialog's
+  // visibility is presentation state.
   const [showMultiSelectModal, setShowMultiSelectModal] = useState(false);
-  /**
-   * Which control declared silence. "None of the above", the neutral fallback
-   * and the red fallback are three different answers on screen, so the UI has
-   * to remember which one was used to light the right row. (`rail` is the
-   * saved value for either fallback card; the name predates the second card
-   * and is kept for existing progress payloads.)
-   */
-  const [silenceSource, setSilenceSource] = useState<"answer-none" | "rail" | null>(null);
-  const [certainty, setCertainty] = useState(2); 
-  const [tolerance, setTolerance] = useState(2);
 
   // Enhanced UX state
   const [showCategoryTransition, setShowCategoryTransition] = useState(false);
@@ -288,144 +242,61 @@ export default function QuizController() {
   const totalQuestions = questions.length;
   const currentQuestion = questions[currentQuestionIndex];
 
-  // --- FETCH COORDINATES & MERGE INTO RESULTS ---
+  // --- COMPASS LANDSCAPE, DERIVED ---
+  // The lookup and the enriched result list are derived from the one raw
+  // response rather than stored beside it and written back from an effect.
+  const allCoordinates = useMemo(
+    () => buildCoordinateMap(coordinateRows ?? [], AXIS_LABELS),
+    [coordinateRows]
+  );
+
+  const results = useMemo(() => {
+    if (allCoordinates.size === 0) return matchResults;
+    return matchResults.map((match) => {
+      const coord = allCoordinates.get(match.id);
+      if (coord && coord.dimCoords && Object.keys(coord.dimCoords).length > 0) {
+        return { ...match, dimCoords: coord.dimCoords };
+      }
+      return match;
+    });
+  }, [matchResults, allCoordinates]);
+
+  const hasResults = results.length > 0;
+
+  // One landscape load per results visit, shared by the quiz enrichment and
+  // every chart instance. Cleanup aborts, so a slow reply cannot write state
+  // after the reader has left the results view.
   useEffect(() => {
-    if (currentView !== "results" || results.length === 0) return;
+    if (currentView !== "results" || !hasResults) return;
 
-    const fetchCoordinates = async () => {
-      try {
-        const apiUrl = process.env.NEXT_PUBLIC_API_URL!;
-        const res = await fetch(`${apiUrl}/api/coordinates`);
-        if (!res.ok) return;
-        const rows: any[] = await res.json();
+    const controller = new AbortController();
+    const loadLandscape = async () => {
+      const [rows, families] = await Promise.allSettled([
+        fetchCoordinateRows(undefined, { signal: controller.signal }),
+        fetchFamilyMeta({ signal: controller.signal }),
+      ]);
+      if (controller.signal.aborted) return;
 
-        const map = new Map<string, {
-          name: string;
-          family: string;
-          dimCoords: Record<string, number>;
-          isActive?: boolean;
-          estMembers?: number | null;
-        }>();
-
-        for (const row of rows) {
-          if (row.mode !== "quick") continue;
-          const denomId = row.denomination_id;
-          if (map.has(denomId)) continue;
-
-          const dimCoords: Record<string, number> = {};
-          for (const key of Object.keys(row)) {
-            if (key.endsWith("_avg")) {
-              const shortKey = normalizeAxisKey(key);
-              if (AXIS_LABELS[shortKey]) {
-                dimCoords[shortKey] = row[key];
-              }
-            }
-            if (key === "tolerance_score") {
-              dimCoords["tolerance"] = row[key];
-            }
-            if (key === "certainty_score") {
-              dimCoords["certainty"] = row[key];
-            }
-          }
-
-          map.set(denomId, {
-            name: row.name || denomId,
-            family: row.family || "",
-            dimCoords,
-            isActive: row.is_active === 1 || row.is_active === true,
-            estMembers: row.est_members_global ?? null,
-          });
-        }
-
-        setAllCoordinates(map);
-
-        const enriched = results.map((r: any) => {
-          const coord = map.get(r.id);
-          if (coord && coord.dimCoords && Object.keys(coord.dimCoords).length > 0) {
-            return { ...r, dimCoords: coord.dimCoords };
-          }
-          return r;
-        });
-        setResults(enriched);
-      } catch (err) {
-        console.error("Failed to fetch coordinates", err);
+      // Coordinates and captions fail independently: without captions the
+      // chart still draws; without coordinates it has nothing to draw.
+      if (rows.status === "fulfilled") {
+        setCoordinateRows(rows.value);
+      } else {
+        console.error("Failed to fetch coordinates", rows.reason);
+        setCoordinateRows([]);
+      }
+      if (families.status === "fulfilled") {
+        setFamilyMeta(buildFamilyMetaMap(families.value));
+      } else {
+        console.error("Failed to fetch family metadata", families.reason);
       }
     };
+    void loadLandscape();
 
-    fetchCoordinates();
-  }, [currentView, results.length]);
+    return () => controller.abort();
+  }, [currentView, hasResults]);
 
-  // --- LOCAL STORAGE LOGIC ---
-
-  // 1. INITIAL LOAD (Runs once on mount)
-  useEffect(() => {
-    const savedResults = localStorage.getItem('theocompass_final_results');
-    if (savedResults) {
-      try {
-        const data = JSON.parse(savedResults);
-        // A partial or older payload must fall through to the saved answers
-        // below instead of rendering a results view with no matches in it.
-        if (Array.isArray(data.matches) && data.matches.length > 0) {
-          setResults(data.matches);
-          setFamilyMatches(Array.isArray(data.familyMatches) ? data.familyMatches : []);
-          setUserCoords(data.userDimCoords ?? {});
-          setUserTolerance(data.userTolerance ?? 50);
-          setUserCertainty(data.userCertainty ?? 50);
-          setUserLabels(Array.isArray(data.userLabels) ? data.userLabels : []);
-          setSelectedMode(data.selectedMode || null);
-          setAnsweredQuestionCount(data.answeredCount || 0);
-          setCurrentView("results");
-          setIsLoaded(true);
-          return;
-        }
-      } catch (e) {
-        console.error("Failed to load saved results", e);
-      }
-    }
-
-    const savedData = localStorage.getItem('theocompass_quiz_progress');
-    if (savedData) {
-      try {
-        const data = JSON.parse(savedData);
-        if (data.questions && data.questions.length > 0) {
-          setQuestions(data.questions);
-          setUserAnswers(data.userAnswers);
-          setCurrentQuestionIndex(data.currentQuestionIndex || 0);
-          setSelectedMode(data.selectedMode || null);
-          setCurrentView("quiz");
-        }
-      } catch (e) {
-        console.error("Failed to load saved progress", e);
-      }
-    }
-    
-    setIsLoaded(true);
-  }, []);
-
-  // 2. SAVE QUIZ PROGRESS (Runs when quiz data changes)
-  useEffect(() => {
-    if (isLoaded && currentView === "quiz" && questions.length > 0 && Object.keys(userAnswers).length > 0) {
-      const dataToSave = {
-        questions,
-        userAnswers,
-        currentQuestionIndex,
-        selectedMode
-      };
-      localStorage.setItem('theocompass_quiz_progress', JSON.stringify(dataToSave));
-      triggerSaveToast();
-    }
-  }, [isLoaded, currentView, questions, userAnswers, currentQuestionIndex, selectedMode]);
-
-  // 3. SYNC UI STATE (Restores visual state for current question after refresh)
-  useEffect(() => {
-    if (currentView === "quiz" && currentQuestion && userAnswers[currentQuestion.id]) {
-      restoreQuestionState(userAnswers[currentQuestion.id]);
-    } else if (currentView === "quiz") {
-      resetQuestionState();
-    }
-  }, [currentQuestionIndex, currentView, userAnswers]);
-
-  // 4. Prevent Next.js hydration mismatch
+  // Prevent Next.js hydration mismatch
   useEffect(() => {
     setIsMounted(true);
   }, []);
@@ -500,7 +371,7 @@ export default function QuizController() {
       // Only once a result actually exists: on a failed calculation "Save
       // results" would otherwise delete the answers it failed to summarise,
       // making the next visit empty.
-      localStorage.removeItem('theocompass_quiz_progress');
+      removeStored(QUIZ_PROGRESS_KEY);
     }
     router.push(takeLeaveTarget());
   };
@@ -508,8 +379,8 @@ export default function QuizController() {
   /** Results exit, option two: forget the result so the next visit starts fresh. */
   const handleDiscardResultsAndLeave = () => {
     skipResultsSaveRef.current = true;
-    localStorage.removeItem('theocompass_final_results');
-    localStorage.removeItem('theocompass_quiz_progress');
+    removeStored(FINAL_RESULTS_KEY);
+    removeStored(QUIZ_PROGRESS_KEY);
     router.push(withoutFromResults(takeLeaveTarget()));
   };
 
@@ -585,19 +456,10 @@ export default function QuizController() {
     completionSourceRef.current = "quiz";
     // A restart is a fresh start: the previous failure must not greet the new run.
     setCalcError(null);
-    localStorage.removeItem('theocompass_quiz_progress');
-    localStorage.removeItem('theocompass_final_results');
-    setCurrentView("mode-select");
-    resetQuestionState();
-    setUserAnswers({});
-    setCurrentQuestionIndex(0);
-    setQuestions([]);
-    setResults([]);
-    setFamilyMatches([]);
-    setUserCoords({});
-    setUserTolerance(50);
-    setUserCertainty(50);
-    setUserLabels([]);
+    removeStored(QUIZ_PROGRESS_KEY);
+    removeStored(FINAL_RESULTS_KEY);
+    dispatch({ type: "restart" });
+    setShowMultiSelectModal(false);
     setShowSpecific(true);
     setActiveOnly(false);
     setShowRestartModal(false);
@@ -606,17 +468,15 @@ export default function QuizController() {
   const startInstructions = async (mode: "quick" | "standard" | "deep") => {
     skipResultsSaveRef.current = false;
     completionSourceRef.current = "quiz";
-    setSelectedMode(mode);
-    setCurrentView("instructions");
-    setShowSkipConfirm(false);
-    // The step itself is left where it was: a reader who already reviewed the
-    // tutorial should not be made to click through again (e.g. after a load
-    // error).
+    dispatch({ type: "startInstructions", mode });
+    // The walkthrough keeps its own step while this view stays mounted, so a
+    // failed load can be retried without making the reader click through the
+    // tutorial again.
     setIsLoading(true);
     setError(null);
     
     try {
-      setQuestions(await fetchQuestions(mode));
+      dispatch({ type: "questionsLoaded", questions: await fetchQuestions(mode) });
     } catch (err) {
       console.error(err);
       // A depleted free tier is not something the reader can fix by checking
@@ -640,8 +500,8 @@ export default function QuizController() {
    */
   const startQuiz = () => {
     if (isLoading || error || questions.length === 0) return;
-    setShowSkipConfirm(false);
-    setCurrentView("quiz");
+    setShowMultiSelectModal(false);
+    dispatch({ type: "startQuiz" });
   };
 
   /**
@@ -653,32 +513,7 @@ export default function QuizController() {
    * (1..3 -- the cap is enforced here as well as dimmed in the view).
    */
   const handleToggleAnswer = (answerId: string) => {
-    setIsSilenceSelected(false);
-    setSilenceType(null);
-    setSilenceSource(null);
-
-    if (!multiSelectEnabled) {
-      setSelectedAnswers([answerId]);
-      setCertainty(2);
-      setTolerance(2);
-      return;
-    }
-
-    const alreadySelected = selectedAnswers.includes(answerId);
-    if (!alreadySelected && selectedAnswers.length >= MAX_MULTI_SELECT) return;
-
-    const next = alreadySelected
-      ? selectedAnswers.filter(id => id !== answerId)
-      : [...selectedAnswers, answerId];
-
-    setSelectedAnswers(next);
-
-    // Reset the conviction defaults only when the answer set goes empty <-> first
-    // pick. Toggling a second option used to wipe sliders the reader had moved.
-    if (next.length === 0) {
-      setCertainty(2);
-      setTolerance(2);
-    }
+    dispatch({ type: "toggleAnswer", answerId });
   };
 
   /**
@@ -691,8 +526,7 @@ export default function QuizController() {
    * on behind a dimmed list that still says "0 / 3 selected".
    */
   const handleEnableMultiSelect = () => {
-    if (isSilenceSelected) handleClearSilence();
-    setMultiSelectEnabled(true);
+    dispatch({ type: "enableMultiSelect" });
     setShowMultiSelectModal(false);
   };
 
@@ -702,13 +536,7 @@ export default function QuizController() {
    * lets the reader see or edit.
    */
   const handleDisableMultiSelect = () => {
-    setMultiSelectEnabled(false);
-    setSelectedAnswers(prev => prev.slice(0, 1));
-  };
-
-  const triggerSaveToast = () => {
-    setShowSaveToast(true);
-    setTimeout(() => setShowSaveToast(false), 1600);
+    dispatch({ type: "disableMultiSelect" });
   };
 
   /**
@@ -724,38 +552,9 @@ export default function QuizController() {
     type: "apathetic" | "hostile",
     source: "answer-none" | "rail" = "rail"
   ) => {
-    // Silence and multi-select describe different things; keeping the wider
-    // mode alive with zero answers would leave a "0 / 3 selected" control
-    // floating under a question the reader has just set aside.
-    setMultiSelectEnabled(false);
-
-    if (isSilenceSelected && silenceType === type && silenceSource === source) {
-      setIsSilenceSelected(false);
-      setSilenceType(null);
-      setSilenceSource(null);
-      setSelectedAnswers([]);
-      setCertainty(2);
-      setTolerance(2);
-      return;
-    }
-    // Silence and affirmations are mutually exclusive: the engine ignores any
-    // selections on a silenced question, so the UI must not imply otherwise.
-    setSelectedAnswers([]);
-    // The list stays in place; only an open Context panel closes with the
-    // selection, so the panel does not sit open under a row that is now set
-    // back.
-    setExpandedInfo(null);
-    setIsSilenceSelected(true);
-    setSilenceType(type);
-    setSilenceSource(source);
-    
-    if (type === "apathetic") {
-      setCertainty(0); 
-      setTolerance(2); 
-    } else if (type === "hostile") {
-      setCertainty(3); 
-      setTolerance(1); 
-    }
+    // The reducer owns the silence/multi-select exclusion, the same-click
+    // toggle and the slider presets.
+    dispatch({ type: "silenceClick", silenceType: type, source });
   };
 
   /**
@@ -766,46 +565,13 @@ export default function QuizController() {
    */
   const handleNoneOfTheAbove = () => handleSilenceClick("apathetic", "answer-none");
 
-  /**
-   * Clears the fallback without choosing anything, returning the section to
-   * the neutral, unanswered state rather than silently keeping the fallback.
-   */
-  const handleClearSilence = () => {
-    setSelectedAnswers([]);
-    setExpandedInfo(null);
-    setIsSilenceSelected(false);
-    setSilenceType(null);
-    setSilenceSource(null);
-    setCertainty(2);
-    setTolerance(2);
-  };
-
   const toggleInfo = (answerId: string) => {
-    setExpandedInfo((previous) => (previous === answerId ? null : answerId));
+    dispatch({ type: "toggleInfo", answerId });
   };
 
   const handleNext = async () => {
     const currentQ = questions[currentQuestionIndex];
-    const newAnswers = { ...userAnswers };
-    
-    newAnswers[currentQ.id] = {
-      questionId: currentQ.id,
-      // Primary id stays the first selection so older readers of the payload
-      // (and the pre-multi-select engine) keep working.
-      answerId: isSilenceSelected
-        ? `silence_${silenceType}`
-        : (selectedAnswers[0] || "skipped"),
-      answerIds: isSilenceSelected ? [] : selectedAnswers.slice(0, MAX_MULTI_SELECT),
-      certainty,
-      tolerance,
-      isSilence: isSilenceSelected,
-      silenceType: silenceType || undefined,
-      // UI provenance only -- which control declared the silence, so a restored
-      // question can light the row the reader actually pressed.
-      silenceSource: isSilenceSelected ? (silenceSource ?? undefined) : undefined
-    };
-    
-    setUserAnswers(newAnswers);
+    const newAnswers = recordAnswer(userAnswers, currentQ.id, draft);
 
     if (currentQuestionIndex < questions.length - 1) {
       const nextIndex = currentQuestionIndex + 1;
@@ -818,11 +584,14 @@ export default function QuizController() {
         setShowCategoryTransition(true);
       }
       
-      setCurrentQuestionIndex(nextIndex);
+      setShowMultiSelectModal(false);
+      dispatch({ type: "next" });
     } else {
       // The calculation owns the results view from here on: it fills the view on
       // success and explains the failure when there is nothing to fill, so
       // `handleNext` only has to record the final answer before handing over.
+      setShowMultiSelectModal(false);
+      dispatch({ type: "next" });
       void runCalculation(newAnswers);
     }
   };
@@ -839,17 +608,16 @@ export default function QuizController() {
   const runCalculation = async (answers: Record<string, UserResponse>) => {
     setIsCalculating(true);
     setCalcError(null);
-    setCurrentView("results");
+    dispatch({ type: "calculationStarted" });
 
     try {
       const data = await calculateResults(answers);
 
-      setResults(data.matches);
-      setFamilyMatches(data.familyMatches || []);
-      setUserCoords(data.userDimCoords || {});
-      setUserTolerance(data.userTolerance ?? 50);
-      setUserCertainty(data.userCertainty ?? 50);
-      setUserLabels(data.userLabels || []);
+      dispatch({
+        type: "calculationSucceeded",
+        data,
+        answeredCount: Object.keys(answers).length,
+      });
 
       // Dev-generated results are for inspection only: they must not enter
       // product analytics or the public stats below.
@@ -866,7 +634,6 @@ export default function QuizController() {
       }
 
       const answerCount = Object.keys(answers).length;
-      setAnsweredQuestionCount(answerCount);
 
       if (!skipResultsSaveRef.current) {
         persistFinalResults({
@@ -881,7 +648,7 @@ export default function QuizController() {
         });
       }
 
-      localStorage.removeItem('theocompass_quiz_progress');
+      removeStored(QUIZ_PROGRESS_KEY);
 
       // Anonymous completion stat for the landing page. Only normal runs
       // count: the moderator/dev shortcuts mark completionSourceRef as
@@ -939,17 +706,18 @@ export default function QuizController() {
 
     try {
       const pool = await fetchQuestions(selectedMode ?? "quick");
-      setQuestions(pool);
+      dispatch({ type: "questionsLoaded", questions: pool });
       return pool;
     } catch (err) {
       console.error(err);
-      setCurrentView("results");
+      dispatch({ type: "calculationStarted" });
       setCalcError({ heading: "Results are not ready", message: describeQuestionsError(err) });
       return null;
     }
   };
 
   const handleDevAutoFill = async () => {
+    if (!DEV_TOOLS_ENABLED) return;
     // A shortcut for inspecting the results screen, not a real completion:
     // mark it so handleNext cannot report this result if it is still in flight.
     completionSourceRef.current = "dev";
@@ -977,32 +745,14 @@ export default function QuizController() {
       };
     });
 
-    setUserAnswers(dummyAnswers);
+    dispatch({ type: "replaceAnswers", answers: dummyAnswers });
     // Only now, with answers in hand: the view is the result's to fill, and it
     // has an error card of its own for a calculation that cannot fill it.
-    setCurrentView('results');
-
-    const apiUrl = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8787";
+    dispatch({ type: "calculationStarted" });
 
     try {
-      const res = await fetch(`${apiUrl}/api/calculate`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(dummyAnswers)
-      });
-      const data = await res.json();
-      
-      if (data.status === 'success') {
-        setResults(data.matches);
-        setFamilyMatches(data.familyMatches || []);
-        setUserCoords(data.userDimCoords);
-        setUserTolerance(data.userTolerance ?? 50);
-        setUserCertainty(data.userCertainty ?? 50);
-        setUserLabels(data.userLabels);
-      } else {
-        console.error("Calculation failed:", data.error);
-        setCalcError(describeCalculationError(data.error));
-      }
+      const data = await calculateResults(dummyAnswers);
+      dispatch({ type: "calculationSucceeded", data });
     } catch (error) {
       console.error("Failed to calculate:", error);
       setCalcError(describeCalculationError(error));
@@ -1012,14 +762,13 @@ export default function QuizController() {
   };
 
   const handleDevDenomFill = async (denomId: string) => {
+    if (!DEV_TOOLS_ENABLED) return;
     // Same rule as handleDevAutoFill: generated results stay out of the stats.
     completionSourceRef.current = "dev";
     setCalcError(null);
     setIsCalculating(true);
-    setCurrentView('results');
+    dispatch({ type: "calculationStarted" });
     setShowDevModal(false);
-
-    const apiUrl = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8787";
 
     try {
       // The profile is keyed by question id, so the set has to exist before the
@@ -1027,47 +776,26 @@ export default function QuizController() {
       const pool = await loadDevQuestionPool();
       if (!pool) return;
 
-      const profileRes = await fetch(`${apiUrl}/api/dev/profile?id=${denomId}`);
-      const profileData = await profileRes.json();
-
       // A missing or unknown denomination used to surface as an alert followed by
       // an empty results screen. It belongs on the page instead, in the same error
       // card a failed calculation gets. The answers are cleared first so that
       // "Try again" cannot quietly calculate whatever the last profile left.
-      if (!profileRes.ok || profileData.error) {
-        const reason = profileData.error || profileRes.statusText;
-        console.error("Dev profile failed:", reason);
-        setUserAnswers({});
-        throw new Error(reason || "The denomination profile could not be loaded");
-      }
+      const profileData = await fetchDevProfile(denomId).catch((profileError: unknown) => {
+        console.error("Dev profile failed:", profileError);
+        dispatch({ type: "replaceAnswers", answers: {} });
+        throw profileError;
+      });
 
       const finalAnswers: Record<string, UserResponse> = {};
       pool.forEach(q => {
-        if (profileData[q.id]) {
-          finalAnswers[q.id] = profileData[q.id];
-        }
+        const response = profileData[q.id];
+        if (response) finalAnswers[q.id] = response;
       });
 
-      setUserAnswers(finalAnswers);
+      dispatch({ type: "replaceAnswers", answers: finalAnswers });
 
-      const calcRes = await fetch(`${apiUrl}/api/calculate`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(finalAnswers)
-      });
-      const data = await calcRes.json();
-      
-      if (data.status === 'success') {
-        setResults(data.matches);
-        setFamilyMatches(data.familyMatches || []);
-        setUserCoords(data.userDimCoords);
-        setUserTolerance(data.userTolerance ?? 50);
-        setUserCertainty(data.userCertainty ?? 50);
-        setUserLabels(data.userLabels);
-      } else {
-        console.error("Calculation failed:", data.error);
-        setCalcError(describeCalculationError(data.error));
-      }
+      const data = await calculateResults(finalAnswers);
+      dispatch({ type: "calculationSucceeded", data });
     } catch (error) {
       console.error("Failed to execute dev test:", error);
       setCalcError(describeCalculationError(error));
@@ -1078,55 +806,9 @@ export default function QuizController() {
 
   const handleBack = () => {
     if (currentQuestionIndex > 0) {
-      setCurrentQuestionIndex(currentQuestionIndex - 1);
+      setShowMultiSelectModal(false);
+      dispatch({ type: "back" });
     }
-  };
-
-  const resetQuestionState = () => {
-    setSelectedAnswers([]);
-    setExpandedInfo(null);
-    setIsSilenceSelected(false);
-    setSilenceType(null);
-    setSilenceSource(null);
-    setCertainty(2);
-    setTolerance(2);
-    // Multi-select is per question: the next question opens as a single-choice
-    // list, and the reader has to ask for the wider mode again.
-    setMultiSelectEnabled(false);
-    setShowMultiSelectModal(false);
-  };
-
-  const restoreQuestionState = (savedAns: UserResponse) => {
-    // Progress saved before multi-select only stored `answerId`, and silence
-    // stored a "silence_apathetic" sentinel there, so both need guarding.
-    const restoredAnswers = (
-      savedAns.isSilence
-        ? []
-        : savedAns.answerIds && savedAns.answerIds.length > 0
-          ? savedAns.answerIds
-          : savedAns.answerId && savedAns.answerId !== "skipped"
-            ? [savedAns.answerId]
-            : []
-      // A payload written before the cap existed could carry more than three;
-      // slice here so the counter can never read "5 / 3".
-    ).slice(0, MAX_MULTI_SELECT);
-
-    setSelectedAnswers(restoredAnswers);
-    setCertainty(savedAns.certainty);
-    setTolerance(savedAns.tolerance);
-    setIsSilenceSelected(savedAns.isSilence);
-    // A save from before `silenceType` existed still needs a concrete type:
-    // otherwise Next would write the sentinel `silence_null` into the payload.
-    setSilenceType(
-      savedAns.silenceType ?? (savedAns.isSilence ? "apathetic" : null),
-    );
-    // Legacy saves predate the field and could only have used the rail.
-    setSilenceSource(savedAns.isSilence ? (savedAns.silenceSource ?? "rail") : null);
-    // A saved question with several answers can only be edited (or even read
-    // honestly) in multi-select, so the mode follows the data here. Every other
-    // question restores as single-choice.
-    setMultiSelectEnabled(restoredAnswers.length > 1);
-    setExpandedInfo(null);
   };
 
   const handleDownloadFingerprint = async () => {
@@ -1228,25 +910,6 @@ export default function QuizController() {
     ? shuffledAnswers 
     : (currentQuestion?.answers || []);
 
-  /**
-   * The lists the feedback card picks positions from.
-   *
-   * Filtered exactly as the dashboard's own list is, because the card promises
-   * the numbers in them are the numbers on the page: with "active only" on, a
-   * hidden tradition must not keep a rank. Both numbers come off these two lists
-   * -- the church's index in `feedbackResults`, and its `family` looked up in
-   * `feedbackFamilies` -- so the derived family place moves with the dashboard
-   * rather than with a list the reader cannot see.
-   */
-  const feedbackFamilies = useMemo(
-    () => (activeOnly ? filterFamiliesByActive(familyMatches, allCoordinates) : familyMatches),
-    [activeOnly, familyMatches, allCoordinates]
-  );
-  const feedbackResults = useMemo(
-    () => (activeOnly ? filterDenomsByActive(results, allCoordinates) : results),
-    [activeOnly, results, allCoordinates]
-  );
-
   // KEYBOARD SHORTCUTS (quiz view only)
   useEffect(() => {
     if (currentView !== "quiz") return;
@@ -1308,13 +971,14 @@ export default function QuizController() {
   const modals = (
     <Modals
       showBackModal={showBackModal}
-      showDevModal={showDevModal}
+      showDevModal={DEV_TOOLS_ENABLED && showDevModal}
       showRestartModal={showRestartModal}
       showMultiSelectModal={showMultiSelectModal}
       onCloseMultiSelectModal={() => setShowMultiSelectModal(false)}
       onConfirmMultiSelect={handleEnableMultiSelect}
       devCode={devCode}
       onUnlockDevTools={() => {
+        if (!DEV_TOOLS_ENABLED) return;
         setShowRestartModal(false);
         setShowDevModal(true);
       }}
@@ -1335,514 +999,47 @@ export default function QuizController() {
     />
   );
 
-  // ==========================================
-  // VIEW 1: MODE SELECT
-  // ==========================================
-  if (currentView === "mode-select") {
-    const savedData = typeof window !== 'undefined' ? localStorage.getItem('theocompass_quiz_progress') : null;
-    let savedMode: string | null = null;
-    if (savedData && isMounted) {
-      try {
-        const parsed = JSON.parse(savedData);
-        savedMode = parsed.selectedMode || null;
-      } catch {}
-    }
+  // Single shell for every view. The PageHeader stays outside the switch so its
+  // props are computed once; the modal host renders once, after the view.
+  const savedMode = questions.length > 0 && isQuizMode(selectedMode) ? selectedMode : null;
+  const questionCount = answeredQuestionCount || questions.length;
+  const showRestart = currentView === "results" || currentView === "quiz";
 
-    return (
-      <div className="min-h-screen bg-paper flex flex-col font-sans text-ink">
-        <PageHeader
-          showRestart={false}
-          onLogoClick={() => requestLeaveResults('/')}
-          onTitleClick={() => requestLeaveResults('/')}
-          onBackClick={() => requestLeaveResults('/')}
-          onRestartClick={() => setShowRestartModal(true)}
-        />
-
-        {modals}
-        <main id="main-content" className="flex-grow flex flex-col items-center justify-center p-6 max-w-4xl mx-auto animate-fade-in-up">
-          <span className="meta">TheoCompass · {APP_STAGE}</span>
-          <Heading level={1} size="heading" className="mt-2 mb-3 text-center text-ink">
-            How deep do you want to go?
-          </Heading>
-          <p className="mb-8 max-w-xl text-center text-body leading-relaxed text-ink-soft">
-            30 to 120 questions on the doctrines that separate traditions. Progress
-            is saved automatically.
-          </p>
-
-          <ModeSelectCards savedMode={savedMode} onSelectQuick={() => startInstructions("quick")} />
-        </main>
-      </div>
-    );
+  if (currentView === "quiz" && !currentQuestion) {
+    return <div className="p-10 text-center">Error: No question data found.</div>;
   }
 
-  // ==========================================
-  // VIEW 2: INSTRUCTIONS
-  // ==========================================
-  if (currentView === "instructions") {
-    const toggleTutorialSilence = (next: "none" | "apathetic" | "hostile") => {
-      setTutorialSilence((current) => (current === next ? null : next));
-    };
-    /**
-     * The same three rules as `handleToggleAnswer`: a pick replaces the old one
-     * with the mode off, accumulates up to the cap with it on, and clicking a
-     * chosen card un-chooses it.
-     */
-    const toggleTutorialMultiChoice = (answerId: string) => {
-      setTutorialMultiChoices((current) => {
-        if (!tutorialMultiSelect) return [answerId];
-        if (current.includes(answerId)) {
-          return current.filter((id) => id !== answerId);
-        }
-        if (current.length >= MAX_MULTI_SELECT) return current;
-        return [...current, answerId];
-      });
-    };
-    const disableTutorialMultiSelect = () => {
-      setTutorialMultiSelect(false);
-      setTutorialMultiChoices((current) => current.slice(0, 1));
-    };
-    const goToTutorialStep = (next: number) => {
-      setShowSkipConfirm(false);
-      setTutorialStep(next);
-    };
+  return (
+    <div
+      className={`min-h-screen bg-paper flex flex-col font-sans text-ink${
+        currentView === "results" ? " relative overflow-x-hidden" : ""
+      }`}
+      onClickCapture={currentView === "results" ? guardResultsLink : undefined}
+    >
+      <PageHeader
+        showRestart={showRestart}
+        onLogoClick={() => requestLeaveResults('/')}
+        onTitleClick={() => requestLeaveResults('/')}
+        onBackClick={() => requestLeaveResults('/')}
+        onRestartClick={() => setShowRestartModal(true)}
+      />
 
-    const steps = [
-      {
-        title: "Choose an answer",
-        content: (
-          <div>
-            <p className="text-body leading-relaxed text-ink-soft">
-              Pick the answer closest to what you hold.{" "}
-              <strong className="font-semibold text-ink">Context</strong> opens a
-              definition without selecting it.
-            </p>
-            <div className="well mt-4 p-4">
-              <p className="meta">Sample from the quiz</p>
-              <p className="mt-2 text-body font-semibold text-ink">
-                {TUTORIAL_SAMPLE.question}
-              </p>
-              <div
-                role="radiogroup"
-                aria-label="Sample answers"
-                className="mt-4 flex flex-col gap-2"
-              >
-                {TUTORIAL_SAMPLE.options.map((option) => (
-                  <ChoiceCard
-                    key={option.id}
-                    title={option.text}
-                    selected={tutorialChoice === option.id}
-                    onSelect={() =>
-                      setTutorialChoice((current) =>
-                        current === option.id ? null : option.id,
-                      )
-                    }
-                    info={option.desc}
-                    infoOpen={tutorialInfoOpen === option.id}
-                    onToggleInfo={() =>
-                      setTutorialInfoOpen((current) =>
-                        current === option.id ? null : option.id,
-                      )
-                    }
-                  />
-                ))}
-              </div>
-              <p
-                role="status"
-                aria-live="polite"
-                className="mt-3 text-body leading-snug text-ink-muted"
-              >
-                {tutorialChoice
-                  ? "Selected. Context can open and close without changing that."
-                  : "Try a card and its Context link."}
-              </p>
-            </div>
-          </div>
-        ),
-      },
-      {
-        title: "Hold more than one",
-        content: (
-          <div>
-            <p className="text-body leading-relaxed text-ink-soft">
-              One answer scores sharpest. If more than one fits, press{" "}
-              <strong className="font-semibold text-ink">Hold more than one?</strong>{" "}
-              and pick up to {MAX_MULTI_SELECT}. It lasts for this question only.
-            </p>
-            <div className="well mt-4 p-4">
-              <p className="meta">Sample from the quiz</p>
-              <p className="mt-2 text-body font-semibold text-ink">
-                {TUTORIAL_SAMPLE.question}
-              </p>
-              {/* Where the real screen puts it: above the list, so the demo
-                  teaches the position as well as the control. */}
-              <div className="mt-3 flex min-h-10 flex-wrap items-center justify-between gap-2">
-                {tutorialMultiSelect ? (
-                  <>
-                    <p className="meta num" aria-live="polite">
-                      {tutorialMultiChoices.length} / {MAX_MULTI_SELECT} selected
-                    </p>
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      onClick={disableTutorialMultiSelect}
-                    >
-                      Back to one
-                    </Button>
-                  </>
-                ) : (
-                  <Button
-                    variant="secondary"
-                    size="sm"
-                    className="ml-auto"
-                    onClick={() => setTutorialMultiSelect(true)}
-                  >
-                    Hold more than one?
-                  </Button>
-                )}
-              </div>
-              <div
-                role={tutorialMultiSelect ? "group" : "radiogroup"}
-                aria-label="Sample answers"
-                className="mt-2 flex flex-col gap-2"
-              >
-                {TUTORIAL_SAMPLE.options.map((option) => {
-                  const isChosen = tutorialMultiChoices.includes(option.id);
-                  return (
-                    <ChoiceCard
-                      key={option.id}
-                      title={option.text}
-                      mode={tutorialMultiSelect ? "multi" : "single"}
-                      selected={isChosen}
-                      disabled={
-                        tutorialMultiSelect &&
-                        !isChosen &&
-                        tutorialMultiChoices.length >= MAX_MULTI_SELECT
-                      }
-                      onSelect={() => toggleTutorialMultiChoice(option.id)}
-                    />
-                  );
-                })}
-              </div>
-            </div>
-          </div>
-        ),
-      },
-      {
-        title: "Say how you hold it",
-        content: (
-          <div>
-            <p className="text-body leading-relaxed text-ink-soft">
-              After you choose an answer, two sliders appear. Both have sensible
-              defaults, so you can continue without moving them. These are live
-              — drag them.
-            </p>
-            <div className="well mt-4 p-4">
-              <AxisSlider
-                legend="How sure are you?"
-                labels={CERTAINTY_LABELS}
-                shortLabels={CERTAINTY_SHORT}
-                value={tutorialCertainty}
-                onChange={setTutorialCertainty}
-              />
-              <div className="rule my-6" />
-              <AxisSlider
-                legend="How many views are acceptable?"
-                labels={TOLERANCE_LABELS}
-                shortLabels={TOLERANCE_SHORT}
-                value={tutorialTolerance}
-                onChange={setTutorialTolerance}
-                hint={TOLERANCE_DESCRIPTIONS[tutorialTolerance]}
-              />
-            </div>
-          </div>
-        ),
-      },
-      {
-        title: "If nothing fits",
-        content: (
-          <div>
-            <p className="text-body leading-relaxed text-ink-soft">
-              Three ways to say the question doesn&rsquo;t fit.{" "}
-              <strong className="font-semibold text-ink">None of the above</strong>{" "}
-              is the last row of the answer list; the two cards below it handle
-              the question itself rather than the options.
-            </p>
-            <div className="mt-4 flex flex-col gap-3">
-              <div>
-                <p className="meta mb-2">In the answer list</p>
-                <div role="radiogroup" aria-label="None of the above">
-                  <ChoiceCard
-                    title="None of the above"
-                    selected={tutorialSilence === "none"}
-                    quiet={tutorialSilence !== null}
-                    onSelect={() => toggleTutorialSilence("none")}
-                    className="hover:-translate-y-px motion-reduce:hover:translate-y-0"
-                  />
-                </div>
-              </div>
-              <div>
-                <p className="meta mb-2">Below the list</p>
-                <div
-                  role="radiogroup"
-                  aria-label="Question relevance"
-                  className="flex flex-col gap-2"
-                >
-                  <SilenceCard
-                    title={SILENCE_COPY.apathetic.title}
-                    description={SILENCE_COPY.apathetic.description}
-                    selected={tutorialSilence === "apathetic"}
-                    tone="apathetic"
-                    quiet={tutorialSilence !== null}
-                    onSelect={() => toggleTutorialSilence("apathetic")}
-                  />
-                  <SilenceCard
-                    title={SILENCE_COPY.hostile.title}
-                    description={SILENCE_COPY.hostile.description}
-                    selected={tutorialSilence === "hostile"}
-                    tone="hostile"
-                    quiet={tutorialSilence !== null}
-                    onSelect={() => toggleTutorialSilence("hostile")}
-                  />
-                </div>
-              </div>
-            </div>
-          </div>
-        ),
-      },
-    ];
+      {currentView === "mode-select" && (
+        <ModeSelectView savedMode={savedMode} onSelectQuick={() => startInstructions("quick")} />
+      )}
 
-    const totalSteps = steps.length;
-    const isLastStep = tutorialStep === totalSteps - 1;
-    const canStart = !isLoading && !error && questions.length > 0;
-    
-    return (
-      <div className="min-h-screen bg-paper flex flex-col font-sans text-ink">
-        <PageHeader
-          showRestart={false}
-          onLogoClick={() => requestLeaveResults('/')}
-          onTitleClick={() => requestLeaveResults('/')}
-          onBackClick={() => requestLeaveResults('/')}
-          onRestartClick={() => setShowRestartModal(true)}
+      {currentView === "instructions" && (
+        <InstructionsView
+          isLoading={isLoading}
+          error={error}
+          canStart={!isLoading && !error && questions.length > 0}
+          onStartQuiz={startQuiz}
+          onRetry={() => startInstructions(selectedMode!)}
         />
-        {modals}
-        <main
-          id="main-content"
-          className="mx-auto flex w-full max-w-[56rem] flex-grow flex-col px-4 py-6 md:px-8 md:py-10 animate-fade-in"
-        >
-          <div className="card shadow-plate px-4 py-6 sm:px-8 sm:py-8">
-            <Heading level={1} size="heading" className="text-ink">
-              How to take the quiz
-            </Heading>
-            <p className="mt-3 max-w-[60ch] text-body leading-relaxed text-ink-soft">
-              TheoCompass measures not just <em className="not-italic font-semibold">what</em> you believe, but{" "}
-              <em className="not-italic font-semibold">how</em> you hold it.
-            </p>
-            
-            {/* Progress, not navigation: the walkthrough is short enough to
-                step through, and jumping past the demo would defeat it. */}
-            <div
-              className="mt-5 flex items-center gap-1.5"
-              aria-hidden="true"
-            >
-              {Array.from({ length: totalSteps }).map((_, i) => (
-                <span
-                  key={i}
-                  className={`h-[3px] transition-all ${
-                    i === tutorialStep ? "w-6 bg-accent" : "w-3 bg-rule-strong"
-                  }`}
-                />
-              ))}
-            </div>
-            
-            <div
-              key={tutorialStep}
-              className="well mt-4 min-h-40 animate-fade-in-up p-4"
-            >
-              <div className="mb-3 flex items-center gap-2">
-                <span className="num flex h-6 min-w-6 items-center justify-center rounded-card bg-accent px-1 text-meta font-semibold text-white">
-                  {tutorialStep + 1}
-                </span>
-                <Heading level={2} size="sub">
-                  {steps[tutorialStep].title}
-                </Heading>
-              </div>
-              {steps[tutorialStep].content}
-            </div>
+      )}
 
-            <div className="mt-4 grid grid-cols-[1fr_auto_1fr] items-center gap-2">
-              {tutorialStep > 0 ? (
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  icon={ChevronLeft}
-                  className="justify-self-start"
-                  onClick={() => goToTutorialStep(tutorialStep - 1)}
-                >
-                  Back
-                </Button>
-              ) : (
-                <span aria-hidden="true" />
-              )}
-              <span className="meta num justify-self-center">
-                Step {tutorialStep + 1} of {totalSteps}
-              </span>
-              {!isLastStep ? (
-                <Button
-                  variant="primary"
-                  size="sm"
-                  icon={ArrowRight}
-                  iconPosition="end"
-                  className="justify-self-end"
-                  onClick={() => goToTutorialStep(tutorialStep + 1)}
-                >
-                  Next
-                </Button>
-              ) : (
-                <Button
-                  variant="primary"
-                  size="sm"
-                  icon={ArrowRight}
-                  iconPosition="end"
-                  className="justify-self-end"
-                  onClick={startQuiz}
-                  disabled={!canStart}
-                  loading={isLoading}
-                >
-                  Start quiz
-                </Button>
-              )}
-            </div>
-
-            {/* The only early exit. It confirms in place rather than opening a
-                dialog on top of a screen that is already a walkthrough. */}
-            {!isLastStep && (
-              <div className="mt-3">
-                {showSkipConfirm ? (
-                  <div className="well p-3">
-                    <p className="text-body font-semibold text-ink">
-                      Skip the walkthrough and start with the questions?
-                    </p>
-                    <div className="mt-2 flex flex-wrap gap-2">
-                      <Button
-                        variant="ghost"
-                        size="sm"
-                        onClick={() => setShowSkipConfirm(false)}
-                      >
-                        Keep reading
-                      </Button>
-                      <Button
-                        variant="primary"
-                        size="sm"
-                        onClick={startQuiz}
-                        disabled={!canStart}
-                      >
-                        Start quiz
-                      </Button>
-                    </div>
-                  </div>
-                ) : (
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    onClick={() => setShowSkipConfirm(true)}
-                  >
-                    Skip tutorial
-                  </Button>
-                )}
-              </div>
-            )}
-
-            {error && (
-              <div className="mt-4 flex flex-wrap items-start justify-between gap-x-4 gap-y-2 rounded-card border border-punch-300 bg-punch-soft p-4 text-body text-punch-ink">
-                <span className="min-w-0 flex-1">{error}</span>
-                <Button
-                  variant="ghost"
-                  tone="danger"
-                  size="sm"
-                  onClick={() => startInstructions(selectedMode!)}
-                >
-                  Try Again
-                </Button>
-              </div>
-            )}
-          </div>
-        </main>
-      </div>
-    );
-  }
-
-  // ==========================================
-  // VIEW 4: RESULTS DASHBOARD
-  // ==========================================
-  if (currentView === 'results') {
-    const displayFamilies = selectedMode === "quick" && !showSpecific && familyMatches.length > 0;
-
-    /*
-     * One condition for two places: the feedback card below the dashboard and
-     * the "Give feedback ↓" link in the dashboard's closing bar, so the link
-     * can never point at a card that is not there -- a link into nothing is
-     * worse than no link. All it asks for is a match to judge and a finished
-     * calculation.
-     *
-     * It is deliberately true on dev/mod "skip to a result" runs: answering a
-     * whole quiz first is no way to inspect a card, and the moderator shortcuts
-     * are the only other route to a results view. What keeps those runs out of
-     * the published figures is `countsAsStatistic` above -- they report no
-     * `quiz_complete` and post no `/api/quiz/events` row -- not the absence of
-     * the card.
-     */
-    const feedbackEnabled = results.length > 0 && !isCalculating && !calcError;
-
-    return (
-      <div
-        className="min-h-screen bg-paper flex flex-col font-sans text-ink relative overflow-x-hidden"
-        onClickCapture={guardResultsLink}
-      >
-        {/* HIDDEN EXPORT CARDS */}
-        <ExportCard
-          ref={exportRef}
-          results={results}
-          familyMatches={familyMatches}
-          userCoords={userCoords}
-          userTolerance={userTolerance}
-          userCertainty={userCertainty}
-          selectedMode={selectedMode}
-          showSpecific={showSpecific}
-          displayFamilies={displayFamilies}
-          activeOnly={activeOnly}
-          allCoordinates={allCoordinates}
-          timestamp={new Date().toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })}
-          questionCount={answeredQuestionCount || questions.length}
-          xAxis={xAxis}
-          yAxis={yAxis}
-        />
-
-        <ExportLabelsCard
-          userLabels={userLabels}
-          selectedMode={selectedMode}
-          questionCount={answeredQuestionCount || questions.length}
-          onRef={(el: HTMLDivElement | null) => { exportLabelsRef.current = el; }}
-        />
-
-        <ExportFingerprintCard
-          userCoords={userCoords}
-          userTolerance={userTolerance}
-          userCertainty={userCertainty}
-          selectedMode={selectedMode}
-          questionCount={answeredQuestionCount || questions.length}
-          onRef={(el: HTMLDivElement | null) => { exportFingerprintRef.current = el; }}
-        />
-
-        <PageHeader
-          showRestart={true}
-          onLogoClick={() => requestLeaveResults('/')}
-          onTitleClick={() => requestLeaveResults('/')}
-          onBackClick={() => requestLeaveResults('/')}
-          onRestartClick={() => setShowRestartModal(true)}
-        />
-        {modals}
-
-        <ResultsDashboard
+      {currentView === "results" && (
+        <ResultsView
           results={results}
           familyMatches={familyMatches}
           userCoords={userCoords}
@@ -1850,24 +1047,27 @@ export default function QuizController() {
           userCertainty={userCertainty}
           userLabels={userLabels}
           selectedMode={selectedMode}
+          questionCount={questionCount}
           isCalculating={isCalculating}
           calcError={calcError}
-          onRetryResults={() => void runCalculation(userAnswers)}
-          onBackToQuiz={() => setCurrentView("quiz")}
           showSpecific={showSpecific}
           compareDenomId={compareDenomId}
           expandedAxis={expandedAxis}
+          activeOnly={activeOnly}
+          xAxis={xAxis}
+          yAxis={yAxis}
           allCoordinates={allCoordinates}
+          coordinateRows={coordinateRows}
+          familyMeta={familyMeta}
           isExporting={isExporting}
           isExportingLabels={isExportingLabels}
           isExportingFingerprint={isExportingFingerprint}
-          activeOnly={activeOnly}
-          onSetActiveOnly={setActiveOnly}
+          onRetryResults={() => void runCalculation(userAnswers)}
+          onBackToQuiz={() => dispatch({ type: "backToQuiz" })}
           onSetShowSpecific={setShowSpecific}
+          onSetActiveOnly={setActiveOnly}
           onSetCompareDenomId={setCompareDenomId}
           onSetExpandedAxis={setExpandedAxis}
-          xAxis={xAxis}
-          yAxis={yAxis}
           onSetXAxis={setXAxis}
           onSetYAxis={setYAxis}
           onDownloadImage={handleDownloadImage}
@@ -1875,105 +1075,55 @@ export default function QuizController() {
           onDownloadFingerprint={handleDownloadFingerprint}
           onOpenRecord={requestLeaveResults}
           onRetake={() => setShowRestartModal(true)}
+          exportRef={exportRef}
+          exportLabelsRef={exportLabelsRef}
+          exportFingerprintRef={exportFingerprintRef}
         />
-
-        {/* Task 0.9: the feedback card sits below the dashboard, outside its
-            <main>, so the page keeps exactly one main landmark. Dev/mod "skip
-            to a result" runs show it too -- a moderator needs the form itself
-            to check the UI -- and only a view still calculating, one whose
-            calculation failed, or one with no match to judge hides it: there
-            is nothing to rate. */}
-        <PostQuizFeedback
-          mode={selectedMode ?? "quick"}
-          familyMatches={feedbackFamilies}
-          results={feedbackResults}
-          topMatchId={results[0]?.id ?? null}
-          topMatchName={results[0]?.name ?? null}
-          answeredCount={answeredQuestionCount || questions.length}
-          enabled={feedbackEnabled}
-        />
-
-        {/* GLOBAL FOOTER - the same component the landing page renders, so the
-            verse, the link row and the project line are one definition. The
-            links stay in-tab (`Link`, not an absolute URL) so the leave dialog
-            still owns the exit from a result. */}
-        <SiteFooter />
-      </div>
-    );
-  }
-
-
-  // ==========================================
-  // VIEW 3: THE ACTUAL QUIZ
-  // ==========================================
-  if (!currentQuestion) return <div className="p-10 text-center">Error: No question data found.</div>;
-
-  return (
-    <div className="min-h-screen bg-paper flex flex-col font-sans text-ink">
-      <PageHeader
-        showRestart={true}
-        onLogoClick={() => requestLeaveResults('/')}
-        onTitleClick={() => requestLeaveResults('/')}
-        onBackClick={() => requestLeaveResults('/')}
-        onRestartClick={() => setShowRestartModal(true)}
-      />
-      
-      {modals}
-
-      {showSaveToast && (
-        <div className="fixed bottom-6 left-1/2 z-30 -translate-x-1/2 pointer-events-none">
-          <div
-            role="status"
-            aria-live="polite"
-            className="flex items-center gap-2 rounded-card border border-rule-strong bg-paper-raised px-3 py-1.5 text-meta font-medium text-ink animate-scale-in-out"
-          >
-            <svg className="h-3.5 w-3.5 text-sage" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-              <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-            </svg>
-            Progress saved
-          </div>
-        </div>
       )}
 
-      <QuizQuestionView
-        currentQuestion={currentQuestion}
-        currentQuestionIndex={currentQuestionIndex}
-        totalQuestions={totalQuestions}
-        mode={selectedMode ?? "quick"}
-        displayAnswers={displayAnswers}
-        selectedAnswers={selectedAnswers}
-        expandedInfo={expandedInfo}
-        isSilenceSelected={isSilenceSelected}
-        // Anything that is neither the list row nor the red card is the
-        // neutral fallback, including a legacy save with no `silenceType`.
-        apatheticSelected={
-          isSilenceSelected &&
-          silenceType !== "hostile" &&
-          silenceSource !== "answer-none"
-        }
-        hostileSelected={isSilenceSelected && silenceType === "hostile"}
-        certainty={certainty}
-        tolerance={tolerance}
-        showCategoryTransition={showCategoryTransition}
-        transitionCategoryName={transitionCategoryName}
-        multiSelectEnabled={multiSelectEnabled}
-        maxSelections={MAX_MULTI_SELECT}
-        noneOfAboveSelected={
-          isSilenceSelected && silenceType === "apathetic" && silenceSource === "answer-none"
-        }
-        onToggleAnswer={handleToggleAnswer}
-        onToggleInfo={toggleInfo}
-        onSelectApathetic={() => handleSilenceClick("apathetic")}
-        onSelectHostile={() => handleSilenceClick("hostile")}
-        onSelectNone={handleNoneOfTheAbove}
-        onOpenMultiSelectMode={() => setShowMultiSelectModal(true)}
-        onDisableMultiSelect={handleDisableMultiSelect}
-        onSetCertainty={setCertainty}
-        onSetTolerance={setTolerance}
-        onNext={handleNext}
-        onBack={handleBack}
-        onDismissCategoryTransition={() => setShowCategoryTransition(false)}
-      />
+      {currentView === "quiz" && (
+        <QuizView
+          showSaveToast={showSaveToast}
+          currentQuestion={currentQuestion}
+          currentQuestionIndex={currentQuestionIndex}
+          totalQuestions={totalQuestions}
+          mode={selectedMode ?? "quick"}
+          displayAnswers={displayAnswers}
+          selectedAnswers={selectedAnswers}
+          expandedInfo={expandedInfo}
+          isSilenceSelected={isSilenceSelected}
+          // Anything that is neither the list row nor the red card is the
+          // neutral fallback, including a legacy save with no `silenceType`.
+          apatheticSelected={
+            isSilenceSelected &&
+            silenceType !== "hostile" &&
+            silenceSource !== "answer-none"
+          }
+          hostileSelected={isSilenceSelected && silenceType === "hostile"}
+          certainty={certainty}
+          tolerance={tolerance}
+          showCategoryTransition={showCategoryTransition}
+          transitionCategoryName={transitionCategoryName}
+          multiSelectEnabled={multiSelectEnabled}
+          noneOfAboveSelected={
+            isSilenceSelected && silenceType === "apathetic" && silenceSource === "answer-none"
+          }
+          onToggleAnswer={handleToggleAnswer}
+          onToggleInfo={toggleInfo}
+          onSelectApathetic={() => handleSilenceClick("apathetic")}
+          onSelectHostile={() => handleSilenceClick("hostile")}
+          onSelectNone={handleNoneOfTheAbove}
+          onOpenMultiSelectMode={() => setShowMultiSelectModal(true)}
+          onDisableMultiSelect={handleDisableMultiSelect}
+          onSetCertainty={(value) => dispatch({ type: "setCertainty", value })}
+          onSetTolerance={(value) => dispatch({ type: "setTolerance", value })}
+          onNext={handleNext}
+          onBack={handleBack}
+          onDismissCategoryTransition={() => setShowCategoryTransition(false)}
+        />
+      )}
+
+      {modals}
     </div>
   );
 }

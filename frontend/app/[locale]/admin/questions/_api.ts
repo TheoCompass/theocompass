@@ -4,10 +4,7 @@
 // typed surface between the list/edit forms and the D1 rows behind them. The
 // shape mirrors `theocompass-api/src/admin-questions.ts`.
 
-import { getApiUrl } from "../../christian-denominations/_helpers";
-
-/** Same message the other moderator queues use for a refused code. */
-export const CODE_REFUSED = "That code is no longer accepted.";
+import { ApiError, request as sharedRequest } from "../../../../lib/http.ts";
 
 /** One rule finding, as shared/rules reports it. */
 export interface RuleFinding {
@@ -150,30 +147,27 @@ export interface SaveQuestionPayload {
   options: SubmittedOption[];
 }
 
+/**
+ * Runs an admin request through the shared transport and turns the worker's
+ * validation findings (which travel on the error's parsed body) back into the
+ * `RuleErrors` the forms render. A refused code arrives as `CodeRefusedError`
+ * and every other failure as the shared `ApiError`.
+ */
 async function request<T>(path: string, code: string, init: RequestInit = {}): Promise<T> {
-  const response = await fetch(`${getApiUrl()}${path}`, {
-    ...init,
-    headers: {
-      ...(init.headers ?? {}),
-      "X-Admin-Code": code,
-    },
-  });
-  if (response.status === 401) {
-    throw new Error(CODE_REFUSED);
-  }
-  const body = (await response.json().catch(() => null)) as
-    | (T & { error?: string; errors?: RuleFinding[]; warnings?: RuleFinding[] })
-    | null;
-  if (!response.ok) {
-    if (body?.errors && body.errors.length > 0) {
-      throw new RuleErrors(body.errors, body.warnings ?? []);
+  try {
+    return await sharedRequest<T>(path, init, {
+      adminCode: code,
+      fallback: "The request failed",
+    });
+  } catch (error) {
+    if (error instanceof ApiError && error.status !== null && error.status !== 401) {
+      const body = error.body as { errors?: RuleFinding[]; warnings?: RuleFinding[] } | null;
+      if (Array.isArray(body?.errors) && body.errors.length > 0) {
+        throw new RuleErrors(body.errors, body.warnings ?? []);
+      }
     }
-    throw new Error(body?.error ?? "The request failed.");
+    throw error;
   }
-  if (body === null) {
-    throw new Error("The response was empty.");
-  }
-  return body;
 }
 
 export function fetchQuestions(

@@ -9,13 +9,16 @@ import {
   getTierStyle,
   modeLabel,
 } from "../_helpers";
-import type { CoordsMap } from "../_helpers";
+import type { CoordsMap, RankedFamily } from "../_helpers";
+import type { DenominationMatch } from "../_types";
+import type { CoordinateRow } from "../../../../lib/api-types";
+import type { FamilyMetaMap } from "../../../../lib/compass-data";
 import ExportFrame from "./_ExportFrame";
 import { Heading } from "../../_components/_Heading";
 
 interface ExportCardProps {
-  results: any[];
-  familyMatches: any[];
+  results: DenominationMatch[];
+  familyMatches: RankedFamily[];
   userCoords: Record<string, number>;
   userTolerance: number;
   userCertainty?: number;
@@ -24,6 +27,9 @@ interface ExportCardProps {
   displayFamilies: boolean;
   activeOnly: boolean;
   allCoordinates: CoordsMap;
+  /** The landscape, loaded once by the controller and threaded to the chart. */
+  coordinateRows: CoordinateRow[] | null;
+  familyMeta: FamilyMetaMap;
   timestamp: string;
   questionCount: number;
   /**
@@ -79,6 +85,8 @@ const ExportCard = forwardRef<HTMLDivElement, ExportCardProps>(function ExportCa
     displayFamilies,
     activeOnly,
     allCoordinates,
+    coordinateRows,
+    familyMeta,
     timestamp,
     questionCount,
     xAxis,
@@ -139,11 +147,11 @@ const ExportCard = forwardRef<HTMLDivElement, ExportCardProps>(function ExportCa
           <div>
             <p className="meta border-b border-rule pb-2">Top 5 family alignments</p>
             <div className="mt-4 space-y-3">
-              {exportFamilies.slice(0, 5).map((d: any, i: number) => (
+              {exportFamilies.slice(0, 5).map((d, i: number) => (
                 <RankRow
-                  key={d.family || d.name}
+                  key={d.family}
                   rank={i + 1}
-                  name={d.family || d.name}
+                  name={d.family}
                   pct={d.matchPercentage ?? 0}
                 />
               ))}
@@ -154,7 +162,7 @@ const ExportCard = forwardRef<HTMLDivElement, ExportCardProps>(function ExportCa
             <p className="meta border-b border-rule pb-2">Top 5 specific traditions</p>
             <div className="mt-4 space-y-3">
               {exportResults.length > 0 ? (
-                exportResults.slice(0, 5).map((d: any, i: number) => (
+                exportResults.slice(0, 5).map((d, i: number) => (
                   <RankRow
                     key={d.name || d.family}
                     rank={i + 1}
@@ -186,6 +194,8 @@ const ExportCard = forwardRef<HTMLDivElement, ExportCardProps>(function ExportCa
           familyMatches={exportFamilies}
           displayFamilies={displayFamilies}
           hideInactive={activeOnly}
+          coordinateRows={coordinateRows}
+          familyMeta={familyMeta}
           xAxis={xAxis}
           yAxis={yAxis}
         />

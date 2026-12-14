@@ -9,8 +9,8 @@ import { Container } from "../../../_components/_Container";
 import { SectionIntro } from "../../../_components/_Heading";
 import { ModHeader } from "../../../mod/feedback/_components/_ModHeader";
 import { forgetModCode, readModCode, rememberModCode } from "../../../../../lib/mod-code";
+import { CODE_REFUSED_MESSAGE, isCodeRefused } from "../../../../../lib/http";
 import {
-  CODE_REFUSED,
   fetchDenominations,
   type DenominationFilter,
   type DenominationList,
@@ -202,12 +202,12 @@ export function DenominationList() {
       setList(await fetchDenominations(adminCode, nextFilter));
     } catch (caught) {
       const message = caught instanceof Error ? caught.message : "Could not load the denominations.";
-      if (message === CODE_REFUSED) {
+      if (isCodeRefused(caught)) {
         forgetModCode();
         setCode(null);
         setList(null);
         setGateBusy(false);
-        setError(CODE_REFUSED);
+        setError(CODE_REFUSED_MESSAGE);
       } else {
         setError(message);
       }

@@ -3,13 +3,12 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Breadcrumbs } from "../../../_components/_Breadcrumbs";
-import { Button } from "../../../_components/_Button";
 import { Container } from "../../../_components/_Container";
 import { SectionIntro } from "../../../_components/_Heading";
 import { ModHeader } from "../../../mod/feedback/_components/_ModHeader";
 import { forgetModCode, readModCode, rememberModCode } from "../../../../../lib/mod-code";
+import { isCodeRefused } from "../../../../../lib/http";
 import {
-  CODE_REFUSED,
   MatrixRuleErrors,
   fetchDenominationMatrix,
   saveDenominationMatrix,
@@ -19,7 +18,7 @@ import {
   type MatrixFilterMode,
 } from "../_api";
 import { AdminGate } from "./_AdminGate";
-import { DenominationMatrix } from "./_DenominationMatrix";
+import { DenominationMatrix, matrixSignature } from "./_DenominationMatrix";
 
 /**
  * The matrix page: filter, load, save.
@@ -131,7 +130,7 @@ export function DenominationMatrixPage({
         setData(payload);
       } catch (caught) {
         const text = caught instanceof Error ? caught.message : "Could not load the matrix.";
-        if (text === CODE_REFUSED) {
+        if (isCodeRefused(caught)) {
           lock();
           return;
         }
@@ -194,7 +193,7 @@ export function DenominationMatrixPage({
       await load(code, filter);
     } catch (caught) {
       const text = caught instanceof Error ? caught.message : "The save failed.";
-      if (text === CODE_REFUSED) {
+      if (isCodeRefused(caught)) {
         lock();
         return;
       }
@@ -344,6 +343,7 @@ export function DenominationMatrixPage({
         </p>
       ) : (
         <DenominationMatrix
+          key={matrixSignature(data.rows, data.columns, data.cells)}
           mode="edit"
           rows={data.rows}
           columns={data.columns}

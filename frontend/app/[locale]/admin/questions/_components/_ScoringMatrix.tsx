@@ -12,6 +12,7 @@ import { AlertTriangle, Info } from "lucide-react";
 
 import { Button, cx } from "../../../_components/_Button";
 import { forgetModCode } from "../../../../../lib/mod-code";
+import { isCodeRefused } from "../../../../../lib/http";
 import {
   AXIS_DISPLAY_NAMES,
   AXIS_KEYS,
@@ -20,7 +21,6 @@ import {
   validateScoring,
 } from "../../../../../../shared/rules/index.js";
 import {
-  CODE_REFUSED,
   RuleErrors,
   saveHiddenDimensions,
   saveQuestionScoringMatrix,
@@ -786,7 +786,7 @@ export function ScoringMatrix({
         setServerWarnings(caught.warnings);
       } else {
         const message = messageOf(caught);
-        if (message === CODE_REFUSED) {
+        if (isCodeRefused(caught)) {
           forgetModCode();
           onLock();
           return;
@@ -1069,7 +1069,7 @@ export function HiddenScoringMatrix({
         setServerWarnings(caught.warnings);
       } else {
         const message = messageOf(caught);
-        if (message === CODE_REFUSED) {
+        if (isCodeRefused(caught)) {
           forgetModCode();
           onLock();
           return;

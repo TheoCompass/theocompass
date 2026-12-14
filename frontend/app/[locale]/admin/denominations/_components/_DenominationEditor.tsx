@@ -9,11 +9,11 @@ import { Container } from "../../../_components/_Container";
 import { SectionIntro } from "../../../_components/_Heading";
 import { ModHeader } from "../../../mod/feedback/_components/_ModHeader";
 import { forgetModCode } from "../../../../../lib/mod-code";
+import { isCodeRefused } from "../../../../../lib/http";
 import { CERTAINTY_LABELS, TOLERANCE_LABELS } from "../../../../../../shared/rules/labels.js";
 import { QUIZ_CATEGORY_SHORT_LABELS } from "../../../christian-denominations/_constants";
 import { validateDenomination } from "../../../../../../shared/rules/index.js";
 import {
-  CODE_REFUSED,
   RuleErrors,
   saveDenomination,
   type AnswerOptionView,
@@ -299,7 +299,7 @@ export function DenominationEditor({
         setServerErrors(caught.errors);
       } else {
         const message = caught instanceof Error ? caught.message : "The save failed.";
-        if (message === CODE_REFUSED) {
+        if (isCodeRefused(caught)) {
           forgetModCode();
           onLock();
         }

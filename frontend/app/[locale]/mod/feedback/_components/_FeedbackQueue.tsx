@@ -4,7 +4,6 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { AlertTriangle, RotateCcw } from "lucide-react";
 import {
   fetchFeedbackQueue,
-  isCodeRefused,
   setFeedbackStatus,
   type FeedbackCounts,
   type FeedbackFilter,
@@ -12,6 +11,7 @@ import {
   type FeedbackRow,
   type FeedbackStatus,
 } from "../../../../../lib/api";
+import { isCodeRefused } from "../../../../../lib/http";
 import { D1_LIMIT_HEADING, d1LimitMessage, isD1LimitError } from "../../../../../lib/d1-limit";
 import { forgetModCode, readModCode, rememberModCode } from "../../../../../lib/mod-code";
 import { Button } from "../../../_components/_Button";
@@ -641,4 +641,3 @@ export function FeedbackQueuePage() {
     </div>
   );
 }
-

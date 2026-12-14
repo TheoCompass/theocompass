@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { fetchPublicFamilies, type PublicFamily } from "../denominations/_api";
+import { fetchPublicFamilies, type PublicFamily } from "../../../lib/public-api";
 import { Section } from "./_Section";
 import { SectionIntro } from "./_Heading";
 

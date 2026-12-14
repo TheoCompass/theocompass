@@ -84,6 +84,7 @@
     "cookie_accept_label": "Accept analytics cookies",
     "cookie_analytics": "Google Analytics",
     "cookie_decline": "Decline",
+    "cookie_decline_label": "Decline analytics cookies",
     "cookie_privacy": "Privacy policy",
     "footer_coffee": "Each month is dozens of hours of research and code. If it has been useful, a coffee keeps it moving.",
     "footer_coffee_link": "a coffee",

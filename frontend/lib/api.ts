@@ -3,123 +3,126 @@ import type {
   UserResponse,
   CalculateResponse,
   DevProfileResponse,
-} from "../app/[locale]/christian-denominations/_types";
+  CoordinateRow,
+  FamilyMetaRow,
+  MetaResponse,
+} from "./api-types";
 import type { RoadmapData, RoadmapStatus } from "./roadmap";
 
-import { getApiUrl } from "../app/[locale]/christian-denominations/_helpers";
-import { d1LimitErrorFromBody } from "./d1-limit";
+import { ApiError, request } from "./http.ts";
+import {
+  isCalculateResponse,
+  isCoordinateRowList,
+  isDevProfile,
+  isFamilyMetaRowList,
+  isQuestionList,
+  isRecord,
+} from "./guards.ts";
+export type { CoordinateRow, FamilyMetaRow, MetaResponse } from "./api-types";
 
 /**
- * The error a failed response should become.
+ * A 2xx reply whose JSON body did not have the shape this screen needs.
  *
- * The free-tier quota is checked first because it is the one failure the reader
- * can do nothing about: reporting it as "failed to fetch" (or worse, as a broken
- * local database) sends them looking for a problem on their side that does not
- * exist. `fallback` names what was being attempted, so an unrecognised 5xx still
- * arrives as a sentence rather than a status code alone.
+ * Transport failures, quota outages and refused codes are already classified by
+ * `request()`; this is the one remaining class: the server answered, but not
+ * with something the UI can render. Keeping it an `ApiError` lets callers tell
+ * "try again later" (network/http) from "this payload is wrong" (malformed).
  */
-async function errorFrom(response: Response, fallback: string): Promise<Error> {
-  const body = (await response.json().catch(() => null)) as unknown;
-
-  const quota = d1LimitErrorFromBody(body, response.headers.get("Retry-After"));
-  if (quota) return quota;
-
-  const message =
-    body && typeof body === "object" ? (body as { error?: unknown }).error : null;
-
-  return new Error(
-    typeof message === "string" && message ? message : `${fallback} (HTTP ${response.status})`
-  );
-}
-
-export interface CoordinateData {
-  id: string;
-  dimCoords: Record<string, number>;
+function shapeError(message: string, body: unknown): ApiError {
+  return new ApiError(message, "malformed", { status: 200, body });
 }
 
 export async function fetchQuestions(mode: string): Promise<Question[]> {
-  const apiUrl = getApiUrl();
-  const response = await fetch(`${apiUrl}/api/questions?mode=${mode}`);
-
-  if (!response.ok) {
-    throw await errorFrom(response, "Failed to fetch questions");
+  const data = await request<unknown>(
+    `/api/questions?mode=${encodeURIComponent(mode)}`,
+    {},
+    { fallback: "Failed to fetch questions" }
+  );
+  if (!isQuestionList(data)) {
+    throw shapeError("The question list came back in an unexpected shape.", data);
   }
-
-  const data = (await response.json()) as Question[];
   return data;
 }
 
 export async function calculateResults(
   answers: Record<string, UserResponse>
 ): Promise<CalculateResponse> {
-  const apiUrl = getApiUrl();
-  const res = await fetch(`${apiUrl}/api/calculate`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(answers),
-  });
+  const data = await request<unknown>(
+    "/api/calculate",
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(answers),
+    },
+    { fallback: "Calculation failed" }
+  );
 
-  // Checked before the body is read as a result: an error payload is not a
-  // calculation, and without this the only signal was `data.status`, which made
-  // a quota outage and an empty answer look the same.
-  if (!res.ok) {
-    throw await errorFrom(res, "Calculation failed");
+  // The worker may answer 200 with `status: "error"`; keep its sentence instead
+  // of calling a deliberate refusal a malformed body.
+  if (isRecord(data) && data.status !== "success") {
+    const message = typeof data.error === "string" && data.error ? data.error : "Calculation failed";
+    throw new ApiError(message, "http", { status: 200, body: data });
   }
 
-  const data = (await res.json()) as CalculateResponse;
-
-  if (data.status !== "success") {
-    throw new Error(data.error || "Calculation failed");
+  if (!isCalculateResponse(data)) {
+    throw shapeError("The calculation came back in an unexpected shape.", data);
   }
-
   return data;
 }
 
-export async function fetchCoordinates(): Promise<CoordinateData[]> {
-  const apiUrl = getApiUrl();
-  const res = await fetch(`${apiUrl}/api/coordinates`);
-
-  if (!res.ok) {
-    return [];
+/**
+ * The compass rows. `mode` is optional because the quiz enriches saved matches
+ * from the full list while the compass only needs the quick-mode averages.
+ *
+ * The results page owns this request and passes its abort signal, so leaving
+ * the results view cancels the load instead of writing state after unmount.
+ */
+export async function fetchCoordinateRows(
+  mode?: string,
+  { signal }: { signal?: AbortSignal } = {}
+): Promise<CoordinateRow[]> {
+  const path = mode
+    ? `/api/coordinates?mode=${encodeURIComponent(mode)}`
+    : "/api/coordinates";
+  const data = await request<unknown>(path, { signal }, { fallback: "Failed to fetch compass coordinates" });
+  if (!isCoordinateRowList(data)) {
+    throw shapeError("The compass coordinates came back in an unexpected shape.", data);
   }
-
-  const data = (await res.json()) as CoordinateData[];
   return data;
 }
 
-export interface MetaResponse {
-  status: string;
-  dataVersion: string;
-  apiVersion: string;
+/**
+ * The family captions (century, origin, size, description) for the compass.
+ * Loaded once alongside the coordinates, with the same abort signal.
+ */
+export async function fetchFamilyMeta(
+  { signal }: { signal?: AbortSignal } = {}
+): Promise<FamilyMetaRow[]> {
+  const data = await request<unknown>("/api/families", { signal }, { fallback: "Failed to fetch family metadata" });
+  if (!isFamilyMetaRowList(data)) {
+    throw shapeError("The family metadata came back in an unexpected shape.", data);
+  }
+  return data;
 }
 
 export async function fetchMeta(): Promise<MetaResponse> {
-  const apiUrl = getApiUrl();
-  const res = await fetch(`${apiUrl}/api/meta`);
-  if (!res.ok) {
-    throw await errorFrom(res, "Failed to fetch meta");
-  }
-  return (await res.json()) as MetaResponse;
+  return request<MetaResponse>("/api/meta", {}, { fallback: "Failed to fetch meta" });
 }
 
-export async function fetchDevProfile(
-  denomId: string
-): Promise<DevProfileResponse> {
-  const apiUrl = getApiUrl();
-  const profileRes = await fetch(`${apiUrl}/api/dev/profile?id=${denomId}`);
-  const profileData = (await profileRes.json()) as DevProfileResponse & {
-    error?: string;
-  };
-
-  if (!profileRes.ok) {
-    throw new Error(profileData.error || profileRes.statusText);
+/** A denomination's seeded answer profile, used only by the development shortcuts. */
+export async function fetchDevProfile(denomId: string): Promise<DevProfileResponse> {
+  const data = await request<unknown>(
+    `/api/dev/profile?id=${encodeURIComponent(denomId)}`,
+    {},
+    { fallback: "The denomination profile could not be loaded" }
+  );
+  if (isRecord(data) && typeof data.error === "string" && data.error) {
+    throw new ApiError(data.error, "malformed", { status: 200, body: data });
   }
-
-  if (profileData.error) {
-    throw new Error(profileData.error);
+  if (!isDevProfile(data)) {
+    throw shapeError("The denomination profile came back in an unexpected shape.", data);
   }
-
-  return profileData;
+  return data;
 }
 
 // ---------------------------------------------------------------------------
@@ -127,16 +130,13 @@ export async function fetchDevProfile(
 // ---------------------------------------------------------------------------
 
 export async function fetchRoadmap(): Promise<RoadmapData> {
-  const apiUrl = getApiUrl();
-  const res = await fetch(`${apiUrl}/api/roadmap`);
-
-  if (!res.ok) {
-    throw await errorFrom(res, "Roadmap unavailable");
-  }
-
-  const body = (await res.json()) as { data?: RoadmapData };
+  const body = await request<{ data?: RoadmapData }>(
+    "/api/roadmap",
+    {},
+    { fallback: "Roadmap unavailable" }
+  );
   if (!body.data) {
-    throw new Error("Roadmap response was empty");
+    throw shapeError("Roadmap response was empty", body);
   }
   return body.data;
 }
@@ -144,22 +144,20 @@ export async function fetchRoadmap(): Promise<RoadmapData> {
 /**
  * Validates the moderator code server-side.
  *
- * Returns false for a rejected code and throws only when the request itself
- * failed, so the caller can tell "wrong code" from "worker is asleep".
+ * Resolves when the code is accepted. A rejected code is a `CodeRefusedError`
+ * (HTTP 401) and anything else is an `ApiError`, so the caller tells "wrong
+ * code" from "worker is asleep" by type rather than by message text.
  */
-export async function unlockRoadmap(code: string): Promise<boolean> {
-  const apiUrl = getApiUrl();
-  const res = await fetch(`${apiUrl}/api/roadmap/unlock`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json", "X-Admin-Code": code },
-    body: JSON.stringify({ code }),
-  });
-
-  if (res.status === 401) return false;
-  if (!res.ok) {
-    throw await errorFrom(res, "Could not reach the API");
-  }
-  return true;
+export async function unlockRoadmap(code: string): Promise<void> {
+  await request<unknown>(
+    "/api/roadmap/unlock",
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ code }),
+    },
+    { adminCode: code, fallback: "Could not reach the API" }
+  );
 }
 
 export async function updateRoadmapTask(
@@ -167,21 +165,24 @@ export async function updateRoadmapTask(
   status: RoadmapStatus,
   code: string
 ): Promise<void> {
-  const apiUrl = getApiUrl();
-  const res = await fetch(`${apiUrl}/api/roadmap/tasks/${encodeURIComponent(taskId)}`, {
-    method: "PATCH",
-    headers: { "Content-Type": "application/json", "X-Admin-Code": code },
-    body: JSON.stringify({ status }),
-  });
-
-  if (res.status === 401) {
-    throw new Error("That code is no longer accepted.");
-  }
-  if (res.status === 404) {
-    throw new Error("That task no longer exists — reload the page.");
-  }
-  if (!res.ok) {
-    throw await errorFrom(res, "Update failed");
+  try {
+    await request<unknown>(
+      `/api/roadmap/tasks/${encodeURIComponent(taskId)}`,
+      {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ status }),
+      },
+      { adminCode: code, fallback: "Update failed" }
+    );
+  } catch (error) {
+    if (error instanceof ApiError && error.status === 404) {
+      throw new ApiError("That task no longer exists — reload the page.", "http", {
+        status: 404,
+        body: error.body,
+      });
+    }
+    throw error;
   }
 }
 
@@ -300,14 +301,9 @@ export interface QuizStats {
 }
 
 export async function fetchQuizStats(): Promise<QuizStats> {
-  const apiUrl = getApiUrl();
-  const res = await fetch(`${apiUrl}/api/stats`);
-  if (!res.ok) {
-    throw await errorFrom(res, "Stats unavailable");
-  }
-  const body = (await res.json()) as { data?: QuizStats };
+  const body = await request<{ data?: QuizStats }>("/api/stats", {}, { fallback: "Stats unavailable" });
   if (!body.data) {
-    throw new Error("Stats response was empty");
+    throw shapeError("Stats response was empty", body);
   }
   return body.data;
 }
@@ -351,14 +347,15 @@ export function createQuizSessionId(): string {
  */
 export async function recordQuizCompletion(completion: QuizCompletion): Promise<boolean> {
   try {
-    const apiUrl = getApiUrl();
-    const res = await fetch(`${apiUrl}/api/quiz/events`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(completion),
-    });
-    if (!res.ok) return false;
-    const body = (await res.json()) as { data?: { recorded?: boolean } };
+    const body = await request<{ data?: { recorded?: boolean } }>(
+      "/api/quiz/events",
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(completion),
+      },
+      { fallback: "Failed to record quiz completion" }
+    );
     return Boolean(body.data?.recorded);
   } catch {
     return false;
@@ -448,14 +445,15 @@ export type FeedbackOutcome = "recorded" | "duplicate" | "failed";
  */
 export async function submitQuizFeedback(feedback: QuizFeedback): Promise<FeedbackOutcome> {
   try {
-    const apiUrl = getApiUrl();
-    const res = await fetch(`${apiUrl}/api/feedback`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(feedback),
-    });
-    if (!res.ok) return "failed";
-    const body = (await res.json()) as { data?: { recorded?: unknown } };
+    const body = await request<{ data?: { recorded?: unknown } }>(
+      "/api/feedback",
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(feedback),
+      },
+      { fallback: "Failed to send feedback" }
+    );
     // An older deploy answers every unknown `/api/*` path with 200 and a health
     // payload, which is how feedback against a stale API looked sent and was
     // never stored. Anything but an explicit boolean is treated as a failure.
@@ -552,14 +550,6 @@ export interface FeedbackQueue {
 /** `commented` is the default view; `all` and the three statuses are the rest. */
 export type FeedbackFilter = "commented" | "all" | FeedbackStatus;
 
-/** The message both queue calls throw for a refused code, so callers can tell it apart. */
-const CODE_REFUSED = "That code is no longer accepted.";
-
-/** True when the failure was the moderator code rather than the network. */
-export function isCodeRefused(error: unknown): boolean {
-  return error instanceof Error && error.message === CODE_REFUSED;
-}
-
 /**
  * The moderator queue.
  *
@@ -571,7 +561,6 @@ export async function fetchFeedbackQueue(
   code: string,
   options: { filter?: FeedbackFilter; limit?: number } = {}
 ): Promise<FeedbackQueue> {
-  const apiUrl = getApiUrl();
   const filter = options.filter ?? "commented";
   const params = new URLSearchParams();
   if (filter === "commented") params.set("commented", "1");
@@ -579,20 +568,16 @@ export async function fetchFeedbackQueue(
   if (options.limit) params.set("limit", String(options.limit));
   const query = params.toString();
 
-  const res = await fetch(`${apiUrl}/api/feedback${query ? `?${query}` : ""}`, {
-    headers: { "X-Admin-Code": code },
-  });
-  if (res.status === 401) {
-    throw new Error(CODE_REFUSED);
+  const body = await request<{ data?: FeedbackQueue }>(
+    `/api/feedback${query ? `?${query}` : ""}`,
+    {},
+    { adminCode: code, fallback: "Could not load the feedback queue" }
+  );
+  const queue: unknown = body.data;
+  if (!isRecord(queue) || !isRecord(queue.counts) || !Array.isArray(queue.feedback)) {
+    throw shapeError("The feedback queue came back empty", body);
   }
-  if (!res.ok) {
-    throw await errorFrom(res, "Could not load the feedback queue");
-  }
-  const body = (await res.json()) as { data?: FeedbackQueue };
-  if (!body.data) {
-    throw new Error("The feedback queue came back empty");
-  }
-  return body.data;
+  return queue as unknown as FeedbackQueue;
 }
 
 /**
@@ -608,26 +593,31 @@ export async function setFeedbackStatus(
   status: FeedbackStatus,
   code: string
 ): Promise<FeedbackRow> {
-  const apiUrl = getApiUrl();
-  const res = await fetch(`${apiUrl}/api/feedback/${id}`, {
-    method: "PATCH",
-    headers: { "Content-Type": "application/json", "X-Admin-Code": code },
-    body: JSON.stringify({ status }),
-  });
-  if (res.status === 401) {
-    throw new Error(CODE_REFUSED);
+  let body: { data?: FeedbackRow };
+  try {
+    body = await request<{ data?: FeedbackRow }>(
+      `/api/feedback/${id}`,
+      {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ status }),
+      },
+      { adminCode: code, fallback: "Could not update the feedback row" }
+    );
+  } catch (error) {
+    if (error instanceof ApiError && error.status === 404) {
+      throw new ApiError("That row no longer exists — reload the page.", "http", {
+        status: 404,
+        body: error.body,
+      });
+    }
+    throw error;
   }
-  if (res.status === 404) {
-    throw new Error("That row no longer exists — reload the page.");
+  const row: unknown = body.data;
+  if (!isRecord(row) || typeof row.id !== "number") {
+    throw shapeError("The update came back empty", body);
   }
-  if (!res.ok) {
-    throw await errorFrom(res, "Could not update the feedback row");
-  }
-  const body = (await res.json()) as { data?: FeedbackRow };
-  if (!body.data) {
-    throw new Error("The update came back empty");
-  }
-  return body.data;
+  return row as unknown as FeedbackRow;
 }
 
 // ---------------------------------------------------------------------------
@@ -666,14 +656,15 @@ export type IssueReportOutcome = "recorded" | "duplicate" | "failed";
  */
 export async function reportQuestionIssue(report: IssueReport): Promise<IssueReportOutcome> {
   try {
-    const apiUrl = getApiUrl();
-    const res = await fetch(`${apiUrl}/api/issue-reports`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(report),
-    });
-    if (!res.ok) return "failed";
-    const body = (await res.json()) as { data?: { recorded?: unknown } };
+    const body = await request<{ data?: { recorded?: unknown } }>(
+      "/api/issue-reports",
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(report),
+      },
+      { fallback: "Failed to send the issue report" }
+    );
     // An older deploy answers every unknown `/api/*` path with 200 and a health
     // payload, which is how a report against a stale API looked filed and was
     // never stored. Anything but an explicit boolean is treated as a failure, so

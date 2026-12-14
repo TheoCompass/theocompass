@@ -20,6 +20,10 @@ import {
   RunnerUpItem,
 } from "./_sections/_panelTypes";
 import { filterFamiliesByActive, formatMembers } from "../_helpers";
+import type { CoordsMap, RankedFamily } from "../_helpers";
+import type { DenominationMatch } from "../_types";
+import type { CoordinateRow } from "../../../../lib/api-types";
+import type { FamilyMetaMap } from "../../../../lib/compass-data";
 
 /**
  * How many runner-ups show before "Show all N".
@@ -31,8 +35,8 @@ import { filterFamiliesByActive, formatMembers } from "../_helpers";
 const PAGE_SIZE = 9;
 
 export interface ResultsDashboardProps {
-  results: any[];
-  familyMatches: any[];
+  results: DenominationMatch[];
+  familyMatches: RankedFamily[];
   userCoords: Record<string, number>;
   userTolerance: number;
   userCertainty: number;
@@ -53,7 +57,10 @@ export interface ResultsDashboardProps {
   activeOnly: boolean;
   compareDenomId: string | null;
   expandedAxis: string | null;
-  allCoordinates: Map<string, { name: string; family: string; dimCoords: Record<string, number>; isActive?: boolean; estMembers?: number | null }>;
+  allCoordinates: CoordsMap;
+  /** The landscape, loaded once by the controller and threaded to the chart. */
+  coordinateRows: CoordinateRow[] | null;
+  familyMeta: FamilyMetaMap;
   isExporting: boolean;
   isExportingLabels: boolean;
   isExportingFingerprint: boolean;
@@ -138,6 +145,8 @@ export function ResultsDashboard({
   compareDenomId,
   expandedAxis,
   allCoordinates,
+  coordinateRows,
+  familyMeta,
   isExporting,
   isExportingLabels,
   isExportingFingerprint,
@@ -181,7 +190,7 @@ export function ResultsDashboard({
     selectedMode === "quick" && !showSpecific && familyMatchesFiltered.length > 0;
 
   const listResults = useMemo(() => {
-    const enriched = results.map((d: any) => {
+    const enriched = results.map((d) => {
       const coord = allCoordinates.get(d.id);
       return {
         ...d,
@@ -189,7 +198,7 @@ export function ResultsDashboard({
         estMembers: d.estMembers ?? coord?.estMembers,
       };
     });
-    return activeOnly ? enriched.filter((d: any) => d.isActive !== false) : enriched;
+    return activeOnly ? enriched.filter((d) => d.isActive !== false) : enriched;
   }, [results, allCoordinates, activeOnly]);
 
   const total = displayFamilies ? familyMatchesFiltered.length : listResults.length;
@@ -208,14 +217,14 @@ export function ResultsDashboard({
         description: fam.description || "No description available for this family.",
         founded: fam.founded || undefined,
         origin: fam.origin || undefined,
-        members: fam.members || undefined,
+        members: fam.members ? String(fam.members) : undefined,
         closestDenom: fam.topDenomination
           ? {
               name: fam.topDenomination.name,
               matchPercentage: fam.topDenomination.matchPercentage ?? 0,
             }
           : null,
-        membersInFamily: (fam.allDenominations ?? []).map((denom: any) => ({
+        membersInFamily: (fam.allDenominations ?? []).map((denom) => ({
           name: denom.name,
           matchPercentage: denom.matchPercentage ?? 0,
         })),
@@ -244,7 +253,7 @@ export function ResultsDashboard({
     if (displayFamilies) {
       const rest = familyMatchesFiltered.slice(1);
       const shown = showAll ? rest : rest.slice(0, PAGE_SIZE);
-      return shown.map((fam: any, index: number) => ({
+      return shown.map((fam, index: number) => ({
         key: fam.family,
         kind: "family",
         family: fam.family,
@@ -257,13 +266,13 @@ export function ResultsDashboard({
         description: fam.description,
         founded: fam.founded || undefined,
         origin: fam.origin || undefined,
-        members: fam.members || undefined,
+        members: fam.members ? String(fam.members) : undefined,
       }));
     }
 
     const rest = listResults.slice(1);
     const shown = showAll ? rest : rest.slice(0, PAGE_SIZE);
-    return shown.map((denom: any, index: number) => ({
+    return shown.map((denom, index: number) => ({
       key: denom.id,
       kind: "denomination",
       family: denom.family,
@@ -476,6 +485,8 @@ export function ResultsDashboard({
             userTolerance={userTolerance}
             userCertainty={userCertainty}
             activeOnly={activeOnly}
+            coordinateRows={coordinateRows}
+            familyMeta={familyMeta}
             xAxis={xAxis}
             yAxis={yAxis}
             onSetXAxis={onSetXAxis}

@@ -17,10 +17,11 @@ import { Button } from "../../_components/_Button";
 import { Container } from "../../_components/_Container";
 import { Heading, SectionIntro } from "../../_components/_Heading";
 import { ModHeader } from "../../mod/feedback/_components/_ModHeader";
-import { forgetModCode, readModCode, rememberModCode } from "../../../../lib/mod-code";
+import { forgetModCode, rememberModCode, useModCode } from "../../../../lib/mod-code";
+import { useHydrated } from "../../../../lib/use-hydrated";
 import { unlockRoadmap } from "../../../../lib/api";
+import { CODE_REFUSED_MESSAGE, isCodeRefused } from "../../../../lib/http";
 import {
-  CODE_REFUSED,
   fetchQuestions,
   type QuestionList,
 } from "../questions/_api";
@@ -85,28 +86,20 @@ function Stat({
 }
 
 export function AdminLanding() {
-  const [code, setCode] = useState<string | null>(null);
-  const [booting, setBooting] = useState(true);
+  const code = useModCode();
+  const hydrated = useHydrated();
   const [candidate, setCandidate] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [questions, setQuestions] = useState<QuestionList | null>(null);
   const [denominations, setDenominations] = useState<DenominationList | null>(null);
-  const [loadingOverview, setLoadingOverview] = useState(false);
   const [overviewError, setOverviewError] = useState<string | null>(null);
-
-  // The stored code is read after mount: a server render has no sessionStorage,
-  // and rendering the gate first would flash it at an already-unlocked reader.
-  useEffect(() => {
-    setCode(readModCode());
-    setBooting(false);
-  }, []);
+  // Nothing is loaded yet while the first reply is outstanding.
+  const loadingOverview = code !== null && questions === null && overviewError === null;
 
   useEffect(() => {
     if (code === null) return;
     let cancelled = false;
-    setLoadingOverview(true);
-    setOverviewError(null);
 
     Promise.all([
       fetchQuestions(code, "all"),
@@ -116,22 +109,19 @@ export function AdminLanding() {
         if (cancelled) return;
         setQuestions(nextQuestions);
         setDenominations(nextDenominations);
+        setOverviewError(null);
       })
       .catch((caught: unknown) => {
         if (cancelled) return;
         const message = caught instanceof Error ? caught.message : "Could not reach the API.";
-        if (message === CODE_REFUSED) {
+        if (isCodeRefused(caught)) {
           forgetModCode();
-          setCode(null);
           setQuestions(null);
           setDenominations(null);
-          setError(CODE_REFUSED);
+          setError(CODE_REFUSED_MESSAGE);
         } else {
           setOverviewError(message);
         }
-      })
-      .finally(() => {
-        if (!cancelled) setLoadingOverview(false);
       });
 
     return () => {
@@ -147,31 +137,30 @@ export function AdminLanding() {
     setBusy(true);
     setError(null);
     try {
-      const accepted = await unlockRoadmap(trimmed);
-      if (!accepted) {
-        setError("That code was not accepted.");
-        setBusy(false);
-        return;
-      }
+      await unlockRoadmap(trimmed);
       rememberModCode(trimmed);
       setCandidate("");
       setBusy(false);
-      setCode(trimmed);
     } catch (caught) {
-      setError(caught instanceof Error ? caught.message : "Could not reach the API.");
+      setError(
+        isCodeRefused(caught)
+          ? "That code was not accepted."
+          : caught instanceof Error
+            ? caught.message
+            : "Could not reach the API."
+      );
       setBusy(false);
     }
   }
 
   function lock() {
     forgetModCode();
-    setCode(null);
     setQuestions(null);
     setDenominations(null);
     setOverviewError(null);
   }
 
-  if (booting) {
+  if (!hydrated) {
     return (
       <div className="flex min-h-screen flex-col bg-paper font-sans text-ink">
         <Container as="main" id="main-content" width="reading" className="flex-1 pb-16 pt-8 md:pt-10">

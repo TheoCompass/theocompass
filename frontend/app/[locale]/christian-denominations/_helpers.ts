@@ -1,10 +1,6 @@
 import { AXIS_LABELS } from './_constants';
 import { CERULEAN, PUNCH, TIER_STEPS } from '../../../lib/palette';
-
-// --- API CONFIG HELPERS ---
-export function getApiUrl(): string {
-  return process.env.NEXT_PUBLIC_API_URL!;
-}
+import type { DenominationMatch, RankedFamily } from './_types';
 
 // --- REPORT LABELS ---
 export type QuizMode = "quick" | "standard" | "deep";
@@ -37,13 +33,6 @@ export function foldName(value: string): string {
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase();
-}
-
-// --- AXIS HELPERS ---
-// Map DB axis keys (with underscores) to frontend axis keys (no underscores)
-// DB: theol_cons_lib_avg → frontend: theolconslib
-export function normalizeAxisKey(dbKey: string): string {
-  return dbKey.replace(/_avg$/, "").replace(/_/g, "");
 }
 
 // --- MOTION ---
@@ -456,39 +445,50 @@ export type CoordsMap = Map<
   }
 >;
 
+/** The family-match shape moved to `lib/api-types.ts`; re-exported here for the feature's imports. */
+export type { CoordinateBounds, RankedFamily } from './_types';
+
 // Treat an unknown active-state as active so we never hide a tradition by accident.
-export function isActiveDenom(denom: any, allCoordinates: CoordsMap): boolean {
+export function isActiveDenom(
+  denom: DenominationMatch | null | undefined,
+  allCoordinates: CoordsMap
+): boolean {
   if (denom?.isActive !== undefined && denom?.isActive !== null) {
     return denom.isActive !== false;
   }
-  const coord = allCoordinates.get(denom?.id);
+  const coord = denom?.id ? allCoordinates.get(denom.id) : undefined;
   return coord?.isActive !== false;
 }
 
 // Filter a ranked denomination list to active traditions (order preserved).
-export function filterDenomsByActive(results: any[], allCoordinates: CoordsMap): any[] {
-  return results.filter((d: any) => isActiveDenom(d, allCoordinates));
+export function filterDenomsByActive(
+  results: DenominationMatch[],
+  allCoordinates: CoordsMap
+): DenominationMatch[] {
+  return results.filter((d) => isActiveDenom(d, allCoordinates));
 }
 
 // Filter families: keep only active members, drop families with no active members,
 // recompute each family percentage from its surviving members, and re-sort.
-export function filterFamiliesByActive(familyMatches: any[], allCoordinates: CoordsMap): any[] {
-  const kept = familyMatches
-    .map((fam: any) => {
-      const members = (fam.allDenominations ?? []).filter((d: any) =>
+export function filterFamiliesByActive(
+  familyMatches: RankedFamily[],
+  allCoordinates: CoordsMap
+): RankedFamily[] {
+  const kept: RankedFamily[] = [];
+  familyMatches.forEach((fam) => {
+      const members = (fam.allDenominations ?? []).filter((d) =>
         isActiveDenom(d, allCoordinates)
       );
-      if (members.length === 0) return null;
+      if (members.length === 0) return;
       const avg =
-        members.reduce((sum: number, d: any) => sum + (d.matchPercentage ?? 0), 0) /
+        members.reduce((sum, d) => sum + (d.matchPercentage ?? 0), 0) /
         members.length;
-      return {
+      kept.push({
         ...fam,
         allDenominations: members,
         topDenomination: members[0],
         matchPercentage: Number(avg.toFixed(2)),
-      };
-    })
-    .filter(Boolean) as any[];
+      });
+    });
   return kept.sort((a, b) => b.matchPercentage - a.matchPercentage);
 }

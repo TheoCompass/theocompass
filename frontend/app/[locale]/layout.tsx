@@ -5,6 +5,7 @@ import { NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import "./globals.css";
 import ClientLayout from './ClientLayout';
+import Analytics from './Analytics';
 import { FINGERPRINT_AXIS_COUNT } from './christian-denominations/_constants';
 import { DENOMINATION_COUNT } from '../../lib/site';
 import { isLocale, isPreviewLocale, localeInfo } from '../../i18n/locales';
@@ -82,18 +83,7 @@ export default async function LocaleLayout({
   return (
     <html lang={locale} dir={dir} className={`${inter.variable} ${serifDisplay.variable}`}>
       <head>
-        {/* GA4 - Safe in Server Component */}
-        <script async src="https://www.googletagmanager.com/gtag/js?id=G-4S4RJ1Y66Z" />
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              window.dataLayer = window.dataLayer || [];
-              function gtag(){dataLayer.push(arguments);}
-              gtag('js', new Date());
-              gtag('config', 'G-4S4RJ1Y66Z');
-            `,
-          }}
-        />
+        {/* GA4 is consent-gated: see app/[locale]/Analytics.tsx. */}
         <link rel="icon" href="/icon.png" type="image/png" sizes="any" />
       </head>
       <body className="font-sans antialiased">
@@ -105,6 +95,7 @@ export default async function LocaleLayout({
         </a>
         <NextIntlClientProvider>
           <ClientLayout>{children}</ClientLayout>
+          <Analytics />
         </NextIntlClientProvider>
       </body>
     </html>

@@ -2,12 +2,16 @@
 
 import CompassChart from "../../CompassChart";
 import { Heading } from "../../../_components/_Heading";
+import type { CoordinateRow } from "../../../../../lib/api-types";
+import type { FamilyMetaMap } from "../../../../../lib/compass-data";
 
 export function CompassPanel({
   userCoords,
   userTolerance,
   userCertainty,
   activeOnly,
+  coordinateRows,
+  familyMeta,
   xAxis,
   yAxis,
   onSetXAxis,
@@ -17,6 +21,8 @@ export function CompassPanel({
   userTolerance: number;
   userCertainty: number;
   activeOnly: boolean;
+  coordinateRows: CoordinateRow[] | null;
+  familyMeta: FamilyMetaMap;
   /**
    * Axes are owned by the results page, not by the chart: the exported report
    * renders its own copy of the chart and has to be printed with the same pair.
@@ -42,6 +48,8 @@ export function CompassPanel({
           userTolerance={userTolerance}
           userCertainty={userCertainty}
           hideInactive={activeOnly}
+          coordinateRows={coordinateRows}
+          familyMeta={familyMeta}
           xAxis={xAxis}
           yAxis={yAxis}
           onSetXAxis={onSetXAxis}

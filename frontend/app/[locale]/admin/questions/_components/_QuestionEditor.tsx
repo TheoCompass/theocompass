@@ -10,12 +10,12 @@ import { Container } from "../../../_components/_Container";
 import { SectionIntro } from "../../../_components/_Heading";
 import { ModHeader } from "../../../mod/feedback/_components/_ModHeader";
 import { forgetModCode } from "../../../../../lib/mod-code";
+import { isCodeRefused } from "../../../../../lib/http";
 import {
   MODE_FLAGS,
   validateQuestion,
 } from "../../../../../../shared/rules/index.js";
 import {
-  CODE_REFUSED,
   RuleErrors,
   createQuestion,
   saveQuestion,
@@ -345,7 +345,7 @@ export function QuestionEditor({
         setServerWarnings(caught.warnings);
       } else {
         const message = caught instanceof Error ? caught.message : "The save failed.";
-        if (message === CODE_REFUSED) {
+        if (isCodeRefused(caught)) {
           forgetModCode();
           onLock();
         }

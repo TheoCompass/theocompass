@@ -1,6 +1,7 @@
 'use client';
 import CookieConsent from 'react-cookie-consent';
 import { useTranslations } from 'next-intl';
+import { notifyConsentChanged } from '../../lib/consent';
 
 /**
  * The consent bar.
@@ -17,9 +18,10 @@ import { useTranslations } from 'next-intl';
  * action was at z-40 and stacked a second bar over it on a first visit - that bar
  * is gone, and the ladder is in `docs/DESIGN_SYSTEM.md`.
  *
- * Accept-only is deliberate. Analytics loads unconditionally from `layout.tsx`,
- * so a "Decline" button here would set a cookie and change nothing - a choice
- * that lies. Adding a real one means gating gtag behind consent first.
+ * Accept and Decline both write `theocompass-consent`. Analytics
+ * (`app/[locale]/Analytics.tsx`) only mounts GA4 once that cookie reads
+ * `granted`, so declining leaves the page free of the GA4 script; either
+ * action notifies the loader in this tab without a reload.
  */
 export default function ClientLayout({
   children,
@@ -40,7 +42,13 @@ export default function ClientLayout({
         cookieName="theocompass-consent"
         expires={365}
         sameSite="strict"
+        enableDeclineButton
+        declineButtonText={t('cookie_decline')}
+        declineButtonClasses="border border-cerulean-600 px-3 py-1.5 meta font-semibold text-cerulean-200 transition-colors hover:border-cerulean-400 hover:text-paper"
         ariaAcceptLabel={t('cookie_accept_label')}
+        ariaDeclineLabel={t('cookie_decline_label')}
+        onAccept={() => notifyConsentChanged()}
+        onDecline={() => notifyConsentChanged()}
         containerClasses="fixed inset-x-0 bottom-0 z-40 float-up flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-cerulean-800 bg-ink px-4 py-3 text-body text-paper md:px-6"
         contentClasses="min-w-0 flex-1 leading-snug"
         buttonWrapperClasses="shrink-0"

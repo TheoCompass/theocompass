@@ -1,5 +1,6 @@
 "use client";
 import { useState, useMemo } from "react";
+import type { Label } from "../../../lib/api-types";
 import { CERTAINTY_TEXT, categoryTints } from "../../../lib/palette";
 import {
   QUIZ_CATEGORY_LABELS,
@@ -12,15 +13,7 @@ import {
 import { CertaintyMeter } from "./_components/_CertaintyMeter";
 import { TierNumeral } from "./_components/_TierNumeral";
 
-export interface Label {
-  /** Usually a string; the API sometimes sends the whole label object. */
-  label: string | { label?: string };
-  category: string;
-  certainty: number;
-  tolerance: number;
-  questionId: string;
-  desc?: string;
-}
+export type { Label } from "../../../lib/api-types";
 
 /**
  * Reads the text out of either shape, without an `any` cast at every call site:

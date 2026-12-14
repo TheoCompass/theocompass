@@ -1,5 +1,5 @@
-import { getApiUrl } from "../christian-denominations/_helpers";
-import { CODE_REFUSED, RuleErrors, type RuleFinding } from "./questions/_api";
+import { ApiError, request as sharedRequest } from "../../../lib/http";
+import { RuleErrors, type RuleFinding } from "./questions/_api";
 
 /**
  * One row of `source_refs`: the citation behind a record, optionally tied to a
@@ -42,30 +42,25 @@ export type SourceRefPatch = Partial<
   Pick<SourceRefInput, "field_name" | "citation_text" | "url" | "retrieved_at">
 >;
 
+/**
+ * Runs an admin request through the shared transport and maps validation
+ * findings back to the `RuleErrors` the editors already render.
+ */
 async function request<T>(path: string, code: string, init: RequestInit = {}): Promise<T> {
-  const response = await fetch(`${getApiUrl()}${path}`, {
-    ...init,
-    headers: {
-      ...(init.headers ?? {}),
-      "X-Admin-Code": code,
-    },
-  });
-  if (response.status === 401) {
-    throw new Error(CODE_REFUSED);
-  }
-  const body = (await response.json().catch(() => null)) as
-    | (T & { error?: string; errors?: RuleFinding[]; warnings?: RuleFinding[] })
-    | null;
-  if (!response.ok) {
-    if (body?.errors && body.errors.length > 0) {
-      throw new RuleErrors(body.errors, body.warnings ?? []);
+  try {
+    return await sharedRequest<T>(path, init, {
+      adminCode: code,
+      fallback: "The request failed",
+    });
+  } catch (error) {
+    if (error instanceof ApiError && error.status !== null && error.status !== 401) {
+      const body = error.body as { errors?: RuleFinding[]; warnings?: RuleFinding[] } | null;
+      if (Array.isArray(body?.errors) && body.errors.length > 0) {
+        throw new RuleErrors(body.errors, body.warnings ?? []);
+      }
     }
-    throw new Error(body?.error ?? "The request failed.");
+    throw error;
   }
-  if (body === null) {
-    throw new Error("The response was empty.");
-  }
-  return body;
 }
 
 /** GET /api/admin/source-refs?table=&row= — newest last, as the worker orders them. */

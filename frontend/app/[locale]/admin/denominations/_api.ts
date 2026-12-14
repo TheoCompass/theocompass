@@ -3,10 +3,7 @@
 // The worker speaks the CSV validator's language (one `answer_text` cell per
 // question), so these types are the bridge between that shape and the form.
 
-import { getApiUrl } from "../../christian-denominations/_helpers";
-
-/** Same message both queues use for a refused moderator code. */
-export const CODE_REFUSED = "That code is no longer accepted.";
+import { ApiError, request as sharedRequest } from "../../../../lib/http.ts";
 
 export interface ValidationSummary {
   ok: boolean;
@@ -121,30 +118,25 @@ export interface SavePayload {
   answers: AnswerView[];
 }
 
+/**
+ * Runs an admin request through the shared transport and maps the worker's
+ * validation findings back to the `RuleErrors` the editor already renders.
+ */
 async function request<T>(path: string, code: string, init: RequestInit = {}): Promise<T> {
-  const response = await fetch(`${getApiUrl()}${path}`, {
-    ...init,
-    headers: {
-      ...(init.headers ?? {}),
-      "X-Admin-Code": code,
-    },
-  });
-  if (response.status === 401) {
-    throw new Error(CODE_REFUSED);
-  }
-  const body = (await response.json().catch(() => null)) as
-    | (T & { error?: string; errors?: DenominationError[] })
-    | null;
-  if (!response.ok) {
-    if (body?.errors && body.errors.length > 0) {
-      throw new RuleErrors(body.errors);
+  try {
+    return await sharedRequest<T>(path, init, {
+      adminCode: code,
+      fallback: "The request failed",
+    });
+  } catch (error) {
+    if (error instanceof ApiError && error.status !== null && error.status !== 401) {
+      const body = error.body as { errors?: DenominationError[] } | null;
+      if (Array.isArray(body?.errors) && body.errors.length > 0) {
+        throw new RuleErrors(body.errors);
+      }
     }
-    throw new Error(body?.error ?? "The request failed.");
+    throw error;
   }
-  if (body === null) {
-    throw new Error("The response was empty.");
-  }
-  return body;
 }
 
 export function fetchDenominations(
@@ -301,34 +293,25 @@ export async function saveDenominationMatrix(
   changes: MatrixChange[],
   filter: MatrixFilter,
 ): Promise<{ updated: number; warnings: MatrixWarning[] }> {
-  const response = await fetch(getApiUrl() + "/api/admin/denominations/matrix", {
-    method: "PATCH",
-    headers: {
-      "Content-Type": "application/json",
-      "X-Admin-Code": code,
-    },
-    body: JSON.stringify({ changes, filter }),
-  });
-  if (response.status === 401) {
-    throw new Error(CODE_REFUSED);
-  }
-  const body = (await response.json().catch(() => null)) as
-    | {
-        ok?: boolean;
-        error?: string;
-        errors?: MatrixCellError[];
-        warnings?: MatrixWarning[];
-        updated?: number;
+  let body: { updated?: number; warnings?: MatrixWarning[] };
+  try {
+    body = await sharedRequest<{ updated?: number; warnings?: MatrixWarning[] }>(
+      "/api/admin/denominations/matrix",
+      {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ changes, filter }),
+      },
+      { adminCode: code, fallback: "The save failed" },
+    );
+  } catch (error) {
+    if (error instanceof ApiError && error.status !== null && error.status !== 401) {
+      const payload = error.body as { errors?: MatrixCellError[] } | null;
+      if (Array.isArray(payload?.errors) && payload.errors.length > 0) {
+        throw new MatrixRuleErrors(payload.errors);
       }
-    | null;
-  if (!response.ok) {
-    if (body?.errors && body.errors.length > 0) {
-      throw new MatrixRuleErrors(body.errors);
     }
-    throw new Error(body?.error ?? "The save failed.");
-  }
-  if (body === null) {
-    throw new Error("The response was empty.");
+    throw error;
   }
   return { updated: body.updated ?? 0, warnings: body.warnings ?? [] };
 }

@@ -7,6 +7,8 @@
     "build": "node ../scripts/build_changelog.mjs --check && node --test ../scripts/test-changelog-commits.test.mjs && node ../scripts/check_design_tokens.mjs && next build --webpack",
     "start": "next start",
     "lint": "eslint",
+    "test": "node --test",
+    "typecheck": "tsc --noEmit",
     "changelog": "node ../scripts/build_changelog.mjs",
     "changelog:check": "node ../scripts/build_changelog.mjs --check",
     "check:tokens": "node ../scripts/check_design_tokens.mjs",

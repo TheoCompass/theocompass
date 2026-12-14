@@ -4,8 +4,10 @@ import { useCallback, useEffect, useState } from "react";
 import { Button } from "../../../_components/_Button";
 import { Container } from "../../../_components/_Container";
 import { ModHeader } from "../../../mod/feedback/_components/_ModHeader";
-import { forgetModCode, readModCode, rememberModCode } from "../../../../../lib/mod-code";
-import { CODE_REFUSED, fetchQuestions } from "../_api";
+import { forgetModCode, rememberModCode, useModCode } from "../../../../../lib/mod-code";
+import { useHydrated } from "../../../../../lib/use-hydrated";
+import { fetchQuestions } from "../_api";
+import { CODE_REFUSED_MESSAGE, isCodeRefused } from "../../../../../lib/http";
 import { AdminGate } from "../../denominations/_components/_AdminGate";
 import { QuestionEditor } from "./_QuestionEditor";
 
@@ -18,50 +20,56 @@ import { QuestionEditor } from "./_QuestionEditor";
  * the list's real page size is capped at 200, so asking for 1 is cheap.
  */
 export function QuestionCreatePage() {
-  const [code, setCode] = useState<string | null>(null);
+  const code = useModCode();
+  const hydrated = useHydrated();
   const [categories, setCategories] = useState<string[] | null>(null);
-  const [booting, setBooting] = useState(true);
   const [gateBusy, setGateBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   const load = useCallback(async (adminCode: string) => {
-    setError(null);
     try {
       const response = await fetchQuestions(adminCode, "all", 1);
       setCategories(response.categories);
+      setError(null);
     } catch (caught) {
       const message = caught instanceof Error ? caught.message : "Could not load the categories.";
-      if (message === CODE_REFUSED) {
+      if (isCodeRefused(caught)) {
         forgetModCode();
-        setCode(null);
         setCategories(null);
-        setError(CODE_REFUSED);
+        setError(CODE_REFUSED_MESSAGE);
       } else {
         setError(message);
       }
     }
   }, []);
 
+  // One load per code: the stored code once hydration finishes, then each unlock.
+  // The effect cleanup drops the gate spinner of a load that was superseded.
   useEffect(() => {
-    const stored = readModCode();
-    if (stored === null) {
-      setBooting(false);
-      return;
-    }
-    setCode(stored);
-    void load(stored).finally(() => setBooting(false));
-  }, [load]);
+    if (!hydrated || code === null) return;
+    let cancelled = false;
+    void (async () => {
+      await load(code);
+      if (!cancelled) setGateBusy(false);
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [hydrated, code, load]);
+
+  // Still deciding: before hydration, or loading the category list behind the
+  // gate. An unlock in flight keeps the gate up (busy) instead of this splash.
+  const booting =
+    !hydrated ||
+    (code !== null && categories === null && error === null && !gateBusy);
 
   function unlock(nextCode: string) {
     setGateBusy(true);
     rememberModCode(nextCode);
-    setCode(nextCode);
-    void load(nextCode).finally(() => setGateBusy(false));
   }
 
   function lock() {
     forgetModCode();
-    setCode(null);
     setCategories(null);
     setError(null);
   }
