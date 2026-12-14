@@ -3,10 +3,10 @@ import type {
   UserResponse,
   CalculateResponse,
   DevProfileResponse,
-} from "../app/christian-denominations/_types";
+} from "../app/[locale]/christian-denominations/_types";
 import type { RoadmapData, RoadmapStatus } from "./roadmap";
 
-import { getApiUrl } from "../app/christian-denominations/_helpers";
+import { getApiUrl } from "../app/[locale]/christian-denominations/_helpers";
 import { d1LimitErrorFromBody } from "./d1-limit";
 
 /**

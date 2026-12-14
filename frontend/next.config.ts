@@ -1,5 +1,6 @@
 import path from "node:path";
 import type { NextConfig } from "next";
+import createNextIntlPlugin from "next-intl/plugin";
 
 // Deployment note: this app is built for Cloudflare Pages with the
 // @cloudflare/next-on-pages adapter (see README → Frontend Deployment).
@@ -44,6 +45,8 @@ const nextConfig: NextConfig = {
   experimental: { externalDir: true },
 };
 
-export default nextConfig;
+const withNextIntl = createNextIntlPlugin("./i18n/request.ts");
+
+export default withNextIntl(nextConfig);
 
 

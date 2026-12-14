@@ -1,0 +1,15 @@
+term,zh-Hans,definition,context
+Roadmap,,The full build-plan page at /roadmap,Page title and navigation label. Capitalised as a page name.
+Build plan,,The eyebrow above the roadmap page title,Shorter than the page title; describes the page as a plan.
+Milestone,,One of the three editorial groupings on the roadmap: Beta / Official launch / Extensions,Each milestone card groups several phases.
+Phase,,One of the eight numbered build phases in the roadmap spreadsheet. Rendered as Phase 1 … Phases 4–5,"Phase labels come from the English spreadsheet (pilot leaves them as data)."
+Task,,"One row of the roadmap spreadsheet (displayId, name, description)",Row-level content comes from the database and is not part of this UI pilot.
+Implemented live,,Roadmap task status: the feature is shipped and live for visitors,Status wording is shared with the landing-page milestones via lib/roadmap.ts (not yet migrated).
+Implemented locally,,Roadmap task status: the work is done on a local build but not live,Status wording is shared with the landing-page milestones via lib/roadmap.ts (not yet migrated).
+In progress,,Roadmap task status: work has started and is not finished,Status wording is shared with the landing-page milestones via lib/roadmap.ts (not yet migrated).
+Not started,,Roadmap task status: no work has started,Status wording is shared with the landing-page milestones via lib/roadmap.ts (not yet migrated).
+Changelog,,The date-ordered history page at /changelog,Linked from the roadmap lede and footnote and from each task's Latest commit link.
+Task: p0-01,,A commit trailer that names the roadmap task a commit belongs to,Appears inside the roadmap footnote as <code>Task: p0-01</code>. Keep the literal format when translating the sentence around it.
+Beta,,First milestone name: the quick quiz open to everyone,Milestone names come from lib/roadmap.ts and are not yet in the message catalog.
+Official launch,,Second milestone name: the full standard experience,See above.
+Extensions,,Third milestone name: depth and extra tools,See above.
