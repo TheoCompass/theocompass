@@ -11,9 +11,22 @@
 import type { ChangelogEntry } from "./changelog";
 
 /** The newest commit's date: "the changelog is current up to here". */
-export const GENERATED_AT = "2026-12-14T17:53:19.000Z";
+export const GENERATED_AT = "2026-12-14T19:43:40.000Z";
 
 export const ENTRIES: ChangelogEntry[] = [
+  {
+    "sha": "5852ae8d845863127879ee587a70d074246393f7",
+    "short": "5852ae8",
+    "date": "2026-12-14T19:43:40.000Z",
+    "type": "refactor",
+    "scope": "web",
+    "subject": "establish frontend quality gate and untangle quiz/network layers",
+    "lead": "add frontend test/typecheck scripts, CI workflow, and lint ignores for build output",
+    "tasks": [],
+    "merge": false,
+    "housekeeping": false,
+    "url": "https://github.com/TheoCompass/theocompass/commit/5852ae8d845863127879ee587a70d074246393f7"
+  },
   {
     "sha": "d82041e4155cdf1f8c1cdab847fe408a2e33b64c",
     "short": "d82041e",
