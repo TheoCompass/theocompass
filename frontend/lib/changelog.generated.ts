@@ -1952,19 +1952,6 @@ export const ENTRIES: ChangelogEntry[] = [
     "url": "https://github.com/TheoCompass/theocompass/commit/59aa48672a0b04044171c78449ac6d6da7aa63fd"
   },
   {
-    "sha": "cea34340395190cd275b2e5a786f62f22c51d51a",
-    "short": "cea3434",
-    "date": "2026-11-07T13:52:10.000Z",
-    "type": "merge",
-    "scope": null,
-    "subject": "Merge chore/repo-hygiene: reattach local working copy and ignore regenerable artifacts",
-    "lead": "",
-    "tasks": [],
-    "merge": true,
-    "housekeeping": true,
-    "url": "https://github.com/TheoCompass/theocompass/commit/cea34340395190cd275b2e5a786f62f22c51d51a"
-  },
-  {
     "sha": "710eeb3b580e22b8f145cc1b0da1308aeaf944f8",
     "short": "710eeb3",
     "date": "2026-11-07T13:50:50.000Z",
@@ -1976,19 +1963,6 @@ export const ENTRIES: ChangelogEntry[] = [
     "merge": false,
     "housekeeping": true,
     "url": "https://github.com/TheoCompass/theocompass/commit/710eeb3b580e22b8f145cc1b0da1308aeaf944f8"
-  },
-  {
-    "sha": "cd08a3ff5df39ea693c88a78a361f3e72e574b6a",
-    "short": "cd08a3f",
-    "date": "2026-05-17T02:21:02.000Z",
-    "type": "merge",
-    "scope": null,
-    "subject": "Merge pull request #1 from TheoCompass/beta-v2-prep",
-    "lead": "feat(beta): v2.0 Open Beta launch — 230 denominations, taxonomy refactor & full component architecture",
-    "tasks": [],
-    "merge": true,
-    "housekeeping": true,
-    "url": "https://github.com/TheoCompass/theocompass/commit/cd08a3ff5df39ea693c88a78a361f3e72e574b6a"
   },
   {
     "sha": "62e312118b88c252ac3dc6f1b667bfe13553f1de",
