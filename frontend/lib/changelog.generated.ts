@@ -11,9 +11,22 @@
 import type { ChangelogEntry } from "./changelog";
 
 /** The newest commit's date: "the changelog is current up to here". */
-export const GENERATED_AT = "2026-12-14T17:05:53.000Z";
+export const GENERATED_AT = "2026-12-14T17:53:19.000Z";
 
 export const ENTRIES: ChangelogEntry[] = [
+  {
+    "sha": "d82041e4155cdf1f8c1cdab847fe408a2e33b64c",
+    "short": "d82041e",
+    "date": "2026-12-14T17:53:19.000Z",
+    "type": "fix",
+    "scope": "deploy",
+    "subject": "skip middleware on rewritten locale route key",
+    "lead": "",
+    "tasks": [],
+    "merge": false,
+    "housekeeping": false,
+    "url": "https://github.com/TheoCompass/theocompass/commit/d82041e4155cdf1f8c1cdab847fe408a2e33b64c"
+  },
   {
     "sha": "1143d0c39a965e2cfee4c32f5e0287c928546a5d",
     "short": "1143d0c",
