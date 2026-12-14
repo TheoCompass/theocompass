@@ -55,6 +55,14 @@ const NOISE_MERGE = /^Merge (pull request|branch|remote-tracking|chore)/i;
  */
 const isSnapshotCommit = (entry) =>
   entry.type === "chore" && (entry.scope ?? "").toLowerCase() === "changelog";
+/**
+ * A merge with no content of its own (GitHub's "Merge pull request", a local
+ * branch merge, etc.). It is already housekeeping; omitting it as well keeps a
+ * PR merge from invalidating the checked-in snapshot after the branch was
+ * verified, while explicit content merges (`merge: ...`) stay in the changelog.
+ */
+export const isNoiseMergeCommit = (entry) =>
+  entry.type === "merge" && entry.housekeeping;
 /** `feat(scope)!: subject` — the shape every commit in this repo already uses. */
 export const CONVENTIONAL = /^([A-Za-z]+)(?:\(([^)]+)\))?!?:\s+(.+)$/;
 /** `Task: p1-03` / `Tasks: 1.3, p2-07` — the only manual input this page needs. */
@@ -323,7 +331,7 @@ export async function collectEntries({
   const unresolved = new Set();
   const entries = [...bySha.values()]
     .map((commit) => toEntry(commit, tasks, unresolved))
-    .filter((entry) => !isSnapshotCommit(entry));
+    .filter((entry) => !isSnapshotCommit(entry) && !isNoiseMergeCommit(entry));
   entries.sort(compare);
 
   return { entries, unresolved, apiCount: bySha.size - local.length, gitCount: local.length };

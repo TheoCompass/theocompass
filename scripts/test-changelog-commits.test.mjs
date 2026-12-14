@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { toEntry, HOUSEKEEPING_TYPES } from "./lib/changelog-commits.mjs";
+import { toEntry, HOUSEKEEPING_TYPES, isNoiseMergeCommit } from "./lib/changelog-commits.mjs";
 
 const SHA = "0123456789abcdef0123456789abcdef01234567";
 const DATE = "2026-01-01T00:00:00.000Z";
@@ -42,6 +42,24 @@ test("noise merges are housekeeping, a content merge is not", () => {
   }
   const real = toEntry(commit({ subject: "Merge main into feat/keep", parents: ["a", "b"] }), emptyTasks(), new Set());
   assert.equal(real.housekeeping, false);
+});
+
+test("the snapshot omits merge-only noise but keeps content merges and regular commits", () => {
+  const noise = toEntry(
+    commit({ subject: "Merge pull request #12 from owner/branch", parents: ["a", "b"] }),
+    emptyTasks(),
+    new Set(),
+  );
+  const contentMerge = toEntry(
+    commit({ subject: "Merge main into feat/keep", parents: ["a", "b"] }),
+    emptyTasks(),
+    new Set(),
+  );
+
+  assert.equal(isNoiseMergeCommit(noise), true);
+  assert.equal(isNoiseMergeCommit(contentMerge), false);
+  assert.equal(isNoiseMergeCommit(entry({ subject: "chore: tidy" })), false);
+  assert.equal(isNoiseMergeCommit(entry()), false);
 });
 
 test("Co-authored-by and Signed-off-by never reach the quote", () => {
