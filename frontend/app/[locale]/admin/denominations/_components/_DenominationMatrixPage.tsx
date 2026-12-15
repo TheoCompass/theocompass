@@ -1,7 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { usePathname, useRouter } from "../../../../../i18n/navigation";
+import { useSearchParams } from "next/navigation";
 import { Breadcrumbs } from "../../../_components/_Breadcrumbs";
 import { Button } from "../../../_components/_Button";
 import { Container } from "../../../_components/_Container";

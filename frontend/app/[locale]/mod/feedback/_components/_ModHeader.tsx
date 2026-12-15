@@ -1,8 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { Link } from "../../../../../i18n/navigation";
+import { useRouter } from "../../../../../i18n/navigation";
 import { ArrowLeft, House, Lock, Map } from "lucide-react";
 import { Container } from "../../../_components/_Container";
 import { AdminNav } from "../../../admin/_components/_AdminNav";

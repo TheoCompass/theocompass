@@ -1,8 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
-import Link from "next/link";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { Link, usePathname, useRouter } from "../../../../../i18n/navigation";
+import { useSearchParams } from "next/navigation";
 import { AlertTriangle, RotateCcw } from "lucide-react";
 import { Button } from "../../../_components/_Button";
 import { Container } from "../../../_components/_Container";
@@ -115,14 +115,28 @@ function matchesColumnFilters(row: DenominationSummary, filters: Record<ColumnKe
 
 function validationCell(row: DenominationSummary) {
   if (row.validation.ok) {
-    return <span className="text-meta text-ink-muted">ok</span>;
+    return (
+      <span className="text-meta text-ink-muted" data-testid={"admin-denomination-validation-" + row.id}>
+        ok
+      </span>
+    );
   }
   return (
     <span
-      className="num text-meta font-semibold text-punch-ink"
-      title={row.validation.first_error ?? undefined}
+      className="block max-w-[20rem]"
+      data-testid={"admin-denomination-validation-" + row.id}
     >
-      {row.validation.error_count} {row.validation.error_count === 1 ? "error" : "errors"}
+      <span className="num text-meta font-semibold text-punch-ink">
+        {row.validation.error_count} {row.validation.error_count === 1 ? "error" : "errors"}
+      </span>
+      {row.validation.first_error !== null && (
+        <span
+          className="mt-1 block whitespace-normal break-words text-meta leading-snug text-ink-muted"
+          data-testid={"admin-denomination-first-error-" + row.id}
+        >
+          {row.validation.first_error}
+        </span>
+      )}
     </span>
   );
 }
@@ -511,6 +525,12 @@ export function DenominationList() {
                           <dt className="meta">Quick</dt>
                           <dd className="num text-control text-ink-soft">
                             {row.quick_answered}/{row.quick_total}
+                          </dd>
+                        </div>
+                        <div>
+                          <dt className="meta">Status</dt>
+                          <dd className="text-control text-ink-soft">
+                            {row.is_active ? "Active" : "Historic"}
                           </dd>
                         </div>
                         <div>

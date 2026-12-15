@@ -1,8 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Lock } from "lucide-react";
-import { Button } from "../../../_components/_Button";
+import { CodeGateField, CodeGateSubmit } from "../../../_components/_CodeGate";
 import { SectionIntro } from "../../../_components/_Heading";
 
 /**
@@ -39,24 +38,9 @@ export function AdminGate({
           if (trimmed !== "") onSubmit(trimmed);
         }}
       >
-        <label className="meta block" htmlFor="admin-code">
-          Moderator code
-        </label>
-        <div className="mt-1.5 flex items-center gap-2">
-          <input
-            id="admin-code"
-            name="admin-code"
-            type="password"
-            autoComplete="current-password"
-            value={code}
-            onChange={(event) => setCode(event.target.value)}
-            className="field min-w-0 flex-1 bg-paper px-3 py-2 text-body text-ink"
-          />
-          <Button type="submit" size="sm" disabled={busy || code.trim() === ""}>
-            <Lock aria-hidden="true" className="h-4 w-4" strokeWidth={1.75} />
-            {busy ? "Checking" : "Unlock"}
-          </Button>
-        </div>
+        <CodeGateField id="admin-code" value={code} onChange={setCode} busy={busy}>
+          <CodeGateSubmit busy={busy} disabled={code.trim() === ""} />
+        </CodeGateField>
       </form>
 
       {error !== null && (

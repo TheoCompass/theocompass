@@ -15,6 +15,7 @@ import { isCodeRefused } from "../../../../../lib/http";
 import { D1_LIMIT_HEADING, d1LimitMessage, isD1LimitError } from "../../../../../lib/d1-limit";
 import { forgetModCode, readModCode, rememberModCode } from "../../../../../lib/mod-code";
 import { Button } from "../../../_components/_Button";
+import { CodeGateField, CodeGateSubmit } from "../../../_components/_CodeGate";
 import { Dialog } from "../../../_components/_Dialog";
 import { SectionIntro } from "../../../_components/_Heading";
 import { ModHeader } from "./_ModHeader";
@@ -259,22 +260,9 @@ function Gate({
         }}
         className="mt-6"
       >
-        <label htmlFor="mod-code" className="meta">
-          Access code
-        </label>
-        <div className="mt-1.5 flex gap-2">
-          <input
-            id="mod-code"
-            type="password"
-            autoComplete="off"
-            value={code}
-            onChange={(event) => setCode(event.target.value)}
-            className="field min-w-0 flex-1 bg-paper px-3 py-2 text-body text-ink"
-          />
-          <Button type="submit" size="sm" disabled={busy || !code.trim()} className="shrink-0">
-            {busy ? "Checking…" : "Unlock"}
-          </Button>
-        </div>
+        <CodeGateField id="mod-code" value={code} onChange={setCode} busy={busy}>
+          <CodeGateSubmit busy={busy} disabled={!code.trim()} />
+        </CodeGateField>
       </form>
 
       {error && (

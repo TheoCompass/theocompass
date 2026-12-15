@@ -422,10 +422,10 @@ function MatrixTable({
   expanded?: (rowKey: string) => ReactNode;
 }) {
   return (
-    <div className="card mt-4 overflow-x-auto p-0">
+    <div className="card mt-4 max-h-[70vh] overflow-auto p-0">
       <table className="w-full min-w-[76rem] border-collapse text-left">
         <caption className="sr-only">{caption}</caption>
-        <thead>
+        <thead className="sticky top-0 z-20 bg-paper-raised">
           <tr className="border-b border-rule">
             <th
               scope="col"

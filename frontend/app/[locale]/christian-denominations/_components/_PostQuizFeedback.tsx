@@ -11,7 +11,7 @@ import {
   type KeyboardEvent,
 } from "react";
 import { Check, Search, Star } from "lucide-react";
-import Link from "next/link";
+import { Link } from "../../../../i18n/navigation";
 import { createClientId, submitQuizFeedback, type FeedbackStance } from "../../../../lib/api";
 import { trackEvent } from "../../../../lib/gtag";
 import { APP_VERSION } from "../../../../lib/site";

@@ -29,9 +29,12 @@ export function siteDescription(axisCount: number): string {
  * existed on the landing page, the roadmap linked back to `/`, and the changelog
  * linked to the roadmap but not to the quiz. One list, and a link can only be
  * wrong for every page at once.
+ *
+ * The quiz is not in this list: the masthead already carries its "Start the
+ * quiz" call to action right beside these links, so a second link to the same
+ * page only competed with it.
  */
 export const SITE_NAV = [
-  { href: "/christian-denominations", label: "The quiz" },
   { href: "/denominations", label: "Denominations" },
   { href: "/roadmap", label: "Roadmap" },
   { href: "/changelog", label: "Changelog" },

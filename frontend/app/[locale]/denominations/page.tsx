@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { getPathname, Link } from "../../../i18n/navigation";
 import {
   ArrowLeft,
   ArrowUpRight,
@@ -14,6 +14,7 @@ import { SiteFooter } from "../_components/_SiteFooter";
 import { Button, ButtonLink, buttonClasses } from "../_components/_Button";
 import { ModeratorLink } from "../_components/_ModeratorLink";
 import { QuizEntryButton } from "../_components/_QuizEntryButton";
+import { FilterPills } from "../_components/_FilterPills";
 import { DENOMINATION_COUNT } from "../../../lib/site";
 import {
   fetchPublicDenominations,
@@ -53,6 +54,7 @@ export const metadata: Metadata = {
 };
 
 interface DenominationsPageProps {
+  params: Promise<{ locale: string }>;
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }
 
@@ -131,7 +133,9 @@ function metaLine(denomination: PublicDenominationSummary): string {
   return parts.join(" · ");
 }
 
-export default async function DenominationsPage({ searchParams }: DenominationsPageProps) {
+export default async function DenominationsPage({ params: routeParams, searchParams }: DenominationsPageProps) {
+  const { locale } = await routeParams;
+  const formAction = getPathname({ locale, href: "/denominations" });
   const params = await searchParams;
   const family = first(params.family).trim();
   const query = first(params.q).trim();
@@ -269,33 +273,21 @@ export default async function DenominationsPage({ searchParams }: DenominationsP
 
       <Container as="main" id="main-content" width="page" className="flex-1 pb-12 pt-8">
         <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-          <div
-            role="group"
-            aria-label="Tradition status"
-            className="inline-flex flex-wrap items-center gap-1 rounded-card border border-rule bg-paper-raised p-1"
-          >
-            {STATUS_OPTIONS.map((option) => {
-              const active = status === option.key;
-              return (
-                <Link
-                  key={option.key}
-                  href={href({ status: option.key === "all" ? null : option.key, page: null })}
-                  aria-current={active ? "true" : undefined}
-                  className={[
-                    "inline-flex min-h-8 items-center gap-1.5 rounded-card px-2.5 text-control transition-colors",
-                    active
-                      ? "bg-muted-soft font-medium text-ink"
-                      : "text-ink-soft hover:bg-muted-soft hover:text-ink",
-                  ].join(" ")}
-                >
-                  {option.label}
-                  <span className="num text-meta text-ink-muted">
-                    {option.key === "all" ? all.length : option.key === "active" ? activeCount : historicCount}
-                  </span>
-                </Link>
-              );
-            })}
-          </div>
+          <FilterPills
+            ariaLabel="Tradition status"
+            items={STATUS_OPTIONS.map((option) => ({
+              key: option.key,
+              label: option.label,
+              count:
+                option.key === "all"
+                  ? all.length
+                  : option.key === "active"
+                    ? activeCount
+                    : historicCount,
+              active: status === option.key,
+              href: href({ status: option.key === "all" ? null : option.key, page: null }),
+            }))}
+          />
         </div>
 
         {family !== "" && (
@@ -403,8 +395,8 @@ export default async function DenominationsPage({ searchParams }: DenominationsP
               })}
             </div>
 
-            <FilterDisclosure active={activeFilters}>
-            <form method="get" action="/denominations">
+            <FilterDisclosure>
+            <form method="get" action={formAction}>
               {fromResults && <input type="hidden" name="from" value="results" />}
               {status !== "all" && <input type="hidden" name="status" value={status} />}
               {family !== "" && <input type="hidden" name="family" value={family} />}

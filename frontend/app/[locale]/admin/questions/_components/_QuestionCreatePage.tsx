@@ -86,7 +86,7 @@ export function QuestionCreatePage() {
     return (
       <AdminGate
         title="New question"
-        lede="Unlocking opens the question form. A new question starts with two options and scoring at zero on every axis, so it waits in the needs-scoring queue until slice 3."
+        lede="Unlocking opens the question form. A new question starts with two options and scoring at zero on every axis, so it waits in the needs-scoring queue until its scores are filled in."
         onSubmit={unlock}
         busy={gateBusy}
         error={error}

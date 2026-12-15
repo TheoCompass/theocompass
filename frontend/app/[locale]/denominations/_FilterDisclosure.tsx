@@ -1,38 +1,19 @@
-"use client";
-
-import { useState, type ReactNode } from "react";
-import { ChevronDown } from "lucide-react";
+import type { ReactNode } from "react";
 
 /**
- * The mobile filter panel is a 500px wall if it starts open. Keep the desktop
- * panel in the page flow, but let a phone start with the two controls it needs
- * and reveal the rest on demand.
+ * The filter panel wrapped in the one card recipe.
+ *
+ * It used to be a client-side disclosure that started closed on phones, which
+ * made every filter after the first two unreachable without JavaScript. It is
+ * now plain server markup: always in the page and always open. A small heading
+ * marks the panel on phones, where it sits between the family list and the
+ * results.
  */
-export function FilterDisclosure({
-  active,
-  children,
-}: {
-  active: boolean;
-  children: ReactNode;
-}) {
-  const [open, setOpen] = useState(false);
-
+export function FilterDisclosure({ children }: { children: ReactNode }) {
   return (
     <div className="well p-3 md:p-4">
-      <button
-        type="button"
-        onClick={() => setOpen((value) => !value)}
-        aria-expanded={open}
-        className="flex min-h-10 w-full items-center justify-between gap-3 text-left md:hidden"
-      >
-        <span className="meta">Filters{active ? " · active" : ""}</span>
-        <ChevronDown
-          aria-hidden
-          className={`h-4 w-4 shrink-0 text-ink-muted transition-transform ${open ? "rotate-180" : ""}`}
-          strokeWidth={1.75}
-        />
-      </button>
-      <div className={open ? "mt-3 md:mt-0" : "mt-3 hidden md:block"}>{children}</div>
+      <p className="meta md:hidden">Filters</p>
+      <div className="mt-3">{children}</div>
     </div>
   );
 }

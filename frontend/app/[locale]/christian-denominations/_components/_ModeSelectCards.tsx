@@ -2,6 +2,7 @@
 
 import { Compass, Microscope, MoveRight, Zap } from "lucide-react";
 import { Heading } from "../../_components/_Heading";
+import { COMMUNITY } from "../../../../lib/site";
 
 interface ModeSelectCardsProps {
   savedMode: string | null;
@@ -22,18 +23,27 @@ interface ModeSelectCardsProps {
  * card reads as broken rather than as "not yet". A dashed border, a
  * `text-ink-soft` title and the meta line say it in words that pass.
  *
+ * The unavailable pair are real disabled buttons, not `aria-disabled` ones: a
+ * control that announces as disabled must not open an alert when pressed. The
+ * explanation and the way to hear about the launch sit under the cards instead.
+ *
  * The old left rail is gone too: a 2px accent bar as the card's only border made
  * each mode look like a tab glued to the page edge. The primary mode is now a
  * full hairline `border-accent` box with an accent-washed icon plate, which is
  * the same emphasis said in the system's vocabulary.
  */
 export function ModeSelectCards({ savedMode, onSelectQuick }: ModeSelectCardsProps) {
-  const comingSoon = () =>
-    alert(
-      "Standard Mode (60 questions, ~60 min) and Deep Mode (120 questions, ~120 min) are coming soon. Subscribe on r/TheoCompass for updates!"
-    );
-
-  const modes = [
+  const modes: Array<{
+    key: string;
+    name: string;
+    questions: string;
+    minutes: string;
+    blurb: string;
+    note: string;
+    icon: typeof Zap;
+    available: boolean;
+    onClick?: () => void;
+  }> = [
     {
       key: "quick",
       name: "Quick",
@@ -54,7 +64,6 @@ export function ModeSelectCards({ savedMode, onSelectQuick }: ModeSelectCardsPro
       note: "Balanced",
       icon: Compass,
       available: false,
-      onClick: comingSoon,
     },
     {
       key: "deep",
@@ -65,12 +74,12 @@ export function ModeSelectCards({ savedMode, onSelectQuick }: ModeSelectCardsPro
       note: "Deep dive",
       icon: Microscope,
       available: false,
-      onClick: comingSoon,
     },
   ];
 
   return (
-    <div className="grid w-full grid-cols-1 gap-3 md:grid-cols-3 md:gap-4">
+    <>
+      <div className="grid w-full grid-cols-1 gap-3 md:grid-cols-3 md:gap-4">
       {modes.map((mode) => {
         const Icon = mode.icon;
         const isPrimary = mode.key === "quick";
@@ -80,13 +89,13 @@ export function ModeSelectCards({ savedMode, onSelectQuick }: ModeSelectCardsPro
             key={mode.key}
             type="button"
             onClick={mode.onClick}
-            aria-disabled={!mode.available}
-            className={`lift flex items-center gap-3 rounded-card border p-4 text-left transition-colors md:flex-col md:items-stretch md:gap-0 md:p-6 ${
+            disabled={!mode.available}
+            className={`flex items-center gap-3 rounded-card border p-4 text-left transition-colors md:flex-col md:items-stretch md:gap-0 md:p-6 ${
               isPrimary
-                ? "border-accent bg-paper-raised shadow-plate hover:bg-accent-soft/40"
+                ? "lift border-accent bg-paper-raised shadow-plate hover:bg-accent-soft/40"
                 : mode.available
-                  ? "border-rule bg-paper-raised shadow-plate hover:border-rule-strong hover:bg-cerulean-50"
-                  : "border-dashed border-rule-strong bg-paper hover:bg-muted-soft/60"
+                  ? "lift border-rule bg-paper-raised shadow-plate hover:border-rule-strong hover:bg-cerulean-50"
+                  : "cursor-not-allowed border-dashed border-rule-strong bg-paper"
             }`}
           >
             <span
@@ -162,6 +171,19 @@ export function ModeSelectCards({ savedMode, onSelectQuick }: ModeSelectCardsPro
           </button>
         );
       })}
-    </div>
+      </div>
+      <p className="mt-4 text-body leading-relaxed text-ink-soft">
+        Standard and Deep are not open yet.{" "}
+        <a
+          href={COMMUNITY.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="font-medium text-accent-ink underline decoration-accent-ink/40 underline-offset-2 hover:decoration-accent-ink"
+        >
+          Follow r/TheoCompass for updates
+        </a>
+        .
+      </p>
+    </>
   );
 }

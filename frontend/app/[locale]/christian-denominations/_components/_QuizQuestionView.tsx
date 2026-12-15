@@ -19,6 +19,7 @@ import { ChoiceCard } from "./_ChoiceCard";
 import { SILENCE_COPY, SilenceCard } from "./_SilenceCard";
 import { QuizHelpButton } from "./_QuizHelp";
 import { ReportIssueButton } from "./_ReportIssue";
+import { nextRadioFromKey } from "./_radioKeys";
 
 /**
  * A stepped slider with a painted track, tick marks and a live readout.
@@ -255,7 +256,16 @@ export function QuizQuestionView({
   const selectedAnswerIndex = displayAnswers.findIndex((answer) =>
     selectedAnswers.includes(answer.id),
   );
-  const answerTabStop = selectedAnswerIndex >= 0 ? selectedAnswerIndex : 0;
+  // One roving tab stop for the whole single-choice group, including the
+  // "None of the above" card: the chosen answer, else that fallback when it is
+  // chosen, else the first answer. Without this, choosing "None of the above"
+  // left both it and answer 0 in the tab order.
+  const answerTabStop =
+    selectedAnswerIndex >= 0
+      ? selectedAnswerIndex
+      : noneOfAboveSelected
+        ? displayAnswers.length
+        : 0;
   // Some questions offer a "primary" position; there the tolerance slider asks
   // how many alternatives are acceptable around it. Elsewhere it explains the
   // current level. Both are the old, concrete wording, not the axis name.
@@ -275,40 +285,15 @@ export function QuizQuestionView({
     event: ReactKeyboardEvent<HTMLDivElement>,
     onMove: (index: number) => void,
   ) => {
-    if (
-      !["ArrowDown", "ArrowRight", "ArrowUp", "ArrowLeft", "Home", "End"].includes(
-        event.key,
-      )
-    ) {
-      return;
-    }
-
-    const target = event.target;
-    if (!(target instanceof HTMLElement) || !target.closest('[role="radio"]')) return;
-
+    const target = nextRadioFromKey(event);
+    if (!target) return;
     const radios = Array.from(
       event.currentTarget.querySelectorAll<HTMLButtonElement>('[role="radio"]'),
     );
-    if (radios.length === 0) return;
-
-    event.preventDefault();
-    const current = Math.max(
-      0,
-      radios.indexOf(target.closest('[role="radio"]') as HTMLButtonElement),
-    );
-    let next = current;
-    if (event.key === "ArrowDown" || event.key === "ArrowRight") {
-      next = (current + 1) % radios.length;
-    } else if (event.key === "ArrowUp" || event.key === "ArrowLeft") {
-      next = (current - 1 + radios.length) % radios.length;
-    } else if (event.key === "Home") {
-      next = 0;
-    } else if (event.key === "End") {
-      next = radios.length - 1;
-    }
-
+    const next = radios.indexOf(target);
+    if (next < 0) return;
     onMove(next);
-    radios[next]?.focus();
+    target.focus();
   };
 
   const answersSection = (
@@ -404,7 +389,7 @@ export function QuizQuestionView({
           tabIndex={
             multiSelectEnabled
               ? undefined
-              : noneOfAboveSelected
+              : answerTabStop === displayAnswers.length
                 ? 0
                 : -1
           }
@@ -605,4 +590,3 @@ export function QuizQuestionView({
     </main>
   );
 }
-

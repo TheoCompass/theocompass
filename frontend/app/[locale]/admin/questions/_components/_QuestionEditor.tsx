@@ -2,7 +2,7 @@
 
 import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import type { ChangeEvent } from "react";
-import { useRouter } from "next/navigation";
+import { useRouter } from "../../../../../i18n/navigation";
 import { AlertTriangle, Info, Plus, Trash2 } from "lucide-react";
 import { Breadcrumbs } from "../../../_components/_Breadcrumbs";
 import { Button } from "../../../_components/_Button";

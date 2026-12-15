@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { useTranslations } from "next-intl";
+import { getTranslations } from "next-intl/server";
+import { Link } from "../../../i18n/navigation";
 import { ArrowUpRight } from "lucide-react";
 import {
   ENTRIES,
@@ -46,14 +48,28 @@ export const metadata: Metadata = {
   },
 };
 
+/** Which catalog key carries the human label for a conventional-commit type. */
+const TYPE_KEY: Record<string, string> = {
+  feat: "type_added",
+  fix: "type_fixed",
+  perf: "type_faster",
+  docs: "type_docs",
+  refactor: "type_refactor",
+  merge: "type_merged",
+  chore: "type_housekeeping",
+  ci: "type_housekeeping",
+  build: "type_housekeeping",
+};
+
 /** The commit type as a chip, in the roadmap's visual language. */
 function TypeChip({ type }: { type: string }) {
+  const t = useTranslations("changelog");
   const meta = changelogTypeMeta(type);
   return (
     <span
       className={`meta inline-flex items-center px-1.5 py-0.5 font-semibold ${meta.chip}`}
     >
-      {meta.label}
+      {t(TYPE_KEY[type] ?? "type_change")}
     </span>
   );
 }
@@ -71,6 +87,7 @@ function TypeChip({ type }: { type: string }) {
  * point at the commit that last touched it.
  */
 function CommitEntry({ entry }: { entry: ChangelogEntry }) {
+  const t = useTranslations("changelog");
   return (
     <li id={entry.short} className="scroll-mt-24 border-t border-rule py-4">
       <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
@@ -101,7 +118,7 @@ function CommitEntry({ entry }: { entry: ChangelogEntry }) {
             aria-label={`Task ${task.label}: ${task.name} on the roadmap`}
             className="meta rounded-card border border-rule px-1.5 py-[0.05rem] text-ink-soft transition-colors hover:bg-muted-soft hover:text-ink"
           >
-            Task {task.label}
+            {t("task_link", { label: task.label })}
           </Link>
         ))}
 
@@ -119,7 +136,7 @@ function CommitEntry({ entry }: { entry: ChangelogEntry }) {
           rel="noopener noreferrer"
           className="ml-auto inline-flex items-center gap-1 text-micro text-ink-muted transition-colors hover:text-ink"
         >
-          Commit
+          {t("commit")}
           <ArrowUpRight aria-hidden="true" className="h-3 w-3" strokeWidth={1.75} />
         </a>
       </div>
@@ -137,13 +154,14 @@ function CommitEntry({ entry }: { entry: ChangelogEntry }) {
  * of that heading.
  */
 function MonthSection({ month }: { month: ChangelogMonth }) {
+  const t = useTranslations("changelog");
   return (
     <section id={month.key} className="scroll-mt-24">
       {/* The masthead is `h-14` plus its 1px `chrome-band` border; parking the
           month bar at `top-14` would tuck it one pixel under that border. */}
       <div className="sticky top-[calc(3.5rem+1px)] z-10 -mx-5 flex items-baseline justify-between gap-3 border-b border-rule bg-paper/95 px-5 py-2 backdrop-blur-md md:-mx-8 md:px-8 lg:-mx-10 lg:px-10">
         <Heading level={2}>{month.label}</Heading>
-        <span className="meta">{month.entries.length} changes</span>
+        <span className="meta">{t("change_count", { count: month.entries.length })}</span>
       </div>
       <ol>
         {month.entries.map((entry) => (
@@ -154,7 +172,13 @@ function MonthSection({ month }: { month: ChangelogMonth }) {
   );
 }
 
-export default function ChangelogPage() {
+export default async function ChangelogPage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "changelog" });
   const { product, housekeeping } = splitSections(ENTRIES);
   const months = groupByMonth(product);
 
@@ -167,31 +191,27 @@ export default function ChangelogPage() {
           <SectionIntro
             level={1}
             size="heading"
-            eyebrow="Changelog"
-            title="Every change, newest first"
+            eyebrow={t("eyebrow")}
+            title={t("title")}
             ledeClassName="max-w-[54ch]"
-            lede={
-              <>
-                TheoCompass is built in the open, one commit at a time. This page is generated
-                from the history of <code className="text-meta">main</code>, so it holds
-                what actually shipped rather than what a release note remembered to mention.
-              </>
-            }
+            lede={t.rich("lede", {
+              code: (chunks) => <code className="text-meta">{chunks}</code>,
+            })}
           />
 
           <dl className="mt-5 flex flex-wrap items-baseline gap-x-6 gap-y-2 border-y border-rule py-2.5">
             <div className="flex items-baseline gap-1.5">
-              <dt className="meta">Current to</dt>
+              <dt className="meta">{t("current_to")}</dt>
               <dd className="num text-micro text-ink-soft">
                 {formatBuildDate(GENERATED_AT.slice(0, 10))}
               </dd>
             </div>
             <div className="flex items-baseline gap-1.5">
-              <dt className="meta">Changes</dt>
+              <dt className="meta">{t("changes")}</dt>
               <dd className="num text-micro text-ink-soft">{product.length}</dd>
             </div>
             <div className="flex items-baseline gap-1.5">
-              <dt className="meta">Build</dt>
+              <dt className="meta">{t("build")}</dt>
               <dd className="num text-micro text-ink-soft">
                 {APP_VERSION} &middot; {APP_STAGE}
               </dd>
@@ -207,19 +227,19 @@ export default function ChangelogPage() {
           </div>
         ) : (
           <p className="mt-8 border-t border-rule pt-4 text-body leading-relaxed text-ink-soft">
-            Nothing published yet. The first change to reach <code className="text-meta">main</code>{" "}
-            will appear here.
+            {t.rich("empty", {
+              code: (chunks) => <code className="text-meta">{chunks}</code>,
+            })}
           </p>
         )}
 
         {housekeeping.length > 0 && (
           <details className="mt-10 border-t border-rule pt-4">
             <summary className="meta select-none transition-colors hover:text-ink">
-              Housekeeping ({housekeeping.length})
+              {t("housekeeping", { count: housekeeping.length })}
             </summary>
             <p className="mt-2 max-w-[54ch] text-body leading-relaxed text-ink-soft">
-              Dependencies, configuration, builds and merge commits: real work, but not
-              changes a reader can use. Kept here so the list above stays honest.
+              {t("housekeeping_note")}
             </p>
             <ol className="mt-3">
               {housekeeping.map((entry) => (
@@ -230,7 +250,7 @@ export default function ChangelogPage() {
         )}
 
         <p className="mt-12 border-t border-rule pt-5 text-micro text-ink-muted">
-          Generated from Git &middot; {ENTRIES.length} commits
+          {t("generated_from_git", { commits: ENTRIES.length })}
         </p>
       </Container>
 

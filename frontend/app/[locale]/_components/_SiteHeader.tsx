@@ -10,8 +10,7 @@ import { SITE_NAV } from "../../../lib/site";
 import { Link } from "../../../i18n/navigation";
 
 /** Which catalog key names each destination in `SITE_NAV`. */
-const NAV_KEYS: Record<(typeof SITE_NAV)[number]["href"], "nav_quiz" | "nav_denominations" | "nav_roadmap" | "nav_changelog"> = {
-  "/christian-denominations": "nav_quiz",
+const NAV_KEYS: Record<(typeof SITE_NAV)[number]["href"], "nav_denominations" | "nav_roadmap" | "nav_changelog"> = {
   "/denominations": "nav_denominations",
   "/roadmap": "nav_roadmap",
   "/changelog": "nav_changelog",
@@ -77,7 +76,7 @@ export function SiteHeader({
           {/* The suffix is the page's name for the width where the nav cannot
               say it. From `lg` the nav is on the row and marks the current page
               with `aria-current`, so the suffix is a second copy of the same
-              word — and the row is four destinations plus the quiz button,
+              word — and the row is three destinations plus the quiz button,
               which only fits the article column from `lg`. A page that passes
               `nav={false}` (`/roadmap`'s own row of controls takes that place)
               keeps the suffix at every width, because nothing else names it. */}

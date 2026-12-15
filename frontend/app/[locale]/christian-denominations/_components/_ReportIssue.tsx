@@ -1,6 +1,12 @@
 "use client";
 
-import { useId, useRef, useState, useSyncExternalStore } from "react";
+import {
+  useId,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type KeyboardEvent as ReactKeyboardEvent,
+} from "react";
 import { Check, Flag } from "lucide-react";
 import { IconButton } from "../../_components/_Button";
 import { DIALOG_BUTTON, Dialog } from "../../_components/_Dialog";
@@ -10,6 +16,7 @@ import { trackEvent } from "../../../../lib/gtag";
 import { APP_VERSION } from "../../../../lib/site";
 import { modeLabel } from "../_helpers";
 import type { Question } from "../_types";
+import { nextRadioFromKey } from "./_radioKeys";
 
 /**
  * The flag in the question's meta row, and the dialog behind it.
@@ -297,9 +304,30 @@ function ReportForm({
   failed: boolean;
   mailtoHref: string;
 }) {
+  const selectedIndex = ISSUE_OPTIONS.findIndex((option) => option.value === issueType);
+  const tabStopIndex = selectedIndex >= 0 ? selectedIndex : 0;
+
+  /** Arrows/Home/End move the radio and select it, like a native radio group. */
+  const moveIssueType = (event: ReactKeyboardEvent<HTMLDivElement>) => {
+    const target = nextRadioFromKey(event);
+    if (!target) return;
+    const radios = Array.from(
+      event.currentTarget.querySelectorAll<HTMLButtonElement>('[role="radio"]'),
+    );
+    const option = ISSUE_OPTIONS[radios.indexOf(target)];
+    if (!option) return;
+    onSelectType(option.value);
+    target.focus();
+  };
+
   return (
     <>
-      <div role="radiogroup" aria-label="What is wrong?" className="mt-4 space-y-2">
+      <div
+        role="radiogroup"
+        aria-label="What is wrong?"
+        className="mt-4 space-y-2"
+        onKeyDown={moveIssueType}
+      >
         {ISSUE_OPTIONS.map((option, index) => {
           const selected = issueType === option.value;
           return (
@@ -309,6 +337,7 @@ function ReportForm({
               type="button"
               role="radio"
               aria-checked={selected}
+              tabIndex={index === tabStopIndex ? 0 : -1}
               onClick={() => onSelectType(option.value)}
               className={`flex w-full items-start gap-4 rounded-card border p-4 text-left transition-colors ${
                 selected

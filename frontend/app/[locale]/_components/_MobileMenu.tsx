@@ -7,8 +7,7 @@ import { COMMUNITY, SITE_NAV } from "../../../lib/site";
 import { Link } from "../../../i18n/navigation";
 
 /** Which catalog key names each destination in `SITE_NAV`. */
-const NAV_KEYS: Record<(typeof SITE_NAV)[number]["href"], "nav_quiz" | "nav_denominations" | "nav_roadmap" | "nav_changelog"> = {
-  "/christian-denominations": "nav_quiz",
+const NAV_KEYS: Record<(typeof SITE_NAV)[number]["href"], "nav_denominations" | "nav_roadmap" | "nav_changelog"> = {
   "/denominations": "nav_denominations",
   "/roadmap": "nav_roadmap",
   "/changelog": "nav_changelog",
@@ -30,7 +29,7 @@ import { useModalA11y } from "./_useModalA11y";
  * moves into the sheet and returns to the hamburger, Tab stays inside it, and
  * Escape closes - all from `useModalA11y`, the same hook `_Dialog` uses. It used
  * to close on Escape and nothing else, so a keyboard user tabbed straight past
- * the four links into the page behind the scrim, and a screen reader never
+ * the links into the page behind the scrim, and a screen reader never
  * heard that the menu was a boundary at all.
  *
  * A resize to desktop closes it, from this component rather than the hook: an

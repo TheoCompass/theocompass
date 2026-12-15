@@ -1,8 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
-import Link from "next/link";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { Link, usePathname, useRouter } from "../../../../../i18n/navigation";
+import { useSearchParams } from "next/navigation";
 import { AlertTriangle, Plus, RotateCcw } from "lucide-react";
 import { Button, ButtonLink } from "../../../_components/_Button";
 import { Container } from "../../../_components/_Container";

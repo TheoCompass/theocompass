@@ -25,7 +25,8 @@ import { SectionIntro } from "../../_components/_Heading";
 import { Container } from "../../_components/_Container";
 import { SiteHeader } from "../../_components/_SiteHeader";
 import { SiteFooter } from "../../_components/_SiteFooter";
-import { Button, buttonClasses } from "../../_components/_Button";
+import { Button } from "../../_components/_Button";
+import { FilterPills } from "../../_components/_FilterPills";
 
 /**
  * The roadmap page's one client component.
@@ -56,7 +57,7 @@ function Summary({
   const started = startedOf(byStatus);
 
   const options: Array<{ value: Filter; label: string; count: number }> = [
-    { value: "all", label: "All", count: totals.tasks },
+    { value: "all", label: t("status_all"), count: totals.tasks },
     ...ROADMAP_STATUS_ORDER.map((status) => ({
       value: status,
       label: t(`status_${status}`),
@@ -95,37 +96,19 @@ function Summary({
         ))}
       </dl>
 
-      <div className="mt-4 flex flex-wrap gap-1.5 border-t border-rule pt-3">
-        {options.map((option) => {
-          const active = filter === option.value;
-          return (
-            <button
-              key={option.value}
-              type="button"
-              aria-pressed={active}
-              onClick={() => onFilterChange(option.value)}
-              className={buttonClasses({
-                variant: active ? "primary" : "secondary",
-                size: "sm",
-                className: "meta font-semibold",
-              })}
-            >
-              {option.value !== "all" && (
-                <span
-                  className={`h-1 w-1 shrink-0 rounded-full ${ROADMAP_STATUS_META[option.value].dot}`}
-                  aria-hidden="true"
-                />
-              )}
-              {option.label}
-              <span
-                className={`num font-semibold ${active ? "text-white" : "text-ink-muted"}`}
-              >
-                {option.count}
-              </span>
-            </button>
-          );
-        })}
-      </div>
+      <FilterPills
+        ariaLabel={a11y("roadmap_status_filter")}
+        className="mt-4"
+        items={options.map((option) => ({
+          key: option.value,
+          label: option.label,
+          count: option.count,
+          active: filter === option.value,
+          onClick: () => onFilterChange(option.value),
+          dotClassName:
+            option.value !== "all" ? ROADMAP_STATUS_META[option.value].dot : undefined,
+        }))}
+      />
     </section>
   );
 }

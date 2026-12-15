@@ -261,3 +261,47 @@ scoped as preview-quality work.
 2. **Group 2 — truthful quiz state and copy:** U3, U6, U7, U8, U9, U10, U11 (quiz parts).
 3. **Group 3 — directory and admin data safety:** U12, U13, U5, U22, U23, U11 (matrix part).
 4. **Group 4 — polish/consolidation:** U16, U24–U35.
+
+## Fix status (2026-12-15)
+
+Groups 1–3 landed in `4d07dff` (changelog snapshot refreshed in `b31eb08`). Group 4 is the final
+polish pass. Every finding below is fixed; the probes, axe checks and build results for each group
+are recorded in the session's completion reports.
+
+| # | Status | Fixed by |
+|---|---|---|
+| U1 | Fixed | Header and mobile drawer share the `lg` (64rem) breakpoint; tablet nav and footer consistent (Group 1a) |
+| U2 | Fixed | Shared `SiteFooter` and site nav added to roadmap/changelog chrome (Group 1a) |
+| U3 | Fixed | Per-question draft is stored with the quiz progress; reload restores the selected answer (Group 2a) |
+| U4 | Fixed | Focus moves to the next question heading; live region announces “Question n of 30” (Group 1d) |
+| U5 | Fixed | Dirty guards on editors, scoring, sources, matrix and ModHeader Back/Lock (Group 3d) |
+| U6 | Fixed | Leave dialog distinguishes saved and unsaved results; saved results keep answers (Group 2b) |
+| U7 | Fixed | Feedback card receives the top match shown on screen (Group 2c) |
+| U8 | Fixed | Status/Rank controls render only on the Matches tab (Group 2c) |
+| U9 | Fixed | Review answers returns to the quiz with saved results intact (Group 2b) |
+| U10 | Fixed | Export failure text is shown inline in the results header (Group 2d) |
+| U11 | Fixed | Feedback failure is a focused `role="alert"`; tutorial error announces and offers Try Again; source-panel notices always render (Groups 2e, 3c) |
+| U12 | Fixed | Directory GET form carries family and other parameters; banner and link clears are specific (Group 3a) |
+| U13 | Fixed | “The record” metadata renders below the hero at all widths (Group 3a) |
+| U14 | Fixed | Landing page is one real `<main id="main-content">` and the skip link lands there (Group 1b) |
+| U15 | Fixed | Admin and moderator pages carry `#main-content` (Group 1c) |
+| U16 | Fixed | Landing async strips have explicit loading, error/retry and empty states without layout shift (Group 4c) |
+| U17 | Fixed | Accessible names include visible text; decorative/duplicate labels handled (Group 1e) |
+| U18 | Fixed | Contrast failures corrected and re-checked with axe (Groups 1e, 4e) |
+| U19 | Fixed | Directory card headings use the right level (Group 1e) |
+| U20 | Fixed | Changelog month bar sticks below the masthead border (Group 1a) |
+| U21 | Fixed | Masthead and body columns share one width on home and changelog (Group 1a) |
+| U22 | Fixed | Hide feedback and delete source confirm through the shared Dialog; one request only on confirm (Group 3c) |
+| U23 | Fixed | Validation summaries show every finding and focus the field it names (Group 3e) |
+| U24 | Fixed | Shared primitives and admin/public links use `i18n/navigation`; home and changelog read their catalogs (Groups 4d, 4e) |
+| U25 | Fixed | Back, moderator, menu and clear controls get 44px hit areas (Group 1f) |
+| U26 | Fixed | Unavailable modes are real disabled buttons with an inline note and a link instead of `alert()` (Group 4a) |
+| U27 | Fixed | Report-issue radios share the roving-tabindex helper; “None of the above” counts as one stop (Group 4a) |
+| U28 | Fixed | Denomination views are plain nav links with `aria-current` (Group 4a) |
+| U29 | Fixed | Scoring matrix scrolls inside a bounded box with a sticky header and first column (Group 4b) |
+| U30 | Fixed | Denomination list renders the first validation error inline; mobile card shows Active/Historic (Group 4b) |
+| U31 | Fixed | One `_CodeGate` primitive: “Moderator code”, `autocomplete="current-password"`, Lock icon, busy spinner/label and disabled input (Group 4b) |
+| U32 | Fixed | Error boundary copy is neutral, its link is locale-aware; moderator copy drops internal jargon (Group 4c) |
+| U33 | Fixed | Roadmap status filter uses the shared `_FilterPills` and the `roadmap.status_all` catalog key (Group 4b) |
+| U34 | Fixed | The duplicate “The quiz” item is removed from header and drawer; the CTA stays (Group 4a) |
+| U35 | Fixed | Detail page uses shared `Breadcrumbs`/`ExpandAll`; mobile filters render as a `<details>` and work without JS (Group 4c) |

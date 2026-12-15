@@ -1,5 +1,7 @@
 "use client";
 
+import { Button } from "../../_components/_Button";
+
 /**
  * Expand or collapse every stance band at once.
  *
@@ -18,20 +20,12 @@ export function ExpandAll() {
 
   return (
     <div className="flex items-center gap-1">
-      <button
-        type="button"
-        onClick={() => setAll(true)}
-        className="inline-flex min-h-8 items-center rounded-card px-2 text-control text-ink-soft transition-colors hover:bg-muted-soft hover:text-ink"
-      >
+      <Button variant="ghost" size="sm" onClick={() => setAll(true)}>
         Expand all
-      </button>
-      <button
-        type="button"
-        onClick={() => setAll(false)}
-        className="inline-flex min-h-8 items-center rounded-card px-2 text-control text-ink-soft transition-colors hover:bg-muted-soft hover:text-ink"
-      >
+      </Button>
+      <Button variant="ghost" size="sm" onClick={() => setAll(false)}>
         Collapse all
-      </button>
+      </Button>
     </div>
   );
 }

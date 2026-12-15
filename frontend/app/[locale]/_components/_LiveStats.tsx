@@ -21,6 +21,7 @@ import {
 import { formatDay } from "../../../lib/roadmap";
 import { FAMILY_COLORS } from "../../../lib/taxonomy";
 import { Heading } from "./_Heading";
+import { AsyncError, AsyncLoading, SkeletonBlock, useAsyncResource } from "./_AsyncState";
 
 /** Until this many runs, the panel says so rather than implying a trend. */
 const EARLY_RUNS = 200;
@@ -40,8 +41,9 @@ function shortDay(iso: string): string {
 
 /**
  * Aggregate results from completed quizzes. One anonymous fetch per page view,
- * no polling, no per-person data, and nothing at all until MIN_QUIZZES runs are
- * on record or if the request fails.
+ * no polling, no per-person data. While it is pending the box is reserved by a
+ * skeleton; if it fails one line offers Retry; below MIN_QUIZZES runs there is
+ * nothing to say and the panel is absent.
  *
  * The request itself lives in `lib/quiz-stats.ts`, because the hero strip above
  * quotes the same payload: one page view, one request.
@@ -50,24 +52,45 @@ function shortDay(iso: string): string {
  * percentage without "of how many runs" is a claim, not a statistic.
  */
 export function LiveStats() {
-  const [stats, setStats] = useState<QuizStats | null>(null);
+  const { status, data, retry } = useAsyncResource(loadQuizStats);
 
-  useEffect(() => {
-    let cancelled = false;
-    loadQuizStats()
-      .then((next) => {
-        if (!cancelled) setStats(next);
-      })
-      .catch(() => {
-        /* the panel simply does not appear */
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, []);
+  if (status === "loading") {
+    return (
+      <AsyncLoading label="Loading collective results" className="mx-auto mt-10 max-w-3xl">
+        <div className="card shadow-plate p-5 md:p-7">
+          <SkeletonBlock className="h-3 w-28" />
+          <SkeletonBlock className="mt-2 h-7 w-3/4 max-w-md" />
+          <SkeletonBlock className="mt-2 h-3 w-2/3" />
+          <div className="mt-5 grid gap-x-6 gap-y-3 border-t border-rule pt-4 sm:grid-cols-3">
+            {[0, 1, 2].map((item) => (
+              <div key={item}>
+                <SkeletonBlock className="h-3 w-24" />
+                <SkeletonBlock className="mt-2 h-6 w-16" />
+                <SkeletonBlock className="mt-1.5 h-3 w-28" />
+              </div>
+            ))}
+          </div>
+          <SkeletonBlock className="mt-5 h-3 w-40" />
+          <SkeletonBlock className="mt-3 h-px w-full" />
+        </div>
+      </AsyncLoading>
+    );
+  }
 
-  if (!stats) return null;
-  return <LiveStatsPanel stats={stats} />;
+  if (status === "error") {
+    return (
+      <div className="mx-auto mt-10 max-w-3xl">
+        <AsyncError
+          message="Collective results are unavailable right now."
+          onRetry={retry}
+        />
+      </div>
+    );
+  }
+
+  // The panel itself returns null below MIN_QUIZZES: a small sample says nothing
+  // useful, and a reserved box would promise a card that is not coming.
+  return <LiveStatsPanel stats={data} />;
 }
 
 /**

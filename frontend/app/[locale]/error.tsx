@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import Link from "next/link";
+import { Link } from "../../i18n/navigation";
 import { Heading } from "./_components/_Heading";
 import { Button, buttonClasses } from "./_components/_Button";
 
@@ -27,14 +27,13 @@ export default function LocaleError({
   return (
     <main className="flex min-h-screen flex-col items-center justify-center bg-paper px-6 py-16 font-sans text-ink">
       <div className="w-full max-w-xl rounded-card border border-rule bg-paper-raised p-8 shadow-plate md:p-10">
-        <p className="meta">Something went wrong</p>
+        <p className="meta">Unexpected error</p>
         <Heading level={1} size="heading" className="mt-3">
-          We could not draw this page
+          This page could not be shown
         </Heading>
         <p className="mt-4 text-body text-ink-soft">
-          An unexpected error stopped this page from loading. Your saved quiz
-          progress is still on this device, so trying again should pick up
-          where you left off.
+          Something went wrong while loading this page. Your saved quiz progress
+          is still on this device; trying again picks up where you left off.
         </p>
         {error.digest ? (
           <p className="mt-4 text-micro text-ink-muted">
@@ -45,8 +44,8 @@ export default function LocaleError({
           <Button variant="primary" onClick={() => reset()}>
             Try again
           </Button>
-          <Link href="/christian-denominations" className={buttonClasses({ variant: "secondary" })}>
-            Back to the quiz
+          <Link href="/" className={buttonClasses({ variant: "secondary" })}>
+            Go to the homepage
           </Link>
         </div>
       </div>

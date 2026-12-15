@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { Link } from "../../../../../i18n/navigation";
 import { ArrowRight, ChevronDown } from "lucide-react";
 import { Button } from "../../../_components/_Button";
 import { Heading } from "../../../_components/_Heading";

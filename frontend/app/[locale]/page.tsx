@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
+import { getTranslations } from "next-intl/server";
+import { Link } from "../../i18n/navigation";
 import {
   APP_STAGE,
   APP_VERSION,
@@ -65,7 +66,14 @@ export const metadata: Metadata = {
 };
 
 
-export default function Home() {
+export default async function Home({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "home" });
+
   return (
     <div className="flex min-h-screen flex-col bg-paper font-sans text-ink">
       {/* 1. Header - one chrome band, the same one every page wears */}
@@ -114,7 +122,7 @@ export default function Home() {
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-punch-300 opacity-75" />
               <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-punch-500" />
             </span>
-            {APP_VERSION} {APP_STAGE.toLowerCase()}
+            {t("beta_badge", { version: APP_VERSION, stage: APP_STAGE.toLowerCase() })}
           </span>
 
           <Heading
@@ -122,20 +130,22 @@ export default function Home() {
             className="animate-fade-in-up text-balance text-paper"
             style={{ animationDelay: "70ms", animationFillMode: "both" }}
           >
-            Find your theological <span className="text-cerulean-300">alignment.</span>
+            {t.rich("hero_title", {
+              accent: (chunks) => <span className="text-cerulean-300">{chunks}</span>,
+            })}
           </Heading>
 
           <p
             className="mx-auto mt-5 max-w-xl animate-fade-in-up text-body leading-relaxed text-cerulean-100"
             style={{ animationDelay: "140ms", animationFillMode: "both" }}
           >
-            Match your beliefs against{" "}
-            <strong className="font-semibold text-paper">
-              {DENOMINATION_COUNT} Christian denominations
-            </strong>{" "}
-            across {FINGERPRINT_AXIS_COUNT} dimensions. We look at{" "}
-            <strong className="font-semibold text-paper">what</strong> you believe, your certainty, and
-            your posture toward everyone else.
+            {t.rich("hero_lead", {
+              count: DENOMINATION_COUNT,
+              axes: FINGERPRINT_AXIS_COUNT,
+              strong: (chunks) => (
+                <strong className="font-semibold text-paper">{chunks}</strong>
+              ),
+            })}
           </p>
 
           <HeroStats tone="inverse" />
@@ -145,10 +155,10 @@ export default function Home() {
             style={{ animationDelay: "220ms", animationFillMode: "both" }}
           >
             <QuizEntryButton tone="inverse" className="w-full px-6 sm:w-auto">
-              Take the quiz
+              {t("take_the_quiz")}
             </QuizEntryButton>
             <ButtonLink href="#roadmap" variant="ghost" tone="inverse" className="w-full px-4 sm:w-auto">
-              What comes next
+              {t("what_comes_next")}
             </ButtonLink>
           </div>
         </Container>
@@ -158,27 +168,27 @@ export default function Home() {
       <Section id="products">
         <div className="card shadow-plate reveal-static p-5 md:p-8">
           <SectionIntro
-            eyebrow="Now in open beta"
-            title="Denomination alignment quiz"
-            lede={`${DENOMINATION_COUNT} Christian denominations across history, from Apostolic to Pentecostal. Answer honestly and the compass shows where you sit.`}
+            eyebrow={t("beta_card_eyebrow")}
+            title={t("beta_card_title")}
+            lede={t("beta_card_lede", { count: DENOMINATION_COUNT })}
           />
 
           <dl className="mt-5 flex flex-wrap gap-x-6 gap-y-2 border-t border-rule pt-4 text-meta">
             <div className="flex items-baseline gap-1.5">
-              <dt className="text-ink-muted">Dimensions</dt>
+              <dt className="text-ink-muted">{t("fact_dimensions")}</dt>
               <dd className="num font-semibold text-ink">{FINGERPRINT_AXIS_COUNT}</dd>
             </div>
             <div className="flex items-baseline gap-1.5">
-              <dt className="text-ink-muted">Questions</dt>
-              <dd className="num font-semibold text-ink">30&ndash;120</dd>
+              <dt className="text-ink-muted">{t("fact_questions")}</dt>
+              <dd className="num font-semibold text-ink">{t("fact_questions_range")}</dd>
             </div>
             <div className="flex items-baseline gap-1.5">
-              <dt className="text-ink-muted">Traditions</dt>
+              <dt className="text-ink-muted">{t("fact_traditions")}</dt>
               <dd className="num font-semibold text-ink">{DENOMINATION_COUNT}</dd>
             </div>
             <div className="flex items-baseline gap-1.5">
-              <dt className="text-ink-muted">Account needed</dt>
-              <dd className="font-semibold text-ink">No</dd>
+              <dt className="text-ink-muted">{t("account_needed")}</dt>
+              <dd className="font-semibold text-ink">{t("fact_no")}</dd>
             </div>
             {/* The build date is a fact about the product like the rest of this
                 row, and the most trust-relevant one: it is the claim "we keep
@@ -192,7 +202,7 @@ export default function Home() {
                 the product, and it turned a list of facts into a dashboard; the
                 history is one click away and dated at its source. */}
             <div className="flex items-baseline gap-1.5">
-              <dt className="text-ink-muted">Updated</dt>
+              <dt className="text-ink-muted">{t("fact_updated")}</dt>
               <dd className="num font-semibold text-ink">
                 <Link
                   href="/changelog"

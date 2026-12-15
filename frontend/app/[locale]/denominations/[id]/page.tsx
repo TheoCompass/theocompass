@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { Link } from "../../../../i18n/navigation";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, BookOpen, ChevronDown, ChevronRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, BookOpen, ChevronDown } from "lucide-react";
 import { Container } from "../../_components/_Container";
+import { Breadcrumbs } from "../../_components/_Breadcrumbs";
 import { Heading } from "../../_components/_Heading";
 import { ModeratorLink } from "../../_components/_ModeratorLink";
 import { QuizEntryButton } from "../../_components/_QuizEntryButton";
@@ -513,39 +514,16 @@ export default async function DenominationPage({ params, searchParams }: Denomin
           </Link>
         )}
 
-        <nav aria-label="Breadcrumb" className="text-control text-ink-soft">
-          <ol className="flex min-w-0 flex-wrap items-center gap-1.5">
-            <li>
-              <Link
-                href="/denominations"
-                className="inline-flex min-h-6 items-center transition-colors hover:text-ink"
-              >
-                All traditions
-              </Link>
-            </li>
-            {denomination.family !== "" && (
-              <>
-                <li aria-hidden>
-                  <ChevronRight className="h-3.5 w-3.5 text-ink-muted" strokeWidth={1.75} />
-                </li>
-                <li className="min-w-0">
-                  <Link
-                    href={familyHref}
-                    className="inline-flex min-h-6 items-center transition-colors hover:text-ink"
-                  >
-                    {denomination.family}
-                  </Link>
-                </li>
-              </>
-            )}
-            <li aria-hidden>
-              <ChevronRight className="h-3.5 w-3.5 text-ink-muted" strokeWidth={1.75} />
-            </li>
-            <li aria-current="page" className="min-w-0 truncate text-ink">
-              {denomination.name === "" ? denomination.id : denomination.name}
-            </li>
-          </ol>
-        </nav>
+        <Breadcrumbs
+          className="text-control text-ink-soft"
+          items={[
+            { href: "/denominations", label: "All traditions" },
+            ...(denomination.family !== ""
+              ? [{ href: familyHref, label: denomination.family }]
+              : []),
+            { label: denomination.name === "" ? denomination.id : denomination.name },
+          ]}
+        />
 
         <header className="mt-4 border-b border-rule pb-6">
           <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-3">

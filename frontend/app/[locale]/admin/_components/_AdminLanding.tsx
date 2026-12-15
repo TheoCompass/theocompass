@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
+import { Link } from "../../../../i18n/navigation";
 import {
   AlertTriangle,
   ArrowRight,
@@ -9,11 +9,10 @@ import {
   CircleHelp,
   LayoutGrid,
   ListChecks,
-  Lock,
   Plus,
   ShieldAlert,
 } from "lucide-react";
-import { Button } from "../../_components/_Button";
+import { CodeGateField, CodeGateSubmit } from "../../_components/_CodeGate";
 import { Container } from "../../_components/_Container";
 import { Heading, SectionIntro } from "../../_components/_Heading";
 import { ModHeader } from "../../mod/feedback/_components/_ModHeader";
@@ -184,22 +183,16 @@ export function AdminLanding() {
           />
 
           <div className="mt-6 max-w-md">
-            <label className="meta block" htmlFor="moderator-code">
-              Moderator code
-            </label>
-            <form className="mt-1.5 flex flex-col gap-2 sm:flex-row sm:items-center" onSubmit={submit}>
-              <input
+            <form className="mt-1.5" onSubmit={submit}>
+              <CodeGateField
                 id="moderator-code"
-                type="password"
-                autoComplete="current-password"
                 value={candidate}
-                onChange={(event) => setCandidate(event.target.value)}
-                className="field min-w-0 flex-1 bg-paper px-3 py-2 text-body text-ink"
-              />
-              <Button type="submit" size="sm" disabled={busy || candidate.trim() === ""}>
-                <Lock aria-hidden="true" className="h-4 w-4" strokeWidth={1.75} />
-                {busy ? "Checking" : "Unlock"}
-              </Button>
+                onChange={setCandidate}
+                busy={busy}
+                className="mt-1.5 flex flex-col gap-2 sm:flex-row sm:items-center"
+              >
+                <CodeGateSubmit busy={busy} disabled={candidate.trim() === ""} />
+              </CodeGateField>
             </form>
 
             {error !== null && (

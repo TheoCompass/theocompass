@@ -1,21 +1,20 @@
 "use client";
 
-import Link from "next/link";
-import { useEffect, useState } from "react";
+import { Link } from "../../../i18n/navigation";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { fetchPublicFamilies, type PublicFamily } from "../../../lib/public-api";
 import { Section } from "./_Section";
 import { SectionIntro } from "./_Heading";
+import { AsyncError, AsyncLoading, SkeletonBlock, useAsyncResource } from "./_AsyncState";
 
 /**
  * The traditions, by family, on the landing page.
  *
  * A server fetch would have made `/` dynamic: the page is static today and a
  * build in a checkout with no worker must still succeed. So this is one
- * anonymous request after mount, like the collective stats strip — no polling,
- * and nothing at all until the families arrive. If the worker is unreachable the
- * section keeps its heading and the link to the full directory, which is still
- * the useful thing to click.
+ * anonymous request after mount, like the collective stats strip — no polling.
+ * A skeleton reserves the grid, a failure shows one line with Retry and still
+ * keeps the link to the full directory, which is the useful thing to click.
  */
 /** Compact membership figure, e.g. 1.3B, for a line that already has a count. */
 function membersLabel(value: number): string {
@@ -26,22 +25,8 @@ function membersLabel(value: number): string {
 }
 
 export function TraditionsPreview() {
-  const [families, setFamilies] = useState<PublicFamily[] | null>(null);
-  const [failed, setFailed] = useState(false);
-
-  useEffect(() => {
-    let cancelled = false;
-    fetchPublicFamilies()
-      .then((next) => {
-        if (!cancelled) setFamilies(next);
-      })
-      .catch(() => {
-        if (!cancelled) setFailed(true);
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, []);
+  const { status, data, retry } = useAsyncResource(fetchPublicFamilies);
+  const families: PublicFamily[] | null = data;
 
   // Membership is the only cross-family popularity figure the data carries;
   // the API already orders by it, and this keeps the order true if it stops.
@@ -63,7 +48,26 @@ export function TraditionsPreview() {
         lede="Eight families to start with, from across the Christian story."
       />
 
-      {shown.length > 0 && (
+      {status === "loading" && (
+        <AsyncLoading label="Loading the traditions" className="mt-6">
+          <ul className="grid gap-3 sm:grid-cols-2">
+            {Array.from({ length: 8 }, (_, index) => (
+              <li
+                key={index}
+                className="card flex items-start justify-between gap-3 p-4 shadow-plate"
+              >
+                <span className="min-w-0 flex-1">
+                  <SkeletonBlock className="h-4 w-1/2" />
+                  <SkeletonBlock className="mt-2 h-3 w-2/3" />
+                </span>
+                <SkeletonBlock className="h-4 w-4" />
+              </li>
+            ))}
+          </ul>
+        </AsyncLoading>
+      )}
+
+      {status === "ready" && shown.length > 0 && (
         <ul className="mt-6 grid gap-3 sm:grid-cols-2">
           {shown.map((family) => (
             <li key={family.family}>
@@ -95,10 +99,18 @@ export function TraditionsPreview() {
         </ul>
       )}
 
-      {failed && families === null && (
+      {status === "ready" && shown.length === 0 && (
         <p className="meta mt-6" role="status">
-          The family list is not reachable right now.
+          No traditions are listed yet.
         </p>
+      )}
+
+      {status === "error" && (
+        <AsyncError
+          className="mt-6"
+          message="The family list is not reachable right now."
+          onRetry={retry}
+        />
       )}
 
       <div className="mt-4 flex flex-wrap items-center gap-3">

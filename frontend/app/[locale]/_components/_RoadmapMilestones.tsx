@@ -1,6 +1,5 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { ArrowRight } from "lucide-react";
 import { fetchRoadmap } from "../../../lib/api";
 import {
@@ -8,12 +7,12 @@ import {
   ROADMAP_MILESTONES,
   milestonePhaseRange,
   type MilestoneState,
-  type RoadmapData,
   type RoadmapMilestone,
 } from "../../../lib/roadmap";
 import { Heading, SectionIntro } from "./_Heading";
 import { Section } from "./_Section";
 import { ButtonLink } from "./_Button";
+import { AsyncError, AsyncLoading, SkeletonBlock, useAsyncResource } from "./_AsyncState";
 
 /**
  * The landing page's roadmap: three milestones, not eight phases.
@@ -25,9 +24,10 @@ import { ButtonLink } from "./_Button";
  * cannot disagree again.
  *
  * The bullets are editorial on purpose: the essentials of each milestone, not
- * its task list. The one thing fetched is a count per milestone, and it renders
- * nothing if the request fails - the landing page never waits on the worker, and
- * never shows a number it cannot back up. Nothing here claims a future feature
+ * its task list. The one thing fetched is a count per milestone: a skeleton
+ * reserves the space, a failure shows one line with Retry next to the plain
+ * roadmap link, and the page never waits on the worker or shows a number it
+ * cannot back up. Nothing here claims a future feature
  * is live: the Beta card lists what exists today, which is why multiple choice
  * and in-quiz reporting are among its bullets. They shipped after the card was
  * written, and the "still in the beta" list they sat under was wrong the day it
@@ -53,21 +53,7 @@ const BULLET: Record<MilestoneState, string> = {
 };
 
 export function RoadmapMilestones() {
-  const [data, setData] = useState<RoadmapData | null>(null);
-
-  useEffect(() => {
-    let cancelled = false;
-    fetchRoadmap()
-      .then((next) => {
-        if (!cancelled) setData(next);
-      })
-      .catch(() => {
-        /* the counts simply do not appear */
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, []);
+  const { status, data, retry } = useAsyncResource(fetchRoadmap);
 
   /** Per milestone: how many tasks exist, how many started, how many are live. */
   const countsFor = (phases: number[]) => {
@@ -92,16 +78,45 @@ export function RoadmapMilestones() {
         lede="Beta first, then the full standard mode, then the deep end. The eight phases behind these three milestones are on the roadmap page, task by task."
       />
 
-        <ol className="-mx-4 mt-6 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-3 md:mx-0 md:mt-8 md:block md:overflow-visible md:px-0 md:pb-0">
-          {ROADMAP_MILESTONES.map((milestone, index) => (
-            <MilestoneItem
-              key={milestone.key}
-              milestone={milestone}
-              index={index}
-              counts={countsFor(milestone.phases)}
-            />
-          ))}
-        </ol>
+        {status === "loading" && (
+          <AsyncLoading label="Loading the roadmap" className="mt-6 md:mt-8">
+            <ol className="grid gap-3 md:block">
+              {ROADMAP_MILESTONES.map((milestone) => (
+                <li
+                  key={milestone.key}
+                  className="rounded-card border border-rule bg-paper-raised p-4 md:border-0 md:bg-transparent md:p-0 md:pb-9 md:last:pb-0"
+                >
+                  <SkeletonBlock className="h-3 w-24" />
+                  <SkeletonBlock className="mt-2 h-5 w-40" />
+                  <SkeletonBlock className="mt-2 h-3 w-full max-w-lg" />
+                  <SkeletonBlock className="mt-1.5 h-3 w-2/3 max-w-sm" />
+                  <SkeletonBlock className="mt-3 h-3 w-28" />
+                </li>
+              ))}
+            </ol>
+          </AsyncLoading>
+        )}
+
+        {status === "error" && (
+          <AsyncError
+            className="mt-6"
+            message="The roadmap progress is unavailable right now."
+            onRetry={retry}
+          />
+        )}
+
+        {status === "ready" && (
+          <ol className="-mx-4 mt-6 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-3 md:mx-0 md:mt-8 md:block md:overflow-visible md:px-0 md:pb-0">
+            {ROADMAP_MILESTONES.map((milestone, index) => (
+              <MilestoneItem
+                key={milestone.key}
+                milestone={milestone}
+                index={index}
+                counts={countsFor(milestone.phases)}
+              />
+            ))}
+          </ol>
+        )}
 
         <ButtonLink
           href="/roadmap"
@@ -109,7 +124,7 @@ export function RoadmapMilestones() {
           iconPosition="end"
           className="mt-6 w-full md:mt-4 md:w-auto"
         >
-          {data ? `See all ${data.totals.tasks} tasks` : "See the full roadmap"}
+          {status === "ready" ? `See all ${data.totals.tasks} tasks` : "See the full roadmap"}
         </ButtonLink>
       </Section>
   );

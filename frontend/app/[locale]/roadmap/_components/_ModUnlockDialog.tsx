@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Dialog, DIALOG_BUTTON } from "../../_components/_Dialog";
+import { CodeGateField, CodeGateSubmit } from "../../_components/_CodeGate";
 import { unlockRoadmap } from "../../../../lib/api";
 import { isCodeRefused } from "../../../../lib/http";
 
@@ -77,9 +78,7 @@ export function ModUnlockDialog({
           <button type="button" onClick={onClose} className={DIALOG_BUTTON.quiet}>
             {common("cancel")}
           </button>
-          <button type="submit" form={FORM_ID} disabled={busy || !code.trim()} className={DIALOG_BUTTON.primary}>
-            {busy ? common("checking") : common("unlock")}
-          </button>
+          <CodeGateSubmit busy={busy} disabled={!code.trim()} form={FORM_ID} size="md" />
         </>
       }
     >
@@ -88,22 +87,13 @@ export function ModUnlockDialog({
           {t("mod_notice")}
         </p>
 
-        <label
-          htmlFor="roadmap-mod-code"
-          className="mt-3 block meta text-ink-muted"
-        >
-          {common("access_code")}
-        </label>
-        <input
-          ref={inputRef}
+        <CodeGateField
           id="roadmap-mod-code"
-          type="password"
-          autoComplete="off"
-          data-form-type="other"
-          placeholder={common("enter_code")}
           value={code}
-          onChange={(event) => setCode(event.target.value)}
-          className="field mt-1.5 w-full bg-paper-raised px-2.5 py-1.5 text-body text-ink placeholder:text-ink-muted"
+          onChange={setCode}
+          busy={busy}
+          inputRef={inputRef}
+          className="mt-1.5 flex items-center gap-2"
         />
 
         {error && (
