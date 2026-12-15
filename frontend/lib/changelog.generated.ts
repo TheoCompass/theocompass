@@ -11,9 +11,22 @@
 import type { ChangelogEntry } from "./changelog";
 
 /** The newest commit's date: "the changelog is current up to here". */
-export const GENERATED_AT = "2026-12-15T14:09:13.000Z";
+export const GENERATED_AT = "2026-12-15T15:26:40.000Z";
 
 export const ENTRIES: ChangelogEntry[] = [
+  {
+    "sha": "585902e0dd317ad502f7ca2662201caea0f54a45",
+    "short": "585902e",
+    "date": "2026-12-15T15:26:40.000Z",
+    "type": "feat",
+    "scope": "data",
+    "subject": "unify master exports from D1",
+    "lead": "",
+    "tasks": [],
+    "merge": false,
+    "housekeeping": false,
+    "url": "https://github.com/TheoCompass/theocompass/commit/585902e0dd317ad502f7ca2662201caea0f54a45"
+  },
   {
     "sha": "8c2d1072639598636e08097d127a35b516097e42",
     "short": "8c2d107",
