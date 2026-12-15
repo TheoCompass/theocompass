@@ -5,16 +5,52 @@ Welcome to the data management hub for TheoCompass. This architecture is powered
 **👋 Are you a developer contributing to the project?**
 Start by reading our [Developer Architecture Guide](./docs/DEVELOPER_GUIDE.md) to understand the tech stack, data flow, and current state of the backend. Then, read the [Methodology Guide](./docs/METHODOLOGY_GUIDE.md) to understand the 14-axis scoring algorithm that powers the quiz results. For a high-level summary of the whole quiz (developer view + quiz-taker view), see the [Quiz Overview](./docs/QUIZ_OVERVIEW.md).
 
-This document outlines the streamlined workflow that pushes theological data updates from the raw master exports in `/data` to the live production database, plus the local DeepSeek Harness plugins that validate and draft that data.
+This document outlines the streamlined workflow that pushes theological data
+updates from the admin authoring tool, through the exported master files in
+`/data`, to the live production database, plus the local DeepSeek Harness
+plugins that validate and draft that data.
 
 ---
 
 ## The 4-Step Update Workflow
 
-Whenever you make theological tweaks, correct typos, or add new denominations to the master exports, follow this workflow to push those changes live. Run the validator plugin (see [Developer Plugins](#developer-plugins-deepseek-harness)) after Step 1 and before Step 2; it catches the export defects that would otherwise surface as a bad seed.
+The **admin tool is the authoritative authoring surface**. Make theological
+tweaks, typo corrections, and new denominations/questions at
+`/admin/questions` and `/admin/denominations`, then export the six masters
+from D1 and run the pipeline. Run the validator plugin (see
+[Developer Plugins](#developer-plugins-deepseek-harness)) after Step 1 and
+before Step 2; it catches export defects that would otherwise surface as a bad
+seed.
 
-### Step 1: Update the Master Exports (Source of Truth)
-Edit your master Google Sheets and export/overwrite the files in the `/data` folder. Keep the format each export already uses: the denominations matrix is tab-separated (`.tsv`) because its answer texts contain commas.
+### Step 1: Author in the Admin Tool, then Export the Six Masters from D1
+Edit through the admin tool, which saves directly to D1. Then run:
+
+```bash
+npm run masters:export     # reads remote D1; writes all six files together
+git diff -- data/           # review every exported cell before running the pipeline
+```
+
+`masters:export` reads the normalized D1 tables and projects all six masters.
+It runs every D1-backed question, scoring and denomination row through the
+applicable `shared/rules` validators, and refuses to write **any** file if
+one row fails. Families has no shared validator; the exporter checks that its
+required names are non-empty and unique. On success it stages every file
+before replacing; a write failure restores the files already replaced.
+Restoration is best effort: if a backup cannot be written, the complete new
+file is left untouched and the partial recovery path is reported; if writing
+the replacement fails, the complete backup is retained for recovery.
+Separate files cannot be swapped in one filesystem transaction, so a process
+kill can leave a mixture of complete old/new files until the next export.
+It prints added/removed/changed rows and before/after SHA-256 hashes per file;
+a clean run prints `no changes` and leaves every byte identical. Use
+`npm run masters:export -- --dry-run` for the report without writes,
+`-- --local` to read the local D1, or
+`-- --file scoring --file hidden` to export a subset after a targeted edit.
+
+**The CSV could not be a source of truth: it is now an export format.**
+Editing a file in `/data` by hand is overwritten by the next
+`npm run masters:export`. Author in the admin tool, export, and review
+`git diff -- data/`.
 
 **Required Files:**
 - `TheoCompass (v2.0) - QUESTION_MASTER.csv`
@@ -24,35 +60,44 @@ Edit your master Google Sheets and export/overwrite the files in the `/data` fol
 - `TheoCompass (v2.0) - QUIZ_SEQUENCE.csv`
 - `TheoCompass (v2.0) - FAMILIES.csv`
 
-**Edits made in the admin tool have to come back to `/data` first.** The admin editors at `/admin/questions` and `/admin/denominations` save straight to D1, not to the master exports, so a re-seed from stale files silently reverts those edits. Three bridges export the D1 state back into the exports; each keeps the previous header as the column-order authority, refuses to write a row the shared rules reject, prints the drift before writing, and leaves an unchanged export byte-identical to the committed file:
+All six files are now exported, including `QUIZ_SEQUENCE.csv`'s mode and
+display-order columns from `questions`. The exporter keeps workbook-only
+annotations (for example the question-master rank/provenance columns and the
+denomination sheet's founding-century/proponent columns) when they have no D1
+column; those are the only fields still edited outside the admin tool. The
+denominations answer cells use the canonical `", "` join stored in
+`denomination_selected_options.answer_text`, and every answered triplet has
+answer, certainty, and tolerance together.
 
-```bash
-npm run scoring:export        # python3 scripts/export_scoring_csv.py
-npm run questions:export      # python3 scripts/export_questions_csv.py
-npm run denominations:export  # python3 scripts/export_denominations_csv.py
+Two reviewed legacy shapes are narrow compatibility exceptions so the current
+workbook is a no-op: the 93 reference questions in the exporter's explicit
+optionless allowlist have no options, and 39 named denomination/question pairs
+carry old certainty/tolerance labels with no D1 answer row. The exporter
+preserves those 39 workbook cells byte-for-byte; any other unanswered pair
+exports an empty answer, certainty and tolerance triple. New zero-option
+questions still fail validation. These are legacy data, not a way to author
+through the workbook.
 
-npm run data:export-all       # the three above, in this order
-```
+The former `scoring:export`, `questions:export`, `denominations:export`, and
+`data:export-all` npm commands remain compatibility aliases into the one
+exporter (`scoring:export` runs the thin `scripts/export_scoring_csv.py`
+wrapper for scoring + hidden dimensions); use `masters:export` for the normal
+all-six workflow.
 
-`data:export-all` forwards its arguments to every step, so `npm run data:export-all -- --local --dry-run` runs the whole bridge against the local D1 that `wrangler dev` seeds and writes nothing. Each script takes the two flags on its own too; without `--local` they read the remote database.
+The Python pipeline and check steps need pandas from `requirements.txt`:
+`python3 -m venv .venv && .venv/bin/pip install -r requirements.txt`, then
+activate that venv (or call `.venv/bin/python3` directly) before any
+`data:check` / `data:sync-remote` command. `masters:export` itself is
+stdlib-only. A bare `python3` without pandas fails `npm run data:check` before
+it tests anything.
 
-The Python steps need pandas from `requirements.txt`: `python3 -m venv .venv && .venv/bin/pip install -r requirements.txt`, then activate that venv (or call `.venv/bin/python3` directly) before any `npm run data:*` / `check:*` command. A bare `python3` without pandas fails `npm run data:check` before it tests anything.
-
-| Export | Rewritten from D1 | Kept from the master file, because D1 has no column for it |
-| --- | --- | --- |
-| Scoring | `answer_scoring`'s 12 axes per answer and `hidden_dimensions`; an N/A axis stays `N/A` | — |
-| Questions | `questions`: id, category code, priority score, full text; Hidden Dimensions from `hidden_dimensions` joined to `questions` | `Differentiation_Power`, `User_Familiarity`, `Theological_Importance`, `Category_Priority_Rank`, `Logical_Order_Deep` (blank for a new question) |
-| Denominations | the ten record columns, the answer cell rebuilt from the selected answer option ids, certainty and tolerance | `Founded_Century`, `Major_Proponents`, the sheet's spelling of `Est_Members_Global` (e.g. `~1.3 Billion`), and the certainty/tolerance of a question whose answer is empty (the seeder writes no row there) |
-| FAMILIES | family name, founded century, region, members and description | `Family_ID`; a newly added family gets a derived `F###` and a printed note |
-
-Several answer options in one cell are joined with a pipe (the separator `generate_sql_seed.py` splits on). A cell whose selection has not changed keeps the sheet's own spelling — that is why an untouched export round-trips byte for byte — and a run that does change something prints the drift first, for example:
-
-```
-denominations: 230 rows, 107 columns, 32 question triplets
-  drift: 0 added; 0 removed; 1 changed; first change DENOM_032: GOD_01_Answer …
-```
-
-`QUIZ_SEQUENCE.csv` is not exported: its `Include_Quick` / `Include_Standard` / `Include_Deep` and `Display_Order_Quick/Standard/Deep` columns are still edited by hand (D1 stores copies, but no bridge writes them back yet), as are the handwritten question columns above.
+#### Legacy path: Google Sheets and hand-edited masters
+The historical instruction was to edit master Google Sheets and
+export/overwrite the files in `/data`. Keep this only as the legacy path:
+Google Sheets and hand-edited CSVs are **not** an authoring surface now. A
+master file edited that way will be overwritten by the next
+`npm run masters:export`. Move any such change into the admin tool first; the
+CSV is the export format that feeds the pipeline, not the source of truth.
 
 ### Step 2: Run the Math Precompute Engine
 Because the multi-dimensional alignment math is too complex for real-time SQL generation and requires strict Euclidean distance mapping, we run a Node.js script to calculate the baselines and format the JSON objects.
@@ -77,20 +122,20 @@ python scripts/generate_sql_seed.py
 - Generates a massive `seed.sql` file that drops **directly into the `theocompass-api` folder**.
 
 ### Step 4: Push the Update Live!
-Finally, you execute the generated SQL file against your Cloudflare D1 database and upload the JSON profiles to the KV Cache.
+Finally, run the existing sync command, which executes the generated seed
+against D1 and uploads the precomputed JSON profiles to KV (it also runs the
+migrations and roadmap seed).
 
 **For Local Testing:**
 ```bash
 cd theocompass-api
-npx wrangler d1 execute theocompass-db --local --file=./seed.sql
-npm run kv:update-local
+npm run data:sync-local
 ```
 
 **For Production (Live Website):**
 ```bash
 cd theocompass-api
-npx wrangler d1 execute theocompass-db --remote --file=./seed.sql
-npm run kv:update-remote
+npm run data:sync-remote
 ```
 
 🎉 **Boom. Your frontend API instantly reflects the new theological data. No frontend redeploy required.**

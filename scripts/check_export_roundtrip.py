@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Prove the CSV exporters round-trip an unchanged dataset byte for byte.
+"""Prove the master exporter round-trips an unchanged dataset byte for byte.
 
 README.md ("A cell whose selection has not changed keeps the sheet's own
 spelling — that is why an untouched export round-trips byte for byte") and the
@@ -7,14 +7,14 @@ exporters' own docstrings promise this. Nothing tested it: the drift line says
 "0 changed", but nothing compared the bytes the writer produces with the bytes
 that are committed.
 
-This check runs each exporter for real against the *local* D1, but with its
-DATA_DIR pointed at a temporary copy of data/. The committed files are the
+This check runs the unified exporter for real against the *local* D1, but with
+its DATA_DIR pointed at a temporary copy of data/. The committed files are the
 comparison target, so a run can never touch the repository.
 
 Usage:
   python scripts/check_export_roundtrip.py [--data-dir PATH]
 
-Exit status is 0 only when every exporter succeeded and every file it wrote is
+Exit status is 0 only when the exporter succeeded and every file it wrote is
 byte-identical to the committed one.
 """
 
@@ -31,9 +31,7 @@ SCRIPTS = os.path.join(ROOT, 'scripts')
 DATA_DIR = os.path.join(ROOT, 'data')
 
 EXPORTERS = [
-    ('export_scoring_csv.py', 'scoring'),
-    ('export_questions_csv.py', 'questions'),
-    ('export_denominations_csv.py', 'denominations'),
+    ('export_masters.py', 'masters'),
 ]
 
 
@@ -42,18 +40,6 @@ def load(path):
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
-
-
-def record(names, writer):
-    def recorded(name, *args, **kwargs):
-        names.append(name)
-        return writer(name, *args, **kwargs)
-    return recorded
-
-
-def snapshot(directory):
-    return {name: read(os.path.join(directory, name)) for name in os.listdir(directory)
-            if os.path.isfile(os.path.join(directory, name))}
 
 
 def read(path):
@@ -87,13 +73,17 @@ def main(argv):
                 source = os.path.join(data_dir, name)
                 if os.path.isfile(source):
                     shutil.copy2(source, workdir)
-            written = []
             module.DATA_DIR = workdir
-            for writer in ('write_csv', 'write_tsv'):
-                original = getattr(module, writer, None)
-                if original is None:
-                    continue
-                setattr(module, writer, record(written, original))
+            produced = {}
+            original_drift = module.drift
+
+            def record_drift(output, before, after):
+                produced[output['name']] = after
+                return original_drift(output, before, after)
+
+            # A clean run deliberately writes nothing. Capture the bytes the
+            # exporter would write instead of relying on the no-op write path.
+            module.drift = record_drift
             buffer = io.StringIO()
             try:
                 with contextlib.redirect_stdout(buffer):
@@ -105,22 +95,21 @@ def main(argv):
                 print(buffer.getvalue())
                 failures += 1
                 continue
-            if not written:
+            if not produced:
                 print('%s: FAIL (exporter wrote nothing)' % label)
                 failures += 1
                 continue
-            after = snapshot(workdir)
-            for name in written:
+            for name, written_bytes in produced.items():
                 expected_path = os.path.join(data_dir, name)
                 if not os.path.isfile(expected_path):
                     print('%s: FAIL %s did not exist before the run' % (label, name))
                     failures += 1
                     continue
                 expected = read(expected_path)
-                if after[name] == expected:
+                if written_bytes == expected:
                     print('%s: ok %s' % (label, name))
                     continue
-                difference = first_difference(expected, after[name])
+                difference = first_difference(expected, written_bytes)
                 print('%s: FAIL %s is not byte-identical' % (label, name))
                 if difference:
                     line, wanted, got = difference

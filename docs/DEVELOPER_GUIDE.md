@@ -19,11 +19,23 @@ We are using a modern, serverless edge stack:
 * **Data Pipeline (ETL):** Node.js (`build_precomputed.js`) and Python (`generate_sql_seed.py`) scripts.
 
 ## 3. The Data Pipeline (How Data gets to the DB)
-The "source of truth" for this project is a series of master CSV files managed by the domain expert. 
-* **Step 1:** Raw CSVs containing questions, answers, and scoring matrices are edited.
+The **admin tool** (`/admin/questions`, `/admin/denominations`) is the
+authoritative authoring surface; it writes the normalized D1 tables. The six
+files in `data/` are a pipeline export format, not an authoring source of
+truth. Editing a CSV by hand is overwritten by the next export.
+* **Step 1:** Edit in the admin tool, run `npm run masters:export` to project
+  all six masters from D1 (applicable `shared/rules` validators; nothing is
+  written if a row fails), then review `git diff -- data/`. Use
+  `-- --dry-run` to inspect without writing. A hand edit to a CSV is
+  overwritten by the next export. The legacy Google Sheets workflow (edit
+  master sheets and export/overwrite CSVs in `data/`) is retired for this
+  reason.
 * **Step 2:** `node scripts/build_precomputed.js` runs heavy mathematical models to format distance arrays, and writes `denomination_profiles.json`.
 * **Step 3:** `python scripts/generate_sql_seed.py` merges the relational data into a massive `seed.sql` file.
-* **Step 4:** The `seed.sql` file is executed against D1, and the `denomination_profiles.json` is uploaded to KV via Wrangler.
+* **Step 4:** From `theocompass-api`, run the existing
+  `npm run data:sync-remote` (or `data:sync-local` for local testing): it
+  uploads the precomputed JSON to KV via Wrangler and applies the generated
+  seed, migrations, and roadmap seed to D1.
 
 ## 4. Database Schema Summary
 The D1 SQLite database contains several key tables:
@@ -45,6 +57,33 @@ The Worker (`theocompass-api/src/index.ts`) connects the Next.js frontend to D1 
 * `POST /api/quiz/events` · `GET /api/stats`: Anonymous quiz completion counts for the landing page (see §10).
 * `POST /api/issue-reports` · `GET /api/issue-reports` · `PATCH /api/issue-reports/:id`: The in-quiz "report an issue" flag, its triage queue and the maintainer notification (see §11).
 * `POST /api/feedback` · `GET /api/feedback` · `PATCH /api/feedback/:id`: Post-quiz feedback from the results page, the moderator queue behind it, and the page at `/mod/feedback` that reads it (see §12).
+
+### Worker production deploy checklist — admin routes
+Run this before any production deploy that exposes `/admin/*` or the
+`/api/admin/*` routes (and before production use of the admin authoring
+surface):
+
+- **Set the real secret first.** From `theocompass-api`, run
+  `npx wrangler secret put ADMIN_CODE` with a real non-default value, before
+  `npx wrangler deploy`. `env.ADMIN_CODE` must not be the `mod` default in
+  production. The `mod` fallback exists only for a fresh clone on localhost;
+  a deployed worker without the secret refuses admin requests with `503`
+  (`admin_code_unset`), and the wrong code gets `401`.
+- **Confirm the page gate.** Every admin page under
+  `frontend/app/[locale]/admin/**` gates its body and does not fetch admin
+  list/record data on the server. Lists, editors, and the matrix render
+  `_AdminGate`; the landing page uses the equivalent inline code gate. Client
+  fetch effects fire only when `readModCode()` has returned a code, so a
+  reader without the code sees only the gate, not the page body. The Worker
+  enforces the same `X-Admin-Code` on every `/api/admin/*` handler.
+- **Keep the code gate for this slice.** The admin routes stay behind
+  `X-Admin-Code` (sent from the tab-scoped `sessionStorage` code). It is a
+  moderator gate for a shared authoring tool, not an identity system; do not
+  treat possession of the code as authorization for sensitive data. Cloudflare
+  Access is a future migration note, not part of this deploy: if adopted, put
+  `/admin/*` and `/api/admin/*` behind an Access application, verify
+  `Cf-Access-Jwt-Assertion` at the Worker edge, and retire the code header
+  only after that path is verified.
 
 ### When the free D1 allowance runs out
 Production runs on the Workers Free plan, where D1 allows a fixed number of rows per day. When the read allowance is gone, **every** query on the database throws until midnight UTC: the data is intact, the worker simply cannot read it. `src/d1-errors.ts` recognises that message (read or write, including when D1 wraps it in `cause`) and answers `503` with `{ code: "D1_LIMIT_REACHED", scope, resetAt }`, plus `Retry-After` and `Cache-Control: no-store`. 503 rather than 429 or 500 because the whole deployment is out of allowance until a fixed moment, not one caller being throttled. Every catch checks it before its generic error — `/api/questions` and `/api/calculate` catch their own failures, so both are wired explicitly.
