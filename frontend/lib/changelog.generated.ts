@@ -11,9 +11,22 @@
 import type { ChangelogEntry } from "./changelog";
 
 /** The newest commit's date: "the changelog is current up to here". */
-export const GENERATED_AT = "2026-12-14T19:43:40.000Z";
+export const GENERATED_AT = "2026-12-15T13:27:01.000Z";
 
 export const ENTRIES: ChangelogEntry[] = [
+  {
+    "sha": "4d07dfffcbdd733ca37ac0da6405cd690522a37e",
+    "short": "4d07dff",
+    "date": "2026-12-15T13:27:01.000Z",
+    "type": "fix",
+    "scope": "web",
+    "subject": "polish UI/UX consistency, accessibility, and moderator safety",
+    "lead": "fix responsive header/footer chrome, landmarks, skip targets, quiz focus/announcement, contrast, and 44px touch targets",
+    "tasks": [],
+    "merge": false,
+    "housekeeping": false,
+    "url": "https://github.com/TheoCompass/theocompass/commit/4d07dfffcbdd733ca37ac0da6405cd690522a37e"
+  },
   {
     "sha": "5852ae8d845863127879ee587a70d074246393f7",
     "short": "5852ae8",
