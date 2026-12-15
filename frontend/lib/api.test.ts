@@ -184,13 +184,17 @@ test("the compass fetchers forward the caller's abort signal", async () => {
   assert.equal(signals[1]?.aborted, true);
 });
 
-test("fetchDevProfile encodes the id and surfaces the worker's missing-record message", async () => {
+test("fetchDevProfile encodes the id, forwards the access code and surfaces the worker's message", async () => {
   setApiUrl("https://api.example.test");
   stub(() => json({ q1: answer }));
 
-  const profile = await fetchDevProfile("a b");
+  const profile = await fetchDevProfile("a b", "dev-secret");
   assert.equal(calls[0].url, "https://api.example.test/api/dev/profile?id=a%20b");
+  assert.equal(new Headers(calls[0].init.headers).get("X-Dev-Tools-Code"), "dev-secret");
   assert.deepEqual(profile.q1, answer);
+
+  await fetchDevProfile("a b");
+  assert.equal(new Headers(calls[1].init.headers).get("X-Dev-Tools-Code"), null);
 
   stub(() => json({ error: "No data found for ID: nope" }, 404));
   await assert.rejects(

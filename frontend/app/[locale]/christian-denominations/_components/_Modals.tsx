@@ -6,13 +6,6 @@ import { Button } from "../../_components/_Button";
 import { DIALOG_BUTTON, Dialog } from "../../_components/_Dialog";
 
 /**
- * The moderator shortcuts fill answers with fake data and open a hidden
- * developer dialog. They are a build-time affordance for development only;
- * production bundles must not render the entry point at all.
- */
-const DEV_TOOLS_ENABLED = process.env.NODE_ENV !== "production";
-
-/**
  * The dialogs the quiz opens: leave, restart, developer.
  *
  * "Leave" has two voices. Mid-quiz it is one warning, because progress is
@@ -266,7 +259,6 @@ export function Modals({
       </Dialog>
 
       {/* ── Developer tools ───────────────────────────────────────────── */}
-      {DEV_TOOLS_ENABLED && (
       <Dialog
         open={showDevModal}
         onClose={onCloseDevModal}
@@ -343,7 +335,6 @@ export function Modals({
           )}
         </div>
       </Dialog>
-      )}
 
       {/* ── Restart ───────────────────────────────────────────────────── */}
       <Dialog
@@ -375,7 +366,6 @@ export function Modals({
         </p>
 
         {/* Below the decision and collapsed: a secret is not a step. */}
-        {DEV_TOOLS_ENABLED && (
         <div className="mt-4 border-t border-rule pt-4">
           {!showAccessCode ? (
             <button
@@ -403,7 +393,7 @@ export function Modals({
                 className="field mt-2 h-11 w-full bg-paper-raised px-4 text-body text-ink placeholder:text-ink-muted"
               />
 
-              {devCode === "mod" && (
+              {devCode.trim() !== "" && (
                 <Button
                   variant="secondary"
                   icon={Terminal}
@@ -416,7 +406,6 @@ export function Modals({
             </div>
           )}
         </div>
-        )}
       </Dialog>
     </>
   );

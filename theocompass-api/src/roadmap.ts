@@ -82,6 +82,25 @@ export function isLocalRequest(request: Request): boolean {
   }
 }
 
+/**
+ * The developer shortcuts' profile endpoint (`GET /api/dev/profile`).
+ *
+ * Local `wrangler dev` keeps answering without a code. Any other host must
+ * present the access code configured as the DEV_TOOLS_CODE secret; a worker
+ * with no secret refuses to guess -- there is deliberately no README fallback
+ * on a deployment.
+ */
+export function isDevToolsRequest(
+  request: Request,
+  env: { DEV_TOOLS_CODE?: string }
+): boolean {
+  if (isLocalRequest(request)) return true;
+  const expected = env.DEV_TOOLS_CODE?.trim();
+  if (!expected) return false;
+  const provided = request.headers.get("X-Dev-Tools-Code")?.trim();
+  return provided ? codesMatch(provided, expected) : false;
+}
+
 /** The accepted code, or null when the worker must refuse to guess. */
 function expectedAdminCode(request: Request, env: { ADMIN_CODE?: string }): string | null {
   const configured = env.ADMIN_CODE?.trim();

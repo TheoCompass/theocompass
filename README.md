@@ -342,16 +342,17 @@ No frontend redeploy is needed when only the D1/KV data changes — only when th
 
 ## Dev Tools & Shortcuts 
 
-During development or testing, you might want to skip the 30-120 question quiz and generate results immediately. The developer tool modal is hidden in the UI to keep it clean for users. 
+During development or testing, you might want to skip the 30-120 question quiz and generate results immediately. The developer tool modal is available in development and on the live site. 
 
 **How to Unlock Dev Mode:** 
 1. Navigate to the Quiz page (`/christian-denominations`). 
 2. Click the **"Restart"** button located in the top-right header. 
-3. In the confirmation modal, type the secret code: **`mod`**. 
-4. A **"🚀 Unlock Dev Tools"** button will appear. 
-5. Click it to open a menu where you can instantly generate random answers, or dynamically pull a specific denomination's perfect answers (e.g., `DENOM_032`) directly from the D1 database to test the 100% match accuracy.
+3. In the confirmation modal, open **Access code** and type the site's developer code. 
+4. Click **Open developer tools** to open a menu where you can instantly generate random answers, or dynamically pull a specific denomination's perfect answers (e.g., `DENOM_032`) directly from the D1 database to test the 100% match accuracy.
 
-*Note: This feature is intended for testing purposes only. The `GET /api/dev/profile` endpoint it calls answers only on a local host (`wrangler dev`); on a deployment it returns 404, so the modal degrades to an error card rather than exposing data.*
+**Choosing the access code:** on a deployment, the `GET /api/dev/profile` endpoint that pulls a denomination's answers requires the code to match the Worker's `DEV_TOOLS_CODE` secret (`npx wrangler secret put DEV_TOOLS_CODE` from `theocompass-api`). Any non-empty code opens the modal, but only the matching code gets data; a Worker with no secret answers 404. Local `wrangler dev` accepts any non-empty code and needs no secret.
+
+*Note: This feature is intended for testing purposes only. Generated results are marked as dev runs and are excluded from completion statistics.*
 
 ---
 

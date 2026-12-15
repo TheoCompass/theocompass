@@ -25,10 +25,12 @@ export default defineWorkersConfig({
 						// Declared here so every spec starts with a code the worker accepts;
 						// test/admin-gate.spec.ts removes it to prove the fail-closed path.
 						ADMIN_CODE: 'mod',
+						// The developer profile gate's secret; dev-tools.spec.ts removes
+						// it to prove a deployment never falls back to a README code.
+						DEV_TOOLS_CODE: 'dev-tools-test-code',
 					},
 				},
 			},
 		},
 	},
 });
-
