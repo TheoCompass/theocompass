@@ -446,6 +446,89 @@ async function exportImageDataUris(element: HTMLElement): Promise<Map<string, st
 }
 
 /**
+ * Pin the report's serif text to the optical size the canvas actually paints.
+ *
+ * Safari lays the DOM out at the optical size `font-optical-sizing: auto`
+ * picks for each font size (opsz 26 for a display heading), but paints and
+ * measures canvas text at the face's default instance (a much wider, heavier
+ * text cut). The renderer reads every word's position from the clone's boxes
+ * and then draws the word with `fillText`, so at 600 weight a word painted
+ * wider than its box slides into the next space - "Church of England" exports
+ * as "ChurchofEngland". Chromium paints both from the same auto instance and
+ * never shows it.
+ *
+ * The mismatch is measurable before a single pixel is drawn: compare the
+ * canvas's width for a serif probe against a span in the clone. When the
+ * canvas is wider (and only then), find the opsz value whose layout width
+ * matches the canvas and pin every serif element in the clone to it. The
+ * clone then wraps and positions words exactly as the canvas paints them, on
+ * any engine. Desktops take the early return.
+ */
+function pinSerifToCanvasOpticalSize(
+  clonedDocument: Document,
+  clonedElement: HTMLElement
+): void {
+  const view = clonedDocument.defaultView;
+  const context = document.createElement("canvas").getContext("2d");
+  if (!view || !context) return;
+
+  const serif = Array.from(clonedElement.querySelectorAll<HTMLElement>("*")).filter((node) =>
+    view.getComputedStyle(node).fontFamily.includes("Source Serif 4")
+  );
+  if (serif.length === 0) return;
+
+  // A string long enough that a few percent of optical-size difference is
+  // unmistakably wider than layout rounding or hinting noise.
+  const sample = "Church of England (Anglicanism) — The quick brown fox jumps over the lazy dog";
+  const font = '600 26px "Source Serif 4"';
+  context.font = font;
+  const painted = context.measureText(sample).width;
+
+  const probe = clonedDocument.createElement("span");
+  probe.style.position = "absolute";
+  probe.style.visibility = "hidden";
+  probe.style.whiteSpace = "nowrap";
+  probe.style.font = font;
+  probe.textContent = sample;
+  clonedElement.appendChild(probe);
+  const laidOut = probe.getBoundingClientRect().width;
+
+  if (!(laidOut > 0) || painted <= laidOut * 1.01) {
+    probe.remove();
+    return;
+  }
+
+  // Source Serif 4's optical-size axis runs 8 (text) to 60 (display). Width
+  // falls as the value rises, so a binary search over the integers lands on
+  // the instance the canvas used.
+  let low = 8;
+  let high = 60;
+  let best = -1;
+  let bestDiff = Infinity;
+  while (low <= high) {
+    const mid = (low + high) >> 1;
+    probe.style.fontVariationSettings = `"opsz" ${mid}`;
+    const width = probe.getBoundingClientRect().width;
+    const diff = Math.abs(width - painted);
+    if (diff < bestDiff) {
+      bestDiff = diff;
+      best = mid;
+    }
+    if (width > painted) low = mid + 1;
+    else high = mid - 1;
+  }
+  probe.remove();
+  if (best < 0 || bestDiff > painted * 0.01) return;
+
+  for (const node of serif) {
+    node.style.fontVariationSettings = `"opsz" ${best}`;
+  }
+  console.warn(
+    `Export canvas paints the serif face at opsz ${best} while the page lays it out at a larger optical size; pinned the clone to the painted instance`
+  );
+}
+
+/**
  * Rasterise one export frame into a canvas the size of the frame.
  *
  * The frame lays itself out at the document origin (`_ExportFrame`), which is
@@ -555,6 +638,7 @@ export async function captureExport(element: HTMLElement): Promise<HTMLCanvasEle
       // Awaiting here costs one layout and takes the guess out of it; the library
       // awaits what this returns (`:8387`), which is why it is async.
       await clonedDocument.fonts.ready;
+      pinSerifToCanvasOpticalSize(clonedDocument, clonedElement);
 
       const clonedHeight = Math.ceil(clonedElement.getBoundingClientRect().height);
       if (Math.abs(clonedHeight - height) > 2) {
@@ -593,4 +677,3 @@ export async function captureExport(element: HTMLElement): Promise<HTMLCanvasEle
   }
   return canvas;
 }
-
