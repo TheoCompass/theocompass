@@ -11,9 +11,22 @@
 import type { ChangelogEntry } from "./changelog";
 
 /** The newest commit's date: "the changelog is current up to here". */
-export const GENERATED_AT = "2026-12-15T15:26:40.000Z";
+export const GENERATED_AT = "2026-12-15T15:45:44.000Z";
 
 export const ENTRIES: ChangelogEntry[] = [
+  {
+    "sha": "29e601f02d7658d52c26a95dd343d4047609aadb",
+    "short": "29e601f",
+    "date": "2026-12-15T15:45:44.000Z",
+    "type": "feat",
+    "scope": "quiz",
+    "subject": "open the developer tools on the live site",
+    "lead": "The answer-generating dev dialog was compiled out of production builds, and the D1-backed profile shortcut accepted only local requests, so there was no way to exercise the quiz against live data.",
+    "tasks": [],
+    "merge": false,
+    "housekeeping": false,
+    "url": "https://github.com/TheoCompass/theocompass/commit/29e601f02d7658d52c26a95dd343d4047609aadb"
+  },
   {
     "sha": "585902e0dd317ad502f7ca2662201caea0f54a45",
     "short": "585902e",

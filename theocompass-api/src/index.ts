@@ -1,6 +1,6 @@
 // Add KV to your Env interface
 import { computeCertaintyAxis, computeToleranceAxis, toleranceImportance } from "./axis-scores";
-import { adminGate, handleGetRoadmap, handlePatchRoadmapTask, handleUnlockRoadmap, isLocalRequest } from "./roadmap";
+import { adminGate, handleGetRoadmap, handlePatchRoadmapTask, handleUnlockRoadmap, isDevToolsRequest } from "./roadmap";
 import {
   handleGetAdminDenomination,
   handleGetAdminDenominations,
@@ -59,6 +59,13 @@ export interface Env {
    * anything sensitive.
    */
   ADMIN_CODE?: string;
+  /**
+   * Access code for the quiz's developer shortcuts (`GET /api/dev/profile`).
+   * Set it with `wrangler secret put DEV_TOOLS_CODE`; when it is unset only
+   * localhost requests are answered. Deployed requests carry it in the
+   * `X-Dev-Tools-Code` header, typed into the quiz's developer dialog.
+   */
+  DEV_TOOLS_CODE?: string;
   /**
    * Optional `send_email` binding for in-quiz issue reports (see
    * `wrangler.jsonc`). When it is absent -- locally, in tests, or before Email
@@ -122,7 +129,7 @@ export default {
     const corsHeaders = {
       "Access-Control-Allow-Origin": "*",
       "Access-Control-Allow-Methods": "GET, POST, PATCH, DELETE, OPTIONS",
-      "Access-Control-Allow-Headers": "Content-Type, X-Admin-Code, X-Compute-Time-ms, X-D1-Rows-Read, X-D1-Query-Time-ms",
+      "Access-Control-Allow-Headers": "Content-Type, X-Admin-Code, X-Dev-Tools-Code, X-Compute-Time-ms, X-D1-Rows-Read, X-D1-Query-Time-ms",
       // Retry-After is not a CORS-safelisted response header, so the free-tier
       // quota 503 (see src/d1-errors.ts) has to name it here to be readable.
       "Access-Control-Expose-Headers": "X-Compute-Time-ms, X-D1-Rows-Read, X-D1-Query-Time-ms, Retry-After",
@@ -295,9 +302,10 @@ export default {
     // DEV ENDPOINT: Fetch a Denomination's Profile
     // -----------------------------------------------------------------
     if (url.pathname === '/api/dev/profile' && request.method === 'GET') {
-      // Dev tool: answers only on a local host. The modal that calls it is
-      // hidden in the UI on a deployment, but the route itself was public.
-      if (!isLocalRequest(request)) {
+      // Dev tool: localhost always answers, a deployment only when the caller
+      // presents the DEV_TOOLS_CODE secret in X-Dev-Tools-Code. Without the
+      // secret configured, every deployed request is refused.
+      if (!isDevToolsRequest(request, env)) {
         return new Response(JSON.stringify({ error: "Not found" }), { status: 404, headers: corsHeaders });
       }
       const denomId = url.searchParams.get('id');

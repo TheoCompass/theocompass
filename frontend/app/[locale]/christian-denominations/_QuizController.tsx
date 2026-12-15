@@ -16,7 +16,7 @@ import {
 } from '../../../lib/api';
 import { buildCoordinateMap, buildFamilyMetaMap, type FamilyMetaMap } from '../../../lib/compass-data';
 import type { CoordinateRow } from '../../../lib/api-types';
-import { isNetworkError } from '../../../lib/http';
+import { ApiError, isNetworkError } from '../../../lib/http';
 import {
   D1_LIMIT_HEADING,
   D1_LIMIT_QUIZ_NOTE,
@@ -43,12 +43,6 @@ import { ModeSelectView } from './_components/_ModeSelectView';
 import { InstructionsView } from './_components/_InstructionsView';
 import { ResultsView } from './_components/_ResultsView';
 import { QuizView } from './_components/_QuizView';
-
-/**
- * The moderator shortcuts are a development affordance; production builds
- * hide their entry point in the restart dialog and refuse to run them.
- */
-const DEV_TOOLS_ENABLED = process.env.NODE_ENV !== "production";
 
 /**
  * One plain-language line for any failed report download. The reader cannot do
@@ -763,7 +757,6 @@ export default function QuizController() {
   };
 
   const handleDevAutoFill = async () => {
-    if (!DEV_TOOLS_ENABLED) return;
     // A shortcut for inspecting the results screen, not a real completion:
     // mark it so handleNext cannot report this result if it is still in flight.
     completionSourceRef.current = "dev";
@@ -808,7 +801,6 @@ export default function QuizController() {
   };
 
   const handleDevDenomFill = async (denomId: string) => {
-    if (!DEV_TOOLS_ENABLED) return;
     // Same rule as handleDevAutoFill: generated results stay out of the stats.
     completionSourceRef.current = "dev";
     setCalcError(null);
@@ -826,7 +818,7 @@ export default function QuizController() {
       // an empty results screen. It belongs on the page instead, in the same error
       // card a failed calculation gets. The answers are cleared first so that
       // "Try again" cannot quietly calculate whatever the last profile left.
-      const profileData = await fetchDevProfile(denomId).catch((profileError: unknown) => {
+      const profileData = await fetchDevProfile(denomId, devCode.trim()).catch((profileError: unknown) => {
         console.error("Dev profile failed:", profileError);
         dispatch({ type: "replaceAnswers", answers: {} });
         throw profileError;
@@ -844,7 +836,20 @@ export default function QuizController() {
       dispatch({ type: "calculationSucceeded", data });
     } catch (error) {
       console.error("Failed to execute dev test:", error);
-      setCalcError(describeCalculationError(error));
+      // The gate's own 404 means the deployment refused the access code (or has
+      // no DEV_TOOLS_CODE secret), not that the tradition is missing. Say so;
+      // the generic calculation card sends the tester looking in the wrong place.
+      const codeRefused =
+        error instanceof ApiError && error.status === 404 && error.message === "Not found";
+      setCalcError(
+        codeRefused
+          ? {
+              heading: "Developer tools are locked",
+              message:
+                "This deployment did not accept your access code. A live worker needs the DEV_TOOLS_CODE secret, and the code you typed must match it.",
+            }
+          : describeCalculationError(error)
+      );
     } finally {
       setIsCalculating(false);
     }
@@ -1032,14 +1037,13 @@ export default function QuizController() {
   const modals = (
     <Modals
       showBackModal={showBackModal}
-      showDevModal={DEV_TOOLS_ENABLED && showDevModal}
+      showDevModal={showDevModal}
       showRestartModal={showRestartModal}
       showMultiSelectModal={showMultiSelectModal}
       onCloseMultiSelectModal={() => setShowMultiSelectModal(false)}
       onConfirmMultiSelect={handleEnableMultiSelect}
       devCode={devCode}
       onUnlockDevTools={() => {
-        if (!DEV_TOOLS_ENABLED) return;
         setShowRestartModal(false);
         setShowDevModal(true);
       }}

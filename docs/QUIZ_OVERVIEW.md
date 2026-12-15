@@ -31,7 +31,7 @@ Two lenses on the same product: what **developers** work with, and what the **qu
 
 ### Dev-only tools
 
-- Restart modal → type **`mod`** → 🚀 Unlock Dev Tools → *Generate Random Answers* or *Test a perfect `DENOM_XXX` profile* (expect 100 %).
+- Restart modal → open **Access code** → enter the developer code → *Open developer tools* → *Generate Random Answers* or *Test a perfect `DENOM_XXX` profile* (expect 100 %). On a deployment the profile pull needs the Worker's `DEV_TOOLS_CODE` secret.
 - `npm run data:sync-local | data:sync-remote`, `npm run dev`, `npm run deploy`.
 
 ### Known gaps (current backlog)

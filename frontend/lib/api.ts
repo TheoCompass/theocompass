@@ -109,11 +109,19 @@ export async function fetchMeta(): Promise<MetaResponse> {
   return request<MetaResponse>("/api/meta", {}, { fallback: "Failed to fetch meta" });
 }
 
-/** A denomination's seeded answer profile, used only by the development shortcuts. */
-export async function fetchDevProfile(denomId: string): Promise<DevProfileResponse> {
+/**
+ * A denomination's seeded answer profile, used only by the development shortcuts.
+ *
+ * `code` is the access code typed into the quiz's developer dialog. A deployed
+ * worker accepts it only when it matches the DEV_TOOLS_CODE secret; localhost
+ * answers without one.
+ */
+export async function fetchDevProfile(denomId: string, code?: string): Promise<DevProfileResponse> {
+  const headers: Record<string, string> = {};
+  if (code) headers["X-Dev-Tools-Code"] = code;
   const data = await request<unknown>(
     `/api/dev/profile?id=${encodeURIComponent(denomId)}`,
-    {},
+    { headers },
     { fallback: "The denomination profile could not be loaded" }
   );
   if (isRecord(data) && typeof data.error === "string" && data.error) {

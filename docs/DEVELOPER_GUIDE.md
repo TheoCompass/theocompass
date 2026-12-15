@@ -51,7 +51,7 @@ The Worker (`theocompass-api/src/index.ts`) connects the Next.js frontend to D1 
 **Current Endpoints:**
 * `GET /api/questions?mode=quick`: Dynamically fetches the quiz questions and nested answers based on the selected mode.
 * `GET /api/coordinates`: Serves the precomputed dimensional data for the frontend chart visualizations.
-* `GET /api/dev/profile?id=DENOM_XXX`: Pulls a specific denomination's answers directly from D1 (used for dev testing).
+* `GET /api/dev/profile?id=DENOM_XXX`: Pulls a specific denomination's answers directly from D1 (used for dev testing). Localhost answers it without a code; a deployment requires the `X-Dev-Tools-Code` header to match the Worker's `DEV_TOOLS_CODE` secret and answers 404 otherwise (see §7).
 * `POST /api/calculate`: **The Core Engine.** Receives the user's answers, fetches the mathematical baselines for the 230 denominations directly from **KV Memory**, pulls the user scoring math from D1, runs the 12-dimensional Euclidean distance algorithm (applying Posture Amplifiers and Schism Drag), and returns the Top 10 matches with formatted 14-axis coordinates (12 survey dimensions + Tolerance + Certainty) and theological labels.
 * `GET /api/roadmap` · `POST /api/roadmap/unlock` · `PATCH /api/roadmap/tasks/:id`: The full build plan and its moderator-only status editing (see §9).
 * `POST /api/quiz/events` · `GET /api/stats`: Anonymous quiz completion counts for the landing page (see §10).
@@ -145,11 +145,12 @@ The Belief-labels report also no longer opens with a five-row summary of each ti
 The topic view's groups start **open**; a closed group is the reader's own choice. The state is therefore the *collapsed* set, not the expanded one: seeding an expanded set means every group that was not in the first snapshot — labels arriving after mount, or a group a search reveals — starts shut, which is the exact "empty shelf" the default is meant to remove. The importance view has no accordion at all, because there the tier cards are the structure.
 
 ## 7. Dev Tools (Auto-Finish)
-To speed up testing the Results UI without clicking through 30+ questions, the frontend includes a hidden Developer Tool. 
+To speed up testing the Results UI without clicking through 30+ questions, the quiz has a Developer Tools dialog, available in development and on the live site.
 * Open the **Restart** modal from the header.
-* Type the secret code: `mod`.
-* Click **Unlock Dev Tools**.
-This allows you to either generate random dummy answers or pull a specific denomination's perfect profile from D1 to ensure the match percentage equals 100%.
+* Open **Access code**, type the developer code, and click **Open developer tools**.
+* Generate random dummy answers, or pull a specific denomination's perfect profile from D1, to ensure the match percentage equals 100%.
+
+The dialog is a client-side shortcut: it opens for any non-empty code. The D1 pull behind it calls `GET /api/dev/profile`, and on a deployment that route only answers when the `X-Dev-Tools-Code` header matches the Worker's `DEV_TOOLS_CODE` secret (`npx wrangler secret put DEV_TOOLS_CODE` from `theocompass-api`). A Worker without the secret returns 404 for every deployed request, and the modal then shows "Developer tools are locked" instead of results. Local `wrangler dev` needs no secret. Dev runs are excluded from completion statistics (see §10).
 
 ## 8. Current Status & Next Immediate Tasks
 The core backend pipeline, D1 database, KV cache, Euclidean calculation engine, and Results Dashboard are fully operational. The backend is perfectly parsing split answers, descriptions, and scaling tolerance correctly.
@@ -244,7 +245,7 @@ inflate the counters. The payload is validated server-side — mode must be
 `quick`/`standard`/`deep`, `answeredCount` 1–200 — and optional fields that fail
 their range are dropped rather than rejecting the whole event.
 
-Only the normal end-of-quiz path posts an event. The `mod` developer tools
+Only the normal end-of-quiz path posts an event. The developer tools
 (“Skip to a result”) calculate directly and mark themselves as dev runs, so their
 results enter neither `quiz_complete` analytics nor `/api/quiz/events`. They do
 render the feedback card, because that is how the form gets inspected without
