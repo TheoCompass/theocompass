@@ -69,15 +69,13 @@ export default function Home() {
   return (
     <div className="flex min-h-screen flex-col bg-paper font-sans text-ink">
       {/* 1. Header - one chrome band, the same one every page wears */}
-      <SiteHeader width="page" current="/" />
+      <SiteHeader width="article" current="/" />
 
-      {/* 2. Hero - the banner, compressed. One artwork layer at every width,
-          cropped to the viewport, behind a navy radial and a gradient that
-          carries the type; the figures under the pitch are the argument. */}
-      <main
-        id="main-content"
-        className="relative flex w-full flex-col items-center justify-center overflow-hidden"
-      >
+      <main id="main-content">
+        {/* 2a. Hero - the banner, compressed. One artwork layer at every width,
+            cropped to the viewport, behind a navy radial and a gradient that
+            carries the type; the figures under the pitch are the argument. */}
+        <div className="relative flex w-full flex-col items-center justify-center overflow-hidden">
         <div className="absolute inset-0 z-0 bg-[radial-gradient(120%_100%_at_50%_0%,#2c5175_0%,#1d3557_55%,#14273f_100%)]" />
 
         {/* `fill` + `object-cover` crops the frame to the viewport rather than
@@ -154,7 +152,7 @@ export default function Home() {
             </ButtonLink>
           </div>
         </Container>
-      </main>
+        </div>
 
       {/* 3. The one live product - a single card, not a pitch deck */}
       <Section id="products">
@@ -222,6 +220,8 @@ export default function Home() {
 
       {/* 7. Footer - one component, shared with the results page, so the verse,
           the link row and the project line cannot drift apart again. */}
+      </main>
+
       <SiteFooter />
 
       {/*

@@ -3,9 +3,14 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Breadcrumbs } from "../../../_components/_Breadcrumbs";
+import { Button } from "../../../_components/_Button";
 import { Container } from "../../../_components/_Container";
 import { SectionIntro } from "../../../_components/_Heading";
 import { ModHeader } from "../../../mod/feedback/_components/_ModHeader";
+import {
+  UNSAVED_CHANGES_MESSAGE,
+  useUnsavedChanges,
+} from "../../_components/_useUnsavedChanges";
 import { forgetModCode, readModCode, rememberModCode } from "../../../../../lib/mod-code";
 import { isCodeRefused } from "../../../../../lib/http";
 import {
@@ -75,10 +80,13 @@ export function DenominationMatrixPage({
   code: fixedCode,
   onLock,
   denomination = "",
+  onDirtyChange,
 }: {
   code?: string;
   onLock?: () => void;
   denomination?: string;
+  /** Reports pending matrix edits, so a host page can guard its own header. */
+  onDirtyChange?: (dirty: boolean) => void;
 }) {
   const searchParams = useSearchParams();
   const pathname = usePathname();
@@ -97,6 +105,14 @@ export function DenominationMatrixPage({
   const [message, setMessage] = useState<string | null>(null);
   const [nameDraft, setNameDraft] = useState(() => filterFromParams(searchParams, denomination).name);
   const [textDraft, setTextDraft] = useState(() => filterFromParams(searchParams, denomination).qtext);
+  /** Cells the matrix reports as changed from the loaded data; 0 means clean. */
+  const [pendingChanges, setPendingChanges] = useState(0);
+
+  const dirty = pendingChanges > 0;
+  useUnsavedChanges(dirty);
+  useEffect(() => {
+    onDirtyChange?.(dirty);
+  }, [dirty, onDirtyChange]);
 
   useEffect(() => {
     if (fixedCode !== undefined) {
@@ -173,12 +189,17 @@ export function DenominationMatrixPage({
 
   function updateFilter(patch: Partial<MatrixFilter>) {
     const next = { ...filter, ...patch };
+    // Changing the filter reloads the matrix and drops the cells edited against
+    // the previous payload, so ask before that discard happens.
+    if (dirty && !window.confirm(UNSAVED_CHANGES_MESSAGE)) return;
     setFilter(next);
     pushFilter(next);
   }
 
   async function save(changes: Parameters<typeof saveDenominationMatrix>[1]) {
-    if (code === null) return;
+    // Do not send changes against a matrix that is still loading or failed to
+    // refresh: the rows on screen belong to the previous filter.
+    if (code === null || loading || error !== null) return;
     setSaving(true);
     setErrors([]);
     setMessage(null);
@@ -217,6 +238,10 @@ export function DenominationMatrixPage({
 
   const families = useMemo(() => data?.families ?? [], [data]);
   const categories = useMemo(() => data?.categories ?? [], [data]);
+  // The page keeps the last successful payload on screen while a refresh fails
+  // or runs. In both cases it belongs to the previous filter and must not be
+  // edited against the filter that is now selected.
+  const stale = data !== null && (loading || error !== null);
 
   const toolbar = (
     <div className="card mt-4 p-4">
@@ -335,12 +360,47 @@ export function DenominationMatrixPage({
       {message !== null && (
         <p className="mt-3 text-meta leading-snug text-ink-soft" aria-live="polite">{message}</p>
       )}
+      {error !== null && data !== null && (
+        <div
+          role="alert"
+          className="mt-4 flex flex-wrap items-center gap-3 rounded-card border border-punch-200 bg-punch-50 px-3 py-2"
+        >
+          <p className="min-w-0 flex-1 text-meta leading-snug text-punch-ink">
+            {error} The matrix below is from the previous filter, so it is locked.
+          </p>
+          <Button
+            type="button"
+            variant="secondary"
+            size="sm"
+            disabled={loading}
+            onClick={() => {
+              if (code !== null) void load(code, filter);
+            }}
+          >
+            Retry
+          </Button>
+        </div>
+      )}
       {loading && data === null ? (
         <p className="meta mt-6">Loading&hellip;</p>
       ) : data === null ? (
-        <p role="alert" className="mt-6 text-body leading-relaxed text-punch-ink">
-          {error ?? "Could not load the matrix."}
-        </p>
+        <div role="alert" className="mt-6">
+          <p className="text-body leading-relaxed text-punch-ink">
+            {error ?? "Could not load the matrix."}
+          </p>
+          <Button
+            type="button"
+            variant="secondary"
+            size="sm"
+            className="mt-3"
+            disabled={loading}
+            onClick={() => {
+              if (code !== null) void load(code, filter);
+            }}
+          >
+            Retry
+          </Button>
+        </div>
       ) : (
         <DenominationMatrix
           key={matrixSignature(data.rows, data.columns, data.cells)}
@@ -351,9 +411,11 @@ export function DenominationMatrixPage({
           options={data.options}
           filter={data.filter}
           saving={saving}
+          stale={stale}
           errors={errors}
           warnings={data.warnings}
           onSave={save}
+          onPendingChange={setPendingChanges}
         />
       )}
       {loading && data !== null && <p className="meta mt-3">Refreshing&hellip;</p>}
@@ -382,8 +444,8 @@ export function DenominationMatrixPage({
 
   return (
     <>
-      <ModHeader unlocked onLock={lock} section="Matrix" />
-      <main className="py-10 md:py-12">
+      <ModHeader unlocked onLock={lock} section="Matrix" dirty={dirty} />
+      <main id="main-content" tabIndex={-1} className="py-10 md:py-12">
         <Container width="page">
           <Breadcrumbs
             items={[

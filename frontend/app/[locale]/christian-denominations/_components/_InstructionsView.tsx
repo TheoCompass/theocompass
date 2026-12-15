@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowRight, ChevronLeft } from "lucide-react";
 import { Heading } from "../../_components/_Heading";
 import { Button } from "../../_components/_Button";
@@ -65,6 +65,14 @@ export function InstructionsView({
   // data in `steps`, while `tutorialChoice` is separate from the multi-select
   // demo so step 1 and step 2 cannot edit each other's demo.
   const [tutorialStep, setTutorialStep] = useState(0);
+  const errorRef = useRef<HTMLDivElement | null>(null);
+
+  // A failed questions fetch lands at the bottom of the walkthrough. Move focus
+  // to the message (also role="alert") so it is announced and Try Again is the
+  // next thing a keyboard user reaches.
+  useEffect(() => {
+    if (error) errorRef.current?.focus();
+  }, [error]);
   const [tutorialChoice, setTutorialChoice] = useState<string | null>(null);
   const [tutorialMultiSelect, setTutorialMultiSelect] = useState(false);
   const [tutorialMultiChoices, setTutorialMultiChoices] = useState<string[]>([]);
@@ -440,7 +448,12 @@ export function InstructionsView({
             )}
 
             {error && (
-              <div className="mt-4 flex flex-wrap items-start justify-between gap-x-4 gap-y-2 rounded-card border border-punch-300 bg-punch-soft p-4 text-body text-punch-ink">
+              <div
+                ref={errorRef}
+                role="alert"
+                tabIndex={-1}
+                className="mt-4 flex flex-wrap items-start justify-between gap-x-4 gap-y-2 rounded-card border border-punch-300 bg-punch-soft p-4 text-body text-punch-ink focus:outline-none"
+              >
                 <span className="min-w-0 flex-1">{error}</span>
                 <Button
                   variant="ghost"

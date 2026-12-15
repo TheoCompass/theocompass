@@ -51,10 +51,20 @@ import { QuizView } from './_components/_QuizView';
 const DEV_TOOLS_ENABLED = process.env.NODE_ENV !== "production";
 
 /**
+ * One plain-language line for any failed report download. The reader cannot do
+ * anything with the underlying error (usually a browser refusing to encode a
+ * large canvas), so the only useful next steps are trying again or taking a
+ * screenshot. Every download handler sets this.
+ */
+const EXPORT_ERROR_MESSAGE =
+  "Couldn't create the image — try again, or take a screenshot if it keeps failing.";
+
+/**
  * The one definition of what a finished quiz looks like in localStorage.
  *
- * `handleNext` and the results page's "Save results" exit both write through
- * here, so the key and the stored shape cannot drift apart.
+ * Only `runCalculation` writes it, so the key and the stored shape cannot
+ * drift apart. The answers travel with the result so "Review answers" still
+ * has something to show after a reload.
  */
 function persistFinalResults(snapshot: {
   matches: unknown[];
@@ -65,7 +75,8 @@ function persistFinalResults(snapshot: {
   userLabels: Label[];
   selectedMode: "quick" | "standard" | "deep" | null;
   answeredCount: number;
-}) {
+  userAnswers: Record<string, UserResponse>;
+}): boolean {
   const saved = writeStored(
     FINAL_RESULTS_KEY,
     JSON.stringify({ ...snapshot, timestamp: new Date().getTime() })
@@ -73,6 +84,7 @@ function persistFinalResults(snapshot: {
   if (!saved) {
     console.error("Failed to save results: browser storage is unavailable or full");
   }
+  return saved;
 }
 
 /**
@@ -172,6 +184,13 @@ export default function QuizController() {
   const [yAxis, setYAxis] = useState(DEFAULT_Y_AXIS);
   const [isCalculating, setIsCalculating] = useState(false);
   /**
+   * "Review answers" loads the question set first when the result came back
+   * from storage (a saved result carries no questions). These two keep that
+   * fetch visible on the Share tab, where its button lives.
+   */
+  const [isReviewLoading, setIsReviewLoading] = useState(false);
+  const [reviewError, setReviewError] = useState<string | null>(null);
+  /**
    * Why the calculation failed, when it did. The results view renders this
    * instead of an empty dashboard, which is what a quota outage used to look
    * like. Cleared on every retry, so the message cannot outlive its failure.
@@ -193,6 +212,7 @@ export default function QuizController() {
   const [isExporting, setIsExporting] = useState(false);
   const [isExportingLabels, setIsExportingLabels] = useState(false);
   const [isExportingFingerprint, setIsExportingFingerprint] = useState(false);
+  const [exportError, setExportError] = useState<string | null>(null);
 
   // --- ROUTER & MODALS ---
   const router = useRouter();
@@ -352,36 +372,55 @@ export default function QuizController() {
   };
 
   /**
-   * Results exit, option one: keep the finished result in this browser, then
-   * continue to wherever the reader was heading. The start screen reads this
-   * key and opens on the results.
+   * Results exit, saved state: the result is already in this browser's storage
+   * (the dialog only offers this when `resultsSaved` is true), so there is
+   * nothing left to write -- only the autosaved progress key to tidy away.
    */
-  const handleSaveResultsAndLeave = () => {
-    if (results.length > 0) {
-      persistFinalResults({
-        matches: results,
-        familyMatches,
-        userDimCoords: userCoords,
-        userTolerance,
-        userCertainty,
-        userLabels,
-        selectedMode,
-        answeredCount: answeredQuestionCount || questions.length,
-      });
-      // Only once a result actually exists: on a failed calculation "Save
-      // results" would otherwise delete the answers it failed to summarise,
-      // making the next visit empty.
-      removeStored(QUIZ_PROGRESS_KEY);
-    }
+  const handleLeaveKeepingResults = () => {
+    removeStored(QUIZ_PROGRESS_KEY);
     router.push(takeLeaveTarget());
   };
 
-  /** Results exit, option two: forget the result so the next visit starts fresh. */
-  const handleDiscardResultsAndLeave = () => {
+  /**
+   * Results exit, deleting: "Delete saved results" when they were saved, and
+   * "Leave without saving" when they were not. Either way the next visit starts
+   * fresh.
+   */
+  const handleLeaveDeletingResults = () => {
     skipResultsSaveRef.current = true;
     removeStored(FINAL_RESULTS_KEY);
     removeStored(QUIZ_PROGRESS_KEY);
     router.push(withoutFromResults(takeLeaveTarget()));
+  };
+
+  /**
+   * "Review answers": back to the quiz with every answer kept.
+   *
+   * A result restored from storage carries no question list, so the set has to
+   * be fetched before the quiz view can render anything. The stored result is
+   * removed only once that succeeds: a saved result wins over saved progress
+   * on hydration, so after the switch a reload resumes the review instead of
+   * bouncing back to the results they just chose to leave. Their answers stay
+   * in the autosave, and calculating again writes a fresh result.
+   */
+  const handleReviewAnswers = async () => {
+    if (questions.length === 0) {
+      setIsReviewLoading(true);
+      setReviewError(null);
+      try {
+        const loaded = await fetchQuestions(selectedMode ?? "quick");
+        dispatch({ type: "questionsLoaded", questions: loaded });
+      } catch (err) {
+        console.error(err);
+        setReviewError(describeQuestionsError(err));
+        return;
+      } finally {
+        setIsReviewLoading(false);
+      }
+    }
+    removeStored(FINAL_RESULTS_KEY);
+    setReviewError(null);
+    dispatch({ type: "backToQuiz" });
   };
 
   /**
@@ -456,6 +495,7 @@ export default function QuizController() {
     completionSourceRef.current = "quiz";
     // A restart is a fresh start: the previous failure must not greet the new run.
     setCalcError(null);
+    setExportError(null);
     removeStored(QUIZ_PROGRESS_KEY);
     removeStored(FINAL_RESULTS_KEY);
     dispatch({ type: "restart" });
@@ -608,35 +648,19 @@ export default function QuizController() {
   const runCalculation = async (answers: Record<string, UserResponse>) => {
     setIsCalculating(true);
     setCalcError(null);
+    setExportError(null);
     dispatch({ type: "calculationStarted" });
 
     try {
       const data = await calculateResults(answers);
-
-      dispatch({
-        type: "calculationSucceeded",
-        data,
-        answeredCount: Object.keys(answers).length,
-      });
-
-      // Dev-generated results are for inspection only: they must not enter
-      // product analytics or the public stats below.
-      const countsAsStatistic = completionSourceRef.current !== "dev";
-      if (countsAsStatistic) {
-        trackEvent('quiz_complete', {
-          quiz_mode: selectedMode || 'quick',
-          questions_answered: Object.keys(answers).length,
-          top_match: data.matches[0]?.name || 'unknown',
-          top_match_score: data.matches[0]?.matchPercentage || 0,
-          user_tolerance: data.userTolerance ?? 50,
-          user_certainty: data.userCertainty ?? 50
-        });
-      }
-
       const answerCount = Object.keys(answers).length;
 
+      // Save before telling the state machine the result exists: the results
+      // leave dialog keys its wording off this outcome, so a failed write (or a
+      // dev result that is never stored) can never be described as saved.
+      let saved = false;
       if (!skipResultsSaveRef.current) {
-        persistFinalResults({
+        saved = persistFinalResults({
           matches: data.matches,
           familyMatches: data.familyMatches || [],
           userDimCoords: data.userDimCoords,
@@ -645,6 +669,28 @@ export default function QuizController() {
           userLabels: data.userLabels,
           selectedMode,
           answeredCount: answerCount,
+          userAnswers: answers,
+        });
+      }
+
+      dispatch({
+        type: "calculationSucceeded",
+        data,
+        answeredCount: answerCount,
+        saved,
+      });
+
+      // Dev-generated results are for inspection only: they must not enter
+      // product analytics or the public stats below.
+      const countsAsStatistic = completionSourceRef.current !== "dev";
+      if (countsAsStatistic) {
+        trackEvent('quiz_complete', {
+          quiz_mode: selectedMode || 'quick',
+          questions_answered: answerCount,
+          top_match: data.matches[0]?.name || 'unknown',
+          top_match_score: data.matches[0]?.matchPercentage || 0,
+          user_tolerance: data.userTolerance ?? 50,
+          user_certainty: data.userCertainty ?? 50
         });
       }
 
@@ -813,8 +859,12 @@ export default function QuizController() {
 
   const handleDownloadFingerprint = async () => {
     const frame = exportFingerprintRef.current;
-    if (!frame) return;
+    if (!frame) {
+      setExportError(EXPORT_ERROR_MESSAGE);
+      return;
+    }
     setIsExportingFingerprint(true);
+    setExportError(null);
 
     try {
       // Nothing is moved on screen first: `_ExportFrame` keeps the report laid
@@ -833,6 +883,7 @@ export default function QuizController() {
 
     } catch (err) {
       console.error("Failed to generate fingerprint image", err);
+      setExportError(EXPORT_ERROR_MESSAGE);
     } finally {
       setIsExportingFingerprint(false);
     }
@@ -845,8 +896,12 @@ export default function QuizController() {
    */
   const handleDownloadImage = async (): Promise<boolean> => {
     const frame = exportRef.current;
-    if (!frame) return false;
+    if (!frame) {
+      setExportError(EXPORT_ERROR_MESSAGE);
+      return false;
+    }
     setIsExporting(true);
+    setExportError(null);
 
     try {
       const canvas = await captureExport(frame);
@@ -862,6 +917,7 @@ export default function QuizController() {
       return true;
     } catch (err) {
       console.error("Failed to generate image", err);
+      setExportError(EXPORT_ERROR_MESSAGE);
       return false;
     } finally {
       setIsExporting(false);
@@ -870,8 +926,12 @@ export default function QuizController() {
 
   const handleDownloadLabels = async () => {
     const frame = exportLabelsRef.current;
-    if (!frame) return;
+    if (!frame) {
+      setExportError(EXPORT_ERROR_MESSAGE);
+      return;
+    }
     setIsExportingLabels(true);
+    setExportError(null);
 
     try {
       const canvas = await captureExport(frame);
@@ -887,6 +947,7 @@ export default function QuizController() {
 
     } catch (err) {
       console.error("Failed to generate labels image", err);
+      setExportError(EXPORT_ERROR_MESSAGE);
     } finally {
       setIsExportingLabels(false);
     }
@@ -994,8 +1055,9 @@ export default function QuizController() {
       onDevDenomFill={handleDevDenomFill}
       onSetDevCode={setDevCode}
       backContext={currentView === "results" && results.length > 0 ? "results" : "progress"}
-      onSaveAndLeave={handleSaveResultsAndLeave}
-      onDiscardAndLeave={handleDiscardResultsAndLeave}
+      resultsSaved={quiz.resultsSaved}
+      onLeaveKeepingResults={handleLeaveKeepingResults}
+      onLeaveDeletingResults={handleLeaveDeletingResults}
     />
   );
 
@@ -1062,8 +1124,13 @@ export default function QuizController() {
           isExporting={isExporting}
           isExportingLabels={isExportingLabels}
           isExportingFingerprint={isExportingFingerprint}
+          exportError={exportError}
           onRetryResults={() => void runCalculation(userAnswers)}
-          onBackToQuiz={() => dispatch({ type: "backToQuiz" })}
+          onBackToQuiz={() => void handleReviewAnswers()}
+          onReviewAnswers={() => void handleReviewAnswers()}
+          canReviewAnswers={Object.keys(quiz.answers).length > 0}
+          isReviewing={isReviewLoading}
+          reviewError={reviewError}
           onSetShowSpecific={setShowSpecific}
           onSetActiveOnly={setActiveOnly}
           onSetCompareDenomId={setCompareDenomId}

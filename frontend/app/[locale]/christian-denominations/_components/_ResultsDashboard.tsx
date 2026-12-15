@@ -53,6 +53,14 @@ export interface ResultsDashboardProps {
   calcError: { heading: string; message: string } | null;
   onRetryResults: () => void;
   onBackToQuiz: () => void;
+  /** Share tab: back to the quiz keeping every answer, without the result. */
+  onReviewAnswers: () => void;
+  /** Share tab: whether there are answers on hand to review. */
+  canReviewAnswers: boolean;
+  /** Share tab: the question set for "Review answers" is still loading. */
+  isReviewing: boolean;
+  /** Share tab: why the question set for "Review answers" could not be loaded. */
+  reviewError: string | null;
   showSpecific: boolean;
   activeOnly: boolean;
   compareDenomId: string | null;
@@ -64,6 +72,8 @@ export interface ResultsDashboardProps {
   isExporting: boolean;
   isExportingLabels: boolean;
   isExportingFingerprint: boolean;
+  /** Why the last report download failed; cleared when the next attempt starts. */
+  exportError: string | null;
   onSetShowSpecific: (val: boolean) => void;
   onSetActiveOnly: (val: boolean) => void;
   onSetCompareDenomId: (id: string | null) => void;
@@ -140,6 +150,10 @@ export function ResultsDashboard({
   calcError,
   onRetryResults,
   onBackToQuiz,
+  onReviewAnswers,
+  canReviewAnswers,
+  isReviewing,
+  reviewError,
   showSpecific,
   activeOnly,
   compareDenomId,
@@ -150,6 +164,7 @@ export function ResultsDashboard({
   isExporting,
   isExportingLabels,
   isExportingFingerprint,
+  exportError,
   onSetShowSpecific,
   onSetActiveOnly,
   onSetCompareDenomId,
@@ -400,9 +415,24 @@ export function ResultsDashboard({
           active={tab}
           onChange={(id) => setTab(id as ResultsTabId)}
         />
+        {/* Inside the sticky band, so the message stays beside the download
+            button wherever the reader clicked one (the Share tab has three
+            more). Cleared by the next download attempt or a new calculation. */}
+        {exportError && (
+          <p
+            role="alert"
+            className="mb-2 mt-2 rounded-card border border-punch-500/40 bg-punch-50 px-3 py-2 text-control text-ink"
+          >
+            {exportError}
+          </p>
+        )}
       </div>
 
-      {/* ── Filters: one short row instead of ~450px of chrome ────────── */}
+      {/* ── Filters: one short row instead of ~450px of chrome ──────────
+          "Status" changes what Matches, Fingerprint and Compass show; "Rank by"
+          only reorders the Matches list. Labels and Share use neither, so the
+          row is not rendered there (it would be chrome that does nothing). */}
+      {(tab === "matches" || tab === "fingerprint" || tab === "compass") && (
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-rule py-2">
         <Toggle
           label="Status"
@@ -413,7 +443,7 @@ export function ResultsDashboard({
             { value: true, label: "Active only" },
           ]}
         />
-        {selectedMode === "quick" && (
+        {tab === "matches" && selectedMode === "quick" && (
           <Toggle
             label="Rank by"
             value={showSpecific}
@@ -424,8 +454,9 @@ export function ResultsDashboard({
             ]}
           />
         )}
-        <FiltersHelpButton quickMode={selectedMode === "quick"} />
+        <FiltersHelpButton quickMode={tab === "matches" && selectedMode === "quick"} />
       </div>
+      )}
 
       <div
         role="tabpanel"
@@ -505,6 +536,10 @@ export function ResultsDashboard({
             onDownloadLabels={onDownloadLabels}
             onDownloadFingerprint={onDownloadFingerprint}
             onRetake={onRetake}
+            onReviewAnswers={onReviewAnswers}
+            canReviewAnswers={canReviewAnswers}
+            isReviewing={isReviewing}
+            reviewError={reviewError}
           />
         )}
       </div>

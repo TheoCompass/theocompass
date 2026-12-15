@@ -1,7 +1,7 @@
 "use client";
 
 import { ArrowRight, ChevronLeft, X } from "lucide-react";
-import { useId, type KeyboardEvent as ReactKeyboardEvent } from "react";
+import { useEffect, useId, useRef, type KeyboardEvent as ReactKeyboardEvent } from "react";
 import type { Question, Answer } from "../_types";
 import {
   QUIZ_CATEGORY_COLORS,
@@ -215,6 +215,16 @@ export function QuizQuestionView({
   onDismissCategoryTransition,
 }: QuizQuestionViewProps) {
   const questionHeadingId = useId();
+  /* Next and Back swap the whole question under a reader who was focused on the
+     button. Move keyboard focus to the new question and let the live region
+     below announce "Question N of M"; the first question is not stolen from
+     whatever the reader arrived from. */
+  const previousQuestionId = useRef(currentQuestion.id);
+  useEffect(() => {
+    if (previousQuestionId.current === currentQuestion.id) return;
+    previousQuestionId.current = currentQuestion.id;
+    document.getElementById(questionHeadingId)?.focus({ preventScroll: true });
+  }, [currentQuestion.id, questionHeadingId]);
   /* The fade over the answer list is not state in this component: `quiet` arrives
      with the selection (`isSilenceSelected` from the controller) and leaves when
      the reader answers again or presses the same door twice. Nothing here watches
@@ -456,6 +466,12 @@ export function QuizQuestionView({
       id="main-content"
       className="mx-auto flex w-full max-w-[64rem] flex-grow flex-col px-5 py-8 md:px-8 md:py-12 lg:px-10"
     >
+      {/* Announced when the question changes; the visual progress rule above
+          is not a live region, so this stays mounted outside the keyed block. */}
+      <p className="sr-only" role="status" aria-live="polite">
+        Question {currentQuestionIndex + 1} of {totalQuestions}
+      </p>
+
       {/* ── Progress: one thin rule, not 30 dots ──────────────────────── */}
       <div className="flex items-center gap-4">
         <div className="h-[2px] flex-1 bg-rule" role="presentation">
@@ -522,7 +538,13 @@ export function QuizQuestionView({
         <div className="mt-8 lg:grid lg:grid-cols-[minmax(0,1fr)_19rem] lg:items-start lg:gap-8">
           {/* ── Question + answers ─────────────────────────────────── */}
           <div className="min-w-0">
-            <Heading level={1} size="heading" id={questionHeadingId} className="text-pretty text-ink">
+            <Heading
+              level={1}
+              size="heading"
+              id={questionHeadingId}
+              tabIndex={-1}
+              className="text-pretty text-ink"
+            >
               {currentQuestion.question}
             </Heading>
 

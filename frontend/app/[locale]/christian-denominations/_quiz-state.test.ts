@@ -89,6 +89,7 @@ function savedResults(overrides: Partial<SavedQuizResults> = {}): SavedQuizResul
     userLabels: [{ label: "In Scripture", category: "authority", certainty: 2, tolerance: 2, questionId: "q1" }],
     selectedMode: "deep",
     answeredCount: 12,
+    userAnswers: {},
     ...overrides,
   };
 }
@@ -125,6 +126,7 @@ test("the initial state is the mode picker with an empty draft and results", () 
     userLabels: [],
   });
   assert.equal(state.answeredCount, 0);
+  assert.equal(state.resultsSaved, false);
   assert.equal(state.hydrated, false);
 });
 
@@ -145,6 +147,7 @@ test("saved results win over saved progress and restore the results screen", () 
   assert.equal(state.view, "results");
   assert.equal(state.mode, "deep");
   assert.equal(state.answeredCount, 12);
+  assert.equal(state.resultsSaved, true);
   assert.equal(state.results.matches[0].id, "catholic");
   assert.equal(state.results.familyMatches[0].family, "Catholic");
   assert.deepEqual(state.results.userCoords, { authority: 2 });
@@ -170,6 +173,7 @@ test("saved progress restores the quiz and the draft of the current question", (
   assert.equal(state.view, "quiz");
   assert.equal(state.mode, "standard");
   assert.equal(state.hydrated, true);
+  assert.equal(state.resultsSaved, false);
   assert.equal(state.questions.length, 2);
   assert.equal(state.currentQuestionIndex, 1);
   assert.equal(state.answers.q1.answerId, "a1");
@@ -178,6 +182,30 @@ test("saved progress restores the quiz and the draft of the current question", (
   assert.equal(state.draft.certainty, 60);
   assert.equal(state.draft.tolerance, 70);
   assert.equal(state.draft.isSilenceSelected, false);
+});
+
+test("saved results restore their answers, so Review answers can reopen them", () => {
+  const state = quizReducer(initialQuizState(), {
+    type: "hydrate",
+    results: savedResults({
+      userAnswers: { q1: answerFor("q1", { answerId: "a1", answerIds: ["a1"], certainty: 80 }) },
+    }),
+    progress: savedProgress(),
+  });
+  assert.equal(state.view, "results");
+  assert.equal(state.answers.q1.answerId, "a1");
+  assert.equal(state.answers.q1.certainty, 80);
+
+  // A result restored from storage carries no question list; once it is
+  // loaded, backToQuiz must land on the question with its answer as the draft.
+  const reviewing = quizReducer(
+    quizReducer(state, { type: "questionsLoaded", questions: [q1, q2] }),
+    { type: "backToQuiz" },
+  );
+  assert.equal(reviewing.view, "quiz");
+  assert.equal(reviewing.resultsSaved, false);
+  assert.deepEqual(reviewing.draft.selectedAnswers, ["a1"]);
+  assert.equal(reviewing.draft.certainty, 80);
 });
 
 test("restored multi-select answers reopen with multi-select on", () => {
@@ -235,6 +263,47 @@ test("a restored silence answer lights its source and legacy silence defaults to
   assert.equal(legacy.draft.isSilenceSelected, true);
   assert.equal(legacy.draft.silenceType, "apathetic");
   assert.equal(legacy.draft.silenceSource, "rail");
+});
+
+test("hydrating prefers the saved draft over the committed answer for the current question", () => {
+  const state = quizReducer(initialQuizState(), {
+    type: "hydrate",
+    results: null,
+    progress: savedProgress({
+      userAnswers: { q1: answerFor("q1", { answerId: "a1", answerIds: ["a1"], certainty: 2, tolerance: 2 }) },
+      draft: {
+        questionId: "q1",
+        draft: { ...emptyDraft(), selectedAnswers: ["a3"], certainty: 4, tolerance: 1 },
+      },
+    }),
+  });
+  assert.equal(state.view, "quiz");
+  assert.deepEqual(state.draft.selectedAnswers, ["a3"]);
+  assert.equal(state.draft.certainty, 4);
+  assert.equal(state.draft.tolerance, 1);
+  // The committed answer stays untouched until "Next" records the draft.
+  assert.equal(state.answers.q1.answerId, "a1");
+});
+
+test("a saved draft only restores against the question it was written for", () => {
+  const wrongQuestion = quizReducer(initialQuizState(), {
+    type: "hydrate",
+    results: null,
+    progress: savedProgress({
+      userAnswers: { q1: answerFor("q1", { answerId: "a2", answerIds: ["a2"] }) },
+      draft: { questionId: "q2", draft: { ...emptyDraft(), selectedAnswers: ["b1"] } },
+    }),
+  });
+  assert.deepEqual(wrongQuestion.draft.selectedAnswers, ["a2"]);
+
+  const wrongOptions = quizReducer(initialQuizState(), {
+    type: "hydrate",
+    results: null,
+    progress: savedProgress({
+      draft: { questionId: "q1", draft: { ...emptyDraft(), selectedAnswers: ["b1"] } },
+    }),
+  });
+  assert.deepEqual(wrongOptions.draft.selectedAnswers, []);
 });
 
 test("startInstructions records the mode before the questions arrive", () => {
@@ -556,8 +625,12 @@ test("backToQuiz returns to the question and restores the draft from its committ
 
   // A stale draft is discarded in favour of the answer actually stored for the
   // question on screen, which is what the old sync effect did on view changes.
-  const state = quizReducer({ ...answered, draft: emptyDraft() }, { type: "backToQuiz" });
+  const state = quizReducer(
+    { ...answered, draft: emptyDraft(), resultsSaved: true },
+    { type: "backToQuiz" },
+  );
   assert.equal(state.view, "quiz");
+  assert.equal(state.resultsSaved, false);
   assert.equal(state.currentQuestionIndex, 0);
   assert.deepEqual(state.draft.selectedAnswers, ["a1", "a2"]);
   assert.equal(state.draft.multiSelectEnabled, true);
@@ -571,6 +644,7 @@ test("calculationSucceeded stores the normalized payload and the answered count"
   );
   assert.equal(state.view, "results");
   assert.equal(state.answeredCount, 2);
+  assert.equal(state.resultsSaved, false);
   assert.equal(state.results.matches[0].id, "lutheran");
   assert.deepEqual(state.results.familyMatches, [{ family: "Protestant", matchPercentage: 81 }]);
   assert.deepEqual(state.results.userCoords, { authority: 3 });
@@ -590,6 +664,24 @@ test("calculationSucceeded without a count keeps the previous one and defaults a
   assert.deepEqual(state.results.familyMatches, []);
 });
 
+test("calculationSucceeded records whether the result was saved, and defaults to not saved", () => {
+  const saved = quizReducer(begin(), {
+    type: "calculationSucceeded",
+    data: calculateResponse(),
+    answeredCount: 2,
+    saved: true,
+  });
+  assert.equal(saved.resultsSaved, true);
+
+  const notSaved = quizReducer(saved, {
+    type: "calculationSucceeded",
+    data: calculateResponse(),
+    answeredCount: 2,
+    saved: false,
+  });
+  assert.equal(notSaved.resultsSaved, false);
+});
+
 test("restart clears the round but keeps mode, answered count and hydration", () => {
   let state = run(
     hydrate(),
@@ -601,12 +693,19 @@ test("restart clears the round but keeps mode, answered count and hydration", ()
     { type: "next" },
   );
   state = quizReducer(state, { type: "calculationStarted" });
-  state = quizReducer(state, { type: "calculationSucceeded", data: calculateResponse(), answeredCount: 2 });
+  state = quizReducer(state, {
+    type: "calculationSucceeded",
+    data: calculateResponse(),
+    answeredCount: 2,
+    saved: true,
+  });
+  assert.equal(state.resultsSaved, true);
   state = quizReducer(state, { type: "restart" });
 
   assert.equal(state.view, "mode-select");
   assert.equal(state.mode, "deep");
   assert.equal(state.answeredCount, 2);
+  assert.equal(state.resultsSaved, false);
   assert.equal(state.hydrated, true);
   assert.deepEqual(state.questions, []);
   assert.deepEqual(state.answers, {});

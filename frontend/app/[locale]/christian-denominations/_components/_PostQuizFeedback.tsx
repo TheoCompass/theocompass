@@ -212,6 +212,18 @@ export type FeedbackFamily = {
 };
 
 /**
+ * The entry the dashboard currently puts first, labelled for what it is: a
+ * tradition, or a family when the list is ranked by families. It travels with
+ * the submission so the feedback names the same thing the page showed.
+ */
+export type FeedbackTopMatch = {
+  kind: "denomination" | "family";
+  /** A family has no id in the bundle, so only a tradition carries one. */
+  id: string | null;
+  name: string;
+};
+
+/**
  * One row in the picker.
  *
  * `id` is what the answer remembers, and it has to survive the list moving under
@@ -725,8 +737,7 @@ export function PostQuizFeedback({
   mode,
   familyMatches,
   results,
-  topMatchId,
-  topMatchName,
+  topMatch,
   answeredCount,
   enabled = true,
 }: {
@@ -746,8 +757,8 @@ export function PostQuizFeedback({
    * question.
    */
   results: Array<{ id: string; name: string; family?: string }>;
-  topMatchId: string | null;
-  topMatchName: string | null;
+  /** The dashboard's #1 on screen: a tradition or a family, never a stale pick. */
+  topMatch: FeedbackTopMatch | null;
   answeredCount: number;
   /**
    * False only for a results view with no match to judge, one still
@@ -772,6 +783,9 @@ export function PostQuizFeedback({
 
   const starRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const confirmationRef = useRef<HTMLDivElement | null>(null);
+  const failureRef = useRef<HTMLDivElement | null>(null);
+  /** True for the one render after "Try again", to put focus back on the stars. */
+  const focusRatingAfterRetryRef = useRef(false);
   const headingId = useId();
   const ratingId = useId();
   const noteId = useId();
@@ -844,6 +858,18 @@ export function PostQuizFeedback({
     if (sentHere) confirmationRef.current?.focus();
   }, [sentHere]);
 
+  // A failed send replaces the form around the submit button, so the reader
+  // loses their place. Move focus to the message (it is role="alert" too, so
+  // it is announced), and return to the chosen star when they press Try again.
+  useEffect(() => {
+    if (phase === "failed") {
+      failureRef.current?.focus();
+    } else if (phase === "idle" && focusRatingAfterRetryRef.current) {
+      focusRatingAfterRetryRef.current = false;
+      starRefs.current[(rating ?? 1) - 1]?.focus();
+    }
+  }, [phase, rating]);
+
   function selectRating(value: number): void {
     setRating(Math.min(5, Math.max(1, value)));
   }
@@ -902,8 +928,8 @@ export function PostQuizFeedback({
       matchRankScope: results.length,
       comment: trimmed === "" ? null : trimmed,
       mode,
-      topMatchId,
-      topMatchName,
+      topMatchId: topMatch?.kind === "denomination" ? topMatch.id : null,
+      topMatchName: topMatch?.name ?? null,
       answeredCount,
       appVersion: APP_VERSION,
     });
@@ -1008,7 +1034,12 @@ export function PostQuizFeedback({
             <SupportCallout compact className="mt-4" />
           </>
         ) : phase === "failed" ? (
-          <div className="mt-6 rounded-card border border-punch-500/40 bg-punch-50 p-4">
+          <div
+            ref={failureRef}
+            role="alert"
+            tabIndex={-1}
+            className="mt-6 rounded-card border border-punch-500/40 bg-punch-50 p-4 focus:outline-none"
+          >
             <p className="text-control font-semibold text-ink">That did not go through.</p>
             <p className="mt-1.5 text-meta leading-relaxed text-ink-soft">
               Your result is untouched and nothing was lost by trying. Send it again, or write to{" "}
@@ -1026,7 +1057,14 @@ export function PostQuizFeedback({
               </a>{" "}
               if it keeps failing.
             </p>
-            <Button size="sm" onClick={() => setPhase("idle")} className="mt-3">
+            <Button
+              size="sm"
+              onClick={() => {
+                focusRatingAfterRetryRef.current = true;
+                setPhase("idle");
+              }}
+              className="mt-3"
+            >
               Try again
             </Button>
           </div>
@@ -1081,16 +1119,18 @@ export function PostQuizFeedback({
               </span>
             </div>
 
-            {topMatchName && (
+            {topMatch && (
               <fieldset>
-                <legend className="meta">How close is the top match?</legend>
+                <legend className="meta">
+                  How close is the top {topMatch.kind === "family" ? "family" : "match"}?
+                </legend>
                 <p className="mt-1 text-meta leading-relaxed text-ink-muted">
-                  Top match:{" "}
-                  <strong className="font-semibold text-ink-soft">{topMatchName}</strong>
+                  {topMatch.kind === "family" ? "Top family: " : "Top match: "}
+                  <strong className="font-semibold text-ink-soft">{topMatch.name}</strong>
                 </p>
                 <div
                   role="group"
-                  aria-label="How close the top match is"
+                  aria-label={`How close the top ${topMatch.kind === "family" ? "family" : "match"} is`}
                   aria-describedby={stanceHelpId}
                   className="mt-2 flex flex-wrap gap-2"
                 >
@@ -1119,7 +1159,7 @@ export function PostQuizFeedback({
 
             <fieldset>
               <legend className="meta">Which is closest to your church?</legend>
-              {!topMatchName && (
+              {!topMatch && (
                 <p className="mt-1 text-meta leading-relaxed text-ink-muted">
                   This run had no match to judge.
                 </p>

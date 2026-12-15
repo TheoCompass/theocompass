@@ -252,9 +252,11 @@ export function DenominationMatrix({
   options,
   filter,
   saving,
+  stale = false,
   errors,
   warnings,
   onSave,
+  onPendingChange,
 }: {
   mode: MatrixViewMode;
   rows: MatrixRow[];
@@ -263,9 +265,12 @@ export function DenominationMatrix({
   options: Record<string, MatrixOption[]>;
   filter: MatrixFilter;
   saving: boolean;
+  stale?: boolean;
   errors: MatrixCellError[];
   warnings: MatrixWarning[];
   onSave: (changes: MatrixChange[]) => void;
+  /** Reports how many cells differ from the loaded data, so the page can guard leaving. */
+  onPendingChange?: (changedCells: number) => void;
 }) {
   const readOnly = mode === "view";
   const baseMap = useMemo(() => {
@@ -341,6 +346,10 @@ export function DenominationMatrix({
       Object.keys(edits).filter((key) => !sameDraft(edits[key], baseMap[key] ?? EMPTY)).length,
     [edits, baseMap],
   );
+
+  useEffect(() => {
+    onPendingChange?.(changedCells);
+  }, [changedCells, onPendingChange]);
 
   const changes = useMemo<MatrixChange[]>(() => {
     const list: MatrixChange[] = [];
@@ -747,7 +756,7 @@ export function DenominationMatrix({
         <div className="mt-4 flex flex-wrap items-center gap-3">
           <Button
             size="sm"
-            disabled={saving || changes.length === 0 || issueList.length > 0}
+            disabled={saving || stale || changes.length === 0 || issueList.length > 0}
             onClick={() => onSave(changes)}
           >
             {saving ? "Saving" : "Save changes"}

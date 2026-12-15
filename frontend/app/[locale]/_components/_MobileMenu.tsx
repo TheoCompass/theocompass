@@ -45,7 +45,7 @@ export function MobileMenu({ current }: { current?: string }) {
   const close = () => setOpen(false);
 
   useEffect(() => {
-    const desktop = window.matchMedia("(min-width: 48rem)");
+    const desktop = window.matchMedia("(min-width: 64rem)");
     const onBreakpoint = () => {
       if (desktop.matches) setOpen(false);
     };
@@ -56,17 +56,18 @@ export function MobileMenu({ current }: { current?: string }) {
   const { trapTab } = useModalA11y({ open, onClose: close, panelRef });
 
   return (
-    <div className="md:hidden">
+    <div className="lg:hidden">
       <button
         type="button"
         onClick={() => setOpen((wasOpen) => !wasOpen)}
         aria-expanded={open}
         aria-controls="mobile-menu"
         aria-label={open ? a11y("close_menu") : a11y("open_menu")}
-        /* `-mr-2` cancels the 8px inset so the icon's right edge lands on the
-           column's content edge, like the wordmark's left edge does; the hit
-           area still reaches into the gutter. */
-        className="-mr-2 rounded-card p-2 text-ink-soft transition-colors hover:bg-muted-soft hover:text-ink"
+        /* 44px hit area: centring the 20px icon in it leaves a 12px inset, so
+           `-mr-3` puts the icon's right edge back on the column's content edge,
+           like the wordmark's left edge does; the hit area still reaches into
+           the gutter (the column has 20px of padding). */
+        className="-mr-3 inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-card p-2 text-ink-soft transition-colors hover:bg-muted-soft hover:text-ink"
       >
         <Menu aria-hidden="true" className="h-5 w-5" strokeWidth={1.75} />
       </button>

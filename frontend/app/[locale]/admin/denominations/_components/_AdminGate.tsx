@@ -28,7 +28,7 @@ export function AdminGate({
   const [code, setCode] = useState("");
 
   return (
-    <main className="mx-auto w-full max-w-md px-5 py-12 md:py-16">
+    <main id="main-content" tabIndex={-1} className="mx-auto w-full max-w-md px-5 py-12 md:py-16">
       <SectionIntro level={1} size="heading" eyebrow="Moderator" title={title} lede={lede} />
 
       <form

@@ -14,6 +14,7 @@ import { APP_STAGE, APP_VERSION, formatBuildDate } from "../../../lib/site";
 import { Heading, SectionIntro } from "../_components/_Heading";
 import { Container } from "../_components/_Container";
 import { SiteHeader } from "../_components/_SiteHeader";
+import { SiteFooter } from "../_components/_SiteFooter";
 
 /**
  * What changed, and when.
@@ -106,7 +107,7 @@ function CommitEntry({ entry }: { entry: ChangelogEntry }) {
 
         <a
           href={`#${entry.short}`}
-          aria-label={`Permalink to ${entry.subject}`}
+          aria-label={`Permalink to ${entry.subject}, commit ${entry.short}`}
           className="num text-micro text-ink-muted transition-colors hover:text-ink"
         >
           #{entry.short}
@@ -138,7 +139,9 @@ function CommitEntry({ entry }: { entry: ChangelogEntry }) {
 function MonthSection({ month }: { month: ChangelogMonth }) {
   return (
     <section id={month.key} className="scroll-mt-24">
-      <div className="sticky top-0 z-10 -mx-5 flex items-baseline justify-between gap-3 border-b border-rule bg-paper/95 px-5 py-2 backdrop-blur-md md:-mx-8 md:px-8 lg:-mx-10 lg:px-10">
+      {/* The masthead is `h-14` plus its 1px `chrome-band` border; parking the
+          month bar at `top-14` would tuck it one pixel under that border. */}
+      <div className="sticky top-[calc(3.5rem+1px)] z-10 -mx-5 flex items-baseline justify-between gap-3 border-b border-rule bg-paper/95 px-5 py-2 backdrop-blur-md md:-mx-8 md:px-8 lg:-mx-10 lg:px-10">
         <Heading level={2}>{month.label}</Heading>
         <span className="meta">{month.entries.length} changes</span>
       </div>
@@ -157,7 +160,7 @@ export default function ChangelogPage() {
 
   return (
     <div className="flex min-h-screen flex-col bg-paper font-sans text-ink">
-      <SiteHeader width="page" section="Changelog" current="/changelog" />
+      <SiteHeader width="article" section="Changelog" current="/changelog" />
 
       <Container as="main" id="main-content" width="article" className="flex-1 pb-16 md:pb-20">
         <div className="pt-8 md:pt-12">
@@ -226,18 +229,12 @@ export default function ChangelogPage() {
           </details>
         )}
 
-        <footer className="mt-12 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-rule pt-5 text-body">
-          <Link href="/roadmap" className="text-ink-soft transition-colors hover:text-ink">
-            What is still ahead
-          </Link>
-          <Link href="/" className="text-ink-soft transition-colors hover:text-ink">
-            Main page
-          </Link>
-          <p className="ml-auto text-micro text-ink-muted">
-            Generated from Git &middot; {ENTRIES.length} commits
-          </p>
-        </footer>
+        <p className="mt-12 border-t border-rule pt-5 text-micro text-ink-muted">
+          Generated from Git &middot; {ENTRIES.length} commits
+        </p>
       </Container>
+
+      <SiteFooter />
     </div>
   );
 }

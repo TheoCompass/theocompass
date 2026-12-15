@@ -37,10 +37,10 @@ export function SupportCallout({
             href={KOFI_URL}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Support TheoCompass on Ko-fi (opens in a new tab)"
             className="font-semibold text-punch-ink underline decoration-punch-300 underline-offset-2 hover:decoration-punch-ink"
           >
             support TheoCompass on Ko-fi
+            <span className="sr-only"> (opens in a new tab)</span>
           </a>
           .
         </p>
@@ -75,9 +75,9 @@ export function SupportCallout({
           rel="noopener noreferrer"
           icon={Coffee}
           className="shrink-0"
-          aria-label="Support TheoCompass on Ko-fi (opens in a new tab)"
         >
           Support on Ko-fi
+          <span className="sr-only"> (opens in a new tab)</span>
           <ExternalLink aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={1.75} />
         </ButtonLink>
       </div>

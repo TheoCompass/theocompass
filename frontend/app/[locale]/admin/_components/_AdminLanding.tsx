@@ -163,7 +163,7 @@ export function AdminLanding() {
   if (!hydrated) {
     return (
       <div className="flex min-h-screen flex-col bg-paper font-sans text-ink">
-        <Container as="main" id="main-content" width="reading" className="flex-1 pb-16 pt-8 md:pt-10">
+        <Container as="main" id="main-content" tabIndex={-1} width="reading" className="flex-1 pb-16 pt-8 md:pt-10">
           <p className="meta">Checking&hellip;</p>
         </Container>
       </div>
@@ -173,7 +173,7 @@ export function AdminLanding() {
   if (code === null) {
     return (
       <div className="flex min-h-screen flex-col bg-paper font-sans text-ink">
-        <Container as="main" id="main-content" width="reading" className="flex-1 pb-16 pt-8 md:pt-10">
+        <Container as="main" id="main-content" tabIndex={-1} width="reading" className="flex-1 pb-16 pt-8 md:pt-10">
           <SectionIntro
             level={1}
             size="heading"
@@ -285,7 +285,7 @@ export function AdminLanding() {
   return (
     <div className="flex min-h-screen flex-col bg-paper font-sans text-ink">
       <ModHeader unlocked onLock={lock} section="Overview" width="page" />
-      <Container as="main" id="main-content" width="page" className="flex-1 pb-16 pt-8 md:pt-10">
+      <Container as="main" id="main-content" tabIndex={-1} width="page" className="flex-1 pb-16 pt-8 md:pt-10">
         <SectionIntro
           level={1}
           size="heading"

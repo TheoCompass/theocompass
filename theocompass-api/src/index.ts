@@ -121,7 +121,7 @@ export default {
     // Set up CORS headers so your Next.js frontend can fetch this data
     const corsHeaders = {
       "Access-Control-Allow-Origin": "*",
-      "Access-Control-Allow-Methods": "GET, POST, PATCH, OPTIONS",
+      "Access-Control-Allow-Methods": "GET, POST, PATCH, DELETE, OPTIONS",
       "Access-Control-Allow-Headers": "Content-Type, X-Admin-Code, X-Compute-Time-ms, X-D1-Rows-Read, X-D1-Query-Time-ms",
       // Retry-After is not a CORS-safelisted response header, so the free-tier
       // quota 503 (see src/d1-errors.ts) has to name it here to be readable.

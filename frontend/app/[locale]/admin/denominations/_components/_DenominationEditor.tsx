@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { AlertTriangle, BookOpen, ChevronDown, Search } from "lucide-react";
 import { Breadcrumbs } from "../../../_components/_Breadcrumbs";
 import { Button } from "../../../_components/_Button";
@@ -24,7 +24,10 @@ import {
   type ValidationSummary,
 } from "../_api";
 import { SourcesPanel } from "../../questions/_components/_SourcesPanel";
-import { useUnsavedChanges } from "../../_components/_useUnsavedChanges";
+import {
+  UNSAVED_CHANGES_MESSAGE,
+  useUnsavedChanges,
+} from "../../_components/_useUnsavedChanges";
 
 /**
  * The single-denomination editor.
@@ -72,6 +75,19 @@ function snapshotOf(
       .sort()
       .map((key) => answers[key]),
   });
+}
+
+const ANSWER_COLUMN = /^(.*)_(Answer|Certainty|Tolerance)$/;
+
+/** The field id a validation column names, or null when no single field owns it. */
+function findingFieldId(column: string): string | null {
+  if (column === "Family") return "field-family";
+  if (column === "Description") return "field-description";
+  const match = ANSWER_COLUMN.exec(column);
+  if (match === null) return null;
+  const prefix =
+    match[2] === "Answer" ? "answer-" : match[2] === "Certainty" ? "certainty-" : "tolerance-";
+  return prefix + match[1];
 }
 
 /** The option whose text the cell starts with, for the read-only axis preview. */
@@ -132,10 +148,22 @@ export function DenominationEditor({
   const [savedAt, setSavedAt] = useState<string | null>(null);
   /** Question whose per-datum citations are open, if any. */
   const [sourcesFor, setSourcesFor] = useState<string | null>(null);
+  /** The record's own citations panel holds a typed, unsubmitted citation. */
+  const [sourcesDirty, setSourcesDirty] = useState(false);
+  /** The per-answer dialog's citations panel holds a typed, unsubmitted citation. */
+  const [dialogSourcesDirty, setDialogSourcesDirty] = useState(false);
+  /** Field to focus after a finding cleared the filters that were hiding it. */
+  const pendingFocusRef = useRef<string | null>(null);
+  const [focusAttempt, setFocusAttempt] = useState(0);
 
   const [savedSnapshot, setSavedSnapshot] = useState(() => snapshotOf(fields, answers));
-  const dirty = snapshotOf(fields, answers) !== savedSnapshot;
-  useUnsavedChanges(dirty);
+  const dirty = snapshotOf(fields, answers) !== savedSnapshot || sourcesDirty;
+  useUnsavedChanges(dirty || dialogSourcesDirty);
+
+  function closeSourcesDialog() {
+    if (dialogSourcesDirty && !window.confirm(UNSAVED_CHANGES_MESSAGE)) return;
+    setSourcesFor(null);
+  }
 
   const context = useMemo(
     () => ({
@@ -247,6 +275,41 @@ export function DenominationEditor({
 
   const errors = serverErrors.length > 0 ? serverErrors : validation.errors;
 
+  useEffect(() => {
+    const id = pendingFocusRef.current;
+    if (id === null) return;
+    const target = document.getElementById(id);
+    if (target === null) return;
+    pendingFocusRef.current = null;
+    const group = target.closest("details");
+    if (group !== null) group.open = true;
+    target.scrollIntoView({ block: "center" });
+    target.focus({ preventScroll: true });
+  }, [focusAttempt]);
+
+  /**
+   * Clicking a finding reveals the field it names. A row filtered out by the
+   * current mode/search/unanswered filter is brought back before focusing.
+   */
+  function focusFinding(finding: DenominationError) {
+    const id = findingFieldId(finding.column);
+    if (id === null) return;
+    const target = document.getElementById(id);
+    if (target !== null) {
+      const group = target.closest("details");
+      if (group !== null) group.open = true;
+      target.scrollIntoView({ block: "center" });
+      target.focus({ preventScroll: true });
+      return;
+    }
+    pendingFocusRef.current = id;
+    setSearch("");
+    setCategory("all");
+    setOnlyUnanswered(false);
+    setMode("all");
+    setFocusAttempt((current) => current + 1);
+  }
+
   /** Any edit invalidates the server's last verdict, so its errors stop pinning the panel. */
   function updateFields(patch: Partial<DraftFields>) {
     setServerErrors([]);
@@ -314,8 +377,8 @@ export function DenominationEditor({
 
   return (
     <>
-      <ModHeader unlocked onLock={onLock} section="Denomination" width="reading" />
-      <main className="py-10 md:py-12">
+      <ModHeader unlocked onLock={onLock} section="Denomination" width="reading" dirty={dirty} />
+      <main id="main-content" tabIndex={-1} className="py-10 md:py-12">
         <Container width="reading">
           <Breadcrumbs
             items={[
@@ -474,6 +537,7 @@ export function DenominationEditor({
                   tableName="denominations"
                   rowId={detail.denomination.id}
                   onLock={onLock}
+                  onDirtyChange={setSourcesDirty}
                 />
               </div>
             </details>
@@ -500,7 +564,7 @@ export function DenominationEditor({
                         ].join(" ")}
                       >
                         {option.label}
-                        <span className="num opacity-70">{modeCounts[option.value]}</span>
+                        <span className="num">{modeCounts[option.value]}</span>
                       </button>
                     );
                   })}
@@ -601,7 +665,7 @@ export function DenominationEditor({
                   </Button>
                 </div>
                 {errors.length > 0 && (
-                  <ul className="mt-2 space-y-1">
+                  <ul className="mt-2 space-y-1" data-testid="admin-denomination-errors">
                     {errors.slice(0, 3).map((finding, index) => (
                       <li
                         key={`${finding.column}-${finding.rule}-${index}`}
@@ -612,17 +676,45 @@ export function DenominationEditor({
                           className="mt-0.5 h-3.5 w-3.5 shrink-0"
                           strokeWidth={1.75}
                         />
-                        <span>
+                        <button
+                          type="button"
+                          onClick={() => focusFinding(finding)}
+                          className="text-left underline-offset-2 hover:underline focus-visible:underline"
+                        >
                           <span className="font-medium">{finding.column}:</span> {finding.message}
-                        </span>
+                        </button>
                       </li>
                     ))}
-                    {errors.length > 3 && (
-                      <li className="text-meta text-ink-muted">
-                        and {errors.length - 3} more
-                      </li>
-                    )}
                   </ul>
+                )}
+                {errors.length > 3 && (
+                  <details className="mt-2">
+                    <summary className="cursor-pointer text-meta text-ink-soft underline-offset-2 hover:underline">
+                      Show all {errors.length} errors
+                    </summary>
+                    <ul className="mt-2 space-y-1" data-testid="admin-denomination-errors-more">
+                      {errors.slice(3).map((finding, index) => (
+                        <li
+                          key={`${finding.column}-${finding.rule}-${index}-more`}
+                          className="flex items-start gap-2 text-meta leading-snug text-punch-ink"
+                        >
+                          <AlertTriangle
+                            aria-hidden="true"
+                            className="mt-0.5 h-3.5 w-3.5 shrink-0"
+                            strokeWidth={1.75}
+                          />
+                          <button
+                            type="button"
+                            onClick={() => focusFinding(finding)}
+                            className="text-left underline-offset-2 hover:underline focus-visible:underline"
+                          >
+                            <span className="font-medium">{finding.column}:</span>{" "}
+                            {finding.message}
+                          </button>
+                        </li>
+                      ))}
+                    </ul>
+                  </details>
                 )}
               </div>
 
@@ -720,7 +812,10 @@ export function DenominationEditor({
                             variant="secondary"
                             size="sm"
                             aria-label={`Sources for ${question.id}`}
-                            onClick={() => setSourcesFor(question.id)}
+                            onClick={() => {
+                              setDialogSourcesDirty(false);
+                              setSourcesFor(question.id);
+                            }}
                           >
                             <BookOpen aria-hidden className="h-4 w-4" strokeWidth={1.75} />
                             <span className="hidden sm:inline">Sources</span>
@@ -861,11 +956,11 @@ export function DenominationEditor({
       {sourcesFor !== null && (
         <Dialog
           open
-          onClose={() => setSourcesFor(null)}
+          onClose={closeSourcesDialog}
           eyebrow="Sources"
           title={`Sources for ${sourcesFor}`}
           footer={
-            <Button variant="secondary" onClick={() => setSourcesFor(null)}>
+            <Button variant="secondary" onClick={closeSourcesDialog}>
               Close
             </Button>
           }
@@ -881,6 +976,7 @@ export function DenominationEditor({
               { value: "tolerance", label: "Importance" },
             ]}
             defaultField="answer"
+            onDirtyChange={setDialogSourcesDirty}
           />
         </Dialog>
       )}

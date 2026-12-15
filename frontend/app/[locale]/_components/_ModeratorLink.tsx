@@ -15,7 +15,9 @@ export function ModeratorLink() {
     <Link
       href="/admin"
       aria-label="Moderator access"
-      className="flex min-h-8 items-center gap-1.5 rounded-card px-2 py-1.5 text-control text-ink-muted transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cerulean-900"
+      /* 44px hit area; on phones the key is the whole label, so the negative
+         margin keeps its footprint in the row unchanged. */
+      className="-mx-1.5 flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-card px-2 py-1.5 text-control text-ink-muted transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cerulean-900 sm:mx-0"
     >
       <KeyRound aria-hidden className="h-4 w-4 shrink-0 sm:hidden" />
       <span className="hidden sm:inline">Moderator</span>

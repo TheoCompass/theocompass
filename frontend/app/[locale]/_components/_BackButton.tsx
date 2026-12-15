@@ -29,7 +29,11 @@ export function BackButton() {
       }}
       aria-label={a11y("back_to_previous_page")}
       title={t("back")}
-      className="inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-card px-2 text-control text-ink-muted transition-colors hover:bg-muted-soft hover:text-ink"
+      /* 44px hit area. On phones the label is hidden, so the visual 32px box grows
+         to 44px and `-mx-1.5 sm:mx-0` keeps the arrow where it was and the row at
+         its old width; with the word shown from `sm` up the width already clears
+         44px and the side margins are neutral again. */
+      className="-mx-1.5 inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center gap-1.5 rounded-card px-2 text-control text-ink-muted transition-colors hover:bg-muted-soft hover:text-ink sm:mx-0"
     >
       <ArrowLeft aria-hidden className="h-4 w-4" strokeWidth={1.75} />
       <span className="hidden sm:inline">{t("back")}</span>

@@ -9,12 +9,17 @@ import {
   readStored,
   writeStored,
 } from "./_storage.ts";
-import type { QuizAction, QuizState } from "./_quiz-state";
+import type { QuizAction, QuizDraft, QuizState } from "./_quiz-state";
 
 type PersistedQuizState = Pick<
   QuizState,
-  "hydrated" | "view" | "questions" | "answers" | "currentQuestionIndex" | "mode"
+  "hydrated" | "view" | "questions" | "answers" | "currentQuestionIndex" | "mode" | "draft"
 >;
+
+/** True when the still-editable answer holds something worth restoring. */
+function draftHasProgress(draft: QuizDraft): boolean {
+  return draft.selectedAnswers.length > 0 || draft.isSilenceSelected;
+}
 
 /**
  * Owns the quiz's two storage effects.
@@ -45,19 +50,31 @@ export function useQuizPersistence(
 
   useEffect(() => {
     if (!state.hydrated) return;
-    if (state.view !== "quiz" || state.questions.length === 0 || Object.keys(state.answers).length === 0) {
-      return;
-    }
+    if (state.view !== "quiz" || state.questions.length === 0) return;
+    const question = state.questions[state.currentQuestionIndex];
+    if (!question) return;
+    // A pick on the question on screen is progress even before "Next" commits
+    // it, so the draft is written until the reader commits or leaves the quiz.
+    if (Object.keys(state.answers).length === 0 && !draftHasProgress(state.draft)) return;
     const dataToSave = {
       questions: state.questions,
       userAnswers: state.answers,
       currentQuestionIndex: state.currentQuestionIndex,
       selectedMode: state.mode,
+      draft: { questionId: question.id, draft: state.draft },
     };
     if (writeStored(QUIZ_PROGRESS_KEY, JSON.stringify(dataToSave))) {
       onSavedRef.current?.();
     }
-  }, [state.hydrated, state.view, state.questions, state.answers, state.currentQuestionIndex, state.mode]);
+  }, [
+    state.hydrated,
+    state.view,
+    state.questions,
+    state.answers,
+    state.currentQuestionIndex,
+    state.mode,
+    state.draft,
+  ]);
 
   return state.hydrated;
 }

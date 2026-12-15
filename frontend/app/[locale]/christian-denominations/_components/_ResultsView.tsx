@@ -14,7 +14,7 @@ import type { CoordinateRow } from "../../../../lib/api-types";
 import type { FamilyMetaMap } from "../../../../lib/compass-data";
 import { SiteFooter } from "../../_components/_SiteFooter";
 import { ResultsDashboard } from "./_ResultsDashboard";
-import { PostQuizFeedback } from "./_PostQuizFeedback";
+import { PostQuizFeedback, type FeedbackTopMatch } from "./_PostQuizFeedback";
 import ExportCard from "./_ExportCard";
 import ExportLabelsCard from "./_ExportLabelsCard";
 import ExportFingerprintCard from "./_ExportFingerprintCard";
@@ -42,8 +42,18 @@ export interface ResultsViewProps {
   isExporting: boolean;
   isExportingLabels: boolean;
   isExportingFingerprint: boolean;
+  /** Why the last report download failed; cleared when the next attempt starts. */
+  exportError: string | null;
   onRetryResults: () => void;
   onBackToQuiz: () => void;
+  /** Results only: go back to the quiz keeping every answer (Share tab). */
+  onReviewAnswers: () => void;
+  /** Share tab: whether there are answers on hand to review. */
+  canReviewAnswers: boolean;
+  /** Share tab: the question set for "Review answers" is still loading. */
+  isReviewing: boolean;
+  /** Share tab: why the question set for "Review answers" could not be loaded. */
+  reviewError: string | null;
   onSetShowSpecific: (value: boolean) => void;
   onSetActiveOnly: (value: boolean) => void;
   onSetCompareDenomId: (value: string | null) => void;
@@ -84,8 +94,13 @@ export function ResultsView({
   isExporting,
   isExportingLabels,
   isExportingFingerprint,
+  exportError,
   onRetryResults,
   onBackToQuiz,
+  onReviewAnswers,
+  canReviewAnswers,
+  isReviewing,
+  reviewError,
   onSetShowSpecific,
   onSetActiveOnly,
   onSetCompareDenomId,
@@ -101,7 +116,6 @@ export function ResultsView({
   exportLabelsRef,
   exportFingerprintRef,
 }: ResultsViewProps) {
-  const displayFamilies = selectedMode === "quick" && !showSpecific && familyMatches.length > 0;
   const feedbackEnabled = results.length > 0 && !isCalculating && !calcError;
 
   /**
@@ -122,6 +136,20 @@ export function ResultsView({
     () => (activeOnly ? filterDenomsByActive(results, allCoordinates) : results),
     [activeOnly, results, allCoordinates]
   );
+
+  /**
+   * Same lists, same Traditions/Families choice as the dashboard: #1 here is
+   * #1 there. The feedback prompt names this entry and says which kind it is,
+   * so "active only" and "rank by families" cannot leave it asking about a
+   * different, unfiltered tradition.
+   */
+  const displayFamilies =
+    selectedMode === "quick" && !showSpecific && feedbackFamilies.length > 0;
+  const feedbackTopMatch: FeedbackTopMatch | null = displayFamilies
+    ? { kind: "family", id: null, name: feedbackFamilies[0].family }
+    : feedbackResults[0]
+      ? { kind: "denomination", id: feedbackResults[0].id, name: feedbackResults[0].name }
+      : null;
 
 
   return (
@@ -174,6 +202,10 @@ export function ResultsView({
           calcError={calcError}
           onRetryResults={onRetryResults}
           onBackToQuiz={onBackToQuiz}
+          onReviewAnswers={onReviewAnswers}
+          canReviewAnswers={canReviewAnswers}
+          isReviewing={isReviewing}
+          reviewError={reviewError}
           showSpecific={showSpecific}
           compareDenomId={compareDenomId}
           expandedAxis={expandedAxis}
@@ -183,6 +215,7 @@ export function ResultsView({
           isExporting={isExporting}
           isExportingLabels={isExportingLabels}
           isExportingFingerprint={isExportingFingerprint}
+          exportError={exportError}
           activeOnly={activeOnly}
           onSetActiveOnly={onSetActiveOnly}
           onSetShowSpecific={onSetShowSpecific}
@@ -209,8 +242,7 @@ export function ResultsView({
           mode={selectedMode ?? "quick"}
           familyMatches={feedbackFamilies}
           results={feedbackResults}
-          topMatchId={results[0]?.id ?? null}
-          topMatchName={results[0]?.name ?? null}
+          topMatch={feedbackTopMatch}
           answeredCount={questionCount}
           enabled={feedbackEnabled}
         />

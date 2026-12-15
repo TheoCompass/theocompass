@@ -35,9 +35,9 @@ const NAV_KEYS: Record<(typeof SITE_NAV)[number]["href"], "nav_quiz" | "nav_deno
  *
  * `section` is the one-word suffix ("Roadmap"), `actions` is whatever the page
  * needs on the right, and `nav` is the site's three destinations plus the quiz
- * call to action. A page whose own row is already full - `/roadmap` with its
- * moderator controls - passes `nav={false}` and keeps the drawer, which carries
- * the same three links on every page.
+ * call to action, from `lg` up. A page whose own row is already full - `/roadmap`
+ * with its moderator controls - passes `nav={false}` and keeps the drawer, which
+ * carries the same three links at every width below `lg`.
  */
 export function SiteHeader({
   width = "article",
@@ -62,7 +62,7 @@ export function SiteHeader({
       <Container width={width} className="flex h-14 items-center gap-3">
         <BackButton />
 
-        <Link href="/" aria-label={a11y("theo_compass_home")} className="flex shrink-0 items-center gap-2.5">
+        <Link href="/" className="flex shrink-0 items-center gap-2.5">
           <Image
             src="/logo.png"
             alt=""
@@ -75,10 +75,10 @@ export function SiteHeader({
             TheoCompass
           </span>
           {/* The suffix is the page's name for the width where the nav cannot
-              say it. From `md` the nav is on the row and marks the current page
+              say it. From `lg` the nav is on the row and marks the current page
               with `aria-current`, so the suffix is a second copy of the same
-              word — and the row is four destinations plus the quiz button now,
-              which is wider than the `article` column holds. A page that passes
+              word — and the row is four destinations plus the quiz button,
+              which only fits the article column from `lg`. A page that passes
               `nav={false}` (`/roadmap`'s own row of controls takes that place)
               keeps the suffix at every width, because nothing else names it. */}
           {section && (
@@ -110,8 +110,8 @@ export function SiteHeader({
           </nav>
         )}
 
-        {/* `ml-auto` here, and only here on a phone. The desktop nav above owns
-            it from `md` up, where the drawer is gone; giving both an auto margin
+        {/* `ml-auto` here, and only here below `lg`. The desktop nav above owns
+            it from `lg` up, where the drawer is gone; giving both an auto margin
             at that width would split the free space and centre the nav. */}
         <div className={cx("ml-auto flex items-center gap-1.5", nav && "lg:ml-0")}>
           {actions}

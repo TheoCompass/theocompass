@@ -86,9 +86,9 @@ export function SiteFooter() {
           size="sm"
           icon={Coffee}
           className="mt-4 border-punch-300 text-punch-ink hover:border-punch-ink hover:bg-punch-soft"
-          aria-label="Support TheoCompass on Ko-fi (opens in a new tab)"
         >
           Support on Ko-fi
+          <span className="sr-only"> (opens in a new tab)</span>
         </ButtonLink>
 
         <p className="mt-4 max-w-md border-t border-rule pt-3 text-meta leading-relaxed text-ink-muted md:mt-5 md:pt-3.5">

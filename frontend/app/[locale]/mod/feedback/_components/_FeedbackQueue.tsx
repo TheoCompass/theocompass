@@ -15,6 +15,7 @@ import { isCodeRefused } from "../../../../../lib/http";
 import { D1_LIMIT_HEADING, d1LimitMessage, isD1LimitError } from "../../../../../lib/d1-limit";
 import { forgetModCode, readModCode, rememberModCode } from "../../../../../lib/mod-code";
 import { Button } from "../../../_components/_Button";
+import { Dialog } from "../../../_components/_Dialog";
 import { SectionIntro } from "../../../_components/_Heading";
 import { ModHeader } from "./_ModHeader";
 
@@ -239,7 +240,7 @@ function Gate({
   const [code, setCode] = useState("");
 
   return (
-    <main className="mx-auto w-full max-w-md px-5 py-12 md:py-16">
+    <main id="main-content" tabIndex={-1} className="mx-auto w-full max-w-md px-5 py-12 md:py-16">
       {/* The gate is the narrowest column in the app — one field and its code —
           so it keeps a `max-w-md` box rather than a `Container` width. Its
           typography is the header recipe: eyebrow, h1, lede. */}
@@ -397,6 +398,7 @@ export function FeedbackQueuePage() {
   const [gateError, setGateError] = useState<string | null>(null);
   const [filter, setFilter] = useState<FeedbackFilter>("commented");
   const [savingId, setSavingId] = useState<number | null>(null);
+  const [pendingHide, setPendingHide] = useState<FeedbackRow | null>(null);
   const [notice, setNotice] = useState<{ tone: "ok" | "bad"; text: string } | null>(null);
 
   /**
@@ -533,7 +535,19 @@ export function FeedbackQueuePage() {
       });
     } finally {
       setSavingId(null);
+      setPendingHide(null);
     }
+  };
+
+  const requestStatus = (row: FeedbackRow, status: FeedbackStatus) => {
+    // Hiding is the one status with a public consequence: the published
+    // averages and accuracy leave this row out. The other two are reversible
+    // and stay one click.
+    if (status === "hidden") {
+      setPendingHide(row);
+      return;
+    }
+    void changeStatus(row, status);
   };
 
   if (!code) {
@@ -550,7 +564,7 @@ export function FeedbackQueuePage() {
   return (
     <div className="min-h-screen bg-paper">
       <ModHeader unlocked onLock={lock} />
-      <main className="mx-auto w-full max-w-3xl px-5 py-8 md:px-8 md:py-10">
+      <main id="main-content" tabIndex={-1} className="mx-auto w-full max-w-3xl px-5 py-8 md:px-8 md:py-10">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <SectionIntro level={1} size="heading" eyebrow="Moderator" title="Feedback queue" />
           <Button
@@ -632,12 +646,54 @@ export function FeedbackQueuePage() {
                 row={row}
                 busy={savingId !== null}
                 saving={savingId === row.id}
-                onStatus={changeStatus}
+                onStatus={requestStatus}
               />
             ))}
           </div>
         ) : null}
       </main>
+
+      {pendingHide !== null && (
+        <Dialog
+          open
+          onClose={() => {
+            if (savingId === null) setPendingHide(null);
+          }}
+          eyebrow="Feedback"
+          title="Hide this feedback?"
+          footer={
+            <>
+              <Button
+                type="button"
+                variant="secondary"
+                onClick={() => setPendingHide(null)}
+                disabled={savingId !== null}
+              >
+                Cancel
+              </Button>
+              <Button
+                type="button"
+                variant="primary"
+                tone="danger"
+                loading={savingId === pendingHide.id}
+                onClick={() => void changeStatus(pendingHide, "hidden")}
+              >
+                Hide feedback
+              </Button>
+            </>
+          }
+        >
+          <p>
+            Hidden feedback no longer counts towards the published averages and accuracy
+            figures. The note stays in the queue, and you can set it back to New or Reviewed
+            later.
+          </p>
+          <p className="mt-2 text-meta text-ink-muted">
+            <span className="num">#{pendingHide.id}</span>
+            {pendingHide.rating !== null ? ` · rating ${pendingHide.rating}/5` : ""}
+          </p>
+        </Dialog>
+      )}
     </div>
   );
 }

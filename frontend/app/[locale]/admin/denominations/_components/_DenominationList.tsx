@@ -314,7 +314,7 @@ export function DenominationList() {
 
   if (booting) {
     return (
-      <main className="mx-auto w-full max-w-md px-5 py-12 md:py-16">
+      <main id="main-content" tabIndex={-1} className="mx-auto w-full max-w-md px-5 py-12 md:py-16">
         <p className="meta">Unlocking&hellip;</p>
       </main>
     );
@@ -335,7 +335,7 @@ export function DenominationList() {
   return (
     <>
       <ModHeader unlocked onLock={lock} section="Denominations" />
-      <main className="py-10 md:py-12">
+      <main id="main-content" tabIndex={-1} className="py-10 md:py-12">
         <Container width="page">
           <SectionIntro
             level={1}

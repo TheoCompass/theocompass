@@ -616,8 +616,8 @@ export default async function DenominationPage({ params, searchParams }: Denomin
         </header>
 
         <div className="mt-8 grid gap-8 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-10">
-          <aside className="hidden lg:block">
-            <div className="card sticky top-20 p-4 shadow-plate">
+          <aside>
+            <div className="card p-4 shadow-plate lg:sticky lg:top-20">
               <p className="meta caps">The record</p>
               <dl className="mt-2 space-y-2 text-control">
                 <div>
@@ -652,7 +652,7 @@ export default async function DenominationPage({ params, searchParams }: Denomin
               </dl>
 
               {groups.length > 0 && (
-                <nav aria-label="Sections" className="mt-4 border-t border-rule pt-3">
+                <nav aria-label="Sections" className="mt-4 hidden border-t border-rule pt-3 lg:block">
                   <p className="meta caps">On this page</p>
                   <ul className="mt-1.5 space-y-0.5">
                     {groups.map((group) => (

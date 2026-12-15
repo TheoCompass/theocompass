@@ -24,6 +24,7 @@ import { RoadmapActions } from "./_RoadmapActions";
 import { SectionIntro } from "../../_components/_Heading";
 import { Container } from "../../_components/_Container";
 import { SiteHeader } from "../../_components/_SiteHeader";
+import { SiteFooter } from "../../_components/_SiteFooter";
 import { Button, buttonClasses } from "../../_components/_Button";
 
 /**
@@ -117,7 +118,7 @@ function Summary({
               )}
               {option.label}
               <span
-                className={`num font-semibold ${active ? "text-paper/70" : "text-ink-muted"}`}
+                className={`num font-semibold ${active ? "text-white" : "text-ink-muted"}`}
               >
                 {option.count}
               </span>
@@ -379,6 +380,8 @@ export function RoadmapExplorer() {
           </>
         )}
       </Container>
+
+      <SiteFooter />
 
       <ModUnlockDialog
         open={unlockOpen}

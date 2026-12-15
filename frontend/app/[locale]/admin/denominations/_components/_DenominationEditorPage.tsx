@@ -40,6 +40,7 @@ export function DenominationEditorPage({
   const [detail, setDetail] = useState<DenominationDetail["data"] | null>(null);
   const [gateBusy, setGateBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [matrixDirty, setMatrixDirty] = useState(false);
 
   const load = useCallback(
     async (adminCode: string) => {
@@ -94,7 +95,7 @@ export function DenominationEditorPage({
 
   if (booting) {
     return (
-      <main className="mx-auto w-full max-w-md px-5 py-12 md:py-16">
+      <main id="main-content" tabIndex={-1} className="mx-auto w-full max-w-md px-5 py-12 md:py-16">
         <p className="meta">Unlocking&hellip;</p>
       </main>
     );
@@ -116,7 +117,7 @@ export function DenominationEditorPage({
     return (
       <>
         <ModHeader unlocked onLock={lock} section="Denomination" width="reading" />
-        <main className="py-10 md:py-12">
+        <main id="main-content" tabIndex={-1} className="py-10 md:py-12">
           <Container width="reading">
             <p role="alert" className="text-body leading-relaxed text-punch-ink">
               {error ?? `Denomination ${id} was not found.`}
@@ -138,8 +139,8 @@ export function DenominationEditorPage({
   if (tab === "matrix") {
     return (
       <>
-        <ModHeader unlocked onLock={lock} section="Matrix" />
-        <main className="py-10 md:py-12">
+        <ModHeader unlocked onLock={lock} section="Matrix" dirty={matrixDirty} />
+        <main id="main-content" tabIndex={-1} className="py-10 md:py-12">
           <Container width="page">
             <Breadcrumbs
               items={[
@@ -160,7 +161,12 @@ export function DenominationEditorPage({
               />
             </div>
             <DenominationTabs id={id} tab="matrix" />
-            <DenominationMatrixPage code={code} onLock={lock} denomination={id} />
+            <DenominationMatrixPage
+              code={code}
+              onLock={lock}
+              denomination={id}
+              onDirtyChange={setMatrixDirty}
+            />
           </Container>
         </main>
       </>

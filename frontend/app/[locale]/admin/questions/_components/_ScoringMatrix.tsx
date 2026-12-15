@@ -546,6 +546,7 @@ interface ScoringMatrixProps {
   ) => void;
   onLock: () => void;
   readOnly?: boolean;
+  onDirtyChange?: (dirty: boolean) => void;
 }
 
 /**
@@ -560,6 +561,7 @@ export function ScoringMatrix({
   onSaved,
   onLock,
   readOnly = false,
+  onDirtyChange,
 }: ScoringMatrixProps) {
   const pasteId = useId();
   const [baseline, setBaseline] = useState<MatrixDrafts>(() => draftsFromOptions(options));
@@ -675,6 +677,11 @@ export function ScoringMatrix({
     }
     return { cells, rows: rows.size };
   }, [baseline, drafts, options]);
+
+  const dirty = !readOnly && diff.cells > 0;
+  useEffect(() => {
+    onDirtyChange?.(dirty);
+  }, [dirty, onDirtyChange]);
 
   const errors = serverErrors.length > 0 ? serverErrors : rowErrors;
   // An option with no stored vector starts at zeros; the matrix save is what
@@ -960,6 +967,7 @@ interface HiddenScoringMatrixProps {
   onSaved: (value: ScoringVector | null) => void;
   onLock: () => void;
   readOnly?: boolean;
+  onDirtyChange?: (dirty: boolean) => void;
 }
 
 /**
@@ -974,6 +982,7 @@ export function HiddenScoringMatrix({
   onSaved,
   onLock,
   readOnly = false,
+  onDirtyChange,
 }: HiddenScoringMatrixProps) {
   const pasteId = useId();
   const [baseline, setBaseline] = useState<AxisDrafts>(() => draftsFrom(value));
@@ -1009,6 +1018,11 @@ export function HiddenScoringMatrix({
     }
     return cells;
   }, [baseline, drafts]);
+
+  const dirty = !readOnly && diff > 0;
+  useEffect(() => {
+    onDirtyChange?.(dirty);
+  }, [dirty, onDirtyChange]);
 
   function changeCell(_rowKey: string, canonical: string, draft: AxisDraft): void {
     setDrafts((current) => ({ ...current, [canonical]: draft }));

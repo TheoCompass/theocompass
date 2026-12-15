@@ -4,6 +4,7 @@ import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
 import { AlertTriangle, ExternalLink, Info, Trash2 } from "lucide-react";
 
 import { Button } from "../../../_components/_Button";
+import { Dialog } from "../../../_components/_Dialog";
 import { forgetModCode } from "../../../../../lib/mod-code";
 import { isCodeRefused } from "../../../../../lib/http";
 import { RuleErrors, type RuleFinding } from "../_api";
@@ -23,6 +24,8 @@ interface SourcesPanelProps {
   rowId: string;
   onLock: () => void;
   onCountChange?: (count: number) => void;
+  /** Reports a typed but unsubmitted citation so the editor can guard leaving. */
+  onDirtyChange?: (dirty: boolean) => void;
   /** When present, the field is a select and refs are grouped under these labels. */
   fields?: Array<{ value: string; label: string }>;
   /** Field pre-selected in that select. */
@@ -60,12 +63,14 @@ export function SourcesPanel({
   rowId,
   onLock,
   onCountChange,
+  onDirtyChange,
   fields,
   defaultField,
 }: SourcesPanelProps) {
   const uid = useId();
   const onLockRef = useRef(onLock);
   const onCountChangeRef = useRef(onCountChange);
+  const onDirtyChangeRef = useRef(onDirtyChange);
 
   useEffect(() => {
     onLockRef.current = onLock;
@@ -74,6 +79,10 @@ export function SourcesPanel({
   useEffect(() => {
     onCountChangeRef.current = onCountChange;
   }, [onCountChange]);
+
+  useEffect(() => {
+    onDirtyChangeRef.current = onDirtyChange;
+  }, [onDirtyChange]);
 
   const [refs, setRefs] = useState<SourceRef[]>([]);
   const [loading, setLoading] = useState(true);
@@ -89,6 +98,18 @@ export function SourcesPanel({
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [adding, setAdding] = useState(false);
+  const [pendingDelete, setPendingDelete] = useState<SourceRef | null>(null);
+
+  const draftDirty =
+    adding &&
+    (citation.trim() !== "" ||
+      url.trim() !== "" ||
+      retrievedAt !== "" ||
+      (fields !== undefined && fieldName !== (defaultField ?? "")));
+
+  useEffect(() => {
+    onDirtyChangeRef.current?.(draftDirty);
+  }, [draftDirty]);
 
   useEffect(() => {
     let cancelled = false;
@@ -206,6 +227,7 @@ export function SourcesPanel({
       }
     } finally {
       setDeletingId(null);
+      setPendingDelete(null);
     }
   }
 
@@ -262,7 +284,7 @@ export function SourcesPanel({
                 tone="danger"
                 size="sm"
                 icon={Trash2}
-                onClick={() => void remove(ref.id)}
+                onClick={() => setPendingDelete(ref)}
                 disabled={deletingId === ref.id}
                 aria-label={`Delete source ${ref.citation_text}`}
               >
@@ -317,7 +339,7 @@ export function SourcesPanel({
                         tone="danger"
                         size="sm"
                         icon={Trash2}
-                        onClick={() => void remove(ref.id)}
+                        onClick={() => setPendingDelete(ref)}
                         disabled={deletingId === ref.id}
                         data-testid={"admin-source-delete-" + ref.id}
                         aria-label={`Delete source ${ref.citation_text}`}
@@ -432,6 +454,19 @@ export function SourcesPanel({
           </div>
         </div>
 
+        <div className="mt-2">
+          <Button
+            variant="secondary"
+            size="sm"
+            onClick={() => void add()}
+            disabled={saving}
+            data-testid="admin-source-submit"
+          >
+            {saving ? "Adding" : "Add source"}
+          </Button>
+        </div>
+          </>
+        )}
         <div aria-live="polite">
           {findings.length > 0 ? (
             <ul className="mt-2 space-y-1">
@@ -470,21 +505,42 @@ export function SourcesPanel({
           ) : null}
           {notice !== null ? <p className="mt-2 text-meta text-ink-muted">{notice}</p> : null}
         </div>
-
-        <div className="mt-2">
-          <Button
-            variant="secondary"
-            size="sm"
-            onClick={() => void add()}
-            disabled={saving}
-            data-testid="admin-source-submit"
-          >
-            {saving ? "Adding" : "Add source"}
-          </Button>
-        </div>
-          </>
-        )}
       </div>
+
+      {pendingDelete !== null && (
+        <Dialog
+          open
+          onClose={() => {
+            if (deletingId === null) setPendingDelete(null);
+          }}
+          eyebrow="Sources"
+          title="Delete this source?"
+          footer={
+            <>
+              <Button
+                type="button"
+                variant="secondary"
+                onClick={() => setPendingDelete(null)}
+                disabled={deletingId !== null}
+              >
+                Cancel
+              </Button>
+              <Button
+                type="button"
+                variant="primary"
+                tone="danger"
+                loading={deletingId === pendingDelete.id}
+                onClick={() => void remove(pendingDelete.id)}
+              >
+                Delete
+              </Button>
+            </>
+          }
+        >
+          <p>This removes the citation from this record. It cannot be undone.</p>
+          <p className="mt-2 text-control font-medium text-ink">{pendingDelete.citation_text}</p>
+        </Dialog>
+      )}
     </div>
   );
 }

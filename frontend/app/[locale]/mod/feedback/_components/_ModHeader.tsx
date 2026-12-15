@@ -6,6 +6,10 @@ import { useRouter } from "next/navigation";
 import { ArrowLeft, House, Lock, Map } from "lucide-react";
 import { Container } from "../../../_components/_Container";
 import { AdminNav } from "../../../admin/_components/_AdminNav";
+import {
+  allowConfirmedLeave,
+  UNSAVED_CHANGES_MESSAGE,
+} from "../../../admin/_components/_useUnsavedChanges";
 
 /**
  * Chrome for the moderator pages.
@@ -30,6 +34,7 @@ export function ModHeader({
   onLock,
   section,
   width = "page",
+  dirty = false,
 }: {
   unlocked: boolean;
   onLock?: () => void;
@@ -37,8 +42,11 @@ export function ModHeader({
   section?: string;
   /** The reading width is for editors; the desk uses the page width. */
   width?: "page" | "reading";
+  /** When true, Back and Lock ask before throwing away the editor's work. */
+  dirty?: boolean;
 }) {
   const router = useRouter();
+  const confirmLeave = () => !dirty || window.confirm(UNSAVED_CHANGES_MESSAGE);
 
   return (
     <header className="sticky top-0 z-40 border-b border-rule bg-paper">
@@ -64,6 +72,8 @@ export function ModHeader({
           <button
             type="button"
             onClick={() => {
+              if (!confirmLeave()) return;
+              if (dirty) allowConfirmedLeave();
               if (window.history.length > 1) router.back();
               else router.push("/");
             }}
@@ -75,7 +85,14 @@ export function ModHeader({
           </button>
 
           {unlocked && onLock && (
-            <button type="button" onClick={onLock} className={MOD_BUTTON}>
+            <button
+              type="button"
+              onClick={() => {
+                if (!confirmLeave()) return;
+                onLock();
+              }}
+              className={MOD_BUTTON}
+            >
               <Lock aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={1.75} />
               <span className="hidden sm:inline">Lock</span>
               <span className="sr-only sm:hidden">Lock the moderator pages</span>

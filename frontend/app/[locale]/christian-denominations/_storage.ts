@@ -11,6 +11,7 @@
 import type { DenominationMatch, Question, UserResponse } from "./_types";
 import type { RankedFamily } from "./_helpers";
 import type { Label } from "./TheologicalLabelCloud";
+import type { QuizDraft } from "./_quiz-state";
 import {
   isFiniteNumber,
   isDenominationMatch,
@@ -31,11 +32,23 @@ export const FINAL_RESULTS_KEY = "theocompass_final_results";
 
 export type QuizMode = "quick" | "standard" | "deep";
 
+/**
+ * The still-editable answer on screen, saved together with the question it
+ * belongs to. A draft restored against any other question would put one
+ * question's selections onto another, so the question id travels with it.
+ */
+export interface SavedQuizDraft {
+  questionId: string;
+  draft: QuizDraft;
+}
+
 export interface SavedQuizProgress {
   questions: Question[];
   userAnswers: Record<string, UserResponse>;
   currentQuestionIndex: number;
   selectedMode: QuizMode | null;
+  /** Null or absent in payloads written before drafts were saved. */
+  draft?: SavedQuizDraft | null;
 }
 
 export interface SavedQuizResults {
@@ -47,10 +60,56 @@ export interface SavedQuizResults {
   userLabels: Label[];
   selectedMode: QuizMode | null;
   answeredCount: number;
+  /**
+   * The answers that produced these results, so "Review answers" can reopen
+   * them after a reload. Older payloads have none and parse as `{}`.
+   */
+  userAnswers: Record<string, UserResponse>;
 }
 
 export function isQuizMode(value: unknown): value is QuizMode {
   return value === "quick" || value === "standard" || value === "deep";
+}
+
+function parseSavedDraft(value: unknown): SavedQuizDraft | null {
+  if (!isRecord(value)) return null;
+  if (typeof value.questionId !== "string" || value.questionId.length === 0) return null;
+  const draft = value.draft;
+  if (!isRecord(draft)) return null;
+  const { selectedAnswers, expandedInfo, isSilenceSelected, silenceType, silenceSource, multiSelectEnabled, certainty, tolerance } = draft;
+  if (!Array.isArray(selectedAnswers) || !selectedAnswers.every((id) => typeof id === "string")) return null;
+  if (!(expandedInfo === null || typeof expandedInfo === "string")) return null;
+  if (typeof isSilenceSelected !== "boolean" || typeof multiSelectEnabled !== "boolean") return null;
+  if (!(silenceType === null || silenceType === "apathetic" || silenceType === "hostile")) return null;
+  if (!(silenceSource === null || silenceSource === "answer-none" || silenceSource === "rail")) return null;
+  if (!isFiniteNumber(certainty) || !isFiniteNumber(tolerance)) return null;
+  return {
+    questionId: value.questionId,
+    draft: {
+      selectedAnswers: [...selectedAnswers],
+      expandedInfo,
+      isSilenceSelected,
+      silenceType,
+      silenceSource,
+      multiSelectEnabled,
+      certainty,
+      tolerance,
+    },
+  };
+}
+
+/**
+ * Validate an answer map strictly: one malformed entry rejects the whole map,
+ * because a partial map would make the quiz look answered where it is not.
+ */
+function parseUserAnswers(value: unknown): Record<string, UserResponse> | null {
+  if (!isRecord(value)) return null;
+  const userAnswers: Record<string, UserResponse> = {};
+  for (const [key, answer] of Object.entries(value)) {
+    if (!isUserResponse(answer)) return null;
+    userAnswers[key] = answer;
+  }
+  return userAnswers;
 }
 
 /**
@@ -75,12 +134,8 @@ export function parseSavedProgress(raw: string | null): SavedQuizProgress | null
     questions.push(question);
   }
 
-  if (!isRecord(data.userAnswers)) return null;
-  const userAnswers: Record<string, UserResponse> = {};
-  for (const [key, answer] of Object.entries(data.userAnswers)) {
-    if (!isUserResponse(answer)) return null;
-    userAnswers[key] = answer;
-  }
+  const userAnswers = parseUserAnswers(data.userAnswers);
+  if (!userAnswers) return null;
 
   const rawIndex = data.currentQuestionIndex;
   const currentQuestionIndex =
@@ -91,11 +146,24 @@ export function parseSavedProgress(raw: string | null): SavedQuizProgress | null
       ? rawIndex
       : 0;
 
+  // The draft is optional (older payloads) and only used when it was written
+  // for the question at the saved index and picks answers that question has.
+  // Anything else is ignored, and the saved committed answer stays the draft.
+  const currentQuestion = questions[currentQuestionIndex];
+  const parsedDraft = parseSavedDraft(data.draft);
+  const draft =
+    parsedDraft &&
+    parsedDraft.questionId === currentQuestion.id &&
+    parsedDraft.draft.selectedAnswers.every((id) => currentQuestion.answers.some((option) => option.id === id))
+      ? parsedDraft
+      : null;
+
   return {
     questions,
     userAnswers,
     currentQuestionIndex,
     selectedMode: isQuizMode(data.selectedMode) ? data.selectedMode : null,
+    draft,
   };
 }
 
@@ -138,6 +206,7 @@ export function parseSavedResults(raw: string | null): SavedQuizResults | null {
     userLabels: Array.isArray(data.userLabels) ? data.userLabels.filter(isLabel) : [],
     selectedMode: isQuizMode(data.selectedMode) ? data.selectedMode : null,
     answeredCount: isFiniteNumber(data.answeredCount) ? data.answeredCount : 0,
+    userAnswers: parseUserAnswers(data.userAnswers) ?? {},
   };
 }
 

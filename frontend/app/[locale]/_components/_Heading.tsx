@@ -62,6 +62,7 @@ export function Heading({
   id,
   className,
   style,
+  tabIndex,
   children,
 }: {
   level: HeadingLevel;
@@ -70,11 +71,18 @@ export function Heading({
   className?: string;
   /** The landing hero staggers its two fade-ins; nothing else passes a style. */
   style?: CSSProperties;
+  /** `-1` when the heading is a programmatic focus target (the next quiz question). */
+  tabIndex?: number;
   children: ReactNode;
 }) {
   const Tag = `h${level}` as "h1" | "h2" | "h3" | "h4";
   return (
-    <Tag id={id} className={cx(SIZES[size ?? DEFAULT_SIZE[level]], className)} style={style}>
+    <Tag
+      id={id}
+      tabIndex={tabIndex}
+      className={cx(SIZES[size ?? DEFAULT_SIZE[level]], className)}
+      style={style}
+    >
       {children}
     </Tag>
   );

@@ -42,6 +42,9 @@ describe('worker routing', () => {
 	it('exposes the CORS headers the frontend relies on', async () => {
 		const response = await dispatch(new IncomingRequest('https://example.com/'));
 		expect(response.headers.get('Access-Control-Allow-Methods')).toContain('POST');
+		// The admin sources panel deletes citations from the browser; without
+		// DELETE here the preflight blocks that request before it is sent.
+		expect(response.headers.get('Access-Control-Allow-Methods')).toContain('DELETE');
 		expect(response.headers.get('Access-Control-Expose-Headers')).toContain('X-Compute-Time-ms');
 	});
 });

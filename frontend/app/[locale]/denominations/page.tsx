@@ -233,7 +233,10 @@ export default async function DenominationsPage({ searchParams }: DenominationsP
     <div className="flex min-h-screen flex-col bg-paper font-sans text-ink">
       <SiteHeader width="page" current="/denominations" actions={<ModeratorLink />} />
 
-      <div className="border-b border-rule bg-gradient-to-b from-cerulean-50 to-paper">
+      <section
+        aria-label="Traditions introduction"
+        className="border-b border-rule bg-gradient-to-b from-cerulean-50 to-paper"
+      >
         <Container width="page" className="py-8 md:py-10">
           {fromResults && (
             <Link
@@ -262,7 +265,7 @@ export default async function DenominationsPage({ searchParams }: DenominationsP
             </div>
           )}
         </Container>
-      </div>
+      </section>
 
       <Container as="main" id="main-content" width="page" className="flex-1 pb-12 pt-8">
         <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
@@ -309,9 +312,9 @@ export default async function DenominationsPage({ searchParams }: DenominationsP
             </p>
             <Link
               href={href({ family: null, page: null })}
-              className="inline-flex min-h-8 items-center text-control font-medium text-ink underline decoration-rule underline-offset-2 transition-colors hover:decoration-ink"
+              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center text-control font-medium text-ink underline decoration-rule underline-offset-2 transition-colors hover:decoration-ink"
             >
-              Clear
+              Clear family filter
             </Link>
           </div>
         )}
@@ -331,7 +334,11 @@ export default async function DenominationsPage({ searchParams }: DenominationsP
                   }`}
                 >
                   <span>All traditions</span>
-                  <span className="num shrink-0 pl-2 text-meta text-ink-muted">{matching.length}</span>
+                  <span
+                    className={`num shrink-0 pl-2 text-meta ${family === "" ? "text-ink" : "text-ink-muted"}`}
+                  >
+                    {matching.length}
+                  </span>
                 </Link>
                 {families.map((name) => {
                   const active = family === name;
@@ -349,7 +356,9 @@ export default async function DenominationsPage({ searchParams }: DenominationsP
                       <span className="min-w-0 break-words">
                         {name}
                       </span>
-                      <span className="num shrink-0 pl-2 text-meta text-ink-muted">
+                      <span
+                        className={`num shrink-0 pl-2 text-meta ${active ? "text-ink" : "text-ink-muted"}`}
+                      >
                         {familyCounts.get(name) ?? 0}
                       </span>
                     </Link>
@@ -398,6 +407,7 @@ export default async function DenominationsPage({ searchParams }: DenominationsP
             <form method="get" action="/denominations">
               {fromResults && <input type="hidden" name="from" value="results" />}
               {status !== "all" && <input type="hidden" name="status" value={status} />}
+              {family !== "" && <input type="hidden" name="family" value={family} />}
               <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-end">
                 <label className="min-w-0 flex-1 sm:basis-64">
                   <span className="meta block">Name</span>
@@ -440,9 +450,9 @@ export default async function DenominationsPage({ searchParams }: DenominationsP
                         sort: null,
                         page: null,
                       })}
-                      className="text-meta text-ink-muted transition-colors hover:text-ink"
+                      className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center text-meta text-ink-muted transition-colors hover:text-ink"
                     >
-                      Clear
+                      Clear all filters
                     </Link>
                   )}
                 </div>
@@ -475,7 +485,7 @@ export default async function DenominationsPage({ searchParams }: DenominationsP
                     })}
                     className={buttonClasses({ variant: "secondary", size: "sm", className: "mt-4" })}
                   >
-                    Clear filters
+                    Clear all filters
                   </Link>
                 )}
               </div>
@@ -501,7 +511,7 @@ export default async function DenominationsPage({ searchParams }: DenominationsP
                             strokeWidth={1.75}
                           />
                         </div>
-                        <Heading level={3} size="sub" className="mt-2 break-words text-ink">
+                        <Heading level={2} size="sub" className="mt-2 break-words text-ink">
                           {denomination.name === "" ? denomination.id : denomination.name}
                         </Heading>
                         {denomination.short_description !== "" && (

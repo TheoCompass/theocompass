@@ -12,6 +12,7 @@ import { ModHeader } from "../../../mod/feedback/_components/_ModHeader";
 import { forgetModCode } from "../../../../../lib/mod-code";
 import { isCodeRefused } from "../../../../../lib/http";
 import {
+  AXIS_KEYS,
   MODE_FLAGS,
   validateQuestion,
 } from "../../../../../../shared/rules/index.js";
@@ -166,10 +167,77 @@ function optionsFrom(record: QuestionRecordView | null): OptionDraft[] {
   }));
 }
 
+/**
+ * Snapshot of what this form would write. Scoring vectors are saved by their
+ * own matrices and report their own dirty state, so they are left out here.
+ */
+function snapshotOf(fields: DraftFields, options: OptionDraft[]): string {
+  return JSON.stringify({
+    fields,
+    options: options.map((option) => ({
+      key: option.key,
+      id: option.id,
+      answer_text: option.answer_text,
+      theological_label: option.theological_label,
+      description: option.description,
+    })),
+  });
+}
+
 function orderValue(value: string): number | null {
   if (value.trim() === "") return null;
   const number = Number(value);
   return Number.isFinite(number) ? number : null;
+}
+
+const AXIS_COLUMN_SET = new Set<string>(AXIS_KEYS);
+
+const MODE_FIELD_IDS: Record<string, string> = {
+  include_quick: "field-mode-quick",
+  include_standard: "field-mode-standard",
+  include_deep: "field-mode-deep",
+};
+
+/** One finding in the sticky summary; clicking it goes to the field it names. */
+function FindingRow({
+  finding,
+  severity,
+  onSelect,
+}: {
+  finding: RuleFinding;
+  severity: "error" | "warning";
+  onSelect: (finding: RuleFinding) => void;
+}) {
+  return (
+    <li
+      data-severity={severity}
+      className={
+        "flex items-start gap-2 text-meta leading-snug " +
+        (severity === "error" ? "text-punch-ink" : "text-ink-muted")
+      }
+    >
+      {severity === "error" ? (
+        <AlertTriangle
+          aria-hidden="true"
+          className="mt-0.5 h-3.5 w-3.5 shrink-0"
+          strokeWidth={1.75}
+        />
+      ) : (
+        <Info
+          aria-hidden="true"
+          className="mt-0.5 h-3.5 w-3.5 shrink-0"
+          strokeWidth={1.75}
+        />
+      )}
+      <button
+        type="button"
+        onClick={() => onSelect(finding)}
+        className="text-left underline-offset-2 hover:underline focus-visible:underline"
+      >
+        <span className="font-medium">{finding.column}:</span> {finding.message}
+      </button>
+    </li>
+  );
 }
 
 export function QuestionEditor({
@@ -204,11 +272,23 @@ export function QuestionEditor({
   );
 
   const initialSnapshot = useMemo(
-    () => JSON.stringify({ fields: fieldsFrom(initial), options: optionsFrom(initial) }),
+    () => snapshotOf(fieldsFrom(initial), optionsFrom(initial)),
     [initial],
   );
   const [savedSnapshot, setSavedSnapshot] = useState(initialSnapshot);
-  const dirty = !readOnly && JSON.stringify({ fields, options }) !== savedSnapshot;
+  /**
+   * The scoring matrices and the sources panel own their drafts; they report
+   * them upward so the leave guard sees every kind of unsaved work.
+   */
+  const [scoringDirty, setScoringDirty] = useState(false);
+  const [hiddenScoringDirty, setHiddenScoringDirty] = useState(false);
+  const [sourcesDirty, setSourcesDirty] = useState(false);
+  const dirty =
+    !readOnly &&
+    (snapshotOf(fields, options) !== savedSnapshot ||
+      scoringDirty ||
+      hiddenScoringDirty ||
+      sourcesDirty);
   useUnsavedChanges(dirty);
 
   const categoryOptions = useMemo(() => {
@@ -290,6 +370,34 @@ export function QuestionEditor({
     setOptions((current) => current.filter((option) => option.key !== key));
   }
 
+  /** Move focus to the control a finding names. Rows are two-based: row 1 is the question. */
+  function focusFinding(finding: RuleFinding) {
+    const { column, row } = finding;
+    let id: string | null = null;
+    if (column === "full_text") id = "field-full-text";
+    else if (column === "category_code") id = "field-category";
+    else if (column === "priority_score") id = "field-priority";
+    else if (column === "display_order_quick") id = "field-order-quick";
+    else if (column === "display_order_standard") id = "field-order-standard";
+    else if (column === "display_order_deep") id = "field-order-deep";
+    else if (MODE_FIELD_IDS[column] !== undefined) id = MODE_FIELD_IDS[column];
+    else if (column === "options") id = "options-heading";
+    else if (column === "answer_text" || column === "theological_label") {
+      const option = options[row - 2];
+      id =
+        option === undefined
+          ? "options-heading"
+          : (column === "answer_text" ? "option-text-" : "option-label-") + option.key;
+    } else if (column === "answer_scoring" || AXIS_COLUMN_SET.has(column)) {
+      id = "option-scoring-section";
+    }
+    if (id === null) return;
+    const target = document.getElementById(id);
+    if (target === null) return;
+    target.scrollIntoView({ block: "center" });
+    target.focus({ preventScroll: true });
+  }
+
   function payload(): SaveQuestionPayload {
     const priority = fields.priority_score.trim();
     return {
@@ -338,7 +446,7 @@ export function QuestionEditor({
       const nextOptions = optionsFrom(saved.record);
       setFields(nextFields);
       setOptions(nextOptions);
-      setSavedSnapshot(JSON.stringify({ fields: nextFields, options: nextOptions }));
+      setSavedSnapshot(snapshotOf(nextFields, nextOptions));
     } catch (caught) {
       if (caught instanceof RuleErrors) {
         setServerErrors(caught.errors);
@@ -363,8 +471,9 @@ export function QuestionEditor({
         onLock={onLock}
         section={initial === null ? "New question" : "Question"}
         width="reading"
+        dirty={dirty}
       />
-      <main className="py-10 md:py-12">
+      <main id="main-content" tabIndex={-1} className="py-10 md:py-12">
         <Container width="reading">
           <Breadcrumbs
             items={[
@@ -529,6 +638,7 @@ export function QuestionEditor({
                   <div className="mt-1 flex flex-wrap gap-4">
                     <label className="flex items-center gap-2 text-control text-ink">
                       <input
+                        id="field-mode-quick"
                         type="checkbox"
                         checked={fields.include_quick}
                         disabled={readOnly}
@@ -541,6 +651,7 @@ export function QuestionEditor({
                     </label>
                     <label className="flex items-center gap-2 text-control text-ink">
                       <input
+                        id="field-mode-standard"
                         type="checkbox"
                         checked={fields.include_standard}
                         disabled={readOnly}
@@ -553,6 +664,7 @@ export function QuestionEditor({
                     </label>
                     <label className="flex items-center gap-2 text-control text-ink">
                       <input
+                        id="field-mode-deep"
                         type="checkbox"
                         checked={fields.include_deep}
                         disabled={readOnly}
@@ -575,6 +687,7 @@ export function QuestionEditor({
                   tableName="questions"
                   rowId={initial.id}
                   onLock={onLock}
+                  onDirtyChange={setSourcesDirty}
                 />
               </div>
             ) : null}
@@ -615,44 +728,43 @@ export function QuestionEditor({
               {errors.length > 0 && (
                 <ul className="mt-2 space-y-1" data-testid="admin-question-errors">
                   {errors.slice(0, 3).map((finding, index) => (
-                    <li
+                    <FindingRow
                       key={"error-" + finding.column + "-" + finding.rule + "-" + String(index)}
-                      data-severity="error"
-                      className="flex items-start gap-2 text-meta leading-snug text-punch-ink"
-                    >
-                      <AlertTriangle
-                        aria-hidden="true"
-                        className="mt-0.5 h-3.5 w-3.5 shrink-0"
-                        strokeWidth={1.75}
-                      />
-                      <span>
-                        <span className="font-medium">{finding.column}:</span> {finding.message}
-                      </span>
-                    </li>
+                      finding={finding}
+                      severity="error"
+                      onSelect={focusFinding}
+                    />
                   ))}
-                  {errors.length > 3 && (
-                    <li className="text-meta text-ink-muted">and {errors.length - 3} more</li>
-                  )}
                 </ul>
+              )}
+
+              {errors.length > 3 && (
+                <details className="mt-2">
+                  <summary className="cursor-pointer text-meta text-ink-soft underline-offset-2 hover:underline">
+                    Show all {errors.length} errors
+                  </summary>
+                  <ul className="mt-2 space-y-1" data-testid="admin-question-errors-more">
+                    {errors.slice(3).map((finding, index) => (
+                      <FindingRow
+                        key={"error-more-" + finding.column + "-" + finding.rule + "-" + String(index)}
+                        finding={finding}
+                        severity="error"
+                        onSelect={focusFinding}
+                      />
+                    ))}
+                  </ul>
+                </details>
               )}
 
               {warnings.length > 0 && (
                 <ul className="mt-2 space-y-1">
                   {warnings.map((finding, index) => (
-                    <li
+                    <FindingRow
                       key={"warning-" + finding.column + "-" + finding.rule + "-" + String(index)}
-                      data-severity="warning"
-                      className="flex items-start gap-2 text-meta leading-snug text-ink-muted"
-                    >
-                      <Info
-                        aria-hidden="true"
-                        className="mt-0.5 h-3.5 w-3.5 shrink-0"
-                        strokeWidth={1.75}
-                      />
-                      <span>
-                        <span className="font-medium">{finding.column}:</span> {finding.message}
-                      </span>
-                    </li>
+                      finding={finding}
+                      severity="warning"
+                      onSelect={focusFinding}
+                    />
                   ))}
                 </ul>
               )}
@@ -692,12 +804,17 @@ export function QuestionEditor({
                     setHidden(vector);
                   }}
                   onLock={onLock}
+                  onDirtyChange={setHiddenScoringDirty}
                 />
               )}
             </section>
 
             <section aria-labelledby="options-heading" className="mt-10">
-              <h2 id="options-heading" className="text-control font-semibold text-ink">
+              <h2
+                id="options-heading"
+                tabIndex={-1}
+                className="text-control font-semibold text-ink"
+              >
                 Options
               </h2>
               <p className="mt-1 text-meta leading-snug text-ink-muted">
@@ -785,27 +902,30 @@ export function QuestionEditor({
                   before their 12-axis vectors can be saved.
                 </p>
               ) : (
-                <ScoringMatrix
-                  code={code}
-                  questionId={initial.id}
-                  options={options}
-                  readOnly={readOnly}
-                  onSaved={(savedOptions) => {
-                    setServerErrors([]);
-                    setServerWarnings([]);
-                    setOptions((current) =>
-                      current.map((option) => {
-                        const saved = savedOptions.find(
-                          (entry) => entry.answer_id === option.id,
-                        );
-                        return saved === undefined
-                          ? option
-                          : { ...option, scoring: saved.scoring };
-                      }),
-                    );
-                  }}
-                  onLock={onLock}
-                />
+                <div id="option-scoring-section" tabIndex={-1} className="rounded-card">
+                  <ScoringMatrix
+                    code={code}
+                    questionId={initial.id}
+                    options={options}
+                    readOnly={readOnly}
+                    onSaved={(savedOptions) => {
+                      setServerErrors([]);
+                      setServerWarnings([]);
+                      setOptions((current) =>
+                        current.map((option) => {
+                          const saved = savedOptions.find(
+                            (entry) => entry.answer_id === option.id,
+                          );
+                          return saved === undefined
+                            ? option
+                            : { ...option, scoring: saved.scoring };
+                        }),
+                      );
+                    }}
+                    onLock={onLock}
+                    onDirtyChange={setScoringDirty}
+                  />
+                </div>
               )}
             </section>
 

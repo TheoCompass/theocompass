@@ -2,6 +2,23 @@
 
 import { useEffect } from "react";
 
+/** The wording every leave/refresh guard uses for unsaved edits. */
+export const UNSAVED_CHANGES_MESSAGE = "You have unsaved changes. Leave this page?";
+
+let skipNextBeforeUnload = false;
+
+/**
+ * Call after the reader already confirmed leaving through an explicit control
+ * (such as the moderator header's Back button), so the browser does not ask a
+ * second time when that navigation unloads the page.
+ */
+export function allowConfirmedLeave(): void {
+  skipNextBeforeUnload = true;
+  window.setTimeout(() => {
+    skipNextBeforeUnload = false;
+  }, 1000);
+}
+
 /**
  * Warn before a dirty editor is left by refresh, close, or an in-app link.
  *
@@ -10,12 +27,16 @@ import { useEffect } from "react";
  */
 export function useUnsavedChanges(
   dirty: boolean,
-  message = "You have unsaved changes. Leave this page?",
+  message = UNSAVED_CHANGES_MESSAGE,
 ): void {
   useEffect(() => {
     if (!dirty) return;
 
     function onBeforeUnload(event: BeforeUnloadEvent) {
+      if (skipNextBeforeUnload) {
+        skipNextBeforeUnload = false;
+        return;
+      }
       event.preventDefault();
       event.returnValue = message;
       return message;

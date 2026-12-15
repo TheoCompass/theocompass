@@ -124,6 +124,67 @@ test("an unknown saved mode is ignored, not passed to the UI", () => {
   assert.equal(parseSavedProgress(progress({ selectedMode: null }))?.selectedMode, null);
 });
 
+const draft = {
+  selectedAnswers: ["a1"],
+  expandedInfo: null,
+  isSilenceSelected: false,
+  silenceType: null,
+  silenceSource: null,
+  multiSelectEnabled: false,
+  certainty: 3,
+  tolerance: 1,
+};
+
+test("a draft saved for the current question round-trips", () => {
+  const parsed = parseSavedProgress(progress({ draft: { questionId: "q1", draft } }));
+  assert.ok(parsed?.draft);
+  assert.equal(parsed.draft.questionId, "q1");
+  assert.deepEqual(parsed.draft.draft.selectedAnswers, ["a1"]);
+  assert.equal(parsed.draft.draft.certainty, 3);
+  assert.equal(parsed.draft.draft.tolerance, 1);
+});
+
+test("a payload written before drafts were saved still loads, without a draft", () => {
+  const parsed = parseSavedProgress(progress());
+  assert.ok(parsed);
+  assert.equal(parsed.draft, null);
+  assert.equal(parsed.userAnswers.q1.answerId, "a1");
+});
+
+test("a malformed draft is ignored without discarding the saved answers", () => {
+  const badDrafts = [
+    null,
+    "draft",
+    {},
+    { questionId: 7, draft },
+    { questionId: "q1", draft: { ...draft, selectedAnswers: ["a1", 7] } },
+    { questionId: "q1", draft: { ...draft, expandedInfo: 1 } },
+    { questionId: "q1", draft: { ...draft, isSilenceSelected: "no" } },
+    { questionId: "q1", draft: { ...draft, silenceType: "whatever" } },
+    { questionId: "q1", draft: { ...draft, silenceSource: "elsewhere" } },
+    { questionId: "q1", draft: { ...draft, multiSelectEnabled: 1 } },
+    { questionId: "q1", draft: { ...draft, certainty: "high" } },
+    { questionId: "q1", draft: { ...draft, tolerance: null } },
+  ];
+  for (const bad of badDrafts) {
+    const parsed = parseSavedProgress(progress({ draft: bad }));
+    assert.ok(parsed, `progress should still load for draft ${JSON.stringify(bad)}`);
+    assert.equal(parsed.draft, null);
+    assert.equal(parsed.userAnswers.q1.answerId, "a1");
+  }
+});
+
+test("a draft for another question, or naming answers that question lacks, is ignored", () => {
+  assert.equal(
+    parseSavedProgress(progress({ draft: { questionId: "q2", draft } }))?.draft,
+    null
+  );
+  assert.equal(
+    parseSavedProgress(progress({ draft: { questionId: "q1", draft: { ...draft, selectedAnswers: ["a9"] } } }))?.draft,
+    null
+  );
+});
+
 test("valid results round-trip with every field", () => {
   const raw = JSON.stringify({
     matches: [{ id: "d1", name: "Baptists", family: "Evangelical", matchPercentage: 87.5 }],
@@ -134,6 +195,9 @@ test("valid results round-trip with every field", () => {
     userLabels: [{ label: "Sola scriptura", category: "authority", certainty: 3, tolerance: 2, questionId: "q1" }],
     selectedMode: "quick",
     answeredCount: 12,
+    userAnswers: {
+      q1: { questionId: "q1", answerId: "a1", answerIds: ["a1"], certainty: 70, tolerance: 55, isSilence: false },
+    },
   });
   const parsed = parseSavedResults(raw);
   assert.ok(parsed);
@@ -145,6 +209,25 @@ test("valid results round-trip with every field", () => {
   assert.equal(parsed.userLabels.length, 1);
   assert.equal(parsed.selectedMode, "quick");
   assert.equal(parsed.answeredCount, 12);
+  assert.equal(parsed.userAnswers.q1.answerId, "a1");
+});
+
+test("malformed saved answers are dropped as a whole (older results have none)", () => {
+  const match = { id: "d1", name: "Baptists", family: "Evangelical", matchPercentage: 87.5 };
+  const valid = { questionId: "q1", answerId: "a1", certainty: 70, tolerance: 55, isSilence: false };
+  const parsed = parseSavedResults(JSON.stringify({ matches: [match], userAnswers: { q1: valid } }));
+  assert.ok(parsed);
+  assert.equal(parsed.userAnswers.q1.answerId, "a1");
+
+  const partial = parseSavedResults(
+    JSON.stringify({ matches: [match], userAnswers: { q1: valid, q2: { questionId: "q2" } } }),
+  );
+  assert.ok(partial);
+  assert.deepEqual(partial.userAnswers, {});
+
+  const older = parseSavedResults(JSON.stringify({ matches: [match] }));
+  assert.ok(older);
+  assert.deepEqual(older.userAnswers, {});
 });
 
 test("results without usable matches are rejected (falls back to saved answers)", () => {

@@ -41,6 +41,7 @@ export function Container({
   as = "div",
   id,
   className,
+  tabIndex,
 }: {
   children: ReactNode;
   width?: ContainerWidth;
@@ -49,11 +50,13 @@ export function Container({
   /** `main` when the column is the page's landmark, `div` inside a band. */
   as?: "div" | "main" | "section" | "footer" | "header";
   id?: string;
+  /** The skip link's target: `-1` lets it take focus without joining the tab order. */
+  tabIndex?: number;
   className?: string;
 }) {
   const Tag = as;
   return (
-    <Tag id={id} className={cx("mx-auto w-full", WIDTHS[width], gutter, className)}>
+    <Tag id={id} tabIndex={tabIndex} className={cx("mx-auto w-full", WIDTHS[width], gutter, className)}>
       {children}
     </Tag>
   );

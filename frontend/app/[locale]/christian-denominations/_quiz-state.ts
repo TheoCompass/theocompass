@@ -58,6 +58,13 @@ export interface QuizState {
   results: QuizResults;
   /** How many answers produced the displayed results. */
   answeredCount: number;
+  /**
+   * Whether the displayed results are the copy written to this browser's
+   * storage. The results-leave dialog offers to keep or delete saved results
+   * only when they really are saved -- a failed write, or a dev/mod result
+   * that was never meant to be stored, must not be described as saved.
+   */
+  resultsSaved: boolean;
   /** True once the saved quiz state has been read on mount. */
   hydrated: boolean;
 }
@@ -79,7 +86,13 @@ export type QuizAction =
   | { type: "back" }
   | { type: "replaceAnswers"; answers: Record<string, UserResponse> }
   | { type: "calculationStarted" }
-  | { type: "calculationSucceeded"; data: CalculateResponse; answeredCount?: number }
+  | {
+      type: "calculationSucceeded";
+      data: CalculateResponse;
+      answeredCount?: number;
+      /** True when the caller managed to store the result. */
+      saved?: boolean;
+    }
   | { type: "backToQuiz" }
   | { type: "restart" };
 
@@ -117,6 +130,7 @@ export function initialQuizState(): QuizState {
     draft: emptyDraft(),
     results: emptyResults(),
     answeredCount: 0,
+    resultsSaved: false,
     hydrated: false,
   };
 }
@@ -158,6 +172,32 @@ export function draftForCurrent(
   const question = questionAt(questions, index);
   const savedAnswer = question ? answers[question.id] : undefined;
   return savedAnswer ? draftFromSavedAnswer(savedAnswer) : emptyDraft();
+}
+
+/**
+ * The draft a saved round should reopen with.
+ *
+ * A saved draft is the answer the reader was still editing and takes priority
+ * over the committed answer for the same question. It is used only when it
+ * belongs to the question at the saved index and picks answers that question
+ * actually has; otherwise (older payloads, a hand-edited or stale draft) the
+ * committed answer is rebuilt as the draft.
+ */
+function draftForSavedProgress(progress: SavedQuizProgress): QuizDraft {
+  const question = questionAt(progress.questions, progress.currentQuestionIndex);
+  const savedDraft = progress.draft;
+  if (
+    savedDraft &&
+    question &&
+    savedDraft.questionId === question.id &&
+    savedDraft.draft.selectedAnswers.every((id) => question.answers.some((option) => option.id === id))
+  ) {
+    return {
+      ...savedDraft.draft,
+      selectedAnswers: savedDraft.draft.selectedAnswers.slice(0, MAX_MULTI_SELECT),
+    };
+  }
+  return draftForCurrent(progress.userAnswers, progress.questions, progress.currentQuestionIndex);
 }
 
 /** The `UserResponse` the current draft becomes when the question is committed. */
@@ -220,7 +260,9 @@ export function quizReducer(state: QuizState, action: QuizAction): QuizState {
           view: "results",
           mode: action.results.selectedMode,
           answeredCount: action.results.answeredCount,
+          answers: action.results.userAnswers,
           results: resultsFromSaved(action.results),
+          resultsSaved: true,
         };
       }
       if (action.progress) {
@@ -232,11 +274,7 @@ export function quizReducer(state: QuizState, action: QuizAction): QuizState {
           questions: action.progress.questions,
           answers: action.progress.userAnswers,
           currentQuestionIndex: action.progress.currentQuestionIndex,
-          draft: draftForCurrent(
-            action.progress.userAnswers,
-            action.progress.questions,
-            action.progress.currentQuestionIndex,
-          ),
+          draft: draftForSavedProgress(action.progress),
         };
       }
       return { ...state, hydrated: true };
@@ -398,6 +436,7 @@ export function quizReducer(state: QuizState, action: QuizAction): QuizState {
           userLabels: data.userLabels,
         },
         answeredCount: action.answeredCount ?? state.answeredCount,
+        resultsSaved: action.saved === true,
       };
     }
 
@@ -405,6 +444,9 @@ export function quizReducer(state: QuizState, action: QuizAction): QuizState {
       return {
         ...state,
         view: "quiz",
+        // Reviewing clears the stored result (see handleReviewAnswers), so the
+        // in-memory copy is the only one left.
+        resultsSaved: false,
         // Results can be returned from with "Back to quiz"; the draft must match
         // the answer already stored for the question on screen.
         draft: draftForCurrent(state.answers, state.questions, state.currentQuestionIndex),

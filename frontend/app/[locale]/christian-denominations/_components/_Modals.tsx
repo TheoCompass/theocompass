@@ -65,10 +65,16 @@ interface ModalsProps {
    * message is about.
    */
   backContext?: "progress" | "results";
-  /** Results only: keep the result and leave for the page the reader asked for. */
-  onSaveAndLeave: () => void;
-  /** Results only: drop the result and leave for the page the reader asked for. */
-  onDiscardAndLeave: () => void;
+  /**
+   * Results only: whether the displayed result is actually in this browser's
+   * storage. Saved results get "Delete saved results" / "Leave"; an unsaved
+   * result (a failed write, or a dev shortcut) must not be described as saved.
+   */
+  resultsSaved: boolean;
+  /** Results only, saved: keep the stored result and leave for the requested page. */
+  onLeaveKeepingResults: () => void;
+  /** Results only: delete the stored result (saved) or leave without saving (unsaved). */
+  onLeaveDeletingResults: () => void;
   backModalMessage?: string;
 }
 
@@ -126,8 +132,9 @@ export function Modals({
   onCloseMultiSelectModal,
   onConfirmMultiSelect,
   backContext = "progress",
-  onSaveAndLeave,
-  onDiscardAndLeave,
+  resultsSaved,
+  onLeaveKeepingResults,
+  onLeaveDeletingResults,
   backModalMessage = "Your progress is saved automatically. You can resume later.",
 }: ModalsProps) {
   const [customDenomId, setCustomDenomId] = useState("DENOM_001");
@@ -162,19 +169,47 @@ export function Modals({
               <button type="button" onClick={onCloseBackModal} className={DIALOG_BUTTON.quiet}>
                 Stay
               </button>
-              <button type="button" onClick={onDiscardAndLeave} className={DIALOG_BUTTON.danger}>
-                Don&rsquo;t save
-              </button>
-              <button type="button" onClick={onSaveAndLeave} className={DIALOG_BUTTON.primary}>
-                Save results
-              </button>
+              {resultsSaved ? (
+                <>
+                  <button
+                    type="button"
+                    onClick={onLeaveDeletingResults}
+                    className={DIALOG_BUTTON.danger}
+                  >
+                    Delete saved results
+                  </button>
+                  <button
+                    type="button"
+                    onClick={onLeaveKeepingResults}
+                    className={DIALOG_BUTTON.primary}
+                  >
+                    Leave
+                  </button>
+                </>
+              ) : (
+                <button
+                  type="button"
+                  onClick={onLeaveDeletingResults}
+                  className={DIALOG_BUTTON.danger}
+                >
+                  Leave without saving
+                </button>
+              )}
             </>
           }
         >
-          <p>
-            Saving keeps these results in this browser, so opening the quiz again shows
-            them instead of starting over. Leaving without saving deletes them.
-          </p>
+          {resultsSaved ? (
+            <p>
+              These results are saved in this browser, so opening the quiz again
+              shows them instead of starting over. Leaving keeps them; deleting
+              removes them from this browser.
+            </p>
+          ) : (
+            <p>
+              These results are not saved in this browser. Leaving now discards
+              them.
+            </p>
+          )}
         </Dialog>
       ) : (
         <Dialog
@@ -335,8 +370,8 @@ export function Modals({
         }
       >
         <p>
-          This deletes your saved answers and starts again at question 1. Your last
-          results are not kept.
+          This deletes your saved answers and results and takes you back to the
+          start, where you choose a length and see the walkthrough again.
         </p>
 
         {/* Below the decision and collapsed: a secret is not a step. */}

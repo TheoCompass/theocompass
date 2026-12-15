@@ -5,6 +5,7 @@ import {
   Download,
   ExternalLink,
   Image as ImageIcon,
+  ListChecks,
   RefreshCw,
   Tags,
 } from "lucide-react";
@@ -47,6 +48,10 @@ export function SharePanel({
   onDownloadLabels,
   onDownloadFingerprint,
   onRetake,
+  onReviewAnswers,
+  canReviewAnswers,
+  isReviewing,
+  reviewError,
 }: {
   isExporting: boolean;
   isExportingLabels: boolean;
@@ -55,6 +60,11 @@ export function SharePanel({
   onDownloadLabels: () => void;
   onDownloadFingerprint: () => void;
   onRetake: () => void;
+  onReviewAnswers: () => void;
+  /** False for an older saved result that stored no answers to review. */
+  canReviewAnswers: boolean;
+  isReviewing: boolean;
+  reviewError: string | null;
 }) {
   const artefacts = [
     {
@@ -156,14 +166,29 @@ export function SharePanel({
         >
           Post on r/TheoCompass
         </ButtonLink>
+        {canReviewAnswers && (
+          <Button
+            variant="secondary"
+            icon={ListChecks}
+            onClick={onReviewAnswers}
+            loading={isReviewing}
+            disabled={isReviewing}
+          >
+            Review answers
+          </Button>
+        )}
         <Button variant="secondary" icon={RefreshCw} onClick={onRetake}>
-          Retake the quiz
+          Retake from scratch
         </Button>
         <ButtonLink variant="ghost" href="/denominations">
           Browse all traditions
         </ButtonLink>
       </div>
+      {reviewError && (
+        <p role="alert" className="mt-3 text-body text-punch-700">
+          {reviewError}
+        </p>
+      )}
     </div>
   );
 }
-
