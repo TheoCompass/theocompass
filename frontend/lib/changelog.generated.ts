@@ -11,9 +11,22 @@
 import type { ChangelogEntry } from "./changelog";
 
 /** The newest commit's date: "the changelog is current up to here". */
-export const GENERATED_AT = "2026-12-15T15:45:44.000Z";
+export const GENERATED_AT = "2026-12-15T22:06:08.000Z";
 
 export const ENTRIES: ChangelogEntry[] = [
+  {
+    "sha": "e9d969d044293bb208a1c6d395bdcd0466ebb39c",
+    "short": "e9d969d",
+    "date": "2026-12-15T22:06:08.000Z",
+    "type": "fix",
+    "scope": "export",
+    "subject": "keep serif word spacing when the canvas paints a wider optical size",
+    "lead": "Safari paints canvas serif text at the face's default optical size while laying the DOM out at the auto size for each heading, so words paint wider than their measured boxes and slide into the next space. Compare a serif probe's canvas width with the clone's layout and, only when the canvas is wider, pin the clone's serif text to the optical size the canvas paints.",
+    "tasks": [],
+    "merge": false,
+    "housekeeping": false,
+    "url": "https://github.com/TheoCompass/theocompass/commit/e9d969d044293bb208a1c6d395bdcd0466ebb39c"
+  },
   {
     "sha": "29e601f02d7658d52c26a95dd343d4047609aadb",
     "short": "29e601f",
