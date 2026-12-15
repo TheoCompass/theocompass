@@ -11,9 +11,22 @@
 import type { ChangelogEntry } from "./changelog";
 
 /** The newest commit's date: "the changelog is current up to here". */
-export const GENERATED_AT = "2026-12-15T13:27:01.000Z";
+export const GENERATED_AT = "2026-12-15T14:09:13.000Z";
 
 export const ENTRIES: ChangelogEntry[] = [
+  {
+    "sha": "8c2d1072639598636e08097d127a35b516097e42",
+    "short": "8c2d107",
+    "date": "2026-12-15T14:09:13.000Z",
+    "type": "fix",
+    "scope": "web",
+    "subject": "polish quiz controls, admin consistency and locale-aware navigation",
+    "lead": "",
+    "tasks": [],
+    "merge": false,
+    "housekeeping": false,
+    "url": "https://github.com/TheoCompass/theocompass/commit/8c2d1072639598636e08097d127a35b516097e42"
+  },
   {
     "sha": "4d07dfffcbdd733ca37ac0da6405cd690522a37e",
     "short": "4d07dff",
