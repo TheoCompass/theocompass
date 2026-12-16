@@ -62,7 +62,9 @@ export function ModHeader({
     if (pathname === "/admin/denominations/matrix" || pathname.startsWith("/admin/denominations/")) {
       return { href: "/admin/denominations", label: "the record index" };
     }
-    if (pathname === "/mod/feedback") return { href: "/admin", label: "the moderator overview" };
+    if (pathname === "/mod/feedback" || pathname === "/mod/founding-members") {
+      return { href: "/admin", label: "the moderator overview" };
+    }
     return null;
   })();
   const goBack = () => {

@@ -10,6 +10,7 @@ import {
   LayoutGrid,
   ListChecks,
   ShieldAlert,
+  Users,
 } from "lucide-react";
 import { CodeGateField, CodeGateSubmit } from "../../_components/_CodeGate";
 import { Container } from "../../_components/_Container";
@@ -56,6 +57,12 @@ const DESTINATIONS = [
     title: "Questions",
     body: "The question bank: every question in the three quiz lengths, its options and the scoring behind them.",
     Icon: ListChecks,
+  },
+  {
+    href: "/mod/founding-members",
+    title: "Founding members",
+    body: "The signup list: who asked for early access, which page they came from, and a CSV export for your email provider.",
+    Icon: Users,
   },
 ] as const;
 

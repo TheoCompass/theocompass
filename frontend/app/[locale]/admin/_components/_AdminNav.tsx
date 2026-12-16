@@ -20,6 +20,7 @@ const SECTIONS = [
   { href: "/admin/denominations", label: "Denominations" },
   { href: "/admin/denominations/matrix", label: "Matrix" },
   { href: "/mod/feedback", label: "Feedback" },
+  { href: "/mod/founding-members", label: "Founding members" },
 ] as const;
 
 function isActive(href: string, pathname: string): boolean {

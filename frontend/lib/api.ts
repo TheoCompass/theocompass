@@ -722,3 +722,76 @@ export async function joinFoundingMembers(signup: FoundingMemberSignup): Promise
     return false;
   }
 }
+
+/** One stored signup, as the moderator list returns it (oldest first). */
+export interface FoundingMemberRow {
+  id: number;
+  email: string;
+  source: string;
+  locale: string | null;
+  /** UTC "YYYY-MM-DD HH:MM:SS" as SQLite's datetime('now') writes it. */
+  createdAt: string;
+}
+
+export interface FoundingMembersList {
+  total: number;
+  members: FoundingMemberRow[];
+}
+
+function isFoundingMemberRow(value: unknown): value is FoundingMemberRow {
+  if (!isRecord(value)) return false;
+  return (
+    typeof value.id === "number" &&
+    typeof value.email === "string" &&
+    typeof value.source === "string" &&
+    (typeof value.locale === "string" || value.locale === null) &&
+    typeof value.createdAt === "string"
+  );
+}
+
+/**
+ * Reads the whole founding-member list. Admin-gated: the caller passes the
+ * moderator code, and a refusal comes back as `CodeRefusedError` (401). The
+ * worker returns every row (no pagination), so `total` and `members.length`
+ * describe the same set.
+ */
+export async function fetchFoundingMembers(code: string): Promise<FoundingMembersList> {
+  const body = await request<{ ok?: unknown; total?: unknown; members?: unknown }>(
+    "/api/founding-members",
+    {},
+    { adminCode: code, fallback: "Could not load the founding-member list" }
+  );
+  const members: unknown = body?.members;
+  if (
+    body?.ok !== true ||
+    !Array.isArray(members) ||
+    !members.every(isFoundingMemberRow)
+  ) {
+    throw shapeError("The founding-member list came back empty", body);
+  }
+  return {
+    total: typeof body.total === "number" ? body.total : members.length,
+    members,
+  };
+}
+
+/** RFC 4180 quoting for one CSV cell. */
+function csvCell(value: string): string {
+  return /[",\r\n]/.test(value) ? `"${value.replace(/"/g, '""')}"` : value;
+}
+
+/**
+ * The download the moderator page offers: the same columns and order as the
+ * worker's `GET /api/founding-members?format=csv`, built from the rows already
+ * on screen so the button needs no second request. CRLF line endings keep the
+ * file importable by spreadsheet tools and email providers.
+ */
+export function foundingMembersCsv(members: FoundingMemberRow[]): string {
+  const lines = ["email,source,locale,created_at"];
+  for (const row of members) {
+    lines.push(
+      [row.email, row.source, row.locale ?? "", row.createdAt].map(csvCell).join(",")
+    );
+  }
+  return `${lines.join("\r\n")}\r\n`;
+}

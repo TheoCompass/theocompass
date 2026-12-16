@@ -6,9 +6,11 @@ import {
   fetchDevProfile,
   fetchFamilyMeta,
   fetchFeedbackQueue,
+  fetchFoundingMembers,
   fetchQuestions,
   fetchQuizStats,
   fetchRoadmap,
+  foundingMembersCsv,
   joinFoundingMembers,
   recordQuizCompletion,
   reportQuestionIssue,
@@ -20,6 +22,7 @@ import {
   type QuizCompletion,
   type QuizFeedback,
   type FeedbackRow,
+  type FoundingMemberRow,
 } from "./api.ts";
 import { ApiError, CodeRefusedError, isCodeRefused } from "./http.ts";
 
@@ -431,4 +434,50 @@ test("joinFoundingMembers posts the signup and accepts only an explicit ok", asy
     throw new TypeError("fetch failed");
   });
   assert.equal(await joinFoundingMembers({ email: "ada@example.com", source: "home" }), false);
+});
+
+test("fetchFoundingMembers sends the code and validates every row", async () => {
+  setApiUrl("https://api.example.test");
+  calls = [];
+  const rows: FoundingMemberRow[] = [
+    { id: 1, email: "ada@example.com", source: "home", locale: "en", createdAt: "2026-12-16 10:00:00" },
+    { id: 2, email: "li@example.cn", source: "results", locale: "zh-Hans", createdAt: "2026-12-16 11:30:00" },
+  ];
+
+  stub(() => json({ ok: true, total: 2, members: rows }));
+  const list = await fetchFoundingMembers("mod-code");
+  assert.equal(calls[0].url, "https://api.example.test/api/founding-members");
+  assert.equal(calls[0].init.method, undefined);
+  assert.equal(new Headers(calls[0].init.headers).get("X-Admin-Code"), "mod-code");
+  assert.deepEqual(list, { total: 2, members: rows });
+
+  // A locale may be missing (null) — the row is still renderable.
+  stub(() => json({ ok: true, total: 1, members: [{ ...rows[0], locale: null }] }));
+  assert.equal((await fetchFoundingMembers("mod-code")).members[0].locale, null);
+
+  stub(() => json({ error: "nope" }, 401));
+  await assert.rejects(fetchFoundingMembers("bad"), isCodeRefused);
+
+  // A stale deploy answers unknown /api/* paths with a 200 health payload.
+  stub(() => json({ status: "TheoCompass API Active", version: "2.0" }));
+  await assert.rejects(fetchFoundingMembers("mod-code"), isMalformed);
+
+  stub(() =>
+    json({ ok: true, members: [{ id: 1, email: "ada@example.com", source: "home", locale: "en" }] })
+  );
+  await assert.rejects(fetchFoundingMembers("mod-code"), isMalformed);
+});
+
+test("foundingMembersCsv writes the worker's columns with RFC 4180 quoting", () => {
+  const csv = foundingMembersCsv([
+    { id: 1, email: "ada@example.com", source: "home", locale: "en", createdAt: "2026-12-16 10:00:00" },
+    { id: 2, email: 'odd,"quoted"@example.com', source: "results", locale: null, createdAt: "2026-12-16 11:30:00" },
+  ]);
+  assert.equal(
+    csv,
+    "email,source,locale,created_at\r\n" +
+      "ada@example.com,home,en,2026-12-16 10:00:00\r\n" +
+      '"odd,""quoted""@example.com",results,,2026-12-16 11:30:00\r\n'
+  );
+  assert.equal(foundingMembersCsv([]), "email,source,locale,created_at\r\n");
 });
