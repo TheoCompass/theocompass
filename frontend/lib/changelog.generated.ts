@@ -11,9 +11,126 @@
 import type { ChangelogEntry } from "./changelog";
 
 /** The newest commit's date: "the changelog is current up to here". */
-export const GENERATED_AT = "2026-12-15T22:06:08.000Z";
+export const GENERATED_AT = "2026-12-16T12:24:58.000Z";
 
 export const ENTRIES: ChangelogEntry[] = [
+  {
+    "sha": "b8741aa7a8c5bda6db3186519e2bdf88fe30530f",
+    "short": "b8741aa",
+    "date": "2026-12-16T12:24:58.000Z",
+    "type": "docs",
+    "scope": "agents",
+    "subject": "adopt UI and web design rules for agent work",
+    "lead": "",
+    "tasks": [],
+    "merge": false,
+    "housekeeping": false,
+    "url": "https://github.com/TheoCompass/theocompass/commit/b8741aa7a8c5bda6db3186519e2bdf88fe30530f"
+  },
+  {
+    "sha": "7d64aa0305f0de13cba823b452a2bcf4df7265f8",
+    "short": "7d64aa0",
+    "date": "2026-12-16T12:24:58.000Z",
+    "type": "feat",
+    "scope": "changelog",
+    "subject": "add search, type filters, month jumps and summaries",
+    "lead": "",
+    "tasks": [],
+    "merge": false,
+    "housekeeping": false,
+    "url": "https://github.com/TheoCompass/theocompass/commit/7d64aa0305f0de13cba823b452a2bcf4df7265f8"
+  },
+  {
+    "sha": "4cc38bc12e2bec2066094c42384c4366a874b5de",
+    "short": "4cc38bc",
+    "date": "2026-12-16T12:24:58.000Z",
+    "type": "feat",
+    "scope": "roadmap",
+    "subject": "clarify live status and make the full plan phone-friendly",
+    "lead": "",
+    "tasks": [],
+    "merge": false,
+    "housekeeping": false,
+    "url": "https://github.com/TheoCompass/theocompass/commit/4cc38bc12e2bec2066094c42384c4366a874b5de"
+  },
+  {
+    "sha": "13ca89928b4480e2d68a0e42cc66925a06edabc3",
+    "short": "13ca899",
+    "date": "2026-12-16T12:24:58.000Z",
+    "type": "fix",
+    "scope": "admin",
+    "subject": "make moderator editors and queues keyboard- and phone-friendly",
+    "lead": "",
+    "tasks": [],
+    "merge": false,
+    "housekeeping": false,
+    "url": "https://github.com/TheoCompass/theocompass/commit/13ca89928b4480e2d68a0e42cc66925a06edabc3"
+  },
+  {
+    "sha": "ccecc9fa989d4fc2cabefdde37b1db77ce06ddcb",
+    "short": "ccecc9f",
+    "date": "2026-12-16T12:24:53.000Z",
+    "type": "docs",
+    "scope": "audits",
+    "subject": "add the UI design review and independent re-review",
+    "lead": "",
+    "tasks": [],
+    "merge": false,
+    "housekeeping": false,
+    "url": "https://github.com/TheoCompass/theocompass/commit/ccecc9fa989d4fc2cabefdde37b1db77ce06ddcb"
+  },
+  {
+    "sha": "a1cdc9ec434255ee8494726dddef6b4f0f9f5d43",
+    "short": "a1cdc9e",
+    "date": "2026-12-16T12:24:53.000Z",
+    "type": "feat",
+    "scope": "quiz",
+    "subject": "add in-place answer review, URL state and phone-first quiz fixes",
+    "lead": "",
+    "tasks": [],
+    "merge": false,
+    "housekeeping": false,
+    "url": "https://github.com/TheoCompass/theocompass/commit/a1cdc9ec434255ee8494726dddef6b4f0f9f5d43"
+  },
+  {
+    "sha": "97db24df0f103fc79dc0156909d381aabe8041e1",
+    "short": "97db24d",
+    "date": "2026-12-16T12:24:53.000Z",
+    "type": "fix",
+    "scope": "ui",
+    "subject": "unify site chrome and raise the touch-target and type floors",
+    "lead": "",
+    "tasks": [],
+    "merge": false,
+    "housekeeping": false,
+    "url": "https://github.com/TheoCompass/theocompass/commit/97db24df0f103fc79dc0156909d381aabe8041e1"
+  },
+  {
+    "sha": "7f626f58b0d665595f9b69b95fa195c99f5dc541",
+    "short": "7f626f5",
+    "date": "2026-12-16T12:24:53.000Z",
+    "type": "feat",
+    "scope": "directory",
+    "subject": "unify filters, add phone paging and fuller descriptions",
+    "lead": "",
+    "tasks": [],
+    "merge": false,
+    "housekeeping": false,
+    "url": "https://github.com/TheoCompass/theocompass/commit/7f626f58b0d665595f9b69b95fa195c99f5dc541"
+  },
+  {
+    "sha": "1e0f4c6e3fd290bc70359b7b31ca1a16578c0726",
+    "short": "1e0f4c6",
+    "date": "2026-12-16T12:24:53.000Z",
+    "type": "feat",
+    "scope": "quiz",
+    "subject": "make the entry CTA follow saved progress and results",
+    "lead": "",
+    "tasks": [],
+    "merge": false,
+    "housekeeping": false,
+    "url": "https://github.com/TheoCompass/theocompass/commit/1e0f4c6e3fd290bc70359b7b31ca1a16578c0726"
+  },
   {
     "sha": "e9d969d044293bb208a1c6d395bdcd0466ebb39c",
     "short": "e9d969d",
