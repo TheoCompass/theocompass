@@ -51,8 +51,8 @@ interface Draft {
 
 const EMPTY: Draft = { option_id: "", certainty: "", tolerance: "" };
 const FIELD = "field w-full bg-paper px-2 py-1 text-micro text-ink";
-const STICKY_HEAD = "meta sticky left-0 z-10 w-56 bg-paper-raised px-3 py-2.5 text-left font-normal";
-const STICKY_CELL = "sticky left-0 z-10 max-w-[15rem] bg-paper-raised px-3 py-2 text-left align-top font-normal";
+const STICKY_HEAD = "meta sticky left-0 z-10 w-56 min-w-[14rem] bg-paper-raised px-3 py-2.5 text-left font-normal";
+const STICKY_CELL = "sticky left-0 z-10 w-56 min-w-[14rem] max-w-[15rem] bg-paper-raised px-3 py-2 text-left align-top font-normal";
 
 function keyOf(denominationId: string, questionId: string): string {
   return denominationId + "|" + questionId;
@@ -299,10 +299,16 @@ export function DenominationMatrix({
 
   const [edits, setEdits] = useState<Record<string, Draft>>({});
   const [openKey, setOpenKey] = useState<string | null>(null);
+  // Both views mount the same cells (one is hidden by CSS); only the view the
+  // moderator clicked may hold the editor, so focus cannot land in a hidden one.
+  const [openMode, setOpenMode] = useState<"table" | "stacked">("table");
   const [page, setPage] = useState(0);
   const [pasteOpen, setPasteOpen] = useState(false);
   const [pasteText, setPasteText] = useState("");
   const [pasteProblems, setPasteProblems] = useState<PasteProblem[]>([]);
+  // The choice is tagged with the column-list identity it was made for, so a
+  // different filter result starts from the first five without a reset effect.
+  const [chosenColumns, setChosenColumns] = useState<{ key: string; ids: string[] } | null>(null);
   const snapshot = useRef<Draft | null>(null);
   const editorRef = useRef<HTMLDivElement | null>(null);
   const buttonRefs = useRef(new Map<string, HTMLButtonElement>());
@@ -312,6 +318,25 @@ export function DenominationMatrix({
     const target = editorRef.current?.querySelector<HTMLSelectElement>("select");
     target?.focus();
   }, [openKey]);
+
+  const columnsKey = columns.map((column) => column.id).join(",");
+  const activeChoice = chosenColumns && chosenColumns.key === columnsKey ? chosenColumns.ids : null;
+
+  const visibleColumns = useMemo(() => {
+    if (activeChoice === null) return columns.slice(0, 5);
+    const chosen = new Set(activeChoice);
+    return columns.filter((column) => chosen.has(column.id));
+  }, [columns, activeChoice]);
+
+  function toggleColumn(id: string) {
+    const current = activeChoice ?? columns.slice(0, 5).map((column) => column.id);
+    if (current.includes(id)) {
+      if (current.length <= 1) return;
+      setChosenColumns({ key: columnsKey, ids: current.filter((value) => value !== id) });
+    } else {
+      setChosenColumns({ key: columnsKey, ids: [...current, id] });
+    }
+  }
 
   const draftFor = useCallback(
     (denominationId: string, questionId: string): Draft => {
@@ -387,10 +412,11 @@ export function DenominationMatrix({
     return set;
   }, [errors]);
 
-  function openCell(denominationId: string, questionId: string) {
+  function openCell(denominationId: string, questionId: string, mode: "table" | "stacked" = "table") {
     if (readOnly) return;
     const key = keyOf(denominationId, questionId);
     snapshot.current = { ...draftFor(denominationId, questionId) };
+    setOpenMode(mode);
     setOpenKey(key);
   }
 
@@ -418,11 +444,11 @@ export function DenominationMatrix({
 
   function focusNextCell(denominationId: string, questionId: string) {
     const rowIndex = visibleRows.findIndex((row) => row.id === denominationId);
-    const columnIndex = columns.findIndex((column) => column.id === questionId);
+    const columnIndex = visibleColumns.findIndex((column) => column.id === questionId);
     if (rowIndex < 0 || columnIndex < 0) return;
     let nextRow = rowIndex;
     let nextColumn = columnIndex + 1;
-    if (nextColumn >= columns.length) {
+    if (nextColumn >= visibleColumns.length) {
       nextColumn = 0;
       nextRow += 1;
     }
@@ -431,7 +457,7 @@ export function DenominationMatrix({
       setOpenKey(null);
       return;
     }
-    const nextKey = keyOf(row.id, columns[nextColumn].id);
+    const nextKey = keyOf(row.id, visibleColumns[nextColumn].id);
     setOpenKey(null);
     buttonRefs.current.get(nextKey)?.focus();
   }
@@ -451,6 +477,138 @@ export function DenominationMatrix({
         <p className="text-meta leading-relaxed text-ink-muted">
           No denomination and question both match this filter. Widen the row filter or the column mode.
         </p>
+      </div>
+    );
+  }
+
+
+  /**
+   * One editable answer cell. Kept in one place so the desktop table and the
+   * stacked phone cards open, edit and revert exactly the same draft.
+   */
+  function renderCell(row: MatrixRow, column: MatrixColumn, stacked: boolean) {
+    const key = keyOf(row.id, column.id);
+    const cell = cellMap[key];
+    const base = baseMap[key] ?? EMPTY;
+    const draft = edits[key] ?? base;
+    const option = draft.option_id === "" ? undefined : optionById[draft.option_id];
+    const staleText = option === undefined && cell !== undefined && !cell.matched ? cell.answer_text : "";
+    const failed = errorKeys.has(key);
+    const isOpen = openKey === key && openMode === (stacked ? "stacked" : "table");
+    const label = option?.answer_text ?? (staleText !== "" ? staleText : "");
+    return (
+      <div>
+        {isOpen ? (
+          <div
+            ref={editorRef}
+            className="min-w-[12rem] space-y-1.5"
+            onKeyDown={(event) => {
+              if (event.key === "Escape") {
+                event.preventDefault();
+                cancelCell();
+              }
+            }}
+            onBlur={(event) => {
+              if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+                setOpenKey(null);
+              }
+            }}
+          >
+            <select
+              aria-label={"Answer for " + row.id + " " + column.id}
+              className={FIELD}
+              value={draft.option_id}
+              onChange={(event) => updateDraft({ option_id: event.target.value })}
+            >
+              <option value="">Pick an answer</option>
+              {(options[column.id] ?? []).map((candidate) => (
+                <option key={candidate.id} value={candidate.id}>
+                  {candidate.answer_text}
+                </option>
+              ))}
+            </select>
+            <div className="grid grid-cols-2 gap-1">
+              <select
+                aria-label={"Certainty for " + row.id + " " + column.id}
+                className={FIELD}
+                value={draft.certainty}
+                onChange={(event) => updateDraft({ certainty: event.target.value })}
+              >
+                <option value="">Certainty</option>
+                {CERTAINTY_LABELS.map((label) => (
+                  <option key={label} value={label}>{label}</option>
+                ))}
+              </select>
+              <select
+                aria-label={"Tolerance for " + row.id + " " + column.id}
+                className={FIELD}
+                value={draft.tolerance}
+                onChange={(event) => updateDraft({ tolerance: event.target.value })}
+                onKeyDown={(event) => {
+                  if (event.key === "Tab" && !event.shiftKey) {
+                    event.preventDefault();
+                    focusNextCell(row.id, column.id);
+                  }
+                }}
+              >
+                <option value="">Tolerance</option>
+                {TOLERANCE_LABELS.map((label) => (
+                  <option key={label} value={label}>{label}</option>
+                ))}
+              </select>
+            </div>
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-micro text-ink-muted">Esc reverts this cell</span>
+              <button
+                type="button"
+                className="inline-flex min-h-[44px] items-center text-micro text-ink-muted underline hover:text-ink"
+                onClick={cancelCell}
+              >
+                Revert
+              </button>
+            </div>
+          </div>
+        ) : readOnly ? (
+          <div className={stacked ? "w-full" : "max-w-[13rem]"}>
+            <span
+              className={cx("block text-micro leading-snug", staleText !== "" ? "text-punch-ink" : label === "" ? "text-ink-muted" : "text-ink")}
+              title={label}
+            >
+              {label === "" ? "—" : label}
+            </span>
+            {staleText !== "" && (
+              <span className="mt-0.5 block text-micro font-medium text-punch-ink">unmatched</span>
+            )}
+          </div>
+        ) : (
+          <button
+            ref={(node) => {
+              if (node === null) buttonRefs.current.delete(key);
+              else buttonRefs.current.set(key, node);
+            }}
+            type="button"
+            onClick={() => openCell(row.id, column.id, stacked ? "stacked" : "table")}
+            className={cx(
+              `block w-full rounded-card px-1.5 py-1 text-left text-micro leading-snug transition-colors hover:bg-muted-soft ${stacked ? "min-h-[44px]" : "max-w-[13rem]"}`,
+              failed && "border border-punch-ink",
+            )}
+            title={label !== "" ? label : "No answer"}
+          >
+            <span className={cx("block whitespace-normal break-words", staleText !== "" ? "text-punch-ink" : label === "" ? "text-ink-muted" : "text-ink")}>
+              {label === "" ? "—" : label}
+            </span>
+            {staleText !== "" ? (
+              <span className="mt-0.5 block font-medium text-punch-ink">unmatched</span>
+            ) : (
+              (draft.certainty !== "" || draft.tolerance !== "") && (
+                <span className="mt-0.5 flex flex-wrap gap-1">
+                  {draft.certainty !== "" && <span className="meta">{draft.certainty}</span>}
+                  {draft.tolerance !== "" && <span className="meta">{draft.tolerance}</span>}
+                </span>
+              )
+            )}
+          </button>
+        )}
       </div>
     );
   }
@@ -476,7 +634,7 @@ export function DenominationMatrix({
           {changedCells > 0 && (
             <button
               type="button"
-              className="text-micro text-ink-muted underline hover:text-ink"
+              className="inline-flex min-h-[44px] items-center text-micro text-ink-muted underline hover:text-ink"
               onClick={() => setEdits({})}
             >
               Discard changes
@@ -529,16 +687,73 @@ export function DenominationMatrix({
       )}
 
       <div className="card mt-3 max-h-[70vh] overflow-auto p-0">
+        <div className="border-b border-rule p-3">
+          <details>
+            <summary className="flex min-h-[44px] cursor-pointer items-center justify-between gap-3 text-control font-medium text-ink">
+              <span>Columns · showing {visibleColumns.length} of {columns.length}</span>
+              <span className="meta">Choose</span>
+            </summary>
+            <p className="meta mt-2 leading-snug">
+              Pick the questions to show as columns. Rows and saved answers stay the same; opening a cell edits the same record either way.
+            </p>
+            <div className="mt-2 grid max-h-64 gap-1 overflow-y-auto sm:grid-cols-2 lg:grid-cols-3">
+              {columns.map((column) => (
+                <label key={column.id} className="flex min-h-[44px] cursor-pointer items-start gap-2 rounded-card px-2 py-2 hover:bg-muted-soft">
+                  <input
+                    type="checkbox"
+                    checked={visibleColumns.some((visible) => visible.id === column.id)}
+                    onChange={() => toggleColumn(column.id)}
+                    className="mt-0.5 h-4 w-4 shrink-0 accent-cerulean-900"
+                  />
+                  <span className="min-w-0 text-meta leading-snug text-ink">
+                    <span className="num block text-ink-muted">{column.id}</span>
+                    <span className="block break-words">{column.full_text}</span>
+                  </span>
+                </label>
+              ))}
+            </div>
+            <div className="mt-2 flex flex-wrap gap-2">
+              <Button variant="secondary" size="sm" onClick={() => setChosenColumns({ key: columnsKey, ids: columns.slice(0, 5).map((column) => column.id) })}>
+                First 5
+              </Button>
+              <Button variant="secondary" size="sm" onClick={() => setChosenColumns({ key: columnsKey, ids: columns.map((column) => column.id) })}>
+                Show all {columns.length}
+              </Button>
+            </div>
+          </details>
+        </div>
+        <div className="divide-y divide-rule lg:hidden">
+          {visibleRows.map((row) => (
+            <section key={row.id} className="p-3">
+              <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
+                <span className="num text-micro text-ink-muted">{row.id}</span>
+                <h3 className="text-control font-semibold text-ink">{row.name}</h3>
+                {row.family !== "" && <span className="meta">{row.family}</span>}
+              </div>
+              <div className="mt-2 space-y-2">
+                {visibleColumns.map((column) => (
+                  <div key={column.id} className="rounded-card border border-rule bg-paper-raised p-2">
+                    <p className="text-meta leading-snug text-ink-muted">
+                      <span className="num">{column.id}</span> · {column.full_text}
+                    </p>
+                    <div className="mt-1.5">{renderCell(row, column, true)}</div>
+                  </div>
+                ))}
+              </div>
+            </section>
+          ))}
+        </div>
+        <div className="hidden lg:block">
         <table className="w-full min-w-[60rem] border-collapse text-left">
           <caption className="sr-only">
-            Denominations against questions. Rows: {rows.length}. Columns: {columns.length}.
+            Denominations against questions. Rows: {rows.length}. Showing {visibleColumns.length} of {columns.length} columns.
           </caption>
           <thead className="sticky top-0 z-20 bg-paper-raised">
             <tr className="border-b border-rule">
               <th scope="col" className={STICKY_HEAD}>
                 Denomination
               </th>
-              {columns.map((column) => (
+              {visibleColumns.map((column) => (
                 <th
                   key={column.id}
                   scope="col"
@@ -561,133 +776,12 @@ export function DenominationMatrix({
                     <span className="mt-0.5 block text-micro text-ink-muted">{row.family}</span>
                   )}
                 </th>
-                {columns.map((column) => {
+                {visibleColumns.map((column) => {
                   const key = keyOf(row.id, column.id);
-                  const cell = cellMap[key];
-                  const base = baseMap[key] ?? EMPTY;
-                  const draft = edits[key] ?? base;
-                  const changed = !readOnly && !sameDraft(draft, base);
-                  const option = draft.option_id === "" ? undefined : optionById[draft.option_id];
-                  const staleText = option === undefined && cell !== undefined && !cell.matched ? cell.answer_text : "";
-                  const failed = errorKeys.has(key);
-                  const isOpen = openKey === key;
-                  const label = option?.answer_text ?? (staleText !== "" ? staleText : "");
+                  const changed = !readOnly && !sameDraft(edits[key] ?? baseMap[key] ?? EMPTY, baseMap[key] ?? EMPTY);
                   return (
-                    <td
-                      key={column.id}
-                      className={cx("px-2 py-2 align-top", changed && "bg-cerulean-100/70")}
-                    >
-                      {isOpen ? (
-                        <div
-                          ref={editorRef}
-                          className="min-w-[12rem] space-y-1.5"
-                          onKeyDown={(event) => {
-                            if (event.key === "Escape") {
-                              event.preventDefault();
-                              cancelCell();
-                            }
-                          }}
-                          onBlur={(event) => {
-                            if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
-                              setOpenKey(null);
-                            }
-                          }}
-                        >
-                          <select
-                            aria-label={"Answer for " + row.id + " " + column.id}
-                            className={FIELD}
-                            value={draft.option_id}
-                            onChange={(event) => updateDraft({ option_id: event.target.value })}
-                          >
-                            <option value="">Pick an answer</option>
-                            {(options[column.id] ?? []).map((candidate) => (
-                              <option key={candidate.id} value={candidate.id}>
-                                {candidate.answer_text}
-                              </option>
-                            ))}
-                          </select>
-                          <div className="grid grid-cols-2 gap-1">
-                            <select
-                              aria-label={"Certainty for " + row.id + " " + column.id}
-                              className={FIELD}
-                              value={draft.certainty}
-                              onChange={(event) => updateDraft({ certainty: event.target.value })}
-                            >
-                              <option value="">Certainty</option>
-                              {CERTAINTY_LABELS.map((label) => (
-                                <option key={label} value={label}>{label}</option>
-                              ))}
-                            </select>
-                            <select
-                              aria-label={"Tolerance for " + row.id + " " + column.id}
-                              className={FIELD}
-                              value={draft.tolerance}
-                              onChange={(event) => updateDraft({ tolerance: event.target.value })}
-                              onKeyDown={(event) => {
-                                if (event.key === "Tab" && !event.shiftKey) {
-                                  event.preventDefault();
-                                  focusNextCell(row.id, column.id);
-                                }
-                              }}
-                            >
-                              <option value="">Tolerance</option>
-                              {TOLERANCE_LABELS.map((label) => (
-                                <option key={label} value={label}>{label}</option>
-                              ))}
-                            </select>
-                          </div>
-                          <div className="flex items-center justify-between gap-2">
-                            <span className="text-micro text-ink-muted">Esc reverts this cell</span>
-                            <button
-                              type="button"
-                              className="text-micro text-ink-muted underline hover:text-ink"
-                              onClick={cancelCell}
-                            >
-                              Revert
-                            </button>
-                          </div>
-                        </div>
-                      ) : readOnly ? (
-                        <div className="max-w-[13rem]">
-                          <span
-                            className={cx("block text-micro leading-snug", staleText !== "" ? "text-punch-ink" : label === "" ? "text-ink-muted" : "text-ink")}
-                            title={label}
-                          >
-                            {label === "" ? "—" : label}
-                          </span>
-                          {staleText !== "" && (
-                            <span className="mt-0.5 block text-micro font-medium text-punch-ink">unmatched</span>
-                          )}
-                        </div>
-                      ) : (
-                        <button
-                          ref={(node) => {
-                            if (node === null) buttonRefs.current.delete(key);
-                            else buttonRefs.current.set(key, node);
-                          }}
-                          type="button"
-                          onClick={() => openCell(row.id, column.id)}
-                          className={cx(
-                            "block w-full max-w-[13rem] rounded-card px-1.5 py-1 text-left text-micro leading-snug transition-colors hover:bg-muted-soft",
-                            failed && "border border-punch-ink",
-                          )}
-                          title={label !== "" ? label : "No answer"}
-                        >
-                          <span className={cx("block whitespace-normal break-words", staleText !== "" ? "text-punch-ink" : label === "" ? "text-ink-muted" : "text-ink")}>
-                            {label === "" ? "—" : label}
-                          </span>
-                          {staleText !== "" ? (
-                            <span className="mt-0.5 block font-medium text-punch-ink">unmatched</span>
-                          ) : (
-                            (draft.certainty !== "" || draft.tolerance !== "") && (
-                              <span className="mt-0.5 flex flex-wrap gap-1">
-                                {draft.certainty !== "" && <span className="meta">{draft.certainty}</span>}
-                                {draft.tolerance !== "" && <span className="meta">{draft.tolerance}</span>}
-                              </span>
-                            )
-                          )}
-                        </button>
-                      )}
+                    <td key={column.id} className={cx("px-2 py-2 align-top", changed && "bg-cerulean-100/70")}>
+                      {renderCell(row, column, false)}
                     </td>
                   );
                 })}
@@ -695,6 +789,7 @@ export function DenominationMatrix({
             ))}
           </tbody>
         </table>
+        </div>
       </div>
 
       {rows.length > 50 && (

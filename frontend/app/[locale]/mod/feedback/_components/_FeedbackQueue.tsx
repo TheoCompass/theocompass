@@ -167,16 +167,6 @@ function Summary({
       aria-label="Queue summary"
       className="card mt-5 p-4 md:p-5"
     >
-      <dl className="flex flex-wrap gap-x-6 gap-y-2 text-meta">
-        {FILTERS.map((option) => (
-          <div key={option.value} className="flex items-baseline gap-1.5">
-            <dt className="text-ink-muted">{option.label}</dt>
-            <dd className="num font-semibold text-ink">
-              {countFor(option.value, counts)}
-            </dd>
-          </div>
-        ))}
-      </dl>
       <p className="mt-3 text-meta leading-relaxed text-ink-muted">
         Showing <span className="num font-semibold text-ink-soft">{shown}</span>
         {total > shown ? (
@@ -273,8 +263,8 @@ function Gate({
 
       {process.env.NODE_ENV === "development" && (
         <p className="mt-4 text-meta text-ink-muted">
-          Local code: <code className="text-ink-soft">mod</code> — the worker&rsquo;s
-          fallback when <code className="text-ink-soft">ADMIN_CODE</code> is unset.
+          Local dev only: the code is <code className="text-ink-soft">mod</code> until{" "}
+          <code className="text-ink-soft">ADMIN_CODE</code> is set.
         </p>
       )}
 
@@ -360,7 +350,7 @@ function FeedbackCard({
                 onClick={() => onStatus(row, option.value)}
                 disabled={active || busy}
                 aria-pressed={active}
-                className={`meta rounded-card border px-2 py-1 transition-colors disabled:cursor-default ${
+                className={`meta inline-flex min-h-[44px] items-center rounded-card border px-2 py-1 transition-colors disabled:cursor-default ${
                   active
                     ? "border-cerulean-900 bg-cerulean-900 text-paper"
                     : "border-rule text-ink-soft hover:bg-muted-soft hover:text-ink"
@@ -384,7 +374,7 @@ export function FeedbackQueuePage() {
   /** A heading and a body, like the roadmap: a quota outage is not a broken queue. */
   const [error, setError] = useState<{ heading: string; message: string } | null>(null);
   const [gateError, setGateError] = useState<string | null>(null);
-  const [filter, setFilter] = useState<FeedbackFilter>("commented");
+  const [filter, setFilter] = useState<FeedbackFilter>("all");
   const [savingId, setSavingId] = useState<number | null>(null);
   const [pendingHide, setPendingHide] = useState<FeedbackRow | null>(null);
   const [notice, setNotice] = useState<{ tone: "ok" | "bad"; text: string } | null>(null);
@@ -395,6 +385,32 @@ export function FeedbackQueuePage() {
    * `code` changed and the effect below re-reads the queue.
    */
   const gateFetched = useRef(false);
+
+  // The chosen view lives in `?filter=` so a moderator can bookmark a queue
+  // (or send the link to another moderator) and browser back/forward work.
+  // `all` is the default and carries no query parameter.
+  useEffect(() => {
+    const read = () => {
+      const raw = new URLSearchParams(window.location.search).get("filter");
+      const allowed: FeedbackFilter[] = ["commented", "all", "new", "reviewed", "hidden"];
+      setFilter(
+        raw !== null && (allowed as string[]).includes(raw)
+          ? (raw as FeedbackFilter)
+          : "all",
+      );
+    };
+    read();
+    window.addEventListener("popstate", read);
+    return () => window.removeEventListener("popstate", read);
+  }, []);
+
+  function chooseFilter(next: FeedbackFilter) {
+    setFilter(next);
+    const url = new URL(window.location.href);
+    if (next === "all") url.searchParams.delete("filter");
+    else url.searchParams.set("filter", next);
+    window.history.replaceState(window.history.state, "", url.toString());
+  }
 
   const load = useCallback(async (activeCode: string, activeFilter: FeedbackFilter) => {
     setLoading(true);
@@ -576,8 +592,8 @@ export function FeedbackQueuePage() {
                 key={option.value}
                 type="button"
                 aria-pressed={active}
-                onClick={() => setFilter(option.value)}
-                className={`meta flex items-center gap-1.5 rounded-card border px-2 py-1 transition-colors ${
+                onClick={() => chooseFilter(option.value)}
+                className={`meta inline-flex min-h-[44px] items-center gap-1.5 rounded-card border px-2 py-1 transition-colors ${
                   active
                     ? "border-cerulean-900 bg-cerulean-900 text-paper"
                     : "border-rule text-ink-soft hover:bg-muted-soft hover:text-ink"

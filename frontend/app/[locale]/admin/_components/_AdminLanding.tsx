@@ -9,7 +9,6 @@ import {
   CircleHelp,
   LayoutGrid,
   ListChecks,
-  Plus,
   ShieldAlert,
 } from "lucide-react";
 import { CodeGateField, CodeGateSubmit } from "../../_components/_CodeGate";
@@ -43,7 +42,7 @@ const DESTINATIONS = [
   {
     href: "/admin/denominations",
     title: "Denominations",
-    body: "The record index: every tradition, its quick-answer coverage, and the validation column the worker computes.",
+    body: "The record index: every tradition, its quick-answer coverage, and the validation column the server computes.",
     Icon: Church,
   },
   {
@@ -57,12 +56,6 @@ const DESTINATIONS = [
     title: "Questions",
     body: "The question bank: every question in the three quiz lengths, its options and the scoring behind them.",
     Icon: ListChecks,
-  },
-  {
-    href: "/admin/questions/new",
-    title: "New question",
-    body: "Add a question to the bank and score it against the traditions before it reaches a reader.",
-    Icon: Plus,
   },
 ] as const;
 
@@ -172,6 +165,7 @@ export function AdminLanding() {
   if (code === null) {
     return (
       <div className="flex min-h-screen flex-col bg-paper font-sans text-ink">
+        <ModHeader unlocked={false} />
         <Container as="main" id="main-content" tabIndex={-1} width="reading" className="flex-1 pb-16 pt-8 md:pt-10">
           <SectionIntro
             level={1}
@@ -179,7 +173,7 @@ export function AdminLanding() {
             eyebrow="Moderator"
             title="The moderator's desk"
             ledeClassName="max-w-[54ch]"
-            lede="One code opens the record index, the question bank and the matrix behind the quiz. It lives in this tab only, and every surface behind it still checks it against the worker."
+            lede="One code opens the record index, the question bank and the matrix behind the quiz. It stays in this tab only, and every page behind this door still checks it with the server."
           />
 
           <div className="mt-6 max-w-md">
@@ -203,15 +197,15 @@ export function AdminLanding() {
 
             {process.env.NODE_ENV === "development" && (
               <p className="mt-4 text-meta leading-snug text-ink-muted">
-                Local dev: the worker falls back to <code className="text-ink">mod</code> when{" "}
-                <code className="text-ink">ADMIN_CODE</code> is unset.
+                Local dev only: the code is <code className="text-ink">mod</code> until{" "}
+                <code className="text-ink">ADMIN_CODE</code> is set.
               </p>
             )}
 
             <p className="mt-6 text-meta">
               <Link
                 href="/"
-                className="text-ink-muted underline decoration-rule-strong underline-offset-2 transition-colors hover:text-ink"
+                className="inline-flex min-h-[44px] items-center text-ink-muted underline decoration-rule-strong underline-offset-2 transition-colors hover:text-ink"
               >
                 Back to TheoCompass
               </Link>
@@ -360,7 +354,7 @@ export function AdminLanding() {
                   <li key={destination.href}>
                     <Link
                       href={destination.href}
-                      className="group flex items-center gap-3 px-4 py-3 transition-colors hover:bg-muted-soft"
+                      className="group flex min-h-[44px] items-center gap-3 px-4 py-3 transition-colors hover:bg-muted-soft"
                     >
                       <destination.Icon
                         aria-hidden

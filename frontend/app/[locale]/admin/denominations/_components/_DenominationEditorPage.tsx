@@ -105,7 +105,7 @@ export function DenominationEditorPage({
     return (
       <AdminGate
         title={id}
-        lede="Unlocking opens this record and every question it answers, each row picking from the same option list the CSV export validates against."
+        lede="Unlocking opens this record and every question it answers, each with the answer choices used across the quiz."
         onSubmit={unlock}
         busy={gateBusy}
         error={error}

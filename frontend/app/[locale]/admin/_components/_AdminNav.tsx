@@ -19,6 +19,7 @@ const SECTIONS = [
   { href: "/admin/questions", label: "Questions" },
   { href: "/admin/denominations", label: "Denominations" },
   { href: "/admin/denominations/matrix", label: "Matrix" },
+  { href: "/mod/feedback", label: "Feedback" },
 ] as const;
 
 function isActive(href: string, pathname: string): boolean {
@@ -36,7 +37,7 @@ export function AdminNav() {
   const pathname = usePathname() ?? "/admin";
 
   return (
-    <nav aria-label="Moderator sections" className="flex items-center gap-1 overflow-x-auto py-1.5">
+    <nav aria-label="Moderator sections" className="flex flex-wrap items-center gap-1 py-1.5">
       {SECTIONS.map((section) => {
         const active = isActive(section.href, pathname);
         return (
@@ -44,7 +45,7 @@ export function AdminNav() {
             key={section.href}
             href={section.href}
             aria-current={active ? "page" : undefined}
-            className={`shrink-0 rounded-card px-2.5 py-1.5 text-control transition-colors ${
+            className={`inline-flex min-h-[44px] shrink-0 items-center rounded-card px-2.5 py-1.5 text-control transition-colors ${
               active
                 ? "bg-muted-soft font-medium text-ink"
                 : "text-ink-soft hover:bg-muted-soft hover:text-ink"
@@ -55,13 +56,15 @@ export function AdminNav() {
         );
       })}
 
-      <Link
-        href="/admin/questions/new"
-        className="ml-auto flex shrink-0 items-center gap-1.5 rounded-card bg-accent px-2.5 py-1.5 text-control font-medium text-white shadow-plate transition-colors hover:bg-accent-deep"
-      >
-        <Plus aria-hidden className="h-3.5 w-3.5" strokeWidth={2} />
-        New question
-      </Link>
+      {pathname !== "/admin/questions/new" && (
+        <Link
+          href="/admin/questions/new"
+          className="ml-auto inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-card bg-accent px-2.5 py-1.5 text-control font-medium text-white shadow-plate transition-colors hover:bg-accent-deep"
+        >
+          <Plus aria-hidden className="h-3.5 w-3.5" strokeWidth={2} />
+          New question
+        </Link>
+      )}
     </nav>
   );
 }

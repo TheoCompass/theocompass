@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { CodeGateField, CodeGateSubmit } from "../../../_components/_CodeGate";
+import { ModHeader } from "../../../mod/feedback/_components/_ModHeader";
 import { SectionIntro } from "../../../_components/_Heading";
 
 /**
@@ -27,34 +28,37 @@ export function AdminGate({
   const [code, setCode] = useState("");
 
   return (
-    <main id="main-content" tabIndex={-1} className="mx-auto w-full max-w-md px-5 py-12 md:py-16">
-      <SectionIntro level={1} size="heading" eyebrow="Moderator" title={title} lede={lede} />
+    <div className="flex min-h-screen flex-col bg-paper font-sans text-ink">
+      <ModHeader unlocked={false} />
+      <main id="main-content" tabIndex={-1} className="mx-auto w-full max-w-md flex-1 px-5 py-12 md:py-16">
+        <SectionIntro level={1} size="heading" eyebrow="Moderator" title={title} lede={lede} />
 
-      <form
-        className="mt-6"
-        onSubmit={(event) => {
-          event.preventDefault();
-          const trimmed = code.trim();
-          if (trimmed !== "") onSubmit(trimmed);
-        }}
-      >
-        <CodeGateField id="admin-code" value={code} onChange={setCode} busy={busy}>
-          <CodeGateSubmit busy={busy} disabled={code.trim() === ""} />
-        </CodeGateField>
-      </form>
+        <form
+          className="mt-6"
+          onSubmit={(event) => {
+            event.preventDefault();
+            const trimmed = code.trim();
+            if (trimmed !== "") onSubmit(trimmed);
+          }}
+        >
+          <CodeGateField id="admin-code" value={code} onChange={setCode} busy={busy}>
+            <CodeGateSubmit busy={busy} disabled={code.trim() === ""} />
+          </CodeGateField>
+        </form>
 
-      {error !== null && (
-        <p role="alert" className="mt-3 text-meta leading-snug font-medium text-punch-ink">
-          {error}
-        </p>
-      )}
+        {error !== null && (
+          <p role="alert" className="mt-3 text-meta leading-snug font-medium text-punch-ink">
+            {error}
+          </p>
+        )}
 
-      {process.env.NODE_ENV === "development" && (
-        <p className="mt-4 text-meta leading-snug text-ink-muted">
-          Local dev: the worker falls back to <code className="text-ink">mod</code> when{" "}
-          <code className="text-ink">ADMIN_CODE</code> is unset.
-        </p>
-      )}
-    </main>
+        {process.env.NODE_ENV === "development" && (
+          <p className="mt-4 text-meta leading-snug text-ink-muted">
+            Local dev only: the code is <code className="text-ink">mod</code> until{" "}
+            <code className="text-ink">ADMIN_CODE</code> is set.
+          </p>
+        )}
+      </main>
+    </div>
   );
 }

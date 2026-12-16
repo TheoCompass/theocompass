@@ -9,6 +9,8 @@ import { Button } from "../../../_components/_Button";
 import { Container } from "../../../_components/_Container";
 import { SectionIntro } from "../../../_components/_Heading";
 import { ModHeader } from "../../../mod/feedback/_components/_ModHeader";
+import { EditorJumpNav } from "../../_components/_EditorJumpNav";
+import { EditorSaveBar } from "../../_components/_EditorSaveBar";
 import { forgetModCode } from "../../../../../lib/mod-code";
 import { isCodeRefused } from "../../../../../lib/http";
 import {
@@ -232,7 +234,7 @@ function FindingRow({
       <button
         type="button"
         onClick={() => onSelect(finding)}
-        className="text-left underline-offset-2 hover:underline focus-visible:underline"
+        className="inline-flex min-h-[44px] items-start py-1 text-left underline-offset-2 hover:underline focus-visible:underline"
       >
         <span className="font-medium">{finding.column}:</span> {finding.message}
       </button>
@@ -503,22 +505,35 @@ export function QuestionEditor({
               }
               trailing={initial?.id}
             />
-            {!readOnly && (
-              <Button
-                type="button"
-                size="sm"
-                onClick={() => void save()}
-                disabled={saving || !panelOk}
-                data-testid="admin-save-question"
-              >
-                {saving
+          </div>
+
+          {!readOnly && (
+            <EditorSaveBar
+              saving={saving}
+              dirty={dirty}
+              disabled={!panelOk}
+              label={
+                saving
                   ? "Saving"
                   : initial === null
                     ? "Create question"
-                    : "Save question"}
-              </Button>
-            )}
-          </div>
+                    : "Save question"
+              }
+              onClick={() => void save()}
+              testId="admin-save-question"
+            />
+          )}
+
+          <EditorJumpNav
+            items={[
+              { href: "#metadata-heading", label: "Metadata" },
+              { href: "#hidden-heading", label: "Hidden dimensions" },
+              { href: "#options-heading", label: "Options" },
+              ...(initial === null
+                ? []
+                : [{ href: "#option-scoring-section", label: "Option scoring" }]),
+            ]}
+          />
 
           <form
             className="mt-8"
@@ -529,7 +544,7 @@ export function QuestionEditor({
               }
             }}
           >
-            <section aria-labelledby="metadata-heading">
+            <section aria-labelledby="metadata-heading" className="scroll-mt-28">
               <h2 id="metadata-heading" className="text-control font-semibold text-ink">
                 Metadata
               </h2>
@@ -636,7 +651,7 @@ export function QuestionEditor({
                 <div className="md:col-span-2">
                   <p className={FIELD_LABEL}>Modes</p>
                   <div className="mt-1 flex flex-wrap gap-4">
-                    <label className="flex items-center gap-2 text-control text-ink">
+                    <label className="flex min-h-[44px] items-center gap-2 text-control text-ink">
                       <input
                         id="field-mode-quick"
                         type="checkbox"
@@ -649,7 +664,7 @@ export function QuestionEditor({
                       />
                       Quick
                     </label>
-                    <label className="flex items-center gap-2 text-control text-ink">
+                    <label className="flex min-h-[44px] items-center gap-2 text-control text-ink">
                       <input
                         id="field-mode-standard"
                         type="checkbox"
@@ -662,7 +677,7 @@ export function QuestionEditor({
                       />
                       Standard
                     </label>
-                    <label className="flex items-center gap-2 text-control text-ink">
+                    <label className="flex min-h-[44px] items-center gap-2 text-control text-ink">
                       <input
                         id="field-mode-deep"
                         type="checkbox"
@@ -779,7 +794,7 @@ export function QuestionEditor({
               <p className="text-meta leading-snug text-ink-soft">{SCORING_PRECOMPUTE_NOTE}</p>
             </div>
 
-            <section aria-labelledby="hidden-heading" className="mt-10">
+            <section aria-labelledby="hidden-heading" className="mt-10 scroll-mt-28">
               <h2 id="hidden-heading" className="text-control font-semibold text-ink">
                 Hidden dimensions
               </h2>
@@ -809,7 +824,7 @@ export function QuestionEditor({
               )}
             </section>
 
-            <section aria-labelledby="options-heading" className="mt-10">
+            <section aria-labelledby="options-heading" className="mt-10 scroll-mt-28">
               <h2
                 id="options-heading"
                 tabIndex={-1}
@@ -818,8 +833,7 @@ export function QuestionEditor({
                 Options
               </h2>
               <p className="mt-1 text-meta leading-snug text-ink-muted">
-                At least two options are required. Options keep their id order — the schema has
-                no display_order column, so there is no reordering here.
+                At least two options are required. Options appear in the order they were added.
               </p>
 
               <div className="mt-4 space-y-3">
@@ -902,7 +916,7 @@ export function QuestionEditor({
                   before their 12-axis vectors can be saved.
                 </p>
               ) : (
-                <div id="option-scoring-section" tabIndex={-1} className="rounded-card">
+                <div id="option-scoring-section" tabIndex={-1} className="scroll-mt-28 rounded-card">
                   <ScoringMatrix
                     code={code}
                     questionId={initial.id}

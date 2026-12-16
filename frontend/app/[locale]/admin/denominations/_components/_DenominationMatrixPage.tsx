@@ -250,7 +250,7 @@ export function DenominationMatrixPage({
         <fieldset>
           <legend className="text-control font-semibold text-ink">Rows</legend>
           <div className="mt-2 grid gap-3">
-            <label className="flex items-center gap-2 text-meta text-ink">
+            <label className="flex min-h-[44px] items-center gap-2 text-meta text-ink">
               <input
                 type="checkbox"
                 checked={filter.active}

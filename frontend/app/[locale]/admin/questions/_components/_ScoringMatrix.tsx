@@ -37,7 +37,7 @@ import { SourcesPanel } from "./_SourcesPanel";
  * precompute is rebuilt.
  */
 export const SCORING_PRECOMPUTE_NOTE =
-  "Editing this scoring changes the precompute for every denomination. Run npm run scoring:export then node scripts/build_precomputed.js after saving.";
+  "These scores feed every denomination's match. Saved edits take effect after the match data is rebuilt.";
 
 const DISPLAY_NAMES = AXIS_DISPLAY_NAMES as unknown as Record<string, string>;
 
@@ -429,7 +429,7 @@ function MatrixTable({
           <tr className="border-b border-rule">
             <th
               scope="col"
-              className="meta sticky left-0 z-10 w-56 bg-paper-raised px-3 py-2.5 text-left font-normal"
+              className="meta sticky left-0 z-10 w-56 min-w-[15rem] bg-paper-raised px-3 py-2.5 text-left font-normal"
             >
               {leadHeader}
             </th>
@@ -453,7 +453,7 @@ function MatrixTable({
                 <tr className="border-b border-rule last:border-b-0">
                   <th
                     scope="row"
-                    className="sticky left-0 z-10 max-w-[15rem] bg-paper-raised px-3 py-2 text-left align-top font-normal"
+                    className="sticky left-0 z-10 w-56 min-w-[15rem] max-w-[15rem] bg-paper-raised px-3 py-2 text-left align-top font-normal"
                   >
                     {row.lead}
                   </th>
@@ -495,19 +495,21 @@ function MatrixTable({
                                 })
                               }
                             />
-                            <input
-                              type="checkbox"
-                              aria-label={row.label + " " + axis.label + " N/A"}
-                              checked={draft.na}
-                              disabled={row.disabled}
-                              onChange={(event) =>
-                                onChange(row.key, axis.canonical, {
-                                  value: draft.value,
-                                  na: event.target.checked,
-                                })
-                              }
-                              className="h-4 w-4 accent-cerulean-900"
-                            />
+                            <label className="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center">
+                              <input
+                                type="checkbox"
+                                aria-label={row.label + " " + axis.label + " N/A"}
+                                checked={draft.na}
+                                disabled={row.disabled}
+                                onChange={(event) =>
+                                  onChange(row.key, axis.canonical, {
+                                    value: draft.value,
+                                    na: event.target.checked,
+                                  })
+                                }
+                                className="h-4 w-4 accent-cerulean-900"
+                              />
+                            </label>
                           </div>
                         )}
                       </td>

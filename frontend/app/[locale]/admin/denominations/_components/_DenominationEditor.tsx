@@ -8,6 +8,8 @@ import { Dialog } from "../../../_components/_Dialog";
 import { Container } from "../../../_components/_Container";
 import { SectionIntro } from "../../../_components/_Heading";
 import { ModHeader } from "../../../mod/feedback/_components/_ModHeader";
+import { EditorJumpNav } from "../../_components/_EditorJumpNav";
+import { EditorSaveBar } from "../../_components/_EditorSaveBar";
 import { forgetModCode } from "../../../../../lib/mod-code";
 import { isCodeRefused } from "../../../../../lib/http";
 import { CERTAINTY_LABELS, TOLERANCE_LABELS } from "../../../../../../shared/rules/labels.js";
@@ -397,16 +399,23 @@ export function DenominationEditor({
               lede="Edit the record and its answers. The mode chips filter which questions are on screen; the record itself is per question."
               trailing={detail.denomination.id}
             />
-            <Button
-              type="button"
-              size="sm"
-              onClick={() => void save()}
-              disabled={saving || !panelOk}
-              data-testid="admin-save-denomination"
-            >
-              {saving ? "Saving" : "Save record"}
-            </Button>
           </div>
+
+          <EditorSaveBar
+            saving={saving}
+            dirty={dirty}
+            disabled={!panelOk}
+            label={saving ? "Saving" : "Save record"}
+            onClick={() => void save()}
+            testId="admin-save-denomination"
+          />
+
+          <EditorJumpNav
+            items={[
+              { href: "#record-heading", label: "Record" },
+              { href: "#answers-heading", label: "Answers" },
+            ]}
+          />
 
           <form
             className="mt-8"
@@ -415,7 +424,7 @@ export function DenominationEditor({
               void save();
             }}
           >
-            <section aria-labelledby="record-heading">
+            <section aria-labelledby="record-heading" className="scroll-mt-28">
               <h2 id="record-heading" className="text-control font-semibold text-ink">
                 Record
               </h2>
@@ -511,11 +520,11 @@ export function DenominationEditor({
                     }
                   />
                   <p className="mt-1.5 text-meta text-ink-muted">
-                    Required while the record is active — the same rule the CSV export enforces.
+                    Required for every active record.
                   </p>
                 </div>
 
-                <label className="mt-1 flex items-center gap-2 text-control text-ink">
+                <label className="mt-1 flex min-h-[44px] items-center gap-2 text-control text-ink">
                   <input
                     type="checkbox"
                     checked={fields.is_active}
@@ -530,7 +539,7 @@ export function DenominationEditor({
             </section>
 
             <details className="mt-4">
-              <summary className="meta cursor-pointer text-ink-muted">Record sources</summary>
+              <summary className="meta inline-flex min-h-[44px] cursor-pointer items-center text-ink-muted">Record sources</summary>
               <div className="mt-2">
                 <SourcesPanel
                   code={code}
@@ -542,7 +551,7 @@ export function DenominationEditor({
               </div>
             </details>
 
-            <section aria-labelledby="answers-heading" className="mt-10">
+            <section aria-labelledby="answers-heading" className="mt-10 scroll-mt-28">
               <div className="flex flex-wrap items-baseline justify-between gap-3">
                 <h2 id="answers-heading" className="text-control font-semibold text-ink">
                   Answers
@@ -557,7 +566,7 @@ export function DenominationEditor({
                         aria-pressed={active}
                         onClick={() => setMode(option.value)}
                         className={[
-                          "meta inline-flex items-center gap-1 rounded-card border px-2.5 py-1 transition-colors",
+                          "meta inline-flex min-h-[44px] items-center gap-1 rounded-card border px-2.5 py-1 transition-colors",
                           active
                             ? "border-cerulean-900 bg-cerulean-900 text-paper"
                             : "border-rule text-ink-soft hover:bg-muted-soft hover:text-ink",
@@ -606,7 +615,7 @@ export function DenominationEditor({
                   </select>
                 </label>
 
-                <label className="flex min-h-10 items-center gap-2 pb-2 text-control text-ink-soft">
+                <label className="flex min-h-[44px] items-center gap-2 pb-2 text-control text-ink-soft">
                   <input
                     type="checkbox"
                     checked={onlyUnanswered}
@@ -650,7 +659,7 @@ export function DenominationEditor({
                   {serverValidation !== null && (
                     <>
                       <span aria-hidden="true">&middot;</span>
-                      <span className="text-ink-muted">checked by the worker</span>
+                      <span className="text-ink-muted">checked by the server</span>
                     </>
                   )}
                 </p>
@@ -679,7 +688,7 @@ export function DenominationEditor({
                         <button
                           type="button"
                           onClick={() => focusFinding(finding)}
-                          className="text-left underline-offset-2 hover:underline focus-visible:underline"
+                          className="inline-flex min-h-[44px] items-start py-1 text-left underline-offset-2 hover:underline focus-visible:underline"
                         >
                           <span className="font-medium">{finding.column}:</span> {finding.message}
                         </button>
@@ -689,7 +698,7 @@ export function DenominationEditor({
                 )}
                 {errors.length > 3 && (
                   <details className="mt-2">
-                    <summary className="cursor-pointer text-meta text-ink-soft underline-offset-2 hover:underline">
+                    <summary className="inline-flex min-h-[44px] cursor-pointer items-center text-meta text-ink-soft underline-offset-2 hover:underline">
                       Show all {errors.length} errors
                     </summary>
                     <ul className="mt-2 space-y-1" data-testid="admin-denomination-errors-more">
@@ -706,7 +715,7 @@ export function DenominationEditor({
                           <button
                             type="button"
                             onClick={() => focusFinding(finding)}
-                            className="text-left underline-offset-2 hover:underline focus-visible:underline"
+                            className="inline-flex min-h-[44px] items-start py-1 text-left underline-offset-2 hover:underline focus-visible:underline"
                           >
                             <span className="font-medium">{finding.column}:</span>{" "}
                             {finding.message}
@@ -725,7 +734,7 @@ export function DenominationEditor({
                 <span className="flex items-center gap-2">
                   <button
                     type="button"
-                    className="meta rounded-card border border-rule px-2.5 py-1 text-ink-soft transition-colors hover:bg-muted-soft hover:text-ink"
+                    className="meta inline-flex min-h-[44px] items-center rounded-card border border-rule px-2.5 py-1 text-ink-soft transition-colors hover:bg-muted-soft hover:text-ink"
                     onClick={() =>
                       document
                         .querySelectorAll<HTMLDetailsElement>("details[data-question-group]")
@@ -738,7 +747,7 @@ export function DenominationEditor({
                   </button>
                   <button
                     type="button"
-                    className="meta rounded-card border border-rule px-2.5 py-1 text-ink-soft transition-colors hover:bg-muted-soft hover:text-ink"
+                    className="meta inline-flex min-h-[44px] items-center rounded-card border border-rule px-2.5 py-1 text-ink-soft transition-colors hover:bg-muted-soft hover:text-ink"
                     onClick={() =>
                       document
                         .querySelectorAll<HTMLDetailsElement>("details[data-question-group]")
@@ -772,7 +781,7 @@ export function DenominationEditor({
                       }}
                       className="group card overflow-hidden"
                     >
-                      <summary className="flex cursor-pointer list-none items-center gap-3 px-4 py-3">
+                      <summary className="flex min-h-[44px] cursor-pointer list-none items-center gap-3 px-4 py-3">
                         <ChevronDown
                           aria-hidden
                           className="h-4 w-4 shrink-0 text-ink-muted transition-transform group-open:rotate-180"
@@ -811,6 +820,7 @@ export function DenominationEditor({
                             type="button"
                             variant="secondary"
                             size="sm"
+                            className="min-w-[44px]"
                             aria-label={`Sources for ${question.id}`}
                             onClick={() => {
                               setDialogSourcesDirty(false);
@@ -902,7 +912,7 @@ export function DenominationEditor({
 
                       {option !== undefined && (
                         <details className="mt-3 border-t border-rule pt-2">
-                          <summary className="meta cursor-pointer text-ink-muted">
+                          <summary className="meta inline-flex min-h-[44px] cursor-pointer items-center text-ink-muted">
                             Axis scores for this option
                           </summary>
                           <dl className="mt-2 grid grid-cols-2 gap-x-4 gap-y-1 md:grid-cols-3">

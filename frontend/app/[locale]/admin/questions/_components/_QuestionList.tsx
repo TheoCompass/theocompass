@@ -3,8 +3,8 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Link, usePathname, useRouter } from "../../../../../i18n/navigation";
 import { useSearchParams } from "next/navigation";
-import { AlertTriangle, Plus, RotateCcw } from "lucide-react";
-import { Button, ButtonLink } from "../../../_components/_Button";
+import { AlertTriangle, ChevronDown, RotateCcw } from "lucide-react";
+import { Button } from "../../../_components/_Button";
 import { Container } from "../../../_components/_Container";
 import { SectionIntro } from "../../../_components/_Heading";
 import { ModHeader } from "../../../mod/feedback/_components/_ModHeader";
@@ -39,7 +39,7 @@ import {
  * loaded rows.
  */
 
-const PAGE_SIZE = 50;
+const PAGE_SIZE = 20;
 
 const FILTERS: Array<{ value: QuestionFilter; label: string }> = [
   { value: "all", label: "All" },
@@ -282,6 +282,7 @@ export function QuestionList() {
   const [list, setList] = useState<QuestionList | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [filtersOpen, setFiltersOpen] = useState(false);
 
   const load = useCallback(async (adminCode: string, nextFilter: QuestionFilter) => {
     setLoading(true);
@@ -405,7 +406,7 @@ export function QuestionList() {
     return (
       <AdminGate
         title="Questions"
-        lede="The question bank behind the quiz. Unlocking shows every question with the validation column computed by the same rules the CSV validator runs."
+        lede="The question bank behind the quiz. Unlocking shows every question with a validation column that flags what needs fixing."
         onSubmit={unlock}
         busy={gateBusy}
         error={error}
@@ -423,7 +424,7 @@ export function QuestionList() {
             size="heading"
             eyebrow="Moderator"
             title="Questions"
-            lede="Every row is validated by shared/rules before it is rendered. Filter any column, open a question, and come back to the same table."
+            lede="Every row is validated as it loads. Filter any column, open a question, and come back to the same table."
           />
 
           <div role="group" aria-label="Filter questions" className="mt-5 flex flex-wrap gap-1.5">
@@ -436,7 +437,7 @@ export function QuestionList() {
                   aria-pressed={active}
                   data-testid={"admin-question-filter-" + option.value}
                   onClick={() => changeFilter(option.value)}
-                  className={`meta rounded-card border px-2.5 py-1 transition-colors ${
+                  className={`meta inline-flex min-h-[44px] items-center rounded-card border px-2.5 py-1 transition-colors ${
                     active
                       ? "border-cerulean-900 bg-cerulean-900 text-paper"
                       : "border-rule text-ink-soft hover:bg-muted-soft hover:text-ink"
@@ -446,16 +447,6 @@ export function QuestionList() {
                 </button>
               );
             })}
-            <ButtonLink
-              href="/admin/questions/new"
-              variant="secondary"
-              size="sm"
-              icon={Plus}
-              className="ml-auto"
-              data-testid="admin-new-question"
-            >
-              New question
-            </ButtonLink>
             <Button
               variant="ghost"
               size="sm"
@@ -468,6 +459,18 @@ export function QuestionList() {
             </Button>
           </div>
 
+          <button
+            type="button"
+            aria-expanded={filtersOpen}
+            onClick={() => setFiltersOpen((open) => !open)}
+            className="mt-4 flex min-h-[44px] w-full items-center justify-between rounded-card border border-rule bg-paper-raised px-3 text-control font-medium text-ink md:hidden"
+          >
+            <span>
+              Filters{hasColumnFilters ? ` (${chips.length})` : ""}
+            </span>
+            <ChevronDown aria-hidden="true" className={`h-4 w-4 transition-transform ${filtersOpen ? "rotate-180" : ""}`} strokeWidth={1.75} />
+          </button>
+          <div className={filtersOpen ? "" : "hidden md:block"}>
           <FilterBar>
             <FilterInput
               label="Id contains"
@@ -542,6 +545,7 @@ export function QuestionList() {
               ]}
             />
           </FilterBar>
+          </div>
 
           {(hasColumnFilters || list !== null) && (
             <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
@@ -594,50 +598,35 @@ export function QuestionList() {
                   <li key={row.id} data-testid={"admin-question-card-" + row.id}>
                     <Link
                       href={`/admin/questions/${encodeURIComponent(row.id)}?from=${encodeURIComponent(fromPath)}`}
-                      className="card lift block p-3 shadow-plate hover:bg-paper"
+                      className="card lift flex min-h-[44px] items-start justify-between gap-3 p-3 shadow-plate hover:bg-paper"
                     >
-                      <span className="flex items-start justify-between gap-3">
-                        <span className="min-w-0 text-control font-medium text-ink">
-                          <span className="break-words">{row.full_text}</span>
+                      <span className="min-w-0 flex-1">
+                        <span className="block text-control font-medium leading-snug text-ink">
+                          <span className="line-clamp-2 break-words">{row.full_text}</span>
                         </span>
-                        <span className="num shrink-0 text-meta text-ink-muted">{row.id}</span>
+                        <span className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-meta text-ink-muted">
+                          <span className="num">{row.id}</span>
+                          <span aria-hidden="true">·</span>
+                          <span>{row.category_code}</span>
+                        </span>
                       </span>
-                      <dl className="mt-2 grid grid-cols-2 gap-x-3 gap-y-1.5">
-                        <div>
-                          <dt className="meta">Category</dt>
-                          <dd className="text-control text-ink-soft">{row.category_code}</dd>
-                        </div>
-                        <div>
-                          <dt className="meta">Priority</dt>
-                          <dd className="num text-control text-ink-soft">{row.priority_score ?? "\u2014"}</dd>
-                        </div>
-                        <div>
-                          <dt className="meta">Modes</dt>
-                          <dd className="text-control">{modeCell(row)}</dd>
-                        </div>
-                        <div>
-                          <dt className="meta">Options</dt>
-                          <dd className="num text-control text-ink-soft">{row.option_count}</dd>
-                        </div>
-                        <div>
-                          <dt className="meta">Scoring</dt>
-                          <dd className="num text-control text-ink-soft">
-                            {row.scored_count} of {row.option_count}
-                          </dd>
-                        </div>
-                        <div>
-                          <dt className="meta">Validation</dt>
-                          <dd className="text-control">{validationCell(row)}</dd>
-                        </div>
-                      </dl>
+                      {!row.validation.ok ? (
+                        <span className="meta shrink-0 rounded-full border border-punch-ink/30 bg-punch-soft px-2 py-0.5 text-punch-ink">
+                          {row.validation.error_count} {row.validation.error_count === 1 ? "error" : "errors"}
+                        </span>
+                      ) : row.validation.warning_count > 0 ? (
+                        <span className="meta shrink-0 rounded-full border border-rule px-2 py-0.5 text-ink-muted">
+                          {row.validation.warning_count} {row.validation.warning_count === 1 ? "warning" : "warnings"}
+                        </span>
+                      ) : null}
                     </Link>
                   </li>
                 ))}
               </ul>
 
-              <div className="card mt-4 hidden max-h-[70vh] overflow-auto shadow-plate md:block">
+              <div className="card mt-4 hidden overflow-x-auto shadow-plate md:block">
                 <table className="w-full min-w-[60rem] border-collapse text-left">
-                  <thead className="sticky top-0 z-20 bg-paper-raised">
+                  <thead className="bg-paper-raised">
                     <tr>
                       <SortHeader label="Id" column="qid" sort={sort} dir={dir} onSort={changeSort} />
                       <SortHeader label="Category" column="category" sort={sort} dir={dir} onSort={changeSort} />

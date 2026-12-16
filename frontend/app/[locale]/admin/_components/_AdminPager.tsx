@@ -36,7 +36,7 @@ export function AdminPager({
           onClick={() => onPage(page - 1)}
           disabled={page <= 1}
           aria-label="Previous page"
-          className="px-2"
+          className="min-w-[44px] px-2"
         >
           <ChevronLeft aria-hidden className="h-4 w-4" strokeWidth={1.75} />
         </Button>
@@ -49,7 +49,7 @@ export function AdminPager({
           onClick={() => onPage(page + 1)}
           disabled={page >= pages}
           aria-label="Next page"
-          className="px-2"
+          className="min-w-[44px] px-2"
         >
           <ChevronRight aria-hidden className="h-4 w-4" strokeWidth={1.75} />
         </Button>

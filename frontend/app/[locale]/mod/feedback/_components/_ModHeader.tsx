@@ -1,11 +1,11 @@
 "use client";
 
-import Image from "next/image";
-import { Link } from "../../../../../i18n/navigation";
-import { useRouter } from "../../../../../i18n/navigation";
+import { useEffect, useRef } from "react";
+import { Link, usePathname, useRouter } from "../../../../../i18n/navigation";
 import { ArrowLeft, House, Lock, Map } from "lucide-react";
 import { Container } from "../../../_components/_Container";
 import { AdminNav } from "../../../admin/_components/_AdminNav";
+import { BrandMark } from "../../../_components/_BrandMark";
 import {
   allowConfirmedLeave,
   UNSAVED_CHANGES_MESSAGE,
@@ -21,13 +21,13 @@ import {
  *
  * The wordmark is `SiteHeader`'s recipe, not a copy of it: this band is the same
  * shape at a narrower width, so a reader who arrives from the site header sees
- * the same lockup. The controls keep their own compact height — 40px
- * `Button`s would make this band taller than the one it echoes — but they take
- * the system's `control` step, which is the step for every button in the app.
+ * the same lockup. The controls use the 44px minimum hit area the rest of the app uses, so the
+ * controls share the band at 390px: 36px squares, with their labels hidden
+ * below `sm`.
  */
 
 const MOD_BUTTON =
-  "flex items-center gap-1.5 rounded-card border border-rule-strong px-2.5 py-1.5 text-control font-medium text-ink-soft transition-colors hover:bg-muted-soft hover:text-ink";
+  "inline-flex min-h-9 min-w-9 items-center justify-center gap-1.5 rounded-card border border-rule-strong px-2 py-1 text-control font-medium text-ink-soft transition-colors hover:bg-muted-soft hover:text-ink";
 
 export function ModHeader({
   unlocked,
@@ -46,39 +46,83 @@ export function ModHeader({
   dirty?: boolean;
 }) {
   const router = useRouter();
+  const pathname = usePathname();
+  const headerRef = useRef<HTMLElement>(null);
+  /* Back goes to the logical parent, not to whatever the browser history
+     happens to hold; a shared link should not leave the desk. Unknown routes
+     fall back to a same-origin referrer or the main page. */
+  const parent = (() => {
+    if (pathname === "/admin") return { href: "/", label: "the main page" };
+    if (pathname === "/admin/questions" || pathname === "/admin/denominations") {
+      return { href: "/admin", label: "the moderator overview" };
+    }
+    if (pathname.startsWith("/admin/questions/")) {
+      return { href: "/admin/questions", label: "the question list" };
+    }
+    if (pathname === "/admin/denominations/matrix" || pathname.startsWith("/admin/denominations/")) {
+      return { href: "/admin/denominations", label: "the record index" };
+    }
+    if (pathname === "/mod/feedback") return { href: "/admin", label: "the moderator overview" };
+    return null;
+  })();
+  const goBack = () => {
+    if (!confirmLeave()) return;
+    if (dirty) allowConfirmedLeave();
+    if (parent) {
+      router.push(parent.href);
+      return;
+    }
+    let sameOrigin = false;
+    try {
+      sameOrigin = document.referrer !== "" && new URL(document.referrer).origin === window.location.origin;
+    } catch {
+      sameOrigin = false;
+    }
+    if (sameOrigin && window.history.length > 1) router.back();
+    else router.push("/");
+  };
   const confirmLeave = () => !dirty || window.confirm(UNSAVED_CHANGES_MESSAGE);
+  /* Sticky bars below this header (editor save bar) need its real height: the
+     section rail wraps to more rows on narrow screens. Publish it as a custom
+     property instead of guessing an offset. */
+  useEffect(() => {
+    const header = headerRef.current;
+    if (!header) return;
+    const publish = () => {
+      document.documentElement.style.setProperty(
+        "--mod-header-height",
+        `${header.getBoundingClientRect().height}px`,
+      );
+    };
+    publish();
+    const observer = new ResizeObserver(publish);
+    observer.observe(header);
+    return () => {
+      observer.disconnect();
+      document.documentElement.style.removeProperty("--mod-header-height");
+    };
+  }, [unlocked]);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-rule bg-paper">
-      <Container width={width} className="flex items-center gap-3 py-2.5 md:py-3">
-        <Link href="/" className="flex min-w-0 items-center gap-2.5">
-          <Image
-            src="/logo.png"
-            alt=""
-            width={32}
-            height={32}
-            className="h-7 w-7 shrink-0 object-contain"
-            priority
-          />
-          <span className="font-display text-body leading-tight font-semibold tracking-tight text-ink sm:text-heading">
-            TheoCompass
-          </span>
-          <span className="meta hidden whitespace-nowrap xl:inline">
-            Moderator{section ? ` / ${section}` : ""}
-          </span>
-        </Link>
+    <header ref={headerRef} className="chrome-band sticky top-0 z-40">
+      <Container width={width} className="flex h-14 items-center gap-3">
+        <BrandMark
+          href="/"
+          ariaLabel="TheoCompass home"
+          hideWordmarkAtTiny
+          suffix={
+            <span className="meta hidden whitespace-nowrap xl:inline">
+              Moderator{section ? ` / ${section}` : ""}
+            </span>
+          }
+        />
 
         <div className="ml-auto flex shrink-0 items-center gap-2">
           <button
             type="button"
-            onClick={() => {
-              if (!confirmLeave()) return;
-              if (dirty) allowConfirmedLeave();
-              if (window.history.length > 1) router.back();
-              else router.push("/");
-            }}
+            onClick={goBack}
             className={MOD_BUTTON}
-            aria-label="Back to the previous page"
+            aria-label={`Back to ${parent?.label ?? "the previous page"}`}
           >
             <ArrowLeft aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={1.75} />
             <span className="hidden sm:inline">Back</span>
