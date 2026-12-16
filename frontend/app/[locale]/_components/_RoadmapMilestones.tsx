@@ -35,19 +35,19 @@ import { AsyncError, AsyncLoading, SkeletonBlock, useAsyncResource } from "./_As
  */
 
 const MARKER: Record<MilestoneState, string> = {
-  live: "border-punch-ink bg-paper text-punch-ink ring-2 ring-punch-500/25",
+  live: "border-sage bg-paper text-sage ring-2 ring-sage/25",
   next: "border-cerulean-600 bg-paper text-cerulean-800",
   later: "border-rule-strong bg-paper text-ink-muted",
 };
 
 const PILL: Record<MilestoneState, string> = {
-  live: "bg-punch-ink text-paper",
+  live: "bg-sage text-paper",
   next: "bg-cerulean-50 text-cerulean-800",
   later: "bg-muted-soft text-ink-muted",
 };
 
 const BULLET: Record<MilestoneState, string> = {
-  live: "bg-punch-ink/60",
+  live: "bg-sage/60",
   next: "bg-cerulean-600/60",
   later: "bg-rule-strong",
 };
@@ -106,7 +106,11 @@ export function RoadmapMilestones() {
         )}
 
         {status === "ready" && (
-          <ol className="-mx-4 mt-6 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-3 md:mx-0 md:mt-8 md:block md:overflow-visible md:px-0 md:pb-0">
+          <ol
+            tabIndex={0}
+            aria-label="Roadmap milestones — scroll horizontally to see all three"
+            className="-mx-4 mt-6 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-3 focus-visible:rounded-card md:mx-0 md:mt-8 md:block md:overflow-visible md:px-0 md:pb-0"
+          >
             {ROADMAP_MILESTONES.map((milestone, index) => (
               <MilestoneItem
                 key={milestone.key}
@@ -162,7 +166,7 @@ function MilestoneItem({
         >
           {index + 1}
         </span>
-        <span className={`mt-1 w-0.5 flex-1 ${state === "live" ? "bg-punch-ink/30" : "bg-rule"}`} />
+        <span className={`mt-1 w-0.5 flex-1 ${state === "live" ? "bg-sage/30" : "bg-rule"}`} />
       </div>
 
       <div className="md:pt-0.5">
@@ -204,7 +208,7 @@ function MilestoneItem({
               <>
                 <span className="num font-semibold text-ink-soft">{counts.started}</span>{" "}
                 of <span className="num font-semibold text-ink-soft">{counts.tasks}</span>{" "}
-                tasks started
+                tasks in progress or built
                 {counts.live > 0 && (
                   <>
                     {" · "}

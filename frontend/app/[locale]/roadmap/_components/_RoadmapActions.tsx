@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { ArrowLeft, Lock, MessageSquare, Terminal } from "lucide-react";
+import { House, Lock, MessageSquare, Terminal } from "lucide-react";
 import { Button, ButtonLink } from "../../_components/_Button";
 
 /**
@@ -49,7 +49,7 @@ export function RoadmapActions({
         </Button>
       )}
 
-      <ButtonLink variant="secondary" size="sm" icon={ArrowLeft} href="/">
+      <ButtonLink variant="secondary" size="sm" icon={House} href="/">
         <span className="hidden sm:inline">{common("main_page")}</span>
         <span className="sr-only sm:hidden">{common("back_to_main_page")}</span>
       </ButtonLink>

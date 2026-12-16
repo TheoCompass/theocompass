@@ -1,11 +1,12 @@
 "use client";
 
+import { useState } from "react";
 import { useTranslations } from "next-intl";
+import { ChevronDown } from "lucide-react";
 import {
   ROADMAP_STATUS_META,
   ROADMAP_STATUS_ORDER,
   percentOf,
-  startedOf,
   type RoadmapPhase,
   type RoadmapStatus,
 } from "../../../../lib/roadmap";
@@ -69,17 +70,23 @@ export function PhaseCard({
   const t = useTranslations("roadmap");
   const total = phase.tasks.length;
   const tasks = filter === "all" ? phase.tasks : phase.tasks.filter((task) => task.status === filter);
+  // A phone should be able to scan the whole plan by phase. Start with the
+  // open Beta phase and let the others be expanded on demand; a status filter
+  // or an editor session always shows its rows so nothing is hidden silently.
+  const [expanded, setExpanded] = useState(phase.index === 0);
+  const forceOpen = editable || filter !== "all";
+  const showTasks = forceOpen || expanded;
   if (tasks.length === 0) return null;
 
   const live = phase.counts.implemented_live;
-  const started = startedOf(phase.counts);
+  const pending = phase.counts.implemented_local + phase.counts.in_progress;
   const done = percentOf(live, total);
 
   return (
     <section
       id={`phase-${phase.index}`}
       aria-labelledby={`phase-${phase.index}-heading`}
-      className="card shadow-plate"
+      className="card scroll-mt-20 shadow-plate"
     >
       <header className="flex flex-wrap items-start gap-x-4 gap-y-3 border-b border-rule px-4 py-4 md:px-5">
         <span
@@ -106,7 +113,14 @@ export function PhaseCard({
             >
               {phase.label}
             </Heading>
-            <span className="meta">{t("phase_started_count", { started, total })}</span>
+            <span className="meta">
+              {t.rich("phase_started_count", {
+                live,
+                pending,
+                total,
+                num: (chunks) => <span className="num">{chunks}</span>,
+              })}
+            </span>
           </div>
           {phase.goal && (
             <p className="mt-1 max-w-[62ch] text-body leading-relaxed text-ink-soft">{phase.goal}</p>
@@ -125,17 +139,35 @@ export function PhaseCard({
       <div className="px-4 py-4 md:px-5">
         <StatusBar counts={phase.counts} total={total} />
 
-        <ul className="mt-3 divide-y divide-rule border-t border-rule">
-          {tasks.map((task) => (
-            <TaskRow
-              key={task.id}
-              task={task}
-              editable={editable}
-              saving={savingId === task.id}
-              onChange={(status) => onChange(task.id, status)}
+        {!forceOpen && (
+          <button
+            type="button"
+            onClick={() => setExpanded((value) => !value)}
+            aria-expanded={showTasks}
+            aria-controls={showTasks ? `phase-${phase.index}-tasks` : undefined}
+            className="mt-3 inline-flex min-h-[44px] items-center gap-1.5 text-control font-medium text-accent-deep underline decoration-accent underline-offset-2 hover:text-ink"
+          >
+            {showTasks ? t("phase_hide_tasks", { count: total }) : t("phase_show_tasks", { count: total })}
+            <ChevronDown
+              aria-hidden="true"
+              className={`h-4 w-4 transition-transform ${showTasks ? "rotate-180" : ""}`}
             />
-          ))}
-        </ul>
+          </button>
+        )}
+
+        {showTasks && (
+          <ul id={`phase-${phase.index}-tasks`} className="mt-3 divide-y divide-rule border-t border-rule">
+            {tasks.map((task) => (
+              <TaskRow
+                key={task.id}
+                task={task}
+                editable={editable}
+                saving={savingId === task.id}
+                onChange={(status) => onChange(task.id, status)}
+              />
+            ))}
+          </ul>
+        )}
 
         {filter !== "all" && tasks.length < total && (
           <p className="mt-3 text-meta text-ink-muted">

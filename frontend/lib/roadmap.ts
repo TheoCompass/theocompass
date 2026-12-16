@@ -119,7 +119,7 @@ export interface RoadmapMilestone {
 }
 
 export const MILESTONE_STATE_LABEL: Record<MilestoneState, string> = {
-  live: "Live now",
+  live: "Open beta",
   next: "Next",
   later: "Planned",
 };

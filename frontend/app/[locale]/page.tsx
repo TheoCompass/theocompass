@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { ArrowDown } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { Link } from "../../i18n/navigation";
 import {
@@ -77,7 +78,7 @@ export default async function Home({
   return (
     <div className="flex min-h-screen flex-col bg-paper font-sans text-ink">
       {/* 1. Header - one chrome band, the same one every page wears */}
-      <SiteHeader width="article" current="/" />
+      <SiteHeader current="/" />
 
       <main id="main-content">
         {/* 2a. Hero - the banner, compressed. One artwork layer at every width,
@@ -157,7 +158,14 @@ export default async function Home({
             <QuizEntryButton tone="inverse" className="w-full px-6 sm:w-auto">
               {t("take_the_quiz")}
             </QuizEntryButton>
-            <ButtonLink href="#roadmap" variant="ghost" tone="inverse" className="w-full px-4 sm:w-auto">
+            <ButtonLink
+              href="#roadmap"
+              variant="ghost"
+              tone="inverse"
+              icon={ArrowDown}
+              iconPosition="end"
+              className="w-full px-4 sm:w-auto"
+            >
               {t("what_comes_next")}
             </ButtonLink>
           </div>

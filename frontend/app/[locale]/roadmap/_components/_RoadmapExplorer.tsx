@@ -1,31 +1,28 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
 import { useTranslations } from "next-intl";
-import { AlertTriangle, RotateCcw } from "lucide-react";
+import { AlertTriangle, Lock, MessageSquare, RotateCcw } from "lucide-react";
 import { Link } from "../../../../i18n/navigation";
 import { fetchRoadmap, updateRoadmapTask } from "../../../../lib/api";
 import { isCodeRefused } from "../../../../lib/http";
 import { D1_LIMIT_HEADING, d1LimitMessage, isD1LimitError } from "../../../../lib/d1-limit";
-import { forgetModCode, readModCode, rememberModCode } from "../../../../lib/mod-code";
+import { forgetModCode, readModCode } from "../../../../lib/mod-code";
 import {
   ROADMAP_MILESTONES,
   ROADMAP_STATUS_META,
   ROADMAP_STATUS_ORDER,
   percentOf,
-  startedOf,
   withTaskStatus,
   type RoadmapData,
   type RoadmapStatus,
 } from "../../../../lib/roadmap";
-import { ModUnlockDialog } from "./_ModUnlockDialog";
 import { PhaseCard, StatusBar } from "./_PhaseCard";
-import { RoadmapActions } from "./_RoadmapActions";
 import { SectionIntro } from "../../_components/_Heading";
 import { Container } from "../../_components/_Container";
 import { SiteHeader } from "../../_components/_SiteHeader";
 import { SiteFooter } from "../../_components/_SiteFooter";
-import { Button } from "../../_components/_Button";
+import { Button, ButtonLink } from "../../_components/_Button";
 import { FilterPills } from "../../_components/_FilterPills";
 
 /**
@@ -54,7 +51,6 @@ function Summary({
   const { totals } = data;
   const byStatus = totals.byStatus;
   const live = byStatus.implemented_live;
-  const started = startedOf(byStatus);
 
   const options: Array<{ value: Filter; label: string; count: number }> = [
     { value: "all", label: t("status_all"), count: totals.tasks },
@@ -69,7 +65,7 @@ function Summary({
     <section aria-label={a11y("roadmap_summary")} className="card mt-6 p-4 md:p-5">
       <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
         <div>
-          <p className="meta">{t("status_implemented_live")}</p>
+          <p className="meta">{t("summary_live_now")}</p>
           <p className="num mt-1 text-heading font-semibold leading-none text-ink">
             {live}
             <span className="text-body text-ink-muted">/{totals.tasks}</span>
@@ -78,11 +74,13 @@ function Summary({
         <p className="text-meta text-ink-muted">
           {t.rich("summary_of_plan", {
             percent: percentOf(live, totals.tasks),
-            started,
+            pending: byStatus.implemented_local + byStatus.in_progress,
             num: (chunks) => <span className="num font-semibold text-ink">{chunks}</span>,
           })}
         </p>
       </div>
+
+      <p className="mt-2 text-meta leading-relaxed text-ink-muted">{t("summary_note")}</p>
 
       <StatusBar counts={byStatus} total={totals.tasks} className="mt-4" />
 
@@ -124,9 +122,30 @@ export function RoadmapExplorer() {
    * a whole-site pause, not a broken roadmap, and it deserves to say so.
    */
   const [error, setError] = useState<{ heading: string; message: string } | null>(null);
-  const [filter, setFilter] = useState<Filter>("all");
+  // Filters are links to a view of the roadmap, so they live in the URL. The
+  // server snapshot is "all"; the client snapshot is the status query.
+  const statusParam = useSyncExternalStore(
+    (onChange) => {
+      window.addEventListener("popstate", onChange);
+      return () => window.removeEventListener("popstate", onChange);
+    },
+    () => new URLSearchParams(window.location.search).get("status") ?? "",
+    () => "",
+  );
+  const filter: Filter =
+    statusParam === "all" ||
+    ROADMAP_STATUS_ORDER.includes(statusParam as RoadmapStatus)
+      ? (statusParam as Filter)
+      : "all";
+
+  const changeFilter = (next: Filter) => {
+    const url = new URL(window.location.href);
+    if (next === "all") url.searchParams.delete("status");
+    else url.searchParams.set("status", next);
+    window.history.replaceState(window.history.state, "", url.toString());
+    window.dispatchEvent(new Event("popstate"));
+  };
   const [modCode, setModCode] = useState<string | null>(null);
-  const [unlockOpen, setUnlockOpen] = useState(false);
   const [savingId, setSavingId] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
 
@@ -170,12 +189,6 @@ export function RoadmapExplorer() {
     forgetModCode();
   }, []);
 
-  const applyCode = useCallback((code: string) => {
-    setModCode(code);
-    setNotice(null);
-    rememberModCode(code);
-  }, []);
-
   const changeStatus = async (taskId: string, status: RoadmapStatus) => {
     if (!data || !modCode) return;
 
@@ -206,19 +219,7 @@ export function RoadmapExplorer() {
 
   return (
     <div className="flex min-h-screen flex-col bg-paper font-sans text-ink">
-      <SiteHeader
-        width="reading"
-        section={chrome("nav_roadmap")}
-        current="/roadmap"
-        nav={false}
-        actions={
-          <RoadmapActions
-            unlocked={Boolean(modCode)}
-            onLock={lock}
-            onUnlock={() => setUnlockOpen(true)}
-          />
-        }
-      />
+      <SiteHeader section={chrome("nav_roadmap")} current="/roadmap" />
 
       <Container as="main" id="main-content" width="reading" className="flex-1 pb-16 pt-8 md:pt-10">
         <SectionIntro
@@ -244,6 +245,21 @@ export function RoadmapExplorer() {
               : undefined
           }
         />
+
+        {modCode && (
+          <div className="mt-5 flex flex-wrap items-center gap-2 rounded-card border border-rule bg-paper-raised px-3 py-2">
+            <span className="meta inline-flex items-center gap-1.5 font-semibold text-ink-soft">
+              <Lock aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={1.75} />
+              {t("actions_editing")}
+            </span>
+            <Button variant="secondary" size="sm" icon={Lock} onClick={lock}>
+              {t("actions_lock")}
+            </Button>
+            <ButtonLink variant="secondary" size="sm" icon={MessageSquare} href="/mod/feedback">
+              {t("actions_feedback")}
+            </ButtonLink>
+          </div>
+        )}
 
         {loading && (
           <p className="mt-8 text-body text-ink-muted" role="status">
@@ -271,7 +287,22 @@ export function RoadmapExplorer() {
         )}
         {data && (
           <>
-            <Summary data={data} filter={filter} onFilterChange={setFilter} />
+            <Summary data={data} filter={filter} onFilterChange={changeFilter} />
+
+            <nav aria-label="Jump to a phase" className="-mx-5 mt-3 flex gap-2 overflow-x-auto px-5 pb-1 md:mx-0 md:flex-wrap md:overflow-visible md:px-0">
+              {data.phases
+                .filter((phase) => phase.tasks.length > 0)
+                .map((phase) => (
+                  <a
+                    key={phase.index}
+                    href={`#phase-${phase.index}`}
+                    className="inline-flex min-h-[44px] shrink-0 items-center whitespace-nowrap rounded-card border border-rule bg-paper-raised px-3 text-control text-ink-soft transition-colors hover:border-rule-strong hover:text-ink"
+                  >
+                    <span className="num mr-1.5 font-semibold text-ink-muted">{phase.index}</span>
+                    {phase.label}
+                  </a>
+                ))}
+            </nav>
 
             {notice && (
               <p
@@ -331,7 +362,7 @@ export function RoadmapExplorer() {
                 <p className="text-body text-ink-soft">{t("empty_filter")}</p>
                 <button
                   type="button"
-                  onClick={() => setFilter("all")}
+                  onClick={() => changeFilter("all")}
                   className="mt-2 text-meta font-semibold text-cerulean-900 underline decoration-cerulean-300 underline-offset-2 hover:decoration-cerulean-900"
                 >
                   {t("show_every_task")}
@@ -366,11 +397,6 @@ export function RoadmapExplorer() {
 
       <SiteFooter />
 
-      <ModUnlockDialog
-        open={unlockOpen}
-        onClose={() => setUnlockOpen(false)}
-        onUnlocked={applyCode}
-      />
     </div>
   );
 }

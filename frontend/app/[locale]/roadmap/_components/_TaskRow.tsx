@@ -107,7 +107,7 @@ export function TaskRow({
               value={task.status}
               disabled={saving}
               onChange={(event) => onChange(event.target.value as RoadmapStatus)}
-              className="num rounded-card border border-rule-strong bg-paper-raised px-1.5 py-1 meta text-ink transition-colors hover:bg-muted-soft disabled:cursor-wait"
+              className="field num rounded-card border border-rule-strong bg-paper-raised px-1.5 py-1 meta text-ink transition-colors hover:bg-muted-soft disabled:cursor-wait"
             >
               {ROADMAP_STATUS_ORDER.map((status) => (
                 <option key={status} value={status}>
