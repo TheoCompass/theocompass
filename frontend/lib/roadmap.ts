@@ -89,12 +89,13 @@ export const ROADMAP_STATUS_META: Record<RoadmapStatus, RoadmapStatusMeta> = {
 /**
  * The plan's three headline milestones.
  *
- * The workbook has eight phases, and eight phases is the right unit for the
+ * The workbook has nine phases, and nine phases is the right unit for the
  * people building them and the wrong unit for anyone reading a landing page.
  * These three are how the project actually talks about itself — Beta (phase 0),
- * the main launch (phases 1-5) and the extensions (phases 6-7) — and both the
- * landing page and /roadmap group by them, so the two pages cannot drift apart
- * the way the landing page's old hand-written "Phase 3" did.
+ * the main launch (phases 1-6, the mobile app included) and the extensions
+ * (phases 7-8) — and both the landing page and /roadmap group by them, so the
+ * two pages cannot drift apart the way the landing page's old hand-written
+ * "Phase 3" did.
  *
  * `phases` holds indexes from `data/roadmap.csv`, not titles: renumbering or
  * inserting a phase there means updating this list, which is the point — one
@@ -147,8 +148,8 @@ export const ROADMAP_MILESTONES: RoadmapMilestone[] = [
     key: "launch",
     label: "Official launch",
     blurb:
-      "The standard experience finished: a longer quiz, and a results layer that measures doctrine rather than resemblance.",
-    phases: [1, 2, 3, 4, 5],
+      "The standard experience finished and wrapped for Android: a longer quiz, a results layer that measures doctrine rather than resemblance, and the app on Google Play.",
+    phases: [1, 2, 3, 4, 5, 6],
     state: "next",
     highlights: [
       "Standard Mode: 60 questions",
@@ -156,6 +157,7 @@ export const ROADMAP_MILESTONES: RoadmapMilestone[] = [
       "The Museum, label glossary and methodology",
       "Accounts, saved results and progress over time",
       "Premium analytics: heatmaps, Venn, dendrogram",
+      "Android app on Google Play",
     ],
   },
   {
@@ -163,7 +165,7 @@ export const ROADMAP_MILESTONES: RoadmapMilestone[] = [
     label: "Extensions",
     blurb:
       "For students and the theologically obsessed: more depth, more confessions, more tools.",
-    phases: [6, 7],
+    phases: [7, 8],
     state: "later",
     highlights: [
       "Deep Dive Mode: 125 questions",

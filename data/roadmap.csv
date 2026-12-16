@@ -71,17 +71,27 @@ ID,Task Name,Description,Type,My Role,Progress
 5.7,Similarity Dendrogram (Theological Tree),"A phylogenetic tree showing the ""living tree"" of denominations, with your node included.",Code/UI,Debugging and polish,Not started
 5.8,Bullseye Charts,"A new visualization showing you as the center, with denominations radiating outward.",Code/UI,Debugging and polish,Not started
 
-Phase 6 — Deep Dive Mode (125 Questions),,,,,
+Phase 6 — The Mobile App (Google Play),,,,,
+Goal: Wrap the stable web app into a native Android application for distribution on Google Play.,,,,,
+ID,Task Name,Description,Type,My Role,Progress
+6.1,PWA Setup,"Add manifest.json, app icons, and service worker to Next.js.",Code,"Test ""Add to Home Screen"" on mobile.",Not started
+6.2,Static Export,"Configure Next.js to output a static export (output: 'export') so it can run locally in the app shell.",Code,Ensure API routes point to Cloudflare.,Not started
+6.3,Capacitor Setup,"Install Capacitor, add the Android platform, and sync the web build.",Code,Install Android Studio and debug emulator.,Not started
+6.4,Native Polish,"Add a splash screen, app icon, and handle the Android hardware ""Back"" button behavior.",Code,Test on a real Android device.,Not started
+6.5,Play Store Setup,"Create Google Play Developer account ($25 fee), write store listing, upload AAB.",Comm,Draft screenshots & privacy policy.,Not started
+6.6,Reddit Post,"""TheoCompass is now on Android"" announcement.",Comm,Post & engage.,Not started
+
+Phase 7 — Deep Dive Mode (125 Questions),,,,,
 "Goal: The maximum-depth quiz, with the full creedal and confessional depth.",,,,,
 ID,Task Name,Description,Type,My Role,Progress
-6.1,65 New Qs,Draft 65 new questions + dimensions + labels.,Data,Heavy theological review.,Not started
-6.2,Denom Data,"Generate answers, C, & T for 230 denominations for 65 Qs.",Data,Massive manual review.,Not started
-6.3,Upgrade Path 2,"""Answer 65 more Qs"" state transfer logic from Standard to Deep dive.",Code,Debug state persistence.,Not started
-6.4,Historical Roots,Add historical timelines for ALL 125 questions.,Data,Fact-checking.,Not started
-6.5,More Creeds & Confessions,"Extend the creed engine past Nicene/Apostles to the major confessions (Westminster, Augsburg, Heidelberg, 39 Articles, Trent) and score Deep Dive against them.",Data,Verify historical accuracy.,Not started
-6.6,Reddit Post,"""Deep Dive Mode is Live"".",Comm,Post & engage.,Not started
+7.1,65 New Qs,Draft 65 new questions + dimensions + labels.,Data,Heavy theological review.,Not started
+7.2,Denom Data,"Generate answers, C, & T for 230 denominations for 65 Qs.",Data,Massive manual review.,Not started
+7.3,Upgrade Path 2,"""Answer 65 more Qs"" state transfer logic from Standard to Deep dive.",Code,Debug state persistence.,Not started
+7.4,Historical Roots,Add historical timelines for ALL 125 questions.,Data,Fact-checking.,Not started
+7.5,More Creeds & Confessions,"Extend the creed engine past Nicene/Apostles to the major confessions (Westminster, Augsburg, Heidelberg, 39 Articles, Trent) and score Deep Dive against them.",Data,Verify historical accuracy.,Not started
+7.6,Reddit Post,"""Deep Dive Mode is Live"".",Comm,Post & engage.,Not started
 
-"Phase 7 — Community, Advanced Tools & Argument Ranking",,,,,
+"Phase 8 — Community, Advanced Tools & Argument Ranking",,,,,
 Goal: Standalone argument tools and 3D visuals.,,,,,
 ID,Task Name,Description,Type,My Role,Progress
 8.1,Tier List Maker,Drag-and-drop UI for ranking views.,UI,Build React DnD.,Not started
