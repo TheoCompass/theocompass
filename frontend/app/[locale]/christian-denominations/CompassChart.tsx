@@ -120,6 +120,74 @@ const getFamilyColor = (family: string, viewMode?: 'families' | 'denominations')
     return FAMILY_COLORS[key] || '#556a7e';
 };
 
+/**
+ * Shape is the second channel next to hue, so the seven family groups remain
+ * distinguishable when colour alone is hard to tell apart: circle, square,
+ * triangle, diamond, pentagon, hexagon, cross.
+ */
+const familyShapeIndex = (family: string, viewMode?: 'families' | 'denominations'): number => {
+    const key = getFamilyKey(family);
+    const group =
+        viewMode === 'families' && key
+            ? FAMILY_TO_GROUP[key]
+            : key && FAMILY_TO_GROUP[key]
+              ? FAMILY_TO_GROUP[key]
+              : GROUP_COLORS[family] !== undefined
+                ? family
+                : undefined;
+    const index = group ? FAMILY_GROUPS.findIndex((entry) => entry.category === group) : -1;
+    return index >= 0 ? index : 0;
+};
+
+const polygonPoints = (count: number, cx: number, cy: number, r: number, start = -90) =>
+    Array.from({ length: count }, (_, i) => {
+        const angle = ((start + (360 / count) * i) * Math.PI) / 180;
+        return `${cx + r * Math.cos(angle)},${cy + r * Math.sin(angle)}`;
+    }).join(' ');
+
+function CompassMark({
+    shape, cx, cy, r, fill, stroke, strokeWidth, opacity,
+}: {
+    shape: number; cx: number; cy: number; r: number; fill: string;
+    stroke: string; strokeWidth: number; opacity: number;
+}) {
+    const common = {
+        fill, stroke, strokeWidth, fillOpacity: opacity,
+        style: { transition: 'fill-opacity 0.2s ease' },
+    };
+    switch (shape) {
+        case 1:
+            return <rect x={cx - r * 0.92} y={cy - r * 0.92} width={r * 1.84} height={r * 1.84} rx={0.8} {...common} />;
+        case 2:
+            return <polygon points={polygonPoints(3, cx, cy, r)} {...common} />;
+        case 3:
+            return <polygon points={polygonPoints(4, cx, cy, r * 1.15)} {...common} />;
+        case 4:
+            return <polygon points={polygonPoints(5, cx, cy, r * 1.05)} {...common} />;
+        case 5:
+            return <polygon points={polygonPoints(6, cx, cy, r * 1.05, -60)} {...common} />;
+        case 6: {
+            const arm = r * 0.36;
+            return (
+                <polygon
+                    points={`${cx - arm},${cy - r} ${cx + arm},${cy - r} ${cx + arm},${cy - arm} ${cx + r},${cy - arm} ${cx + r},${cy + arm} ${cx + arm},${cy + arm} ${cx + arm},${cy + r} ${cx - arm},${cy + r} ${cx - arm},${cy + arm} ${cx - r},${cy + arm} ${cx - r},${cy - arm} ${cx - arm},${cy - arm}`}
+                    {...common}
+                />
+            );
+        }
+        default:
+            return <circle cx={cx} cy={cy} r={r} {...common} />;
+    }
+}
+
+function FamilyShapeGlyph({ shape, color, size = 12 }: { shape: number; color: string; size?: number }) {
+    return (
+        <svg width={size} height={size} viewBox="0 0 12 12" aria-hidden="true" className="shrink-0">
+            <CompassMark shape={shape} cx={6} cy={6} r={4.6} fill={color} stroke="none" strokeWidth={0} opacity={1} />
+        </svg>
+    );
+}
+
 const CustomDot = (props: CustomDotProps) => {
     const { cx, cy, payload, activeNodeName, isMobile, viewMode } = props;
     if (!cx || !cy) return null;
@@ -145,6 +213,7 @@ const CustomDot = (props: CustomDotProps) => {
     // family dot does — so the whole chart takes the hand.
     return (
         <g style={{ cursor: 'pointer' }}>
+            <title>{isUser ? "You" : payload.isFamily ? `${payload.name} family` : payload.name}</title>
             {isUser && (
                 <circle
                     cx={cx} cy={cy} r={r + 4}
@@ -152,11 +221,18 @@ const CustomDot = (props: CustomDotProps) => {
                     fill="none" stroke={USER_MARKER_COLOR} strokeWidth={1.5} opacity={0.35}
                 />
             )}
-            <circle
-                cx={cx} cy={cy} r={r}
-                fill={fill} stroke={stroke} strokeWidth={strokeWidth} fillOpacity={opacity}
-                style={{ transition: 'fill-opacity 0.2s ease' }}
-            />
+            {isUser ? (
+                <circle
+                    cx={cx} cy={cy} r={r}
+                    fill={fill} stroke={stroke} strokeWidth={strokeWidth} fillOpacity={opacity}
+                    style={{ transition: 'fill-opacity 0.2s ease' }}
+                />
+            ) : (
+                <CompassMark
+                    shape={familyShapeIndex(payload.family, viewMode)}
+                    cx={cx} cy={cy} r={r} fill={fill} stroke={stroke} strokeWidth={strokeWidth} opacity={opacity}
+                />
+            )}
         </g>
     );
 };
@@ -234,6 +310,7 @@ export default function CompassChart({ userCoords, userTolerance, userCertainty 
     const [selectedFamilies, setSelectedFamilies] = useState<string[]>([]);
     const [expandedGroups, setExpandedGroups] = useState<string[]>([]);
     const [isMobile, setIsMobile] = useState(false);
+    const [showList, setShowList] = useState(false);
 
     /**
      * Phone spacing and shrunken dots are for the live chart only.
@@ -444,6 +521,9 @@ export default function CompassChart({ userCoords, userTolerance, userCertainty 
     const rawX = xAxis.replace('_avg', '');
     const rawY = yAxis.replace('_avg', '');
     const topFamily = familyMatches?.[0];
+    const listPoints = [...chartData]
+        .filter((point) => !point.isUser)
+        .sort((left, right) => left.name.localeCompare(right.name));
 
     const familyXBounds = topFamily?.coordinates?.[rawX];
     const familyYBounds = topFamily?.coordinates?.[rawY];
@@ -483,7 +563,7 @@ export default function CompassChart({ userCoords, userTolerance, userCertainty 
                         chart's own h3 reproduced it 24px lower at the same
                         28px size. Standalone (and in the export card) the
                         chart still names itself. */}
-                    <div className={`flex items-center gap-4${embedded ? "" : " mb-2"}`}>
+                    <div className={`flex flex-wrap items-center gap-2 md:gap-4${embedded ? "" : " mb-2"}`}>
                         {!embedded && (
                             <Heading level={3} size="heading" className="text-ink">Theological compass</Heading>
                         )}
@@ -492,32 +572,42 @@ export default function CompassChart({ userCoords, userTolerance, userCertainty 
                                 <button 
                                     onClick={() => changeViewMode('families')}
                                     aria-pressed={viewMode === 'families'}
-                                    className={`px-2.5 py-1 text-control font-medium transition-colors ${viewMode === 'families' ? 'bg-cerulean-900 text-white' : 'text-ink-muted hover:bg-cerulean-50 hover:text-ink'}`}
+                                    className={`min-h-[44px] px-3 py-2 text-control font-medium transition-colors ${viewMode === 'families' ? 'bg-cerulean-900 text-white' : 'text-ink-muted hover:bg-cerulean-50 hover:text-ink'}`}
                                 >
                                     Families
                                 </button>
                                 <button 
                                     onClick={() => changeViewMode('denominations')}
                                     aria-pressed={viewMode === 'denominations'}
-                                    className={`px-2.5 py-1 text-control font-medium transition-colors ${viewMode === 'denominations' ? 'bg-cerulean-900 text-white' : 'text-ink-muted hover:bg-cerulean-50 hover:text-ink'}`}
+                                    className={`min-h-[44px] px-3 py-2 text-control font-medium transition-colors ${viewMode === 'denominations' ? 'bg-cerulean-900 text-white' : 'text-ink-muted hover:bg-cerulean-50 hover:text-ink'}`}
                                 >
                                     Traditions
                                 </button>
                             </div>
+                        )}
+                        {!isExport && isMobile && (
+                            <button
+                                type="button"
+                                onClick={() => setShowList((open) => !open)}
+                                aria-pressed={showList}
+                                className={`min-h-[44px] rounded-card border px-3 py-2 text-control font-medium transition-colors ${showList ? 'border-cerulean-900 bg-cerulean-900 text-white' : 'border-rule-strong text-ink-muted hover:bg-cerulean-50 hover:text-ink'}`}
+                            >
+                                {showList ? 'View chart' : 'View as list'}
+                            </button>
                         )}
                     </div>
                 </div>
 
                 {!isExport ? (
                     <div className="flex w-full flex-col gap-2 md:w-auto">
-                        <label className="flex items-center gap-2">
-                            <span className="meta w-12 shrink-0">Y-axis</span>
+                        <label className="flex flex-col items-start gap-1 md:flex-row md:items-center md:gap-2">
+                            <span className="meta whitespace-nowrap md:w-12 md:shrink-0">Y-axis</span>
                             <select className="field w-full bg-paper-raised px-2 py-1.5 text-control text-ink md:w-64" value={yAxis} onChange={(e) => setYAxis(e.target.value)}>
                                 {AXIS_OPTIONS.map(opt => <option key={opt.key} value={opt.key}>{opt.label}</option>)}
                             </select>
                         </label>
-                        <label className="flex items-center gap-2">
-                            <span className="meta w-12 shrink-0">X-axis</span>
+                        <label className="flex flex-col items-start gap-1 md:flex-row md:items-center md:gap-2">
+                            <span className="meta whitespace-nowrap md:w-12 md:shrink-0">X-axis</span>
                             <select className="field w-full bg-paper-raised px-2 py-1.5 text-control text-ink md:w-64" value={xAxis} onChange={(e) => setXAxis(e.target.value)}>
                                 {AXIS_OPTIONS.map(opt => <option key={opt.key} value={opt.key}>{opt.label}</option>)}
                             </select>
@@ -541,6 +631,35 @@ export default function CompassChart({ userCoords, userTolerance, userCertainty 
                 )}
             </div>
 
+            {isMobile && showList && !isExport ? (
+                <div className="mx-auto w-full max-w-[54rem] rounded-t-card border border-rule bg-paper-raised">
+                    <p className="meta border-b border-rule px-3 py-2">
+                        {listPoints.length} {viewMode === 'families' ? 'families' : 'traditions'} · sorted by name
+                    </p>
+                    <ul className="max-h-[18rem] overflow-y-auto">
+                        {listPoints.map((point) => (
+                            <li key={point.id} className="border-b border-rule last:border-b-0">
+                                <button
+                                    type="button"
+                                    onClick={() => setLockedNode(point)}
+                                    className={`flex min-h-[44px] w-full items-center gap-2.5 px-3 py-2 text-left transition-colors hover:bg-muted-soft ${lockedNode?.id === point.id ? 'bg-cerulean-50' : ''}`}
+                                >
+                                    <FamilyShapeGlyph
+                                        shape={familyShapeIndex(point.family, viewMode)}
+                                        color={getFamilyColor(point.family, viewMode)}
+                                    />
+                                    <span className="min-w-0 flex-1 break-words text-control font-medium text-ink">
+                                        {point.name}
+                                    </span>
+                                    <span className="num shrink-0 text-meta text-ink-muted" aria-label={`${xObj?.label} ${Number(point[xAxis] ?? 0).toFixed(0)}, ${yObj?.label} ${Number(point[yAxis] ?? 0).toFixed(0)}`}>
+                                        X {Number(point[xAxis] ?? 0).toFixed(0)} · Y {Number(point[yAxis] ?? 0).toFixed(0)}
+                                    </span>
+                                </button>
+                            </li>
+                        ))}
+                    </ul>
+                </div>
+            ) : (
             <div className={isExport
                 ? 'well chart-grid relative w-full overflow-hidden'
                 : 'chart-grid relative mx-auto h-[18rem] w-full max-w-[54rem] overflow-hidden rounded-t-card border border-rule bg-paper sm:h-[22rem] md:h-[26rem]'}>
@@ -593,6 +712,7 @@ export default function CompassChart({ userCoords, userTolerance, userCertainty 
                 <div className={`absolute top-1/4 left-2 -translate-x-1/2 -translate-y-1/2 -rotate-90 whitespace-nowrap caps text-micro font-semibold text-ink-muted bg-paper-raised/70 pointer-events-none ${isExport ? 'px-1' : 'px-0.5 sm:px-1'}`}>{yObj?.maxLabel}</div>
                 <div className={`absolute top-3/4 left-2 -translate-x-1/2 -translate-y-1/2 -rotate-90 whitespace-nowrap caps text-micro font-semibold text-ink-muted bg-paper-raised/70 pointer-events-none ${isExport ? 'px-1' : 'px-0.5 sm:px-1'}`}>{yObj?.minLabel}</div>
             </div>
+            )}
 
             {/* One card, every screen size, and always exactly as wide as the
                 plot above it. Touch has no hover, and a floating panel covered
@@ -667,11 +787,11 @@ export default function CompassChart({ userCoords, userTolerance, userCertainty 
 
                 {viewMode === 'families' || isExport ? (
                     <div className="flex items-center justify-center gap-x-5 gap-y-2 flex-wrap max-w-2xl mx-auto">
-                        {FAMILY_GROUPS.map((group) => {
+                        {FAMILY_GROUPS.map((group, groupIndex) => {
                             const groupColor = GROUP_COLORS[group.category] || '#556a7e';
                             return (
                                 <span key={group.category} className="flex items-center gap-1.5 text-meta font-medium text-ink-soft whitespace-nowrap">
-                                    <div className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: groupColor }}></div>
+                                    <FamilyShapeGlyph shape={groupIndex} color={groupColor} />
                                     {group.category}
                                 </span>
                             );
@@ -679,7 +799,7 @@ export default function CompassChart({ userCoords, userTolerance, userCertainty 
                     </div>
                 ) : (
                     <div className="mx-auto max-w-2xl space-y-1">
-                        {FAMILY_GROUPS.map((group) => {
+                        {FAMILY_GROUPS.map((group, groupIndex) => {
                             const groupKey = group.category;
                             const groupColor = GROUP_COLORS[group.category] || '#556a7e';
                             const isExpanded = expandedGroups.includes(groupKey) || isExport;
@@ -688,21 +808,19 @@ export default function CompassChart({ userCoords, userTolerance, userCertainty 
                             return (
                                 <div key={groupKey} className="overflow-hidden card">
                                     <button
+                                        aria-expanded={isExpanded}
                                         onClick={() => {
                                             if (!isExport) {
                                                 setExpandedGroups(prev => prev.includes(groupKey) ? prev.filter(g => g !== groupKey) : [...prev, groupKey]);
                                             }
                                         }}
-                                        className={`flex w-full items-center justify-between px-2.5 py-1.5 text-control font-semibold transition-colors ${allFamiliesSelected ? 'text-ink hover:bg-muted-soft' : 'text-ink-muted'} `}
+                                        className={`flex min-h-[44px] w-full items-center justify-between px-2.5 py-2 text-control font-semibold transition-colors ${allFamiliesSelected ? 'text-ink hover:bg-muted-soft' : 'text-ink-muted'} `}
                                     >
                                         <span className="flex items-center gap-2">
                                             <svg className={`w-3 h-3 transition-transform ${isExpanded ? 'rotate-90' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 5l7 7-7 7" />
                                             </svg>
-                                            <span
-                                                className="h-2.5 w-2.5 rounded-full"
-                                                style={{ backgroundColor: groupColor }}
-                                            />
+                                            <FamilyShapeGlyph shape={groupIndex} color={groupColor} />
                                             {group.category}
                                             <span className="text-meta text-ink-muted font-normal ml-2">{group.families.length} traditions</span>
                                         </span>
@@ -716,14 +834,16 @@ export default function CompassChart({ userCoords, userTolerance, userCertainty 
                                                 const isSelected = selectedFamilies.length === 0 || selectedFamilies.includes(famKey);
                                                 
                                                 return (
-                                                    <span
+                                                    <button
+                                                        type="button"
                                                         key={famName}
                                                         onClick={() => toggleLegendFilter(famKey)}
-                                                        className={`flex items-center gap-1.5 font-medium whitespace-nowrap transition-opacity duration-200 cursor-pointer hover:opacity-80 ${isSelected ? 'opacity-100' : 'opacity-30'}`}
+                                                        aria-pressed={selectedFamilies.includes(famKey)}
+                                                        className={`inline-flex min-h-[44px] items-center gap-1.5 font-medium whitespace-nowrap transition-opacity duration-200 hover:opacity-80 ${isSelected ? 'opacity-100' : 'opacity-30'}`}
                                                     >
-                                                        <div className="w-3 h-3 rounded-full" style={{ backgroundColor: color }}></div>
+                                                        <FamilyShapeGlyph shape={familyShapeIndex(famName)} color={color} />
                                                         {famName.replace(' / ', '/')}
-                                                    </span>
+                                                    </button>
                                                 );
                                             })}
                                         </div>

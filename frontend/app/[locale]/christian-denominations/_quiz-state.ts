@@ -22,7 +22,7 @@ import type {
 import type { Label } from "./TheologicalLabelCloud";
 import type { QuizMode, SavedQuizProgress, SavedQuizResults } from "./_storage";
 
-export type QuizView = "mode-select" | "instructions" | "quiz" | "results";
+export type QuizView = "mode-select" | "instructions" | "quiz" | "results" | "review";
 export type SilenceType = "apathetic" | "hostile";
 export type SilenceSource = "answer-none" | "rail";
 
@@ -93,7 +93,10 @@ export type QuizAction =
       /** True when the caller managed to store the result. */
       saved?: boolean;
     }
+  | { type: "markResultsSaved" }
   | { type: "backToQuiz" }
+  | { type: "reviewStarted" }
+  | { type: "backToResults" }
   | { type: "restart" };
 
 export function emptyDraft(): QuizDraft {
@@ -440,16 +443,32 @@ export function quizReducer(state: QuizState, action: QuizAction): QuizState {
       };
     }
 
+    case "markResultsSaved":
+      return state.view === "results" ? { ...state, resultsSaved: true } : state;
+
     case "backToQuiz":
       return {
         ...state,
         view: "quiz",
-        // Reviewing clears the stored result (see handleReviewAnswers), so the
-        // in-memory copy is the only one left.
+        // "Back to quiz" is the recovery path after a failed calculation. It
+        // invalidates the result copy in memory; the stored result is removed
+        // by the caller.
         resultsSaved: false,
         // Results can be returned from with "Back to quiz"; the draft must match
         // the answer already stored for the question on screen.
         draft: draftForCurrent(state.answers, state.questions, state.currentQuestionIndex),
+      };
+
+    case "reviewStarted":
+      return {
+        ...state,
+        view: "review",
+      };
+
+    case "backToResults":
+      return {
+        ...state,
+        view: "results",
       };
 
     case "restart":

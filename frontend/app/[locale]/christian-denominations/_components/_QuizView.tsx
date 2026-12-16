@@ -8,12 +8,17 @@ export type QuizViewProps = Omit<QuizQuestionViewProps, "maxSelections"> & {
   showSaveToast: boolean;
 };
 
-/** The question screen: one question, its answer controls, and the save toast. */
+/**
+ * The question screen: one question, its answer controls, and the save toast.
+ * The toast sits just below the sticky header. It used to be bottom-centre,
+ * where for 1.6s it covered the last answer's Context link — the one control
+ * a reader might be reaching for when they changed their answer.
+ */
 export function QuizView({ showSaveToast, ...questionProps }: QuizViewProps) {
   return (
     <>
       {showSaveToast && (
-        <div className="fixed bottom-6 left-1/2 z-30 -translate-x-1/2 pointer-events-none">
+        <div className="pointer-events-none fixed right-4 top-16 z-40 sm:left-1/2 sm:right-auto sm:-translate-x-1/2">
           <div
             role="status"
             aria-live="polite"

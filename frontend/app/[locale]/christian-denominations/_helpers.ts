@@ -333,7 +333,7 @@ export function getTraitTags(
 // same thing. Punch stays the 90+ step only: red must mean "this is the one",
 // not "this is a match". Hexes come from lib/palette.ts (single source).
 const TIER_STYLES = [
-  { badge: "Near Perfect Match",  bg: "bg-punch-soft",   barColor: "bg-punch",     borderColor: "border-punch/40",     textColor: "text-punch-ink" },
+  { badge: "Near Perfect Match",  bg: "bg-sage-soft",    barColor: "bg-tier-1",    borderColor: "border-tier-1/40",    textColor: "text-sage" },
   { badge: "Strong Affinity",     bg: "bg-tier-2/10",    barColor: "bg-tier-2",    borderColor: "border-tier-2/40",    textColor: "text-tier-2" },
   { badge: "Significant Overlap", bg: "bg-cerulean-50",  barColor: "bg-tier-3",    borderColor: "border-tier-3/40",    textColor: "text-cerulean-800" },
   { badge: "Moderate Resonance",  bg: "bg-tier-4/10",    barColor: "bg-tier-4",    borderColor: "border-tier-4/40",    textColor: "text-tier-4" },
@@ -423,6 +423,17 @@ export function getAlignmentSummary(
 }
 
 
+
+// --- MATCH SCORE DISPLAY ---
+/**
+ * One-decimal match percentage for every surface: the sticky band, the score
+ * arc and the ranked rows must read the same figure. These used to round
+ * differently (100% in the arc beside 99.6% in the band), which looked like a
+ * contradiction on the one number the results page exists to report.
+ */
+export function formatMatchScore(score: number): string {
+  return (Math.round(score * 10) / 10).toFixed(1);
+}
 
 // --- MEMBERSHIP FORMAT HELPER (est_members_global) ---
 export function formatMembers(n: number | null | undefined): string {

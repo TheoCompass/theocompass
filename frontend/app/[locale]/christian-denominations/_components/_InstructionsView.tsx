@@ -148,6 +148,7 @@ export function InstructionsView({
                         current === option.id ? null : option.id,
                       )
                     }
+                    stackInfoOnMobile
                   />
                 ))}
               </div>

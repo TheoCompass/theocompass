@@ -108,7 +108,10 @@ export function DensityToggle({ className = "" }: { className?: string }) {
             aria-pressed={isActive}
             aria-label={`Text size: ${LABELS[option]}`}
             title={`Text size: ${LABELS[option]}`}
-            className={`flex items-center justify-center px-1.5 py-1 transition-colors active:scale-95 ${
+            /* A quiet, secondary control at every width: 28×36px on phones so
+               it does not crowd the wordmark, and 32×32px from `sm` up so it
+               stays small beside the primary actions on desktop. */
+            className={`flex h-9 min-w-7 items-center justify-center px-1.5 transition-colors active:scale-95 sm:h-8 sm:min-w-8 ${
               isActive
                 ? "bg-accent text-white"
                 : "text-accent-ink hover:bg-accent/15 hover:text-accent-deep"

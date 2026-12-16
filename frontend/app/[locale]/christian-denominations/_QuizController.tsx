@@ -43,6 +43,7 @@ import { ModeSelectView } from './_components/_ModeSelectView';
 import { InstructionsView } from './_components/_InstructionsView';
 import { ResultsView } from './_components/_ResultsView';
 import { QuizView } from './_components/_QuizView';
+import { ReviewView } from './_components/_ReviewView';
 
 /**
  * One plain-language line for any failed report download. The reader cannot do
@@ -56,9 +57,9 @@ const EXPORT_ERROR_MESSAGE =
 /**
  * The one definition of what a finished quiz looks like in localStorage.
  *
- * Only `runCalculation` writes it, so the key and the stored shape cannot
- * drift apart. The answers travel with the result so "Review answers" still
- * has something to show after a reload.
+ * Normal completion and the results-leave dialog both write through here, so
+ * the key and the stored shape cannot drift apart. The answers travel with
+ * the result so "Review answers" still has something to show after a reload.
  */
 function persistFinalResults(snapshot: {
   matches: unknown[];
@@ -184,6 +185,10 @@ export default function QuizController() {
    */
   const [isReviewLoading, setIsReviewLoading] = useState(false);
   const [reviewError, setReviewError] = useState<string | null>(null);
+  /** True only for a review entry this tab pushed, so browser Back lands on results. */
+  const reviewPushedRef = useRef(false);
+  /** Guards the one automatic question load for a deep link to `?review=1`. */
+  const autoReviewRef = useRef(false);
   /**
    * Why the calculation failed, when it did. The results view renders this
    * instead of an empty dashboard, which is what a quota outage used to look
@@ -211,6 +216,7 @@ export default function QuizController() {
   // --- ROUTER & MODALS ---
   const router = useRouter();
   const [showBackModal, setShowBackModal] = useState(false);
+  const [saveResultsError, setSaveResultsError] = useState<string | null>(null);
   const [showDevModal, setShowDevModal] = useState(false);
   const [showRestartModal, setShowRestartModal] = useState(false); 
   const [devCode, setDevCode] = useState("");
@@ -277,6 +283,37 @@ export default function QuizController() {
 
   const hasResults = results.length > 0;
 
+  // The route shares one static title, so give the browser history entry (and
+  // a screen reader's page announcement) the name of the step that is on
+  // screen. The server-rendered title stays as the initial value.
+  useEffect(() => {
+    let title = "Theological Alignment Quiz | TheoCompass";
+    if (currentView === "results") {
+      title = "Your Results | Theological Alignment Quiz | TheoCompass";
+    } else if (currentView === "review") {
+      title = "Review Your Answers | Theological Alignment Quiz | TheoCompass";
+    } else if (currentView === "instructions") {
+      title = "How to Take the Quiz | TheoCompass";
+    } else if (currentView === "quiz" && totalQuestions > 0) {
+      title = `Question ${Math.min(currentQuestionIndex + 1, totalQuestions)} of ${totalQuestions} | TheoCompass`;
+    }
+    const applyTitle = () => {
+      if (document.title !== title) document.title = title;
+    };
+    applyTitle();
+    // Next's metadata boundary commits the route's static <title> after this
+    // effect has run (and can do so on a later frame after hydration restores
+    // saved results). Hold the step-specific title over that commit so the
+    // history entry and page announcement keep the name of what is on screen.
+    const observer = new MutationObserver(applyTitle);
+    observer.observe(document.head, { childList: true, subtree: true, characterData: true });
+    const frame = requestAnimationFrame(applyTitle);
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+    };
+  }, [currentView, currentQuestionIndex, totalQuestions]);
+
   // One landscape load per results visit, shared by the quiz enrichment and
   // every chart instance. Cleanup aborts, so a slow reply cannot write state
   // after the reader has left the results view.
@@ -322,12 +359,14 @@ export default function QuizController() {
   /** Open the leave dialog for the results, remembering the destination to honour. */
   const requestLeaveResults = (target: string) => {
     leaveTargetRef.current = target;
+    setSaveResultsError(null);
     setShowBackModal(true);
   };
 
   /** Dialog dismissed: the next exit starts from the home page again. */
   const closeBackModal = () => {
     leaveTargetRef.current = "/";
+    setSaveResultsError(null);
     setShowBackModal(false);
   };
 
@@ -376,6 +415,40 @@ export default function QuizController() {
   };
 
   /**
+   * Results exit, unsaved state: write the displayed result through the same
+   * helper a normal completion uses, then continue to the link the reader
+   * clicked. A failed write keeps the dialog open with an error — leaving would
+   * silently discard the result, and saying "saved" would be a lie.
+   */
+  const handleSaveResultsAndLeave = () => {
+    if (matchResults.length === 0) {
+      setSaveResultsError("There are no results to save yet. Stay and recalculate, then try again.");
+      return;
+    }
+    const saved = persistFinalResults({
+      matches: matchResults,
+      familyMatches,
+      userDimCoords: userCoords,
+      userTolerance,
+      userCertainty,
+      userLabels,
+      selectedMode,
+      answeredCount: answeredQuestionCount,
+      userAnswers,
+    });
+    if (!saved) {
+      setSaveResultsError(
+        "We couldn't save your results in this browser. Check that this site is allowed to store data, then try again.",
+      );
+      return;
+    }
+    dispatch({ type: "markResultsSaved" });
+    removeStored(QUIZ_PROGRESS_KEY);
+    setSaveResultsError(null);
+    router.push(takeLeaveTarget());
+  };
+
+  /**
    * Results exit, deleting: "Delete saved results" when they were saved, and
    * "Leave without saving" when they were not. Either way the next visit starts
    * fresh.
@@ -384,38 +457,153 @@ export default function QuizController() {
     skipResultsSaveRef.current = true;
     removeStored(FINAL_RESULTS_KEY);
     removeStored(QUIZ_PROGRESS_KEY);
+    setSaveResultsError(null);
     router.push(withoutFromResults(takeLeaveTarget()));
   };
 
+  /** Remove the review deep-link parameter without adding a history entry. */
+  const clearReviewParam = useCallback(() => {
+    const url = new URL(window.location.href);
+    if (!url.searchParams.has("review")) return;
+    url.searchParams.delete("review");
+    window.history.replaceState(
+      window.history.state,
+      "",
+      `${url.pathname}${url.search}${url.hash}`,
+    );
+  }, []);
+
   /**
-   * "Review answers": back to the quiz with every answer kept.
-   *
-   * A result restored from storage carries no question list, so the set has to
-   * be fetched before the quiz view can render anything. The stored result is
-   * removed only once that succeeds: a saved result wins over saved progress
-   * on hydration, so after the switch a reload resumes the review instead of
-   * bouncing back to the results they just chose to leave. Their answers stay
-   * in the autosave, and calculating again writes a fresh result.
+   * A result restored from storage carries no question list. Load it once
+   * before the read-only review can render. The stored result is left alone:
+   * reviewing must never turn into editing the live quiz or lose the result.
+   */
+  const ensureReviewQuestions = useCallback(async (): Promise<boolean> => {
+    if (questions.length > 0) return true;
+    if (isReviewLoading) return false;
+    setIsReviewLoading(true);
+    setReviewError(null);
+    try {
+      const loaded = await fetchQuestions(selectedMode ?? "quick");
+      dispatch({ type: "questionsLoaded", questions: loaded });
+      return true;
+    } catch (err) {
+      console.error(err);
+      setReviewError(describeQuestionsError(err));
+      return false;
+    } finally {
+      setIsReviewLoading(false);
+    }
+  }, [isReviewLoading, questions.length, selectedMode]);
+
+  /**
+   * "Review answers" opens the read-only review and remembers it in the URL.
+   * Browser Back then returns to the results, and a reload reopens the review
+   * from the saved result instead of landing in a live quiz.
    */
   const handleReviewAnswers = async () => {
-    if (questions.length === 0) {
-      setIsReviewLoading(true);
-      setReviewError(null);
-      try {
-        const loaded = await fetchQuestions(selectedMode ?? "quick");
-        dispatch({ type: "questionsLoaded", questions: loaded });
-      } catch (err) {
-        console.error(err);
-        setReviewError(describeQuestionsError(err));
-        return;
-      } finally {
-        setIsReviewLoading(false);
-      }
-    }
-    removeStored(FINAL_RESULTS_KEY);
+    if (currentView === "review") return;
+    if (!(await ensureReviewQuestions())) return;
     setReviewError(null);
+    const url = new URL(window.location.href);
+    url.searchParams.set("review", "1");
+    window.history.pushState(
+      window.history.state,
+      "",
+      `${url.pathname}${url.search}${url.hash}`,
+    );
+    reviewPushedRef.current = true;
+    dispatch({ type: "reviewStarted" });
+  };
+
+  /** The persistent "Back to results" control, in the header and at the end. */
+  const handleExitReview = useCallback(() => {
+    if (reviewPushedRef.current) {
+      reviewPushedRef.current = false;
+      window.history.back();
+    } else {
+      const url = new URL(window.location.href);
+      url.searchParams.delete("review");
+      window.history.replaceState(
+        window.history.state,
+        "",
+        `${url.pathname}${url.search}${url.hash}`,
+      );
+    }
+    dispatch({ type: "backToResults" });
+  }, []);
+
+  /**
+   * The recovery path from a failed calculation back into the live quiz. Unlike
+   * review, this clears the stored result because the round becomes editable
+   * again and will write a fresh result when recalculated.
+   */
+  const handleBackToQuizFromError = () => {
+    removeStored(FINAL_RESULTS_KEY);
+    clearReviewParam();
     dispatch({ type: "backToQuiz" });
   };
+
+  // Deep link and browser Forward/Back support for `?review=1`. The URL effect
+  // handles a direct load (fetch questions, then open the review) and removes a
+  // stale parameter when there is no saved result to review.
+  useEffect(() => {
+    if (!quiz.hydrated) return;
+    const wantsReview = new URLSearchParams(window.location.search).get("review") === "1";
+    if (!wantsReview) {
+      if (currentView === "review") dispatch({ type: "backToResults" });
+      return;
+    }
+    if (currentView === "review") return;
+    if (currentView === "results" && Object.keys(userAnswers).length > 0) {
+      if (questions.length > 0) {
+        dispatch({ type: "reviewStarted" });
+        return;
+      }
+      if (autoReviewRef.current) return;
+      autoReviewRef.current = true;
+      void ensureReviewQuestions().then((ok) => {
+        if (!ok) {
+          autoReviewRef.current = false;
+          clearReviewParam();
+          return;
+        }
+        dispatch({ type: "reviewStarted" });
+      });
+      return;
+    }
+    if (
+      currentView === "mode-select" ||
+      currentView === "instructions" ||
+      currentView === "quiz"
+    ) {
+      clearReviewParam();
+    }
+  }, [
+    quiz.hydrated,
+    currentView,
+    questions.length,
+    userAnswers,
+    ensureReviewQuestions,
+    clearReviewParam,
+  ]);
+
+  useEffect(() => {
+    const handlePopState = () => {
+      const wantsReview = new URLSearchParams(window.location.search).get("review") === "1";
+      if (!wantsReview) {
+        reviewPushedRef.current = false;
+        if (currentView === "review") dispatch({ type: "backToResults" });
+        return;
+      }
+      if (currentView === "results" && Object.keys(userAnswers).length > 0) {
+        autoReviewRef.current = false;
+        if (questions.length > 0) dispatch({ type: "reviewStarted" });
+      }
+    };
+    window.addEventListener("popstate", handlePopState);
+    return () => window.removeEventListener("popstate", handlePopState);
+  }, [currentView, questions.length, userAnswers]);
 
   /**
    * One gate for every internal link on the results screen.
@@ -497,11 +685,13 @@ export default function QuizController() {
     setShowSpecific(true);
     setActiveOnly(false);
     setShowRestartModal(false);
+    clearReviewParam();
   };
 
   const startInstructions = async (mode: "quick" | "standard" | "deep") => {
     skipResultsSaveRef.current = false;
     completionSourceRef.current = "quiz";
+    clearReviewParam();
     dispatch({ type: "startInstructions", mode });
     // The walkthrough keeps its own step while this view stays mounted, so a
     // failed load can be retried without making the reader click through the
@@ -1061,7 +1251,9 @@ export default function QuizController() {
       backContext={currentView === "results" && results.length > 0 ? "results" : "progress"}
       resultsSaved={quiz.resultsSaved}
       onLeaveKeepingResults={handleLeaveKeepingResults}
+      onSaveResultsAndLeave={handleSaveResultsAndLeave}
       onLeaveDeletingResults={handleLeaveDeletingResults}
+      saveResultsError={saveResultsError}
     />
   );
 
@@ -1085,8 +1277,9 @@ export default function QuizController() {
       <PageHeader
         showRestart={showRestart}
         onLogoClick={() => requestLeaveResults('/')}
-        onTitleClick={() => requestLeaveResults('/')}
-        onBackClick={() => requestLeaveResults('/')}
+        onBackClick={currentView === "review" ? handleExitReview : () => requestLeaveResults('/')}
+        backLabel={currentView === "review" ? "Back to results" : "Main page"}
+        backAriaLabel={currentView === "review" ? "Back to results" : "Back to main page"}
         onRestartClick={() => setShowRestartModal(true)}
       />
 
@@ -1130,7 +1323,7 @@ export default function QuizController() {
           isExportingFingerprint={isExportingFingerprint}
           exportError={exportError}
           onRetryResults={() => void runCalculation(userAnswers)}
-          onBackToQuiz={() => void handleReviewAnswers()}
+          onBackToQuiz={handleBackToQuizFromError}
           onReviewAnswers={() => void handleReviewAnswers()}
           canReviewAnswers={Object.keys(quiz.answers).length > 0}
           isReviewing={isReviewLoading}
@@ -1191,6 +1384,14 @@ export default function QuizController() {
           onNext={handleNext}
           onBack={handleBack}
           onDismissCategoryTransition={() => setShowCategoryTransition(false)}
+        />
+      )}
+
+      {currentView === "review" && (
+        <ReviewView
+          questions={questions}
+          answers={userAnswers}
+          onBackToResults={handleExitReview}
         />
       )}
 

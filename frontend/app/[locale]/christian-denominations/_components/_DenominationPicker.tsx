@@ -205,7 +205,7 @@ export function DenominationPicker({
       <div className="relative">
         <div className="well mt-1 overflow-hidden focus-within:outline focus-within:outline-2 focus-within:outline-offset-1 focus-within:outline-cerulean-600">
           <div
-            className="flex items-center gap-1.5 px-2.5"
+            className="flex min-h-[44px] items-center gap-1.5 px-2.5"
             // The icon and the padding read as part of the field, so a press
             // there should put the caret in it -- but a press that already
             // landed on the field is left alone, or it would stop the reader
@@ -245,7 +245,7 @@ export function DenominationPicker({
               autoComplete="off"
               spellCheck={false}
               placeholder={placeholder}
-              className="w-full bg-transparent py-1.5 text-control text-ink placeholder:text-ink-muted focus-visible:outline-none disabled:cursor-not-allowed"
+              className="w-full self-stretch bg-transparent py-1.5 text-control text-ink placeholder:text-ink-muted focus-visible:outline-none disabled:cursor-not-allowed"
             />
           </div>
 
@@ -261,7 +261,7 @@ export function DenominationPicker({
                 type="button"
                 onClick={clear}
                 aria-label={clearLabel}
-                className="shrink-0 text-meta font-semibold text-ink-muted underline decoration-rule-strong underline-offset-2 hover:text-ink"
+                className="inline-flex min-h-[44px] shrink-0 items-center text-meta font-semibold text-ink-muted underline decoration-rule-strong underline-offset-2 hover:text-ink"
               >
                 Clear
               </button>
@@ -295,7 +295,7 @@ export function DenominationPicker({
                     setActive(index);
                     setActiveTouched(true);
                   }}
-                  className={`flex cursor-pointer items-center gap-2 px-2.5 py-1.5 text-control ${
+                  className={`flex min-h-[44px] cursor-pointer items-center gap-2 px-2.5 py-1.5 text-control ${
                     isActive ? "bg-cerulean-100 text-cerulean-900" : "text-ink-soft"
                   }`}
                 >

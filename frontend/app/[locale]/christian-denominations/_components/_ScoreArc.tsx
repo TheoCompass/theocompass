@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
-import { prefersReducedMotion } from "../_helpers";
+import { formatMatchScore, prefersReducedMotion } from "../_helpers";
 
 /**
  * The score arc — the single "designed" moment on the results page.
@@ -117,7 +117,7 @@ export function ScoreArc({
         height={size}
         viewBox={`0 0 ${size} ${size}`}
         role="img"
-        aria-label={`${clamped} percent match${caption ? `, ${caption}` : ""}`}
+        aria-label={`${formatMatchScore(clamped)} percent match${caption ? `, ${caption}` : ""}`}
         className="-rotate-90"
       >
         <defs>
@@ -157,7 +157,7 @@ export function ScoreArc({
           style={{ fontSize: Math.round(size * 0.21) }}
           aria-hidden="true"
         >
-          {Math.round(drawn)}
+          {formatMatchScore(drawn)}
           <span
             className="text-ink-muted"
             style={{ fontSize: Math.round(size * 0.115) }}

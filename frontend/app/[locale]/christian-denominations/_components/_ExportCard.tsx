@@ -124,7 +124,7 @@ const ExportCard = forwardRef<HTMLDivElement, ExportCardProps>(function ExportCa
         <p className="meta">
           {displayFamilies ? "Closest theological family" : "Closest theological alignment"}
         </p>
-        <Heading level={1} size="heading" className="mt-2">{topName}</Heading>
+        <Heading level={2} size="heading" className="mt-2">{topName}</Heading>
 
         <div className="mt-4 inline-flex items-baseline gap-2 rounded-card border border-rule px-4 py-1.5">
           <span className="num text-heading leading-none text-ink">{topScore}%</span>

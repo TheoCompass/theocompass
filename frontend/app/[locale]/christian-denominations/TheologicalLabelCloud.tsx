@@ -318,7 +318,7 @@ export default function TheologicalLabelCloud({ userLabels, className = "" }: Th
           aria-label={`${actualLabelText}. ${[categoryName, certaintyWord, tierName]
             .filter(Boolean)
             .join(", ")}.`}
-          className={`lift inline-flex max-w-full flex-wrap items-center gap-x-2 gap-y-1 rounded-card border-2 px-2 py-1 text-left text-control font-medium leading-tight text-ink motion-reduce:transition-none ${
+          className={`lift inline-flex min-h-[44px] max-w-full flex-wrap items-center gap-x-2 gap-y-1 rounded-card border-2 px-2 py-1 text-left text-control font-medium leading-tight text-ink motion-reduce:transition-none md:min-h-0 ${
             isExpandedLabel ? "shadow-lift" : "shadow-plate"
           } ${isQuiet ? "opacity-80" : "opacity-100"}`}
           style={{
@@ -421,7 +421,7 @@ export default function TheologicalLabelCloud({ userLabels, className = "" }: Th
                   type="button"
                   aria-pressed={isActive}
                   onClick={() => setViewMode(mode.id)}
-                  className={`rounded-card px-3 py-1.5 text-control font-medium transition ${
+                  className={`min-h-[44px] rounded-card px-3 py-1.5 text-control font-medium transition ${
                     isActive
                       ? "bg-paper-raised text-ink shadow-plate"
                       : "text-ink-muted hover:bg-paper-raised/70 hover:text-ink"
@@ -446,13 +446,15 @@ export default function TheologicalLabelCloud({ userLabels, className = "" }: Th
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search labels..."
-                className="field w-full bg-paper py-2 pl-9 pr-8 text-control text-ink placeholder:text-ink-muted"
+                placeholder="Search labels…"
+                className="field w-full bg-paper py-2 pl-9 pr-11 text-control text-ink placeholder:text-ink-muted"
               />
               {searchQuery && (
                 <button
+                  type="button"
+                  aria-label="Clear label search"
                   onClick={() => setSearchQuery("")}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-ink-muted hover:text-ink-soft"
+                  className="absolute right-0 top-1/2 inline-flex h-[44px] w-[44px] -translate-y-1/2 items-center justify-center rounded-card text-ink-muted hover:text-ink-soft"
                 >
                   <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                     <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
@@ -480,7 +482,7 @@ export default function TheologicalLabelCloud({ userLabels, className = "" }: Th
                       key={cat}
                       onClick={() => toggleCategoryFilter(cat)}
                       aria-pressed={isActive}
-                      className="inline-flex items-center gap-1.5 rounded-card border-2 px-2 py-0.5 text-meta font-medium text-ink transition-colors"
+                      className="inline-flex min-h-[44px] items-center gap-1.5 rounded-card border-2 px-2 py-0.5 text-meta font-medium text-ink transition-colors md:min-h-0"
                       style={{
                         borderColor: tints.hue,
                         backgroundColor: isActive ? tints.hoverWash : tints.wash,
@@ -506,7 +508,7 @@ export default function TheologicalLabelCloud({ userLabels, className = "" }: Th
                 {hasActiveFilters && (
                   <button
                     onClick={clearAllFilters}
-                    className="rounded-card border border-punch-300 px-2.5 py-1 text-control font-medium text-punch-ink transition-colors hover:bg-punch-soft"
+                    className="inline-flex min-h-[44px] items-center rounded-card border border-punch-300 px-2.5 py-1 text-control font-medium text-punch-ink transition-colors hover:bg-punch-soft"
                   >
                     Clear all
                   </button>
@@ -517,6 +519,13 @@ export default function TheologicalLabelCloud({ userLabels, className = "" }: Th
         )}
       </div>
 
+      <p className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-meta text-ink-muted">
+        <span className="inline-flex items-center gap-1.5">
+          <CertaintyMeter value={3} />
+          Bars show how sure the answer was: no bars = Not sure, 1 = Leaning, 2 = Pretty sure, 3 = Certain.
+        </span>
+      </p>
+
       {/* ─── LABEL CLOUD ─── */}
       <div key={viewMode} className="animate-fade-in space-y-2 md:space-y-3">
         {viewMode === "importance" ? (
@@ -524,7 +533,7 @@ export default function TheologicalLabelCloud({ userLabels, className = "" }: Th
             <div className="card shadow-plate p-8 text-center sm:p-12">
               <p className="text-ink-muted font-medium">No labels match your current filters.</p>
               {hasActiveFilters && (
-                <button onClick={clearAllFilters} className="mt-2 text-control text-accent hover:text-accent font-medium">
+                <button onClick={clearAllFilters} className="mt-2 inline-flex min-h-[44px] items-center text-control text-accent hover:text-accent font-medium">
                   Clear all filters
                 </button>
               )}
@@ -596,7 +605,7 @@ export default function TheologicalLabelCloud({ userLabels, className = "" }: Th
           <div className="card shadow-plate p-8 text-center sm:p-12">
             <p className="text-ink-muted font-medium">No labels match your current filters.</p>
             {hasActiveFilters && (
-              <button onClick={clearAllFilters} className="mt-2 text-control text-accent hover:text-accent font-medium">
+              <button onClick={clearAllFilters} className="mt-2 inline-flex min-h-[44px] items-center text-control text-accent hover:text-accent font-medium">
                 Clear all filters
               </button>
             )}

@@ -221,9 +221,17 @@ export function QuizQuestionView({
      below announce "Question N of M"; the first question is not stolen from
      whatever the reader arrived from. */
   const previousQuestionId = useRef(currentQuestion.id);
+  const convictionPanelRef = useRef<HTMLElement>(null);
+  const followUpScrolledFor = useRef<string | null>(null);
+  const followUpStatusRef = useRef<HTMLParagraphElement>(null);
+  const lastQuestionId = useRef(currentQuestion.id);
+  const lastShowConviction = useRef(
+    selectedAnswers.length > 0 && !isSilenceSelected
+  );
   useEffect(() => {
     if (previousQuestionId.current === currentQuestion.id) return;
     previousQuestionId.current = currentQuestion.id;
+    if (followUpStatusRef.current) followUpStatusRef.current.textContent = "";
     document.getElementById(questionHeadingId)?.focus({ preventScroll: true });
   }, [currentQuestion.id, questionHeadingId]);
   /* The fade over the answer list is not state in this component: `quiet` arrives
@@ -242,6 +250,40 @@ export function QuizQuestionView({
   const canAdvance = selectedAnswers.length > 0 || isSilenceSelected;
   const isLastQuestion = currentQuestionIndex === totalQuestions - 1;
   const showConviction = selectedAnswers.length > 0 && !isSilenceSelected;
+   /* On phones the follow-up sliders sit below the whole option list. Without a
+     nudge a reader can press Next having never seen them, silently accepting
+     "Pretty sure" and "1 or a few". When a fresh answer reveals the panel on a
+     narrow screen, bring it into view once and move focus to it so assistive
+     tech announces it too. Returning to an already-answered question or going
+     Back must not jump past the question. Multi-select waits: the reader is
+     still ticking choices and can reach the same panel through the sticky
+     "Rate certainty" link. */
+  useEffect(() => {
+    const questionChanged = lastQuestionId.current !== currentQuestion.id;
+    const wasAnswered = lastShowConviction.current;
+    lastQuestionId.current = currentQuestion.id;
+    lastShowConviction.current = showConviction;
+    if (questionChanged) {
+      followUpScrolledFor.current = null;
+      return;
+    }
+    if (wasAnswered || !showConviction || multiSelectEnabled) return;
+    if (followUpScrolledFor.current === currentQuestion.id) return;
+    if (window.matchMedia("(min-width: 64rem)").matches) return;
+    const panel = convictionPanelRef.current;
+    if (!panel) return;
+    followUpScrolledFor.current = currentQuestion.id;
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    panel.scrollIntoView({
+      behavior: reduceMotion ? "auto" : "smooth",
+      block: "start",
+    });
+    panel.focus({ preventScroll: true });
+    if (followUpStatusRef.current) {
+      followUpStatusRef.current.textContent =
+        "Follow-up questions are now available. How sure are you? How many views are acceptable?";
+    }
+  }, [showConviction, multiSelectEnabled, currentQuestion.id]);
   // A fallback is a complete answer, but it stays where it is. The chosen card
   // carries the state and everything that could have been chosen instead is
   // faded (`quiet`) — the list recedes to 80% and keeps its hues, so one control
@@ -478,7 +520,7 @@ export function QuizQuestionView({
             aria-hidden="true"
             className={`inline-block h-2 w-2 shrink-0 rounded-full ${colors.dot}`}
           />
-          <span className="truncate">{categoryLabel}</span>
+          <span className="sm:truncate">{categoryLabel}</span>
         </span>
         {/* Two quiet icons, not a second paragraph: help and the question flag. */}
         <div className="flex shrink-0 items-center gap-1">
@@ -532,6 +574,11 @@ export function QuizQuestionView({
             >
               {currentQuestion.question}
             </Heading>
+            {!showConviction && !isSilenceSelected && (
+              <p className="mt-2 text-body leading-snug text-ink-muted lg:hidden">
+                Pick an answer, then rate how sure you are below.
+              </p>
+            )}
 
             {answersSection}
             {relevanceSection}
@@ -539,7 +586,13 @@ export function QuizQuestionView({
 
           {/* ── Conviction rail (desktop sticky / mobile inline) ─────── */}
           {showConviction && (
-            <aside className="mt-12 lg:mt-0 lg:sticky lg:top-24">
+            <aside
+              id="conviction-panel"
+              ref={convictionPanelRef}
+              tabIndex={-1}
+              aria-label="Follow-up questions about your answer"
+              className="mt-12 scroll-mt-24 lg:mt-0 lg:sticky lg:top-24"
+            >
               <div className="card p-4 animate-fade-in sm:p-6">
                 <AxisSlider
                   legend="How sure are you?"
@@ -563,15 +616,35 @@ export function QuizQuestionView({
             </aside>
           )}
         </div>
+        <p ref={followUpStatusRef} role="status" className="sr-only" />
 
         {/* ── Nav: after the stance controls ──────────────────────────
-            Deliberately not sticky on mobile: the reader should pass the
-            sliders (and any chosen fallback) before reaching Next. */}
-        <div className="mt-12 flex items-center justify-between gap-4 border-t border-rule py-4">
+            Sticky on small screens so Next is always reachable without a long
+            scroll. The sliders still sit above it in the reading order, and
+            after a first answer the left slot links down to them so the reader
+            knows there is a follow-up before choosing Next. */}
+        <div className="sticky bottom-0 z-20 -mx-5 mt-12 flex items-center justify-between gap-4 border-t border-rule bg-paper/95 px-5 py-3 backdrop-blur-sm md:-mx-8 md:px-8 lg:-mx-10 lg:px-10">
           {currentQuestionIndex > 0 ? (
-            <Button variant="ghost" icon={ChevronLeft} onClick={onBack}>
-              Back
-            </Button>
+            <div className="flex min-w-0 items-center gap-3">
+              <Button variant="ghost" icon={ChevronLeft} onClick={onBack}>
+                Back
+              </Button>
+              {showConviction && (
+                <a
+                  href="#conviction-panel"
+                  className="text-control font-medium text-accent-deep underline decoration-accent underline-offset-2 lg:hidden"
+                >
+                  Rate certainty
+                </a>
+              )}
+            </div>
+          ) : showConviction ? (
+            <a
+              href="#conviction-panel"
+              className="text-control font-medium text-accent-deep underline decoration-accent underline-offset-2 lg:hidden"
+            >
+              Rate your certainty
+            </a>
           ) : (
             <span aria-hidden="true" />
           )}

@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { Download } from "lucide-react";
 import { Button } from "../../_components/_Button";
 import { Heading } from "../../_components/_Heading";
@@ -19,11 +19,18 @@ import {
   ResultsTabId,
   RunnerUpItem,
 } from "./_sections/_panelTypes";
-import { filterFamiliesByActive, formatMembers } from "../_helpers";
+import { filterFamiliesByActive, formatMatchScore, formatMembers } from "../_helpers";
 import type { CoordsMap, RankedFamily } from "../_helpers";
 import type { DenominationMatch } from "../_types";
 import type { CoordinateRow } from "../../../../lib/api-types";
 import type { FamilyMetaMap } from "../../../../lib/compass-data";
+
+const RESULTS_TAB_IDS: ResultsTabId[] = ["matches", "fingerprint", "compass", "labels", "share"];
+
+function subscribeToLocation(onChange: () => void) {
+  window.addEventListener("popstate", onChange);
+  return () => window.removeEventListener("popstate", onChange);
+}
 
 /**
  * How many runner-ups show before "Show all N".
@@ -123,7 +130,7 @@ function Toggle<T extends string | boolean>({
               type="button"
               aria-pressed={isActive}
               onClick={() => onChange(option.value)}
-              className={`px-2.5 py-1 text-control font-medium transition-colors ${
+              className={`min-h-[44px] min-w-[44px] px-3 py-2 text-control font-medium transition-colors ${
                 isActive
                   ? "bg-accent text-white"
                   : "text-ink-muted hover:bg-muted-soft hover:text-ink"
@@ -179,9 +186,36 @@ export function ResultsDashboard({
   onOpenRecord,
   onRetake,
 }: ResultsDashboardProps) {
-  const [tab, setTab] = useState<ResultsTabId>("matches");
+  // The active tab lives in the URL so it survives a reload or a shared link.
+  // The server snapshot is the default tab; the client snapshot is the query.
+  const tabParam = useSyncExternalStore(
+    subscribeToLocation,
+    () => new URLSearchParams(window.location.search).get("tab") ?? "",
+    () => "",
+  );
+  const tab: ResultsTabId = RESULTS_TAB_IDS.includes(tabParam as ResultsTabId)
+    ? (tabParam as ResultsTabId)
+    : "matches";
+
+  // A typo or an old link should land on Matches with a clean address, not
+  // leave a meaningless `?tab=` in the bar to be copied into the next share.
+  useEffect(() => {
+    if (tabParam === "" || RESULTS_TAB_IDS.includes(tabParam as ResultsTabId)) return;
+    const url = new URL(window.location.href);
+    url.searchParams.delete("tab");
+    window.history.replaceState(window.history.state, "", url.toString());
+    window.dispatchEvent(new Event("popstate"));
+  }, [tabParam]);
   const [showAll, setShowAll] = useState(false);
   const [expandedKey, setExpandedKey] = useState<string | null>(null);
+
+  const selectTab = (next: ResultsTabId) => {
+    const url = new URL(window.location.href);
+    if (next === "matches") url.searchParams.delete("tab");
+    else url.searchParams.set("tab", next);
+    window.history.replaceState(window.history.state, "", url.toString());
+    window.dispatchEvent(new Event("popstate"));
+  };
 
   // Tolerance and certainty are separate meta-axes computed server-side.
   const userCoordsWithDerived: Record<string, number> = {
@@ -366,7 +400,7 @@ export function ResultsDashboard({
   }
 
   return (
-    <Shell width="reading" className="pb-24">
+    <Shell width="reading" className="pb-0">
       {/* The results view's own title, once. Every panel below starts at h2 and
           the sticky bar's "Your closest match" is a status line, not a page
           title - so without this the document outline began at h2 and the only
@@ -379,7 +413,7 @@ export function ResultsDashboard({
       <div className="chrome-band sticky top-14 z-20 -mx-5 px-5 md:-mx-8 md:px-8 lg:-mx-10 lg:px-10">
         <div className="flex items-center justify-between gap-4 py-3">
           <div className="min-w-0 flex-1">
-            <div className="meta">Your closest match</div>
+            <div className="meta text-ink-soft">Your closest match</div>
             <div className="flex items-baseline gap-2">
               {/* Two lines on a phone: a 34-character tradition name used to be
                   cut to "Independent/Liberal Cat…" next to the download button. */}
@@ -390,8 +424,8 @@ export function ResultsDashboard({
                 {selection?.name ?? "No matches yet"}
               </span>
               {selection && (
-                <span className="num shrink-0 text-control text-accent">
-                  {selection.score}%
+                <span className="num shrink-0 text-control text-accent-deep">
+                  {formatMatchScore(selection.score)}%
                 </span>
               )}
             </div>
@@ -403,7 +437,7 @@ export function ResultsDashboard({
             disabled={download.busy}
             aria-label={download.label}
             title={download.label}
-            className="shrink-0"
+            className="min-w-[44px] shrink-0 px-0 sm:px-3"
           >
             <span className="hidden sm:inline">
               {download.busy ? "Generating…" : download.label}
@@ -413,7 +447,7 @@ export function ResultsDashboard({
         <SegmentedTabs
           tabs={tabs}
           active={tab}
-          onChange={(id) => setTab(id as ResultsTabId)}
+          onChange={(id) => selectTab(id as ResultsTabId)}
         />
         {/* Inside the sticky band, so the message stays beside the download
             button wherever the reader clicked one (the Share tab has three
@@ -474,8 +508,8 @@ export function ResultsDashboard({
               listLabel={listLabel}
               compareDenomId={compareDenomId}
               onStartCompare={onSetCompareDenomId}
-              onOpenFingerprint={() => setTab("fingerprint")}
-              onOpenCompass={() => setTab("compass")}
+              onOpenFingerprint={() => selectTab("fingerprint")}
+              onOpenCompass={() => selectTab("compass")}
               onOpenRecord={onOpenRecord}
             />
 
@@ -490,7 +524,7 @@ export function ResultsDashboard({
               onShowAll={() => setShowAll((value) => !value)}
               compareDenomId={compareDenomId}
               onCompare={onSetCompareDenomId}
-              onOpenFingerprint={() => setTab("fingerprint")}
+              onOpenFingerprint={() => selectTab("fingerprint")}
               listLabel={listLabel}
               pageSize={PAGE_SIZE}
               onOpenRecord={onOpenRecord}

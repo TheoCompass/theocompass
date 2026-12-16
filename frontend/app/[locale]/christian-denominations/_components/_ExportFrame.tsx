@@ -67,7 +67,7 @@ const ExportFrame = forwardRef<HTMLDivElement, ExportFrameProps>(function Export
                 alt=""
                 width={32}
                 height={32}
-                className="h-8 w-8 shrink-0 object-contain"
+                className="h-8 w-8 shrink-0 rounded-card object-contain"
               />
               <div>
                 <p className="font-display text-heading font-semibold leading-none text-ink">TheoCompass</p>

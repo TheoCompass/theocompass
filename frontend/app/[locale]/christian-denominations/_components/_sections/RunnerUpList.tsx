@@ -6,6 +6,7 @@ import { Heading } from "../../../_components/_Heading";
 import { MatchMeter } from "../_MatchMeter";
 import { MetaRow } from "../_MetaRow";
 import { RunnerUpItem } from "./_panelTypes";
+import { formatMatchScore } from "../../_helpers";
 
 /**
  * Everything below the top match, as the fingerprint's deck.
@@ -101,7 +102,7 @@ export function RunnerUpList({
                 <button
                   type="button"
                   aria-expanded={isOpen}
-                  aria-controls={bodyId}
+                  aria-controls={isOpen ? bodyId : undefined}
                   onClick={() => onToggle(item.key)}
                   className="block w-full px-3.5 py-2.5 text-left"
                 >
@@ -127,7 +128,7 @@ export function RunnerUpList({
                     </span>
 
                     <span className="num shrink-0 text-control font-semibold text-ink">
-                      {item.score}
+                      {formatMatchScore(item.score)}
                       <span className="text-ink-muted">%</span>
                     </span>
 
@@ -220,7 +221,7 @@ export function RunnerUpList({
         <button
           type="button"
           onClick={onShowAll}
-          className="mt-3 text-control font-medium text-accent underline decoration-accent/30 underline-offset-4 transition-colors hover:decoration-accent"
+          className="mt-3 inline-flex min-h-[44px] items-center text-control font-medium text-accent-deep underline decoration-accent underline-offset-4 transition-colors hover:decoration-accent-deep"
         >
           Show all {total} {listLabel}
         </button>
@@ -229,7 +230,7 @@ export function RunnerUpList({
         <button
           type="button"
           onClick={onShowAll}
-          className="mt-3 text-control font-medium text-accent underline decoration-accent/30 underline-offset-4 transition-colors hover:decoration-accent"
+          className="mt-3 inline-flex min-h-[44px] items-center text-control font-medium text-accent-deep underline decoration-accent underline-offset-4 transition-colors hover:decoration-accent-deep"
         >
           Show fewer
         </button>

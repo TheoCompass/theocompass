@@ -61,13 +61,18 @@ interface ModalsProps {
   /**
    * Results only: whether the displayed result is actually in this browser's
    * storage. Saved results get "Delete saved results" / "Leave"; an unsaved
-   * result (a failed write, or a dev shortcut) must not be described as saved.
+   * result (a failed write, or a dev shortcut) gets "Leave without saving" /
+   * "Save results and leave" and must not be described as saved.
    */
   resultsSaved: boolean;
   /** Results only, saved: keep the stored result and leave for the requested page. */
   onLeaveKeepingResults: () => void;
+  /** Results only, unsaved: write the displayed result, then leave for the requested page. */
+  onSaveResultsAndLeave: () => void;
   /** Results only: delete the stored result (saved) or leave without saving (unsaved). */
   onLeaveDeletingResults: () => void;
+  /** Results only, unsaved: why the last save attempt did not succeed. */
+  saveResultsError?: string | null;
   backModalMessage?: string;
 }
 
@@ -127,7 +132,9 @@ export function Modals({
   backContext = "progress",
   resultsSaved,
   onLeaveKeepingResults,
+  onSaveResultsAndLeave,
   onLeaveDeletingResults,
+  saveResultsError,
   backModalMessage = "Your progress is saved automatically. You can resume later.",
 }: ModalsProps) {
   const [customDenomId, setCustomDenomId] = useState("DENOM_001");
@@ -180,13 +187,22 @@ export function Modals({
                   </button>
                 </>
               ) : (
-                <button
-                  type="button"
-                  onClick={onLeaveDeletingResults}
-                  className={DIALOG_BUTTON.danger}
-                >
-                  Leave without saving
-                </button>
+                <>
+                  <button
+                    type="button"
+                    onClick={onLeaveDeletingResults}
+                    className={DIALOG_BUTTON.danger}
+                  >
+                    Leave without saving
+                  </button>
+                  <button
+                    type="button"
+                    onClick={onSaveResultsAndLeave}
+                    className={DIALOG_BUTTON.primary}
+                  >
+                    Save results and leave
+                  </button>
+                </>
               )}
             </>
           }
@@ -198,10 +214,17 @@ export function Modals({
               removes them from this browser.
             </p>
           ) : (
-            <p>
-              These results are not saved in this browser. Leaving now discards
-              them.
-            </p>
+            <>
+              <p>
+                These results are not saved in this browser. Save them to come
+                back to them later, or leave without saving.
+              </p>
+              {saveResultsError && (
+                <p role="alert" className="mt-3 text-body text-punch-700">
+                  {saveResultsError}
+                </p>
+              )}
+            </>
           )}
         </Dialog>
       ) : (

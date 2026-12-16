@@ -29,7 +29,7 @@ export function FiltersHelpButton({ quickMode }: { quickMode: boolean }) {
         type="button"
         aria-haspopup="dialog"
         onClick={() => setOpen(true)}
-        className="inline-flex items-center gap-1 px-2.5 py-1 text-control font-medium text-ink-muted transition-colors hover:bg-muted-soft hover:text-ink"
+        className="inline-flex min-h-[44px] items-center gap-1 px-2.5 py-1 text-control font-medium text-ink-muted transition-colors hover:bg-muted-soft hover:text-ink"
       >
         <CircleHelp aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={2} />
         What these mean

@@ -521,7 +521,7 @@ function PickerBox({
       </label>
       <div className={PICKER_BOX_CLASS}>
         <div
-          className="flex items-center gap-1.5 px-2.5"
+          className="flex min-h-[44px] items-center gap-1.5 px-2.5"
           // The icon and the padding read as part of the field, so a click there
           // should put the caret in it -- but a click that already landed on the
           // field is left alone, or it would stop the reader placing the caret by
@@ -541,7 +541,7 @@ function PickerBox({
             type="text"
             role="combobox"
             aria-expanded={listOpen}
-            aria-controls={listId}
+            aria-controls={listOpen ? listId : undefined}
             aria-autocomplete="list"
             aria-activedescendant={activeIndex < 0 ? undefined : `${listId}-o${activeIndex}`}
             aria-describedby={`${helpId} ${statusId}`}
@@ -558,7 +558,7 @@ function PickerBox({
             autoComplete="off"
             spellCheck={false}
             placeholder={placeholder}
-            className="w-full bg-transparent py-1.5 text-control text-ink placeholder:text-ink-muted focus-visible:outline-none disabled:cursor-not-allowed"
+            className="w-full self-stretch bg-transparent py-1.5 text-control text-ink placeholder:text-ink-muted focus-visible:outline-none disabled:cursor-not-allowed"
           />
         </div>
 
@@ -574,7 +574,7 @@ function PickerBox({
               type="button"
               onClick={clear}
               aria-label={`Clear ${label.toLowerCase()}`}
-              className="shrink-0 text-meta font-semibold text-ink-muted underline decoration-rule-strong underline-offset-2 hover:text-ink"
+              className="inline-flex min-h-[44px] shrink-0 items-center text-meta font-semibold text-ink-muted underline decoration-rule-strong underline-offset-2 hover:text-ink"
             >
               Clear
             </button>
@@ -614,7 +614,7 @@ function PickerBox({
                     setActive(index);
                     setActiveTouched(true);
                   }}
-                  className={`flex cursor-pointer items-baseline gap-2 px-2.5 py-1.5 text-control ${
+                  className={`flex min-h-[44px] cursor-pointer items-center gap-2 px-2.5 py-1.5 text-control ${
                     isActive ? "bg-cerulean-100 text-cerulean-900" : "text-ink-soft"
                   }`}
                 >
@@ -640,7 +640,7 @@ function PickerBox({
 
 /** The pressed/unpressed look the stance answers share with the old bucket row. */
 function choiceClass(active: boolean): string {
-  return `rounded-card border px-3 py-1.5 text-left text-control font-semibold transition-colors ${
+  return `min-h-[44px] rounded-card border px-3 py-1.5 text-left text-control font-semibold transition-colors ${
     active
       ? "border-cerulean-700 bg-cerulean-100 text-cerulean-900"
       : "border-rule bg-paper text-ink-soft hover:border-rule-strong hover:text-ink"
@@ -1096,7 +1096,7 @@ export function PostQuizFeedback({
                       aria-label={`${value} out of 5 — ${RATING_LABELS[value - 1]}`}
                       tabIndex={selected || (rating === null && value === 1) ? 0 : -1}
                       onClick={() => selectRating(value)}
-                      className="rounded-card p-1 transition-transform hover:scale-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cerulean-600"
+                      className="rounded-card p-2.5 transition-transform hover:scale-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cerulean-600"
                     >
                       <Star
                         aria-hidden="true"

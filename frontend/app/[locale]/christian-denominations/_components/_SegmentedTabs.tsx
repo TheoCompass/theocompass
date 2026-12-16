@@ -90,7 +90,7 @@ export function SegmentedTabs({
             type="button"
             id={`${idPrefix}-tab-${tab.id}`}
             aria-selected={isActive}
-            aria-controls={`${idPrefix}-panel-${tab.id}`}
+            aria-controls={isActive ? `${idPrefix}-panel-${tab.id}` : undefined}
             tabIndex={isActive ? 0 : -1}
             onClick={() => onChange(tab.id)}
             onKeyDown={(event) => onKeyDown(event, index)}

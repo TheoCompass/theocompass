@@ -1,4 +1,4 @@
-import { getTierStyle } from "../_helpers";
+import { formatMatchScore, getTierStyle } from "../_helpers";
 
 /**
  * A recessed track, a tier-coloured rod in it, and a tabular score. The whole
@@ -62,7 +62,7 @@ export function MatchMeter({
             size === "lg" ? "text-heading" : "text-control"
           }`}
         >
-          {score}
+          {formatMatchScore(score)}
           <span className="font-normal text-ink-muted">%</span>
         </span>
       )}

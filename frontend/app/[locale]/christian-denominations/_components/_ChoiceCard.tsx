@@ -72,6 +72,8 @@ export interface ChoiceCardProps {
    */
   quiet?: boolean;
   className?: string;
+  /** Tutorial samples on phones put Context under the answer text so the text gets the full column. */
+  stackInfoOnMobile?: boolean;
 }
 
 export function ChoiceCard({
@@ -87,6 +89,7 @@ export function ChoiceCard({
   settle = false,
   quiet = false,
   className,
+  stackInfoOnMobile = false,
 }: ChoiceCardProps) {
   const infoId = useId();
   const hasInfo = Boolean(info && onToggleInfo);
@@ -108,7 +111,7 @@ export function ChoiceCard({
         className,
       )}
     >
-      <div className="flex items-start">
+      <div className={stackInfoOnMobile ? "flex flex-wrap items-start sm:flex-nowrap" : "flex items-start"}>
         <button
           type="button"
           role={mode === "multi" ? "checkbox" : "radio"}
@@ -116,7 +119,10 @@ export function ChoiceCard({
           disabled={disabled}
           tabIndex={tabIndex}
           onClick={onSelect}
-          className="flex min-h-14 min-w-0 flex-1 items-start gap-4 rounded-card p-4 text-left disabled:cursor-not-allowed disabled:text-ink-muted"
+          className={cx(
+            "flex min-h-14 min-w-0 flex-1 items-start gap-4 rounded-card p-4 text-left disabled:cursor-not-allowed disabled:text-ink-muted",
+            stackInfoOnMobile && "basis-full sm:basis-0",
+          )}
         >
           <span
             aria-hidden="true"
@@ -136,7 +142,13 @@ export function ChoiceCard({
         </button>
 
         {hasInfo && (
-          <div className="shrink-0 py-3 pr-3">
+          <div
+            className={
+              stackInfoOnMobile
+                ? "w-full shrink-0 pb-2 pl-12 pr-3 sm:w-auto sm:py-3 sm:pl-0"
+                : "shrink-0 py-3 pr-3"
+            }
+          >
             <button
               type="button"
               aria-label={`${infoOpen ? "Hide" : "Show"} context for: ${title}`}
@@ -145,7 +157,7 @@ export function ChoiceCard({
               aria-controls={infoId}
               onClick={onToggleInfo}
               className={cx(
-                "flex h-8 items-center gap-1 rounded-card px-1 text-control font-medium underline decoration-rule-strong underline-offset-2 transition-colors",
+                "flex min-h-[44px] items-center gap-1 rounded-card px-2 text-control font-medium underline decoration-rule-strong underline-offset-2 transition-colors",
                 infoOpen
                   ? "text-accent-deep decoration-accent"
                   : "text-ink-muted hover:text-accent-deep hover:decoration-accent",

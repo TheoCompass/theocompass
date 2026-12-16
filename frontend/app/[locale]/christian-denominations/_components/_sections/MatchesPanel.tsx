@@ -106,19 +106,19 @@ export function MatchesPanel({
                 />
                 {tier.badge}
               </span>
-              <span aria-hidden="true" className="text-rule-strong">
+              <span aria-hidden="true" className="hidden text-rule-strong sm:inline">
                 /
               </span>
               <span>{isFamily ? "Theological family" : selection.family}</span>
               {selection.isActive === false && (
                 <>
-                  <span aria-hidden="true" className="text-rule-strong">
+                  <span aria-hidden="true" className="hidden text-rule-strong sm:inline">
                     /
                   </span>
                   <span>Historical</span>
                 </>
               )}
-              <span aria-hidden="true" className="text-rule-strong">
+              <span aria-hidden="true" className="hidden text-rule-strong sm:inline">
                 /
               </span>
               <span className="num">
@@ -196,7 +196,7 @@ export function MatchesPanel({
           read as a shadow lying across the word "Details" and across the
           buttons under it rather than as an edge. */}
       <details className="group transition-colors open:bg-cerulean-100/70">
-        <summary className="meta flex list-none items-center justify-between gap-3 px-4 py-2.5 hover:bg-cerulean-100/70 sm:px-8">
+        <summary className="meta flex min-h-[44px] list-none items-center justify-between gap-3 px-4 py-2.5 hover:bg-cerulean-100/70 sm:px-8">
           <span>Details</span>
           <ChevronDown
             aria-hidden="true"
@@ -244,7 +244,7 @@ export function MatchesPanel({
             </Button>
             <Link
               href="/denominations"
-              className="text-control font-medium text-ink-muted underline decoration-rule-strong underline-offset-2 transition-colors hover:text-ink"
+              className="inline-flex min-h-[44px] items-center text-control font-medium text-ink-muted underline decoration-rule-strong underline-offset-2 transition-colors hover:text-ink"
             >
               Browse all traditions
             </Link>

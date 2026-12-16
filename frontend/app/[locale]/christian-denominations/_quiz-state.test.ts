@@ -184,7 +184,7 @@ test("saved progress restores the quiz and the draft of the current question", (
   assert.equal(state.draft.isSilenceSelected, false);
 });
 
-test("saved results restore their answers, so Review answers can reopen them", () => {
+test("saved results restore their answers, so Back to quiz can reopen them", () => {
   const state = quizReducer(initialQuizState(), {
     type: "hydrate",
     results: savedResults({
@@ -637,6 +637,33 @@ test("backToQuiz returns to the question and restores the draft from its committ
   assert.equal(state.draft.certainty, 80);
 });
 
+test("reviewStarted keeps results saved, and backToResults returns to them unchanged", () => {
+  const answered = run(
+    begin([q1]),
+    { type: "toggleAnswer", answerId: "a1" },
+    { type: "next" },
+    { type: "calculationStarted" },
+  );
+  const results = quizReducer(answered, {
+    type: "calculationSucceeded",
+    data: calculateResponse(),
+    answeredCount: 1,
+    saved: true,
+  });
+  const reviewing = quizReducer(results, { type: "reviewStarted" });
+  assert.equal(reviewing.view, "review");
+  assert.equal(reviewing.resultsSaved, true);
+  assert.equal(reviewing.answeredCount, 1);
+  assert.deepEqual(reviewing.answers, results.answers);
+  assert.deepEqual(reviewing.results, results.results);
+  assert.deepEqual(reviewing.questions, results.questions);
+
+  const back = quizReducer(reviewing, { type: "backToResults" });
+  assert.equal(back.view, "results");
+  assert.equal(back.resultsSaved, true);
+  assert.deepEqual(back.results, results.results);
+});
+
 test("calculationSucceeded stores the normalized payload and the answered count", () => {
   const state = quizReducer(
     { ...begin(), view: "results", answeredCount: 3 },
@@ -680,6 +707,18 @@ test("calculationSucceeded records whether the result was saved, and defaults to
     saved: false,
   });
   assert.equal(notSaved.resultsSaved, false);
+});
+
+test("markResultsSaved only flips the flag while the results view is showing", () => {
+  const unsaved = quizReducer(begin(), {
+    type: "calculationSucceeded",
+    data: calculateResponse(),
+    answeredCount: 2,
+    saved: false,
+  });
+  assert.equal(unsaved.resultsSaved, false);
+  assert.equal(quizReducer(unsaved, { type: "markResultsSaved" }).resultsSaved, true);
+  assert.equal(quizReducer(begin(), { type: "markResultsSaved" }).resultsSaved, false);
 });
 
 test("restart clears the round but keeps mode, answered count and hydration", () => {

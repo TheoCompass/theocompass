@@ -36,9 +36,10 @@ import { Heading } from "../../../_components/_Heading";
  * The footer needs no `rounded-b-none`: the card's own `overflow-hidden` and
  * `rounded-card` already give the button its bottom corners.
  *
- * The label is the action only — "Download PNG", never the artefact's name. The
- * card's heading sits directly above it, so naming the topic in the button would
- * say it twice.
+ * The visible label is the action only — "Download PNG" — because the card's
+ * heading sits directly above it. The accessible name adds the artefact after
+ * the visible label (still starting with "Download PNG"), so three identical
+ * names in a row cannot be confused by a screen reader or voice control.
  */
 export function SharePanel({
   isExporting,
@@ -135,7 +136,7 @@ export function SharePanel({
                 <Heading level={3} size="sub">
                   {artefact.title}
                 </Heading>
-                <p className="mt-0.5 line-clamp-2 text-body leading-snug text-ink-soft md:mt-1.5 md:line-clamp-none md:flex-1 md:leading-relaxed">
+                <p className="mt-0.5 text-body leading-snug text-ink-soft md:mt-1.5 md:flex-1 md:leading-relaxed">
                   {artefact.what}
                 </p>
               </div>
@@ -146,6 +147,11 @@ export function SharePanel({
                 loading={artefact.busy}
                 onClick={artefact.onDownload}
                 aria-live="polite"
+                aria-label={
+                  artefact.busy
+                    ? `Generating ${artefact.title} PNG`
+                    : `Download PNG: ${artefact.title}`
+                }
                 className="shrink-0 md:mt-auto md:w-full md:rounded-none"
               >
                 {artefact.busy ? "Generating" : "Download PNG"}
