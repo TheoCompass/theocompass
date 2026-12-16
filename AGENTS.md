@@ -103,9 +103,16 @@ name that door in one line.
 - For tests, give the relevant count when available and say whether it differs
   from the recorded baseline. For build, lint, and type checks, name every
   command and exit status.
-- UI claims require browser evidence or a screenshot when available; a network
-  response alone is not UI evidence. Manual external actions require the
-  relevant request, response/status, and outcome, redacted as needed.
+- UI claims require evidence. A network response alone is not UI evidence.
+  Without an explicit user request for browser verification, verify UI changes
+  with source inspection, type checking and tests, and mark unverified visual
+  behavior `UNVERIFIED`. Manual external actions require the relevant request,
+  response/status, and outcome, redacted as needed.
+- **Verification budget.** Spend evidence in proportion to the change and
+  verify once per completed batch. Rely on the relevant static checks and
+  tests at the end rather than repeating checks after every edit. When asked
+  to assess efficiency, compare this run's session usage with the prior run at
+  comparable difficulty and revise this budget if it did not help.
 - For security-sensitive, migration, dependency, CI, or broad architectural
   changes, obtain an independent review from a **fresh session** that receives
   only the task brief, the diff, and the acceptance list — never the
@@ -115,6 +122,19 @@ name that door in one line.
   not use an auto-review plugin as the reviewer: it runs in the implementer's
   context on the same model, so it is not independent. The implementer must
   still self-review the diff on every change.
+
+## UI & Web Design Rules
+
+- **No Autonomous Browsing:** Never open Safari, launch a headless browser, or
+  invoke CUA/browser tools unless the user explicitly types "use browser" in
+  the current prompt.
+- **Verify via Code & Checks:** Validate layout, responsiveness, and styling
+  strictly by reading CSS/HTML/JSX, running type checks (`tsc`), and running
+  component/unit tests.
+- **One-Shot Visual Check (When Authorized):** If the user explicitly requests
+  browser verification, complete all code edits first, take at most 1
+  screenshot or DOM query, and stop immediately. Never iterate in a
+  screenshot -> edit -> screenshot loop.
 
 ## Recovery and durable learning
 
