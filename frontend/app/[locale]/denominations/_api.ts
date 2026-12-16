@@ -55,7 +55,7 @@ export interface PublicDenominationSummary {
   founded_year: string | null;
   /** The API sends 0 or 1, not a boolean — see the contract in `public-denominations.ts`. */
   is_active: 0 | 1;
-  /** The first ~140 characters of the description, produced by the worker. */
+  /** The first ~220 characters of the description, produced by the worker. */
   short_description: string;
 }
 

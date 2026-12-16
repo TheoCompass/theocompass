@@ -199,7 +199,7 @@ export function DenominationFeedback({
           type="button"
           onClick={openDialog}
           className={[
-            "inline-flex min-h-6 items-center text-meta font-medium text-ink-muted underline decoration-rule-strong underline-offset-2 transition-colors hover:text-ink",
+            "inline-flex min-h-[44px] items-center text-meta font-medium text-ink-muted underline decoration-rule-strong underline-offset-2 transition-colors hover:text-ink",
             className ?? "",
           ].join(" ")}
         >
@@ -275,7 +275,7 @@ export function DenominationFeedback({
                     setCopyFailed(false);
                   }}
                   className={[
-                    "inline-flex min-h-8 items-center rounded-card border px-2.5 text-control transition-colors",
+                    "inline-flex min-h-[44px] items-center rounded-card border px-2.5 text-control transition-colors",
                     active
                       ? "border-cerulean-900 bg-cerulean-200 font-semibold text-ink"
                       : "border-rule-strong text-ink-soft hover:border-accent hover:text-ink",

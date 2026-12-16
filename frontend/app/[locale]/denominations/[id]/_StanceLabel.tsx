@@ -29,7 +29,7 @@ export function StanceLabel({ entries }: { entries: StanceLabelEntry[] }) {
         aria-expanded={open}
         aria-controls={panelId}
         onClick={() => setOpen((current) => !current)}
-        className="inline-flex min-h-6 items-center gap-1 rounded-card text-meta font-medium normal-case tracking-normal text-ink-muted transition-colors hover:text-ink"
+        className="-ml-2 inline-flex min-h-[44px] items-center gap-1.5 rounded-card px-2 text-control font-medium text-ink-soft transition-colors hover:bg-muted-soft hover:text-ink"
       >
         <span>
           {plural ? `Labels & descriptions (${entries.length})` : "Label & description"}
@@ -37,7 +37,7 @@ export function StanceLabel({ entries }: { entries: StanceLabelEntry[] }) {
         <ChevronDown
           aria-hidden
           strokeWidth={1.75}
-          className={`h-3 w-3 shrink-0 transition-transform ${open ? "rotate-180" : ""}`}
+          className={`h-3.5 w-3.5 shrink-0 transition-transform ${open ? "rotate-180" : ""}`}
         />
       </button>
 

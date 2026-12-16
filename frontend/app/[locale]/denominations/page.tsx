@@ -6,21 +6,21 @@ import {
   ChevronLeft,
   ChevronRight,
   SearchX,
+  X,
 } from "lucide-react";
 import { Container } from "../_components/_Container";
 import { Heading, SectionIntro } from "../_components/_Heading";
 import { SiteHeader } from "../_components/_SiteHeader";
 import { SiteFooter } from "../_components/_SiteFooter";
-import { Button, ButtonLink, buttonClasses } from "../_components/_Button";
-import { ModeratorLink } from "../_components/_ModeratorLink";
+import { ButtonLink, buttonClasses } from "../_components/_Button";
 import { QuizEntryButton } from "../_components/_QuizEntryButton";
-import { FilterPills } from "../_components/_FilterPills";
 import { DENOMINATION_COUNT } from "../../../lib/site";
 import {
   fetchPublicDenominations,
   type PublicDenominationSummary,
 } from "./_api";
-import { FilterDisclosure } from "./_FilterDisclosure";
+import { DirectoryFilters } from "./_DirectoryFilters";
+import { PhonePageSize } from "./_PhonePageSize";
 
 /**
  * The traditions the quiz compares you against, as a public directory.
@@ -64,12 +64,6 @@ type SortKey = "name" | "name-desc" | "oldest" | "newest";
 
 /** Which slice of the directory is on screen. All is the default. */
 type StatusKey = "all" | "active" | "historic";
-
-const STATUS_OPTIONS: ReadonlyArray<{ key: StatusKey; label: string }> = [
-  { key: "all", label: "All" },
-  { key: "active", label: "Active" },
-  { key: "historic", label: "Historic" },
-];
 
 const SORT_LABELS: Record<SortKey, string> = {
   name: "Name A–Z",
@@ -150,6 +144,10 @@ export default async function DenominationsPage({ params: routeParams, searchPar
           : "all";
   const sort = asSort(first(params.sort));
   const fromResults = first(params.from) === "results";
+  // Phones show half as many cards at a time; PhonePageSize keeps this URL
+  // parameter in sync with the viewport (see the component for why).
+  const compact = first(params.phone) === "1";
+  const pageSize = compact ? 18 : PAGE_SIZE;
 
   let all: PublicDenominationSummary[] = [];
   let error: string | null = null;
@@ -180,27 +178,22 @@ export default async function DenominationsPage({ params: routeParams, searchPar
     sort,
   );
 
-  // Counts follow the current search and historic setting, but not the family
-  // selection, so every row in the rail keeps a useful number next to it.
-  const familyCounts = new Map<string, number>();
-  for (const denomination of matching) {
-    if (denomination.family === "") continue;
-    familyCounts.set(denomination.family, (familyCounts.get(denomination.family) ?? 0) + 1);
-  }
-  const families = Array.from(familyCounts.keys()).sort((a, b) => a.localeCompare(b));
+  // Families are a property of the whole directory, not of the current query:
+  // a list that loses its other options while you narrow is harder to undo.
+  const families = Array.from(
+    new Set(all.map((denomination) => denomination.family).filter((name) => name !== "")),
+  ).sort((a, b) => a.localeCompare(b));
   if (family !== "" && !families.includes(family)) families.unshift(family);
 
-  const totalPages = Math.max(1, Math.ceil(visible.length / PAGE_SIZE));
+  const totalPages = Math.max(1, Math.ceil(visible.length / pageSize));
   const requestedPage = Number.parseInt(first(params.page), 10);
   const page = Number.isFinite(requestedPage)
     ? Math.min(Math.max(requestedPage, 1), totalPages)
     : 1;
-  const start = (page - 1) * PAGE_SIZE;
-  const pageRows = visible.slice(start, start + PAGE_SIZE);
+  const start = (page - 1) * pageSize;
+  const pageRows = visible.slice(start, start + pageSize);
 
-  const activeCount = all.filter((denomination) => denomination.is_active === 1).length;
-  const historicCount = all.length - activeCount;
-  const activeFilters = query !== "" || family !== "" || status !== "all";
+  const activeFilters = query !== "" || family !== "" || status !== "all" || sort !== "name";
 
   /** Build a directory URL with the current filters, overriding or removing keys. */
   const href = (overrides: Record<string, string | null> = {}): string => {
@@ -210,6 +203,7 @@ export default async function DenominationsPage({ params: routeParams, searchPar
       status: status === "all" ? "" : status,
       sort: sort === "name" ? "" : sort,
       from: fromResults ? "results" : "",
+      phone: compact ? "1" : "",
       page: page > 1 ? String(page) : "",
     };
     for (const [key, value] of Object.entries(overrides)) {
@@ -235,7 +229,8 @@ export default async function DenominationsPage({ params: routeParams, searchPar
 
   return (
     <div className="flex min-h-screen flex-col bg-paper font-sans text-ink">
-      <SiteHeader width="page" current="/denominations" actions={<ModeratorLink />} />
+      <SiteHeader current="/denominations" />
+      <PhonePageSize />
 
       <section
         aria-label="Traditions introduction"
@@ -272,186 +267,86 @@ export default async function DenominationsPage({ params: routeParams, searchPar
       </section>
 
       <Container as="main" id="main-content" width="page" className="flex-1 pb-12 pt-8">
-        <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-          <FilterPills
-            ariaLabel="Tradition status"
-            items={STATUS_OPTIONS.map((option) => ({
-              key: option.key,
-              label: option.label,
-              count:
-                option.key === "all"
-                  ? all.length
-                  : option.key === "active"
-                    ? activeCount
-                    : historicCount,
-              active: status === option.key,
-              href: href({ status: option.key === "all" ? null : option.key, page: null }),
-            }))}
-          />
-        </div>
+        {error === null && (
+          <section aria-labelledby="tradition-filters-title" className="well p-3 md:p-4">
+            <h2 id="tradition-filters-title" className="meta caps mb-3 max-md:sr-only">
+              Find a tradition
+            </h2>
+            <DirectoryFilters
+              action={formAction}
+              query={query}
+              family={family}
+              families={families}
+              status={status}
+              sort={sort}
+              sortLabels={SORT_LABELS}
+              fromResults={fromResults}
+              phone={compact}
+            />
 
-        {family !== "" && (
-          <div
-            role="status"
-            className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-card border border-cerulean-200 bg-cerulean-50 px-3 py-2"
-          >
-            <p className="min-w-0 text-control text-ink">
-              <span className="meta mr-2">Family filter</span>
-              <span className="font-semibold">{family}</span>
-              <span className="ml-2 text-meta text-ink-muted">
-                Showing {visible.length} {visible.length === 1 ? "tradition" : "traditions"}
-              </span>
-            </p>
-            <Link
-              href={href({ family: null, page: null })}
-              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center text-control font-medium text-ink underline decoration-rule underline-offset-2 transition-colors hover:decoration-ink"
-            >
-              Clear family filter
-            </Link>
-          </div>
+            {activeFilters && (
+              <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-rule pt-3">
+                <span className="meta">Active filters</span>
+                {query !== "" && (
+                  <Link
+                    href={href({ q: null, page: null })}
+                    aria-label={`Remove search filter: ${query}`}
+                    className="inline-flex min-h-[44px] items-center gap-1.5 rounded-card border border-rule bg-paper px-3 text-control text-ink transition-colors hover:border-cerulean-900"
+                  >
+                    Search: “{query}”
+                    <X aria-hidden className="h-3.5 w-3.5" strokeWidth={2} />
+                  </Link>
+                )}
+                {family !== "" && (
+                  <Link
+                    href={href({ family: null, page: null })}
+                    aria-label={`Remove family filter: ${family}`}
+                    className="inline-flex min-h-[44px] max-w-full items-center gap-1.5 rounded-card border border-rule bg-paper px-3 text-control text-ink transition-colors hover:border-cerulean-900"
+                  >
+                    <span className="min-w-0 truncate">Family: {family}</span>
+                    <X aria-hidden className="h-3.5 w-3.5 shrink-0" strokeWidth={2} />
+                  </Link>
+                )}
+                {status !== "all" && (
+                  <Link
+                    href={href({ status: null, page: null })}
+                    aria-label={`Remove status filter: ${status}`}
+                    className="inline-flex min-h-[44px] items-center gap-1.5 rounded-card border border-rule bg-paper px-3 text-control capitalize text-ink transition-colors hover:border-cerulean-900"
+                  >
+                    Status: {status}
+                    <X aria-hidden className="h-3.5 w-3.5" strokeWidth={2} />
+                  </Link>
+                )}
+                {sort !== "name" && (
+                  <Link
+                    href={href({ sort: null, page: null })}
+                    aria-label={`Remove sort: ${SORT_LABELS[sort]}`}
+                    className="inline-flex min-h-[44px] items-center gap-1.5 rounded-card border border-rule bg-paper px-3 text-control text-ink transition-colors hover:border-cerulean-900"
+                  >
+                    Sort: {SORT_LABELS[sort]}
+                    <X aria-hidden className="h-3.5 w-3.5" strokeWidth={2} />
+                  </Link>
+                )}
+                <Link
+                  href={href({ q: null, family: null, status: null, sort: null, page: null })}
+                  className="inline-flex min-h-[44px] items-center px-1 text-control font-medium text-ink underline decoration-rule underline-offset-2 transition-colors hover:decoration-ink"
+                >
+                  Clear all filters
+                </Link>
+              </div>
+            )}
+          </section>
         )}
 
-        <div className="grid gap-8 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-10">
-          <aside className="hidden lg:block">
-            <div className="lg:sticky lg:top-20 lg:max-h-[calc(100vh-6rem)] lg:self-start lg:overflow-y-auto lg:pr-1">
-              <nav aria-label="Browse by family" className="well p-2">
-                <p className="meta caps px-2.5 pb-1.5 pt-1.5">Browse by family</p>
-                <Link
-                  href={href({ family: null, page: null })}
-                  aria-current={family === "" ? "true" : undefined}
-                  className={`flex items-center justify-between gap-2 rounded-card border-l-2 px-2.5 py-1.5 text-control transition-colors ${
-                    family === ""
-                      ? "border-cerulean-900 bg-cerulean-200 font-semibold text-ink"
-                      : "border-transparent text-ink-soft hover:bg-muted-soft hover:text-ink"
-                  }`}
-                >
-                  <span>All traditions</span>
-                  <span
-                    className={`num shrink-0 pl-2 text-meta ${family === "" ? "text-ink" : "text-ink-muted"}`}
-                  >
-                    {matching.length}
-                  </span>
-                </Link>
-                {families.map((name) => {
-                  const active = family === name;
-                  return (
-                    <Link
-                      key={name}
-                      href={href({ family: name, page: null })}
-                      aria-current={active ? "true" : undefined}
-                      className={`flex items-center justify-between gap-2 rounded-card border-l-2 px-2.5 py-1.5 text-control transition-colors ${
-                        active
-                          ? "border-cerulean-900 bg-cerulean-200 font-semibold text-ink"
-                          : "border-transparent text-ink-soft hover:bg-muted-soft hover:text-ink"
-                      }`}
-                    >
-                      <span className="min-w-0 break-words">
-                        {name}
-                      </span>
-                      <span
-                        className={`num shrink-0 pl-2 text-meta ${active ? "text-ink" : "text-ink-muted"}`}
-                      >
-                        {familyCounts.get(name) ?? 0}
-                      </span>
-                    </Link>
-                  );
-                })}
-                <p className="mt-2 border-t border-rule px-2.5 pb-1 pt-2 text-meta leading-relaxed text-ink-muted">
-                  Each record is a summary, not a verdict.
-                </p>
-              </nav>
-            </div>
-          </aside>
+        {error === null && (
+          <p className="meta mt-4" role="status">
+            {visible.length === 0
+              ? `No traditions match · ${all.length} in the directory`
+              : `Showing ${start + 1}–${Math.min(start + pageSize, visible.length)} of ${visible.length} ${visible.length === 1 ? "tradition" : "traditions"}${activeFilters ? ` matching · ${all.length} in total` : ""}`}
+          </p>
+        )}
 
-          <div className="min-w-0">
-            <div className="-mx-5 flex gap-1.5 overflow-x-auto px-5 pb-2 lg:hidden">
-              <Link
-                href={href({ family: null, page: null })}
-                aria-current={family === "" ? "true" : undefined}
-                className={`shrink-0 rounded-card border px-2.5 py-1.5 text-control transition-colors ${
-                  family === ""
-                    ? "border-cerulean-900 bg-cerulean-200 font-semibold text-ink"
-                    : "border-rule bg-paper-raised text-ink-soft hover:text-ink"
-                }`}
-              >
-                All
-              </Link>
-              {families.map((name) => {
-                const active = family === name;
-                return (
-                  <Link
-                    key={name}
-                    href={href({ family: name, page: null })}
-                    aria-current={active ? "true" : undefined}
-                    className={`shrink-0 rounded-card border px-2.5 py-1.5 text-control transition-colors ${
-                      active
-                        ? "border-cerulean-900 bg-cerulean-200 font-semibold text-ink"
-                        : "border-rule bg-paper-raised text-ink-soft hover:text-ink"
-                    }`}
-                  >
-                    {name}
-                  </Link>
-                );
-              })}
-            </div>
-
-            <FilterDisclosure>
-            <form method="get" action={formAction}>
-              {fromResults && <input type="hidden" name="from" value="results" />}
-              {status !== "all" && <input type="hidden" name="status" value={status} />}
-              {family !== "" && <input type="hidden" name="family" value={family} />}
-              <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-end">
-                <label className="min-w-0 flex-1 sm:basis-64">
-                  <span className="meta block">Name</span>
-                  <input
-                    type="search"
-                    name="q"
-                    defaultValue={query}
-                    placeholder="Search the traditions"
-                    className="field mt-1.5 w-full bg-paper px-3 py-2 text-body text-ink placeholder:text-ink-muted"
-                  />
-                </label>
-
-                <label className="min-w-0 flex-1 sm:basis-44">
-                  <span className="meta block">Sort</span>
-                  <select
-                    name="sort"
-                    defaultValue={sort}
-                    className="field mt-1.5 w-full bg-paper px-2.5 py-2 text-control text-ink"
-                  >
-                    {(Object.keys(SORT_LABELS) as SortKey[]).map((key) => (
-                      <option key={key} value={key}>
-                        {SORT_LABELS[key]}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-
-                <div className="flex flex-wrap items-center gap-x-4 gap-y-2 sm:pb-2">
-
-                  <Button type="submit" variant="secondary" size="sm" className="w-full sm:w-auto">
-                    Filter
-                  </Button>
-
-                  {activeFilters && (
-                    <Link
-                      href={href({
-                        q: null,
-                        family: null,
-                        status: null,
-                        sort: null,
-                        page: null,
-                      })}
-                      className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center text-meta text-ink-muted transition-colors hover:text-ink"
-                    >
-                      Clear all filters
-                    </Link>
-                  )}
-                </div>
-              </div>
-            </form>
-            </FilterDisclosure>
-
+        <div className="min-w-0">
             {error !== null && (
               <p className="meta mt-8 leading-relaxed" role="status">
                 {error}
@@ -484,7 +379,7 @@ export default async function DenominationsPage({ params: routeParams, searchPar
             )}
 
             {error === null && pageRows.length > 0 && (
-              <ol className="mt-6 grid gap-3 md:grid-cols-2">
+              <ol className="mt-4 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
                 {pageRows.map((denomination) => {
                   const meta = metaLine(denomination);
                   return (
@@ -494,7 +389,7 @@ export default async function DenominationsPage({ params: routeParams, searchPar
                         className="card lift group flex h-full min-w-0 flex-col p-4 shadow-plate hover:bg-paper"
                       >
                         <div className="flex min-w-0 items-center gap-2">
-                          <span className="meta caps min-w-0 flex-1 truncate">
+                          <span className="meta caps min-w-0 flex-1 whitespace-normal break-words leading-tight">
                             {denomination.family === "" ? "Tradition" : denomination.family}
                           </span>
                           <ArrowUpRight
@@ -507,12 +402,12 @@ export default async function DenominationsPage({ params: routeParams, searchPar
                           {denomination.name === "" ? denomination.id : denomination.name}
                         </Heading>
                         {denomination.short_description !== "" && (
-                          <p className="mt-1 line-clamp-3 text-control leading-relaxed text-ink-soft">
+                          <p className="mt-1 text-control leading-relaxed text-ink-soft">
                             {denomination.short_description}
                           </p>
                         )}
-                        <div className="mt-auto flex min-w-0 items-center justify-between gap-3 border-t border-rule pt-3">
-                          <span className="meta min-w-0 truncate">{meta}</span>
+                        <div className="mt-auto flex min-w-0 flex-wrap items-center justify-between gap-x-3 gap-y-1 border-t border-rule pt-3">
+                          <span className="meta min-w-0 whitespace-normal break-words">{meta}</span>
                           {denomination.is_active === 0 && (
                             <span className="meta shrink-0">Historic</span>
                           )}
@@ -526,10 +421,11 @@ export default async function DenominationsPage({ params: routeParams, searchPar
 
             {error === null && visible.length > 0 && (
               <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-rule pt-4">
-                <p className="meta">
-                  Showing {start + 1}–{Math.min(start + PAGE_SIZE, visible.length)} of{" "}
-                  {visible.length}
-                </p>
+                {totalPages > 1 && (
+                  <p className="meta">
+                    Page {page} of {totalPages}
+                  </p>
+                )}
 
                 {totalPages > 1 && (
                   <nav aria-label="Directory pages" className="flex items-center gap-1">
@@ -538,7 +434,7 @@ export default async function DenominationsPage({ params: routeParams, searchPar
                         href={pageLink(page - 1)}
                         variant="secondary"
                         size="sm"
-                        className="px-2"
+                        className="min-w-[44px] px-2"
                         aria-label="Previous page"
                       >
                         <ChevronLeft aria-hidden className="h-4 w-4" strokeWidth={1.75} />
@@ -549,16 +445,12 @@ export default async function DenominationsPage({ params: routeParams, searchPar
                         className={buttonClasses({
                           variant: "secondary",
                           size: "sm",
-                          className: "pointer-events-none px-2 opacity-50",
+                          className: "min-w-[44px] pointer-events-none px-2 opacity-50",
                         })}
                       >
                         <ChevronLeft className="h-4 w-4" strokeWidth={1.75} />
                       </span>
                     )}
-
-                    <span className="meta px-1 sm:hidden">
-                      Page {page} of {totalPages}
-                    </span>
 
                     {pageNumbers.map((n) =>
                       n === page ? (
@@ -585,7 +477,7 @@ export default async function DenominationsPage({ params: routeParams, searchPar
                         href={pageLink(page + 1)}
                         variant="secondary"
                         size="sm"
-                        className="px-2"
+                        className="min-w-[44px] px-2"
                         aria-label="Next page"
                       >
                         <ChevronRight aria-hidden className="h-4 w-4" strokeWidth={1.75} />
@@ -596,7 +488,7 @@ export default async function DenominationsPage({ params: routeParams, searchPar
                         className={buttonClasses({
                           variant: "secondary",
                           size: "sm",
-                          className: "pointer-events-none px-2 opacity-50",
+                          className: "min-w-[44px] pointer-events-none px-2 opacity-50",
                         })}
                       >
                         <ChevronRight className="h-4 w-4" strokeWidth={1.75} />
@@ -606,7 +498,6 @@ export default async function DenominationsPage({ params: routeParams, searchPar
                 )}
               </div>
             )}
-          </div>
         </div>
       </Container>
 

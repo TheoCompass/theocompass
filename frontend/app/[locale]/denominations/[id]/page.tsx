@@ -5,7 +5,6 @@ import { ArrowLeft, ArrowRight, BookOpen, ChevronDown } from "lucide-react";
 import { Container } from "../../_components/_Container";
 import { Breadcrumbs } from "../../_components/_Breadcrumbs";
 import { Heading } from "../../_components/_Heading";
-import { ModeratorLink } from "../../_components/_ModeratorLink";
 import { QuizEntryButton } from "../../_components/_QuizEntryButton";
 import { SiteFooter } from "../../_components/_SiteFooter";
 import { SiteHeader } from "../../_components/_SiteHeader";
@@ -286,6 +285,8 @@ function StanceRow({
             </p>
           )}
           <p
+            role="heading"
+            aria-level={3}
             className={[
               "text-control font-medium leading-relaxed text-ink-soft",
               showCategory ? "mt-2" : "",
@@ -360,12 +361,11 @@ function StanceRow({
                 )}
 
                 <span className="flex items-center gap-1.5">
-                  <span className="meta">Sources</span>
+                  {sources.answer.length > 0 && <span className="meta">Sources</span>}
                   {sources.answer.length > 0 ? (
                     <Citation sources={sources.answer} label="Citation for answer" />
                   ) : (
                     <>
-                      <span className="text-meta text-ink-muted">Coming soon</span>
                       <DenominationFeedback
                         denominationId={denominationId}
                         denominationName={denominationName}
@@ -441,7 +441,7 @@ export default async function DenominationPage({ params, searchParams }: Denomin
   if (denomination === null) {
     return (
       <div className="flex min-h-screen flex-col bg-paper font-sans text-ink">
-        <SiteHeader width="page" current="/denominations" actions={<ModeratorLink />} />
+        <SiteHeader current="/denominations" />
         <Container as="main" id="main-content" width="page" className="flex-1 pb-12 pt-8 md:pt-10">
           <p className="meta">The traditions</p>
           <Heading level={1} size="heading" className="mt-1">
@@ -501,13 +501,13 @@ export default async function DenominationPage({ params, searchParams }: Denomin
 
   return (
     <div className="flex min-h-screen flex-col bg-paper font-sans text-ink">
-      <SiteHeader width="page" current="/denominations" actions={<ModeratorLink />} />
+      <SiteHeader current="/denominations" />
 
       <Container as="main" id="main-content" width="page" className="flex-1 pb-12 pt-6 md:pt-8">
         {fromResults && (
           <Link
             href="/christian-denominations"
-            className="mb-4 inline-flex min-h-6 items-center gap-1.5 text-control text-ink-soft transition-colors hover:text-ink"
+            className="mb-4 inline-flex min-h-[44px] items-center gap-1.5 text-control text-ink-soft transition-colors hover:text-ink"
           >
             <ArrowLeft aria-hidden className="h-4 w-4" strokeWidth={1.75} />
             Back to your results
@@ -542,11 +542,11 @@ export default async function DenominationPage({ params, searchParams }: Denomin
                 ? countLabel(groups.length, "area", "areas")
                 : countLabel(groups.length, "band", "bands")}
             </span>
-            <span aria-hidden>·</span>
-            {citations > 0 ? (
-              <span>{countLabel(citations, "citation", "citations")}</span>
-            ) : (
-              <span>Sources coming soon</span>
+            {citations > 0 && (
+              <>
+                <span aria-hidden>·</span>
+                <span>{countLabel(citations, "citation", "citations")}</span>
+              </>
             )}
           </p>
 
@@ -573,7 +573,7 @@ export default async function DenominationPage({ params, searchParams }: Denomin
                     href={`/denominations/${encodeURIComponent(denomination.id)}?view=${key}${fromResults ? "&from=results" : ""}`}
                     aria-current={active ? "true" : undefined}
                     className={[
-                      "inline-flex min-h-8 items-center rounded-card px-2.5 text-control transition-colors",
+                      "inline-flex min-h-[44px] items-center rounded-card px-2.5 text-control transition-colors",
                       active ? "bg-muted-soft font-medium text-ink" : "text-ink-soft hover:text-ink",
                     ].join(" ")}
                   >
@@ -603,7 +603,7 @@ export default async function DenominationPage({ params, searchParams }: Denomin
                   <dd className="mt-0.5">
                     <Link
                       href={familyHref}
-                      className="inline-flex min-h-6 items-center text-ink-soft transition-colors hover:text-ink"
+                      className="inline-flex min-h-[44px] items-center text-ink-soft transition-colors hover:text-ink"
                     >
                       {denomination.family === "" ? "Not recorded" : denomination.family}
                     </Link>
@@ -637,7 +637,7 @@ export default async function DenominationPage({ params, searchParams }: Denomin
                       <li key={group.id}>
                         <a
                           href={`#${group.id}`}
-                          className="flex items-start justify-between gap-2 rounded-card px-1.5 py-1 text-control leading-snug text-ink-soft transition-colors hover:bg-muted-soft hover:text-ink"
+                          className="flex min-h-[44px] items-center justify-between gap-2 rounded-card px-1.5 py-1 text-control leading-snug text-ink-soft transition-colors hover:bg-muted-soft hover:text-ink"
                         >
                           <span className="flex min-w-0 items-start gap-1.5">
                             <span className={`mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full ${group.dot}`} />
@@ -661,7 +661,7 @@ export default async function DenominationPage({ params, searchParams }: Denomin
                   <a
                     key={group.id}
                     href={`#${group.id}`}
-                    className="shrink-0 rounded-card border border-rule bg-paper-raised px-2.5 py-1.5 text-control text-ink-soft transition-colors hover:text-ink"
+                    className="inline-flex min-h-[44px] shrink-0 items-center rounded-card border border-rule bg-paper-raised px-2.5 py-1.5 text-control text-ink-soft transition-colors hover:text-ink"
                   >
                     {group.label}{" "}
                     <span className="num text-meta text-ink-muted">{group.count}</span>
@@ -703,7 +703,11 @@ export default async function DenominationPage({ params, searchParams }: Denomin
                             className={`mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full ${group.dot}`}
                           />
                           <span className="min-w-0 flex-1">
-                            <span className="block text-body font-semibold leading-snug text-ink">
+                            <span
+                              role="heading"
+                              aria-level={2}
+                              className="block text-body font-semibold leading-snug text-ink"
+                            >
                               {group.label}
                             </span>
                             {group.description !== "" && (

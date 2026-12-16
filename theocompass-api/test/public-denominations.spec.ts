@@ -118,7 +118,7 @@ describe('GET /api/denominations', () => {
     );
     expect(active.is_active).toBe(1);
     expect(active.founded_year).toBe('c. 1609 AD');
-    expect(String(active.short_description).length).toBeLessThanOrEqual(141);
+    expect(String(active.short_description).length).toBeLessThanOrEqual(221);
     expect(String(active.short_description).endsWith('…')).toBe(true);
     expect(rows[1]!.is_active).toBe(0);
   });

@@ -12,7 +12,7 @@ import { selectedOptionIds, selectedOptionText } from "../../shared/rules/answer
 import { hasSelectionIds, loadSelections } from "./selected-options.js";
 
 const CACHE_CONTROL = "public, max-age=300";
-const SHORT_DESCRIPTION_LENGTH = 140;
+const SHORT_DESCRIPTION_LENGTH = 220;
 
 const SUMMARY_SELECT =
   "SELECT id, name, family, region_origin, founded_year, is_active, description" +
@@ -164,7 +164,7 @@ function publicHeaders(headers: HeadersInit): Headers {
   return merged;
 }
 
-/** The first ~140 characters, cut at a word boundary so the card does not break mid-word. */
+/** The first ~220 characters, cut at a word boundary so the card does not break mid-word. */
 function shortDescription(description: string | null): string {
   const text = (description ?? "").trim();
   if (text.length <= SHORT_DESCRIPTION_LENGTH) return text;
