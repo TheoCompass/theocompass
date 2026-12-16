@@ -13,6 +13,7 @@ import {
 } from "../../lib/site";
 import { FINGERPRINT_AXIS_COUNT } from "./christian-denominations/_constants";
 import { LiveStats } from "./_components/_LiveStats";
+import { FoundingMembers } from "./_components/_FoundingMembers";
 import { HeroStats } from "./_components/_HeroStats";
 import { RoadmapMilestones } from "./_components/_RoadmapMilestones";
 import { TraditionsPreview } from "./_components/_TraditionsPreview";
@@ -227,13 +228,16 @@ export default async function Home({
         <LiveStats />
       </Section>
 
-      {/* 4. Support - a small, direct invitation before the traditions */}
+      {/* 4. Founding members - the launch offer as an email capture */}
+      <FoundingMembers variant="home" />
+
+      {/* 5. Support - a small, direct invitation before the traditions */}
       <SupportCallout />
 
-      {/* 5. The traditions - families from the public API, one request after mount */}
+      {/* 6. The traditions - families from the public API, one request after mount */}
       <TraditionsPreview />
 
-      {/* 6. Roadmap - three milestones here, the eight phases on /roadmap */}
+      {/* 7. Roadmap - three milestones here, the eight phases on /roadmap */}
       <RoadmapMilestones />
 
       {/* 7. Footer - one component, shared with the results page, so the verse,

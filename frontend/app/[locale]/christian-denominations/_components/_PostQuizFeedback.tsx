@@ -976,10 +976,11 @@ export function PostQuizFeedback({
   return (
     /*
      * The card lives outside `<main>` (one main landmark per page: `Shell` owns
-     * it), so it takes its own page-width column -- but from the same two
-     * constants `Shell` uses, so the panel's left edge lands on the gutter the
-     * dashboard above it starts from. A centred 64rem box under a left-aligned
-     * 84rem dashboard read as a different page.
+     * it), so it takes its own page-width column from the same two constants
+     * `Shell` uses. The 64rem card is centred in that column (`mx-auto`): under
+     * the wide 84rem dashboard a left-aligned 64rem box reads as a different,
+     * off-centre page on large screens. The founding-member card above uses
+     * the same column and the same centring.
      *
      * Spacing: `mt-8` under the dashboard's closing rule, `pb-12` into the
      * footer's own border. The old `pb-24` doubled that and pushed the card
@@ -989,7 +990,7 @@ export function PostQuizFeedback({
       <section
         id="feedback"
         aria-labelledby={headingId}
-        className="card mt-8 max-w-[64rem] p-5 md:p-7"
+        className="card mx-auto mt-8 max-w-[64rem] p-5 md:p-7"
       >
         <header>
           <SectionIntro

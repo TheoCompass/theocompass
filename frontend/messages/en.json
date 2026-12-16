@@ -105,6 +105,20 @@
     "nav_denominations": "Denominations",
     "cookie_notice": "We use <analytics>Google Analytics</analytics> to improve the quiz. No personal data collected. <privacy>Privacy policy</privacy>"
   },
+  "founding_members": {
+    "eyebrow": "Founding members",
+    "title": "Become a founding member",
+    "lede": "TheoCompass is still in beta. Founding members get early access to the full version and 50% off the lifetime plan when it launches.",
+    "email_label": "Email address",
+    "email_placeholder": "you@example.com",
+    "submit": "Join the founding members",
+    "submitting": "Joining…",
+    "privacy": "We'll only email you about TheoCompass — launch news, major updates and your founding-member discount. Unsubscribe at any time.",
+    "error_invalid": "Enter a valid email address.",
+    "error_failed": "That didn't go through. Please check your connection and try again.",
+    "success_title": "You're on the list.",
+    "success_body": "We'll email you when the full version is ready, and whenever there's an update worth sharing."
+  },
   "home": {
     "account_needed": "Account needed",
     "beta_badge": "{version} {stage}",

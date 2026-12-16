@@ -683,3 +683,42 @@ export async function reportQuestionIssue(report: IssueReport): Promise<IssueRep
     return "failed";
   }
 }
+
+// ---------------------------------------------------------------------------
+// Founding-member signup
+// ---------------------------------------------------------------------------
+
+/** Which form the signup came from; the API only accepts these two. */
+export type FoundingMemberSource = "home" | "results";
+
+export interface FoundingMemberSignup {
+  email: string;
+  source: FoundingMemberSource;
+  locale?: string;
+  /** Honeypot: real people leave it empty; a bot that fills it is silently dropped. */
+  website?: string;
+}
+
+/**
+ * Joins the founding-member list. Resolves `true` only when the API explicitly
+ * confirms `{ ok: true }`; an older deploy answers unknown `/api/*` paths with
+ * a 200 health payload, so anything else is reported as a failure, and the
+ * caller keeps the reader's address in the form for a retry. The Worker treats
+ * a duplicate as success, so a retry after a dropped connection is safe.
+ */
+export async function joinFoundingMembers(signup: FoundingMemberSignup): Promise<boolean> {
+  try {
+    const body = await request<{ ok?: unknown }>(
+      "/api/founding-members",
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(signup),
+      },
+      { fallback: "Failed to join the founding members" }
+    );
+    return body?.ok === true;
+  } catch {
+    return false;
+  }
+}

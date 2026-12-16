@@ -40,6 +40,7 @@ import {
   type FlagMailer,
 } from "./issue-reports";
 import { handleGetFeedback, handlePatchFeedback, handlePostFeedback } from "./feedback";
+import { handleGetFoundingMembers, handlePostFoundingMember } from "./founding-members";
 import {
   resolveAnswerIds,
   scoredViewIds,
@@ -489,6 +490,19 @@ export default {
           });
         }
         return await handlePatchFeedback(request, env, corsHeaders, feedbackId);
+      }
+
+      // -----------------------------------------------------------------
+      // ENDPOINT 10b: Founding-member signup list
+      // -----------------------------------------------------------------
+      // Demand capture for the full launch: the public form joins the list
+      // (idempotent, honeypot only), and the moderator reads or exports it.
+      if (request.method === "POST" && url.pathname === "/api/founding-members") {
+        return await handlePostFoundingMember(request, env, corsHeaders);
+      }
+
+      if (request.method === "GET" && url.pathname === "/api/founding-members") {
+        return await handleGetFoundingMembers(request, env, corsHeaders);
       }
 
       // -----------------------------------------------------------------

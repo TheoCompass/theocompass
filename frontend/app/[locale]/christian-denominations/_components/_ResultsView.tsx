@@ -13,6 +13,7 @@ import {
 import type { CoordinateRow } from "../../../../lib/api-types";
 import type { FamilyMetaMap } from "../../../../lib/compass-data";
 import { SiteFooter } from "../../_components/_SiteFooter";
+import { FoundingMembers } from "../../_components/_FoundingMembers";
 import { ResultsDashboard } from "./_ResultsDashboard";
 import { PostQuizFeedback, type FeedbackTopMatch } from "./_PostQuizFeedback";
 import ExportCard from "./_ExportCard";
@@ -238,6 +239,8 @@ export function ResultsView({
             to check the UI -- and only a view still calculating, one whose
             calculation failed, or one with no match to judge hides it: there
             is nothing to rate. */}
+        {feedbackEnabled && <FoundingMembers variant="results" />}
+
         <PostQuizFeedback
           mode={selectedMode ?? "quick"}
           familyMatches={feedbackFamilies}
