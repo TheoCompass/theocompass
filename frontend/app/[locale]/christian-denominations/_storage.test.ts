@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import {
   parseSavedProgress,
   parseSavedResults,
+  savedQuizState,
   readStored,
   removeStored,
   writeStored,
@@ -289,4 +290,17 @@ test("storage helpers are inert when there is no browser window", () => {
   assert.equal(readStored("theocompass_quiz_progress"), null);
   assert.equal(writeStored("theocompass_quiz_progress", "{}"), false);
   assert.doesNotThrow(() => removeStored("theocompass_quiz_progress"));
+});
+
+test("quiz entry state follows saved results, then saved progress, then fresh", () => {
+  const results = JSON.stringify({
+    matches: [{ id: "d1", name: "Baptists", family: "Evangelical", matchPercentage: 87.5 }],
+  });
+  assert.equal(savedQuizState(null, null), "not-started");
+  assert.equal(savedQuizState(null, progress()), "in-progress");
+  assert.equal(savedQuizState(results, progress()), "results");
+  assert.equal(savedQuizState(results, null), "results");
+  assert.equal(savedQuizState(JSON.stringify({ matches: [] }), progress()), "in-progress");
+  assert.equal(savedQuizState("not json", progress()), "in-progress");
+  assert.equal(savedQuizState("not json", "not json"), "not-started");
 });

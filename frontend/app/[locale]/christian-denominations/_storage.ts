@@ -210,6 +210,21 @@ export function parseSavedResults(raw: string | null): SavedQuizResults | null {
   };
 }
 
+export type SavedQuizState = "not-started" | "in-progress" | "results";
+
+/**
+ * What the quiz entry button should offer. Saved results win over a partial
+ * round, matching `useQuizPersistence` hydration. Invalid payloads are ignored.
+ */
+export function savedQuizState(
+  resultsRaw: string | null,
+  progressRaw: string | null,
+): SavedQuizState {
+  if (parseSavedResults(resultsRaw)) return "results";
+  if (parseSavedProgress(progressRaw)) return "in-progress";
+  return "not-started";
+}
+
 function storage(): Storage | null {
   if (typeof window === "undefined") return null;
   try {

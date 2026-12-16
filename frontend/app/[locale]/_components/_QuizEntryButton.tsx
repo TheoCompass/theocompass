@@ -4,25 +4,22 @@ import type { ReactNode } from "react";
 import { useSyncExternalStore } from "react";
 import { useTranslations } from "next-intl";
 import { ButtonLink, type ButtonLinkProps } from "./_Button";
+import {
+  FINAL_RESULTS_KEY,
+  QUIZ_PROGRESS_KEY,
+  savedQuizState,
+} from "../christian-denominations/_storage";
 
-/** Written by the quiz when a finished result is saved in this browser. */
-const RESULTS_KEY = "theocompass_final_results";
-
-function hasSavedResults(): boolean {
-  if (typeof window === "undefined") return false;
+function readQuizEntryState(): ReturnType<typeof savedQuizState> {
+  if (typeof window === "undefined") return "not-started";
   try {
-    const raw = window.localStorage.getItem(RESULTS_KEY);
-    if (!raw) return false;
-    const saved: unknown = JSON.parse(raw);
-    return (
-      typeof saved === "object" &&
-      saved !== null &&
-      "matches" in saved &&
-      Array.isArray(saved.matches) &&
-      saved.matches.length > 0
+    const store = window.localStorage;
+    return savedQuizState(
+      store.getItem(FINAL_RESULTS_KEY),
+      store.getItem(QUIZ_PROGRESS_KEY),
     );
   } catch {
-    return false;
+    return "not-started";
   }
 }
 
@@ -32,22 +29,28 @@ function subscribe(onChange: () => void): () => void {
 }
 
 /**
- * The quiz entry CTA follows the result already saved on this device.
+ * The quiz entry CTA follows what is saved on this device: a saved result
+ * points back to it, a valid partial round resumes, and only an untouched
+ * browser shows the caller's start label.
  *
- * The server cannot see localStorage, so the first snapshot is unsaved; after
- * hydration (or a client navigation) the label follows the stored result and
- * updates if another tab clears or replaces it. A partial run is not a result.
+ * The server cannot see localStorage, so its snapshot is always "not-started"
+ * to match the first client render. A saved result takes precedence over a
+ * partial round, matching the quiz's own hydration order.
  */
 export function QuizEntryButton({
   children,
   ...props
 }: Omit<ButtonLinkProps, "href" | "children"> & { children: ReactNode }) {
   const t = useTranslations("site_chrome");
-  const saved = useSyncExternalStore(subscribe, hasSavedResults, () => false);
+  const state = useSyncExternalStore(subscribe, readQuizEntryState, () => "not-started");
 
   return (
     <ButtonLink {...props} href="/christian-denominations">
-      {saved ? t("see_your_results") : children}
+      {state === "results"
+        ? t("back_to_the_results")
+        : state === "in-progress"
+          ? t("resume_the_quiz")
+          : children}
     </ButtonLink>
   );
 }
