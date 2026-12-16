@@ -11,9 +11,22 @@
 import type { ChangelogEntry } from "./changelog";
 
 /** The newest commit's date: "the changelog is current up to here". */
-export const GENERATED_AT = "2026-12-16T12:51:48.000Z";
+export const GENERATED_AT = "2026-12-16T14:44:03.000Z";
 
 export const ENTRIES: ChangelogEntry[] = [
+  {
+    "sha": "64c8a4f5ef19a38a01f50f544331f5c74bc412ba",
+    "short": "64c8a4f",
+    "date": "2026-12-16T14:44:03.000Z",
+    "type": "feat",
+    "scope": "founding-members",
+    "subject": "capture signups on home and results",
+    "lead": "Adds a founding-member email card to the landing page and the end of the results, backed by a new D1 table and POST /api/founding-members endpoint. Duplicates are idempotent; an admin-gated GET lists and exports CSV. The results founding and feedback cards are centred on wide screens.",
+    "tasks": [],
+    "merge": false,
+    "housekeeping": false,
+    "url": "https://github.com/TheoCompass/theocompass/commit/64c8a4f5ef19a38a01f50f544331f5c74bc412ba"
+  },
   {
     "sha": "15733dfd36ee09c3f41154201c7d703a6309a848",
     "short": "15733df",
