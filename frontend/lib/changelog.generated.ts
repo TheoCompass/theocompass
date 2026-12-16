@@ -11,9 +11,22 @@
 import type { ChangelogEntry } from "./changelog";
 
 /** The newest commit's date: "the changelog is current up to here". */
-export const GENERATED_AT = "2026-12-16T14:44:03.000Z";
+export const GENERATED_AT = "2026-12-16T15:21:49.000Z";
 
 export const ENTRIES: ChangelogEntry[] = [
+  {
+    "sha": "e965b20c79b4ec4a784cc443ba929dd522c094c6",
+    "short": "e965b20",
+    "date": "2026-12-16T15:21:49.000Z",
+    "type": "feat",
+    "scope": "mod",
+    "subject": "founding members list page for the moderator",
+    "lead": "Reads GET /api/founding-members with the tab-wide moderator code: summary counts (total, home page, results page), email filter, oldest-first table of email / signup time / source / language, and a CSV download built from the loaded rows. Linked from the section rail and the admin overview, with Back returning to the overview, and noindex like the feedback queue.",
+    "tasks": [],
+    "merge": false,
+    "housekeeping": false,
+    "url": "https://github.com/TheoCompass/theocompass/commit/e965b20c79b4ec4a784cc443ba929dd522c094c6"
+  },
   {
     "sha": "64c8a4f5ef19a38a01f50f544331f5c74bc412ba",
     "short": "64c8a4f",
