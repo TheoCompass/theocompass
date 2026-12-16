@@ -44,15 +44,15 @@ export default function ClientLayout({
         sameSite="strict"
         enableDeclineButton
         declineButtonText={t('cookie_decline')}
-        declineButtonClasses="border border-cerulean-600 px-3 py-1.5 meta font-semibold text-cerulean-200 transition-colors hover:border-cerulean-400 hover:text-paper"
+        declineButtonClasses="inline-flex min-h-[44px] items-center justify-center border border-cerulean-600 px-4 py-2 meta font-semibold text-cerulean-200 transition-colors hover:border-cerulean-400 hover:text-paper"
         ariaAcceptLabel={t('cookie_accept_label')}
         ariaDeclineLabel={t('cookie_decline_label')}
         onAccept={() => notifyConsentChanged()}
         onDecline={() => notifyConsentChanged()}
         containerClasses="fixed inset-x-0 bottom-0 z-40 float-up flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-cerulean-800 bg-ink px-4 py-3 text-body text-paper md:px-6"
         contentClasses="min-w-0 flex-1 leading-snug"
-        buttonWrapperClasses="shrink-0"
-        buttonClasses="bg-accent px-3 py-1.5 meta font-semibold text-white transition-colors hover:bg-accent-deep"
+        buttonWrapperClasses="flex shrink-0 flex-wrap gap-2"
+        buttonClasses="inline-flex min-h-[44px] items-center justify-center bg-accent px-4 py-2 meta font-semibold text-white transition-colors hover:bg-accent-deep"
       >
         {t.rich('cookie_notice', {
           analytics: (chunks) => <strong className="font-semibold text-cerulean-200">{chunks}</strong>,

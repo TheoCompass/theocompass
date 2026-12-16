@@ -48,8 +48,8 @@ const BASE =
   "inline-flex items-center justify-center gap-2 rounded-card text-control font-medium press disabled:pointer-events-none disabled:opacity-50";
 
 const SIZES: Record<ButtonSize, string> = {
-  sm: "h-10 px-3",
-  md: "h-11 px-4",
+  sm: "h-[44px] px-3",
+  md: "h-[44px] px-4",
 };
 
 const VARIANTS: Record<ButtonVariant, string> = {
@@ -212,8 +212,8 @@ export function ButtonLink({
 }
 
 const ICON_SIZES: Record<ButtonSize, string> = {
-  sm: "h-10 w-10",
-  md: "h-11 w-11",
+  sm: "h-[44px] w-[44px]",
+  md: "h-[44px] w-[44px]",
 };
 
 export type IconButtonProps = {

@@ -1,13 +1,12 @@
-import Image from "next/image";
 import type { ReactNode } from "react";
 import { useTranslations } from "next-intl";
-import { BackButton } from "./_BackButton";
 import { Container, type ContainerWidth } from "./_Container";
 import { MobileMenu } from "./_MobileMenu";
 import { QuizEntryButton } from "./_QuizEntryButton";
 import { cx } from "./_cx";
 import { SITE_NAV } from "../../../lib/site";
 import { Link } from "../../../i18n/navigation";
+import { BrandMark } from "./_BrandMark";
 
 /** Which catalog key names each destination in `SITE_NAV`. */
 const NAV_KEYS: Record<(typeof SITE_NAV)[number]["href"], "nav_denominations" | "nav_roadmap" | "nav_changelog"> = {
@@ -32,14 +31,14 @@ const NAV_KEYS: Record<(typeof SITE_NAV)[number]["href"], "nav_denominations" | 
  * takes the quiz's own step (`body`, then `heading` from `sm`), so the site name
  * is the same size on the quiz and around it.
  *
- * `section` is the one-word suffix ("Roadmap"), `actions` is whatever the page
- * needs on the right, and `nav` is the site's three destinations plus the quiz
- * call to action, from `lg` up. A page whose own row is already full - `/roadmap`
- * with its moderator controls - passes `nav={false}` and keeps the drawer, which
- * carries the same three links at every width below `lg`.
+ * `section` is the one-word suffix ("Roadmap") shown while the nav is in the
+ * drawer, and `actions` is an optional slot for page-level controls. Public
+ * pages use the same `page` column and the same three destinations plus the quiz
+ * call to action; the wordmark is the way home, so there is no history Back in
+ * the primary row. Operator entry lives quietly in the footer.
  */
 export function SiteHeader({
-  width = "article",
+  width = "page",
   section,
   current,
   nav = true,
@@ -59,20 +58,10 @@ export function SiteHeader({
   return (
     <header className="chrome-band sticky top-0 z-30">
       <Container width={width} className="flex h-14 items-center gap-3">
-        <BackButton />
-
-        <Link href="/" className="flex shrink-0 items-center gap-2.5">
-          <Image
-            src="/logo.png"
-            alt=""
-            width={28}
-            height={28}
-            className="h-7 w-7 object-contain"
-            priority
-          />
-          <span className="font-display text-body leading-tight font-semibold tracking-tight text-ink sm:text-heading">
-            TheoCompass
-          </span>
+        <BrandMark
+          href="/"
+          suffix={
+            <>
           {/* The suffix is the page's name for the width where the nav cannot
               say it. From `lg` the nav is on the row and marks the current page
               with `aria-current`, so the suffix is a second copy of the same
@@ -83,7 +72,9 @@ export function SiteHeader({
           {section && (
             <span className={cx("meta hidden whitespace-nowrap sm:inline", nav && "lg:hidden")}>{section}</span>
           )}
-        </Link>
+            </>
+          }
+        />
 
         {nav && (
           <nav

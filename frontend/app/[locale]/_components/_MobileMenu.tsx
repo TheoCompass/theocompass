@@ -60,7 +60,7 @@ export function MobileMenu({ current }: { current?: string }) {
         type="button"
         onClick={() => setOpen((wasOpen) => !wasOpen)}
         aria-expanded={open}
-        aria-controls="mobile-menu"
+        aria-controls={open ? "mobile-menu" : undefined}
         aria-label={open ? a11y("close_menu") : a11y("open_menu")}
         /* 44px hit area: centring the 20px icon in it leaves a 12px inset, so
            `-mr-3` puts the icon's right edge back on the column's content edge,

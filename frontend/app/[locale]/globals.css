@@ -112,8 +112,9 @@
   --color-brand-light: #f1faee;
 
   /* ─── Match tier — "closer match is distinguishable" ────────────────────
-     Top tier is the punch red so #1 reads differently from every other row. */
-  --color-tier-1: #e63946;       /* 90+ */
+     Red is reserved for errors and destructive actions. The top match uses
+     the same teal as other "aligned" marks, so a strong match reads positive. */
+  --color-tier-1: #2f7a76;       /* 90+ */
   --color-tier-2: #1f7a5f;       /* 75–89 */
   --color-tier-3: #457b9d;       /* 60–74 */
   --color-tier-4: #7d5ba6;       /* 40–59 */
@@ -140,8 +141,8 @@
         heading   every other h1, and every h2.
         body      prose and ledes.
         control   13px — buttons, nav links, selects, chips, table cells.
-        meta      11px — the `.meta` caps line and tag text.
-        micro     10px — chart axis labels and keyboard hints, nothing else.
+        meta      12px — the `.meta` caps line and tag text.
+        micro     11px — chart axis labels and keyboard hints, nothing else.
 
      The root font-size is fluid and the reader's density setting multiplies it
      (see `html` below), so every rem step is about 9% smaller at `compact` and
@@ -180,8 +181,8 @@
 
   --text-body: 0.9375rem;              /* 14.2px phone, 15.7px from 1280px */
   --text-control: max(13px, 0.8125rem);  /* 13.0–13.6px — the middle rung */
-  --text-meta: max(11px, 0.6875rem);     /* 11px — `.meta`, tags          */
-  --text-micro: max(10px, 0.625rem);     /* 10px — axis labels, kbd hints */
+  --text-meta: max(12px, 0.75rem);       /* 12px — `.meta`, tags          */
+  --text-micro: max(11px, 0.6875rem);    /* 11px — axis labels, kbd hints */
 
   /* ─── No aliases ─────────────────────────────────────────────────────────
      `--text-2xs` and `--text-3xs` were the last two pre-consolidation names,
@@ -447,6 +448,9 @@
      field on paper and a `bg-paper` field inside a card both still read against
      their parent - which is why the ground rule above still holds. */
   .field {
+    /* Every form control clears the 44px touch floor. Compact data tables that
+       genuinely need denser rows can opt out with a min-h-* utility. */
+    min-height: 44px;
     border: 1px solid var(--color-rule-strong);
     border-radius: var(--radius-card);
     background-image: linear-gradient(to bottom, rgb(29 53 87 / 0.025), transparent 42%);
@@ -1037,6 +1041,19 @@
       animation-range: entry 6% cover 20%;
     }
   }
+}
+
+/* Safari drops padding and min-height on a native select. This rule is
+   deliberately unlayered so its appearance, right padding and chevron win over
+   utility class names such as px-3, as well as over .field's gradient. */
+select.field {
+  -webkit-appearance: none;
+  appearance: none;
+  padding-right: 2.25rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235c6b7a' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  background-size: 1rem;
 }
 
 /* ─── Motion accessibility: one global kill-switch ───────────────────────── */

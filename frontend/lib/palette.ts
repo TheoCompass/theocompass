@@ -64,7 +64,7 @@ export const PUNCH = {
  * 90+, so the top step still reads as an event rather than a category.
  */
 export const TIER_STEPS = [
-  { min: 90, hex: PUNCH[500], label: "Near perfect", range: "90+" },
+  { min: 90, hex: "#2f7a76", label: "Near perfect", range: "90+" },
   { min: 75, hex: "#1f7a5f", label: "Strong", range: "75-89" },
   { min: 60, hex: CERULEAN[600], label: "Overlap", range: "60-74" },
   { min: 40, hex: "#7d5ba6", label: "Moderate", range: "40-59" },

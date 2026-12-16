@@ -32,7 +32,8 @@ import { Container } from "./_Container";
  * (32px against 48px at `md`).
  */
 
-const LINK = "text-ink-soft transition-colors hover:text-ink";
+const LINK =
+  "inline-flex min-h-[44px] min-w-[44px] items-center justify-center text-ink-soft transition-colors hover:text-ink";
 
 export function SiteFooter() {
   const pathname = usePathname();
@@ -76,6 +77,9 @@ export function SiteFooter() {
           <a href="mailto:theocompass.project@gmail.com" className={LINK}>
             Contact
           </a>
+          <Link href="/admin" className={LINK}>
+            Moderator
+          </Link>
         </nav>
 
         <ButtonLink

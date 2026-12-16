@@ -32,7 +32,7 @@ export function Breadcrumbs({ items, className }: { items: Crumb[]; className?: 
                 />
               )}
               {item.href !== undefined && !last ? (
-                <Link href={item.href} className="transition-colors hover:text-ink">
+                <Link href={item.href} className="inline-flex min-h-[44px] items-center transition-colors hover:text-ink">
                   {item.label}
                 </Link>
               ) : (

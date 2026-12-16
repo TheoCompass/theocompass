@@ -116,7 +116,7 @@ export function TraditionsPreview() {
       <div className="mt-4 flex flex-wrap items-center gap-3">
         <Link
           href="/denominations"
-          className="inline-flex items-center gap-1.5 text-control font-medium text-cerulean-900 underline decoration-cerulean-300 underline-offset-2 transition-colors hover:decoration-cerulean-900"
+          className="inline-flex min-h-[44px] items-center gap-1.5 text-control font-medium text-cerulean-900 underline decoration-cerulean-300 underline-offset-2 transition-colors hover:decoration-cerulean-900"
         >
           Browse all traditions
           <ArrowRight aria-hidden className="h-4 w-4" />

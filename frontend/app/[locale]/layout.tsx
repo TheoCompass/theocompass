@@ -5,6 +5,7 @@ import { NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import "./globals.css";
 import ClientLayout from './ClientLayout';
+import { RouteFocus } from './_components/_RouteFocus';
 import Analytics from './Analytics';
 import { FINGERPRINT_AXIS_COUNT } from './christian-denominations/_constants';
 import { DENOMINATION_COUNT } from '../../lib/site';
@@ -89,11 +90,12 @@ export default async function LocaleLayout({
       <body className="font-sans antialiased">
         <a
           href="#main-content"
-          className="skip-link absolute left-4 top-4 z-50 bg-ink px-4 py-2 text-body font-medium text-paper focus:static"
+          className="skip-link fixed left-4 top-4 z-50 inline-flex min-h-[44px] items-center bg-ink px-4 py-2 text-body font-medium text-paper"
         >
           {t("skip_to_main_content")}
         </a>
         <NextIntlClientProvider>
+          <RouteFocus />
           <ClientLayout>{children}</ClientLayout>
           <Analytics />
         </NextIntlClientProvider>

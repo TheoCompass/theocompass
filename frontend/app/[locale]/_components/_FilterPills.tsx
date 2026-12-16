@@ -24,7 +24,7 @@ export type FilterPillItem = {
 };
 
 const PILL_BASE =
-  "inline-flex min-h-8 items-center gap-1.5 rounded-card px-2.5 text-control transition-colors";
+  "inline-flex min-h-[44px] items-center gap-1.5 rounded-card px-3 text-control transition-colors";
 
 export function FilterPills({
   ariaLabel,

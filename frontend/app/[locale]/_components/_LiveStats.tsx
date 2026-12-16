@@ -170,7 +170,7 @@ export function LiveStatsPanel({ stats }: { stats: QuizStats }) {
           onClick={() => setOpen((current) => !current)}
           aria-expanded={open}
           aria-controls="collective-results-panel"
-          className="group mt-5 flex w-full items-center justify-between gap-3 border-t border-rule pt-3 text-left"
+          className="group mt-5 flex min-h-[44px] w-full items-center justify-between gap-3 border-t border-rule pt-3 text-left"
         >
           <span className="text-meta font-semibold text-cerulean-900 transition-colors group-hover:text-cerulean-800">
             {open ? "Hide the full breakdown" : "See the full breakdown"}
