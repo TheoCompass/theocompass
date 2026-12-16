@@ -15,7 +15,7 @@ import { ButtonLink } from "./_Button";
 import { AsyncError, AsyncLoading, SkeletonBlock, useAsyncResource } from "./_AsyncState";
 
 /**
- * The landing page's roadmap: three milestones, not eight phases.
+ * The landing page's roadmap: three milestones, not nine phases.
  *
  * It replaced four hand-written "phases" that mapped to nothing in the real
  * plan - one of which promised creedal alignment under "Deep Dive" when the
@@ -75,7 +75,7 @@ export function RoadmapMilestones() {
     <Section id="roadmap">
       <SectionIntro
         title="Roadmap"
-        lede="Beta first, then the full standard mode, then the deep end. The eight phases behind these three milestones are on the roadmap page, task by task."
+        lede="Beta first, then the full standard mode, then the deep end. The nine phases behind these three milestones are on the roadmap page, task by task."
       />
 
         {status === "loading" && (

@@ -11,9 +11,22 @@
 import type { ChangelogEntry } from "./changelog";
 
 /** The newest commit's date: "the changelog is current up to here". */
-export const GENERATED_AT = "2026-12-16T12:31:54.000Z";
+export const GENERATED_AT = "2026-12-16T12:51:48.000Z";
 
 export const ENTRIES: ChangelogEntry[] = [
+  {
+    "sha": "15733dfd36ee09c3f41154201c7d703a6309a848",
+    "short": "15733df",
+    "date": "2026-12-16T12:51:48.000Z",
+    "type": "feat",
+    "scope": "roadmap",
+    "subject": "add the mobile app as Phase 6 before Deep Dive",
+    "lead": "The roadmap now plans the Android app right after the web phases, while the web app is stable, instead of leaving the wrap for later. Deep Dive Mode moves to Phase 7 and Community to Phase 8, whose 8.x task numbers now match its phase.",
+    "tasks": [],
+    "merge": false,
+    "housekeeping": false,
+    "url": "https://github.com/TheoCompass/theocompass/commit/15733dfd36ee09c3f41154201c7d703a6309a848"
+  },
   {
     "sha": "a2bc7a2d3c83c35e907b9a202aa722af97765b34",
     "short": "a2bc7a2",

@@ -541,13 +541,81 @@
     },
     {
       "index": 6,
-      "title": "Phase 6 — Deep Dive Mode (125 Questions)",
-      "label": "Deep Dive Mode (125 Questions)",
-      "goal": "The maximum-depth quiz, with the full creedal and confessional depth.",
+      "title": "Phase 6 — The Mobile App (Google Play)",
+      "label": "The Mobile App (Google Play)",
+      "goal": "Wrap the stable web app into a native Android application for distribution on Google Play.",
       "tasks": [
         {
           "id": "p6-01",
           "sheetId": "6.1",
+          "index": 1,
+          "name": "PWA Setup",
+          "description": "Add manifest.json, app icons, and service worker to Next.js.",
+          "type": "Code",
+          "role": "Test \"Add to Home Screen\" on mobile.",
+          "status": "not_started"
+        },
+        {
+          "id": "p6-02",
+          "sheetId": "6.2",
+          "index": 2,
+          "name": "Static Export",
+          "description": "Configure Next.js to output a static export (output: 'export') so it can run locally in the app shell.",
+          "type": "Code",
+          "role": "Ensure API routes point to Cloudflare.",
+          "status": "not_started"
+        },
+        {
+          "id": "p6-03",
+          "sheetId": "6.3",
+          "index": 3,
+          "name": "Capacitor Setup",
+          "description": "Install Capacitor, add the Android platform, and sync the web build.",
+          "type": "Code",
+          "role": "Install Android Studio and debug emulator.",
+          "status": "not_started"
+        },
+        {
+          "id": "p6-04",
+          "sheetId": "6.4",
+          "index": 4,
+          "name": "Native Polish",
+          "description": "Add a splash screen, app icon, and handle the Android hardware \"Back\" button behavior.",
+          "type": "Code",
+          "role": "Test on a real Android device.",
+          "status": "not_started"
+        },
+        {
+          "id": "p6-05",
+          "sheetId": "6.5",
+          "index": 5,
+          "name": "Play Store Setup",
+          "description": "Create Google Play Developer account ($25 fee), write store listing, upload AAB.",
+          "type": "Comm",
+          "role": "Draft screenshots & privacy policy.",
+          "status": "not_started"
+        },
+        {
+          "id": "p6-06",
+          "sheetId": "6.6",
+          "index": 6,
+          "name": "Reddit Post",
+          "description": "\"TheoCompass is now on Android\" announcement.",
+          "type": "Comm",
+          "role": "Post & engage.",
+          "status": "not_started"
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "title": "Phase 7 — Deep Dive Mode (125 Questions)",
+      "label": "Deep Dive Mode (125 Questions)",
+      "goal": "The maximum-depth quiz, with the full creedal and confessional depth.",
+      "tasks": [
+        {
+          "id": "p7-01",
+          "sheetId": "7.1",
           "index": 1,
           "name": "65 New Qs",
           "description": "Draft 65 new questions + dimensions + labels.",
@@ -556,8 +624,8 @@
           "status": "not_started"
         },
         {
-          "id": "p6-02",
-          "sheetId": "6.2",
+          "id": "p7-02",
+          "sheetId": "7.2",
           "index": 2,
           "name": "Denom Data",
           "description": "Generate answers, C, & T for 230 denominations for 65 Qs.",
@@ -566,8 +634,8 @@
           "status": "not_started"
         },
         {
-          "id": "p6-03",
-          "sheetId": "6.3",
+          "id": "p7-03",
+          "sheetId": "7.3",
           "index": 3,
           "name": "Upgrade Path 2",
           "description": "\"Answer 65 more Qs\" state transfer logic from Standard to Deep dive.",
@@ -576,8 +644,8 @@
           "status": "not_started"
         },
         {
-          "id": "p6-04",
-          "sheetId": "6.4",
+          "id": "p7-04",
+          "sheetId": "7.4",
           "index": 4,
           "name": "Historical Roots",
           "description": "Add historical timelines for ALL 125 questions.",
@@ -586,8 +654,8 @@
           "status": "not_started"
         },
         {
-          "id": "p6-05",
-          "sheetId": "6.5",
+          "id": "p7-05",
+          "sheetId": "7.5",
           "index": 5,
           "name": "More Creeds & Confessions",
           "description": "Extend the creed engine past Nicene/Apostles to the major confessions (Westminster, Augsburg, Heidelberg, 39 Articles, Trent) and score Deep Dive against them.",
@@ -596,8 +664,8 @@
           "status": "not_started"
         },
         {
-          "id": "p6-06",
-          "sheetId": "6.6",
+          "id": "p7-06",
+          "sheetId": "7.6",
           "index": 6,
           "name": "Reddit Post",
           "description": "\"Deep Dive Mode is Live\".",
@@ -608,13 +676,13 @@
       ]
     },
     {
-      "index": 7,
-      "title": "Phase 7 — Community, Advanced Tools & Argument Ranking",
+      "index": 8,
+      "title": "Phase 8 — Community, Advanced Tools & Argument Ranking",
       "label": "Community, Advanced Tools & Argument Ranking",
       "goal": "Standalone argument tools and 3D visuals.",
       "tasks": [
         {
-          "id": "p7-01",
+          "id": "p8-01",
           "sheetId": "8.1",
           "index": 1,
           "name": "Tier List Maker",
@@ -624,7 +692,7 @@
           "status": "not_started"
         },
         {
-          "id": "p7-02",
+          "id": "p8-02",
           "sheetId": "8.2",
           "index": 2,
           "name": "Steelman Pages",
@@ -634,7 +702,7 @@
           "status": "not_started"
         },
         {
-          "id": "p7-03",
+          "id": "p8-03",
           "sheetId": "8.3",
           "index": 3,
           "name": "Export to Image",
@@ -644,7 +712,7 @@
           "status": "not_started"
         },
         {
-          "id": "p7-04",
+          "id": "p8-04",
           "sheetId": "8.4",
           "index": 4,
           "name": "Side-by-Side",
@@ -654,7 +722,7 @@
           "status": "not_started"
         },
         {
-          "id": "p7-05",
+          "id": "p8-05",
           "sheetId": "8.5",
           "index": 5,
           "name": "3D Cube",
@@ -664,7 +732,7 @@
           "status": "not_started"
         },
         {
-          "id": "p7-06",
+          "id": "p8-06",
           "sheetId": "8.6",
           "index": 6,
           "name": "Reddit Share",
