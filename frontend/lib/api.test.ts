@@ -9,6 +9,7 @@ import {
   fetchQuestions,
   fetchQuizStats,
   fetchRoadmap,
+  joinFoundingMembers,
   recordQuizCompletion,
   reportQuestionIssue,
   setFeedbackStatus,
@@ -396,4 +397,38 @@ test("reportQuestionIssue maps explicit recorded booleans and never throws", asy
   });
   assert.equal(await reportQuestionIssue(report), "failed");
   assert.equal(calls[0].url, "https://api.example.test/api/issue-reports");
+});
+
+test("joinFoundingMembers posts the signup and accepts only an explicit ok", async () => {
+  setApiUrl("https://api.example.test");
+  calls = [];
+
+  stub(() => json({ ok: true }));
+  assert.equal(
+    await joinFoundingMembers({ email: "ada@example.com", source: "home", locale: "en" }),
+    true
+  );
+  assert.equal(calls[0].url, "https://api.example.test/api/founding-members");
+  assert.equal(calls[0].init.method, "POST");
+  assert.equal(new Headers(calls[0].init.headers).get("Content-Type"), "application/json");
+  assert.deepEqual(JSON.parse(String(calls[0].init.body)), {
+    email: "ada@example.com",
+    source: "home",
+    locale: "en",
+  });
+
+  // A stale deploy answers an unknown /api/* path with a 200 health payload.
+  stub(() => json({ message: "TheoCompass API" }));
+  assert.equal(await joinFoundingMembers({ email: "ada@example.com", source: "results" }), false);
+
+  stub(() => json({ ok: "yes" }));
+  assert.equal(await joinFoundingMembers({ email: "ada@example.com", source: "home" }), false);
+
+  stub(() => json({ error: "down" }, 503));
+  assert.equal(await joinFoundingMembers({ email: "ada@example.com", source: "home" }), false);
+
+  stub(() => {
+    throw new TypeError("fetch failed");
+  });
+  assert.equal(await joinFoundingMembers({ email: "ada@example.com", source: "home" }), false);
 });
