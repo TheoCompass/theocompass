@@ -1,0 +1,342 @@
+# TheoCompass — Data Authoring Rules
+
+Reference for authoring and reviewing TheoCompass admin data: questions and
+answer options, hidden-dimension scoring, answer-option axis scoring,
+denominations, denomination answers, and sources. The future authoring and
+validation plugin is built against this file.
+
+**Order of work.** Review and correct every piece of data in **quick** mode
+first; standard and deep come after.
+
+**Status.** These are the agreed rules. Where the current code does not yet
+implement a rule, it is listed under [Implementation requirements](#implementation-requirements)
+at the end. This document is the source of truth; the code follows it.
+
+---
+
+## 1. Question content rules
+
+| Field | Rule | Length |
+| --- | --- | --- |
+| Question wording (`questions.full_text`) | Clear and simple. Fits every answer. Answerable by any Christian tradition without knowing one's denomination. Not double-barrelled, not leading. | — |
+| Answer wording (`answer_options.answer_text`) | Clear and simple, one very short sentence, accurate, no technical words. Answers the question. | ≤ 15 words; **< 10 preferred** |
+| Description (`answer_options.description`) | Clear and simple, one or a few sentences, accurate, no technical words. Describes the stance and gives the essential details about the answer. | ≤ 35 words; **20–30 ideal** |
+| Label (`answer_options.theological_label`) | Specific to the answer, accurate. Technical words are encouraged here — this is the only field where they belong. | ≤ 4 words; **1–2 preferred** |
+
+- Go beyond the preferred range only when it adds essential information or
+  significant accuracy. The cap is still a cap.
+- **Options.** No fixed number (there is no upper limit; typically 4–12; the
+  validator's minimum of 2 stays). Options must be mutually exclusive and must
+  cover every Christian position the question can evoke. One sentence per
+  option, same grammatical form, consistent capitalisation and punctuation.
+- **Technical word.** A theological word that is not commonly used in the
+  Bible (e.g. *sacrament*, *trinity*, *exegesis*). A theological word used
+  frequently in the Bible is not a technical word for this rule (e.g. *faith*,
+  *justification*). Technical words are banned in question wording, answers
+  and descriptions, and encouraged in labels.
+
+## 2. Hidden dimensions and scoring
+
+### 2.1 The twelve dimensions and the direction of the scale
+
+**Direction of the raw score (verified against the quiz):**
+
+- **Raw score `100` = LEFT pole (first-listed pole).**
+- **Raw score `0` = RIGHT pole (second-listed pole, the historically affirmative one).**
+- The quiz renders a non-inverted axis as `pct = 100 - score`
+  (`axisPosition()` in `frontend/app/[locale]/christian-denominations/_helpers.ts`);
+  only the computed `certainty` axis sets `invert`. So a high raw value is the
+  left-hand pole. Confirmed on current data: `GOD_01_A01` (Trinitarianism)
+  scores `0` on `theol_cons_lib` while `GOD_01_A09` (Symbolic Trinitarianism)
+  scores `100`; the Roman Catholic Church has `theol_cons_lib_avg ≈ 15.8` and
+  `sacram_funct_avg ≈ 1.9`.
+- Prose lists the poles left → right; the numbers run the other way. When a
+  rule says "0–100", always read it with this direction.
+
+| # | Key (D1 `hidden_dimensions` / `answer_scoring` column) | 100 = LEFT pole (first-listed) | 0 = RIGHT pole (second-listed) |
+| --- | --- | --- | --- |
+| 1 | `theol_cons_lib` | **Progressive** — Scripture is read alongside modern scholarship and experience, and doctrine may be revised in light of them. | **Orthodox** — Scripture and the historic creeds are received as settled authority; doctrine is preserved, not rewritten. |
+| 2 | `social_cons_lib` | **Liberal** — Ethics centre on justice, inclusion, and personal autonomy. | **Conservative** — Ethics centre on traditional sexual and family norms, treated as binding teaching. |
+| 3 | `counter_pro_modern` | **Accommodating** — The church should restate its faith in the culture's language and forms. | **Counter-Cultural** — The church should stand against secular culture's assumptions rather than adapt to them. |
+| 4 | `super_nat` | **Naturalistic** — God works through ordinary natural processes; miracle accounts are read as symbol or history. | **Supernatural** — Miracles, healing, and spiritual forces are expected to be active today. |
+| 5 | `cult_sep_eng` | **Engaged** — Christians should work inside political and social institutions to shape them. | **Separatist** — Christians should keep their distance from worldly institutions, politics included. |
+| 6 | `cleric_egal` | **Congregational** — Final authority sits with the congregation or the individual believer. | **Hierarchical** — Authority flows through an ordered chain of bishops or elders. |
+| 7 | `div_hum_agency` | **Human Agency** — Grace can be resisted; the person's response decides whether salvation takes effect. | **Divine Sovereignty** — God's choice is decisive; salvation is God's work from start to finish. |
+| 8 | `commun_indiv` | **Individualist** — Faith is primarily the individual's own relationship with God. | **Communitarian** — Faith is lived in a covenant community that shapes the believer. |
+| 9 | `liturg_spont` | **Spontaneous** — Worship is informal and led in the moment, with little fixed order. | **Liturgical** — Worship follows a fixed historic order, set prayers, and a calendar. |
+| 10 | `sacram_funct` | **Functional/Symbolic** — Baptism and Communion are signs of a grace received elsewhere. | **Sacramental** — Baptism and Communion convey the grace they signify. |
+| 11 | `literal_crit` | **Critical** — Scripture is read with attention to genre, historical setting, and its human authors. | **Literal** — Scripture's factual claims are read as plainly true as written. |
+| 12 | `intellect_exper` | **Experiential** — God is known primarily through experience, feeling, and encounter. | **Intellectual** — God is known primarily through doctrine, study, and reasoned teaching. |
+
+Short names used for the same axes in prose: 1 Theology, 2 Society, 3 Culture,
+4 Worldview, 5 Politics, 6 Polity, 7 Salvation, 8 Focus, 9 Worship,
+10 Sacraments, 11 Scripture, 12 Practice.
+
+The two meta-axes on the fingerprint — **Tolerance** (13th) and **Certainty**
+(14th) — are computed from the per-answer certainty and tolerance labels
+(§3.2). They are not authored per answer option and are not part of the
+0–100 option scoring.
+
+### 2.2 Option scoring (`answer_scoring`)
+
+- **Every answer option is mapped on every axis the question keeps**: a value
+  from `0` to `100` (the two poles, §2.1).
+- `0` and `100` are reserved for options that genuinely sit at those poles.
+  Do not stretch a moderate set of options to the extremes.
+- **The distance between two options on an axis is proportionate to their
+  stance divergence on that dimension alone.** Each axis is scored
+  independently: two options being close on one axis says nothing about their
+  distance on another axis.
+- **`N/A` is "this axis does not apply to this option". `0` is a real pole
+  position.** On an axis the question drops, the option cells are `N/A` — never
+  `0`. Never use `0` as the marker for "not applicable".
+- A question whose answer options all score the same on an axis does not
+  discriminate on that axis; the axis is dropped (§2.3).
+
+### 2.3 Question-level hidden-dimension relevance (`hidden_dimensions`)
+
+The question-level score is the **relevance weight** of the axis for the
+question: how strongly and cleanly the axis distinguishes that question's
+answer options. It is not a position, has no direction, and must be determined
+only from the answer options' scores — not from the question's topic, its
+importance, or an outside judgement about the axis.
+
+The engine has no numeric threshold: any numeric score counts. The discipline
+is therefore the author's: **the further the relevance gets from 100 (the less
+clearly the axis discriminates), the stronger the case to drop the axis.** A
+dropped axis is stored as `N/A` (empty), never `0`. `0` is never used for
+"not applicable" in `hidden_dimensions`.
+
+**Ties (mandatory):**
+
+- **All options tied** on an axis → **drop** the axis (`N/A`).
+- **Several options tied** on an axis (more than a single two-way tie: e.g.
+  three or more options sharing a value, or more than one tie) → **drop** the
+  axis (`N/A`).
+- **One or two options tied** (at most a single two-way tie) → keep the axis
+  only if it still clearly discriminates, and **severely reduce** the relevance
+  score (roughly by half compared with what the spread would otherwise
+  deserve). If the reduced score no longer reflects a clear discrimination,
+  drop the axis.
+- In the current quiz, dimensions that are kept almost never have ties; treat a
+  tie as a strong warning that the axis may not belong to this question.
+
+**Relevance guidance (judgement bands, not an engine threshold):**
+
+| Relevance | Meaning | Action |
+| --- | --- | --- |
+| 90–100 | Axis fully and cleanly explains the question: options spread widely across the scale, at least three clearly separated levels, every option's position well motivated. | Keep. |
+| 70–89 | Axis clearly discriminates, but is less central or covers a somewhat narrower band. | Keep. |
+| 50–69 | Weak discrimination: smaller spread or fewer meaningful levels. | Keep only if it still clearly separates the options and nothing else does; otherwise drop. 50 is not a pass mark. |
+| Below 50 | Does not clearly discriminate. | Drop (`N/A`). |
+| unclear / too narrow / all options same | — | Drop (`N/A`). |
+
+- The rating is about discrimination, not about how "important" the axis is in
+  general.
+- The hidden-dimension score is never taken from the question's topic alone;
+  it is read off the option scoring (§2.2). A question whose options spread on
+  an axis without that spread meaning anything theologically has not earned a
+  hidden score.
+
+**Coverage (current state):** hidden dimensions are authored only for the
+quick set. In the committed master there are 32 hidden-dimension rows: all 30
+quick questions plus `CHR_13` and `GOD_04`. Standard and deep have no hidden
+rows yet because that data has not been built; **absence of a hidden-dimension
+row outside quick is intended and must not be reported as an error.** Only the
+quick set is in scope for hidden-dimension scoring until further notice.
+
+## 3. Denomination rules
+
+The answers are what a denomination actually **holds**; what it merely
+**tolerates** belongs in the tolerance field (§3.2).
+
+### 3.1 Denomination profile
+
+- **Family** — must be one of the existing families. Do not create new
+  families (and no new denominations are being added for the long run). Right
+  now families follow the t-SNE clustering; grouping by traditional origin is a
+  later, larger change. For now pick the existing family closest to the
+  tradition's actual origin.
+- **Founded date** (`founded_year`) — if the founding date is unclear or there
+  is no consensus, a range or multiple dates is allowed. Canonical forms:
+  `c. 1534`, `1534–1540`, `1054; 1204`.
+- **Description** — clear and short; the essential information about the
+  tradition; avoid stereotypes. Same length rule as an answer description:
+  ≤ 35 words, 20–30 ideal.
+- **Region of origin** (`region_origin`) — a few words only, 1–4 words.
+- **Estimated members** (`est_members_global`) — only for active
+  denominations; may be a **range** so it stays as accurate as possible.
+- **Active** (`is_active`) — whether the denomination is active today.
+- **Fixed for now:** `category_code`, `priority_score`, `include_quick`,
+  `include_standard`, `include_deep` and the `display_order_*` fields stay as
+  they are while the 125 existing questions remain unchanged. Do not edit
+  them during the quick-data review.
+
+### 3.2 Answers, certainty, tolerance, silence, splits
+
+**Answer.** What stance does the denomination hold for this specific question.
+
+- **Single answer** — select the one answer option the denomination holds, and
+  set certainty and tolerance.
+- **Split view** — if the denomination actually holds several stances at once
+  (different answers to the same question held by different wings or rites of
+  the same body), select several answer options. Multiple answers are allowed
+  for a denomination with no cap (the quiz's user-side cap of 3 does not apply).
+  A split is legitimate only where the body genuinely teaches both views at
+  once — mere toleration of another view is recorded through tolerance, not by
+  selecting it. Every split must carry evidence.
+- **Unanswered / incomplete** — answer blank *and* certainty and tolerance both
+  blank means the data has not been completed yet. It is not a silence.
+- **Silence** — answer blank, certainty and tolerance filled. Follow the
+  methodology (Step 1, Cases 1 and 2). Two forms only:
+  - **Apathetic silence** ("the question does not apply") — certainty `Not Sure`
+    (C = 0) and tolerance `Discerning` (T = 2).
+  - **Hostile silence** ("the denomination rejects the premise of the
+    question") — certainty `Certain` (C = 3) and tolerance `Opposed` (T = 1).
+  - Any other certainty/tolerance pairing on a blank answer is invalid.
+  - An answered row always carries all three: answer + certainty + tolerance.
+
+**Certainty** — how certain it is that the denomination holds this stance.
+This is confidence that the denomination actually holds the stance (official
+teaching vs. widespread practice), **not** confidence about the sources.
+
+| Label (stored) | Value | Meaning |
+| --- | --- | --- |
+| `Not Sure` | 0 | — |
+| `Leaning` | 1 | — |
+| `Pretty Sure` | 2 | — |
+| `Certain` | 3 | — |
+
+**Tolerance** — how many other views are acceptable. "Other views" means the
+other answer options to this same question, not other questions or other
+denominations. Same scale as the quiz:
+
+| Label (stored) | Value | Quiz wording shown to users | Meaning |
+| --- | --- | --- | --- |
+| `Salvation issue` | 0 | None Valid | No other option is valid; this is required for the Christian faith. |
+| `Opposed` | 1 | None Valid for Fellowship | No other option is valid for church fellowship; some alternatives are still Christian. |
+| `Discerning` | 2 | One or a Few Valid | One or a few other options are valid, but require theological discernment. |
+| `Charitable` | 3 | Most Valid | Most other options are valid, representing faithful in-house debate. |
+| `Extremely Accepting` | 4 | All Valid | Every other option is valid; this is purely personal preference. |
+
+One certainty and one tolerance are stored per (denomination, question); in a
+split they are shared by all the selected options and are not split per option.
+
+### 3.3 Sources, inference, certainty caps
+
+- **A primary source is required to validate the data.** Every source is
+  treated the same way: primary > secondary > inference + inferred flag.
+  Primary is always preferred.
+- **Primary sources** — official denominational documents: confession,
+  catechism, constitution, minutes, official website.
+- **Secondary sources** — surveys, scholarship. They can validate a stance
+  where they agree; where scholarship/surveys are contested, the answer is
+  "debated" and its certainty is capped (below).
+- **No limit on the number of sources**: add every reliable source, most
+  authoritative first.
+- **Inference when no primary source is found** — a probable stance may be
+  inferred from historical/theological context, with certainty reduced in
+  proportion to how certain the inference is. Always check that the inference
+  is probably a real fact rather than a stereotype. Never record a stereotype.
+  An approximate stance is better than silence when the question applies; leave
+  the answer blank only when the question truly does not apply (which is
+  recorded as apathetic silence, §3.2).
+- **Inferred flag** — every inferred stance must be flagged so the reviewer
+  can filter it. This requires a new `is_inferred` column on `source_refs`
+  (inference with no written source: a provenance row whose citation text
+  describes the basis, URL empty, `is_inferred = 1`). See
+  [Implementation requirements](#implementation-requirements).
+
+**Certainty caps:**
+
+| Source situation | Maximum certainty |
+| --- | --- |
+| Primary source (official document) | `Certain` |
+| Strong secondary source where scholarship is settled | `Certain` |
+| Credible secondary sources (not settled/strong) | `Pretty Sure` |
+| Debated/contested secondary sources | `Leaning` |
+| Inferred stance (no primary source) | `Leaning` — never `Certain` |
+
+`Not Sure` remains available for weakly supported cases. Anything inferred or
+contested tops out at the cap regardless of how plausible it feels.
+
+---
+
+## 4. What the plugin should enforce
+
+Automatic checks the future plugin is expected to make, directly from this
+document:
+
+1. Word counts: answers ≤ 15 (warn above the preferred < 10), descriptions
+   ≤ 35 (warn above 30), labels ≤ 4. Exceptions require essential information
+   or significant accuracy — reviewer judgement.
+2. Option count ≥ 2 (existing validator rule); no upper cap.
+3. Technical-word check in question/answers/descriptions (list-based/flagging
+   help; the label is exempt).
+4. Hidden-dimension scores: numeric 0–100 or `N/A`; `0` is flagged as invalid
+   for hidden dimensions; dropped axes are `N/A`; N/A option cells wherever the
+   axis is dropped.
+5. Tie detection on a question's option scores (all tied / several tied →
+   drop; a single two-way tie → severely reduced relevance).
+6. Option scoring: numbers 0–100 or N/A; N/A is not 0.
+7. Silence: blank answer requires certainty+tolerance equal to exactly one of
+   the two pairs (`Not Sure` + `Discerning`, or `Certain` + `Opposed`); an
+   answered row requires all three fields.
+8. Split: multiple answers allowed; a single certainty/tolerance per
+   (denomination, question); evidence required.
+9. Certainty caps against the source type/flag.
+10. Denominations: family must be an existing family; founded-year format;
+    region 1–4 words; members only for active denominations; description
+    length.
+
+Reviewer judgement stays for: clarity/simplicity of wording, whether options
+are mutually exclusive and exhaustive, whether an inference is a fact rather
+than a stereotype, and the relevance rating itself.
+
+---
+
+## Implementation requirements
+
+Code/data changes this rulebook implies. Until they land, the rules describe
+the target state and the plugin must not assume the engine already behaves
+this way.
+
+1. **Remove the hidden-dimension threshold** in both engines: the Worker
+   (`theocompass-api/src/index.ts`, currently `>= 50`) and the precompute
+   (`scripts/build_precomputed.js`, currently `> 50`). Treat `N/A` (NULL) as
+   "skip this axis"; never treat a numeric value as a pass/fail cut-off.
+   Update the `> 50` references in the methodology document
+   (`Methodology v2.0 simplified.docx`, Steps 2, 7, III.3, IV).
+2. **Clean up hidden-dimension data** after the threshold is gone: the
+   committed master has 164 zero cells and 4 values in 1–49 (all four in
+   `CHR_01`: `social_cons_lib` 30, `div_hum_agency` 20, `literal_crit` 20,
+   `intellect_exper` 40); each is reviewed and becomes `N/A` unless it has a
+   clear rationale. N/A must load as `null`, not `0` (precompute currently does
+   `Number(value) || 0`).
+3. **Silence storage and plumbing**: the admin save handler currently drops any
+   row with a blank answer (even with certainty/tolerance filled); validation
+   must accept only the two C/T pairs for a blank answer; precompute must
+   build a silence entry (blank answer + filled C/T → posture apathetic or
+   hostile, carrying the stored C/T); the Worker must honour a stored
+   non-affirmed posture and its C/T instead of forcing answer-less
+   denominations to apathetic C=0/T=2.
+4. **`source_refs.is_inferred`** column plus admin/API/export support, so
+   inferred provenance can be flagged and filtered.
+5. **`est_members_global` as a range**: D1, the admin API (`numberOrNull`
+   today) and the editor currently accept a single number only; support a
+   range so the rule in §3.1 can be entered.
+6. **Already correct, no change needed**: the 0–100 direction in the quiz
+   (`axisPosition`, `invert` only on certainty); tolerance/certainty label sets
+   and their mappings; the hidden-dimensions coverage (quick only for now).
+
+---
+
+## Appendix — quick data snapshot (for orientation)
+
+From `data/TheoCompass (v2.0) - Hidden Dimensions.csv` (32 rows × 12 axes):
+
+- 216 cells in 51–100
+- 164 cells exactly 0
+- 4 cells in 1–49
+- 0 cells exactly 50
+- 30 of 32 questions have at least one 0; none has all twelve at 0
