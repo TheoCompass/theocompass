@@ -45,6 +45,9 @@ commits_full.txt
 # ---------- local generated output ----------
 output/
 
+# ---------- harness authoring state (local reviews, not shared) ----------
+.theocompass/
+
 # ---------- editor / OS ----------
 .DS_Store
 Thumbs.db

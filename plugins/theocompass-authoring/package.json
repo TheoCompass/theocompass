@@ -1,0 +1,37 @@
+{
+  "name": "theocompass-authoring",
+  "version": "0.1.0",
+  "private": true,
+  "description": "TheoCompass data-authoring workflow for DeepSeek Harness: one question or denomination at a time, a per-item implement / not implement checklist with rationale and sources, and review-gated writes through the admin API.",
+  "type": "module",
+  "license": "MIT",
+  "exports": {
+    ".": "./index.js"
+  },
+  "files": [
+    "index.js",
+    "lib",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "engines": {
+    "dsh": ">=0.2.2-0 <0.3.0"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "plugin",
+    "theocompass",
+    "authoring",
+    "review"
+  ]
+}

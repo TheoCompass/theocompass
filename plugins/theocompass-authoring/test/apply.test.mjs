@@ -1,0 +1,139 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { planDenomination, planQuestionContent, planQuestionHidden } from '../lib/apply.js';
+import { AXIS_KEYS } from '../../../shared/rules/labels.js';
+
+const it = (key, target, value) => ({ key, target, value, label: key, rationale: 'r', sources: [], decision: 'implement', appliedAt: null });
+
+const questionRecord = {
+  id: 'GOD_01',
+  options: [
+    { id: 'GOD_01_A01', answer_text: 'One God in three persons', theological_label: 'Trinitarian', description: 'desc A01' },
+    { id: 'GOD_01_A02', answer_text: 'One God in three modes', theological_label: 'Modalist', description: 'desc A02' },
+  ],
+  hidden_dimensions: null,
+};
+
+test('question content: edits existing option fields and sends the full option list', () => {
+  const plan = planQuestionContent(
+    'GOD_01',
+    questionRecord,
+    [
+      it('a', 'option:GOD_01_A01:answer_text', '  One God, three co-equal persons  '),
+      it('b', 'option:GOD_01_A02:description', 'Updated description'),
+    ],
+  );
+  assert.equal(plan.ok, true);
+  assert.equal(plan.method, 'PATCH');
+  assert.equal(plan.path, '/api/admin/questions/GOD_01');
+  assert.deepEqual(plan.body.options, [
+    { id: 'GOD_01_A01', answer_text: 'One God, three co-equal persons', theological_label: 'Trinitarian', description: 'desc A01' },
+    { id: 'GOD_01_A02', answer_text: 'One God in three modes', theological_label: 'Modalist', description: 'Updated description' },
+  ]);
+  assert.deepEqual(plan.applied.map((i) => i.key), ['a', 'b']);
+});
+
+test('question content: rejects unsupported fields, unknown options and empty answer text', () => {
+  const unsupported = planQuestionContent('GOD_01', questionRecord, [it('a', 'option:GOD_01_A01:scoring', 'x')]);
+  assert.equal(unsupported.ok, false);
+  assert.match(unsupported.errors[0].message, /unsupported target/);
+  const unknown = planQuestionContent('GOD_01', questionRecord, [it('a', 'option:GOD_01_A99:answer_text', 'x')]);
+  assert.equal(unknown.ok, false);
+  assert.match(unknown.errors[0].message, /not on question/);
+  const empty = planQuestionContent('GOD_01', questionRecord, [it('a', 'option:GOD_01_A01:answer_text', '   ')]);
+  assert.equal(empty.ok, false);
+  const nonString = planQuestionContent('GOD_01', questionRecord, [it('a', 'option:GOD_01_A01:answer_text', 7)]);
+  assert.equal(nonString.ok, false);
+});
+
+test('hidden scoring: merges into the 12 axes, keeps untouched values, encodes N/A', () => {
+  const record = {
+    id: 'GOD_01',
+    hidden_dimensions: { Theol_Cons_Lib: 85, Social_Cons_Lib: 40, Literal_Crit: 0 },
+  };
+  const plan = planQuestionHidden('GOD_01', record, [
+    it('a', 'hidden:theol_cons_lib', '20'),
+    it('b', 'hidden:Social_Cons_Lib', 'N/A'),
+    it('c', 'hidden:Literal_Crit', null),
+  ]);
+  assert.equal(plan.ok, true);
+  assert.equal(plan.path, '/api/admin/questions/GOD_01/hidden');
+  assert.deepEqual(Object.keys(plan.body.axes), [...AXIS_KEYS]);
+  assert.equal(plan.body.axes.Theol_Cons_Lib, 20);
+  assert.equal(plan.body.axes.Social_Cons_Lib, 'N/A');
+  assert.equal(plan.body.axes.Literal_Crit, 'N/A');
+  assert.equal(plan.body.axes.Intellect_Exper, 'N/A');
+  assert.deepEqual(plan.applied.map((i) => i.key), ['a', 'b', 'c']);
+});
+
+test('hidden scoring: rejects out-of-range values and unknown axes', () => {
+  const high = planQuestionHidden('GOD_01', questionRecord, [it('a', 'hidden:Theol_Cons_Lib', 101)]);
+  assert.equal(high.ok, false);
+  const negative = planQuestionHidden('GOD_01', questionRecord, [it('a', 'hidden:Theol_Cons_Lib', -1)]);
+  assert.equal(negative.ok, false);
+  const wrong = planQuestionHidden('GOD_01', questionRecord, [it('a', 'hidden:Not_An_Axis', 50)]);
+  assert.equal(wrong.ok, false);
+  const text = planQuestionHidden('GOD_01', questionRecord, [it('a', 'hidden:Theol_Cons_Lib', 'high')]);
+  assert.equal(text.ok, false);
+});
+
+const denomData = {
+  denomination: { id: 'DENOM_001', name: 'The Apostolic Church', family: 'Apostolic & Early Christianity', description: 'Old desc', founded_year: 'c. 30 AD', est_members_global: 100 },
+  answers: [
+    { question_id: 'GOD_01', answer_text: 'One God in three persons', certainty: 'Certain', tolerance: 'Discerning', option_ids: ['GOD_01_A01'] },
+  ],
+  questions: [
+    { id: 'GOD_01', options: [{ id: 'GOD_01_A01' }, { id: 'GOD_01_A02' }] },
+    { id: 'GOD_04', options: [{ id: 'GOD_04_A01' }, { id: 'GOD_04_A02' }] },
+  ],
+};
+
+test('denomination: profile fields, answer fields and a new answer in one PATCH', () => {
+  const plan = planDenomination('DENOM_001', denomData, [
+    it('d', 'denomination:description', '  New description  '),
+    it('m', 'denomination:est_members_global', 25000000),
+    it('c', 'answer:GOD_01:certainty', 'Leaning'),
+    it('t', 'answer:GOD_01:tolerance', 'Opposed'),
+    it('o', 'answer:GOD_01:option_ids', ['GOD_01_A02']),
+    it('n', 'answer:GOD_04:option_ids', ['GOD_04_A01']),
+  ]);
+  assert.equal(plan.ok, true);
+  assert.equal(plan.path, '/api/admin/denominations/DENOM_001');
+  assert.equal(plan.body.description, 'New description');
+  assert.equal(plan.body.est_members_global, 25000000);
+  const god01 = plan.body.answers.find((a) => a.question_id === 'GOD_01');
+  assert.equal(god01.certainty, 'Leaning');
+  assert.equal(god01.tolerance, 'Opposed');
+  assert.deepEqual(god01.option_ids, ['GOD_01_A02']);
+  const god04 = plan.body.answers.find((a) => a.question_id === 'GOD_04');
+  assert.deepEqual(god04, { question_id: 'GOD_04', answer_text: '', certainty: '', tolerance: '', option_ids: ['GOD_04_A01'] });
+  assert.deepEqual(plan.body.answers.map((a) => a.question_id), ['GOD_01', 'GOD_04']);
+  assert.deepEqual(plan.applied.map((i) => i.key), ['d', 'm', 'c', 't', 'o', 'n']);
+});
+
+test('denomination: text answer clears option_ids; conflict with option_ids is rejected', () => {
+  const text = planDenomination('DENOM_001', denomData, [it('x', 'answer:GOD_01:answer_text', 'A text-only answer')]);
+  assert.equal(text.ok, true);
+  const god01 = text.body.answers.find((a) => a.question_id === 'GOD_01');
+  assert.equal(god01.answer_text, 'A text-only answer');
+  assert.deepEqual(god01.option_ids, []);
+
+  const conflict = planDenomination('DENOM_001', denomData, [
+    it('x', 'answer:GOD_01:answer_text', 'A text-only answer'),
+    it('y', 'answer:GOD_01:option_ids', ['GOD_01_A01']),
+  ]);
+  assert.equal(conflict.ok, false);
+  assert.match(conflict.errors[0].message, /both answer_text and option_ids/);
+});
+
+test('denomination: rejects bad values, unknown questions/options and empty answers', () => {
+  assert.equal(planDenomination('DENOM_001', denomData, [it('e', 'denomination:est_members_global', '10-20 million')]).ok, false);
+  assert.equal(planDenomination('DENOM_001', denomData, [it('q', 'answer:GOD_99:certainty', 'Certain')]).ok, false);
+  assert.equal(planDenomination('DENOM_001', denomData, [it('o', 'answer:GOD_01:option_ids', ['GOD_04_A01'])]).ok, false);
+  assert.equal(planDenomination('DENOM_001', denomData, [it('c', 'answer:GOD_01:certainty', 'Pretty sure')]).ok, false);
+  assert.equal(planDenomination('DENOM_001', denomData, [it('c', 'answer:GOD_01:certainty', 'Pretty Sure')]).ok, true);
+  assert.equal(planDenomination('DENOM_001', denomData, [it('e', 'answer:GOD_04:certainty', 'Certain')]).ok, false);
+  assert.equal(planDenomination('DENOM_001', denomData, [it('u', 'answer:new:foo', 'x')]).ok, false);
+  assert.equal(planDenomination('DENOM_001', denomData, [it('u', 'denomination:not_a_field', 'x')]).ok, false);
+  assert.equal(planDenomination('DENOM_001', denomData, [it('u', 'whatever:value', 'x')]).ok, false);
+});

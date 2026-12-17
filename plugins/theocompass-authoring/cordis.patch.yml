@@ -1,0 +1,17 @@
+# theocompass-authoring bundle patch.
+#
+# Inserts one Host plugin row that registers the five `tc_authoring_*` tools
+# (begin, checklist_save, checklist_get, checklist_decide, apply). The row is
+# keyed by id `theocompass-authoring`; override its config from your own
+# profile patch by targeting that id (do not add a second `insert`, which
+# would register the tools twice).
+#
+# Config (all optional):
+#   baseUrl: admin API origin, default http://127.0.0.1:8787
+#            (env THEOCOMPASS_API_BASE overrides when config.baseUrl is unset)
+# The admin code is never stored here: set THEOCOMPASS_ADMIN_CODE in the
+# environment that runs the harness.
+- insert:
+    - id: theocompass-authoring
+      name: 'theocompass-authoring'
+      config: {}

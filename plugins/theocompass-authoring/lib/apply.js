@@ -1,0 +1,309 @@
+/**
+ * Turn approved checklist items into admin-API request bodies.
+ *
+ * The planner is pure: it receives the current record (as returned by the
+ * admin GET endpoint) and the items the user marked `implement`, and returns
+ * either a ready-to-send `{method, path, body}` or per-item errors. Nothing is
+ * written here; `lib/index.js` performs the request through the admin client.
+ *
+ * Target grammar (one item = one piece of data):
+ *   question content : option:<OPTION_ID>:answer_text|description|theological_label
+ *   hidden scoring   : hidden:<AxisKey>
+ *   denomination     : denomination:name|family|founded_year|region_origin|description|est_members_global|is_active
+ *                      answer:<QUESTION_ID>:answer_text|certainty|tolerance|option_ids
+ *
+ * Nothing else is applied: creating/removing options, source rows, question
+ * metadata and 12-axis option scoring are outside this plugin's write path.
+ *
+ * @module theocompass-authoring/apply
+ */
+
+import { ALLOWED_LABELS, AXIS_KEYS } from '../../../shared/rules/labels.js';
+
+const HIDDEN_NA = 'N/A';
+
+/** @typedef {{key: string, target: string, value: unknown}} Item */
+
+/**
+ * @param {string} id Question or denomination id.
+ * @returns {string}
+ */
+function questionPath(id) {
+  return `/api/admin/questions/${encodeURIComponent(id)}`;
+}
+
+/**
+ * @param {string} id
+ * @returns {string}
+ */
+function denominationPath(id) {
+  return `/api/admin/denominations/${encodeURIComponent(id)}`;
+}
+
+/**
+ * @param {Item[]} items
+ * @returns {Record<string, Item[]>}
+ */
+function groupBy(items) {
+  const groups = {};
+  for (const item of items) {
+    const head = item.target.split(':')[0];
+    (groups[head] ??= []).push(item);
+  }
+  return groups;
+}
+
+/**
+ * Plan the PATCH for a `question-content` task.
+ * @param {string} id Question id.
+ * @param {object} record Admin GET `record`.
+ * @param {Item[]} items Implemented items.
+ * @returns {{ok: true, method: 'PATCH', path: string, body: object, applied: Item[]} | {ok: false, errors: Array<{key: string, message: string}>}}
+ */
+export function planQuestionContent(id, record, items) {
+  const errors = [];
+  const options = (Array.isArray(record?.options) ? record.options : []).map((option) => ({
+    id: option.id,
+    answer_text: option.answer_text ?? '',
+    theological_label: option.theological_label ?? '',
+    description: option.description ?? '',
+  }));
+  const byId = new Map(options.map((option) => [option.id, option]));
+  const applied = [];
+  const allowedFields = ['answer_text', 'description', 'theological_label'];
+  for (const item of items) {
+    const [head, optionId, field] = item.target.split(':');
+    if (head !== 'option' || !optionId || !field || !allowedFields.includes(field)) {
+      errors.push({ key: item.key, message: `unsupported target "${item.target}" for question content.` });
+      continue;
+    }
+    const option = byId.get(optionId);
+    if (option === undefined) {
+      errors.push({ key: item.key, message: `option ${optionId} is not on question ${id}.` });
+      continue;
+    }
+    if (typeof item.value !== 'string') {
+      errors.push({ key: item.key, message: `value for ${item.target} must be a string.` });
+      continue;
+    }
+    const value = item.value.trim();
+    if (field !== 'description' && value === '') {
+      errors.push({ key: item.key, message: `value for ${item.target} must not be empty.` });
+      continue;
+    }
+    option[field] = value;
+    applied.push(item);
+  }
+  if (errors.length > 0) return { ok: false, errors };
+  return { ok: true, method: 'PATCH', path: questionPath(id), body: { options }, applied };
+}
+
+/**
+ * Plan the PATCH for a `question-hidden` task.
+ * @param {string} id Question id.
+ * @param {object} record Admin GET `record` (uses `hidden_dimensions`).
+ * @param {Item[]} items Implemented items.
+ * @returns {{ok: true, method: 'PATCH', path: string, body: object, applied: Item[]} | {ok: false, errors: Array<{key: string, message: string}>}}
+ */
+export function planQuestionHidden(id, record, items) {
+  const errors = [];
+  const current = record?.hidden_dimensions ?? null;
+  /** @type {Record<string, unknown>} */
+  const axes = {};
+  for (const axis of AXIS_KEYS) {
+    const value = current && typeof current === 'object' ? current[axis] : null;
+    axes[axis] = value === null || value === undefined ? HIDDEN_NA : value;
+  }
+  const canonical = new Map(AXIS_KEYS.map((axis) => [axis.toLowerCase(), axis]));
+  const applied = [];
+  for (const item of items) {
+    const [head, rawAxis] = item.target.split(':');
+    const axis = head === 'hidden' && typeof rawAxis === 'string' ? canonical.get(rawAxis.toLowerCase()) : undefined;
+    if (axis === undefined) {
+      errors.push({ key: item.key, message: `unsupported target "${item.target}" for hidden scoring (use hidden:<AxisKey>).` });
+      continue;
+    }
+    const raw = item.value;
+    if (raw === null || (typeof raw === 'string' && raw.trim().toUpperCase() === HIDDEN_NA)) {
+      axes[axis] = HIDDEN_NA;
+      applied.push(item);
+      continue;
+    }
+    const text = typeof raw === 'string' ? raw.trim() : raw;
+    const number = typeof text === 'number' ? text : Number(text);
+    if ((typeof text !== 'number' && (typeof text !== 'string' || text === '')) || !Number.isFinite(number) || number < 0 || number > 100) {
+      errors.push({ key: item.key, message: `value for hidden:${axis} must be a number 0-100 or "N/A".` });
+      continue;
+    }
+    axes[axis] = number;
+    applied.push(item);
+  }
+  if (errors.length > 0) return { ok: false, errors };
+  return { ok: true, method: 'PATCH', path: `${questionPath(id)}/hidden`, body: { axes }, applied };
+}
+
+const PROFILE_FIELDS = ['name', 'family', 'founded_year', 'region_origin', 'description', 'est_members_global', 'is_active'];
+const ANSWER_FIELDS = ['answer_text', 'certainty', 'tolerance', 'option_ids'];
+
+/**
+ * Plan the PATCH for a `denomination-data` task.
+ * @param {string} id Denomination id.
+ * @param {object} data Admin GET `data` ({denomination, answers, questions}).
+ * @param {Item[]} items Implemented items.
+ * @returns {{ok: true, method: 'PATCH', path: string, body: object, applied: Item[]} | {ok: false, errors: Array<{key: string, message: string}>}}
+ */
+export function planDenomination(id, data, items) {
+  const errors = [];
+  const body = {};
+  const applied = [];
+
+  /** @type {Map<string, {question_id: string, answer_text: string, certainty: string, tolerance: string, option_ids: string[]}>} */
+  const answers = new Map();
+  for (const answer of Array.isArray(data?.answers) ? data.answers : []) {
+    answers.set(answer.question_id, {
+      question_id: answer.question_id,
+      answer_text: answer.answer_text ?? '',
+      certainty: answer.certainty ?? '',
+      tolerance: answer.tolerance ?? '',
+      option_ids: Array.isArray(answer.option_ids) ? [...answer.option_ids] : [],
+    });
+  }
+  const questions = new Map((Array.isArray(data?.questions) ? data.questions : []).map((q) => [q.id, q]));
+  /** @type {Map<string, string[]>} question -> fields with implemented items */
+  const touched = new Map();
+
+  for (const item of items) {
+    const parts = item.target.split(':');
+    if (parts[0] === 'denomination') {
+      const field = parts[1];
+      if (!PROFILE_FIELDS.includes(field) || parts.length !== 2) {
+        errors.push({ key: item.key, message: `unsupported target "${item.target}" for denomination data.` });
+        continue;
+      }
+      const value = item.value;
+      if (field === 'is_active') {
+        if (typeof value !== 'boolean') {
+          errors.push({ key: item.key, message: 'is_active must be true or false.' });
+          continue;
+        }
+        body.is_active = value;
+        applied.push(item);
+        continue;
+      }
+      if (field === 'est_members_global') {
+        if (value === null || value === '') {
+          body.est_members_global = null;
+          applied.push(item);
+          continue;
+        }
+        if (typeof value !== 'number' || !Number.isFinite(value)) {
+          errors.push({ key: item.key, message: 'est_members_global must be a finite number of members (or null); ranges are not accepted by the admin API.' });
+          continue;
+        }
+        body.est_members_global = value;
+        applied.push(item);
+        continue;
+      }
+      if (typeof value !== 'string') {
+        errors.push({ key: item.key, message: `${field} must be a string.` });
+        continue;
+      }
+      const text = value.trim();
+      if ((field === 'name' || field === 'family' || field === 'description') && text === '') {
+        errors.push({ key: item.key, message: `${field} must not be empty.` });
+        continue;
+      }
+      body[field] = text;
+      applied.push(item);
+      continue;
+    }
+    if (parts[0] === 'answer' && parts.length === 3) {
+      const qid = parts[1];
+      const field = parts[2];
+      if (!ANSWER_FIELDS.includes(field)) {
+        errors.push({ key: item.key, message: `unsupported answer field "${field}" (use answer:<QID>:answer_text|certainty|tolerance|option_ids).` });
+        continue;
+      }
+      const question = questions.get(qid);
+      if (question === undefined) {
+        errors.push({ key: item.key, message: `question ${qid} was not found.` });
+        continue;
+      }
+      let answer = answers.get(qid);
+      if (answer === undefined) {
+        answer = { question_id: qid, answer_text: '', certainty: '', tolerance: '', option_ids: [] };
+        answers.set(qid, answer);
+      }
+      const value = item.value;
+      if (field === 'certainty' || field === 'tolerance') {
+        const allowed = ALLOWED_LABELS[field];
+        if (typeof value !== 'string' || (value !== '' && !allowed.includes(value))) {
+          errors.push({ key: item.key, message: `${field} for ${qid} must be one of: ${allowed.join(', ')} (or "" to clear).` });
+          continue;
+        }
+        answer[field] = value;
+        applied.push(item);
+        (touched.get(qid) ?? touched.set(qid, []).get(qid)).push(field);
+        continue;
+      }
+      if (field === 'answer_text') {
+        if (typeof value !== 'string' || value.trim() === '') {
+          errors.push({ key: item.key, message: 'answer_text must be a non-empty string.' });
+          continue;
+        }
+        answer.answer_text = value.trim();
+        answer.option_ids = [];
+        applied.push(item);
+        (touched.get(qid) ?? touched.set(qid, []).get(qid)).push(field);
+        continue;
+      }
+      // option_ids
+      if (!Array.isArray(value) || value.some((entry) => typeof entry !== 'string' || entry.trim() === '')) {
+        errors.push({ key: item.key, message: 'option_ids must be an array of option ids.' });
+        continue;
+      }
+      const known = new Set((question.options ?? []).map((option) => option.id));
+      const unknown = value.find((entry) => !known.has(entry));
+      if (unknown !== undefined) {
+        errors.push({ key: item.key, message: `option ${unknown} is not on question ${qid}.` });
+        continue;
+      }
+      answer.option_ids = [...value];
+      applied.push(item);
+      (touched.get(qid) ?? touched.set(qid, []).get(qid)).push(field);
+      continue;
+    }
+    errors.push({ key: item.key, message: `unsupported target "${item.target}" for denomination data.` });
+  }
+
+  // An answer is either option-backed (the server derives the display text
+  // from option_ids) or free text. Both at once would silently discard text.
+  for (const [qid, fields] of touched) {
+    if (fields.includes('answer_text') && fields.includes('option_ids')) {
+      errors.push({ key: '', message: `question ${qid} has both answer_text and option_ids items; pick one representation.` });
+    }
+    const answer = answers.get(qid);
+    if (answer && answer.answer_text === '' && answer.option_ids.length === 0) {
+      errors.push({ key: '', message: `question ${qid} would end up with an empty answer; add option_ids or answer_text for it.` });
+    }
+  }
+  if (errors.length > 0) return { ok: false, errors };
+
+  if (touched.size > 0) {
+    body.answers = [...answers.values()].sort((a, b) => a.question_id.localeCompare(b.question_id));
+  }
+  if (Object.keys(body).length === 0) {
+    return { ok: false, errors: [{ key: '', message: 'no supported items to apply.' }] };
+  }
+  return { ok: true, method: 'PATCH', path: denominationPath(id), body, applied };
+}
+
+/**
+ * Group items by their target head (`option`, `hidden`, `denomination`, `answer`).
+ * Exposed for tests and diagnostics.
+ * @param {Item[]} items
+ * @returns {Record<string, Item[]>}
+ */
+export function targetsByHead(items) {
+  return groupBy(items);
+}
