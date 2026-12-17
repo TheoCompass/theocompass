@@ -1,6 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { missingTargets, planDenomination, planQuestionContent, planQuestionHidden } from '../lib/apply.js';
+import {
+  expectedTargets,
+  missingTargets,
+  planDenomination,
+  planQuestionContent,
+  planQuestionHidden,
+  scopeQuestions,
+} from '../lib/apply.js';
 import { AXIS_KEYS } from '../../../shared/rules/labels.js';
 
 const it = (key, target, value) => ({ key, target, value, label: key, rationale: 'r', sources: [], decision: 'implement', appliedAt: null });
@@ -83,7 +90,13 @@ const denomData = {
     { question_id: 'GOD_01', answer_text: 'One God in three persons', certainty: 'Certain', tolerance: 'Discerning', option_ids: ['GOD_01_A01'] },
   ],
   questions: [
-    { id: 'GOD_01', options: [{ id: 'GOD_01_A01' }, { id: 'GOD_01_A02' }] },
+    {
+      id: 'GOD_01',
+      options: [
+        { id: 'GOD_01_A01', answer_text: 'One God in three persons' },
+        { id: 'GOD_01_A02', answer_text: 'One God in three modes' },
+      ],
+    },
     { id: 'GOD_04', options: [{ id: 'GOD_04_A01' }, { id: 'GOD_04_A02' }] },
   ],
 };
@@ -124,6 +137,57 @@ test('denomination: text answer clears option_ids; conflict with option_ids is r
   ]);
   assert.equal(conflict.ok, false);
   assert.match(conflict.errors[0].message, /both answer_text and option_ids/);
+
+  // Approving both is fine when the approved text is exactly what the
+  // approved option_ids resolve to — in either order.
+  const pair = [
+    it('x', 'answer:GOD_01:answer_text', 'One God in three modes'),
+    it('y', 'answer:GOD_01:option_ids', ['GOD_01_A02']),
+  ];
+  for (const items of [pair, [...pair].reverse()]) {
+    const both = planDenomination('DENOM_001', denomData, items);
+    assert.equal(both.ok, true);
+    const a = both.body.answers.find((x) => x.question_id === 'GOD_01');
+    assert.equal(a.answer_text, 'One God in three modes');
+    assert.deepEqual(a.option_ids, ['GOD_01_A02']);
+  }
+});
+
+test('denomination scopes slice question sets by nested mode flags', () => {
+  const q = (id, modes) => ({ id, modes });
+  const questions = [
+    q('Q_QUICK', { quick: true, standard: true, deep: true }),
+    q('Q_STD', { quick: false, standard: true, deep: true }),
+    q('Q_DEEP', { quick: false, standard: false, deep: true }),
+  ];
+  assert.deepEqual(scopeQuestions(questions, 'quick').map((x) => x.id), ['Q_QUICK']);
+  assert.deepEqual(scopeQuestions(questions, 'standard-extra').map((x) => x.id), ['Q_STD']);
+  assert.deepEqual(scopeQuestions(questions, 'deep-extra').map((x) => x.id), ['Q_DEEP']);
+  assert.equal(scopeQuestions(questions).length, 3);
+  assert.equal(scopeQuestions(questions, 'all').length, 3);
+
+  const record = { questions };
+  assert.deepEqual(expectedTargets('denomination-data', record, 'metadata'), [
+    'denomination:name',
+    'denomination:family',
+    'denomination:founded_year',
+    'denomination:region_origin',
+    'denomination:description',
+    'denomination:est_members_global',
+    'denomination:is_active',
+  ]);
+  assert.deepEqual(expectedTargets('denomination-data', record, 'quick'), [
+    'answer:Q_QUICK:answer_text',
+    'answer:Q_QUICK:certainty',
+    'answer:Q_QUICK:tolerance',
+    'answer:Q_QUICK:option_ids',
+  ]);
+  assert.equal(expectedTargets('denomination-data', record, 'standard-extra').length, 4);
+  assert.equal(expectedTargets('denomination-data', record, 'deep-extra').length, 4);
+  // all/default: 7 profile fields + 4 fields for each of the 3 questions
+  assert.equal(expectedTargets('denomination-data', record).length, 7 + 12);
+  // metadata scope never asks for answers
+  assert.equal(missingTargets('denomination-data', record, [{ target: 'denomination:name' }], 'metadata').length, 6);
 });
 
 test('denomination: rejects bad values, unknown questions/options and empty answers', () => {

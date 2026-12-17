@@ -48,6 +48,25 @@ export const DECISIONS = Object.freeze(['pending', 'implement', 'not_implement']
  */
 export const KINDS = Object.freeze(['change', 'keep']);
 
+/**
+ * Slices of denomination data that can be reviewed on their own. The mode
+ * flags nest (`quick ⊆ standard ⊆ deep`), so "standard minus quick" and
+ * "deep minus standard and quick" are the new rows each mode adds.
+ */
+export const DENOMINATION_SCOPES = Object.freeze({
+  all: { title: 'Denomination data — profile and every mode' },
+  metadata: { title: 'Denomination data — profile only' },
+  quick: { title: 'Denomination data — quick mode answers and stance' },
+  'standard-extra': { title: 'Denomination data — standard minus quick (answers and stance)' },
+  'deep-extra': { title: 'Denomination data — deep minus standard and quick (answers and stance)' },
+});
+
+/** Scope used when a denomination task does not name one. */
+export const DENOMINATION_DEFAULT_SCOPE = 'all';
+
+/** Longest accepted user comment, in characters. */
+export const COMMENT_MAX = 2000;
+
 
 const ENTITY_ID = /^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$/;
 
@@ -73,19 +92,42 @@ export function normalizeEntityId(id) {
 }
 
 /**
- * Canonical task key: `<phase>:<id>`.
+ * Canonical task key: `<phase>:<id>`, or `<phase>:<scope>:<id>` for
+ * denomination data.
  * @param {string} phase Phase name.
  * @param {string} id Entity id.
+ * @param {string} [scope] Denomination scope (ignored for other phases).
  * @returns {string}
  */
-export function taskKeyOf(phase, id) {
+export function taskKeyOf(phase, id, scope) {
+  if (phase === 'denomination-data') {
+    return `${phase}:${scope ?? DENOMINATION_DEFAULT_SCOPE}:${id}`;
+  }
   return `${phase}:${id}`;
+}
+
+/**
+ * Validate a denomination scope, defaulting to `all`.
+ * @param {unknown} scope Candidate scope.
+ * @returns {{ok: true, scope: string} | {ok: false, error: string}}
+ */
+export function normalizeScope(scope) {
+  if (scope === undefined || scope === null || scope === '') {
+    return { ok: true, scope: DENOMINATION_DEFAULT_SCOPE };
+  }
+  if (typeof scope !== 'string' || !Object.prototype.hasOwnProperty.call(DENOMINATION_SCOPES, scope)) {
+    return {
+      ok: false,
+      error: `unknown denomination scope "${String(scope)}"; use one of: ${Object.keys(DENOMINATION_SCOPES).join(', ')}.`,
+    };
+  }
+  return { ok: true, scope };
 }
 
 /**
  * Parse a task key back into phase and id.
  * @param {unknown} taskKey Candidate key.
- * @returns {{ok: true, phase: string, id: string, entity: string} | {ok: false, error: string}}
+ * @returns {{ok: true, phase: string, id: string, entity: string, scope?: string} | {ok: false, error: string}}
  */
 export function parseTaskKey(taskKey) {
   if (typeof taskKey !== 'string') {
@@ -96,7 +138,7 @@ export function parseTaskKey(taskKey) {
     return { ok: false, error: `taskKey "${taskKey}" must look like "<phase>:<id>".` };
   }
   const phase = taskKey.slice(0, at);
-  const id = normalizeEntityId(taskKey.slice(at + 1));
+  const rest = taskKey.slice(at + 1);
   const info = phaseInfo(phase);
   if (info === null) {
     return {
@@ -104,6 +146,22 @@ export function parseTaskKey(taskKey) {
       error: `unknown phase "${phase}"; use one of: ${Object.keys(PHASES).join(', ')}.`,
     };
   }
+  if (info.entity === 'denomination') {
+    const parts = rest.split(':');
+    let scope = DENOMINATION_DEFAULT_SCOPE;
+    let rawId = rest;
+    if (parts.length === 2) {
+      [scope, rawId] = parts;
+    } else if (parts.length > 2) {
+      return { ok: false, error: `taskKey "${taskKey}" must look like "denomination-data:<scope>:<id>".` };
+    }
+    const scoped = normalizeScope(scope);
+    if (!scoped.ok) return scoped;
+    const id = normalizeEntityId(rawId);
+    if (id === null) return { ok: false, error: `invalid entity id in taskKey "${taskKey}".` };
+    return { ok: true, phase, id, entity: info.entity, scope: scoped.scope };
+  }
+  const id = normalizeEntityId(rest);
   if (id === null) {
     return { ok: false, error: `invalid entity id in taskKey "${taskKey}".` };
   }
@@ -177,6 +235,7 @@ export function normalizeItem(raw, index) {
       sources,
       decision: 'pending',
       appliedAt: null,
+      comment: '',
     },
   };
 }
@@ -241,33 +300,96 @@ export function normalizeItems(rawItems) {
 }
 
 /**
- * Apply user decisions to an item list.
+ * Normalize one reviewer value: a bare decision string, or an object
+ * `{decision?, comment?}` where the comment is the reviewer's free-text note
+ * for that item.
+ * @param {unknown} raw Reviewer value.
+ * @returns {{ok: true, decision?: string, comment?: string} | {ok: false, error: string}}
+ */
+function readReviewerValue(raw) {
+  const normalizeDecision = (value) => {
+    if (typeof value !== 'string') return null;
+    const decision = value.trim().toLowerCase().replace(/[\s-]+/g, '_');
+    return decision === 'implement' || decision === 'not_implement' || decision === 'pending' ? decision : null;
+  };
+  if (typeof raw === 'string') {
+    const decision = normalizeDecision(raw);
+    return decision === null
+      ? { ok: false, error: 'must be "implement", "not_implement" or "pending".' }
+      : { ok: true, decision };
+  }
+  if (raw === null || typeof raw !== 'object' || Array.isArray(raw)) {
+    return { ok: false, error: 'must be "implement", "not_implement" or "pending", or {decision?, comment?}.' };
+  }
+  const record = /** @type {Record<string, unknown>} */ (raw);
+  const out = {};
+  if (record.decision !== undefined) {
+    const decision = normalizeDecision(record.decision);
+    if (decision === null) {
+      return { ok: false, error: 'decision must be "implement", "not_implement" or "pending".' };
+    }
+    out.decision = decision;
+  }
+  if (record.comment !== undefined) {
+    if (typeof record.comment !== 'string') return { ok: false, error: 'comment must be a string.' };
+    const comment = record.comment.trim();
+    if (comment.length > COMMENT_MAX) {
+      return { ok: false, error: `comment is longer than ${COMMENT_MAX} characters.` };
+    }
+    out.comment = comment;
+  }
+  if (out.decision === undefined && out.comment === undefined) {
+    return { ok: false, error: 'needs a decision and/or a comment.' };
+  }
+  return { ok: true, ...out };
+}
+
+/**
+ * Apply reviewer changes to an item list. A value may be a decision string or
+ * an object `{decision?, comment?}`; a comment alone never changes the
+ * decision, and writing a comment on an approved-and-applied item keeps the
+ * apply receipt intact.
  * @param {object[]} items Current items.
- * @param {Record<string, unknown>} decisions Map of item key -> decision.
+ * @param {Record<string, unknown>} decisions Map of item key -> decision or reviewer value.
  * @returns {{ok: true, items: object[]} | {ok: false, errors: string[]}}
  */
 export function applyDecisions(items, decisions) {
   if (decisions === null || typeof decisions !== 'object' || Array.isArray(decisions)) {
-    return { ok: false, errors: ['decisions must be an object mapping item keys to "implement" or "not_implement".'] };
+    return {
+      ok: false,
+      errors: ['decisions must be an object mapping item keys to a decision or {decision?, comment?}.'],
+    };
   }
   const errors = [];
+  const values = new Map();
   const byKey = new Map(items.map((item) => [item.key, item]));
   for (const [key, raw] of Object.entries(decisions)) {
     if (!byKey.has(key)) {
       errors.push(`unknown item key "${key}".`);
       continue;
     }
-    const decision = typeof raw === 'string' ? raw.trim().toLowerCase().replace(/[\s-]+/g, '_') : '';
-    if (decision !== 'implement' && decision !== 'not_implement' && decision !== 'pending') {
-      errors.push(`decision for "${key}" must be "implement", "not_implement" or "pending".`);
+    const parsed = readReviewerValue(raw);
+    if (!parsed.ok) {
+      errors.push(`value for "${key}" ${parsed.error}`);
+      continue;
     }
+    values.set(key, parsed);
   }
   if (errors.length > 0) return { ok: false, errors };
   const next = items.map((item) => {
     if (!Object.prototype.hasOwnProperty.call(decisions, item.key)) return item;
-    const decision = String(decisions[item.key]).trim().toLowerCase().replace(/[\s-]+/g, '_');
-    // Flipping a decision invalidates an earlier apply receipt for that item.
-    return { ...item, decision, appliedAt: decision === 'implement' ? item.appliedAt ?? null : null };
+    const value = values.get(item.key);
+    let updated = { ...item };
+    if (value.comment !== undefined) updated.comment = value.comment;
+    if (value.decision !== undefined && value.decision !== item.decision) {
+      // Flipping a decision invalidates an earlier apply receipt for that item.
+      updated = {
+        ...updated,
+        decision: value.decision,
+        appliedAt: value.decision === 'implement' ? item.appliedAt ?? null : null,
+      };
+    }
+    return updated;
   });
   return { ok: true, items: next };
 }
@@ -297,4 +419,13 @@ export function summarize(items) {
  */
 export function approvedUnapplied(items) {
   return items.filter((item) => item.decision === 'implement' && !item.appliedAt);
+}
+
+/**
+ * Number of items carrying a reviewer comment.
+ * @param {object[]} items Items.
+ * @returns {number}
+ */
+export function commentedCount(items) {
+  return items.filter((item) => typeof item.comment === 'string' && item.comment.trim() !== '').length;
 }

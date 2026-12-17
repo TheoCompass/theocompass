@@ -23,14 +23,20 @@
 
 import { defineTool } from './lib/tool.js';
 import {
+  COMMENT_MAX,
+  DENOMINATION_DEFAULT_SCOPE,
+  DENOMINATION_SCOPES,
   PHASES,
   approvedUnapplied,
   applyDecisions,
+  commentedCount,
   normalizeEntityId,
   normalizeItems,
+  normalizeScope,
   parseTaskKey,
   phaseInfo,
   summarize,
+  taskKeyOf,
 } from './lib/checklist.js';
 import { beginReview, readReview, writeReview } from './lib/store.js';
 import {
@@ -59,6 +65,7 @@ const ITEM_SCHEMA = {
     sources: { type: 'array', required: true, items: { type: 'object' } },
     decision: { type: 'string', required: true },
     appliedAt: {},
+    comment: { type: 'string' },
   },
 };
 
@@ -71,10 +78,12 @@ const REVIEW_SCHEMA = {
     phase: { type: 'string', required: true },
     entity: { type: 'string', required: true },
     id: { type: 'string', required: true },
+    scope: { type: 'string' },
     title: { type: 'string', required: true },
     ruleSection: { type: 'string', required: true },
     createdAt: { type: 'string', required: true },
     updatedAt: { type: 'string', required: true },
+    note: { type: 'string' },
     items: { type: 'array', required: true, items: ITEM_SCHEMA },
   },
 };
@@ -98,7 +107,8 @@ function describeReview(review) {
   const s = summarize(review.items);
   return [
     `${review.taskKey} — ${review.title}`,
-    `items: ${review.items.length} (change ${s.change}, keep ${s.keep}; implement ${s.implement}, not_implement ${s.not_implement}, pending ${s.pending}, applied ${s.applied})`,
+    `items: ${review.items.length} (change ${s.change}, keep ${s.keep}; implement ${s.implement}, not_implement ${s.not_implement}, pending ${s.pending}, applied ${s.applied}; commented ${commentedCount(review.items)})`,
+    ...(typeof review.note === 'string' && review.note.trim() !== '' ? [`reviewer note: ${review.note}`] : []),
     `rules: ${review.ruleSection}`,
   ].join('\n');
 }
@@ -112,9 +122,10 @@ function describeReview(review) {
 async function requireReview(cwd, taskKey) {
   const parsed = parseTaskKey(taskKey);
   if (!parsed.ok) throw new Error(parsed.error);
-  const review = await readReview(cwd, parsed.phase + ':' + parsed.id);
+  const canonicalKey = taskKeyOf(parsed.phase, parsed.id, parsed.scope);
+  const review = await readReview(cwd, canonicalKey);
   if (review === null) {
-    throw new Error(`No review exists for "${parsed.phase}:${parsed.id}" yet. Call tc_authoring_begin first.`);
+    throw new Error(`No review exists for "${canonicalKey}" yet. Call tc_authoring_begin first.`);
   }
   return review;
 }
@@ -142,12 +153,20 @@ export function apply(ctx, config) {
       description:
         'Start or resume the single-entity, single-stage TheoCompass authoring review. The phase is one of ' +
         PHASE_NAMES.join(', ') +
-        ' (always worked in that order, one question or denomination at a time). Creates the review file for exactly this phase + id, ' +
+        ' (always worked in that order, one question or denomination at a time). Creates the review file for exactly this phase + id ' +
+        '(plus scope for denomination-data), ' +
         'or returns the existing review with its items and decisions intact (never resets a review). ' +
+        'For denomination-data pass scope to slice the review: "all" (default: profile + every mode), "metadata" (profile only), ' +
+        '"quick" (quick-mode questions), "standard-extra" (standard minus quick), "deep-extra" (deep minus standard and quick). ' +
         'Call this first; then draft the proposals and record them with tc_authoring_checklist_save.',
       parameters: {
         phase: { type: 'string', description: `One of: ${PHASE_NAMES.join(', ')}.`, required: true },
         id: { type: 'string', description: 'Question id (e.g. GOD_01) or denomination id (e.g. DENOM_001), matching the phase.', required: true },
+        scope: {
+          type: 'string',
+          description:
+            'denomination-data only: one of ' + Object.keys(DENOMINATION_SCOPES).join(', ') + ' (default "all"). Not allowed for question phases.',
+        },
       },
       output: {
         schema: {
@@ -160,6 +179,7 @@ export function apply(ctx, config) {
             phase: { type: 'string', required: true },
             entity: { type: 'string', required: true },
             id: { type: 'string', required: true },
+            scope: { type: 'string' },
             review: { ...REVIEW_SCHEMA, required: true },
             summary: { type: 'string', required: true },
           },
@@ -177,8 +197,15 @@ export function apply(ctx, config) {
         if (id === null) {
           throw new Error('id must be a single question or denomination id such as "GOD_01" or "DENOM_001".');
         }
+        const isDenomination = args.phase === 'denomination-data';
+        if (!isDenomination && args.scope !== undefined) {
+          throw new Error('scope only applies to denomination-data reviews; drop it for question phases.');
+        }
+        const scoped = normalizeScope(args.scope);
+        if (!scoped.ok) throw new Error(scoped.error);
+        const scope = isDenomination ? scoped.scope : null;
         const cwd = workspaceOf(exec);
-        const { review, created } = await beginReview(cwd, args.phase, id);
+        const { review, created } = await beginReview(cwd, args.phase, id, scope ?? undefined);
         return {
           ok: true,
           created,
@@ -186,6 +213,7 @@ export function apply(ctx, config) {
           phase: review.phase,
           entity: review.entity,
           id: review.id,
+          ...(review.scope === undefined ? {} : { scope: review.scope }),
           review,
           summary: `${created ? 'Created' : 'Resumed'} review ${review.taskKey}.\n${describeReview(review)}\nStage rules: ${review.ruleSection}`,
         };
@@ -205,7 +233,8 @@ export function apply(ctx, config) {
         'Each item: key (unique, stable), target (which piece of data), label (short human title), kind ("change" | "keep"), before (current value, for ' +
         'display), value (proposed value, or the current value for keep), rationale (why), sources (array of {title, url} or strings; required for ' +
         'change items in generate mode). Saved items start as decision "pending"; the user then marks each "implement" or "not_implement" in the ' +
-        'checklist and you record that with tc_authoring_checklist_decide. "implement" on a keep item means keep the current value as is (nothing is written). ' +
+        'checklist (optionally adding a comment per item) and you record that with tc_authoring_checklist_decide. Re-saving keeps the reviewer ' +
+        'decision and comment for items whose target, before and value are unchanged. "implement" on a keep item means keep the current value as is (nothing is written). ' +
         TARGET_GRAMMAR,
       parameters: {
         taskKey: { type: 'string', description: 'Task key returned by tc_authoring_begin, e.g. "question-content:GOD_01".', required: true },
@@ -240,7 +269,27 @@ export function apply(ctx, config) {
         const existing = await requireReview(cwd, args.taskKey);
         const normalized = normalizeItems(args.items);
         if (!normalized.ok) throw new Error(`Checklist not saved:\n- ${normalized.errors.join('\n- ')}`);
-        const review = await writeReview(cwd, { ...existing, items: normalized.items });
+        // Keep the reviewer work when an assistant re-saves a checklist: an
+        // item that still proposes the same value keeps its decision and
+        // comment; a changed proposal goes back to pending but keeps the note.
+        const previous = new Map(existing.items.map((item) => [item.key, item]));
+        const items = normalized.items.map((item) => {
+          const prev = previous.get(item.key);
+          if (prev === undefined) return item;
+          const unchanged =
+            prev.target === item.target &&
+            prev.kind === item.kind &&
+            JSON.stringify(prev.before) === JSON.stringify(item.before) &&
+            JSON.stringify(prev.value) === JSON.stringify(item.value);
+          return {
+            ...item,
+            comment: typeof prev.comment === 'string' ? prev.comment : '',
+            ...(unchanged
+              ? { decision: prev.decision ?? 'pending', appliedAt: prev.appliedAt ?? null }
+              : { decision: 'pending', appliedAt: null }),
+          };
+        });
+        const review = await writeReview(cwd, { ...existing, items });
         return {
           ok: true,
           taskKey: review.taskKey,
@@ -286,15 +335,18 @@ export function apply(ctx, config) {
       name: 'tc_authoring_checklist_decide',
       description:
         'Record the user\'s per-item review decisions for one checklist. Pass decisions as an object mapping item key -> "implement" or "not_implement" ' +
-        '(or "pending" to reset). Keys that were not sent keep their current decision. Call this whenever the user submits the interactive checklist, ' +
+        '(or "pending" to reset), or -> {decision?: "implement"|"not_implement"|"pending", comment?: "..."} to also store the reviewer comment ' +
+        'for that item (a comment alone leaves the decision unchanged). A top-level "note" stores the reviewer overall comment on the checklist. ' +
+        'Keys that were not sent keep their current decision and comment. Call this whenever the user submits the interactive checklist, ' +
         'then report the resulting counts and apply only when the user is done deciding.',
       parameters: {
-        taskKey: { type: 'string', description: 'Task key, e.g. "question-content:GOD_01".', required: true },
+        taskKey: { type: 'string', description: 'Task key, e.g. "question-content:GOD_01" or "denomination-data:quick:DENOM_001".', required: true },
         decisions: {
           type: 'object',
-          description: 'Map of item key -> "implement" | "not_implement" | "pending".',
+          description: 'Map of item key -> "implement" | "not_implement" | "pending" | {decision?, comment?}.',
           required: true,
         },
+        note: { type: 'string', description: `Optional reviewer comment on the whole checklist (max ${COMMENT_MAX} characters).` },
       },
       output: {
         schema: {
@@ -316,7 +368,14 @@ export function apply(ctx, config) {
         const review = await requireReview(cwd, args.taskKey);
         const result = applyDecisions(review.items, args.decisions);
         if (!result.ok) throw new Error(`Decisions not recorded:\n- ${result.errors.join('\n- ')}`);
-        const next = await writeReview(cwd, { ...review, items: result.items });
+        let note = review.note;
+        if (args.note !== undefined) {
+          if (typeof args.note !== 'string') throw new Error('note must be a string.');
+          const trimmed = args.note.trim();
+          if (trimmed.length > COMMENT_MAX) throw new Error(`note is longer than ${COMMENT_MAX} characters.`);
+          note = trimmed;
+        }
+        const next = await writeReview(cwd, { ...review, ...(note === undefined ? {} : { note }), items: result.items });
         return { ok: true, taskKey: next.taskKey, review: next, summary: `Recorded decisions.\n${describeReview(next)}` };
       },
     }),
@@ -328,6 +387,7 @@ export function apply(ctx, config) {
       description:
         'Write the items the user marked "implement" (and not yet applied) to the TheoCompass admin API and mark them applied. ' +
         'Only approved items are sent; "pending" and "not_implement" items are never written. Supports question-content, question-hidden and denomination-data targets. ' +
+        'For denomination-data the checklist must cover the review scope (profile only, quick, standard-extra, deep-extra, or all); applying refuses while any target in scope is missing. ' +
         'Needs the admin API base (plugin config baseUrl, THEOCOMPASS_API_BASE, or the wrangler dev default http://127.0.0.1:8787) and the workspace environment variable ' +
         'THEOCOMPASS_ADMIN_CODE. Set dryRun true to build the request body without sending it. After a successful apply, refresh the repository exports ' +
         '(the data pipeline D1 -> masters -> precomputed -> KV) before reporting completion.',
@@ -428,12 +488,15 @@ export function apply(ctx, config) {
         } else {
           const got = await client.request('GET', `/api/admin/denominations/${encodeURIComponent(review.id)}`);
           if (!got.ok) throw new Error(`Could not read denomination ${review.id}: ${got.error ?? 'unknown error'}`);
-          plan = planDenomination(review.id, got.body.data, changeItems);
+          record = got.body.data;
+          plan = planDenomination(review.id, record, changeItems);
         }
 
         // A checklist that leaves out a piece of data cannot be trusted as a
         // complete review, so refuse to write until the gap is filled in.
-        const omitted = missingTargets(review.phase, record, review.items);
+        const scopeCheck = normalizeScope(review.scope);
+        const scope = scopeCheck.ok ? scopeCheck.scope : DENOMINATION_DEFAULT_SCOPE;
+        const omitted = missingTargets(review.phase, record, review.items, scope);
         if (omitted.length > 0) {
           const errors = omitted.map((target) => ({ key: '', message: `checklist omits ${target}; list every piece of data in scope before applying.` }));
           const summary = `Nothing written — the checklist omits ${omitted.length} target(s): ${omitted.join(', ')}`;

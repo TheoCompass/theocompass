@@ -10,7 +10,7 @@
 
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
-import { PHASES, taskKeyOf } from './checklist.js';
+import { DENOMINATION_DEFAULT_SCOPE, DENOMINATION_SCOPES, PHASES, taskKeyOf } from './checklist.js';
 
 const DIR_PARTS = ['.theocompass', 'authoring'];
 
@@ -46,6 +46,14 @@ export async function readReview(cwd, taskKey) {
     if (parsed === null || typeof parsed !== 'object' || !Array.isArray(parsed.items)) {
       throw new Error(`review file for "${taskKey}" is not a valid review (missing items array).`);
     }
+    // Tolerate review files written before comments / scopes existed.
+    parsed.items = parsed.items.map((item) => ({
+      comment: '',
+      decision: 'pending',
+      appliedAt: null,
+      ...item,
+    }));
+    if (typeof parsed.note !== 'string') parsed.note = '';
     return parsed;
   } catch (error) {
     if (error && typeof error === 'object' && error.code === 'ENOENT') return null;
@@ -72,10 +80,13 @@ export async function writeReview(cwd, review) {
  * @param {string} cwd Workspace root.
  * @param {string} phase Phase name.
  * @param {string} id Entity id.
+ * @param {string} [scope] Denomination scope (only meaningful for denomination data).
  * @returns {Promise<{review: object, created: boolean}>}
  */
-export async function beginReview(cwd, phase, id) {
-  const taskKey = taskKeyOf(phase, id);
+export async function beginReview(cwd, phase, id, scope) {
+  const scoped = phase === 'denomination-data';
+  const scopeValue = scoped ? scope ?? DENOMINATION_DEFAULT_SCOPE : null;
+  const taskKey = taskKeyOf(phase, id, scopeValue);
   const existing = await readReview(cwd, taskKey);
   if (existing !== null) return { review: existing, created: false };
   const now = new Date().toISOString();
@@ -85,10 +96,12 @@ export async function beginReview(cwd, phase, id) {
     phase,
     entity: info.entity,
     id,
-    title: info.title,
+    ...(scoped ? { scope: scopeValue } : {}),
+    title: scoped ? DENOMINATION_SCOPES[scopeValue].title : info.title,
     ruleSection: info.ruleSection,
     createdAt: now,
     updatedAt: now,
+    ...(scoped ? { note: '' } : {}),
     items: [],
   };
   return { review: await writeReview(cwd, review), created: true };

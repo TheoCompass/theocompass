@@ -14,20 +14,37 @@ The rules the generated data must follow are in
 |---|----------------|-------|------------------|
 | 1 | "review/generate `GOD_01` answers, descriptions and labels" | `question-content` | `question-content:GOD_01` |
 | 2 | "review/generate `GOD_01` hidden dimension scoring" | `question-hidden` | `question-hidden:GOD_01` |
-| 3 | "review/generate `DENOM_001` data" | `denomination-data` | `denomination-data:DENOM_001` |
+| 3 | "review/generate `DENOM_001` quick mode answers and stance" | `denomination-data` | `denomination-data:quick:DENOM_001` |
 
 One question / one denomination per task. Do not move to phase 2 for a
 question until phase 1 is settled, and do not batch several questions or
 denominations into one checklist.
 
+### Denomination slices (`scope`)
+
+`denomination-data` takes a `scope` so one denomination can be reviewed in
+slices. Pass it to `tc_authoring_begin`; the scope is part of the task key.
+
+| `scope` | Covers | Example task key |
+|---------|--------|------------------|
+| `all` (default) | profile + every answer row | `denomination-data:all:DENOM_001` |
+| `metadata` | profile fields only (name, family, founded year, region, description, members, active) | `denomination-data:metadata:DENOM_001` |
+| `quick` | questions with `include_quick` | `denomination-data:quick:DENOM_001` |
+| `standard-extra` | `include_standard` minus `include_quick` | `denomination-data:standard-extra:DENOM_001` |
+| `deep-extra` | `include_deep` minus `include_standard` and `include_quick` | `denomination-data:deep-extra:DENOM_001` |
+
+The modes nest (`quick ⊆ standard ⊆ deep`), so the extra slices are the new
+rows each mode adds. Older keys without a scope (`denomination-data:DENOM_001`)
+still resolve to the `all` slice.
+
 ## Tools registered
 
 | Tool | Purpose |
 |------|---------|
-| `tc_authoring_begin` | Start (or resume) the checklist for `{ phase, id }`. Never resets an existing review. |
-| `tc_authoring_checklist_save` | Replace the checklist with the **complete** item list for the task (no item cap). Each item: `key`, `target`, `label`, `kind` (`change` \| `keep`), `before`, `value`, `rationale`, `sources`. Saved as `pending`; any earlier decision and apply receipt is cleared. |
+| `tc_authoring_begin` | Start (or resume) the checklist for `{ phase, id, scope? }`. Never resets an existing review. |
+| `tc_authoring_checklist_save` | Replace the checklist with the **complete** item list for the task (no item cap). Each item: `key`, `target`, `label`, `kind` (`change` \| `keep`), `before`, `value`, `rationale`, `sources`. New items start as `pending`; for an item whose target, before and value are unchanged, the reviewer's decision and comment are kept. A changed proposal resets its decision but keeps the comment. |
 | `tc_authoring_checklist_get` | Read the current checklist and its decisions. |
-| `tc_authoring_checklist_decide` | Record the reviewer's decisions: `{ key: "implement" \| "not_implement" \| "pending" }`. |
+| `tc_authoring_checklist_decide` | Record the reviewer's decisions and comments: `{ key: "implement" \| "not_implement" \| "pending" \| { decision?, comment? } }`, plus optional top-level `note` for the whole checklist. A comment alone leaves the decision unchanged. |
 | `tc_authoring_apply` | Send **only approved, unapplied** items to the admin API. `dryRun: true` builds the request body without sending it. |
 
 ### Target grammar
@@ -40,7 +57,8 @@ denominations into one checklist.
 `est_members_global` is a single number (the admin API and `REAL` column do
 not carry ranges). Certainty / tolerance values must be one of the admin
 labels; `""` clears. `answer_text` and `option_ids` cannot both be given for
-the same question in one apply.
+the same question in one apply unless the text equals what the selected
+options resolve to.
 
 ## Review checklist
 
@@ -58,15 +76,16 @@ is no suggestion cap:
 
 The checklist is a chat card rendered from the JSON returned by the tools.
 Every item shows the target, label, `before → value`, rationale, sources and a
-three-way choice — **Implement / Not implement / Undecided** — so a review is
-a few clicks. The reviewer sends the resulting map back in a message and the
-agent records it with `tc_authoring_checklist_decide`. `implement` on a
+three-way choice — **Implement / Not implement / Undecided** — plus an optional
+comment box for a reviewer note on that item. The reviewer sends the resulting
+decisions and comments back in a message and the agent records them with
+`tc_authoring_checklist_decide`. `implement` on a
 `keep` item means keep the current value as it is (nothing is written);
 `not_implement` on a `keep` item means the reviewer wants a different value.
 
-State lives in `<workspace>/.theocompass/authoring/<phase>_<id>.json` (plain
-JSON, git-ignored). It survives across turns so a review can be finished in a
-later message.
+State lives in `<workspace>/.theocompass/authoring/<phase>_<id>.json` (for
+denomination slices `<phase>_<scope>_<id>.json`; plain JSON, git-ignored). It
+survives across turns so a review can be finished in a later message.
 
 ## Applying
 
@@ -82,10 +101,11 @@ Items not marked `implement` are never included, and approved `keep` items
 are never sent — they only get their `appliedAt` receipt. For question
 content the checklist must cover the question wording and all three fields of
 every option; for hidden scoring it must cover all 12 axes. If a target is
-missing, apply refuses to write and lists the gaps (denomination coverage is
-checked in the checklist itself, because its answer rows can be created,
-dropped or re-represented). On success each applied item gets an `appliedAt`
-receipt. Applying again does nothing until new items are approved.
+missing, apply refuses to write and lists the gaps. For denomination data the
+required targets follow the review scope: the 7 profile fields for `all` and
+`metadata`, plus the 4 answer fields (`answer_text`, `certainty`, `tolerance`,
+`option_ids`) of every question in scope. On success each applied item gets an
+`appliedAt` receipt. Applying again does nothing until new items are approved.
 
 ## Configuration
 

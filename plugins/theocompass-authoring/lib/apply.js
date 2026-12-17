@@ -20,6 +20,7 @@
  */
 
 import { ALLOWED_LABELS, AXIS_KEYS } from '../../../shared/rules/labels.js';
+import { selectedOptionText } from '../../../shared/rules/index.js';
 
 const HIDDEN_NA = 'N/A';
 
@@ -158,6 +159,31 @@ const PROFILE_FIELDS = ['name', 'family', 'founded_year', 'region_origin', 'desc
 const ANSWER_FIELDS = ['answer_text', 'certainty', 'tolerance', 'option_ids'];
 
 /**
+ * Denomination questions whose mode flags fall inside a review scope. The
+ * flags nest (quick ⊆ standard ⊆ deep): "standard-extra" is what standard
+ * adds over quick, "deep-extra" what deep adds over standard and quick.
+ * @param {Array<{modes?: {quick?: boolean, standard?: boolean, deep?: boolean}}>} questions Admin GET `questions`.
+ * @param {string} [scope] Scope name; `all` (or omitted) means every question.
+ * @returns {Array<object>}
+ */
+export function scopeQuestions(questions, scope = 'all') {
+  const list = Array.isArray(questions) ? questions : [];
+  const modesOf = (question) => question?.modes ?? {};
+  switch (scope) {
+    case 'quick':
+      return list.filter((question) => modesOf(question).quick === true);
+    case 'standard-extra':
+      return list.filter((question) => modesOf(question).standard === true && modesOf(question).quick !== true);
+    case 'deep-extra':
+      return list.filter(
+        (question) => modesOf(question).deep === true && modesOf(question).standard !== true && modesOf(question).quick !== true,
+      );
+    default:
+      return [...list];
+  }
+}
+
+/**
  * Plan the PATCH for a `denomination-data` task.
  * @param {string} id Denomination id.
  * @param {object} data Admin GET `data` ({denomination, answers, questions}).
@@ -183,6 +209,13 @@ export function planDenomination(id, data, items) {
   const questions = new Map((Array.isArray(data?.questions) ? data.questions : []).map((q) => [q.id, q]));
   /** @type {Map<string, string[]>} question -> fields with implemented items */
   const touched = new Map();
+  // A question whose option_ids are approved keeps them even when its
+  // answer_text item is applied in the same batch (order-independent).
+  const optionIdsTouched = new Set();
+  for (const item of items) {
+    const parts = item.target.split(':');
+    if (parts[0] === 'answer' && parts.length === 3 && parts[2] === 'option_ids') optionIdsTouched.add(parts[1]);
+  }
 
   for (const item of items) {
     const parts = item.target.split(':');
@@ -264,7 +297,7 @@ export function planDenomination(id, data, items) {
           continue;
         }
         answer.answer_text = value.trim();
-        answer.option_ids = [];
+        if (!optionIdsTouched.has(qid)) answer.option_ids = [];
         applied.push(item);
         (touched.get(qid) ?? touched.set(qid, []).get(qid)).push(field);
         continue;
@@ -289,10 +322,23 @@ export function planDenomination(id, data, items) {
   }
 
   // An answer is either option-backed (the server derives the display text
-  // from option_ids) or free text. Both at once would silently discard text.
+  // from option_ids) or free text. Both in one batch is accepted only when the
+  // approved text is exactly what the approved option_ids resolve to.
   for (const [qid, fields] of touched) {
     if (fields.includes('answer_text') && fields.includes('option_ids')) {
-      errors.push({ key: '', message: `question ${qid} has both answer_text and option_ids items; pick one representation.` });
+      const answer = answers.get(qid);
+      const question = questions.get(qid);
+      const derived = selectedOptionText(
+        answer.option_ids,
+        (question.options ?? []).map((option) => ({ id: option.id, answer_text: option.answer_text ?? '' })),
+      );
+      if (derived === '' || derived !== answer.answer_text) {
+        errors.push({
+          key: '',
+          message: `question ${qid} approves both answer_text and option_ids, but the text does not match the selected options; pick one representation or make them agree.`,
+        });
+      }
+      continue;
     }
     const answer = answers.get(qid);
     if (answer && answer.answer_text === '' && answer.option_ids.length === 0) {
@@ -317,15 +363,17 @@ export function planDenomination(id, data, items) {
  * question-content: the question wording plus answer_text, description and
  * theological_label of every current option.
  * question-hidden: all 12 dimension axes.
- * denomination-data: not enforced here — a denomination's answer rows can be
- * created, dropped or re-represented (free text vs options), so there is no
- * fixed target set; completeness is checked visually in the checklist.
+ * denomination-data: the profile fields plus, for every question in the
+ * review scope, its four answer fields (answer_text, certainty, tolerance,
+ * option_ids). Scopes: all (default), metadata, quick, standard-extra,
+ * deep-extra.
  *
  * @param {string} phase Task phase.
  * @param {object} record Admin GET `record` (for question phases).
+ * @param {string} [scope] Denomination scope.
  * @returns {string[]} Targets that must appear in the checklist.
  */
-export function expectedTargets(phase, record) {
+export function expectedTargets(phase, record, scope = 'all') {
   if (phase === 'question-content') {
     const expected = ['question:text'];
     const options = Array.isArray(record?.options) ? record.options : [];
@@ -339,6 +387,18 @@ export function expectedTargets(phase, record) {
   if (phase === 'question-hidden') {
     return AXIS_KEYS.map((axis) => `hidden:${axis}`);
   }
+  if (phase === 'denomination-data') {
+    const expected = [];
+    if (scope === 'all' || scope === 'metadata') {
+      for (const field of PROFILE_FIELDS) expected.push(`denomination:${field}`);
+    }
+    if (scope !== 'metadata') {
+      for (const question of scopeQuestions(record?.questions, scope)) {
+        for (const field of ANSWER_FIELDS) expected.push(`answer:${question.id}:${field}`);
+      }
+    }
+    return expected;
+  }
   return [];
 }
 
@@ -347,11 +407,12 @@ export function expectedTargets(phase, record) {
  * @param {string} phase Task phase.
  * @param {object} record Admin GET `record`.
  * @param {Array<{target: string}>} items Checklist items.
+ * @param {string} [scope] Denomination scope.
  * @returns {string[]} Missing target names (empty when nothing is omitted).
  */
-export function missingTargets(phase, record, items) {
+export function missingTargets(phase, record, items, scope = 'all') {
   const present = new Set((Array.isArray(items) ? items : []).map((item) => String(item.target).trim().toLowerCase()));
-  return expectedTargets(phase, record).filter((target) => !present.has(target.toLowerCase()));
+  return expectedTargets(phase, record, scope).filter((target) => !present.has(target.toLowerCase()));
 }
 
 /**

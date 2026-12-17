@@ -278,9 +278,20 @@ test('hidden and denomination phases route to their own admin endpoints', async 
       return jsonResponse({
         ok: true,
         data: {
-          denomination: { id: 'DENOM_001' },
+          denomination: {
+            id: 'DENOM_001',
+            name: 'Apostolic Church',
+            family: 'Restorationist',
+            founded_year: 33,
+            region_origin: 'Jerusalem',
+            description: 'Old description',
+            est_members_global: null,
+            is_active: false,
+          },
           answers: [{ question_id: 'GOD_01', answer_text: 'One God in three persons', certainty: 'Certain', tolerance: 'Discerning', option_ids: ['GOD_01_A01'] }],
-          questions: ALPHA.options ? [{ id: 'GOD_01', options: ALPHA.options.map((o) => ({ id: o.id })) }] : [],
+          questions: [
+            { id: 'GOD_01', options: ALPHA.options.map((o) => ({ id: o.id })), modes: { quick: true, standard: true, deep: true } },
+          ],
         },
       });
     }
@@ -309,27 +320,80 @@ test('hidden and denomination phases route to their own admin endpoints', async 
     assert.equal(patch.body.axes.Theol_Cons_Lib, 30);
     assert.equal(patch.body.axes.Social_Cons_Lib, 'N/A');
 
-    await tools.get('tc_authoring_begin').execute({ phase: 'denomination-data', id: 'DENOM_001' }, exec);
+    const begun = await tools.get('tc_authoring_begin').execute({ phase: 'denomination-data', id: 'DENOM_001' }, exec);
+    assert.equal(begun.taskKey, 'denomination-data:all:DENOM_001');
+    assert.equal(begun.review.scope, 'all');
+    // Complete checklist for the default scope: 7 profile fields + 4 answer
+    // fields for the single question.
+    const profile = {
+      name: 'Apostolic Church',
+      family: 'Restorationist',
+      founded_year: 33,
+      region_origin: 'Jerusalem',
+      description: 'Old description',
+      est_members_global: null,
+      is_active: false,
+    };
+    const denomItems = Object.entries(profile).map(([field, value]) => ({
+      key: `denom.${field}`,
+      target: `denomination:${field}`,
+      label: field,
+      before: value,
+      value: field === 'description' ? 'New description' : value,
+      rationale: 'Rule §3.',
+      sources: ['internal'],
+    }));
+    const answerItems = [
+      { key: 'answer.answer_text', target: 'answer:GOD_01:answer_text', before: 'One God in three persons', value: 'One God in three persons', rationale: 'Rule §3.' },
+      { key: 'cert', target: 'answer:GOD_01:certainty', before: 'Certain', value: 'Leaning', rationale: 'Rule §3.', sources: ['internal'] },
+      { key: 'answer.tolerance', target: 'answer:GOD_01:tolerance', before: 'Discerning', value: 'Discerning', rationale: 'Rule §3.' },
+      { key: 'answer.option_ids', target: 'answer:GOD_01:option_ids', before: ['GOD_01_A01'], value: ['GOD_01_A01'], rationale: 'Rule §3.' },
+    ];
     await tools.get('tc_authoring_checklist_save').execute(
-      {
-        taskKey: 'denomination-data:DENOM_001',
-        items: [
-          { key: 'cert', target: 'answer:GOD_01:certainty', value: 'Leaning', rationale: 'Rule §3.', sources: ['internal'] },
-          { key: 'desc', target: 'denomination:description', value: 'New description', rationale: 'Rule §3.', sources: [] },
-        ],
-      },
+      { taskKey: 'denomination-data:all:DENOM_001', items: [...denomItems, ...answerItems] },
       exec,
     );
     await tools.get('tc_authoring_checklist_decide').execute(
-      { taskKey: 'denomination-data:DENOM_001', decisions: { cert: 'implement', desc: 'not_implement' } },
+      { taskKey: 'denomination-data:all:DENOM_001', decisions: { cert: 'implement', 'denom.description': 'not_implement' } },
       exec,
     );
-    const denom = await tools.get('tc_authoring_apply').execute({ taskKey: 'denomination-data:DENOM_001' }, exec);
+    const denom = await tools.get('tc_authoring_apply').execute({ taskKey: 'denomination-data:all:DENOM_001' }, exec);
     assert.equal(denom.ok, true);
     const denomPatch = calls.filter((c) => c.method === 'PATCH').find((c) => c.url.includes('/denominations/'));
     assert.equal(denomPatch.url, 'http://api.test/api/admin/denominations/DENOM_001');
     assert.equal(denomPatch.body.answers[0].certainty, 'Leaning');
     assert.equal(denomPatch.body.description, undefined);
+
+    // A scoped slice only demands its own targets: quick = quick-mode
+    // questions, while metadata asks for the 7 profile fields alone.
+    const quick = await tools.get('tc_authoring_begin').execute(
+      { phase: 'denomination-data', id: 'DENOM_001', scope: 'quick' },
+      exec,
+    );
+    assert.equal(quick.created, true);
+    assert.equal(quick.taskKey, 'denomination-data:quick:DENOM_001');
+    assert.equal(JSON.parse(await readFile(join(dir, '.theocompass', 'authoring', 'denomination-data_quick_DENOM_001.json'), 'utf8')).scope, 'quick');
+    await tools.get('tc_authoring_checklist_save').execute(
+      { taskKey: 'denomination-data:quick:DENOM_001', items: [answerItems[1]] },
+      exec,
+    );
+    await tools.get('tc_authoring_checklist_decide').execute(
+      { taskKey: 'denomination-data:quick:DENOM_001', decisions: { cert: 'implement' } },
+      exec,
+    );
+    const patchesBefore = calls.filter((c) => c.method === 'PATCH').length;
+    const refused = await tools.get('tc_authoring_apply').execute({ taskKey: 'denomination-data:quick:DENOM_001' }, exec);
+    assert.equal(refused.ok, false);
+    assert.match(refused.summary, /omits 3 target\(s\)/);
+    assert.equal(calls.filter((c) => c.method === 'PATCH').length, patchesBefore);
+    await assert.rejects(
+      () => tools.get('tc_authoring_begin').execute({ phase: 'question-content', id: 'GOD_01', scope: 'quick' }, exec),
+      /scope only applies to denomination-data/,
+    );
+    await assert.rejects(
+      () => tools.get('tc_authoring_begin').execute({ phase: 'denomination-data', id: 'DENOM_001', scope: 'weekly' }, exec),
+      /unknown denomination scope/,
+    );
   } finally {
     globalThis.fetch = originalFetch;
     if (previousEnv === undefined) delete process.env.THEOCOMPASS_ADMIN_CODE;
@@ -383,6 +447,60 @@ test('apply refuses to write when the checklist omits a piece of data', async ()
     globalThis.fetch = originalFetch;
     if (previousEnv === undefined) delete process.env.THEOCOMPASS_ADMIN_CODE;
     else process.env.THEOCOMPASS_ADMIN_CODE = previousEnv;
+    await rm(dir, { recursive: true, force: true });
+  }
+});
+
+test('comments, review note and decisions survive a checklist re-save', async () => {
+  const dir = await mkdtemp(join(tmpdir(), 'tc-authoring-'));
+  const tools = fakeContext();
+  const exec = makeExec(dir);
+  try {
+    const begun = await tools.get('tc_authoring_begin').execute({ phase: 'question-content', id: 'GOD_01' }, exec);
+    const key = begun.taskKey;
+    const items = [
+      { key: 'wording', target: 'question:text', label: 'Wording', before: ALPHA.full_text, value: 'Which statement best describes God?', rationale: 'Plain wording.' },
+      { key: 'a01', target: 'option:GOD_01_A01:answer_text', label: 'A01 answer', before: 'One God in three persons', value: 'One God in three persons', rationale: 'Fits.' },
+    ];
+    await tools.get('tc_authoring_checklist_save').execute({ taskKey: key, items }, exec);
+    const decided = await tools.get('tc_authoring_checklist_decide').execute(
+      {
+        taskKey: key,
+        decisions: {
+          wording: { decision: 'implement', comment: 'Prefer this shorter form.' },
+          a01: { comment: 'Double-check against the source.' },
+        },
+        note: 'Overall: good to go once the note is checked.',
+      },
+      exec,
+    );
+    assert.equal(decided.review.note, 'Overall: good to go once the note is checked.');
+    assert.equal(decided.review.items[0].decision, 'implement');
+    assert.equal(decided.review.items[0].comment, 'Prefer this shorter form.');
+    assert.equal(decided.review.items[1].decision, 'pending');
+    assert.equal(decided.review.items[1].comment, 'Double-check against the source.');
+
+    // Same proposals re-saved: the reviewer's decisions and comments stay.
+    await tools.get('tc_authoring_checklist_save').execute({ taskKey: key, items }, exec);
+    const kept = await tools.get('tc_authoring_checklist_get').execute({ taskKey: key }, exec);
+    assert.equal(kept.review.note, 'Overall: good to go once the note is checked.');
+    assert.equal(kept.review.items[0].decision, 'implement');
+    assert.equal(kept.review.items[0].comment, 'Prefer this shorter form.');
+    assert.equal(kept.review.items[1].decision, 'pending');
+
+    // A changed proposal resets its decision but never loses the comment.
+    const changed = items.map((item, i) => (i === 0 ? { ...item, value: 'Which statement best describes your understanding of God?' } : item));
+    await tools.get('tc_authoring_checklist_save').execute({ taskKey: key, items: changed }, exec);
+    const reverted = await tools.get('tc_authoring_checklist_get').execute({ taskKey: key }, exec);
+    assert.equal(reverted.review.items[0].decision, 'pending');
+    assert.equal(reverted.review.items[0].comment, 'Prefer this shorter form.');
+    assert.equal(reverted.review.items[1].comment, 'Double-check against the source.');
+
+    await assert.rejects(
+      () => tools.get('tc_authoring_checklist_decide').execute({ taskKey: key, decisions: { nope: 'implement' } }, exec),
+      /unknown item key/,
+    );
+  } finally {
     await rm(dir, { recursive: true, force: true });
   }
 });

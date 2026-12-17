@@ -46,7 +46,14 @@ In-scope pieces per stage: **question content** = the question wording plus
 each option's answer text, description and label; **hidden-dimension
 scoring** = all 12 dimension scores of the question; **denomination data** =
 the denomination's profile fields plus every answer row (answer text or
-option choice, certainty, tolerance).
+option choice, certainty, tolerance). Denomination data may be requested as
+a slice: `metadata` (profile only), `quick` (quick-mode questions),
+`standard-extra` (standard minus quick), `deep-extra` (deep minus standard
+and quick), or `all` (everything).
+
+Each item also has an optional reviewer **comment**: the reviewer can add a
+specific note to any item (and an overall note to the checklist) without
+changing its decision. Comments and decisions travel with the item.
 
 ---
 

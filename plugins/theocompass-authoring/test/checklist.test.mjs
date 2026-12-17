@@ -1,9 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  DENOMINATION_SCOPES,
   PHASES,
   applyDecisions,
   approvedUnapplied,
+  commentedCount,
   normalizeItems,
   normalizeSources,
   parseTaskKey,
@@ -116,4 +118,73 @@ test('checklists have no item cap', () => {
   assert.equal(out.ok, true);
   assert.equal(out.items.length, 300);
   assert.equal(summarize(out.items).change, 300);
+});
+
+test('denomination task keys carry a scope; older keys default to all', () => {
+  assert.deepEqual(Object.keys(DENOMINATION_SCOPES), ['all', 'metadata', 'quick', 'standard-extra', 'deep-extra']);
+  assert.equal(taskKeyOf('denomination-data', 'DENOM_001'), 'denomination-data:all:DENOM_001');
+  assert.equal(taskKeyOf('denomination-data', 'DENOM_001', 'quick'), 'denomination-data:quick:DENOM_001');
+  assert.equal(taskKeyOf('question-content', 'GOD_01'), 'question-content:GOD_01');
+  assert.deepEqual(parseTaskKey('denomination-data:quick:DENOM_001'), {
+    ok: true,
+    phase: 'denomination-data',
+    id: 'DENOM_001',
+    entity: 'denomination',
+    scope: 'quick',
+  });
+  assert.deepEqual(parseTaskKey('denomination-data:DENOM_001'), {
+    ok: true,
+    phase: 'denomination-data',
+    id: 'DENOM_001',
+    entity: 'denomination',
+    scope: 'all',
+  });
+  assert.equal(parseTaskKey('denomination-data:weekly:DENOM_001').ok, false);
+  assert.equal(parseTaskKey('question-content:quick:GOD_01').ok, false);
+  assert.deepEqual(parseTaskKey('question-content:GOD_01'), {
+    ok: true,
+    phase: 'question-content',
+    id: 'GOD_01',
+    entity: 'question',
+  });
+});
+
+test('reviewer comments are stored per item without touching the decision', () => {
+  const base = normalizeItems([{ key: 'c', target: 'question:text', label: 'Wording', before: 'Old', value: 'New', rationale: 'clearer' }]);
+  assert.equal(base.ok, true);
+  assert.equal(base.items[0].comment, '');
+  assert.equal(commentedCount(base.items), 0);
+
+  const noted = applyDecisions(base.items, { c: { comment: '  Please double-check the wording.  ' } });
+  assert.equal(noted.ok, true);
+  assert.equal(noted.items[0].decision, 'pending');
+  assert.equal(noted.items[0].comment, 'Please double-check the wording.');
+  assert.equal(commentedCount(noted.items), 1);
+
+  const decided = applyDecisions(noted.items, { c: { decision: 'implement', comment: 'Looks right' } });
+  assert.equal(decided.ok, true);
+  assert.equal(decided.items[0].decision, 'implement');
+  assert.equal(decided.items[0].comment, 'Looks right');
+
+  // A decision-only update keeps the comment; a comment-only update keeps
+  // the decision and any apply receipt.
+  const applied = decided.items.map((item) => ({ ...item, appliedAt: '2026-01-01T00:00:00.000Z' }));
+  const renoted = applyDecisions(applied, { c: { comment: 'Typo fixed later' } });
+  assert.equal(renoted.items[0].decision, 'implement');
+  assert.equal(renoted.items[0].appliedAt, '2026-01-01T00:00:00.000Z');
+  assert.equal(renoted.items[0].comment, 'Typo fixed later');
+  const flipped = applyDecisions(renoted.items, { c: 'not_implement' });
+  assert.equal(flipped.items[0].decision, 'not_implement');
+  assert.equal(flipped.items[0].appliedAt, null);
+  assert.equal(flipped.items[0].comment, 'Typo fixed later');
+  const sameAgain = applyDecisions(applied, { c: 'implement' });
+  assert.equal(sameAgain.items[0].appliedAt, '2026-01-01T00:00:00.000Z');
+
+  assert.equal(applyDecisions(base.items, { c: { comment: 42 } }).ok, false);
+  assert.equal(applyDecisions(base.items, { c: { comment: 'x'.repeat(2001) } }).ok, false);
+  assert.equal(applyDecisions(base.items, { c: { decision: 'maybe' } }).ok, false);
+  assert.equal(applyDecisions(base.items, { c: {} }).ok, false);
+  assert.equal(applyDecisions(base.items, { c: { unexpected: 'x' } }).ok, false);
+  assert.equal(applyDecisions(base.items, { missing: { comment: 'x' } }).ok, false);
+  assert.equal(applyDecisions(base.items, { c: 42 }).ok, false);
 });
