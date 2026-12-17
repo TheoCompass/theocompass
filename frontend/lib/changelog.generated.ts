@@ -11,9 +11,22 @@
 import type { ChangelogEntry } from "./changelog";
 
 /** The newest commit's date: "the changelog is current up to here". */
-export const GENERATED_AT = "2026-12-16T15:21:49.000Z";
+export const GENERATED_AT = "2026-12-17T15:01:28.000Z";
 
 export const ENTRIES: ChangelogEntry[] = [
+  {
+    "sha": "66823b609b5e3995ea943ee96781e56e578c2852",
+    "short": "66823b6",
+    "date": "2026-12-17T15:01:28.000Z",
+    "type": "fix",
+    "scope": "admin",
+    "subject": "cascade option renames on question import",
+    "lead": "Share the selected-answer text cascade between the editor save and the question import apply so renaming an option also rewrites denomination_selected_options, including legacy text-only rows. Adds an import test covering dry-run and apply.",
+    "tasks": [],
+    "merge": false,
+    "housekeeping": false,
+    "url": "https://github.com/TheoCompass/theocompass/commit/66823b609b5e3995ea943ee96781e56e578c2852"
+  },
   {
     "sha": "e965b20c79b4ec4a784cc443ba929dd522c094c6",
     "short": "e965b20",
