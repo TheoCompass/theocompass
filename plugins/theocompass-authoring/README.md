@@ -42,7 +42,7 @@ still resolve to the `all` slice.
 | Tool | Purpose |
 |------|---------|
 | `tc_authoring_begin` | Start (or resume) the checklist for `{ phase, id, scope? }`. Never resets an existing review. |
-| `tc_authoring_checklist_save` | Replace the checklist with the **complete** item list for the task (no item cap). Each item: `key`, `target`, `label`, `kind` (`change` \| `keep`), `before`, `value`, `rationale`, `sources`. New items start as `pending`; for an item whose target, before and value are unchanged, the reviewer's decision and comment are kept. A changed proposal resets its decision but keeps the comment. |
+| `tc_authoring_checklist_save` | Replace the checklist with the **complete** item list for the task (no item cap). Each item: `key`, `target`, `label`, `kind` (`change` \| `keep`), `score` (0–10 review-attention score, higher = closer read), `before`, `value`, `rationale`, `sources`. New items start as `pending`; for an item whose target, before and value are unchanged, the reviewer's decision and comment are kept. A changed proposal resets its decision but keeps the comment. |
 | `tc_authoring_checklist_get` | Read the current checklist and its decisions. |
 | `tc_authoring_checklist_decide` | Record the reviewer's decisions and comments: `{ key: "implement" \| "not_implement" \| "pending" \| { decision?, comment? } }`, plus optional top-level `note` for the whole checklist. A comment alone leaves the decision unchanged. |
 | `tc_authoring_apply` | Send **only approved, unapplied** items to the admin API. `dryRun: true` builds the request body without sending it. |
@@ -75,8 +75,9 @@ is no suggestion cap:
   value, rationale and sources.
 
 The checklist is a chat card rendered from the JSON returned by the tools.
-Every item shows the target, label, `before → value`, rationale, sources and a
-three-way choice — **Implement / Not implement / Undecided** — plus an optional
+Every item shows the target, label, `before → value`, rationale, sources, the
+review-attention score (0–10, higher = closer read: 0–3 skim, 4–6 quick check,
+7–10 read closely) and a three-way choice — **Implement / Not implement / Undecided** — plus an optional
 comment box for a reviewer note on that item. The reviewer sends the resulting
 decisions and comments back in a message and the agent records them with
 `tc_authoring_checklist_decide`. `implement` on a

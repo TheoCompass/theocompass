@@ -67,6 +67,10 @@ export const DENOMINATION_DEFAULT_SCOPE = 'all';
 /** Longest accepted user comment, in characters. */
 export const COMMENT_MAX = 2000;
 
+/** Range of the per-piece review-attention score (inclusive). */
+export const SCORE_MIN = 0;
+export const SCORE_MAX = 10;
+
 
 const ENTITY_ID = /^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$/;
 
@@ -214,6 +218,15 @@ export function normalizeItem(raw, index) {
       error: `${where} (${key}) is a "keep" item, so value must equal before (the current value).`,
     };
   }
+  // `score` tells the reviewer what can be skimmed and what deserves a
+  // closer read: an integer 0-10, higher meaning "look at this harder".
+  const score = record.score;
+  if (!Number.isInteger(score) || score < SCORE_MIN || score > SCORE_MAX) {
+    return {
+      ok: false,
+      error: `${where} (${key}).score must be an integer from ${SCORE_MIN} to ${SCORE_MAX} — how closely the reviewer should read this piece (higher = more attention).`,
+    };
+  }
   const sources = normalizeSources(record.sources);
   if (sources === null) {
     return {
@@ -229,6 +242,7 @@ export function normalizeItem(raw, index) {
       target,
       label,
       kind,
+      score,
       before,
       value: record.value,
       rationale,
@@ -419,6 +433,24 @@ export function summarize(items) {
  */
 export function approvedUnapplied(items) {
   return items.filter((item) => item.decision === 'implement' && !item.appliedAt);
+}
+
+/**
+ * Count items per review-attention band: low (0-3, safe to skim), medium
+ * (4-6, quick check), high (7-10, read closely). Items saved before scores
+ * existed are counted as `unscored` instead of being guessed.
+ * @param {object[]} items Items.
+ * @returns {{low: number, medium: number, high: number, unscored: number}}
+ */
+export function scoreBuckets(items) {
+  const out = { low: 0, medium: 0, high: 0, unscored: 0 };
+  for (const item of items) {
+    if (!Number.isInteger(item.score)) out.unscored += 1;
+    else if (item.score >= 7) out.high += 1;
+    else if (item.score >= 4) out.medium += 1;
+    else out.low += 1;
+  }
+  return out;
 }
 
 /**

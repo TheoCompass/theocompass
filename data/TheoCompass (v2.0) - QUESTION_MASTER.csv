@@ -1,5 +1,5 @@
 Question_ID,Category_Code,Priority_Score,Differentiation_Power, User_Familiarity,Theological_Importance,Category_Priority_Rank,Full_Question,Logical_Order_Deep
-GOD_01,GOD,10,5,5,5,1,Which statement best describes your understanding of the Godhead?,1
+GOD_01,GOD,10,5,5,5,1,Which statement best describes your understanding of God?,1
 GOD_02,GOD,9.2,5,3,5,3,"Regarding the person of Jesus Christ, what is the relationship between his divine and human natures?",2
 GOD_03,GOD,7.98,5,2,4,4,What is the relationship between the Holy Spirit and the Father and the Son?,3
 GOD_04,GOD,9.6,5,4,5,2,How does God relate to the created world and human actions?,4

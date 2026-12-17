@@ -9,6 +9,7 @@ import {
   normalizeItems,
   normalizeSources,
   parseTaskKey,
+  scoreBuckets,
   summarize,
   taskKeyOf,
 } from '../lib/checklist.js';
@@ -28,13 +29,13 @@ test('task key round-trips and rejects unknown phases', () => {
 });
 
 test('normalizeItems requires rationale, unique keys and a value', () => {
-  const base = { key: 'a', target: 'hidden:Theol_Cons_Lib', label: 'Theology', value: 20, rationale: 'because', sources: ['Some work https://example.org'] };
+  const base = { key: 'a', target: 'hidden:Theol_Cons_Lib', label: 'Theology', value: 20, rationale: 'because', score: 5, sources: ['Some work https://example.org'] };
   const ok = normalizeItems([base]);
   assert.equal(ok.ok, true);
   assert.equal(ok.items[0].decision, 'pending');
   assert.match(ok.items[0].sources[0].title, /https:\/\/example\.org/);
 
-  const missing = normalizeItems([{ ...base, rationale: '  ' }]);
+  const missing = normalizeItems([{ ...base, rationale: '  ', score: 5 }]);
   assert.equal(missing.ok, false);
   assert.match(missing.errors[0], /rationale/);
 
@@ -42,12 +43,30 @@ test('normalizeItems requires rationale, unique keys and a value', () => {
   assert.equal(dup.ok, false);
   assert.match(dup.errors[0], /duplicate key/);
 
-  const noValue = normalizeItems([{ key: 'a', target: 't', label: 'l', rationale: 'r' }]);
+  const noValue = normalizeItems([{ key: 'a', target: 't', label: 'l', rationale: 'r', score: 5 }]);
   assert.equal(noValue.ok, false);
   assert.match(noValue.errors[0], /value/);
 
   const empty = normalizeItems([]);
   assert.equal(empty.ok, false);
+});
+
+test('every item must carry an integer review-attention score from 0 to 10', () => {
+  const base = { key: 'a', target: 'hidden:Theol_Cons_Lib', label: 'Theology', value: 20, rationale: 'because', score: 9 };
+  const ok = normalizeItems([base]);
+  assert.equal(ok.ok, true);
+  assert.equal(ok.items[0].score, 9);
+  for (const bad of [undefined, null, -1, 11, 5.5, '7']) {
+    const res = normalizeItems([{ ...base, score: bad }]);
+    assert.equal(res.ok, false, `score ${String(bad)} should be rejected`);
+    assert.match(res.errors[0], /score/);
+  }
+  assert.deepEqual(scoreBuckets([{ score: 0 }, { score: 3 }, { score: 4 }, { score: 6 }, { score: 7 }, { score: 10 }, {}]), {
+    low: 2,
+    medium: 2,
+    high: 2,
+    unscored: 1,
+  });
 });
 
 test('normalizeSources accepts strings and {title,url} and rejects non-http urls', () => {
@@ -61,8 +80,8 @@ test('normalizeSources accepts strings and {title,url} and rejects non-http urls
 
 test('applyDecisions stores implement / not_implement and resets appliedAt', () => {
   const { items } = normalizeItems([
-    { key: 'a', target: 't', label: 'A', value: 1, rationale: 'r' },
-    { key: 'b', target: 't2', label: 'B', value: 2, rationale: 'r' },
+    { key: 'a', target: 't', label: 'A', value: 1, rationale: 'r', score: 5 },
+    { key: 'b', target: 't2', label: 'B', value: 2, rationale: 'r', score: 5 },
   ]);
   items[0].appliedAt = '2026-01-01T00:00:00.000Z';
   items[0].decision = 'implement';
@@ -84,8 +103,8 @@ test('applyDecisions stores implement / not_implement and resets appliedAt', () 
 });
 
 test('keep items are derived from value == before or declared with kind "keep"', () => {
-  const changed = { key: 'c', target: 'question:text', label: 'Wording', before: 'Old', value: 'New', rationale: 'clearer' };
-  const same = { key: 'k', target: 'option:A:answer_text', label: 'Answer', before: 'Same', value: 'Same', rationale: 'fits' };
+  const changed = { key: 'c', target: 'question:text', label: 'Wording', before: 'Old', value: 'New', rationale: 'clearer', score: 5 };
+  const same = { key: 'k', target: 'option:A:answer_text', label: 'Answer', before: 'Same', value: 'Same', rationale: 'fits', score: 5 };
   const out = normalizeItems([changed, same]);
   assert.equal(out.ok, true);
   assert.equal(out.items[0].kind, 'change');
@@ -100,7 +119,7 @@ test('keep items are derived from value == before or declared with kind "keep"',
   assert.equal(badKind.ok, false);
   assert.match(badKind.errors[0], /kind must be/);
 
-  const keepNoBefore = normalizeItems([{ key: 'x', target: 't', label: 'L', value: 'v', rationale: 'r', kind: 'keep', before: 'v' }]);
+  const keepNoBefore = normalizeItems([{ key: 'x', target: 't', label: 'L', value: 'v', rationale: 'r', score: 5, kind: 'keep', before: 'v' }]);
   assert.equal(keepNoBefore.ok, true);
   assert.equal(keepNoBefore.items[0].kind, 'keep');
 });
@@ -112,7 +131,7 @@ test('checklists have no item cap', () => {
     label: `L${i}`,
     before: 'old',
     value: 'new',
-    rationale: 'r',
+    rationale: 'r', score: 5,
   }));
   const out = normalizeItems(items);
   assert.equal(out.ok, true);
@@ -150,7 +169,7 @@ test('denomination task keys carry a scope; older keys default to all', () => {
 });
 
 test('reviewer comments are stored per item without touching the decision', () => {
-  const base = normalizeItems([{ key: 'c', target: 'question:text', label: 'Wording', before: 'Old', value: 'New', rationale: 'clearer' }]);
+  const base = normalizeItems([{ key: 'c', target: 'question:text', label: 'Wording', before: 'Old', value: 'New', rationale: 'clearer', score: 5 }]);
   assert.equal(base.ok, true);
   assert.equal(base.items[0].comment, '');
   assert.equal(commentedCount(base.items), 0);

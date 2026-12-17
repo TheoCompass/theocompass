@@ -34,6 +34,21 @@ Each request is either **review** or **generate**:
 
 There is no cap on the number of checklist items: completeness beats brevity.
 
+Every item — `keep` or `change` — also carries a **review-attention score**
+(`score`, an integer 0–10; higher = look closer). It tells the reviewer what
+can be skimmed and what deserves a careful read:
+
+| Score | What it means | Reviewer can |
+| --- | --- | --- |
+| 0–3 | routine, mechanical, unambiguous | skim and accept |
+| 4–6 | a judgement call or a wording tweak | quickly check |
+| 7–10 | consequential, contested, long or source-sensitive | read closely and decide |
+
+Score the **piece of data**, not how confident the assistant is: a `keep`
+that is obviously right scores low, a `change` that alters meaning or rests
+on a contested source scores high. Every item needs a score; a checklist
+without scores is rejected.
+
 Every item — `keep` or `change` — gets the reviewer's decision:
 
 | Decision | on a `change` item | on a `keep` item |

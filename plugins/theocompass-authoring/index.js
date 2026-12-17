@@ -35,6 +35,7 @@ import {
   normalizeScope,
   parseTaskKey,
   phaseInfo,
+  scoreBuckets,
   summarize,
   taskKeyOf,
 } from './lib/checklist.js';
@@ -59,6 +60,7 @@ const ITEM_SCHEMA = {
     target: { type: 'string', required: true },
     label: { type: 'string', required: true },
     kind: { type: 'string' },
+    score: {},
     before: {},
     value: {},
     rationale: { type: 'string', required: true },
@@ -105,9 +107,11 @@ function workspaceOf(exec) {
  */
 function describeReview(review) {
   const s = summarize(review.items);
+  const b = scoreBuckets(review.items);
   return [
     `${review.taskKey} — ${review.title}`,
     `items: ${review.items.length} (change ${s.change}, keep ${s.keep}; implement ${s.implement}, not_implement ${s.not_implement}, pending ${s.pending}, applied ${s.applied}; commented ${commentedCount(review.items)})`,
+    `attention (score /10, higher = closer read): high(7-10) ${b.high}, medium(4-6) ${b.medium}, low(0-3) ${b.low}${b.unscored ? `, unscored ${b.unscored}` : ''}`,
     ...(typeof review.note === 'string' && review.note.trim() !== '' ? [`reviewer note: ${review.note}`] : []),
     `rules: ${review.ruleSection}`,
   ].join('\n');
@@ -230,8 +234,9 @@ export function apply(ctx, config) {
         '(1) review — check the existing data against the rules: every piece that already passes is listed too, as kind "keep" with value = current value ' +
         'and a short rationale (sources optional); pieces needing work are kind "change" with before, value, rationale and sources. ' +
         '(2) generate — write every piece freshly as kind "change" items, each with value, rationale and sources. ' +
-        'Each item: key (unique, stable), target (which piece of data), label (short human title), kind ("change" | "keep"), before (current value, for ' +
-        'display), value (proposed value, or the current value for keep), rationale (why), sources (array of {title, url} or strings; required for ' +
+        'Each item: key (unique, stable), target (which piece of data), label (short human title), kind ("change" | "keep"), score (REQUIRED integer 0-10: ' +
+        'review-attention score, higher = the reviewer should read closer; 0-3 safe to skim, 4-6 quick check, 7-10 read closely and decide), before (current ' +
+        'value, for display), value (proposed value, or the current value for keep), rationale (why), sources (array of {title, url} or strings; required for ' +
         'change items in generate mode). Saved items start as decision "pending"; the user then marks each "implement" or "not_implement" in the ' +
         'checklist (optionally adding a comment per item) and you record that with tc_authoring_checklist_decide. Re-saving keeps the reviewer ' +
         'decision and comment for items whose target, before and value are unchanged. "implement" on a keep item means keep the current value as is (nothing is written). ' +
@@ -240,7 +245,7 @@ export function apply(ctx, config) {
         taskKey: { type: 'string', description: 'Task key returned by tc_authoring_begin, e.g. "question-content:GOD_01".', required: true },
         items: {
           type: 'array',
-          description: 'Complete checklist — every piece of data in scope, no cap. Each: {key, target, label, kind, before, value, rationale, sources}.',
+          description: 'Complete checklist — every piece of data in scope, no cap. Each: {key, target, label, kind, score (0-10 integer, higher = more review attention), before, value, rationale, sources}.',
           required: true,
           items: { type: 'object' },
         },
@@ -303,7 +308,7 @@ export function apply(ctx, config) {
   ctx.tools.register(
     defineTool({
       name: 'tc_authoring_checklist_get',
-      description: 'Read the current checklist of one authoring review (items, proposed values, rationales, sources, decisions, appliedAt).',
+      description: 'Read the current checklist of one authoring review (items, proposed values, rationales, sources, score (0-10 review attention), decisions, appliedAt).',
       parameters: {
         taskKey: { type: 'string', description: 'Task key, e.g. "question-hidden:GOD_01".', required: true },
       },

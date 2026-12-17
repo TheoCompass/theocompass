@@ -10,7 +10,7 @@ import {
 } from '../lib/apply.js';
 import { AXIS_KEYS } from '../../../shared/rules/labels.js';
 
-const it = (key, target, value) => ({ key, target, value, label: key, rationale: 'r', sources: [], decision: 'implement', appliedAt: null });
+const it = (key, target, value) => ({ key, target, value, label: key, rationale: 'r', score: 5, sources: [], decision: 'implement', appliedAt: null });
 
 const questionRecord = {
   id: 'GOD_01',

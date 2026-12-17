@@ -51,6 +51,7 @@ export async function readReview(cwd, taskKey) {
       comment: '',
       decision: 'pending',
       appliedAt: null,
+      score: null,
       ...item,
     }));
     if (typeof parsed.note !== 'string') parsed.note = '';

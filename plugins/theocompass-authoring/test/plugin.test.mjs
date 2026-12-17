@@ -73,7 +73,7 @@ test('begin -> save -> decide -> apply end to end (only implement items are writ
         label: 'Question wording',
         before: ALPHA.full_text,
         value: 'Which statement best describes your understanding of God?',
-        rationale: 'Godhead is a technical word.',
+        rationale: 'Godhead is a technical word.', score: 5,
         sources: [{ title: 'Rule §1', url: 'https://example.org/rules' }],
       },
       {
@@ -82,7 +82,7 @@ test('begin -> save -> decide -> apply end to end (only implement items are writ
         label: 'Option A01 — answer text',
         before: 'One God in three persons',
         value: 'One God, three co-equal persons',
-        rationale: 'Sharper wording, same doctrine.',
+        rationale: 'Sharper wording, same doctrine.', score: 5,
         sources: [{ title: 'Rule §1', url: 'https://example.org/rules' }],
       },
       {
@@ -91,7 +91,7 @@ test('begin -> save -> decide -> apply end to end (only implement items are writ
         label: 'Option A01 — description',
         before: 'desc A01',
         value: 'desc A01',
-        rationale: 'Fits the rules; kept as is.',
+        rationale: 'Fits the rules; kept as is.', score: 5,
       },
       {
         key: 'GOD_01_A01.theological_label',
@@ -99,7 +99,7 @@ test('begin -> save -> decide -> apply end to end (only implement items are writ
         label: 'Option A01 — label',
         before: 'Trinitarian',
         value: 'Trinitarian (Nicene)',
-        rationale: 'More specific.',
+        rationale: 'More specific.', score: 5,
         sources: [],
       },
       {
@@ -108,7 +108,7 @@ test('begin -> save -> decide -> apply end to end (only implement items are writ
         label: 'Option A02 — answer text',
         before: 'One God in three modes',
         value: 'One God in three modes',
-        rationale: 'Fits the rules; kept as is.',
+        rationale: 'Fits the rules; kept as is.', score: 5,
       },
       {
         key: 'GOD_01_A02.description',
@@ -116,7 +116,7 @@ test('begin -> save -> decide -> apply end to end (only implement items are writ
         label: 'Option A02 — description',
         before: 'desc A02',
         value: 'Not approved description',
-        rationale: 'Tone.',
+        rationale: 'Tone.', score: 5,
         sources: ['House style'],
       },
       {
@@ -125,7 +125,7 @@ test('begin -> save -> decide -> apply end to end (only implement items are writ
         label: 'Option A02 — label',
         before: 'Modalist',
         value: 'Modalist',
-        rationale: 'Fits the rules; kept as is.',
+        rationale: 'Fits the rules; kept as is.', score: 5,
       },
     ];
     const saved = await tools.get('tc_authoring_checklist_save').execute(
@@ -213,7 +213,7 @@ test('begin -> save -> decide -> apply end to end (only implement items are writ
             key: 'x',
             target: 'option:GOD_01_A02:answer_text',
             value: 'New wording',
-            rationale: 'r',
+            rationale: 'r', score: 5,
             sources: [],
           },
         ],
@@ -303,7 +303,7 @@ test('hidden and denomination phases route to their own admin endpoints', async 
     const hiddenItems = AXIS_KEYS.map((axis) => {
       const before = currentHidden[axis] ?? null;
       const value = axis === AXIS_KEYS[0] ? 30 : axis === AXIS_KEYS[1] ? 'N/A' : before === null ? 'N/A' : before;
-      return { key: `hidden.${axis}`, target: `hidden:${axis}`, label: axis, before, value, rationale: 'Rule §2.', sources: ['internal'] };
+      return { key: `hidden.${axis}`, target: `hidden:${axis}`, label: axis, before, value, rationale: 'Rule §2.', score: 5, sources: ['internal'] };
     });
     await tools.get('tc_authoring_checklist_save').execute(
       { taskKey: 'question-hidden:GOD_01', items: hiddenItems },
@@ -340,14 +340,14 @@ test('hidden and denomination phases route to their own admin endpoints', async 
       label: field,
       before: value,
       value: field === 'description' ? 'New description' : value,
-      rationale: 'Rule §3.',
+      rationale: 'Rule §3.', score: 5,
       sources: ['internal'],
     }));
     const answerItems = [
-      { key: 'answer.answer_text', target: 'answer:GOD_01:answer_text', before: 'One God in three persons', value: 'One God in three persons', rationale: 'Rule §3.' },
-      { key: 'cert', target: 'answer:GOD_01:certainty', before: 'Certain', value: 'Leaning', rationale: 'Rule §3.', sources: ['internal'] },
-      { key: 'answer.tolerance', target: 'answer:GOD_01:tolerance', before: 'Discerning', value: 'Discerning', rationale: 'Rule §3.' },
-      { key: 'answer.option_ids', target: 'answer:GOD_01:option_ids', before: ['GOD_01_A01'], value: ['GOD_01_A01'], rationale: 'Rule §3.' },
+      { key: 'answer.answer_text', target: 'answer:GOD_01:answer_text', before: 'One God in three persons', value: 'One God in three persons', rationale: 'Rule §3.', score: 5 },
+      { key: 'cert', target: 'answer:GOD_01:certainty', before: 'Certain', value: 'Leaning', rationale: 'Rule §3.', score: 5, sources: ['internal'] },
+      { key: 'answer.tolerance', target: 'answer:GOD_01:tolerance', before: 'Discerning', value: 'Discerning', rationale: 'Rule §3.', score: 5 },
+      { key: 'answer.option_ids', target: 'answer:GOD_01:option_ids', before: ['GOD_01_A01'], value: ['GOD_01_A01'], rationale: 'Rule §3.', score: 5 },
     ];
     await tools.get('tc_authoring_checklist_save').execute(
       { taskKey: 'denomination-data:all:DENOM_001', items: [...denomItems, ...answerItems] },
@@ -427,7 +427,7 @@ test('apply refuses to write when the checklist omits a piece of data', async ()
             target: 'option:GOD_01_A01:answer_text',
             before: 'One God in three persons',
             value: 'One God, three co-equal persons',
-            rationale: 'Sharper.',
+            rationale: 'Sharper.', score: 5,
           },
         ],
       },
@@ -459,8 +459,8 @@ test('comments, review note and decisions survive a checklist re-save', async ()
     const begun = await tools.get('tc_authoring_begin').execute({ phase: 'question-content', id: 'GOD_01' }, exec);
     const key = begun.taskKey;
     const items = [
-      { key: 'wording', target: 'question:text', label: 'Wording', before: ALPHA.full_text, value: 'Which statement best describes God?', rationale: 'Plain wording.' },
-      { key: 'a01', target: 'option:GOD_01_A01:answer_text', label: 'A01 answer', before: 'One God in three persons', value: 'One God in three persons', rationale: 'Fits.' },
+      { key: 'wording', target: 'question:text', label: 'Wording', before: ALPHA.full_text, value: 'Which statement best describes God?', rationale: 'Plain wording.', score: 5 },
+      { key: 'a01', target: 'option:GOD_01_A01:answer_text', label: 'A01 answer', before: 'One God in three persons', value: 'One God in three persons', rationale: 'Fits.', score: 5 },
     ];
     await tools.get('tc_authoring_checklist_save').execute({ taskKey: key, items }, exec);
     const decided = await tools.get('tc_authoring_checklist_decide').execute(
