@@ -224,6 +224,80 @@ async function loadOptions(db: D1Database, questionId: string): Promise<OptionWi
 }
 
 /**
+ * Statements that keep the denormalised `denomination_selected_options.answer_text`
+ * cells in step with an option rename. Option ids are the stable reference: a
+ * row with ids is rebuilt from the new texts, a legacy text-only row is rewritten
+ * part by part using the question's own option list, so a text containing a
+ * comma is never broken apart. Shared by the editor save and the import apply so
+ * the two write paths cannot drift.
+ */
+async function selectionRenameStatements(
+  db: D1Database,
+  questionId: string,
+  before: Array<{ id: string; answer_text: string | null }>,
+  after: Array<{ id: string; answer_text: string | null }>,
+): Promise<D1PreparedStatement[]> {
+  const beforeById = new Map(before.map((option) => [option.id, option.answer_text ?? ""]));
+  const renames = new Map<string, string>();
+  let changedText = false;
+  for (const option of after) {
+    const oldText = beforeById.get(option.id);
+    if (oldText === undefined) continue;
+    const newText = option.answer_text ?? "";
+    if (oldText === newText) continue;
+    changedText = true;
+    if (oldText !== "") renames.set(oldText, newText);
+  }
+  if (!changedText) return [];
+
+  const withIds = await hasSelectionIds(db);
+  const allSelections = await loadSelections(db, withIds);
+  const selections = allSelections.filter((selection) => selection.question_id === questionId);
+  const oldTexts = before
+    .map((option) => option.answer_text ?? "")
+    .filter((text) => text !== "");
+  const rewrites = new Map<string, { before: string; after: string; denom: string }>();
+  for (const selection of selections as SelectionRow[]) {
+    const raw = String(selection.answer_text ?? "");
+    if (raw === "") continue;
+    const ids = rowOptionIds(selection, before);
+    if (ids.length > 0) {
+      const next = idsAnswerText(ids, after);
+      if (next !== "" && next !== raw) {
+        rewrites.set(`${selection.denomination_id}\u0000${raw}`, {
+          before: raw,
+          after: next,
+          denom: selection.denomination_id,
+        });
+      }
+      continue;
+    }
+    const parts = selectionParts(raw, oldTexts);
+    let changed = false;
+    const next = parts.map((part) => {
+      const replacement = renames.get(part);
+      if (replacement === undefined) return part;
+      changed = true;
+      return replacement;
+    });
+    if (changed) {
+      rewrites.set(`${selection.denomination_id}\u0000${raw}`, {
+        before: raw,
+        after: next.join(", "),
+        denom: selection.denomination_id,
+      });
+    }
+  }
+  return [...rewrites.values()].map((rewrite) =>
+    db
+      .prepare(
+        "UPDATE denomination_selected_options SET answer_text = ? WHERE question_id = ? AND denomination_id = ? AND answer_text = ?",
+      )
+      .bind(rewrite.after, questionId, rewrite.denom, rewrite.before),
+  );
+}
+
+/**
  * The question's hidden-dimensions row, or `null` when it has none yet (the
  * editor offers an Add button in that case). Columns are read the same
  * case-insensitive way as an option vector.
@@ -786,15 +860,12 @@ async function saveQuestion(
   );
 
   if (submitted !== null) {
-    /** Old answer text -> new answer text, for the multi-select cascade. */
-    const renames = new Map<string, string>();
     for (const option of submitted) {
       if (option.id === "") continue;
       const stored = existingById.get(option.id);
       if (stored === undefined) continue;
       const oldText = stored.answer_text ?? "";
       if (oldText === option.answer_text) continue;
-      if (oldText !== "") renames.set(oldText, option.answer_text);
       statements.push(
         env.DB.prepare(
           "UPDATE answer_options SET answer_text = ?, theological_label = ?, description = ? WHERE id = ?",
@@ -820,65 +891,10 @@ async function saveQuestion(
       );
     }
 
-    // Rewrite every selected-answer cell that mentions a renamed option. The
-    // splitter uses the question's own option list, so a text containing a
-    // comma is never broken apart.
-    if (renames.size > 0) {
-      const withIds = await hasSelectionIds(env.DB);
-      const allSelections = await loadSelections(env.DB, withIds);
-      const selections = allSelections.filter((selection) => selection.question_id === id);
-      const oldTexts = existing
-        .map((option) => option.answer_text ?? "")
-        .filter((text) => text !== "");
-      const oldOptionRefs = existing.map((option) => ({
-        id: option.id,
-        answer_text: option.answer_text,
-      }));
-      const newOptionRefs = existing.map((option) => {
-        const oldText = option.answer_text ?? "";
-        const renamed = renames.get(oldText);
-        return { id: option.id, answer_text: renamed ?? option.answer_text };
-      });
-      const rewrites = new Map<string, { before: string; after: string; denom: string }>();
-      for (const selection of selections as SelectionRow[]) {
-        const raw = String(selection.answer_text ?? "");
-        if (raw === "") continue;
-        const ids = rowOptionIds(selection, oldOptionRefs);
-        if (ids.length > 0) {
-          const after = idsAnswerText(ids, newOptionRefs);
-          if (after !== "" && after !== raw) {
-            rewrites.set(`${selection.denomination_id}\u0000${raw}`, {
-              before: raw,
-              after,
-              denom: selection.denomination_id,
-            });
-          }
-          continue;
-        }
-        const parts = selectionParts(raw, oldTexts);
-        let changed = false;
-        const next = parts.map((part) => {
-          const replacement = renames.get(part);
-          if (replacement === undefined) return part;
-          changed = true;
-          return replacement;
-        });
-        if (changed) {
-          rewrites.set(`${selection.denomination_id}\u0000${raw}`, {
-            before: raw,
-            after: next.join(", "),
-            denom: selection.denomination_id,
-          });
-        }
-      }
-      for (const rewrite of rewrites.values()) {
-        statements.push(
-          env.DB.prepare(
-            "UPDATE denomination_selected_options SET answer_text = ? WHERE question_id = ? AND denomination_id = ? AND answer_text = ?",
-          ).bind(rewrite.after, id, rewrite.denom, rewrite.before),
-        );
-      }
-    }
+    // Rewrite every selected-answer cell that mentions a renamed option.
+    statements.push(
+      ...(await selectionRenameStatements(env.DB, questionId, existing, merged)),
+    );
 
     for (const option of removed) {
       statements.push(
@@ -1585,6 +1601,9 @@ export async function handleImportQuestion(
         statements.push(scoringInsert(env.DB, option.id));
       }
     }
+    // Keep the denormalised selected-answer text in step with renamed options,
+    // the same cascade the editor save performs.
+    statements.push(...(await selectionRenameStatements(env.DB, id, existing, merged)));
   }
 
   if (hiddenValues !== null) {

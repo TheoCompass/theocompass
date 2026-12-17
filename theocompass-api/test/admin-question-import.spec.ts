@@ -113,6 +113,17 @@ function optionPayload(overrides: Record<string, unknown> = {}) {
 	];
 }
 
+async function storedSelections(): Promise<Record<string, string>> {
+	const result = await env.DB.prepare(
+		'SELECT denomination_id, answer_text FROM denomination_selected_options WHERE question_id = ? ORDER BY denomination_id'
+	)
+		.bind('GOD_01')
+		.all<{ denomination_id: string; answer_text: string }>();
+	return Object.fromEntries(
+		(result.results ?? []).map((row) => [row.denomination_id, row.answer_text])
+	);
+}
+
 describe('import /api/admin/questions/:id/import', () => {
 	beforeEach(async () => {
 		await ensureSchema();
@@ -303,6 +314,64 @@ describe('import /api/admin/questions/:id/import', () => {
 		).all<{ citation_text: string; row_id: string }>();
 		expect(sources.results).toEqual([
 			{ citation_text: 'A systematic theology', row_id: 'GOD_01' },
+		]);
+	});
+
+	it('cascades an answer_text rename into denomination_selected_options on apply only', async () => {
+		const original = {
+			DENOM_001: 'Answer A',
+			DENOM_002: 'Answer A, Answer B',
+			DENOM_003: 'Answer B',
+			DENOM_004: 'Answer A, Answer B',
+		};
+		const insert = (denomination: string, ids: string[] | null, single: string | null) =>
+			env.DB.prepare(
+				'INSERT INTO denomination_selected_options (denomination_id, question_id, answer_text, answer_option_id, answer_option_ids) VALUES (?, ?, ?, ?, ?)'
+			).bind(denomination, 'GOD_01', original[denomination as keyof typeof original], single, ids === null ? null : JSON.stringify(ids));
+		// DENOM_001 and DENOM_002 carry option ids (single and multi-select);
+		// DENOM_003 and DENOM_004 predate the reference columns and are legacy text-only rows.
+		await env.DB.batch([
+			insert('DENOM_001', null, 'GOD_01_A01'),
+			insert('DENOM_002', ['GOD_01_A01', 'GOD_01_A02'], null),
+			insert('DENOM_003', null, null),
+			insert('DENOM_004', null, null),
+		]);
+
+		const options = optionPayload();
+		options[0] = { ...options[0], answer_text: 'Answer A revised' };
+		const payload = { options, dry_run: true };
+		const dry = await dispatch(
+			adminRequest(importPath(), {
+				method: 'POST',
+				body: JSON.stringify(payload),
+				headers: { 'X-Admin-Code': 'mod' },
+			})
+		);
+		expect(dry.status).toBe(200);
+		expect(await storedSelections()).toEqual(original);
+
+		const applied = await dispatch(
+			adminRequest(importPath(), {
+				method: 'POST',
+				body: JSON.stringify({ ...payload, dry_run: false }),
+				headers: { 'X-Admin-Code': 'mod' },
+			})
+		);
+		expect(applied.status).toBe(200);
+		expect(await storedSelections()).toEqual({
+			DENOM_001: 'Answer A revised',
+			DENOM_002: 'Answer A revised, Answer B',
+			DENOM_003: 'Answer B',
+			DENOM_004: 'Answer A revised, Answer B',
+		});
+		const stored = await env.DB.prepare(
+			'SELECT id, answer_text FROM answer_options WHERE question_id = ? ORDER BY id'
+		)
+			.bind('GOD_01')
+			.all<{ id: string; answer_text: string }>();
+		expect(stored.results).toEqual([
+			{ id: 'GOD_01_A01', answer_text: 'Answer A revised' },
+			{ id: 'GOD_01_A02', answer_text: 'Answer B' },
 		]);
 	});
 
