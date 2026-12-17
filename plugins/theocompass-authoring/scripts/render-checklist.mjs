@@ -13,6 +13,7 @@
 import { writeFile } from 'node:fs/promises';
 import { readReview, reviewPath } from '../lib/store.js';
 import { phaseInfo } from '../lib/checklist.js';
+import { AXIS_OPTIONS } from '../../../shared/rules/scoring.js';
 
 const args = process.argv.slice(2);
 const taskKey = args[0];
@@ -51,6 +52,35 @@ const band = (score) => {
   return 'safe to skim';
 };
 
+/** Answer-scoring lists: [{option_id, answer_text, score}] or [{option_id, score}]. */
+const isScoreList = (value) =>
+  Array.isArray(value) &&
+  value.every((entry) => entry && typeof entry === 'object' && typeof entry.option_id === 'string' && 'score' in entry);
+
+/** Short human label of the dimension behind a scoring:/hidden: item target. */
+const axisLabel = (item) => {
+  const raw = typeof item.target === 'string' ? item.target.split(':')[1] ?? '' : '';
+  const option = AXIS_OPTIONS.find((axis) => axis.key.replace(/_avg$/, '').toLowerCase() === raw.toLowerCase());
+  return option ? option.label : raw;
+};
+
+const scoreCell = (score) => (score === 'N/A' || score === null || score === undefined || score === '' ? 'N/A' : String(score));
+
+/** One table for an answer-scoring list: option, answer text and current/proposed score. */
+const scoringTable = (item, isChange) => {
+  const list = isScoreList(item.value) ? item.value : [];
+  const before = isChange && isScoreList(item.before) ? item.before : [];
+  const beforeById = new Map(before.map((entry) => [entry.option_id, entry.score]));
+  const rows = list.map((entry) => {
+    const short = entry.option_id.includes('_') ? entry.option_id.split('_').slice(-1)[0] : entry.option_id;
+    const base = [short, String(entry.answer_text ?? entry.option_id)];
+    return isChange ? [...base, scoreCell(beforeById.get(entry.option_id)), scoreCell(entry.score)] : [...base, scoreCell(entry.score)];
+  });
+  return isChange
+    ? { type: 'table', columns: ['#', 'Answer', 'Current', 'Proposed'], rows }
+    : { type: 'table', columns: ['#', 'Answer', 'Score 0-100'], rows };
+};
+
 const info = phaseInfo(review.phase);
 const counts = { change: 0, keep: 0, high: 0 };
 for (const item of review.items) {
@@ -80,17 +110,21 @@ items.push({
 for (const item of review.items) {
   const kind = item.kind === 'keep' ? 'KEEP' : 'CHANGE';
   const score = Number.isInteger(item.score) ? `${item.score}/10 — ${band(item.score)}` : 'unscored';
-  const pairs =
-    item.kind === 'change'
-      ? [
-          { key: 'Current', value: String(item.before ?? '') },
-          { key: 'Proposed', value: String(item.value ?? '') },
-        ]
-      : [{ key: 'Value (kept)', value: String(item.value ?? '') }];
-  const body = [
-    { type: 'keyvalue', pairs: [{ key: 'Review score', value: score }] },
-    { type: 'keyvalue', pairs },
-  ];
+  const scoring = String(item.target ?? '').startsWith('scoring:');
+  const body = [{ type: 'keyvalue', pairs: [{ key: 'Review score', value: score }] }];
+  if (scoring) {
+    body.push({ type: 'text', content: `Dimension: ${axisLabel(item)} (${item.target})`, size: 'caption', tone: 'muted' });
+    body.push(scoringTable(item, item.kind === 'change'));
+  } else {
+    const pairs =
+      item.kind === 'change'
+        ? [
+            { key: 'Current', value: String(item.before ?? '') },
+            { key: 'Proposed', value: String(item.value ?? '') },
+          ]
+        : [{ key: 'Value (kept)', value: String(item.value ?? '') }];
+    body.push({ type: 'keyvalue', pairs });
+  }
   body.push({ type: 'text', content: `Why: ${item.rationale ?? ''}`, size: 'body' });
   const sources = sourcesText(item.sources);
   if (sources) body.push({ type: 'text', content: `Sources: ${sources}`, size: 'caption', tone: 'muted' });

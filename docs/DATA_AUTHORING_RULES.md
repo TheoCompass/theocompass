@@ -18,7 +18,10 @@ at the end. This document is the source of truth; the code follows it.
 
 Every request is for **one question or one denomination and one stage**,
 always in this order: (1) the question's answers, descriptions and labels,
-(2) that question's hidden-dimension scoring, (3) one denomination's data.
+(2) that question's hidden-dimension scoring **together with its answer
+scoring**, (3) one denomination's data. Stage 2 is always one combined pass:
+the per-option answer scoring matrix and the question-level hidden weights
+are tied together and are never reviewed or generated separately.
 
 Each request is either **review** or **generate**:
 
@@ -59,7 +62,10 @@ Every item — `keep` or `change` — gets the reviewer's decision:
 
 In-scope pieces per stage: **question content** = the question wording plus
 each option's answer text, description and label; **hidden-dimension
-scoring** = all 12 dimension scores of the question; **denomination data** =
+scoring + answer scoring** = the 12 answer-scoring lists (one per dimension,
+every option's 0–100 score or `N/A`, with current → proposed values) **and**
+the 12 question hidden-dimension weights — 24 checklist items in total, the
+12 answer-scoring lists first; **denomination data** =
 the denomination's profile fields plus every answer row (answer text or
 option choice, certainty, tolerance). Denomination data may be requested as
 a slice: `metadata` (profile only), `quick` (quick-mode questions),
@@ -203,6 +209,26 @@ rows yet because that data has not been built; **absence of a hidden-dimension
 row outside quick is intended and must not be reported as an error.** Only the
 quick set is in scope for hidden-dimension scoring until further notice.
 
+### 2.4 Answer scoring and hidden scoring are always one review
+
+**Rule:** the per-option answer scoring matrix (§2.2) and the question-level
+hidden-dimension weights (§2.3) are two views of the same judgement and are
+always reviewed or generated **together in the second stage**
+(`question-hidden`). Never present hidden weights without the answer scoring
+they are derived from, and never review answer scoring as part of the
+question-content stage.
+
+- The checklist for `question-hidden` carries **24 items**: 12 answer-scoring
+  lists, one per dimension (each lists every answer option with its current
+  and proposed score), plus 12 question-level hidden-dimension weights. The
+  12 answer-scoring lists come first, then the 12 hidden weights.
+- Rationale for an answer-scoring list explains why those option positions
+  follow on that axis; rationale for a hidden weight explains the
+  discrimination read off that list and, when relevant, the tie count.
+- An axis the question drops is `N/A` in `hidden_dimensions` **and** in every
+  option cell of that axis's scoring list — never `0` (§2.2). Applying a review
+  that drops an axis therefore changes both pieces together.
+
 ## 3. Denomination rules
 
 The answers are what a denomination actually **holds**; what it merely
@@ -337,16 +363,20 @@ document:
 5. Tie detection on a question's option scores (all tied / several tied →
    drop; a single two-way tie → severely reduced relevance).
 6. Option scoring: numbers 0–100 or N/A; N/A is not 0.
-7. Silence: blank answer requires certainty+tolerance equal to exactly one of
+7. Hidden-stage completeness: a `question-hidden` checklist lists all 12
+   answer-scoring lists (every option once, 0–100 or N/A) plus all 12 hidden
+   weights; applying refuses while any of the 24 targets is missing, and a
+   dropped axis is `N/A` in both its scoring list and its hidden weight.
+8. Silence: blank answer requires certainty+tolerance equal to exactly one of
    the two pairs (`Not Sure` + `Discerning`, or `Certain` + `Opposed`); an
    answered row requires all three fields.
-8. Split: multiple answers allowed; a single certainty/tolerance per
+9. Split: multiple answers allowed; a single certainty/tolerance per
    (denomination, question); evidence required.
-9. Certainty caps against the source type/flag.
-10. Denominations: family must be an existing family; founded-year format;
+10. Certainty caps against the source type/flag.
+11. Denominations: family must be an existing family; founded-year format;
     region 1–4 words; members only for active denominations; description
     length.
-11. Checklist completeness: review and generate checklists list every in-scope
+12. Checklist completeness: review and generate checklists list every in-scope
     piece (keep items included) with rationale and, for changes, sources;
     applying refuses to write if a target is missing.
 

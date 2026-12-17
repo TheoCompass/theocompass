@@ -27,7 +27,7 @@ export const PHASES = Object.freeze({
   'question-hidden': {
     entity: 'question',
     order: 2,
-    title: 'Question hidden-dimension scoring',
+    title: 'Question hidden-dimension scoring and answer scoring',
     ruleSection: 'docs/DATA_AUTHORING_RULES.md §2 Hidden dimensions and scoring',
   },
   'denomination-data': {

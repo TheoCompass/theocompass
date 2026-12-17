@@ -8,13 +8,14 @@
  *
  * Target grammar (one item = one piece of data):
  *   question content : question:text, option:<OPTION_ID>:answer_text|description|theological_label
- *   hidden scoring   : hidden:<AxisKey>
+ *   hidden scoring   : hidden:<AxisKey> (question relevance weight 0-100 or "N/A")
+ *                      scoring:<AxisKey> (answer scoring list: [{option_id, score}] for every option;
+ *                      score 0-100 or "N/A"). Both kinds always travel in one question-hidden review.
  *   denomination     : denomination:name|family|founded_year|region_origin|description|est_members_global|is_active
  *                      answer:<QUESTION_ID>:answer_text|certainty|tolerance|option_ids
  *
- * Nothing else is applied: creating/removing options, source rows, the rest
- * of the question metadata and 12-axis option scoring are outside this
- * plugin's write path.
+ * Nothing else is applied: creating/removing options, source rows and the
+ * rest of the question metadata are outside this plugin's write path.
  *
  * @module theocompass-authoring/apply
  */
@@ -112,11 +113,33 @@ export function planQuestionContent(id, record, items) {
 }
 
 /**
- * Plan the PATCH for a `question-hidden` task.
+ * Normalize one 0-100 or "N/A" axis value. Returns `{ok: true, value}` or `{ok: false}`.
+ * @param {unknown} raw
+ * @returns {{ok: true, value: number | 'N/A'} | {ok: false}}
+ */
+function axisValue(raw) {
+  if (raw === null || (typeof raw === 'string' && raw.trim().toUpperCase() === HIDDEN_NA)) {
+    return { ok: true, value: HIDDEN_NA };
+  }
+  const text = typeof raw === 'string' ? raw.trim() : raw;
+  const number = typeof text === 'number' ? text : Number(text);
+  if ((typeof text !== 'number' && (typeof text !== 'string' || text === '')) || !Number.isFinite(number) || number < 0 || number > 100) {
+    return { ok: false };
+  }
+  return { ok: true, value: number };
+}
+
+/**
+ * Plan the PATCHes for a `question-hidden` task. The task owns two linked
+ * pieces of data per axis: the answer scoring list (`scoring:<AxisKey>`:
+ * every option's 0-100 score, or N/A when the axis does not apply) and the
+ * question's hidden-dimension weight (`hidden:<AxisKey>`: 0-100 or N/A).
+ * Both are sent from the same approved items, through the two admin
+ * endpoints.
  * @param {string} id Question id.
- * @param {object} record Admin GET `record` (uses `hidden_dimensions`).
+ * @param {object} record Admin GET `record` (uses `hidden_dimensions` and `options[].scoring`).
  * @param {Item[]} items Implemented items.
- * @returns {{ok: true, method: 'PATCH', path: string, body: object, applied: Item[]} | {ok: false, errors: Array<{key: string, message: string}>}}
+ * @returns {{ok: true, requests: Array<{method: 'PATCH', path: string, body: object, applied: Item[]}>, method?: 'PATCH', path?: string, body?: object, applied: Item[]} | {ok: false, errors: Array<{key: string, message: string}>}}
  */
 export function planQuestionHidden(id, record, items) {
   const errors = [];
@@ -128,31 +151,84 @@ export function planQuestionHidden(id, record, items) {
     axes[axis] = value === null || value === undefined ? HIDDEN_NA : value;
   }
   const canonical = new Map(AXIS_KEYS.map((axis) => [axis.toLowerCase(), axis]));
-  const applied = [];
+  const optionIds = (Array.isArray(record?.options) ? record.options : []).map((option) => option.id);
+  /** @type {Record<string, Record<string, unknown>>} */
+  const options = {};
+  for (const option of Array.isArray(record?.options) ? record.options : []) {
+    options[option.id] = {};
+    for (const axis of AXIS_KEYS) {
+      const value = option?.scoring && typeof option.scoring === 'object' ? option.scoring[axis] : null;
+      options[option.id][axis] = value === null || value === undefined ? HIDDEN_NA : value;
+    }
+  }
+  const hiddenApplied = [];
+  const scoringApplied = [];
   for (const item of items) {
     const [head, rawAxis] = item.target.split(':');
-    const axis = head === 'hidden' && typeof rawAxis === 'string' ? canonical.get(rawAxis.toLowerCase()) : undefined;
+    const axis = (head === 'hidden' || head === 'scoring') && typeof rawAxis === 'string' ? canonical.get(rawAxis.toLowerCase()) : undefined;
     if (axis === undefined) {
-      errors.push({ key: item.key, message: `unsupported target "${item.target}" for hidden scoring (use hidden:<AxisKey>).` });
+      errors.push({ key: item.key, message: `unsupported target "${item.target}" for hidden scoring (use hidden:<AxisKey> or scoring:<AxisKey>).` });
       continue;
     }
-    const raw = item.value;
-    if (raw === null || (typeof raw === 'string' && raw.trim().toUpperCase() === HIDDEN_NA)) {
-      axes[axis] = HIDDEN_NA;
-      applied.push(item);
+    if (head === 'hidden') {
+      const parsed = axisValue(item.value);
+      if (!parsed.ok) {
+        errors.push({ key: item.key, message: `value for hidden:${axis} must be a number 0-100 or "N/A".` });
+        continue;
+      }
+      axes[axis] = parsed.value;
+      hiddenApplied.push(item);
       continue;
     }
-    const text = typeof raw === 'string' ? raw.trim() : raw;
-    const number = typeof text === 'number' ? text : Number(text);
-    if ((typeof text !== 'number' && (typeof text !== 'string' || text === '')) || !Number.isFinite(number) || number < 0 || number > 100) {
-      errors.push({ key: item.key, message: `value for hidden:${axis} must be a number 0-100 or "N/A".` });
+    // scoring:<AxisKey> — one entry per option on the question, each with score 0-100 or "N/A".
+    if (!Array.isArray(item.value)) {
+      errors.push({ key: item.key, message: `value for scoring:${axis} must be an array of {option_id, score} covering every option.` });
       continue;
     }
-    axes[axis] = number;
-    applied.push(item);
+    const seen = new Map();
+    const itemErrors = [];
+    for (const entry of item.value) {
+      const optionId = entry && typeof entry === 'object' ? entry.option_id ?? entry.optionId : undefined;
+      if (!optionIds.includes(optionId)) {
+        itemErrors.push(`option ${String(optionId)} is not on question ${id}`);
+        continue;
+      }
+      if (seen.has(optionId)) {
+        itemErrors.push(`option ${optionId} is listed twice`);
+        continue;
+      }
+      const parsed = axisValue(entry.score);
+      if (!parsed.ok) {
+        itemErrors.push(`score for ${optionId} must be a number 0-100 or "N/A"`);
+        continue;
+      }
+      seen.set(optionId, parsed.value);
+    }
+    for (const optionId of optionIds) {
+      if (!seen.has(optionId)) itemErrors.push(`score for option ${optionId} is missing`);
+    }
+    if (itemErrors.length > 0) {
+      errors.push({ key: item.key, message: `value for scoring:${axis} is invalid: ${itemErrors.join('; ')}.` });
+      continue;
+    }
+    for (const optionId of optionIds) options[optionId][axis] = seen.get(optionId);
+    scoringApplied.push(item);
   }
   if (errors.length > 0) return { ok: false, errors };
-  return { ok: true, method: 'PATCH', path: `${questionPath(id)}/hidden`, body: { axes }, applied };
+  /** @type {Array<{method: 'PATCH', path: string, body: object, applied: Item[]}>} */
+  const requests = [];
+  if (scoringApplied.length > 0) {
+    requests.push({ method: 'PATCH', path: `${questionPath(id)}/scoring`, body: { options }, applied: scoringApplied });
+  }
+  if (hiddenApplied.length > 0) {
+    requests.push({ method: 'PATCH', path: `${questionPath(id)}/hidden`, body: { axes }, applied: hiddenApplied });
+  }
+  const applied = [...scoringApplied, ...hiddenApplied];
+  // Single-kind plans keep the original {method, path, body} shape for callers that read one request.
+  if (requests.length === 1) {
+    return { ok: true, requests, method: requests[0].method, path: requests[0].path, body: requests[0].body, applied };
+  }
+  return { ok: true, requests, applied };
 }
 
 const PROFILE_FIELDS = ['name', 'family', 'founded_year', 'region_origin', 'description', 'est_members_global', 'is_active'];
@@ -385,7 +461,10 @@ export function expectedTargets(phase, record, scope = 'all') {
     return expected;
   }
   if (phase === 'question-hidden') {
-    return AXIS_KEYS.map((axis) => `hidden:${axis}`);
+    return [
+      ...AXIS_KEYS.map((axis) => `scoring:${axis}`),
+      ...AXIS_KEYS.map((axis) => `hidden:${axis}`),
+    ];
   }
   if (phase === 'denomination-data') {
     const expected = [];

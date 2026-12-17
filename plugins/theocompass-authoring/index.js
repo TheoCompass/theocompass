@@ -12,7 +12,7 @@
  *
  * The three stages, always worked in this order and one entity at a time:
  *   question-content  (wording, answers, descriptions, labels of one question)
- *   question-hidden   (hidden-dimension scoring of one question)
+ *   question-hidden   (hidden-dimension weights AND the per-option answer scoring of one question)
  *   denomination-data (one denomination: profile, answers, certainty, tolerance)
  *
  * The definition helper comes from `lib/tool.js`, an API-identical copy of
@@ -136,7 +136,7 @@ async function requireReview(cwd, taskKey) {
 
 const TARGET_GRAMMAR =
   'Targets: question-content -> question:text or option:<OPTION_ID>:answer_text|description|theological_label; ' +
-  'question-hidden -> hidden:<AxisKey> (value 0-100 or "N/A"); ' +
+  'question-hidden -> scoring:<AxisKey> (value [{option_id, score}] for every option, score 0-100 or "N/A") AND hidden:<AxisKey> (value 0-100 or "N/A") — both kinds are required, one item each per axis; ' +
   'denomination-data -> denomination:name|family|founded_year|region_origin|description|est_members_global|is_active or ' +
   'answer:<QUESTION_ID>:answer_text|certainty|tolerance|option_ids.';
 
@@ -514,7 +514,13 @@ export function apply(ctx, config) {
           return { ok: false, taskKey: review.taskKey, dryRun, applied: [], errors, request: null, response: null, review, summary };
         }
 
-        const request = { method: plan.method, path: plan.path, body: plan.body };
+        // Plans may need several sequential admin requests (question-hidden saves the
+        // answer-scoring matrix through /scoring and the hidden weights through /hidden).
+        const requests = plan.requests ?? [{ method: plan.method, path: plan.path, body: plan.body, applied: plan.applied }];
+        const request =
+          requests.length === 1
+            ? { method: requests[0].method, path: requests[0].path, body: requests[0].body }
+            : requests.map((step) => ({ method: step.method, path: step.path, body: step.body }));
         if (dryRun) {
           return {
             ok: true,
@@ -525,15 +531,32 @@ export function apply(ctx, config) {
             request,
             response: null,
             review,
-            summary: `Dry run: would send ${plan.method} ${plan.path} with ${plan.applied.length} approved change(s) and keep ${keepKeys.length} as is: ${[...plan.applied.map((i) => i.key), ...keepKeys].join(', ')}`,
+            summary:
+              `Dry run: would send ${requests.length === 1 ? `${requests[0].method} ${requests[0].path}` : requests.map((s) => `${s.method} ${s.path}`).join(' then ')}` +
+              ` with ${plan.applied.length} approved change(s) and keep ${keepKeys.length} as is: ${[...plan.applied.map((i) => i.key), ...keepKeys].join(', ')}`,
           };
         }
 
-        const sent = await client.request(plan.method, plan.path, plan.body);
-        if (!sent.ok) {
-          const errors = sent.errors && sent.errors.length > 0 ? sent.errors : [{ key: '', message: sent.error ?? 'admin API rejected the request' }];
-          const summary = `Nothing applied — the admin API rejected the request (HTTP ${sent.status}): ${sent.error ?? 'unknown error'}`;
-          return { ok: false, taskKey: review.taskKey, dryRun: false, applied: [], errors, request, response: sent.body, review, summary };
+        const steps = [];
+        let failure = null;
+        let failedAt = -1;
+        for (let i = 0; i < requests.length; i++) {
+          const step = requests[i];
+          const sent = await client.request(step.method, step.path, step.body);
+          steps.push({ method: step.method, path: step.path, ok: sent.ok === true, status: sent.status ?? null });
+          if (!sent.ok) {
+            failure = sent;
+            failedAt = i;
+            break;
+          }
+        }
+        if (failure !== null) {
+          const errors = failure.errors && failure.errors.length > 0 ? failure.errors : [{ key: '', message: failure.error ?? 'admin API rejected the request' }];
+          const accepted = steps.filter((s) => s.ok).map((s) => `${s.method} ${s.path}`).join(', ');
+          const summary =
+            (failedAt === 0 && requests.length === 1 ? 'Nothing applied' : `Stopped at request ${failedAt + 1} of ${requests.length}; ${accepted ? `accepted before the failure: ${accepted} — those writes may already be saved; retrying is safe (idempotent PATCH)` : 'nothing was written'}`) +
+            ` — the admin API rejected ${requests[failedAt].method} ${requests[failedAt].path} (HTTP ${failure.status}): ${failure.error ?? 'unknown error'}`;
+          return { ok: false, taskKey: review.taskKey, dryRun: false, applied: [], errors, request, response: { steps }, review, summary };
         }
 
         const appliedAt = new Date().toISOString();
@@ -547,7 +570,7 @@ export function apply(ctx, config) {
           applied: [...keys],
           errors: [],
           request,
-          response: { ok: true, status: sent.status },
+          response: { ok: true, status: steps[steps.length - 1].status, steps },
           review: next,
           summary:
             `Applied ${plan.applied.length} approved change(s) to ${review.phase} ${review.id} through the admin API` +

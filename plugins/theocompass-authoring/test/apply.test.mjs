@@ -84,6 +84,50 @@ test('hidden scoring: rejects out-of-range values and unknown axes', () => {
   assert.equal(text.ok, false);
 });
 
+const scoringRecord = {
+  id: 'GOD_01',
+  hidden_dimensions: { Theol_Cons_Lib: 85 },
+  options: [
+    { id: 'GOD_01_A01', scoring: { Theol_Cons_Lib: 10, Social_Cons_Lib: 0 } },
+    { id: 'GOD_01_A02', scoring: { Theol_Cons_Lib: 90, Social_Cons_Lib: 0 } },
+  ],
+};
+
+test('hidden scoring: answer scoring and hidden weights plan their own requests', () => {
+  const plan = planQuestionHidden('GOD_01', scoringRecord, [
+    it('s', 'scoring:Theol_Cons_Lib', [
+      { option_id: 'GOD_01_A01', answer_text: 'A', score: 20 },
+      { option_id: 'GOD_01_A02', answer_text: 'B', score: 'N/A' },
+    ]),
+    it('h', 'hidden:Theol_Cons_Lib', 60),
+  ]);
+  assert.equal(plan.ok, true);
+  assert.equal(plan.requests.length, 2);
+  assert.equal(plan.requests[0].path, '/api/admin/questions/GOD_01/scoring');
+  assert.deepEqual(Object.keys(plan.requests[0].body.options.GOD_01_A01), [...AXIS_KEYS]);
+  assert.equal(plan.requests[0].body.options.GOD_01_A01.Theol_Cons_Lib, 20);
+  assert.equal(plan.requests[0].body.options.GOD_01_A02.Theol_Cons_Lib, 'N/A');
+  assert.equal(plan.requests[0].body.options.GOD_01_A01.Social_Cons_Lib, 0);
+  assert.equal(plan.requests[1].path, '/api/admin/questions/GOD_01/hidden');
+  assert.equal(plan.requests[1].body.axes.Theol_Cons_Lib, 60);
+  assert.deepEqual(plan.applied.map((i) => i.key), ['s', 'h']);
+  // A matrix-only plan exposes just the scoring request.
+  const onlyScoring = planQuestionHidden('GOD_01', scoringRecord, [it('s', 'scoring:Theol_Cons_Lib', [{ option_id: 'GOD_01_A01', score: 20 }, { option_id: 'GOD_01_A02', score: 70 }])]);
+  assert.equal(onlyScoring.ok, true);
+  assert.equal(onlyScoring.path, '/api/admin/questions/GOD_01/scoring');
+  assert.equal(onlyScoring.method, 'PATCH');
+});
+
+test('hidden scoring: an answer-scoring list must cover every option once with 0-100 or N/A', () => {
+  const plan = (value) => planQuestionHidden('GOD_01', scoringRecord, [it('s', 'scoring:Theol_Cons_Lib', value)]);
+  assert.match(plan([{ option_id: 'GOD_01_A01', score: 10 }]).errors[0].message, /missing/);
+  assert.match(plan([{ option_id: 'GOD_01_A01', score: 10 }, { option_id: 'GOD_01_A01', score: 20 }, { option_id: 'GOD_01_A02', score: 30 }]).errors[0].message, /twice/);
+  assert.match(plan([{ option_id: 'GOD_01_A01', score: 101 }, { option_id: 'GOD_01_A02', score: 30 }]).errors[0].message, /0-100/);
+  assert.match(plan([{ option_id: 'GOD_01_A09', score: 10 }, { option_id: 'GOD_01_A02', score: 30 }]).errors[0].message, /not on question/);
+  assert.equal(plan([{ option_id: 'GOD_01_A01', score: 'N/A' }, { option_id: 'GOD_01_A02', score: null }]).ok, true);
+  assert.equal(plan({ GOD_01_A01: 10, GOD_01_A02: 20 }).ok, false);
+});
+
 const denomData = {
   denomination: { id: 'DENOM_001', name: 'The Apostolic Church', family: 'Apostolic & Early Christianity', description: 'Old desc', founded_year: 'c. 30 AD', est_members_global: 100 },
   answers: [
@@ -235,8 +279,12 @@ test('missingTargets reports every omitted piece of question content', () => {
   assert.deepEqual(missingTargets('question-content', questionRecord, reduced), ['option:GOD_01_A02:description']);
 });
 
-test('missingTargets reports every omitted hidden axis (case-insensitive)', () => {
-  const all = AXIS_KEYS.map((axis) => ({ target: `hidden:${axis}` }));
+test('missingTargets reports every omitted hidden weight and answer-scoring list (case-insensitive)', () => {
+  const hidden = AXIS_KEYS.map((axis) => ({ target: `hidden:${axis}` }));
+  const scoring = AXIS_KEYS.map((axis) => ({ target: `scoring:${axis}` }));
+  const all = [...scoring, ...hidden];
   assert.deepEqual(missingTargets('question-hidden', {}, all), []);
-  assert.deepEqual(missingTargets('question-hidden', {}, all.slice(1)), [all[0].target]);
+  assert.deepEqual(missingTargets('question-hidden', {}, [...scoring, ...hidden.slice(1)]), ['hidden:Theol_Cons_Lib']);
+  assert.deepEqual(missingTargets('question-hidden', {}, hidden), scoring.map((s) => s.target));
+  assert.deepEqual(expectedTargets('question-hidden').slice(0, 12), scoring.map((s) => s.target));
 });

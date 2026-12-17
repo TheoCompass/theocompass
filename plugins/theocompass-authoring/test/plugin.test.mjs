@@ -273,7 +273,19 @@ test('hidden and denomination phases route to their own admin endpoints', async 
     const method = init?.method ?? 'GET';
     const body = init?.body ? JSON.parse(init.body) : undefined;
     calls.push({ url, method, body });
-    if (method === 'GET' && url.includes('/questions/')) return jsonResponse({ ok: true, record: { ...ALPHA, hidden_dimensions: { Theol_Cons_Lib: 85 } } });
+    if (method === 'GET' && url.includes('/questions/')) {
+      return jsonResponse({
+        ok: true,
+        record: {
+          ...ALPHA,
+          hidden_dimensions: { Theol_Cons_Lib: 85 },
+          options: ALPHA.options.map((option, index) => ({
+            ...option,
+            scoring: Object.fromEntries(AXIS_KEYS.map((axis) => [axis, axis === AXIS_KEYS[0] ? (index === 0 ? 20 : 80) : axis === AXIS_KEYS[1] ? 0 : 'N/A'])),
+          })),
+        },
+      });
+    }
     if (method === 'GET' && url.includes('/denominations/')) {
       return jsonResponse({
         ok: true,
@@ -300,25 +312,43 @@ test('hidden and denomination phases route to their own admin endpoints', async 
   try {
     await tools.get('tc_authoring_begin').execute({ phase: 'question-hidden', id: 'GOD_01' }, exec);
     const currentHidden = { Theol_Cons_Lib: 85 };
+    const currentScoring = (axis) => [
+      { option_id: 'GOD_01_A01', answer_text: 'One God in three persons', score: axis === AXIS_KEYS[0] ? 20 : axis === AXIS_KEYS[1] ? 0 : 'N/A' },
+      { option_id: 'GOD_01_A02', answer_text: 'One God in three modes', score: axis === AXIS_KEYS[0] ? 80 : axis === AXIS_KEYS[1] ? 0 : 'N/A' },
+    ];
+    const scoringItems = AXIS_KEYS.map((axis) => {
+      const before = currentScoring(axis);
+      const value = axis === AXIS_KEYS[0] ? [{ ...before[0], score: 30 }, before[1]] : before;
+      return { key: `scoring.${axis}`, target: `scoring:${axis}`, label: `Answer scoring ${axis}`, before, value, rationale: 'Rule §2.', score: 5, sources: ['internal'] };
+    });
     const hiddenItems = AXIS_KEYS.map((axis) => {
       const before = currentHidden[axis] ?? null;
       const value = axis === AXIS_KEYS[0] ? 30 : axis === AXIS_KEYS[1] ? 'N/A' : before === null ? 'N/A' : before;
       return { key: `hidden.${axis}`, target: `hidden:${axis}`, label: axis, before, value, rationale: 'Rule §2.', score: 5, sources: ['internal'] };
     });
     await tools.get('tc_authoring_checklist_save').execute(
-      { taskKey: 'question-hidden:GOD_01', items: hiddenItems },
+      { taskKey: 'question-hidden:GOD_01', items: [...scoringItems, ...hiddenItems] },
       exec,
     );
     await tools.get('tc_authoring_checklist_decide').execute(
-      { taskKey: 'question-hidden:GOD_01', decisions: { [`hidden.${AXIS_KEYS[0]}`]: 'implement', [`hidden.${AXIS_KEYS[1]}`]: 'implement' } },
+      {
+        taskKey: 'question-hidden:GOD_01',
+        decisions: { [`scoring.${AXIS_KEYS[0]}`]: 'implement', [`hidden.${AXIS_KEYS[0]}`]: 'implement', [`hidden.${AXIS_KEYS[1]}`]: 'implement' },
+      },
       exec,
     );
     const hidden = await tools.get('tc_authoring_apply').execute({ taskKey: 'question-hidden:GOD_01' }, exec);
     assert.equal(hidden.ok, true);
-    const patch = calls.find((c) => c.method === 'PATCH');
-    assert.match(patch.url, /\/api\/admin\/questions\/GOD_01\/hidden$/);
-    assert.equal(patch.body.axes.Theol_Cons_Lib, 30);
-    assert.equal(patch.body.axes.Social_Cons_Lib, 'N/A');
+    const patches = calls.filter((c) => c.method === 'PATCH');
+    assert.equal(patches.length, 2);
+    assert.match(patches[0].url, /\/api\/admin\/questions\/GOD_01\/scoring$/);
+    assert.equal(patches[0].body.options.GOD_01_A01.Theol_Cons_Lib, 30);
+    assert.equal(patches[0].body.options.GOD_01_A02.Theol_Cons_Lib, 80);
+    assert.equal(patches[0].body.options.GOD_01_A01.Social_Cons_Lib, 0);
+    assert.equal(Object.keys(patches[0].body.options.GOD_01_A01).length, AXIS_KEYS.length);
+    assert.match(patches[1].url, /\/api\/admin\/questions\/GOD_01\/hidden$/);
+    assert.equal(patches[1].body.axes.Theol_Cons_Lib, 30);
+    assert.equal(patches[1].body.axes.Social_Cons_Lib, 'N/A');
 
     const begun = await tools.get('tc_authoring_begin').execute({ phase: 'denomination-data', id: 'DENOM_001' }, exec);
     assert.equal(begun.taskKey, 'denomination-data:all:DENOM_001');
