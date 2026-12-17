@@ -69,7 +69,7 @@ test('applyDecisions stores implement / not_implement and resets appliedAt', () 
   assert.equal(result.items[0].decision, 'not_implement');
   assert.equal(result.items[0].appliedAt, null);
   assert.equal(result.items[1].decision, 'implement');
-  assert.deepEqual(summarize(result.items), { pending: 0, implement: 1, not_implement: 1, applied: 0 });
+  assert.deepEqual(summarize(result.items), { pending: 0, implement: 1, not_implement: 1, applied: 0, keep: 0, change: 2 });
   assert.deepEqual(approvedUnapplied(result.items).map((i) => i.key), ['b']);
 
   const bad = applyDecisions(items, { zzz: 'implement' });
@@ -79,4 +79,41 @@ test('applyDecisions stores implement / not_implement and resets appliedAt', () 
   // Unmentioned keys keep their decision.
   const partial = applyDecisions(items, { b: 'implement' });
   assert.equal(partial.items[0].decision, 'implement');
+});
+
+test('keep items are derived from value == before or declared with kind "keep"', () => {
+  const changed = { key: 'c', target: 'question:text', label: 'Wording', before: 'Old', value: 'New', rationale: 'clearer' };
+  const same = { key: 'k', target: 'option:A:answer_text', label: 'Answer', before: 'Same', value: 'Same', rationale: 'fits' };
+  const out = normalizeItems([changed, same]);
+  assert.equal(out.ok, true);
+  assert.equal(out.items[0].kind, 'change');
+  assert.equal(out.items[1].kind, 'keep');
+  assert.equal(out.items[1].sources.length, 0);
+
+  const explicit = normalizeItems([{ ...changed, kind: 'keep' }]);
+  assert.equal(explicit.ok, false);
+  assert.match(explicit.errors[0], /keep.*value must equal before/);
+
+  const badKind = normalizeItems([{ ...changed, kind: 'maybe' }]);
+  assert.equal(badKind.ok, false);
+  assert.match(badKind.errors[0], /kind must be/);
+
+  const keepNoBefore = normalizeItems([{ key: 'x', target: 't', label: 'L', value: 'v', rationale: 'r', kind: 'keep', before: 'v' }]);
+  assert.equal(keepNoBefore.ok, true);
+  assert.equal(keepNoBefore.items[0].kind, 'keep');
+});
+
+test('checklists have no item cap', () => {
+  const items = Array.from({ length: 300 }, (_, i) => ({
+    key: `k${i}`,
+    target: `answer:Q${i}:answer_text`,
+    label: `L${i}`,
+    before: 'old',
+    value: 'new',
+    rationale: 'r',
+  }));
+  const out = normalizeItems(items);
+  assert.equal(out.ok, true);
+  assert.equal(out.items.length, 300);
+  assert.equal(summarize(out.items).change, 300);
 });

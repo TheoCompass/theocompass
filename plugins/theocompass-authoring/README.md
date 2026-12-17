@@ -25,14 +25,14 @@ denominations into one checklist.
 | Tool | Purpose |
 |------|---------|
 | `tc_authoring_begin` | Start (or resume) the checklist for `{ phase, id }`. Never resets an existing review. |
-| `tc_authoring_checklist_save` | Replace the checklist with proposed items. Each item: `key`, `target`, `label`, `value`, `rationale`, `sources` (and optional `before`). Saved as `pending`; any earlier decision and apply receipt is cleared. |
+| `tc_authoring_checklist_save` | Replace the checklist with the **complete** item list for the task (no item cap). Each item: `key`, `target`, `label`, `kind` (`change` \| `keep`), `before`, `value`, `rationale`, `sources`. Saved as `pending`; any earlier decision and apply receipt is cleared. |
 | `tc_authoring_checklist_get` | Read the current checklist and its decisions. |
 | `tc_authoring_checklist_decide` | Record the reviewer's decisions: `{ key: "implement" \| "not_implement" \| "pending" }`. |
 | `tc_authoring_apply` | Send **only approved, unapplied** items to the admin API. `dryRun: true` builds the request body without sending it. |
 
 ### Target grammar
 
-- Question content: `option:<OPTION_ID>:answer_text` | `:description` | `:theological_label`
+- Question content: `question:text` (the question wording) and `option:<OPTION_ID>:answer_text` | `:description` | `:theological_label`
 - Question hidden scoring: `hidden:<AxisKey>` (case-insensitive, 0–100 or `"N/A"` / `null`)
 - Denomination: `denomination:<name|family|founded_year|region_origin|description|est_members_global|is_active>`
 - Denomination answer: `answer:<QUESTION_ID>:answer_text` | `:certainty` | `:tolerance` | `:option_ids`
@@ -44,11 +44,25 @@ the same question in one apply.
 
 ## Review checklist
 
+Each prompt is either **review** (check the existing data against the rules)
+or **generate** (write the data freshly). Either way the checklist lists
+**every piece of data in scope for the task** — nothing is omitted, and there
+is no suggestion cap:
+
+- **review**: pieces that already pass are listed too, as `keep` items
+  (value = current value, short rationale, sources optional); pieces that
+  should change are `change` items with current → proposed, rationale and
+  sources.
+- **generate**: every piece is a `change` item with a freshly generated
+  value, rationale and sources.
+
 The checklist is a chat card rendered from the JSON returned by the tools.
 Every item shows the target, label, `before → value`, rationale, sources and a
 three-way choice — **Implement / Not implement / Undecided** — so a review is
 a few clicks. The reviewer sends the resulting map back in a message and the
-agent records it with `tc_authoring_checklist_decide`.
+agent records it with `tc_authoring_checklist_decide`. `implement` on a
+`keep` item means keep the current value as it is (nothing is written);
+`not_implement` on a `keep` item means the reviewer wants a different value.
 
 State lives in `<workspace>/.theocompass/authoring/<phase>_<id>.json` (plain
 JSON, git-ignored). It survives across turns so a review can be finished in a
@@ -64,9 +78,14 @@ it never works from a stale snapshot, then sends one `PATCH` per task:
 - denomination → `PATCH /api/admin/denominations/:id` (changed profile fields
   + full `answers` array when any answer item is approved)
 
-Items not marked `implement` are never included. On success each applied item
-gets an `appliedAt` receipt. Applying again does nothing until new items are
-approved.
+Items not marked `implement` are never included, and approved `keep` items
+are never sent — they only get their `appliedAt` receipt. For question
+content the checklist must cover the question wording and all three fields of
+every option; for hidden scoring it must cover all 12 axes. If a target is
+missing, apply refuses to write and lists the gaps (denomination coverage is
+checked in the checklist itself, because its answer rows can be created,
+dropped or re-represented). On success each applied item gets an `appliedAt`
+receipt. Applying again does nothing until new items are approved.
 
 ## Configuration
 

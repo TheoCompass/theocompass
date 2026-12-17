@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { planDenomination, planQuestionContent, planQuestionHidden } from '../lib/apply.js';
+import { missingTargets, planDenomination, planQuestionContent, planQuestionHidden } from '../lib/apply.js';
 import { AXIS_KEYS } from '../../../shared/rules/labels.js';
 
 const it = (key, target, value) => ({ key, target, value, label: key, rationale: 'r', sources: [], decision: 'implement', appliedAt: null });
@@ -136,4 +136,43 @@ test('denomination: rejects bad values, unknown questions/options and empty answ
   assert.equal(planDenomination('DENOM_001', denomData, [it('u', 'answer:new:foo', 'x')]).ok, false);
   assert.equal(planDenomination('DENOM_001', denomData, [it('u', 'denomination:not_a_field', 'x')]).ok, false);
   assert.equal(planDenomination('DENOM_001', denomData, [it('u', 'whatever:value', 'x')]).ok, false);
+});
+
+test('question content: question:text updates the wording and keeps all options', () => {
+  const plan = planQuestionContent('GOD_01', { ...questionRecord, full_text: 'Old wording?' }, [
+    it('t', 'question:text', '  Which statement best describes God?  '),
+  ]);
+  assert.equal(plan.ok, true);
+  assert.equal(plan.body.full_text, 'Which statement best describes God?');
+  assert.equal(plan.body.options.length, 2);
+  assert.deepEqual(plan.applied.map((i) => i.key), ['t']);
+
+  const empty = planQuestionContent('GOD_01', questionRecord, [it('t', 'question:text', '   ')]);
+  assert.equal(empty.ok, false);
+  const nonString = planQuestionContent('GOD_01', questionRecord, [it('t', 'question:text', 7)]);
+  assert.equal(nonString.ok, false);
+});
+
+test('missingTargets reports every omitted piece of question content', () => {
+  const all = [
+    'question:text',
+    'option:GOD_01_A01:answer_text',
+    'option:GOD_01_A01:description',
+    'option:GOD_01_A01:theological_label',
+    'option:GOD_01_A02:answer_text',
+    'option:GOD_01_A02:description',
+    'option:GOD_01_A02:theological_label',
+  ].map((target) => ({ target }));
+
+  assert.deepEqual(missingTargets('question-content', questionRecord, all), []);
+  const withoutWording = all.filter((i) => i.target !== 'question:text');
+  assert.deepEqual(missingTargets('question-content', questionRecord, withoutWording), ['question:text']);
+  const reduced = all.filter((i) => i.target !== 'option:GOD_01_A02:description');
+  assert.deepEqual(missingTargets('question-content', questionRecord, reduced), ['option:GOD_01_A02:description']);
+});
+
+test('missingTargets reports every omitted hidden axis (case-insensitive)', () => {
+  const all = AXIS_KEYS.map((axis) => ({ target: `hidden:${axis}` }));
+  assert.deepEqual(missingTargets('question-hidden', {}, all), []);
+  assert.deepEqual(missingTargets('question-hidden', {}, all.slice(1)), [all[0].target]);
 });

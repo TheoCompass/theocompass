@@ -3,42 +3,51 @@
  *
  * A review is scoped to exactly one phase (question content, question hidden
  * dimensions, or denomination data) and exactly one entity id. Every proposed
- * piece of data is a checklist item carrying `before`, `value`, `rationale`,
- * `sources`, and a `decision` the user can flip to `implement` or
- * `not_implement`.
+ * piece of data in scope is a checklist item — including pieces that need no
+ * change ("keep" items) — carrying `before`, `value`, `rationale`, `sources`,
+ * and a `decision` the user can flip to `implement` or `not_implement`. There
+ * is no cap on the number of items: a checklist must cover the whole task, so
+ * nothing is silently omitted.
  *
  * Pure data helpers only: no I/O lives here.
  *
  * @module theocompass-authoring/checklist
  */
 
+import { isDeepStrictEqual } from 'node:util';
+
 /** The three ordered authoring stages, in the order the user prompts them. */
 export const PHASES = Object.freeze({
   'question-content': {
     entity: 'question',
     order: 1,
-    title: 'Question content — answers, descriptions and labels',
-    ruleSection: 'docs/DATA_AUTHORING_RULES.md §4 Question content',
+    title: 'Question content — wording, answers, descriptions and labels',
+    ruleSection: 'docs/DATA_AUTHORING_RULES.md §1 Question content rules',
   },
   'question-hidden': {
     entity: 'question',
     order: 2,
     title: 'Question hidden-dimension scoring',
-    ruleSection: 'docs/DATA_AUTHORING_RULES.md §5 Hidden dimension scoring',
+    ruleSection: 'docs/DATA_AUTHORING_RULES.md §2 Hidden dimensions and scoring',
   },
   'denomination-data': {
     entity: 'denomination',
     order: 3,
     title: 'Denomination data',
-    ruleSection: 'docs/DATA_AUTHORING_RULES.md §6 Denomination data',
+    ruleSection: 'docs/DATA_AUTHORING_RULES.md §3 Denomination rules',
   },
 });
 
 /** Allowed decision values. */
 export const DECISIONS = Object.freeze(['pending', 'implement', 'not_implement']);
 
-/** Hard ceiling so a checklist stays reviewable (and renderable) in one pass. */
-export const MAX_ITEMS = 120;
+/**
+ * Item kinds. `change` proposes a new value; `keep` states that the current
+ * value already passes review and should stay as it is. Both kinds are listed
+ * so the reviewer can see that every piece of data was looked at.
+ */
+export const KINDS = Object.freeze(['change', 'keep']);
+
 
 const ENTITY_ID = /^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$/;
 
@@ -120,7 +129,10 @@ export function normalizeItem(raw, index) {
   if (target === null) return { ok: false, error: `${where}.target must be a non-empty string.` };
   const rationale = typeof record.rationale === 'string' ? record.rationale.trim() : '';
   if (rationale === '') {
-    return { ok: false, error: `${where} (${key}) needs a non-empty rationale explaining why the data should change.` };
+    return {
+      ok: false,
+      error: `${where} (${key}) needs a non-empty rationale explaining why the value is kept or changed.`,
+    };
   }
   if (!('value' in record) || record.value === undefined) {
     return { ok: false, error: `${where} (${key}) needs a value.` };
@@ -129,6 +141,20 @@ export function normalizeItem(raw, index) {
     JSON.stringify(record.value);
   } catch {
     return { ok: false, error: `${where} (${key}) value is not JSON-serializable.` };
+  }
+  const before = record.before === undefined ? null : record.before;
+  let kind = record.kind === undefined ? null : String(record.kind).trim().toLowerCase();
+  if (kind !== null && kind !== 'change' && kind !== 'keep') {
+    return { ok: false, error: `${where} (${key}).kind must be "change" or "keep".` };
+  }
+  // An item whose value equals the current value is a "keep" item, even when
+  // the caller did not say so explicitly.
+  if (kind === null) kind = isDeepStrictEqual(before, record.value) ? 'keep' : 'change';
+  if (kind === 'keep' && !isDeepStrictEqual(before, record.value)) {
+    return {
+      ok: false,
+      error: `${where} (${key}) is a "keep" item, so value must equal before (the current value).`,
+    };
   }
   const sources = normalizeSources(record.sources);
   if (sources === null) {
@@ -144,7 +170,8 @@ export function normalizeItem(raw, index) {
       key,
       target,
       label,
-      before: record.before === undefined ? null : record.before,
+      kind,
+      before,
       value: record.value,
       rationale,
       sources,
@@ -192,13 +219,7 @@ export function normalizeItems(rawItems) {
     return { ok: false, errors: ['items must be an array.'] };
   }
   if (rawItems.length === 0) {
-    return { ok: false, errors: ['items must contain at least one proposed change.'] };
-  }
-  if (rawItems.length > MAX_ITEMS) {
-    return {
-      ok: false,
-      errors: [`items has ${rawItems.length} entries; split the task so one checklist has at most ${MAX_ITEMS}.`],
-    };
+    return { ok: false, errors: ['items must not be empty: list every piece of data in scope.'] };
   }
   const items = [];
   const errors = [];
@@ -254,11 +275,13 @@ export function applyDecisions(items, decisions) {
 /**
  * Count items per decision state.
  * @param {object[]} items Items.
- * @returns {{pending: number, implement: number, not_implement: number, applied: number}}
+ * @returns {{pending: number, implement: number, not_implement: number, applied: number, keep: number, change: number}}
  */
 export function summarize(items) {
-  const summary = { pending: 0, implement: 0, not_implement: 0, applied: 0 };
+  const summary = { pending: 0, implement: 0, not_implement: 0, applied: 0, keep: 0, change: 0 };
   for (const item of items) {
+    if (item.kind === 'keep') summary.keep += 1;
+    else summary.change += 1;
     if (item.decision === 'implement') summary.implement += 1;
     else if (item.decision === 'not_implement') summary.not_implement += 1;
     else summary.pending += 1;

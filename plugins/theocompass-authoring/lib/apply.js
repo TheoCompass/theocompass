@@ -7,13 +7,14 @@
  * written here; `lib/index.js` performs the request through the admin client.
  *
  * Target grammar (one item = one piece of data):
- *   question content : option:<OPTION_ID>:answer_text|description|theological_label
+ *   question content : question:text, option:<OPTION_ID>:answer_text|description|theological_label
  *   hidden scoring   : hidden:<AxisKey>
  *   denomination     : denomination:name|family|founded_year|region_origin|description|est_members_global|is_active
  *                      answer:<QUESTION_ID>:answer_text|certainty|tolerance|option_ids
  *
- * Nothing else is applied: creating/removing options, source rows, question
- * metadata and 12-axis option scoring are outside this plugin's write path.
+ * Nothing else is applied: creating/removing options, source rows, the rest
+ * of the question metadata and 12-axis option scoring are outside this
+ * plugin's write path.
  *
  * @module theocompass-authoring/apply
  */
@@ -71,7 +72,17 @@ export function planQuestionContent(id, record, items) {
   const byId = new Map(options.map((option) => [option.id, option]));
   const applied = [];
   const allowedFields = ['answer_text', 'description', 'theological_label'];
+  let fullText = null;
   for (const item of items) {
+    if (item.target === 'question:text') {
+      if (typeof item.value !== 'string' || item.value.trim() === '') {
+        errors.push({ key: item.key, message: 'value for question:text must be a non-empty string.' });
+        continue;
+      }
+      fullText = item.value.trim();
+      applied.push(item);
+      continue;
+    }
     const [head, optionId, field] = item.target.split(':');
     if (head !== 'option' || !optionId || !field || !allowedFields.includes(field)) {
       errors.push({ key: item.key, message: `unsupported target "${item.target}" for question content.` });
@@ -95,7 +106,8 @@ export function planQuestionContent(id, record, items) {
     applied.push(item);
   }
   if (errors.length > 0) return { ok: false, errors };
-  return { ok: true, method: 'PATCH', path: questionPath(id), body: { options }, applied };
+  const body = fullText === null ? { options } : { full_text: fullText, options };
+  return { ok: true, method: 'PATCH', path: questionPath(id), body, applied };
 }
 
 /**
@@ -296,6 +308,50 @@ export function planDenomination(id, data, items) {
     return { ok: false, errors: [{ key: '', message: 'no supported items to apply.' }] };
   }
   return { ok: true, method: 'PATCH', path: denominationPath(id), body, applied };
+}
+
+/**
+ * Targets the checklist for a task is expected to cover, so that a review or
+ * generate pass cannot silently omit a piece of data.
+ *
+ * question-content: the question wording plus answer_text, description and
+ * theological_label of every current option.
+ * question-hidden: all 12 dimension axes.
+ * denomination-data: not enforced here — a denomination's answer rows can be
+ * created, dropped or re-represented (free text vs options), so there is no
+ * fixed target set; completeness is checked visually in the checklist.
+ *
+ * @param {string} phase Task phase.
+ * @param {object} record Admin GET `record` (for question phases).
+ * @returns {string[]} Targets that must appear in the checklist.
+ */
+export function expectedTargets(phase, record) {
+  if (phase === 'question-content') {
+    const expected = ['question:text'];
+    const options = Array.isArray(record?.options) ? record.options : [];
+    for (const option of options) {
+      for (const field of ['answer_text', 'description', 'theological_label']) {
+        expected.push(`option:${option.id}:${field}`);
+      }
+    }
+    return expected;
+  }
+  if (phase === 'question-hidden') {
+    return AXIS_KEYS.map((axis) => `hidden:${axis}`);
+  }
+  return [];
+}
+
+/**
+ * Checklist targets missing from a review, compared case-insensitively.
+ * @param {string} phase Task phase.
+ * @param {object} record Admin GET `record`.
+ * @param {Array<{target: string}>} items Checklist items.
+ * @returns {string[]} Missing target names (empty when nothing is omitted).
+ */
+export function missingTargets(phase, record, items) {
+  const present = new Set((Array.isArray(items) ? items : []).map((item) => String(item.target).trim().toLowerCase()));
+  return expectedTargets(phase, record).filter((target) => !present.has(target.toLowerCase()));
 }
 
 /**

@@ -2,13 +2,16 @@
  * theocompass-authoring — DeepSeek Harness tool plugin.
  *
  * One-entity, one-stage authoring reviews for TheoCompass. Each review is a
- * persistent checklist of proposed data changes (before → value, rationale,
- * sources) that the user flips to "implement" or "not implement" in the chat
- * checklist. Only the "implement" items are written, through the same admin
- * API the admin pages call, by `tc_authoring_apply`.
+ * persistent, complete checklist of every piece of data in scope: "change"
+ * items propose a value (before → value, rationale, sources) and "keep" items
+ * state that the current value already passes, so nothing is silently omitted.
+ * The user flips every item to "implement" or "not implement" in the chat
+ * checklist. Only "change" items marked "implement" are written, through the
+ * same admin API the admin pages call, by `tc_authoring_apply`; "implement"
+ * on a "keep" item just records that the current value stays as it is.
  *
  * The three stages, always worked in this order and one entity at a time:
- *   question-content  (answers, descriptions, labels of one question)
+ *   question-content  (wording, answers, descriptions, labels of one question)
  *   question-hidden   (hidden-dimension scoring of one question)
  *   denomination-data (one denomination: profile, answers, certainty, tolerance)
  *
@@ -31,6 +34,7 @@ import {
 } from './lib/checklist.js';
 import { beginReview, readReview, writeReview } from './lib/store.js';
 import {
+  missingTargets,
   planDenomination,
   planQuestionContent,
   planQuestionHidden,
@@ -48,6 +52,7 @@ const ITEM_SCHEMA = {
     key: { type: 'string', required: true },
     target: { type: 'string', required: true },
     label: { type: 'string', required: true },
+    kind: { type: 'string' },
     before: {},
     value: {},
     rationale: { type: 'string', required: true },
@@ -93,7 +98,7 @@ function describeReview(review) {
   const s = summarize(review.items);
   return [
     `${review.taskKey} — ${review.title}`,
-    `items: ${review.items.length} (implement ${s.implement}, not_implement ${s.not_implement}, pending ${s.pending}, applied ${s.applied})`,
+    `items: ${review.items.length} (change ${s.change}, keep ${s.keep}; implement ${s.implement}, not_implement ${s.not_implement}, pending ${s.pending}, applied ${s.applied})`,
     `rules: ${review.ruleSection}`,
   ].join('\n');
 }
@@ -115,7 +120,7 @@ async function requireReview(cwd, taskKey) {
 }
 
 const TARGET_GRAMMAR =
-  'Targets: question-content -> option:<OPTION_ID>:answer_text|description|theological_label; ' +
+  'Targets: question-content -> question:text or option:<OPTION_ID>:answer_text|description|theological_label; ' +
   'question-hidden -> hidden:<AxisKey> (value 0-100 or "N/A"); ' +
   'denomination-data -> denomination:name|family|founded_year|region_origin|description|est_members_global|is_active or ' +
   'answer:<QUESTION_ID>:answer_text|certainty|tolerance|option_ids.';
@@ -192,17 +197,21 @@ export function apply(ctx, config) {
     defineTool({
       name: 'tc_authoring_checklist_save',
       description:
-        'Replace the checklist items of one authoring review with freshly drafted proposals. Every item is exactly one piece of data the user will ' +
-        'review: key (unique, stable), target (which piece of data), label (short human title), before (current value, for display), value (proposed value), ' +
-        'rationale (why), sources (array of {title, url} or strings). Saved items start as decision "pending"; the user then marks each ' +
-        '"implement" or "not_implement" in the checklist and you record that with tc_authoring_checklist_decide. ' +
-        'Always include every proposed change for the task, one item per piece of data, with rationale and sources. ' +
+        'Replace the checklist items of one authoring review. The list must cover EVERY piece of data in scope for the task — nothing omitted, ' +
+        'one item per piece, and there is no item cap. Two request modes: ' +
+        '(1) review — check the existing data against the rules: every piece that already passes is listed too, as kind "keep" with value = current value ' +
+        'and a short rationale (sources optional); pieces needing work are kind "change" with before, value, rationale and sources. ' +
+        '(2) generate — write every piece freshly as kind "change" items, each with value, rationale and sources. ' +
+        'Each item: key (unique, stable), target (which piece of data), label (short human title), kind ("change" | "keep"), before (current value, for ' +
+        'display), value (proposed value, or the current value for keep), rationale (why), sources (array of {title, url} or strings; required for ' +
+        'change items in generate mode). Saved items start as decision "pending"; the user then marks each "implement" or "not_implement" in the ' +
+        'checklist and you record that with tc_authoring_checklist_decide. "implement" on a keep item means keep the current value as is (nothing is written). ' +
         TARGET_GRAMMAR,
       parameters: {
         taskKey: { type: 'string', description: 'Task key returned by tc_authoring_begin, e.g. "question-content:GOD_01".', required: true },
         items: {
           type: 'array',
-          description: 'All proposed items (max 120). Each: {key, target, label, before?, value, rationale, sources}.',
+          description: 'Complete checklist — every piece of data in scope, no cap. Each: {key, target, label, kind, before, value, rationale, sources}.',
           required: true,
           items: { type: 'object' },
         },
@@ -357,6 +366,43 @@ export function apply(ctx, config) {
               'ask the user to mark items first (tc_authoring_checklist_decide).',
           );
         }
+        // "keep" items approved by the user change nothing in the database:
+        // they only record that the current value stays as it is.
+        const keepItems = pending.filter((item) => item.kind === 'keep');
+        const changeItems = pending.filter((item) => item.kind !== 'keep');
+        const keepKeys = keepItems.map((item) => item.key);
+
+        if (changeItems.length === 0) {
+          if (dryRun) {
+            return {
+              ok: true,
+              taskKey: review.taskKey,
+              dryRun: true,
+              applied: keepKeys,
+              errors: [],
+              request: null,
+              response: null,
+              review,
+              summary: `Dry run: ${keepKeys.length} approved item(s) are "keep" — nothing would be written: ${keepKeys.join(', ')}`,
+            };
+          }
+          const keptAt = new Date().toISOString();
+          const keptKeys = new Set(keepKeys);
+          const keptItems = review.items.map((item) => (keptKeys.has(item.key) ? { ...item, appliedAt: keptAt } : item));
+          const nextKept = await writeReview(cwd, { ...review, items: keptItems });
+          return {
+            ok: true,
+            taskKey: nextKept.taskKey,
+            dryRun: false,
+            applied: keepKeys,
+            errors: [],
+            request: null,
+            response: null,
+            review: nextKept,
+            summary: `Kept ${keepKeys.length} approved item(s) as they are — nothing written.\n${describeReview(nextKept)}`,
+          };
+        }
+
         const admin = resolveAdminConfig(pluginConfig, process.env);
         if (!admin.hasAdminCode) {
           throw new Error(
@@ -368,18 +414,30 @@ export function apply(ctx, config) {
         const client = createAdminClient({ baseUrl: admin.baseUrl, adminCode: admin.adminCode });
 
         let plan;
+        let record;
         if (review.phase === 'question-content') {
           const got = await client.request('GET', `/api/admin/questions/${encodeURIComponent(review.id)}`);
           if (!got.ok) throw new Error(`Could not read question ${review.id}: ${got.error ?? 'unknown error'}`);
-          plan = planQuestionContent(review.id, got.body.record, pending);
+          record = got.body.record;
+          plan = planQuestionContent(review.id, record, changeItems);
         } else if (review.phase === 'question-hidden') {
           const got = await client.request('GET', `/api/admin/questions/${encodeURIComponent(review.id)}`);
           if (!got.ok) throw new Error(`Could not read question ${review.id}: ${got.error ?? 'unknown error'}`);
-          plan = planQuestionHidden(review.id, got.body.record, pending);
+          record = got.body.record;
+          plan = planQuestionHidden(review.id, record, changeItems);
         } else {
           const got = await client.request('GET', `/api/admin/denominations/${encodeURIComponent(review.id)}`);
           if (!got.ok) throw new Error(`Could not read denomination ${review.id}: ${got.error ?? 'unknown error'}`);
-          plan = planDenomination(review.id, got.body.data, pending);
+          plan = planDenomination(review.id, got.body.data, changeItems);
+        }
+
+        // A checklist that leaves out a piece of data cannot be trusted as a
+        // complete review, so refuse to write until the gap is filled in.
+        const omitted = missingTargets(review.phase, record, review.items);
+        if (omitted.length > 0) {
+          const errors = omitted.map((target) => ({ key: '', message: `checklist omits ${target}; list every piece of data in scope before applying.` }));
+          const summary = `Nothing written — the checklist omits ${omitted.length} target(s): ${omitted.join(', ')}`;
+          return { ok: false, taskKey: review.taskKey, dryRun, applied: [], errors, request: null, response: null, review, summary };
         }
 
         if (!plan.ok) {
@@ -394,12 +452,12 @@ export function apply(ctx, config) {
             ok: true,
             taskKey: review.taskKey,
             dryRun: true,
-            applied: plan.applied.map((item) => item.key),
+            applied: [...plan.applied.map((item) => item.key), ...keepKeys],
             errors: [],
             request,
             response: null,
             review,
-            summary: `Dry run: would send ${plan.method} ${plan.path} with ${plan.applied.length} approved item(s): ${plan.applied.map((i) => i.key).join(', ')}`,
+            summary: `Dry run: would send ${plan.method} ${plan.path} with ${plan.applied.length} approved change(s) and keep ${keepKeys.length} as is: ${[...plan.applied.map((i) => i.key), ...keepKeys].join(', ')}`,
           };
         }
 
@@ -411,7 +469,7 @@ export function apply(ctx, config) {
         }
 
         const appliedAt = new Date().toISOString();
-        const keys = new Set(plan.applied.map((item) => item.key));
+        const keys = new Set([...plan.applied.map((item) => item.key), ...keepKeys]);
         const items = review.items.map((item) => (keys.has(item.key) ? { ...item, appliedAt } : item));
         const next = await writeReview(cwd, { ...review, items });
         return {
@@ -423,7 +481,10 @@ export function apply(ctx, config) {
           request,
           response: { ok: true, status: sent.status },
           review: next,
-          summary: `Applied ${keys.size} approved item(s) to ${review.phase} ${review.id} through the admin API.\n${describeReview(next)}\nNext: refresh the exports / precomputed data per docs/DATA_AUTHORING_RULES.md before reporting completion.`,
+          summary:
+            `Applied ${plan.applied.length} approved change(s) to ${review.phase} ${review.id} through the admin API` +
+            (keepKeys.length > 0 ? ` and kept ${keepKeys.length} item(s) as they are` : '') +
+            `.\n${describeReview(next)}\nNext: refresh the exports / precomputed data per docs/DATA_AUTHORING_RULES.md before reporting completion.`,
         };
       },
     }),

@@ -14,6 +14,42 @@ at the end. This document is the source of truth; the code follows it.
 
 ---
 
+## Checklists: review vs generate
+
+Every request is for **one question or one denomination and one stage**,
+always in this order: (1) the question's answers, descriptions and labels,
+(2) that question's hidden-dimension scoring, (3) one denomination's data.
+
+Each request is either **review** or **generate**:
+
+- **review** — check the existing data against these rules. The checklist
+  lists **every piece of data in scope**, nothing omitted: one item per piece.
+  A piece that already passes is a `keep` item (value = current value, and a
+  short rationale such as "fits: 8 words, plain, accurate"; sources
+  optional). A piece that should change is a `change` item with
+  current → proposed, rationale and sources.
+- **generate** — write every piece of data in scope freshly. The checklist
+  lists **every piece**, each a `change` item with value, rationale and
+  sources. There is no "keep as is" shortcut and no suggestion cap.
+
+There is no cap on the number of checklist items: completeness beats brevity.
+
+Every item — `keep` or `change` — gets the reviewer's decision:
+
+| Decision | on a `change` item | on a `keep` item |
+| --- | --- | --- |
+| **Implement** | write the proposed value | keep the current value as it is (nothing is written) |
+| **Not implement** | do not write it; the reviewer wants something different | the reviewer wants a different value |
+| **Undecided** | nothing yet | nothing yet |
+
+In-scope pieces per stage: **question content** = the question wording plus
+each option's answer text, description and label; **hidden-dimension
+scoring** = all 12 dimension scores of the question; **denomination data** =
+the denomination's profile fields plus every answer row (answer text or
+option choice, certainty, tolerance).
+
+---
+
 ## 1. Question content rules
 
 | Field | Rule | Length |
@@ -288,6 +324,9 @@ document:
 10. Denominations: family must be an existing family; founded-year format;
     region 1–4 words; members only for active denominations; description
     length.
+11. Checklist completeness: review and generate checklists list every in-scope
+    piece (keep items included) with rationale and, for changes, sources;
+    applying refuses to write if a target is missing.
 
 Reviewer judgement stays for: clarity/simplicity of wording, whether options
 are mutually exclusive and exhaustive, whether an inference is a fact rather
