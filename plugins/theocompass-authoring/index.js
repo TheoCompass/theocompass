@@ -234,7 +234,7 @@ export function apply(ctx, config) {
         'review mode lists passing data as "keep"; "change" items carry before/value/rationale/sources. generate mode: every piece is a "change" with value, rationale, sources. ' +
         'Accuracy: never keep or accept a value just because it sits in a plausible band — check the actual numbers. For question-hidden judge answer scoring and hidden weights together ' +
         'against docs/DATA_AUTHORING_RULES.md §2.2-2.4: answer scores must match each option\'s stance and the gaps between positions; hidden weights must match the axis spread, ' +
-        'levels and ties (genuine ties take the graded discount; a weight below 50 is valid only with a real distinction; all tied = N/A). Rationale states those checks. ' +
+        'levels and ties (genuine ties take a discount proportional to the tied share — base × (1 − tied options/total options); every positive weight counts, including below 50; all tied = N/A). Rationale states those checks. ' +
         'The user decides Implement/Not implement via the checklist; record with tc_authoring_checklist_decide. Re-saving keeps decision/comment when target, before and value are unchanged. ' +
         TARGET_GRAMMAR,
       parameters: {

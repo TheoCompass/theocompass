@@ -47,13 +47,12 @@ positions must match the real step between those options. Hidden-dimension weigh
 are checked as actual numbers against their list's spread, levels and ties:
 exact ties are allowed only when the options genuinely share a stance; all
 options tied drops the axis (N/A); any other tie pattern keeps the axis with a
-graded discount from the otherwise-earned base weight (one two-way tie modest,
-roughly 10–15 points; several two-way ties or one three-way tie significant,
-roughly 55–65% of the base; broad clusters a low positive weight, roughly
-20–40). A weight below 50 is a valid weak signal when a real distinction
-remains. The checklist rationale must state those checks, list the tie groups
-and show the discount calculation. Full rule: `docs/DATA_AUTHORING_RULES.md`
-§2.2–§2.4.
+discount proportional to the share of options caught in ties — `round(base ×
+(1 − tied options / total options))`, e.g. on 10 options 3 tied → 30% off, 5
+tied → 50% off. Every positive weight counts, including values below 50. The
+checklist rationale must state those checks, list the tie groups, the tied
+share and show the discount calculation. Full rule:
+`docs/DATA_AUTHORING_RULES.md` §2.2–§2.4.
 
 ## Tools registered
 

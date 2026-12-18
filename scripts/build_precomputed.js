@@ -210,7 +210,7 @@ const TC = {
     'Liturg_Spont', 'Sacram_Funct', 'Literal_Crit', 'Intellect_Exper'
   ],
   P_EXP: 3,
-  DIM_THRESHOLD: 50,
+  // Any positive hidden weight counts; 0 / N/A means the axis is dropped.
   K_REJECT: 10,
   NORM_FLOOR: 215,
   POSTURE: { AFFIRMED: 'affirmed', APATHETIC: 'apathetic', HOSTILE: 'hostile' }
@@ -228,7 +228,7 @@ function getRelevantDims(qid) {
   const hd = theoData.hiddenDimensions ?? {};
   const weights = hd[qid] ?? {};
   return Object.entries(weights)
-    .filter(([, w]) => w > TC.DIM_THRESHOLD)
+    .filter(([, w]) => w > 0)
     .map(([dim, weight]) => ({ dim, weight }));
 }
 
@@ -369,7 +369,7 @@ function computeDimCoords(profileAnswers, activeQids = null) {
       if (activeQids && !activeQids.has(question.Question_ID)) continue;
       const qid = question.Question_ID;
       const dimWRaw = theoData.hiddenDimensions?.[qid]?.[dim];
-      if (!dimWRaw || dimWRaw <= TC.DIM_THRESHOLD) continue;
+      if (!(dimWRaw > 0)) continue;
       const entry = profileAnswers[qid];
       const answers = entry?.answers ?? [];
       if (!answers.length) continue;
@@ -475,7 +475,7 @@ function aggregateDimensionStats(profileAnswers, activeQids = null) {
       if (activeQids && !activeQids.has(question.Question_ID)) continue;
       const qid = question.Question_ID;
       const dimWRaw = theoData.hiddenDimensions?.[qid]?.[dim];
-      if (!dimWRaw || dimWRaw <= TC.DIM_THRESHOLD) continue;
+      if (!(dimWRaw > 0)) continue;
       const entry = profileAnswers[qid];
       const answers = entry?.answers ?? [];
       if (!answers.length) continue;

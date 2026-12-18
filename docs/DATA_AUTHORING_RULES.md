@@ -187,7 +187,7 @@ positive weight, not automatically by dropping the axis.** A dropped axis is
 stored as `N/A` (empty), never `0`; `0` itself is never a valid hidden weight
 and is never used for "not applicable" in `hidden_dimensions`.
 
-**Ties (allowed, with a graded discount):**
+**Ties (allowed, with a discount proportional to the tied share):**
 
 - A tie is legitimate only when the tied options genuinely hold the same stance
   on that axis. State which options are tied and why they are equal; uncertainty
@@ -195,25 +195,30 @@ and is never used for "not applicable" in `hidden_dimensions`.
   lowers the weight further, not less.
 - **All options tied** on an axis → **drop** the axis (`N/A`): there is no
   discrimination left to preserve.
-- **Any other tie pattern keeps the axis**, with its hidden weight reduced from
-  what the distinct values and their spread would otherwise earn. The discount
-  is graded by how much discrimination the ties cost:
-  - **One two-way tie**, with at least five distinct levels and a wide spread:
-    modest reduction — roughly 10–15 points off the otherwise-earned weight
-    (not half).
-  - **Several two-way ties** (two or more), or **one three-way tie**, while at
-    least four distinct levels still span the axis: significant reduction —
-    roughly 55–65% of the otherwise-earned weight.
-  - **Broad clusters** — ties covering most options, or a large cluster leaving
-    only a few distinct levels: low positive weight, roughly 20–40, kept as a
-    weak signal as long as a real, defensible distinction remains.
-- The discount is applied after the base weight has been derived from the actual
-  spread, levels and gaps of the distinct values: a tie never earns extra
-  weight. Record the tie groups and show the discount calculation from the
-  otherwise-earned weight in the rationale.
-- **A weight below 50 is a valid weak signal.** Keep it at a low positive value
-  when a real, defensible distinction remains; drop the axis to `N/A` only when
-  no defensible discrimination is left.
+- **Any other tie pattern keeps the axis.** First derive the base weight from
+  the distinct values and their spread, then reduce it **in proportion to the
+  share of options caught in ties**:
+
+  `tied share = (options in a tie group of two or more) / (total options)`
+  `final weight = round(base weight × (1 − tied share))`
+
+  For example, on a 10-option question one two-way tie (2/10) earns a 20%
+  discount, a three-way tie or two two-way ties (3/10) 30%, and five options
+  tied 50%; on a 5-option question one two-way tie already costs 40%. There
+  are no fixed count tiers: the more of the option set the ties absorb, the
+  larger the discount, and every option in a tie group counts toward it (ties
+  at the extremes cost the same share as ties in the middle).
+- Ties that merge the extreme anchors or collapse the main cluster already
+  lower the base weight, because the spread and the number of distinct levels
+  are smaller; derive the base from the values that remain, then apply the
+  share discount on that base. A tie never earns extra weight.
+- Record the tie groups, the tied share and the arithmetic from the base to
+  the final number in the rationale. If the proportional discount would round
+  the weight to 0, drop the axis (`N/A`) instead.
+- **Any positive weight below 50 is a valid weak signal.** Keep it at that
+  positive value when a real, defensible distinction remains; drop the axis to
+  `N/A` only when no defensible discrimination is left. The engine counts
+  every weight above 0.
 
 **Relevance guidance (judgement bands, not an engine threshold):**
 
@@ -406,11 +411,10 @@ document:
    for hidden dimensions; dropped axes are `N/A`; N/A option cells wherever the
    axis is dropped.
 5. Tie detection on a question's option scores: all options tied → drop the
-   axis; any other tie pattern → keep the axis with a graded hidden-weight
-   discount (one two-way tie modest, roughly 10–15 points; several two-way
-   ties or one three-way tie significant, roughly 55–65% of the otherwise-
-   earned weight; broad clusters a low positive weight, roughly 20–40). A
-   weight below 50 is a valid weak signal when a real distinction remains.
+   axis (`N/A`); any other tie pattern → keep the axis with a hidden-weight
+   discount proportional to the tied share — `base × (1 − tied options/total
+   options)`, e.g. on 10 options 3 tied → 30% off, 5 tied → 50% off. Any
+   positive weight counts, including values below 50.
 6. Option scoring: numbers 0–100 or N/A; N/A is not 0.
 7. Hidden-stage completeness: a `question-hidden` checklist lists all 12
    answer-scoring lists (every option once, 0–100 or N/A) plus all 12 hidden
@@ -441,12 +445,13 @@ Code/data changes this rulebook implies. Until they land, the rules describe
 the target state and the plugin must not assume the engine already behaves
 this way.
 
-1. **Remove the hidden-dimension threshold** in both engines: the Worker
-   (`theocompass-api/src/index.ts`, currently `>= 50`) and the precompute
-   (`scripts/build_precomputed.js`, currently `> 50`). Treat `N/A` (NULL) as
-   "skip this axis"; never treat a numeric value as a pass/fail cut-off.
-   Update the `> 50` references in the methodology document
-   (`Methodology v2.0 simplified.docx`, Steps 2, 7, III.3, IV).
+1. **Hidden-dimension threshold — engines done.** The Worker
+   (`theocompass-api/src/index.ts`) and the precompute
+   (`scripts/build_precomputed.js`) now count any weight above 0 and skip
+   `N/A`/NULL (and 0). `N/A` should still load as `null` rather than `0`
+   (item 2). The external `Methodology v2.0 simplified.docx` references
+   (`> 50` at Steps 2, 7, III.3, IV) still need updating when that document
+   is next edited.
 2. **Clean up hidden-dimension data** after the threshold is gone: the
    committed master has 164 zero cells and 4 values in 1–49 (all four in
    `CHR_01`: `social_cons_lib` 30, `div_hum_agency` 20, `literal_crit` 20,

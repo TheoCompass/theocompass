@@ -963,7 +963,7 @@ userAnswersArray.forEach((userAns) => {
 
     const relevantDims = TC_DIMS.filter(dim => {
         const val = Number(qDims[dim]);
-        return !isNaN(val) && val >= 50;
+        return !isNaN(val) && val > 0;
     });
     if (relevantDims.length === 0) return;
 
@@ -1165,7 +1165,7 @@ results.sort((a: any, b: any) => b.matchPercentage - a.matchPercentage);
         const qDims = dimMap[qid];
         
         // Skip if missing data or dimension isn't relevant to this question
-        if (!qMeta || !qDims || Number(qDims[dim]) < 50) return;
+        if (!qMeta || !qDims || !(Number(qDims[dim]) > 0)) return;
 
         const priority = Number(qMeta.priorityscore || qMeta.priority_score || 5);
         const bw = baseWeight(priority);
