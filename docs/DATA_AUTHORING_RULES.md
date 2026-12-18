@@ -151,6 +151,15 @@ The two meta-axes on the fingerprint — **Tolerance** (13th) and **Certainty**
   stance divergence on that dimension alone.** Each axis is scored
   independently: two options being close on one axis says nothing about their
   distance on another axis.
+- **Check the order, then every gap.** Option list order is not axis order:
+  compare the options pairwise and confirm each one's rank matches its stance
+  — an option closer to the LEFT pole must score higher (100 = LEFT, 0 = RIGHT
+  in §2.1). Then sort the options by score and check every adjacent gap: its
+  size must match the real step between those two options. Convenient even
+  spacing, everything squeezed into a safe middle band, or a list that merely
+  "looks reasonable" is not validation. Each number must be the closest honest
+  position the axis supports; if the evidence only supports a rough range,
+  narrow it or do not approve it.
 - **`N/A` is "this axis does not apply to this option". `0` is a real pole
   position.** On an axis the question drops, the option cells are `N/A` — never
   `0`. Never use `0` as the marker for "not applicable".
@@ -197,6 +206,15 @@ dropped axis is stored as `N/A` (empty), never `0`. `0` is never used for
 
 - The rating is about discrimination, not about how "important" the axis is in
   general.
+- **Check the value itself, not just the verdict.** Read the actual number
+  against the option-scoring list: its spread, the number of separated levels,
+  and the tie count. A weight is never accepted because it falls in a plausible
+  or "decent" band — 70, 85 or 95 must each be earned by the discrimination
+  that number describes, and must be the closest honest value on the scale. The
+  guidance bands above are a reading aid, not a pass mark. If the option
+  scores change, re-derive the weight from the new scores. If the evidence
+  only supports a rough range, narrow it until the number is defensible or
+  drop the axis.
 - The hidden-dimension score is never taken from the question's topic alone;
   it is read off the option scoring (§2.2). A question whose options spread on
   an axis without that spread meaning anything theologically has not earned a
@@ -223,8 +241,11 @@ question-content stage.
   and proposed score), plus 12 question-level hidden-dimension weights. The
   12 answer-scoring lists come first, then the 12 hidden weights.
 - Rationale for an answer-scoring list explains why those option positions
-  follow on that axis; rationale for a hidden weight explains the
-  discrimination read off that list and, when relevant, the tie count.
+  follow on that axis, and must state the order check and the reasoning for
+  each adjacent gap; rationale for a hidden weight explains the
+  discrimination read off that list — its spread, levels and, when relevant,
+  the tie count — and why the exact value is justified. "Looks like a good
+  spread" or "sits in a decent band" is never a sufficient rationale.
 - An axis the question drops is `N/A` in `hidden_dimensions` **and** in every
   option cell of that axis's scoring list — never `0` (§2.2). Applying a review
   that drops an axis therefore changes both pieces together.

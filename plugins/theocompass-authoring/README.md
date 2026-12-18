@@ -37,6 +37,17 @@ The modes nest (`quick ⊆ standard ⊆ deep`), so the extra slices are the new
 rows each mode adds. Older keys without a scope (`denomination-data:DENOM_001`)
 still resolve to the `all` slice.
 
+### Scoring accuracy bar (`question-hidden`)
+
+Never mark a scoring item `keep` or accept a value merely because it sits in a
+plausible or "decent" band. Answer-scoring lists are checked by ranking the
+options: each option's score must match its stance toward the correct pole
+(option list order is not axis order), and every gap between consecutive
+positions must match the real step between those options. Hidden-dimension weights
+are checked as actual numbers against their list's spread, levels and ties.
+The checklist rationale must state those checks. Full rule:
+`docs/DATA_AUTHORING_RULES.md` §2.2–§2.4.
+
 ## Tools registered
 
 | Tool | Purpose |

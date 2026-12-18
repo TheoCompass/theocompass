@@ -234,6 +234,9 @@ export function apply(ctx, config) {
         '(1) review — check the existing data against the rules: every piece that already passes is listed too, as kind "keep" with value = current value ' +
         'and a short rationale (sources optional); pieces needing work are kind "change" with before, value, rationale and sources. ' +
         '(2) generate — write every piece freshly as kind "change" items, each with value, rationale and sources. ' +
+        'Accuracy bar for question-hidden: classify an existing item as "keep" or approve a value only after checking it — never because it falls in a ' +
+        'plausible or "decent" band. For every answer-scoring list check that the options\' relative order matches their stance and the size of each gap between consecutive positions; for every ' +
+        'hidden-dimension weight check the actual number against that list\'s spread, levels and ties. Rationale must state those checks. ' +
         'Each item: key (unique, stable), target (which piece of data), label (short human title), kind ("change" | "keep"), score (REQUIRED integer 0-10: ' +
         'review-attention score, higher = the reviewer should read closer; 0-3 safe to skim, 4-6 quick check, 7-10 read closely and decide), before (current ' +
         'value, for display), value (proposed value, or the current value for keep), rationale (why), sources (array of {title, url} or strings; required for ' +
