@@ -3,7 +3,7 @@ Category,Question_ID,Question_Full_Text,Theol_Cons_Lib,Social_Cons_Lib,Counter_P
 "The Nature of God, Christ, & the Holy Spirit",GOD_04,How does God relate to the created world and human actions?,90,0,80,85,0,0,100,0,0,0,75,0
 Scripture and Authority,SCR_01,What is the ultimate source of authority for faith and practice?,51,N/A,N/A,N/A,N/A,61,N/A,61,N/A,N/A,N/A,N/A
 Scripture and Authority,SCR_02,Which statement best describes the nature of biblical inspiration?,95,N/A,N/A,100,N/A,N/A,N/A,N/A,N/A,N/A,95,N/A
-Scripture and Authority,SCR_07,"Is divine revelation ongoing, or did it cease with the apostolic age?",75,0,0,95,0,0,0,0,0,0,0,95
+Scripture and Authority,SCR_07,"Is divine revelation ongoing, or did it cease with the apostolic age?",40,N/A,N/A,95,N/A,N/A,N/A,N/A,N/A,N/A,N/A,N/A
 Scripture and Authority,SCR_09,Who has the authority to definitively interpret Scripture?,80,0,85,75,0,100,0,100,0,0,70,65
 "Humanity, Sin, and Salvation",SAL_03,What is the primary meaning of Christ's death on the cross?,95,0,85,80,0,0,80,70,0,0,80,65
 "Humanity, Sin, and Salvation",SAL_06,What is the relationship between divine sovereignty and human free will in salvation?,90,0,80,90,0,0,100,0,0,0,70,0
