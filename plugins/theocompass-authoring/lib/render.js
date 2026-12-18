@@ -31,7 +31,15 @@ export const isScoreList = (value) =>
   Array.isArray(value) &&
   value.every((entry) => entry && typeof entry === 'object' && typeof entry.option_id === 'string' && 'score' in entry);
 
-/** Short human label of the dimension behind a scoring:/hidden: item target. */
+/** Combined question-hidden axis value: { hidden: weight, scoring: [...] }. */
+export const isAxisValue = (value) =>
+  Boolean(value) &&
+  typeof value === 'object' &&
+  !Array.isArray(value) &&
+  'hidden' in value &&
+  isScoreList(value.scoring);
+
+/** Short human label of the dimension behind an axis:/scoring:/hidden: item target. */
 export const axisLabel = (item) => {
   const raw = typeof item.target === 'string' ? item.target.split(':')[1] ?? '' : '';
   const option = AXIS_OPTIONS.find((axis) => axis.key.replace(/_avg$/, '').toLowerCase() === raw.toLowerCase());
@@ -60,6 +68,19 @@ const sourcesText = (sources) =>
     .filter(Boolean)
     .join('; ');
 
+/** Compact summary of an answer-scoring list (shared by skim lines). */
+const scoreListSummary = (list, beforeList, isChange) => {
+  if (!isChange) return `${list.length} answer scores kept`;
+  const before = isScoreList(beforeList) ? beforeList : [];
+  const beforeById = new Map(before.map((entry) => [entry.option_id, entry.score]));
+  const moved = list.filter((entry) => beforeById.get(entry.option_id) !== entry.score);
+  if (moved.length === 0) return `${list.length} answer scores kept`;
+  const detail = moved
+    .map((entry) => `${suffixOf(entry.option_id)} ${scoreCell(beforeById.get(entry.option_id))}→${scoreCell(entry.score)}`)
+    .join(', ');
+  return `${moved.length}/${list.length} answer scores changed: ${short(detail, 160)}`;
+};
+
 /**
  * Compact one-line summary of a skimmable item for the skim list.
  * @param {any} item Review item.
@@ -68,17 +89,17 @@ const sourcesText = (sources) =>
 export function skimSummary(item) {
   const isChange = item.kind === 'change';
   const target = String(item.target ?? '');
+  if (isAxisValue(item.value)) {
+    const prior = item.before && typeof item.before === 'object' ? item.before : {};
+    const hiddenChanged = isChange && scoreCell(prior.hidden) !== scoreCell(item.value.hidden);
+    const hiddenText = hiddenChanged
+      ? `weight ${scoreCell(prior.hidden)} → ${scoreCell(item.value.hidden)}`
+      : `weight kept at ${scoreCell(item.value.hidden)}`;
+    return `${hiddenText}; ${scoreListSummary(item.value.scoring, prior.scoring, isChange)}`;
+  }
   if (isScoreList(item.value)) {
     const list = item.value;
-    if (!isChange) return `${list.length} answer scores kept`;
-    const before = isScoreList(item.before) ? item.before : [];
-    const beforeById = new Map(before.map((entry) => [entry.option_id, entry.score]));
-    const moved = list.filter((entry) => beforeById.get(entry.option_id) !== entry.score);
-    if (moved.length === 0) return `${list.length} answer scores kept`;
-    const detail = moved
-      .map((entry) => `${suffixOf(entry.option_id)} ${scoreCell(beforeById.get(entry.option_id))}→${scoreCell(entry.score)}`)
-      .join(', ');
-    return `${moved.length}/${list.length} answer scores changed: ${short(detail, 160)}`;
+    return scoreListSummary(list, item.before, isChange);
   }
   if (target.startsWith('hidden:')) {
     return isChange ? `weight ${scoreCell(item.before)} → ${scoreCell(item.value)}` : `weight kept at ${scoreCell(item.value)}`;
@@ -88,13 +109,14 @@ export function skimSummary(item) {
 
 /**
  * One table for an answer-scoring list: option, answer text and current/proposed score.
- * @param {any} item
+ * @param {unknown} valueList Proposed scoring list.
+ * @param {unknown} beforeList Current scoring list (change items).
  * @param {boolean} isChange
  * @param {Map<string, string>} answerTexts
  */
-const scoringTable = (item, isChange, answerTexts) => {
-  const list = isScoreList(item.value) ? item.value : [];
-  const before = isChange && isScoreList(item.before) ? item.before : [];
+const scoringTable = (valueList, beforeList, isChange, answerTexts) => {
+  const list = isScoreList(valueList) ? valueList : [];
+  const before = isChange && isScoreList(beforeList) ? beforeList : [];
   const beforeById = new Map(before.map((entry) => [entry.option_id, entry.score]));
   const rows = list.map((entry) => {
     const text = answerTexts.get(entry.option_id) ?? entry.answer_text ?? entry.option_id;
@@ -159,10 +181,20 @@ export function buildChecklistSpec(review, { answerTexts = new Map() } = {}) {
     const kind = item.kind === 'keep' ? 'KEEP' : 'CHANGE';
     const score = Number.isInteger(item.score) ? `${item.score}/10 — ${band(item.score)}` : 'unscored';
     const scoring = String(item.target ?? '').startsWith('scoring:');
+    const axis = isAxisValue(item.value);
     const body = [];
-    if (scoring) {
+    if (axis) {
       body.push({ type: 'text', content: `Dimension: ${axisLabel(item)} (${item.target})`, size: 'caption', tone: 'muted' });
-      body.push(scoringTable(item, item.kind === 'change', answerTexts));
+      const hiddenPairs =
+        item.kind === 'change'
+          ? [{ key: 'Dimension weight', value: `${scoreCell(item.before?.hidden)} → ${scoreCell(item.value.hidden)}` }]
+          : [{ key: 'Dimension weight (kept)', value: scoreCell(item.value.hidden) }];
+      body.push({ type: 'keyvalue', pairs: hiddenPairs });
+      body.push({ type: 'text', content: 'Answer scoring for this axis', size: 'caption', tone: 'muted' });
+      body.push(scoringTable(item.value.scoring, item.before?.scoring, item.kind === 'change', answerTexts));
+    } else if (scoring) {
+      body.push({ type: 'text', content: `Dimension: ${axisLabel(item)} (${item.target})`, size: 'caption', tone: 'muted' });
+      body.push(scoringTable(item.value, item.before, item.kind === 'change', answerTexts));
     } else {
       const pairs =
         item.kind === 'change'

@@ -127,6 +127,66 @@ test('skimming a scoring list summarises changed answers compactly', () => {
   assert.equal(skimSummary(makeItem({ target: 'option:GOD_01_A01:answer_text', before: 'long old text', value: 'new text' })), 'long old text → new text');
 });
 
+test('axis cards show the dimension weight and the full answer-scoring table together', () => {
+  const answerTexts = new Map([
+    ['GOD_01_A01', 'One God existing as three distinct, equal persons'],
+    ['GOD_01_A02', 'God is one person who has manifested in three modes'],
+  ]);
+  const scoring = [
+    { option_id: 'GOD_01_A01', score: 30 },
+    { option_id: 'GOD_01_A02', score: 60 },
+  ];
+  const item = makeItem({
+    key: 'axis.Theol_Cons_Lib',
+    target: 'axis:Theol_Cons_Lib',
+    label: 'Theology — weight + answer scoring',
+    kind: 'change',
+    before: { hidden: 85, scoring },
+    value: { hidden: 70, scoring: [{ option_id: 'GOD_01_A01', score: 40 }, { option_id: 'GOD_01_A02', score: 60 }] },
+    score: 8,
+  });
+  const spec = buildChecklistSpec(makeReview([item]), { answerTexts });
+  const card = spec.items.find((node) => node.type === 'card');
+  assert.match(card.title, /weight \+ answer scoring/);
+  const weight = card.items.find((node) => node.type === 'keyvalue');
+  assert.deepEqual(weight.pairs, [{ key: 'Dimension weight', value: '85 → 70' }]);
+  const tables = card.items.filter((node) => node.type === 'table');
+  assert.equal(tables.length, 1);
+  assert.deepEqual(tables[0].columns, ['#', 'Answer', 'Current', 'Proposed']);
+  assert.deepEqual(tables[0].rows[0], ['A01', 'One God existing as three distinct, equal persons', '30', '40']);
+  assert.deepEqual(tables[0].rows[1], ['A02', 'God is one person who has manifested in three modes', '60', '60']);
+  // One item keeps one pair of review controls — the decision covers both halves.
+  assert.equal(card.items.filter((node) => node.type === 'textarea').length, 1);
+  assert.equal(card.items.filter((node) => node.type === 'segmented-control').length, 1);
+
+  // A kept axis shows the weight as kept and a 3-column table.
+  const kept = buildChecklistSpec(
+    makeReview([{ ...item, key: 'axis.Social_Cons_Lib', target: 'axis:Social_Cons_Lib', kind: 'keep', before: { hidden: 'N/A', scoring }, value: { hidden: 'N/A', scoring } }]),
+    { answerTexts },
+  );
+  const keptCard = kept.items.find((node) => node.type === 'card');
+  assert.deepEqual(keptCard.items.find((node) => node.type === 'keyvalue').pairs, [{ key: 'Dimension weight (kept)', value: 'N/A' }]);
+  assert.deepEqual(keptCard.items.find((node) => node.type === 'table').columns, ['#', 'Answer', 'Score 0-100']);
+});
+
+test('skimming an axis item summarises the weight and answer-score changes together', () => {
+  const scoring = [
+    { option_id: 'GOD_01_A01', score: 0 },
+    { option_id: 'GOD_01_A02', score: 30 },
+    { option_id: 'GOD_01_A03', score: 0 },
+  ];
+  const axis = makeItem({
+    key: 'axis.Counter_Pro_Modern',
+    target: 'axis:Counter_Pro_Modern',
+    score: 2,
+    before: { hidden: 42, scoring },
+    value: { hidden: 'N/A', scoring: [{ option_id: 'GOD_01_A01', score: 0 }, { option_id: 'GOD_01_A02', score: 30 }, { option_id: 'GOD_01_A03', score: 40 }] },
+  });
+  assert.equal(skimSummary(axis), 'weight 42 → N/A; 1/3 answer scores changed: A03 0→40');
+  const kept = { ...axis, kind: 'keep', before: { hidden: 'N/A', scoring: axis.value.scoring }, value: axis.value };
+  assert.equal(skimSummary(kept), 'weight kept at N/A; 3 answer scores kept');
+});
+
 test('sanitizes keys the same way for cards and the submit action', () => {
   assert.equal(san('scoring.Theol_Cons_Lib'), 'scoring_Theol_Cons_Lib');
   assert.equal(san('denomination-data:quick:DENOM_001'), 'denomination_data_quick_DENOM_001');

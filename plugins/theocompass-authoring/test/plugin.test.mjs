@@ -316,24 +316,27 @@ test('hidden and denomination phases route to their own admin endpoints', async 
       { option_id: 'GOD_01_A01', answer_text: 'One God in three persons', score: axis === AXIS_KEYS[0] ? 20 : axis === AXIS_KEYS[1] ? 0 : 'N/A' },
       { option_id: 'GOD_01_A02', answer_text: 'One God in three modes', score: axis === AXIS_KEYS[0] ? 80 : axis === AXIS_KEYS[1] ? 0 : 'N/A' },
     ];
-    const scoringItems = AXIS_KEYS.map((axis) => {
-      const before = currentScoring(axis);
-      const value = axis === AXIS_KEYS[0] ? [{ ...before[0], score: 30 }, before[1]] : before;
-      return { key: `scoring.${axis}`, target: `scoring:${axis}`, label: `Answer scoring ${axis}`, before, value, rationale: 'Rule §2.', score: 5, sources: ['internal'] };
-    });
-    const hiddenItems = AXIS_KEYS.map((axis) => {
-      const before = currentHidden[axis] ?? null;
-      const value = axis === AXIS_KEYS[0] ? 30 : axis === AXIS_KEYS[1] ? 'N/A' : before === null ? 'N/A' : before;
-      return { key: `hidden.${axis}`, target: `hidden:${axis}`, label: axis, before, value, rationale: 'Rule §2.', score: 5, sources: ['internal'] };
+    const axisItems = AXIS_KEYS.map((axis) => {
+      const before = {
+        hidden: currentHidden[axis] ?? 'N/A',
+        scoring: currentScoring(axis).map(({ option_id, score }) => ({ option_id, score })),
+      };
+      const value =
+        axis === AXIS_KEYS[0]
+          ? { hidden: 30, scoring: [{ ...before.scoring[0], score: 30 }, before.scoring[1]] }
+          : axis === AXIS_KEYS[1]
+            ? { hidden: 55, scoring: before.scoring }
+            : before;
+      return { key: `axis.${axis}`, target: `axis:${axis}`, label: axis, before, value, rationale: 'Rule §2.', score: 5, sources: ['internal'] };
     });
     await tools.get('tc_authoring_checklist_save').execute(
-      { taskKey: 'question-hidden:GOD_01', items: [...scoringItems, ...hiddenItems] },
+      { taskKey: 'question-hidden:GOD_01', items: axisItems },
       exec,
     );
     await tools.get('tc_authoring_checklist_decide').execute(
       {
         taskKey: 'question-hidden:GOD_01',
-        decisions: { [`scoring.${AXIS_KEYS[0]}`]: 'implement', [`hidden.${AXIS_KEYS[0]}`]: 'implement', [`hidden.${AXIS_KEYS[1]}`]: 'implement' },
+        decisions: { [`axis.${AXIS_KEYS[0]}`]: 'implement', [`axis.${AXIS_KEYS[1]}`]: 'implement' },
       },
       exec,
     );
@@ -348,7 +351,11 @@ test('hidden and denomination phases route to their own admin endpoints', async 
     assert.equal(Object.keys(patches[0].body.options.GOD_01_A01).length, AXIS_KEYS.length);
     assert.match(patches[1].url, /\/api\/admin\/questions\/GOD_01\/hidden$/);
     assert.equal(patches[1].body.axes.Theol_Cons_Lib, 30);
-    assert.equal(patches[1].body.axes.Social_Cons_Lib, 'N/A');
+    assert.equal(patches[1].body.axes.Social_Cons_Lib, 55);
+    // The two approved axis items are marked applied once each; all 12 were
+    // reviewed, the other ten unchanged axes stay pending.
+    const marked = hidden.review.items.filter((item) => item.appliedAt).map((item) => item.key).sort();
+    assert.deepEqual(marked, [`axis.${AXIS_KEYS[0]}`, `axis.${AXIS_KEYS[1]}`].sort());
 
     const begun = await tools.get('tc_authoring_begin').execute({ phase: 'denomination-data', id: 'DENOM_001' }, exec);
     assert.equal(begun.taskKey, 'denomination-data:all:DENOM_001');

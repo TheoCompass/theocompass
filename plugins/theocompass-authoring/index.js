@@ -136,7 +136,7 @@ async function requireReview(cwd, taskKey) {
 
 const TARGET_GRAMMAR =
   'Targets: question-content -> question:text or option:<OPTION_ID>:answer_text|description|theological_label; ' +
-  'question-hidden -> scoring:<AxisKey> (value [{option_id, score}] for every option, score 0-100 or "N/A") AND hidden:<AxisKey> (value 0-100 or "N/A") — both kinds are required, one item each per axis; ' +
+  'question-hidden -> axis:<AxisKey> — ONE item per axis (12 items per question), value {hidden: 0-100 or "N/A", scoring: [{option_id, score}] for every option, 0-100 or "N/A"}; the dimension weight and that axis\'s answer scoring are reviewed, shown and decided together; ' +
   'denomination-data -> denomination:name|family|founded_year|region_origin|description|est_members_global|is_active or ' +
   'answer:<QUESTION_ID>:answer_text|certainty|tolerance|option_ids.';
 
@@ -235,6 +235,7 @@ export function apply(ctx, config) {
         'Accuracy: never keep or accept a value just because it sits in a plausible band — check the actual numbers. For question-hidden judge answer scoring and hidden weights together ' +
         'against docs/DATA_AUTHORING_RULES.md §2.2-2.4: answer scores must match each option\'s stance and the gaps between positions; hidden weights must match the axis spread, ' +
         'levels and ties (genuine ties take a discount proportional to the tied share — base × (1 − tied options/total options); every positive weight counts, including below 50; all tied = N/A). Rationale states those checks. ' +
+        'For question-hidden the checklist has exactly 12 items, one per axis (target axis:<AxisKey>), each carrying that axis\'s hidden weight AND its full answer-scoring list together — the card shows both, and the user decides on the pair as one item; never split them into separate scoring:/hidden: items. ' +
         'The user decides Implement/Not implement via the checklist; record with tc_authoring_checklist_decide. Re-saving keeps decision/comment when target, before and value are unchanged. ' +
         TARGET_GRAMMAR,
       parameters: {

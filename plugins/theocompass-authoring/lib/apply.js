@@ -8,9 +8,10 @@
  *
  * Target grammar (one item = one piece of data):
  *   question content : question:text, option:<OPTION_ID>:answer_text|description|theological_label
- *   hidden scoring   : hidden:<AxisKey> (question relevance weight 0-100 or "N/A")
- *                      scoring:<AxisKey> (answer scoring list: [{option_id, score}] for every option;
- *                      score 0-100 or "N/A"). Both kinds always travel in one question-hidden review.
+ *   hidden scoring   : axis:<AxisKey> (one item per dimension, value {hidden, scoring}: the
+ *                      dimension weight 0-100 or "N/A" AND the answer scoring list
+ *                      [{option_id, score}] for every option, score 0-100 or "N/A"). Both
+ *                      halves travel together in the same approved item.
  *   denomination     : denomination:name|family|founded_year|region_origin|description|est_members_global|is_active
  *                      answer:<QUESTION_ID>:answer_text|certainty|tolerance|option_ids
  *
@@ -131,11 +132,11 @@ function axisValue(raw) {
 
 /**
  * Plan the PATCHes for a `question-hidden` task. The task owns two linked
- * pieces of data per axis: the answer scoring list (`scoring:<AxisKey>`:
- * every option's 0-100 score, or N/A when the axis does not apply) and the
- * question's hidden-dimension weight (`hidden:<AxisKey>`: 0-100 or N/A).
- * Both are sent from the same approved items, through the two admin
- * endpoints.
+ * pieces of data per axis, carried together in one item (`axis:<AxisKey>`,
+ * value `{hidden, scoring}`): the question's hidden-dimension weight (0-100
+ * or N/A) and the answer scoring list (every option's 0-100 score, or N/A
+ * when the axis does not apply). The approved axis items feed both admin
+ * endpoints: first the scoring matrix, then the hidden weights.
  * @param {string} id Question id.
  * @param {object} record Admin GET `record` (uses `hidden_dimensions` and `options[].scoring`).
  * @param {Item[]} items Implemented items.
@@ -161,33 +162,28 @@ export function planQuestionHidden(id, record, items) {
       options[option.id][axis] = value === null || value === undefined ? HIDDEN_NA : value;
     }
   }
-  const hiddenApplied = [];
-  const scoringApplied = [];
+  const applied = [];
   for (const item of items) {
-    const [head, rawAxis] = item.target.split(':');
-    const axis = (head === 'hidden' || head === 'scoring') && typeof rawAxis === 'string' ? canonical.get(rawAxis.toLowerCase()) : undefined;
+    const [head, rawAxis] = String(item.target).split(':');
+    const axis = head === 'axis' && typeof rawAxis === 'string' ? canonical.get(rawAxis.toLowerCase()) : undefined;
     if (axis === undefined) {
-      errors.push({ key: item.key, message: `unsupported target "${item.target}" for hidden scoring (use hidden:<AxisKey> or scoring:<AxisKey>).` });
+      errors.push({ key: item.key, message: `unsupported target "${item.target}" for hidden scoring (use axis:<AxisKey>).` });
       continue;
     }
-    if (head === 'hidden') {
-      const parsed = axisValue(item.value);
-      if (!parsed.ok) {
-        errors.push({ key: item.key, message: `value for hidden:${axis} must be a number 0-100 or "N/A".` });
-        continue;
-      }
-      axes[axis] = parsed.value;
-      hiddenApplied.push(item);
+    const value = item.value;
+    if (!value || typeof value !== 'object' || Array.isArray(value) || !('hidden' in value) || !Array.isArray(value.scoring)) {
+      errors.push({ key: item.key, message: `value for axis:${axis} must be {hidden, scoring: [...]} — the dimension weight and one score per option.` });
       continue;
     }
-    // scoring:<AxisKey> — one entry per option on the question, each with score 0-100 or "N/A".
-    if (!Array.isArray(item.value)) {
-      errors.push({ key: item.key, message: `value for scoring:${axis} must be an array of {option_id, score} covering every option.` });
+    const hiddenParsed = axisValue(value.hidden);
+    if (!hiddenParsed.ok) {
+      errors.push({ key: item.key, message: `hidden weight for axis:${axis} must be a number 0-100 or "N/A".` });
       continue;
     }
+    // scoring — one entry per option on the question, each with score 0-100 or "N/A".
     const seen = new Map();
     const itemErrors = [];
-    for (const entry of item.value) {
+    for (const entry of value.scoring) {
       const optionId = entry && typeof entry === 'object' ? entry.option_id ?? entry.optionId : undefined;
       if (!optionIds.includes(optionId)) {
         itemErrors.push(`option ${String(optionId)} is not on question ${id}`);
@@ -208,26 +204,20 @@ export function planQuestionHidden(id, record, items) {
       if (!seen.has(optionId)) itemErrors.push(`score for option ${optionId} is missing`);
     }
     if (itemErrors.length > 0) {
-      errors.push({ key: item.key, message: `value for scoring:${axis} is invalid: ${itemErrors.join('; ')}.` });
+      errors.push({ key: item.key, message: `scoring for axis:${axis} is invalid: ${itemErrors.join('; ')}.` });
       continue;
     }
+    axes[axis] = hiddenParsed.value;
     for (const optionId of optionIds) options[optionId][axis] = seen.get(optionId);
-    scoringApplied.push(item);
+    applied.push(item);
   }
   if (errors.length > 0) return { ok: false, errors };
+  // The admin API keeps the matrix and the hidden weights behind separate
+  // endpoints. One approved axis item feeds both, so both requests are made.
   /** @type {Array<{method: 'PATCH', path: string, body: object, applied: Item[]}>} */
   const requests = [];
-  if (scoringApplied.length > 0) {
-    requests.push({ method: 'PATCH', path: `${questionPath(id)}/scoring`, body: { options }, applied: scoringApplied });
-  }
-  if (hiddenApplied.length > 0) {
-    requests.push({ method: 'PATCH', path: `${questionPath(id)}/hidden`, body: { axes }, applied: hiddenApplied });
-  }
-  const applied = [...scoringApplied, ...hiddenApplied];
-  // Single-kind plans keep the original {method, path, body} shape for callers that read one request.
-  if (requests.length === 1) {
-    return { ok: true, requests, method: requests[0].method, path: requests[0].path, body: requests[0].body, applied };
-  }
+  requests.push({ method: 'PATCH', path: `${questionPath(id)}/scoring`, body: { options }, applied });
+  requests.push({ method: 'PATCH', path: `${questionPath(id)}/hidden`, body: { axes }, applied });
   return { ok: true, requests, applied };
 }
 
@@ -461,10 +451,7 @@ export function expectedTargets(phase, record, scope = 'all') {
     return expected;
   }
   if (phase === 'question-hidden') {
-    return [
-      ...AXIS_KEYS.map((axis) => `scoring:${axis}`),
-      ...AXIS_KEYS.map((axis) => `hidden:${axis}`),
-    ];
+    return AXIS_KEYS.map((axis) => `axis:${axis}`);
   }
   if (phase === 'denomination-data') {
     const expected = [];

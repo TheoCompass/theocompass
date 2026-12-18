@@ -10,6 +10,8 @@
  * The submit action is `save_<sanitized taskKey>`; its `fields` carry
  * `d_<key>` (decision) and `c_<key>` (comment) plus `review_note`.
  * Answer-scoring tables show the answer text from the answer matrix CSV.
+ * A question-hidden card is one axis: its dimension weight plus its full
+ * answer-scoring table, decided together as a single item.
  */
 import { writeFile } from 'node:fs/promises';
 import { readReview, reviewPath } from '../lib/store.js';

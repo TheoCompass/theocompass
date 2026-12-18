@@ -62,10 +62,10 @@ Every item — `keep` or `change` — gets the reviewer's decision:
 
 In-scope pieces per stage: **question content** = the question wording plus
 each option's answer text, description and label; **hidden-dimension
-scoring + answer scoring** = the 12 answer-scoring lists (one per dimension,
-every option's 0–100 score or `N/A`, with current → proposed values) **and**
-the 12 question hidden-dimension weights — 24 checklist items in total, the
-12 answer-scoring lists first; **denomination data** =
+scoring + answer scoring** = **12 checklist items, one per dimension**, each
+carrying that dimension's hidden-dimension weight (0–100 or `N/A`, with
+current → proposed values) **together with** its answer-scoring list (every
+option's 0–100 score or `N/A`, with current → proposed values); **denomination data** =
 the denomination's profile fields plus every answer row (answer text or
 option choice, certainty, tolerance). Denomination data may be requested as
 a slice: `metadata` (profile only), `quick` (quick-mode questions),
@@ -263,13 +263,17 @@ always reviewed or generated **together in the second stage**
 they are derived from, and never review answer scoring as part of the
 question-content stage.
 
-- The checklist for `question-hidden` carries **24 items**: 12 answer-scoring
-  lists, one per dimension (each lists every answer option with its current
-  and proposed score), plus 12 question-level hidden-dimension weights. The
-  12 answer-scoring lists come first, then the 12 hidden weights.
-- Rationale for an answer-scoring list explains why those option positions
-  follow on that axis, and must state the order check and the reasoning for
-  each adjacent gap; rationale for a hidden weight explains the
+- The checklist for `question-hidden` carries **12 items, one per dimension**
+  (`axis:<AxisKey>`). Each item's value is `{hidden, scoring}`: the
+  question-level hidden-dimension weight and that axis's answer-scoring list
+  (every answer option with its current and proposed score). The checklist
+  card shows the dimension weight and the full answer-scoring table for that
+  axis together, so the reviewer sees the weight next to the list it is
+  derived from and makes one Implement / Not implement decision for the pair.
+  Never split an axis into separate weight and answer-scoring items.
+- Each axis item's rationale covers both halves: it explains why those option
+  positions follow on that axis, and must state the order check and the
+  reasoning for each adjacent gap, and it explains the
   discrimination read off that list — its spread, levels and, when relevant,
   the tie count, the tie groups, the base weight that spread would earn, and
   the graded discount applied for the ties — and why the exact final value is
@@ -417,9 +421,10 @@ document:
    positive weight counts, including values below 50.
 6. Option scoring: numbers 0–100 or N/A; N/A is not 0.
 7. Hidden-stage completeness: a `question-hidden` checklist lists all 12
-   answer-scoring lists (every option once, 0–100 or N/A) plus all 12 hidden
-   weights; applying refuses while any of the 24 targets is missing, and a
-   dropped axis is `N/A` in both its scoring list and its hidden weight.
+   axis items (`axis:<AxisKey>`), each with the hidden weight plus the
+   answer-scoring list covering every option once (0–100 or N/A); applying
+   refuses while any of the 12 axis targets is missing, and a dropped axis is
+   `N/A` in both its scoring list and its hidden weight.
 8. Silence: blank answer requires certainty+tolerance equal to exactly one of
    the two pairs (`Not Sure` + `Discerning`, or `Certain` + `Opposed`); an
    answered row requires all three fields.

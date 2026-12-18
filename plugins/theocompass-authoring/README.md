@@ -67,7 +67,12 @@ share and show the discount calculation. Full rule:
 ### Target grammar
 
 - Question content: `question:text` (the question wording) and `option:<OPTION_ID>:answer_text` | `:description` | `:theological_label`
-- Question hidden scoring: `hidden:<AxisKey>` (case-insensitive, 0–100 or `"N/A"` / `null`)
+- Question hidden scoring: `axis:<AxisKey>` (case-insensitive) — one item per
+  axis (12 per question), value `{ hidden, scoring }`: the dimension weight
+  (0–100 or `"N/A"` / `null`) together with the answer-scoring list
+  (`[{ option_id, score }]` covering every option, 0–100 or `"N/A"`). The
+  card shows the weight and that axis's answer-scoring table together; one
+  Implement / Not implement decision covers the pair.
 - Denomination: `denomination:<name|family|founded_year|region_origin|description|est_members_global|is_active>`
 - Denomination answer: `answer:<QUESTION_ID>:answer_text` | `:certainty` | `:tolerance` | `:option_ids`
 
