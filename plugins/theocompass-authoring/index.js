@@ -236,7 +236,10 @@ export function apply(ctx, config) {
         '(2) generate — write every piece freshly as kind "change" items, each with value, rationale and sources. ' +
         'Accuracy bar for question-hidden: classify an existing item as "keep" or approve a value only after checking it — never because it falls in a ' +
         'plausible or "decent" band. For every answer-scoring list check that the options\' relative order matches their stance and the size of each gap between consecutive positions; for every ' +
-        'hidden-dimension weight check the actual number against that list\'s spread, levels and ties. Rationale must state those checks. ' +
+        'hidden-dimension weight check the actual number against that list\'s spread, levels and ties. Ties are allowed only when the options genuinely share a stance: all options tied ' +
+        'drops the axis (N/A); any other tie pattern keeps the axis with a graded discount from the otherwise-earned base weight (one two-way tie modest, roughly 10-15 points; several ' +
+        'two-way ties or one three-way tie significant, roughly 55-65% of the base; broad clusters a low positive weight, roughly 20-40). A weight below 50 is a valid weak signal when a ' +
+        'real distinction remains. Rationale must state those checks, list the tie groups and show the discount calculation from the base weight. ' +
         'Each item: key (unique, stable), target (which piece of data), label (short human title), kind ("change" | "keep"), score (REQUIRED integer 0-10: ' +
         'review-attention score, higher = the reviewer should read closer; 0-3 safe to skim, 4-6 quick check, 7-10 read closely and decide), before (current ' +
         'value, for display), value (proposed value, or the current value for keep), rationale (why), sources (array of {title, url} or strings; required for ' +

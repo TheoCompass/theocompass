@@ -163,8 +163,14 @@ The two meta-axes on the fingerprint — **Tolerance** (13th) and **Certainty**
 - **`N/A` is "this axis does not apply to this option". `0` is a real pole
   position.** On an axis the question drops, the option cells are `N/A` — never
   `0`. Never use `0` as the marker for "not applicable".
+- **Ties are allowed when they are genuine.** Two options that hold the same
+  stance on an axis get the same value; options that are merely close get close
+  but distinct values, and uncertainty about an exact value is resolved by
+  choosing the closest defensible number — never by tying. A tie is evidence of
+  equal stance, not a substitute for the order and gap check above.
 - A question whose answer options all score the same on an axis does not
-  discriminate on that axis; the axis is dropped (§2.3).
+  discriminate on that axis; the axis is dropped (§2.3). Any other tie pattern
+  keeps the axis with a reduced hidden weight (§2.3).
 
 ### 2.3 Question-level hidden-dimension relevance (`hidden_dimensions`)
 
@@ -174,25 +180,40 @@ answer options. It is not a position, has no direction, and must be determined
 only from the answer options' scores — not from the question's topic, its
 importance, or an outside judgement about the axis.
 
-The engine has no numeric threshold: any numeric score counts. The discipline
-is therefore the author's: **the further the relevance gets from 100 (the less
-clearly the axis discriminates), the stronger the case to drop the axis.** A
-dropped axis is stored as `N/A` (empty), never `0`. `0` is never used for
-"not applicable" in `hidden_dimensions`.
+The engine has no numeric threshold: any positive numeric score counts. The
+discipline is therefore the author's: **the less clearly the axis discriminates,
+the lower the weight must be — weak discrimination is expressed by a low
+positive weight, not automatically by dropping the axis.** A dropped axis is
+stored as `N/A` (empty), never `0`; `0` itself is never a valid hidden weight
+and is never used for "not applicable" in `hidden_dimensions`.
 
-**Ties (mandatory):**
+**Ties (allowed, with a graded discount):**
 
-- **All options tied** on an axis → **drop** the axis (`N/A`).
-- **Several options tied** on an axis (more than a single two-way tie: e.g.
-  three or more options sharing a value, or more than one tie) → **drop** the
-  axis (`N/A`).
-- **One or two options tied** (at most a single two-way tie) → keep the axis
-  only if it still clearly discriminates, and **severely reduce** the relevance
-  score (roughly by half compared with what the spread would otherwise
-  deserve). If the reduced score no longer reflects a clear discrimination,
-  drop the axis.
-- In the current quiz, dimensions that are kept almost never have ties; treat a
-  tie as a strong warning that the axis may not belong to this question.
+- A tie is legitimate only when the tied options genuinely hold the same stance
+  on that axis. State which options are tied and why they are equal; uncertainty
+  is never a reason to tie, and tying more options than the evidence supports
+  lowers the weight further, not less.
+- **All options tied** on an axis → **drop** the axis (`N/A`): there is no
+  discrimination left to preserve.
+- **Any other tie pattern keeps the axis**, with its hidden weight reduced from
+  what the distinct values and their spread would otherwise earn. The discount
+  is graded by how much discrimination the ties cost:
+  - **One two-way tie**, with at least five distinct levels and a wide spread:
+    modest reduction — roughly 10–15 points off the otherwise-earned weight
+    (not half).
+  - **Several two-way ties** (two or more), or **one three-way tie**, while at
+    least four distinct levels still span the axis: significant reduction —
+    roughly 55–65% of the otherwise-earned weight.
+  - **Broad clusters** — ties covering most options, or a large cluster leaving
+    only a few distinct levels: low positive weight, roughly 20–40, kept as a
+    weak signal as long as a real, defensible distinction remains.
+- The discount is applied after the base weight has been derived from the actual
+  spread, levels and gaps of the distinct values: a tie never earns extra
+  weight. Record the tie groups and show the discount calculation from the
+  otherwise-earned weight in the rationale.
+- **A weight below 50 is a valid weak signal.** Keep it at a low positive value
+  when a real, defensible distinction remains; drop the axis to `N/A` only when
+  no defensible discrimination is left.
 
 **Relevance guidance (judgement bands, not an engine threshold):**
 
@@ -200,21 +221,22 @@ dropped axis is stored as `N/A` (empty), never `0`. `0` is never used for
 | --- | --- | --- |
 | 90–100 | Axis fully and cleanly explains the question: options spread widely across the scale, at least three clearly separated levels, every option's position well motivated. | Keep. |
 | 70–89 | Axis clearly discriminates, but is less central or covers a somewhat narrower band. | Keep. |
-| 50–69 | Weak discrimination: smaller spread or fewer meaningful levels. | Keep only if it still clearly separates the options and nothing else does; otherwise drop. 50 is not a pass mark. |
-| Below 50 | Does not clearly discriminate. | Drop (`N/A`). |
-| unclear / too narrow / all options same | — | Drop (`N/A`). |
+| 50–69 | Weak discrimination: smaller spread, fewer meaningful levels, or a moderate tie discount. | Keep if a real distinction remains. 50 is not a pass mark. |
+| Below 50 | Weak but real discrimination: broad ties or a limited spread. | Keep at a low positive weight only when a real, defensible distinction remains; otherwise drop (`N/A`). |
+| no defensible discrimination / all options same | — | Drop (`N/A`). |
 
 - The rating is about discrimination, not about how "important" the axis is in
   general.
 - **Check the value itself, not just the verdict.** Read the actual number
   against the option-scoring list: its spread, the number of separated levels,
-  and the tie count. A weight is never accepted because it falls in a plausible
-  or "decent" band — 70, 85 or 95 must each be earned by the discrimination
-  that number describes, and must be the closest honest value on the scale. The
-  guidance bands above are a reading aid, not a pass mark. If the option
-  scores change, re-derive the weight from the new scores. If the evidence
-  only supports a rough range, narrow it until the number is defensible or
-  drop the axis.
+  the tie count, and the tie groups. A weight is never accepted because it falls
+  in a plausible or "decent" band — 70, 85 or 95 must each be earned by the
+  discrimination that number describes, and must be the closest honest value on
+  the scale. Derive the base weight from the distinct values, then apply the
+  graded tie discount explicitly; state both in the rationale. The guidance
+  bands above are a reading aid, not a pass mark. If the option scores change,
+  re-derive the weight from the new scores. If the evidence only supports a
+  rough range, narrow it until the number is defensible or drop the axis.
 - The hidden-dimension score is never taken from the question's topic alone;
   it is read off the option scoring (§2.2). A question whose options spread on
   an axis without that spread meaning anything theologically has not earned a
@@ -244,8 +266,10 @@ question-content stage.
   follow on that axis, and must state the order check and the reasoning for
   each adjacent gap; rationale for a hidden weight explains the
   discrimination read off that list — its spread, levels and, when relevant,
-  the tie count — and why the exact value is justified. "Looks like a good
-  spread" or "sits in a decent band" is never a sufficient rationale.
+  the tie count, the tie groups, the base weight that spread would earn, and
+  the graded discount applied for the ties — and why the exact final value is
+  justified. "Looks like a good spread" or "sits in a decent band" is never a
+  sufficient rationale.
 - An axis the question drops is `N/A` in `hidden_dimensions` **and** in every
   option cell of that axis's scoring list — never `0` (§2.2). Applying a review
   that drops an axis therefore changes both pieces together.
@@ -381,8 +405,12 @@ document:
 4. Hidden-dimension scores: numeric 0–100 or `N/A`; `0` is flagged as invalid
    for hidden dimensions; dropped axes are `N/A`; N/A option cells wherever the
    axis is dropped.
-5. Tie detection on a question's option scores (all tied / several tied →
-   drop; a single two-way tie → severely reduced relevance).
+5. Tie detection on a question's option scores: all options tied → drop the
+   axis; any other tie pattern → keep the axis with a graded hidden-weight
+   discount (one two-way tie modest, roughly 10–15 points; several two-way
+   ties or one three-way tie significant, roughly 55–65% of the otherwise-
+   earned weight; broad clusters a low positive weight, roughly 20–40). A
+   weight below 50 is a valid weak signal when a real distinction remains.
 6. Option scoring: numbers 0–100 or N/A; N/A is not 0.
 7. Hidden-stage completeness: a `question-hidden` checklist lists all 12
    answer-scoring lists (every option once, 0–100 or N/A) plus all 12 hidden
