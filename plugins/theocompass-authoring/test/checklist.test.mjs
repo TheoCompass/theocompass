@@ -9,6 +9,8 @@ import {
   normalizeItems,
   normalizeSources,
   parseTaskKey,
+  RATIONALE_MAX_WORDS,
+  rationaleWords,
   scoreBuckets,
   summarize,
   taskKeyOf,
@@ -49,6 +51,18 @@ test('normalizeItems requires rationale, unique keys and a value', () => {
 
   const empty = normalizeItems([]);
   assert.equal(empty.ok, false);
+});
+
+test('rationale is capped at 50 words', () => {
+  assert.equal(RATIONALE_MAX_WORDS, 50);
+  const base = { key: 'a', target: 'hidden:Theol_Cons_Lib', label: 'Theology', value: 20, score: 5 };
+  const words = (n) => Array.from({ length: n }, (_, i) => `w${i + 1}`).join(' ');
+  assert.equal(rationaleWords('  one  two\nthree '), 3);
+  const ok = normalizeItems([{ ...base, rationale: words(50) }]);
+  assert.equal(ok.ok, true);
+  const tooLong = normalizeItems([{ ...base, rationale: words(51) }]);
+  assert.equal(tooLong.ok, false);
+  assert.match(tooLong.errors[0], /51 words; keep it to 50 words or fewer/);
 });
 
 test('every item must carry an integer review-attention score from 0 to 10', () => {

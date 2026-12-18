@@ -231,10 +231,12 @@ export function apply(ctx, config) {
       description:
         'Replace the complete checklist of one authoring review — EVERY piece of data in scope, no item cap. ' +
         'Items: {key, target, label, kind: "change"|"keep", score: integer 0-10 review-attention (0-3 skim, 4-6 quick check, 7-10 close read), before, value, rationale, sources}. ' +
+        'Rationale is at most 50 words (counted on whitespace): say what was checked and why the value is right; longer rationales are rejected. ' +
+        'Items scored 0-3 are skimmable and are rendered as a plain list, never as checklist cards; only items scored 4-10 get Implement / Not implement controls. ' +
         'review mode lists passing data as "keep"; "change" items carry before/value/rationale/sources. generate mode: every piece is a "change" with value, rationale, sources. ' +
         'Accuracy: never keep or accept a value just because it sits in a plausible band — check the actual numbers. For question-hidden judge answer scoring and hidden weights together ' +
         'against docs/DATA_AUTHORING_RULES.md §2.2-2.4: answer scores must match each option\'s stance and the gaps between positions; hidden weights must match the axis spread, ' +
-        'levels and ties (genuine ties take a discount proportional to the tied share — base × (1 − tied options/total options); every positive weight counts, including below 50; all tied = N/A). Rationale states those checks. ' +
+        'levels and ties (genuine ties take a discount proportional to the tie count — tie count = Σ tie-group size − 1 per group, so a two-way tie counts 1; base × (1 − tie count/total options); every positive weight counts, including below 50; all tied = N/A). The ≤50-word rationale states those checks. ' +
         'For question-hidden the checklist has exactly 12 items, one per axis (target axis:<AxisKey>), each carrying that axis\'s hidden weight AND its full answer-scoring list together — the card shows both, and the user decides on the pair as one item; never split them into separate scoring:/hidden: items. ' +
         'The user decides Implement/Not implement via the checklist; record with tc_authoring_checklist_decide. Re-saving keeps decision/comment when target, before and value are unchanged. ' +
         TARGET_GRAMMAR,
@@ -242,7 +244,7 @@ export function apply(ctx, config) {
         taskKey: { type: 'string', description: 'Task key returned by tc_authoring_begin, e.g. "question-content:GOD_01".', required: true },
         items: {
           type: 'array',
-          description: 'Complete checklist — every piece of data in scope, no cap. Each: {key, target, label, kind, score (0-10 integer, higher = more review attention), before, value, rationale, sources}.',
+          description: 'Complete checklist — every piece of data in scope, no cap. Each: {key, target, label, kind, score (0-10 integer, higher = more review attention), before, value, rationale (≤50 words), sources}. Items scored 0-3 render as a plain list, not cards.',
           required: true,
           items: { type: 'object' },
         },

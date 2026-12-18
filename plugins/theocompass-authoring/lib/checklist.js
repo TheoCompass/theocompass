@@ -71,6 +71,18 @@ export const COMMENT_MAX = 2000;
 export const SCORE_MIN = 0;
 export const SCORE_MAX = 10;
 
+/** Longest accepted rationale, in words. Keeps the "Why" short on the card. */
+export const RATIONALE_MAX_WORDS = 50;
+
+/**
+ * Count words in a rationale: whitespace-separated tokens.
+ * @param {string} text
+ * @returns {number}
+ */
+export function rationaleWords(text) {
+  return String(text ?? '').trim().split(/\s+/).filter(Boolean).length;
+}
+
 
 const ENTITY_ID = /^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$/;
 
@@ -194,6 +206,13 @@ export function normalizeItem(raw, index) {
     return {
       ok: false,
       error: `${where} (${key}) needs a non-empty rationale explaining why the value is kept or changed.`,
+    };
+  }
+  const words = rationaleWords(rationale);
+  if (words > RATIONALE_MAX_WORDS) {
+    return {
+      ok: false,
+      error: `${where} (${key}) rationale is ${words} words; keep it to ${RATIONALE_MAX_WORDS} words or fewer (what was checked and why the value is right).`,
     };
   }
   if (!('value' in record) || record.value === undefined) {

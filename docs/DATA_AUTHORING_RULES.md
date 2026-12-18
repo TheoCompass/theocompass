@@ -52,6 +52,17 @@ that is obviously right scores low, a `change` that alters meaning or rests
 on a contested source scores high. Every item needs a score; a checklist
 without scores is rejected.
 
+Items scored **0–3 are skimmable and are never shown as checklist cards**:
+the renderer places them in one plain list (no Implement / Not implement
+control, no comment box) and they count as `Implement` unless the overall
+note asks for a closer look or a different decision. Only items scored 4–10
+are rendered as review cards.
+
+**Every rationale is at most 50 words.** Say compactly what was checked and
+why the value is right or changed; put the detail in the value's evidence and
+keep the "Why" to one tight sentence or two. Longer rationales are rejected
+when the checklist is saved.
+
 Every item — `keep` or `change` — gets the reviewer's decision:
 
 | Decision | on a `change` item | on a `keep` item |
@@ -187,7 +198,7 @@ positive weight, not automatically by dropping the axis.** A dropped axis is
 stored as `N/A` (empty), never `0`; `0` itself is never a valid hidden weight
 and is never used for "not applicable" in `hidden_dimensions`.
 
-**Ties (allowed, with a discount proportional to the tied share):**
+**Ties (allowed, with a discount proportional to the tie count):**
 
 - A tie is legitimate only when the tied options genuinely hold the same stance
   on that axis. State which options are tied and why they are equal; uncertainty
@@ -197,24 +208,26 @@ and is never used for "not applicable" in `hidden_dimensions`.
   discrimination left to preserve.
 - **Any other tie pattern keeps the axis.** First derive the base weight from
   the distinct values and their spread, then reduce it **in proportion to the
-  share of options caught in ties**:
+  tie count**. A tie group of k options counts as **k − 1 ties** (each extra
+  option beyond the first is one tie), so a two-way tie counts as one:
 
-  `tied share = (options in a tie group of two or more) / (total options)`
+  `tie count = Σ over tie groups (group size − 1)`
+  `tied share = tie count / (total options)`
   `final weight = round(base weight × (1 − tied share))`
 
-  For example, on a 10-option question one two-way tie (2/10) earns a 20%
-  discount, a three-way tie or two two-way ties (3/10) 30%, and five options
-  tied 50%; on a 5-option question one two-way tie already costs 40%. There
-  are no fixed count tiers: the more of the option set the ties absorb, the
-  larger the discount, and every option in a tie group counts toward it (ties
-  at the extremes cost the same share as ties in the middle).
+  A two-way tie therefore costs half what counting both options did, and a
+  k-way tie counts k − 1 instead of k. For example, on a 10-option question
+  one two-way tie is 1/10 (10% off), two two-way ties or one three-way tie is
+  2/10 (20% off), and five options tied is 4/10 (40% off); on a 5-option
+  question one two-way tie costs 1/5 (20%). Ties at the extremes cost the same
+  as ties in the middle; only genuine equal-stance ties are counted.
 - Ties that merge the extreme anchors or collapse the main cluster already
   lower the base weight, because the spread and the number of distinct levels
   are smaller; derive the base from the values that remain, then apply the
   share discount on that base. A tie never earns extra weight.
-- Record the tie groups, the tied share and the arithmetic from the base to
-  the final number in the rationale. If the proportional discount would round
-  the weight to 0, drop the axis (`N/A`) instead.
+- Record the tie groups, the tie count, the tied share and the arithmetic from
+  the base to the final number in the rationale. If the proportional discount
+  would round the weight to 0, drop the axis (`N/A`) instead.
 - **Any positive weight below 50 is a valid weak signal.** Keep it at that
   positive value when a real, defensible distinction remains; drop the axis to
   `N/A` only when no defensible discrimination is left. The engine counts
@@ -234,7 +247,7 @@ and is never used for "not applicable" in `hidden_dimensions`.
   general.
 - **Check the value itself, not just the verdict.** Read the actual number
   against the option-scoring list: its spread, the number of separated levels,
-  the tie count, and the tie groups. A weight is never accepted because it falls
+  the tie count (Σ group size − 1), and the tie groups. A weight is never accepted because it falls
   in a plausible or "decent" band — 70, 85 or 95 must each be earned by the
   discrimination that number describes, and must be the closest honest value on
   the scale. Derive the base weight from the distinct values, then apply the
@@ -416,9 +429,11 @@ document:
    axis is dropped.
 5. Tie detection on a question's option scores: all options tied → drop the
    axis (`N/A`); any other tie pattern → keep the axis with a hidden-weight
-   discount proportional to the tied share — `base × (1 − tied options/total
-   options)`, e.g. on 10 options 3 tied → 30% off, 5 tied → 50% off. Any
-   positive weight counts, including values below 50.
+   discount proportional to the tie count — `tie count/total options`, where
+   a tie group of k options counts k − 1, so `base × (1 − tie count/total
+   options)`. On 10 options one two-way tie → 10% off, two two-way ties → 20%
+   off, 5 tied → 40% off. Any positive weight counts, including values below
+   50.
 6. Option scoring: numbers 0–100 or N/A; N/A is not 0.
 7. Hidden-stage completeness: a `question-hidden` checklist lists all 12
    axis items (`axis:<AxisKey>`), each with the hidden weight plus the

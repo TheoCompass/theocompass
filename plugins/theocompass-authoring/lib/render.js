@@ -154,7 +154,7 @@ export function buildChecklistSpec(review, { answerTexts = new Map() } = {}) {
       `${all.length} pieces of data: ${counts.change} ${counts.change === 1 ? 'CHANGE' : 'CHANGEs'} (proposed changes) and ` +
       `${counts.keep} unchanged (KEEP). ${counts.high} ${counts.high === 1 ? 'item needs' : 'items need'} a close read (score 7-10). ` +
       `${carded.length} ${carded.length === 1 ? 'item is' : 'items are'} shown as cards for review; ${skim.length} skimmable ` +
-      `${skim.length === 1 ? 'item is' : 'items are'} listed below only.`,
+      `${skim.length === 1 ? 'item is' : 'items are'} shown only as a plain list (no checklist controls).`,
   });
   items.push({
     type: 'text',

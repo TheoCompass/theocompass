@@ -47,11 +47,13 @@ positions must match the real step between those options. Hidden-dimension weigh
 are checked as actual numbers against their list's spread, levels and ties:
 exact ties are allowed only when the options genuinely share a stance; all
 options tied drops the axis (N/A); any other tie pattern keeps the axis with a
-discount proportional to the share of options caught in ties — `round(base ×
-(1 − tied options / total options))`, e.g. on 10 options 3 tied → 30% off, 5
-tied → 50% off. Every positive weight counts, including values below 50. The
-checklist rationale must state those checks, list the tie groups, the tied
-share and show the discount calculation. Full rule:
+discount proportional to the **tie count**: a tie group of k options counts
+k − 1 ties, so a two-way tie counts as 1 — `round(base × (1 − tie count /
+total options))`. E.g. on 10 options one two-way tie → 10% off, two two-way
+ties → 20% off, 5 tied → 40% off. Every positive weight counts, including
+values below 50. The checklist rationale (at most 50 words) must state those
+checks, list the tie groups, the tie count, the tied share and show the
+discount calculation. Full rule:
 `docs/DATA_AUTHORING_RULES.md` §2.2–§2.4.
 
 ## Tools registered
@@ -59,7 +61,7 @@ share and show the discount calculation. Full rule:
 | Tool | Purpose |
 |------|---------|
 | `tc_authoring_begin` | Start (or resume) the checklist for `{ phase, id, scope? }`. Never resets an existing review. |
-| `tc_authoring_checklist_save` | Replace the checklist with the **complete** item list for the task (no item cap). Each item: `key`, `target`, `label`, `kind` (`change` \| `keep`), `score` (0–10 review-attention score, higher = closer read), `before`, `value`, `rationale`, `sources`. New items start as `pending`; for an item whose target, before and value are unchanged, the reviewer's decision and comment are kept. A changed proposal resets its decision but keeps the comment. |
+| `tc_authoring_checklist_save` | Replace the checklist with the **complete** item list for the task (no item cap). Each item: `key`, `target`, `label`, `kind` (`change` \| `keep`), `score` (0–10 review-attention score, higher = closer read), `before`, `value`, `rationale` (≤ 50 words), `sources`. New items start as `pending`; for an item whose target, before and value are unchanged, the reviewer's decision and comment are kept. A changed proposal resets its decision but keeps the comment. |
 | `tc_authoring_checklist_get` | Read the current checklist and its decisions. |
 | `tc_authoring_checklist_decide` | Record the reviewer's decisions and comments: `{ key: "implement" \| "not_implement" \| "pending" \| { decision?, comment? } }`, plus optional top-level `note` for the whole checklist. A comment alone leaves the decision unchanged. |
 | `tc_authoring_apply` | Send **only approved, unapplied** items to the admin API. `dryRun: true` builds the request body without sending it. |
@@ -101,11 +103,12 @@ The checklist is a chat card rendered from the saved review JSON by
 scored 4–10, plus unscored legacy items, are shown as cards with the target,
 label, `before → value`, rationale, sources, the review-attention score
 (0–10: 4–6 quick check, 7–10 read closely) and a two-way control —
-`Implement` / `Not implement` — plus an optional comment box. Items scored
-0–3 are **not carded**: they appear only in a compact "skimmable" list and are
-recorded as `implement` unless the reviewer's overall note asks for details or
-a different decision. The reviewer submits the card decisions, comments and
-overall note, and the agent records them with `tc_authoring_checklist_decide`.
+  `Implement` / `Not implement` — plus an optional comment box. Items scored
+  0–3 are **skimmable and always shown as a plain list, never as checklist
+  cards**: no Implement / Not implement control, no comment box; they are
+  recorded as `implement` unless the reviewer's overall note asks for details or
+  a different decision. The reviewer submits the card decisions, comments and
+  overall note, and the agent records them with `tc_authoring_checklist_decide`.
 `implement` on a `keep` item means keep the current value as it is (nothing is
 written); `not_implement` on a `keep` item means the reviewer wants a different
 value.

@@ -51,7 +51,8 @@ test('skimmed items (score 0-3) are listed, carded items are not', () => {
   assert.ok(spec.items.some((node) => node.type === 'textarea' && node.id === 'review_note'));
   // Intro mentions the skim count and that skims are taken as Implement.
   const intro = spec.items.find((node) => node.type === 'text' && node.size === 'body').content;
-  assert.match(intro, /1 skimmable item is listed below only/);
+  assert.match(intro, /1 skimmable item is shown only as a plain list \(no checklist controls\)/);
+  assert.match(flat, /never as checklist cards|plain list/);
   assert.match(flat, /recorded as Implement unless your overall note/);
 });
 
