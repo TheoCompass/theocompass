@@ -92,15 +92,24 @@ is no suggestion cap:
 - **generate**: every piece is a `change` item with a freshly generated
   value, rationale and sources.
 
-The checklist is a chat card rendered from the JSON returned by the tools.
-Every item shows the target, label, `before → value`, rationale, sources, the
-review-attention score (0–10, higher = closer read: 0–3 skim, 4–6 quick check,
-7–10 read closely) and a three-way choice — **Implement / Not implement / Undecided** — plus an optional
-comment box for a reviewer note on that item. The reviewer sends the resulting
-decisions and comments back in a message and the agent records them with
-`tc_authoring_checklist_decide`. `implement` on a
-`keep` item means keep the current value as it is (nothing is written);
-`not_implement` on a `keep` item means the reviewer wants a different value.
+The checklist is a chat card rendered from the saved review JSON by
+`scripts/render-checklist.mjs` (the pure builder is `lib/render.js`). Items
+scored 4–10, plus unscored legacy items, are shown as cards with the target,
+label, `before → value`, rationale, sources, the review-attention score
+(0–10: 4–6 quick check, 7–10 read closely) and a two-way control —
+`Implement` / `Not implement` — plus an optional comment box. Items scored
+0–3 are **not carded**: they appear only in a compact "skimmable" list and are
+recorded as `implement` unless the reviewer's overall note asks for details or
+a different decision. The reviewer submits the card decisions, comments and
+overall note, and the agent records them with `tc_authoring_checklist_decide`.
+`implement` on a `keep` item means keep the current value as it is (nothing is
+written); `not_implement` on a `keep` item means the reviewer wants a different
+value.
+
+Answer-scoring cards show each option's answer text (looked up in
+`data/TheoCompass (v2.0) - Unified Answer Scoring Matrix.csv` by
+`lib/answer-text.js`) instead of the bare option id; the option id is only a
+fallback when the CSV has no row for it.
 
 State lives in `<workspace>/.theocompass/authoring/<phase>_<id>.json` (for
 denomination slices `<phase>_<scope>_<id>.json`; plain JSON, git-ignored). It
@@ -112,7 +121,7 @@ survives across turns so a review can be finished in a later message.
 it never works from a stale snapshot, then sends one `PATCH` per task:
 
 - question content → `PATCH /api/admin/questions/:id` (full `options` list)
-- hidden scoring → `PATCH /api/admin/questions/:id/hidden` (all 12 axes)
+- hidden scoring → `PATCH /api/admin/questions/:id/scoring` (per-option answer scores, when scoring items are approved) and `PATCH /api/admin/questions/:id/hidden` (all 12 axes when hidden items are approved)
 - denomination → `PATCH /api/admin/denominations/:id` (changed profile fields
   + full `answers` array when any answer item is approved)
 
@@ -128,9 +137,13 @@ required targets follow the review scope: the 7 profile fields for `all` and
 
 ## Configuration
 
-- `THEOCOMPASS_ADMIN_CODE` (environment, required at apply time) — the admin
-  code the worker expects in the `X-Admin-Code` header. Never put it in this
-  plugin's config or in a commit.
+- `THEOCOMPASS_ADMIN_CODE` (environment) — the admin code the worker expects
+  in the `X-Admin-Code` header. Required at apply time for a deployed API;
+  never put it in this plugin's config or in a commit. When the resolved API
+  base URL is a loopback address (`127.0.0.1`, `localhost`, `::1`) and the
+  variable is unset, the client uses the local `wrangler dev` code (`mod`),
+  matching the worker's own local fallback (`isLocalRequest` in
+  `theocompass-api/src/roadmap.ts`).
 - `THEOCOMPASS_API_BASE` (environment) or `config.baseUrl` override — default
   `http://127.0.0.1:8787` (the local `wrangler dev` admin API).
 

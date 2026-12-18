@@ -13,6 +13,26 @@
 export const DEFAULT_BASE_URL = 'http://127.0.0.1:8787';
 
 /**
+ * The code the worker accepts on loopback when `ADMIN_CODE` is unset in local
+ * `wrangler dev` (see `isLocalRequest` / `expectedAdminCode` in
+ * theocompass-api/src/roadmap.ts). Never used for a non-loopback base URL.
+ */
+export const DEV_ADMIN_CODE = 'mod';
+
+/**
+ * True when the base URL points at the local machine (wrangler dev).
+ * @param {string} baseUrl
+ */
+export function isLocalBaseUrl(baseUrl) {
+  try {
+    const host = new URL(baseUrl).hostname;
+    return host === 'localhost' || host === '127.0.0.1' || host === '[::1]' || host === '::1';
+  } catch {
+    return false;
+  }
+}
+
+/**
  * Resolve client settings without exposing the code.
  * @param {unknown} config Plugin config.
  * @param {NodeJS.ProcessEnv} [env] Environment.
@@ -25,7 +45,10 @@ export function resolveAdminConfig(config, env = process.env) {
       : '';
   const fromEnv = typeof env.THEOCOMPASS_API_BASE === 'string' ? env.THEOCOMPASS_API_BASE : '';
   const baseUrl = (configured.trim() || fromEnv.trim() || DEFAULT_BASE_URL).replace(/\/+$/, '');
-  const adminCode = typeof env.THEOCOMPASS_ADMIN_CODE === 'string' ? env.THEOCOMPASS_ADMIN_CODE : '';
+  const fromEnvCode = typeof env.THEOCOMPASS_ADMIN_CODE === 'string' ? env.THEOCOMPASS_ADMIN_CODE.trim() : '';
+  // Local wrangler dev answers to the public dev code when no secret is set;
+  // a deployed API always needs THEOCOMPASS_ADMIN_CODE.
+  const adminCode = fromEnvCode !== '' ? fromEnvCode : isLocalBaseUrl(baseUrl) ? DEV_ADMIN_CODE : '';
   return { baseUrl, hasAdminCode: adminCode !== '', adminCode };
 }
 

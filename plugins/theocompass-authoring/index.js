@@ -229,23 +229,13 @@ export function apply(ctx, config) {
     defineTool({
       name: 'tc_authoring_checklist_save',
       description:
-        'Replace the checklist items of one authoring review. The list must cover EVERY piece of data in scope for the task — nothing omitted, ' +
-        'one item per piece, and there is no item cap. Two request modes: ' +
-        '(1) review — check the existing data against the rules: every piece that already passes is listed too, as kind "keep" with value = current value ' +
-        'and a short rationale (sources optional); pieces needing work are kind "change" with before, value, rationale and sources. ' +
-        '(2) generate — write every piece freshly as kind "change" items, each with value, rationale and sources. ' +
-        'Accuracy bar for question-hidden: classify an existing item as "keep" or approve a value only after checking it — never because it falls in a ' +
-        'plausible or "decent" band. For every answer-scoring list check that the options\' relative order matches their stance and the size of each gap between consecutive positions; for every ' +
-        'hidden-dimension weight check the actual number against that list\'s spread, levels and ties. Ties are allowed only when the options genuinely share a stance: all options tied ' +
-        'drops the axis (N/A); any other tie pattern keeps the axis with a graded discount from the otherwise-earned base weight (one two-way tie modest, roughly 10-15 points; several ' +
-        'two-way ties or one three-way tie significant, roughly 55-65% of the base; broad clusters a low positive weight, roughly 20-40). A weight below 50 is a valid weak signal when a ' +
-        'real distinction remains. Rationale must state those checks, list the tie groups and show the discount calculation from the base weight. ' +
-        'Each item: key (unique, stable), target (which piece of data), label (short human title), kind ("change" | "keep"), score (REQUIRED integer 0-10: ' +
-        'review-attention score, higher = the reviewer should read closer; 0-3 safe to skim, 4-6 quick check, 7-10 read closely and decide), before (current ' +
-        'value, for display), value (proposed value, or the current value for keep), rationale (why), sources (array of {title, url} or strings; required for ' +
-        'change items in generate mode). Saved items start as decision "pending"; the user then marks each "implement" or "not_implement" in the ' +
-        'checklist (optionally adding a comment per item) and you record that with tc_authoring_checklist_decide. Re-saving keeps the reviewer ' +
-        'decision and comment for items whose target, before and value are unchanged. "implement" on a keep item means keep the current value as is (nothing is written). ' +
+        'Replace the complete checklist of one authoring review — EVERY piece of data in scope, no item cap. ' +
+        'Items: {key, target, label, kind: "change"|"keep", score: integer 0-10 review-attention (0-3 skim, 4-6 quick check, 7-10 close read), before, value, rationale, sources}. ' +
+        'review mode lists passing data as "keep"; "change" items carry before/value/rationale/sources. generate mode: every piece is a "change" with value, rationale, sources. ' +
+        'Accuracy: never keep or accept a value just because it sits in a plausible band — check the actual numbers. For question-hidden judge answer scoring and hidden weights together ' +
+        'against docs/DATA_AUTHORING_RULES.md §2.2-2.4: answer scores must match each option\'s stance and the gaps between positions; hidden weights must match the axis spread, ' +
+        'levels and ties (genuine ties take the graded discount; a weight below 50 is valid only with a real distinction; all tied = N/A). Rationale states those checks. ' +
+        'The user decides Implement/Not implement via the checklist; record with tc_authoring_checklist_decide. Re-saving keeps decision/comment when target, before and value are unchanged. ' +
         TARGET_GRAMMAR,
       parameters: {
         taskKey: { type: 'string', description: 'Task key returned by tc_authoring_begin, e.g. "question-content:GOD_01".', required: true },
@@ -349,7 +339,8 @@ export function apply(ctx, config) {
         '(or "pending" to reset), or -> {decision?: "implement"|"not_implement"|"pending", comment?: "..."} to also store the reviewer comment ' +
         'for that item (a comment alone leaves the decision unchanged). A top-level "note" stores the reviewer overall comment on the checklist. ' +
         'Keys that were not sent keep their current decision and comment. Call this whenever the user submits the interactive checklist, ' +
-        'then report the resulting counts and apply only when the user is done deciding.',
+        'then report the resulting counts and apply only when the user is done deciding. ' +
+        'Skimmed items listed (not carded) are recorded as implement unless the user\'s overall note asks for detail or another decision.',
       parameters: {
         taskKey: { type: 'string', description: 'Task key, e.g. "question-content:GOD_01" or "denomination-data:quick:DENOM_001".', required: true },
         decisions: {
@@ -399,8 +390,9 @@ export function apply(ctx, config) {
         'Write the items the user marked "implement" (and not yet applied) to the TheoCompass admin API and mark them applied. ' +
         'Only approved items are sent; "pending" and "not_implement" items are never written. Supports question-content, question-hidden and denomination-data targets. ' +
         'For denomination-data the checklist must cover the review scope (profile only, quick, standard-extra, deep-extra, or all); applying refuses while any target in scope is missing. ' +
-        'Needs the admin API base (plugin config baseUrl, THEOCOMPASS_API_BASE, or the wrangler dev default http://127.0.0.1:8787) and the workspace environment variable ' +
-        'THEOCOMPASS_ADMIN_CODE. Set dryRun true to build the request body without sending it. After a successful apply, refresh the repository exports ' +
+        'Needs the admin API base (plugin config baseUrl, THEOCOMPASS_API_BASE, or default local http://127.0.0.1:8787) and, for a deployed API, ' +
+        'THEOCOMPASS_ADMIN_CODE in the workspace environment; loopback URLs fall back to the local wrangler dev code when the variable is unset. ' +
+        'Set dryRun true to build the request body without sending it. After a successful apply, refresh the repository exports ' +
         '(the data pipeline D1 -> masters -> precomputed -> KV) before reporting completion.',
       parameters: {
         taskKey: { type: 'string', description: 'Task key whose approved items to apply.', required: true },
