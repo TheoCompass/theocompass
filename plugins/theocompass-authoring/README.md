@@ -44,16 +44,17 @@ plausible or "decent" band. Answer-scoring lists are checked by ranking the
 options: each option's score must match its stance toward the correct pole
 (option list order is not axis order), and every gap between consecutive
 positions must match the real step between those options. Hidden-dimension weights
-are checked as actual numbers against their list's spread, levels and ties:
+are checked as actual numbers against their list's spread and distinct levels:
 exact ties are allowed only when the options genuinely share a stance; all
-options tied drops the axis (N/A); any other tie pattern keeps the axis with a
-discount proportional to the **tie count**: a tie group of k options counts
-k − 1 ties, so a two-way tie counts as 1 — `round(base × (1 − tie count /
-total options))`. E.g. on 10 options one two-way tie → 10% off, two two-way
-ties → 20% off, 5 tied → 40% off. Every positive weight counts, including
-values below 50. The checklist rationale (at most 50 words) must state those
-checks, list the tie groups, the tie count, the tied share and show the
-discount calculation. Full rule:
+options tied drops the axis (N/A); any other tie pattern keeps the axis, with
+the hidden weight set to the single **base value judged once** from the
+distinct values and spread that remain. There is no separate tie discount or
+formula: ties lower the weight only through the fewer distinct levels and
+reduced spread they leave. E.g. on 10 options two 2-way ties leave 8 distinct
+levels, and the base judged from that reduced resolution is the final weight.
+Every positive weight counts, including values below 50. The checklist
+rationale (at most 50 words) must state those checks, list the tie groups and
+why the remaining levels and spread justify the base. Full rule:
 `docs/DATA_AUTHORING_RULES.md` §2.2–§2.4.
 
 ## Tools registered
