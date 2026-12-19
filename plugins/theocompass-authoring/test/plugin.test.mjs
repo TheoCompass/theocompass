@@ -30,7 +30,7 @@ function jsonResponse(body) {
   return new Response(JSON.stringify(body), { status: 200, headers: { 'content-type': 'application/json' } });
 }
 
-test('plugin registers the five authoring tools', () => {
+test('plugin registers the authoring and batch tools', () => {
   const tools = fakeContext();
   assert.deepEqual([...tools.keys()], [
     'tc_authoring_begin',
@@ -38,6 +38,10 @@ test('plugin registers the five authoring tools', () => {
     'tc_authoring_checklist_get',
     'tc_authoring_checklist_decide',
     'tc_authoring_apply',
+    'tc_authoring_batch_begin',
+    'tc_authoring_batch_mark',
+    'tc_authoring_batch_get',
+    'tc_authoring_batch_decide',
   ]);
 });
 

@@ -23,6 +23,16 @@ scoring**, (3) one denomination's data. Stage 2 is always one combined pass:
 the per-option answer scoring matrix and the question-level hidden weights
 are tied together and are never reviewed or generated separately.
 
+Requests may be grouped into a **parallel batch** of up to 4 independent
+entities of the same stage (e.g. four questions' hidden scoring, or disjoint
+denomination slices). Each entity is generated/reviewed in its own worker
+context from its own rows and the same pinned rules version; workers must not
+see sibling outputs. The resulting checklists are merged into a paginated
+review view for the reviewer: whole entity checklists share a page while they
+fit under the dsh-ui node cap, and at most 4 checklists may await the
+reviewer's decision at once. Applying stays serial: one entity at a time,
+after the reviewer implements its items.
+
 Each request is either **review** or **generate**:
 
 - **review** — check the existing data against these rules. The checklist

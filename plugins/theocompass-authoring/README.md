@@ -17,8 +17,57 @@ The rules the generated data must follow are in
 | 3 | "review/generate `DENOM_001` quick mode answers and stance" | `denomination-data` | `denomination-data:quick:DENOM_001` |
 
 One question / one denomination per task. Do not move to phase 2 for a
-question until phase 1 is settled, and do not batch several questions or
-denominations into one checklist.
+question until phase 1 is settled. Several entities may be worked on in
+parallel (see below), but each one keeps its own checklist and its own
+review; entities are never merged into a single checklist.
+
+### Parallel batches
+
+When the user asks far-reaching work (e.g. "review the hidden scoring for
+GOD_01, GOD_02 and GOD_03"), batch **one stage** at a time with up to 4
+entities:
+
+1. `tc_authoring_batch_begin { phase, entities }` where `entities` is an array
+   of ids (e.g. `["GOD_01","GOD_02"]`) or, for `denomination-data`, objects
+   `{ id, scope }`. Rules enforced: same phase only; no duplicate task keys;
+   slices of the same denomination must be disjoint; at most 4 entities; at
+   most 4 reviews may await the reviewer's decision at a time (pending
+   reviews outside the batch count). Existing reviews are resumed, never
+   reset.
+2. Spawn **one worker per entity** (at most 4 in flight; the agent-team
+   capacity allows it). Each worker gets ONLY its own `taskKey` (and scope),
+   its own source rows and the pinned rules version — never a sibling's
+   findings or generated values. A worker resumes its review with
+   `tc_authoring_begin`, reads the rules, computes only for its entity, saves
+   a complete checklist (keep items included), and **never calls apply**.
+   Report explicit worker state with `tc_authoring_batch_mark` (`running`,
+   `failed` after retries exhausted, or `queued`); successful progress is
+   derived from the review itself.
+3. Render the merged review as pages:
+   `node plugins/theocompass-authoring/scripts/render-batch.mjs <batchId>`
+   prints the batch overview (entity, derived status, items, decided,
+   applied); add `--page N` to print one review page spec. A page packs
+   complete entity checklists (never split) under the dsh-ui node cap; each
+   entity's field ids are prefixed `e<i>_` (e.g. `e0_d_axis_Theol_Cons_Lib`,
+   `e0_c_axis_Theol_Cons_Lib`, `e0_review_note`) and the page has one submit
+   action `save_batch_<sanitized batchId>`. Validate the page with
+   `validate_dsh_ui` and emit it as a dsh-ui fence.
+4. On the submit action, pass its `fields` object unchanged to
+   `tc_authoring_batch_decide { batchId, fields }`: it routes each entity's
+   fields to that entity's review file and stores decisions, comments and
+   notes separately per entity. Blank decision fields are ignored; unknown
+   ids or malformed values abort with nothing written. Skimmed items
+   (attention score 0–3) have no controls: record them as implement with
+   `tc_authoring_checklist_decide` unless the reviewer's overall note for that
+   entity asks for details or another decision.
+5. Apply remains serial and per entity, one at a time, with
+   `tc_authoring_apply` (only approved, unapplied items) — never in parallel.
+
+Derived entity statuses shown by the batch view: `queued`, `running`,
+`failed` (explicit), `needs_review` (all items pending), `partially_decided`,
+`ready_to_apply` (all pending cleared, some approved),
+`applied` (any item applied), `decided` (all decided, none approved). The
+batch view is read-only: it records nothing until `tc_authoring_batch_decide`.
 
 ### Denomination slices (`scope`)
 
@@ -66,6 +115,10 @@ why the remaining levels and spread justify the base. Full rule:
 | `tc_authoring_checklist_get` | Read the current checklist and its decisions. |
 | `tc_authoring_checklist_decide` | Record the reviewer's decisions and comments: `{ key: "implement" \| "not_implement" \| "pending" \| { decision?, comment? } }`, plus optional top-level `note` for the whole checklist. A comment alone leaves the decision unchanged. |
 | `tc_authoring_apply` | Send **only approved, unapplied** items to the admin API. `dryRun: true` builds the request body without sending it. |
+| `tc_authoring_batch_begin` | Start/resume a parallel batch: `{ phase, entities }`, up to 4 same-stage entities, queue cap 4 awaiting reviews. Returns `batchId`, entries and page plan. |
+| `tc_authoring_batch_mark` | Report a worker's explicit state for an entity: `queued` \| `running` \| `failed` (with `error`). |
+| `tc_authoring_batch_get` | Read the batch status board (derived statuses, item counts, page plan). |
+| `tc_authoring_batch_decide` | Record a submitted merged-review page: `{ batchId, fields }` routes each entity's prefixed fields to its own review and writes decisions, comments and notes separately per entity. |
 
 ### Target grammar
 
