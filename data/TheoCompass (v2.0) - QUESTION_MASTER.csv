@@ -80,7 +80,7 @@ WOR_16,WOR,8,4,4,4,9,What is the primary purpose of good works in the Christian 
 WOR_17,WOR,8.04,3,4,5,8,What is repentance primarily?,79
 WOR_18,WOR,7.62,3,5,4,10,What is the primary purpose of prayer?,80
 WOR_19,WOR,8.36,5,5,3,6,Which of these best describes your typical personal devotional practice?,81
-WOR_20,WOR,8.78,5,4,4,3,What is the nature and significance of Mary?,82
+WOR_20,WOR,8.78,5,4,4,3,"Who was Mary, and why does she matter?",82
 WOR_21,WOR,9.6,5,4,5,2,"What role, if any, do Mary and the departed saints have in the Christian life?",83
 WOR_22,WOR,7.18,4,4,3,14,Is the observance of a weekly Sabbath or Lord's Day binding for Christians?,84
 WOR_23,WOR,5.98,3,5,2,26,Is the practice of tithing (giving 10% of one's income) a command for Christians?,85
@@ -93,13 +93,13 @@ ESC_03,ESC,8.38,5,3,4,5,Will there be a distinct future role for national Israel
 ESC_04,ESC,6.8,3,5,3,8,"What is the primary sign of the ""end times""?",92
 ESC_05,ESC,7.62,3,5,4,7,What is God's primary purpose in allowing Christians to experience suffering?,93
 ESC_06,ESC,8.78,5,4,4,2,What happens to believers immediately after death?,94
-ESC_07,ESC,10,5,5,5,1,Which statement best describes the nature of final judgment and hell?,95
+ESC_07,ESC,10,5,5,5,1,Which statement best describes hell and what happens to the wicked?,95
 ESC_08,ESC,8.4,4,5,4,4,What is the nature of the believer's eternal state in Heaven?,96
 ETH_01,ETH,8.82,4,4,5,3,What is the primary source for making ethical decisions?,97
 ETH_02,ETH,8,4,4,4,6,How should a Christian relate to the surrounding secular culture?,98
 ETH_03,ETH,5.58,3,4,2,19,What is the Christian's responsibility toward the natural environment?,99
 ETH_04,ETH,8.4,4,5,4,5,What is the church's primary responsibility regarding social justice and the poor?,100
-ETH_05,ETH,9.18,5,5,4,1,What is the biblical view on the origins of the universe and humanity?,101
+ETH_05,ETH,9.18,5,5,4,1,Which view best describes your understanding of the origins of the universe and humanity?,101
 ETH_06,ETH,8.78,5,4,4,4,Is participation in warfare or military service permissible for a Christian?,102
 ETH_07,ETH,7.56,5,3,3,9,"Are lifelong, consecrated vows of poverty, chastity, and obedience a valid expression of Christian devotion?",103
 ETH_08,ETH,7.18,4,4,3,12,"Is marriage a lifelong, indissoluble covenant that prohibits remarriage after divorce?",104
