@@ -1,14 +1,14 @@
 Category,Question_ID,Question_Full_Text,Theol_Cons_Lib,Social_Cons_Lib,Counter_Pro_Modernity,Supernatural_Natural,Cultural_Sep_Eng,Clerical_Egal,Divine_Human_Agency,Communal_Individual,Liturgical_Spontaneous,Sacramental_Functional,Literal_Critical,Intellectual_Experiential
 "The Nature of God, Christ, & the Holy Spirit",GOD_01,Which statement best describes your understanding of God?,95,N/A,N/A,N/A,N/A,N/A,N/A,N/A,N/A,N/A,N/A,N/A
 "The Nature of God, Christ, & the Holy Spirit",GOD_04,How does God relate to the created world and human actions?,90,0,80,85,0,0,100,0,0,0,75,0
-Scripture and Authority,SCR_01,What is the ultimate source of authority for faith and practice?,70,N/A,N/A,N/A,N/A,75,N/A,75,N/A,N/A,N/A,N/A
+Scripture and Authority,SCR_01,What is the ultimate source of authority for faith and practice?,85,N/A,N/A,N/A,N/A,85,N/A,85,N/A,N/A,N/A,N/A
 Scripture and Authority,SCR_02,Which statement best describes the nature of biblical inspiration?,90,N/A,N/A,90,N/A,N/A,N/A,N/A,N/A,N/A,95,N/A
 Scripture and Authority,SCR_07,"Is divine revelation ongoing, or did it cease with the apostolic age?",40,N/A,N/A,90,N/A,N/A,N/A,N/A,N/A,N/A,N/A,N/A
-Scripture and Authority,SCR_09,Who has the authority to definitively interpret Scripture?,80,N/A,85,75,N/A,100,N/A,100,N/A,N/A,N/A,80
+Scripture and Authority,SCR_09,Who has the authority to definitively interpret Scripture?,80,N/A,85,75,N/A,95,N/A,95,N/A,N/A,N/A,80
 "Humanity, Sin, and Salvation",SAL_03,What is the primary meaning of Christ's death on the cross?,95,N/A,N/A,80,N/A,N/A,80,80,N/A,N/A,N/A,80
 "Humanity, Sin, and Salvation",SAL_06,What is the relationship between divine sovereignty and human free will in salvation?,60,N/A,80,50,N/A,N/A,100,N/A,N/A,N/A,N/A,N/A
-"Humanity, Sin, and Salvation",SAL_07,How is a person justified before God?,90,N/A,75,85,N/A,N/A,100,85,N/A,90,80,80
-"Humanity, Sin, and Salvation",SAL_08,What is required for a person to be saved?,90,N/A,75,80,N/A,N/A,100,80,N/A,95,75,75
+"Humanity, Sin, and Salvation",SAL_07,How is a person justified before God?,85,N/A,72,78,N/A,N/A,95,85,N/A,90,N/A,N/A
+"Humanity, Sin, and Salvation",SAL_08,What is required for a person to be saved?,82,N/A,78,80,N/A,N/A,100,80,N/A,90,75,75
 "Humanity, Sin, and Salvation",SAL_14,Is faith in Jesus Christ the only way to be saved?,95,N/A,85,N/A,N/A,N/A,72,N/A,N/A,N/A,N/A,N/A
 The Church: Its Nature and Structure,CHR_01,What is the fundamental nature of the Church?,N/A,N/A,N/A,N/A,N/A,80,N/A,N/A,N/A,85,N/A,N/A
 The Church: Its Nature and Structure,CHR_09,Does a true church need an unbroken line of bishops from the apostles?,N/A,N/A,N/A,N/A,N/A,95,N/A,N/A,N/A,N/A,N/A,N/A
