@@ -153,6 +153,55 @@ test('batch_begin -> workers save -> merged page -> batch_decide -> statuses', a
   }
 });
 
+test('batch_decide records entities that contributed no field values on the merged page', async () => {
+  const dir = await mkdtemp(join(tmpdir(), 'tc-batch-blank-'));
+  try {
+    const tools = fakeTools();
+    const ex = exec(dir);
+    const begun = await tools.get('tc_authoring_batch_begin').execute({ phase: 'question-hidden', entities: ['GOD_01', 'GOD_02'] }, ex);
+    const batchId = begun.batchId;
+    const key0 = 'question-hidden:GOD_01';
+    const key1 = 'question-hidden:GOD_02';
+    for (const id of ['GOD_01', 'GOD_02']) {
+      await tools.get('tc_authoring_begin').execute({ phase: 'question-hidden', id }, ex);
+      await tools.get('tc_authoring_checklist_save').execute({ taskKey: `question-hidden:${id}`, items: hiddenItems() }, ex);
+    }
+    // The reviewer only touches entity 0 (one card decided); entity 1 has no fields at all.
+    const decided = await tools.get('tc_authoring_batch_decide').execute({
+      batchId,
+      fields: { e0_d_axis_Theol_Cons_Lib: 'Implement' },
+    }, ex);
+    assert.equal(decided.recorded.length, 2);
+    const r0 = await readReview(dir, key0);
+    const r1 = await readReview(dir, key1);
+    // Entity 0: card decided, other card pending, clean listed item auto-approved.
+    assert.equal(r0.items.find((i) => i.key === 'axis.Theol_Cons_Lib').decision, 'implement');
+    assert.equal(r0.items.find((i) => i.key === 'axis.Counter_Pro_Modern').decision, 'pending');
+    assert.equal(r0.items.find((i) => i.key === 'axis.Super_Nat').decision, 'implement');
+    assert.equal(r0.items.find((i) => i.key === 'axis.Super_Nat').auto, true);
+    // Entity 1 (no fields submitted): its clean listed item is auto-approved, cards stay pending.
+    assert.equal(r1.items.find((i) => i.key === 'axis.Super_Nat').decision, 'implement');
+    assert.equal(r1.items.find((i) => i.key === 'axis.Super_Nat').auto, true);
+    assert.equal(r1.items.find((i) => i.key === 'axis.Theol_Cons_Lib').decision, 'pending');
+    assert.equal(r1.items.find((i) => i.key === 'axis.Counter_Pro_Modern').decision, 'pending');
+    const status = await tools.get('tc_authoring_batch_get').execute({ batchId }, ex);
+    assert.deepEqual(status.entries.map((e) => e.status), ['partially_decided', 'partially_decided']);
+    // Saving a page with nothing typed anywhere is still a valid submission: clean listed
+    // items are taken as Implement instead of the page being rejected as unmatched.
+    const blank = await tools.get('tc_authoring_batch_decide').execute({ batchId, fields: {} }, ex);
+    assert.equal(blank.recorded.length, 2);
+    const again = await readReview(dir, key1);
+    assert.equal(again.items.find((i) => i.key === 'axis.Super_Nat').decision, 'implement');
+    // A field id from another batch is rejected before anything is written.
+    await assert.rejects(
+      tools.get('tc_authoring_batch_decide').execute({ batchId, fields: { e7_d_axis_Super_Nat: 'Implement' } }, ex),
+      /No batch field values/,
+    );
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+});
+
 test('batch_begin enforces the twelve-awaiting-review queue cap and keeps existing reviews intact', async () => {
   const dir = await mkdtemp(join(tmpdir(), 'tc-batch-queue-'));
   try {
@@ -179,6 +228,59 @@ test('batch_begin enforces the twelve-awaiting-review queue cap and keeps existi
     // batch_mark rejects entities outside the batch and unknown states.
     await assert.rejects(tools.get('tc_authoring_batch_mark').execute({ batchId: ok.batchId, taskKey: 'question-hidden:GOD_05', state: 'running' }, ex), /not an entity/);
     await assert.rejects(tools.get('tc_authoring_batch_mark').execute({ batchId: ok.batchId, taskKey: 'question-hidden:GOD_12', state: 'failed' }, ex), /error is required/);
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+});
+
+test('auto-approved review items are declared in the checklist tool output schema', async () => {
+  const dir = await mkdtemp(join(tmpdir(), 'tc-batch-auto-'));
+  try {
+    const tools = fakeTools();
+    const ex = exec(dir);
+    await tools.get('tc_authoring_begin').execute({ phase: 'question-hidden', id: 'GOD_01' }, ex);
+    await tools.get('tc_authoring_checklist_save').execute({ taskKey: 'question-hidden:GOD_01', items: hiddenItems() }, ex);
+    await tools.get('tc_authoring_checklist_decide').execute({ taskKey: 'question-hidden:GOD_01', decisions: {} }, ex);
+    const got = await tools.get('tc_authoring_checklist_get').execute({ taskKey: 'question-hidden:GOD_01' }, ex);
+    const auto = got.review.items.find((it) => it.auto === true);
+    assert.ok(auto);
+    assert.equal(auto.decision, 'implement');
+    const declared = tools.get('tc_authoring_checklist_get').output.schema.properties.review.properties.items.items.properties;
+    for (const item of got.review.items) {
+      for (const k of Object.keys(item)) assert.ok(Object.hasOwn(declared, k), `item property ${k} must be declared in the output schema`);
+    }
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+});
+
+test('merged review pages only include entities that still have pending items', async () => {
+  const dir = await mkdtemp(join(tmpdir(), 'tc-batch-pages-'));
+  try {
+    const tools = fakeTools();
+    const ex = exec(dir);
+    const begun = await tools.get('tc_authoring_batch_begin').execute({ phase: 'question-hidden', entities: ['GOD_01', 'GOD_02'] }, ex);
+    const batchId = begun.batchId;
+    for (const id of ['GOD_01', 'GOD_02']) {
+      await tools.get('tc_authoring_begin').execute({ phase: 'question-hidden', id }, ex);
+      await tools.get('tc_authoring_checklist_save').execute({ taskKey: `question-hidden:${id}`, items: hiddenItems() }, ex);
+    }
+    // Entity 0: every item decided (two cards Implement, the clean listed item auto-approved).
+    await tools.get('tc_authoring_batch_decide').execute({ batchId, fields: { e0_d_axis_Theol_Cons_Lib: 'Implement', e0_d_axis_Counter_Pro_Modern: 'Implement' } }, ex);
+    const got = await tools.get('tc_authoring_batch_get').execute({ batchId }, ex);
+    assert.deepEqual(got.entries.map((e) => e.status), ['ready_to_apply', 'partially_decided']);
+    const reviews = {
+      'question-hidden:GOD_01': await readReview(dir, 'question-hidden:GOD_01'),
+      'question-hidden:GOD_02': await readReview(dir, 'question-hidden:GOD_02'),
+    };
+    const built = buildBatchPages({ id: batchId, phase: 'question-hidden', entities: begun.batch.entities }, reviews);
+    assert.equal(built.pages.length, 1);
+    assert.deepEqual(built.pages[0].taskKeys, ['question-hidden:GOD_02']);
+    assert.deepEqual(got.pages.map((p) => p.taskKeys), [['question-hidden:GOD_02']]);
+    const flat = JSON.stringify(built.pages[0].spec);
+    // Field ids keep the batch-wide index (e1), so submissions route to the same entity.
+    assert.ok(flat.includes('"e1_d_axis_Theol_Cons_Lib"'));
+    assert.equal(flat.includes('"e0_d_axis_Theol_Cons_Lib"'), false);
   } finally {
     await rm(dir, { recursive: true, force: true });
   }

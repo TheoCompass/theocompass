@@ -13,7 +13,7 @@
  */
 import { phaseInfo, summarize } from './checklist.js';
 import { AXIS_OPTIONS } from '../../../shared/rules/scoring.js';
-import { BATCH_STATUS_LABELS, MAX_BATCH_ENTITIES } from './batch.js';
+import { BATCH_STATUS_LABELS, MAX_BATCH_ENTITIES, batchEntryStatus } from './batch.js';
 import { checkAuthoringItems } from '../../../shared/rules/authoring.js';
 
 /** Sanitize a key into a field id fragment. */
@@ -400,7 +400,9 @@ function buildBatchPageSpec(batch, pageEntries, { page, totalPages, answerTexts 
 /**
  * Plan and build the merged, entity-paginated review pages of a batch.
  * Entities are assigned whole to a page and a page never exceeds the node
- * budget; an entity's checklist is never split across pages.
+ * budget; an entity's checklist is never split across pages. Entities with no
+ * pending items (applied, decided, ready to apply) are left out: a page only
+ * shows the review work that is still open.
  * @param {any} batch Batch.
  * @param {Record<string, object>} reviewsByKey Review per taskKey.
  * @param {{answerTexts?: Map<string, string>, budget?: number}} [options]
@@ -408,8 +410,9 @@ function buildBatchPageSpec(batch, pageEntries, { page, totalPages, answerTexts 
  */
 export function buildBatchPages(batch, reviewsByKey, { answerTexts = new Map(), budget = BATCH_NODE_BUDGET } = {}) {
   const entries = batch.entities
-    .map((entity, index) => ({ index, taskKey: entity.taskKey, review: reviewsByKey[entity.taskKey] }))
-    .filter((entry) => entry.review !== undefined && Array.isArray(entry.review.items) && entry.review.items.length > 0);
+    .map((entity, index) => ({ index, taskKey: entity.taskKey, entity, review: reviewsByKey[entity.taskKey] }))
+    .filter((entry) => entry.review !== undefined && Array.isArray(entry.review.items) && entry.review.items.length > 0)
+    .filter((entry) => batchEntryStatus(entry.entity, entry.review).pending > 0);
   const groups = [];
   let current = [];
   const measure = (subset) =>

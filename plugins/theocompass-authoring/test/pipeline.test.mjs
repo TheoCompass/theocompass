@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { mkdtemp, rm, mkdir, writeFile, readFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { runExportPipeline, PIPELINE_STEPS, STEP_TIMEOUT_MS } from '../lib/pipeline.js';
+import { runExportPipeline, PIPELINE_STEPS, STEP_TIMEOUT_MS, resolveSeedPython } from '../lib/pipeline.js';
 
 /** Temp workspace that looks like a checkout: the three pipeline scripts exist. */
 async function makeWorkspace() {
@@ -21,6 +21,22 @@ test('pipeline defaults: three serial steps, masters export reads local D1 with 
   assert.deepEqual(PIPELINE_STEPS[0].localArgs, ['--local']);
 });
 
+test('resolveSeedPython: explicit override wins, then a DSH runtime python with pandas, then python3', async () => {
+  const home = await mkdtemp(join(tmpdir(), 'tc-dsh-home-'));
+  try {
+    const bin = join(home, 'dsh-runtimes', 'rt-a', 'dependencies', 'python', 'bin');
+    await mkdir(bin, { recursive: true });
+    const runtimePy = join(bin, 'python3');
+    await writeFile(runtimePy, '#!/bin/sh\n', 'utf8');
+    assert.equal(resolveSeedPython({ THEOCOMPASS_PYTHON: '/custom/py', DSH_HOME: home }, { hasPandas: () => false }), '/custom/py');
+    assert.equal(resolveSeedPython({ DSH_HOME: home }, { hasPandas: (cmd) => cmd === runtimePy }), runtimePy);
+    assert.equal(resolveSeedPython({ DSH_HOME: home }, { hasPandas: (cmd) => cmd === 'python3' }), 'python3');
+    assert.equal(resolveSeedPython({ DSH_HOME: home }, { hasPandas: () => false }), 'python3');
+  } finally {
+    await rm(home, { recursive: true, force: true });
+  }
+});
+
 test('runExportPipeline: runs steps in order, passes --local only to the masters export and always reads local when requested', async () => {
   const dir = await makeWorkspace();
   const calls = [];
@@ -29,7 +45,7 @@ test('runExportPipeline: runs steps in order, passes --local only to the masters
     return { exitCode: 0, durationMs: 12, tail: '' };
   };
   try {
-    const result = await runExportPipeline(dir, { local: true, run, changed: async () => [' M data/questions.csv'] });
+    const result = await runExportPipeline(dir, { local: true, run, python: 'python3', changed: async () => [' M data/questions.csv'] });
     assert.equal(result.ok, true);
     assert.equal(result.local, true);
     assert.equal(result.skipped, undefined);
@@ -45,7 +61,7 @@ test('runExportPipeline: runs steps in order, passes --local only to the masters
     assert.match(result.summary, /Changed files:\n {2} M data\/questions\.csv/);
 
     calls.length = 0;
-    const remote = await runExportPipeline(dir, { local: false, run, changed: async () => [] });
+    const remote = await runExportPipeline(dir, { local: false, run, python: 'python3', changed: async () => [] });
     assert.equal(remote.ok, true);
     assert.deepEqual(calls[0], { command: 'python3', args: ['scripts/export_masters.py'], cwd: dir });
     assert.match(remote.summary, /Exports regenerated \(remote D1\)/);
@@ -66,7 +82,7 @@ test('runExportPipeline: stops at the first failing step, keeps the output tail 
     return { exitCode: 0, durationMs: 15, tail: '' };
   };
   try {
-    const result = await runExportPipeline(dir, { local: true, run, changed: async () => ['should-not-be-used'] });
+    const result = await runExportPipeline(dir, { local: true, run, python: 'python3', changed: async () => ['should-not-be-used'] });
     assert.equal(result.ok, false);
     assert.deepEqual(calls, ['scripts/export_masters.py', 'scripts/build_precomputed.js']);
     assert.equal(result.steps.length, 2);
@@ -85,7 +101,7 @@ test('runExportPipeline: a timed-out step is reported as failing with its reason
   const dir = await makeWorkspace();
   const run = async () => ({ exitCode: 1, durationMs: 5000, tail: 'timeout tail', timedOut: true });
   try {
-    const result = await runExportPipeline(dir, { local: false, run });
+    const result = await runExportPipeline(dir, { local: false, run, python: 'python3' });
     assert.equal(result.ok, false);
     assert.equal(result.steps.length, 1);
     assert.equal(result.steps[0].timedOut, true);

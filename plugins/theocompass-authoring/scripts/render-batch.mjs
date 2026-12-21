@@ -9,8 +9,11 @@
  * Without --page the batch overview is printed (one row per entity with its
  * derived status). With --page N one review page is printed: the page holds as
  * many complete entity checklists as fit under the 200-node dsh-ui cap (an
- * entity checklist is never split across pages). Each entity's field ids are
- * prefixed e<index>_ and the page has one submit action
+ * entity checklist is never split across pages). Entities whose checklist has
+ * no pending items (already decided/applied) are left off the page, so a
+ * re-render after a decision only shows what is still open. Each entity's
+ * field ids are prefixed e<index>_ (the batch-wide index, stable across
+ * re-renders) and the page has one submit action
  * `save_batch_<sanitized batchId>`; pass that action's fields to
  * `tc_authoring_batch_decide`.
  */

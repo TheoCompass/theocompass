@@ -80,6 +80,7 @@ const ITEM_SCHEMA = {
     sources: { type: 'array', required: true, items: { type: 'object' } },
     decision: { type: 'string', required: true },
     appliedAt: {},
+    auto: { type: 'boolean' },
     comment: { type: 'string' },
   },
 };
@@ -893,6 +894,7 @@ export function apply(ctx, config) {
       description:
         'Record a submitted merged review page for a batch. Pass the genui action\'s fields object unchanged (field ids are prefixed e<index>_ per batch entity: e0_d_<sanitized item key>, e0_c_<...>, e0_review_note). ' +
         'Routes each entity\'s fields to its own review and stores decisions/comments/notes separately per entity; blank decision fields are ignored; unknown or malformed values abort with nothing written. ' +
+        'A submission covers every entity on the merged page, so entities that contributed no field values at all (listed-only checklists) are still recorded: their listed deterministic-clean items are taken as Implement when their overall note is empty, while carded items stay pending. ' +
         'Exception-based review: listed deterministic-clean items have no controls and are automatically recorded as implement (auto: true) for every entity whose resulting overall note is empty, unless the item was explicitly decided in this submission; a non-empty overall note leaves that entity\'s listed items pending for follow-up. Carded items (score 7-10 or targeted by a deterministic rule error) keep their decision. ' +
         'This only records the reviewer\'s decisions; apply every approved review serially in one call with tc_authoring_apply_batch.',
       parameters: {
@@ -923,14 +925,30 @@ export function apply(ctx, config) {
         const fieldEntries = Object.entries(args.fields);
         const errors = [];
         const writes = [];
+        // The merged page holds the whole batch (at most 12 whole-entity checklists
+        // fit the node budget), so a submission covers every entity on it. A clean
+        // entity contributes no field values at all (its listed items have no
+        // controls); it must still be recorded, or pressing Save would silently
+        // skip it. Only unknown field ids mean the payload belongs to another batch.
+        const unmatched = fieldEntries.filter(([key]) => {
+          const match = /^e(\d+)_/.exec(key);
+          return match === null || Number(match[1]) >= batch.entities.length;
+        });
+        if (unmatched.length > 0) {
+          throw new Error(
+            `No batch field values in fields matched this batch (unknown field id "${unmatched[0][0]}" — expected ids like e0_d_<key>, e0_c_<key>, e0_review_note).`,
+          );
+        }
         for (let index = 0; index < batch.entities.length; index++) {
           const entity = batch.entities[index];
           const prefix = `e${index}_`;
           const mine = fieldEntries.filter(([key]) => key.startsWith(prefix));
-          if (mine.length === 0) continue;
           const review = await readReview(cwd, entity.taskKey);
           if (review === null) {
-            errors.push(`${entity.taskKey}: review file is missing.`);
+            if (mine.length > 0) errors.push(`${entity.taskKey}: review file is missing.`);
+            continue;
+          }
+          if (mine.length === 0 && (!Array.isArray(review.items) || review.items.length === 0)) {
             continue;
           }
           const decisionKeys = new Map(review.items.map((item) => [`d_${san(item.key)}`, item.key]));
@@ -977,7 +995,6 @@ export function apply(ctx, config) {
               continue;
             }
           }
-          if (Object.keys(decisions).length === 0 && note === undefined) continue;
           const applied = applyDecisions(review.items, decisions);
           if (!applied.ok) {
             errors.push(...applied.errors.map((message) => `${entity.taskKey}: ${message}`));
