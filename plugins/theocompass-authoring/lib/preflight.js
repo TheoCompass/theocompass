@@ -1,0 +1,124 @@
+/**
+ * Apply-time preflight: run the shared authoring checks (shared/rules/authoring.js)
+ * over the state the approved items would produce, and return only findings that
+ * concern the items being changed. Pre-existing problems on untouched targets do
+ * not block an unrelated apply; an apply that would create or keep a violation
+ * on its own targets does.
+ *
+ * Pure: receives the admin record and the planner output; no I/O.
+ *
+ * @module theocompass-authoring/preflight
+ */
+
+import {
+  checkDenominationState,
+  checkHiddenState,
+  checkQuestionContentState,
+} from '../../../shared/rules/authoring.js';
+import { AXIS_KEYS } from '../../../shared/rules/labels.js';
+import { scopeQuestions } from './apply.js';
+
+/**
+ * @param {object} input
+ * @param {string} input.phase Task phase.
+ * @param {object} input.record Admin GET record/data.
+ * @param {object} input.plan Planner result (`ok: true`).
+ * @param {Array<{target: string, sources?: unknown[]}>} input.changeItems Approved change items.
+ * @param {Array<{target: string, sources?: unknown[]}>} [input.allItems] Every review item (split evidence).
+ * @param {string} [input.scope] Denomination scope.
+ * @returns {Array<{rule: string, target: string, severity: string, message: string}>}
+ */
+export function preflightPlan({ phase, record, plan, changeItems, allItems = [], scope = 'all' }) {
+  if (!plan || plan.ok !== true) return [];
+  const changed = new Map();
+  for (const item of changeItems) changed.set(String(item.target).toLowerCase(), item);
+
+  let findings = [];
+  /** @param {{target: string}} f @returns {boolean} */
+  let relevant = (f) => f.target === 'options' || changed.has(String(f.target).toLowerCase());
+
+  if (phase === 'question-content') {
+    const body = plan.body ?? {};
+    findings = checkQuestionContentState({
+      full_text: body.full_text ?? record?.full_text ?? '',
+      options: Array.isArray(body.options) ? body.options : [],
+    });
+  } else if (phase === 'question-hidden') {
+    const requests = Array.isArray(plan.requests) ? plan.requests : [];
+    const scoring = requests.find((r) => String(r.path).endsWith('/scoring'))?.body?.options ?? {};
+    const hidden = requests.find((r) => String(r.path).endsWith('/hidden'))?.body?.axes ?? {};
+    const recordOptions = Array.isArray(record?.options) ? record.options : [];
+    findings = checkHiddenState(
+      {
+        options: recordOptions.map((option) => ({ id: option.id, scoring: scoring[option.id] ?? {} })),
+        hidden_dimensions: hidden,
+      },
+      { optionIds: recordOptions.map((option) => option.id) },
+    );
+    const changedAxes = new Set();
+    for (const item of changeItems) {
+      const [head, rawAxis] = String(item.target).split(':');
+      if (head === 'axis' && rawAxis) {
+        changedAxes.add(AXIS_KEYS.find((axis) => axis.toLowerCase() === rawAxis.toLowerCase()) ?? rawAxis);
+      }
+    }
+    relevant = (f) => {
+      if (f.target === 'options') return true;
+      const [head, rawAxis] = String(f.target).split(':');
+      if (head !== 'axis') return false;
+      const axis = AXIS_KEYS.find((key) => key.toLowerCase() === String(rawAxis).toLowerCase()) ?? rawAxis;
+      return changedAxes.has(axis);
+    };
+  } else if (phase === 'denomination-data') {
+    const body = plan.body ?? {};
+    const { answers: bodyAnswers, ...profile } = body;
+    const den = { ...(record?.denomination ?? {}), ...profile };
+    const questions = Array.isArray(record?.questions) ? record.questions : [];
+    const scopeIds = new Set(scopeQuestions(questions, scope).map((q) => q.id));
+    const rows = Array.isArray(bodyAnswers) ? bodyAnswers : Array.isArray(record?.answers) ? record.answers : [];
+    const answers = scope === 'metadata' ? [] : rows.filter((a) => scopeIds.size === 0 || scopeIds.has(a.question_id));
+    findings = checkDenominationState({
+      denomination: den,
+      answers,
+      questions,
+      families: record?.families ?? null,
+    });
+
+    // Split views need evidence on the answer's items (§3.2).
+    for (const item of changeItems) {
+      const parts = String(item.target).split(':');
+      if (parts[0] !== 'answer' || parts[2] !== 'option_ids') continue;
+      if (!Array.isArray(item.value) || item.value.length <= 1) continue;
+      const qid = parts[1];
+      const sources = allItems
+        .filter((it) => String(it.target).startsWith(`answer:${qid}:`))
+        .reduce((sum, it) => sum + (Array.isArray(it.sources) ? it.sources.length : 0), 0);
+      if (sources === 0) {
+        findings.push({
+          rule: 'authoring_split_evidence',
+          target: `answer:${qid}:option_ids`,
+          severity: 'error',
+          message: `question ${qid} selects ${item.value.length} options (a split view) but answers no evidence; every split must carry sources.`,
+        });
+      }
+    }
+
+    const profileChanged = changeItems.some((item) => String(item.target).startsWith('denomination:'));
+    const changedQuestions = new Set(
+      changeItems
+        .map((item) => String(item.target).split(':'))
+        .filter((parts) => parts[0] === 'answer' && parts.length === 3)
+        .map((parts) => parts[1]),
+    );
+    relevant = (f) => {
+      const target = String(f.target);
+      if (target === 'options') return true;
+      if (target.startsWith('denomination:')) return profileChanged;
+      const parts = target.split(':');
+      if (parts[0] === 'answer') return changedQuestions.has(parts[1]);
+      return true;
+    };
+  }
+
+  return findings.filter((f) => f.severity === 'error' && relevant(f));
+}

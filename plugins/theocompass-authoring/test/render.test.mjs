@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { mkdtemp, mkdir, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { buildChecklistSpec, isSkim, san, skimSummary } from '../lib/render.js';
+import { autoApproveClean, buildChecklistSpec, flaggedTargets, isAutoItem, isCardItem, san, skimSummary } from '../lib/render.js';
 import { ANSWER_CSV_RELATIVE, loadAnswerTexts, parseAnswerTexts, parseCsv } from '../lib/answer-text.js';
 
 function makeItem(over = {}) {
@@ -25,35 +25,103 @@ function makeReview(items) {
   return { taskKey: 'question-hidden:GOD_01', id: 'GOD_01', phase: 'question-hidden', note: '', items };
 }
 
-test('skimmed items (score 0-3) are listed, carded items are not', () => {
+test('only judgment or hard rule-error items become cards; clean, soft-warned and unscored items are listed', () => {
   const items = [
-    makeItem({ key: 'skim.one', label: 'Skim One', score: 3, target: 'hidden:Super_Nat', before: 80, value: 'N/A' }),
-    makeItem({ key: 'card.one', label: 'Card One', score: 4 }),
-    makeItem({ key: 'card.two', label: 'Card Two', score: 9 }),
-    makeItem({ key: 'legacy.one', label: 'Legacy unscored', score: undefined }),
+    makeItem({
+      key: 'auto.one', target: 'question:text', label: 'Clean wording', kind: 'change', score: 6,
+      before: 'What is your view of God?', value: 'What is your view of God.', rationale: 'Plain wording that fits the limits.',
+    }),
+    makeItem({
+      key: 'soft.one', target: 'option:GOD_01_A02:answer_text', label: 'Soft-warned answer', kind: 'change', score: 1,
+      before: 'One God in three modes', value: 'God is one being who exists eternally in three distinct persons',
+      rationale: 'Extra words carry the eternal existence claim.',
+    }),
+    makeItem({
+      key: 'card.judgment', target: 'option:GOD_01_A01:answer_text', label: 'Judgment call', kind: 'change', score: 9,
+      before: 'God is one being', value: 'God is a single being', rationale: 'Judgment: which wording is clearer.',
+    }),
+    makeItem({
+      key: 'card.flagged', target: 'option:GOD_01_A01:description', label: 'Flagged description', kind: 'change', score: 2,
+      before: 'God is a single being.', value: 'God is the Trinity.', rationale: 'Reworded.',
+    }),
+    makeItem({
+      key: 'legacy.one', target: 'option:GOD_01_A02:theological_label', label: 'Legacy unscored', kind: 'keep', score: undefined,
+      before: 'Modalist', value: 'Modalist', rationale: 'Label names the tradition; kept.',
+    }),
   ];
-  const spec = buildChecklistSpec(makeReview(items));
+  const review = { taskKey: 'question-content:GOD_01', id: 'GOD_01', phase: 'question-content', note: '', items };
+  const flagged = flaggedTargets(review);
+  // Only hard errors (severity error) flag a target; the 11-word answer only draws a soft warning.
+  assert.ok(flagged.has('option:god_01_a01:description'));
+  assert.equal(flagged.has('option:god_01_a02:answer_text'), false);
+
+  const spec = buildChecklistSpec(review);
   const cards = spec.items.filter((node) => node.type === 'card');
-  assert.deepEqual(cards.map((card) => card.title.split(' · ')[1]), ['Card One', 'Card Two', 'Legacy unscored']);
+  assert.deepEqual(cards.map((card) => card.title.split(' · ')[1]), ['Judgment call', 'Flagged description']);
+  assert.match(cards[0].title, /score 9\/10 — read closely and decide/);
+  // A rule error cards an item even at low attention.
+  assert.match(cards[1].title, /score 2\/10 — low attention \(listed unless a rule error flags it\) · flagged by authoring_technical_word/);
   const lists = spec.items.filter((node) => node.type === 'list');
   assert.equal(lists.length, 1);
-  assert.equal(lists[0].items.length, 1);
-  assert.match(lists[0].items[0], /^CHANGE · Skim One \[3\/10\] — weight 80 → N\/A$/);
-  assert.ok(isSkim(items[0]) && !isSkim(items[1]) && !isSkim(items[3]));
-  // The skimmed item has no form controls at all.
+  assert.equal(lists[0].items.length, 3);
+  assert.match(lists[0].items[0], /^CHANGE · Clean wording \[6\/10\] — What is your view of God\? → What is your view of God\.$/);
+  assert.match(lists[0].items[1], /^CHANGE · Soft-warned answer \[1\/10\]/);
+  assert.match(lists[0].items[2], /^KEEP · Legacy unscored — kept: Modalist$/);
+  assert.ok(isAutoItem(items[0], flagged) && isAutoItem(items[1], flagged) && isAutoItem(items[4], flagged));
+  assert.ok(isCardItem(items[2], flagged) && isCardItem(items[3], flagged));
+  // Only carded items have form controls; the listed items have none.
   const flat = JSON.stringify(spec);
-  assert.equal(flat.includes('d_hidden_Super_Nat'), false);
-  assert.equal(flat.includes('c_skim_one'), false);
-  // The submit action only carries carded items and the overall note.
+  assert.equal(flat.includes('d_auto_one'), false);
+  assert.equal(flat.includes('c_auto_one'), false);
+  assert.equal(flat.includes('d_soft_one'), false);
+  assert.equal(flat.includes('d_legacy_one'), false);
+  assert.equal(flat.includes('"d_card_judgment"'), true);
+  assert.equal(flat.includes('"d_card_flagged"'), true);
+  assert.equal(flat.includes('c_card_judgment'), true);
+  // The submit action carries carded item fields and the overall note.
   const submit = spec.items.at(-1);
   assert.equal(submit.type, 'submit');
-  assert.equal(submit.action, 'save_question_hidden_GOD_01');
+  assert.equal(submit.action, 'save_question_content_GOD_01');
   assert.ok(spec.items.some((node) => node.type === 'textarea' && node.id === 'review_note'));
-  // Intro mentions the skim count and that skims are taken as Implement.
+  // Intro mentions the exception rule and the auto-handled count.
   const intro = spec.items.find((node) => node.type === 'text' && node.size === 'body').content;
-  assert.match(intro, /1 skimmable item is shown only as a plain list \(no checklist controls\)/);
-  assert.match(flat, /never as checklist cards|plain list/);
-  assert.match(flat, /recorded as Implement unless your overall note/);
+  assert.match(intro, /2 items are shown as cards for review \(1 judgment item scored 7-10, 1 flagged by a rule error\)/);
+  assert.match(intro, /3 other items are shown only as a plain list \(no checklist controls\) and taken as Implement when you submit/);
+  assert.match(flat, /7-10 read closely and decide \(card\) · below 7 deterministic-clean \(plain list\) — unless a deterministic rule error flags the item, which always makes it a card/);
+  assert.match(flat, /Soft warnings \(e\.g\. preferred length\) and unscored legacy items never open a card/);
+  assert.match(flat, /recorded as Implement unless your overall note asks for details or a different decision/);
+});
+
+test('autoApproveClean approves only pending deterministic-clean items not explicitly decided; a note pauses it', () => {
+  const items = [
+    makeItem({ key: 'auto.clean', target: 'question:text', label: 'Clean', kind: 'change', score: 5, decision: 'pending', before: 'A', value: 'B' }),
+    makeItem({ key: 'auto.explicit', target: 'option:GOD_01_A01:answer_text', label: 'Explicit', kind: 'change', score: 3, decision: 'pending', value: 'God is one being' }),
+    makeItem({ key: 'card.judgment', target: 'option:GOD_01_A01:answer_text', label: 'Judgment', kind: 'change', score: 8, decision: 'pending', value: 'God is one being' }),
+    makeItem({ key: 'card.flagged', target: 'option:GOD_01_A01:description', label: 'Flagged', kind: 'change', score: 2, decision: 'pending', value: 'God is the Trinity.' }),
+    makeItem({ key: 'declined', target: 'option:GOD_01_A02:description', label: 'Declined', kind: 'change', score: 2, decision: 'not_implement', value: 'God exists as three distinct persons.' }),
+  ];
+  // auto.explicit still carries a clean target; deciding a different key must not shield it.
+  items[1].target = 'option:GOD_01_A02:answer_text';
+  items[1].value = 'God is three persons';
+  const passed = autoApproveClean('question-content', items, { decidedKeys: ['other.key'], note: '' });
+  assert.deepEqual(passed.autoApproved, ['auto.clean', 'auto.explicit']);
+  const byKey = Object.fromEntries(passed.items.map((item) => [item.key, item]));
+  assert.equal(byKey['auto.clean'].decision, 'implement');
+  assert.equal(byKey['auto.clean'].auto, true);
+  assert.equal(byKey['auto.explicit'].decision, 'implement');
+  assert.equal(byKey['card.judgment'].decision, 'pending');
+  assert.equal(byKey['card.flagged'].decision, 'pending');
+  assert.equal(byKey.declined.decision, 'not_implement');
+  // Explicit submission for an auto item keeps the explicit choice instead of overriding it.
+  const explicit = autoApproveClean('question-content', items, { decidedKeys: ['auto.clean'], note: '' });
+  assert.deepEqual(explicit.autoApproved, ['auto.explicit']);
+  assert.equal(explicit.items.find((i) => i.key === 'auto.clean').decision, 'pending');
+  // A non-empty overall note pauses auto-approval so the reviewer's note can be handled first.
+  const paused = autoApproveClean('question-content', items, { decidedKeys: [], note: 'please explain the clean wording' });
+  assert.deepEqual(paused.autoApproved, []);
+  assert.equal(paused.items.find((i) => i.key === 'auto.clean').decision, 'pending');
+  // The input array is not mutated.
+  assert.equal(items[0].decision, 'pending');
 });
 
 test('all-skim checklists keep the note + submit and render no cards', () => {

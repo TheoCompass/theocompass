@@ -1,30 +1,109 @@
 /**
  * Pure builder for the review checklist's dsh-ui spec.
  *
- * Low-attention items (score 0-3) are not carded: they appear in one compact
- * "skimmable" list so the reviewer only gets form controls for what actually
- * needs a look. The submit action still carries only the carded items'
- * decisions; skimmed items are recorded as Implement unless the overall note
- * says otherwise.
+ * Exception-based review: only judgment items (review-attention score 7-10)
+ * and items carrying a hard deterministic rule error (severity "error") become
+ * cards with form controls. Soft rule warnings (e.g. preferred-length hints)
+ * and unscored legacy items do not open a card. Every other item is listed in
+ * one compact list and, when the reviewer submits with an empty overall note,
+ * is recorded as Implement automatically (see autoApproveClean). A non-empty
+ * overall note leaves the listed items pending so the note can be handled.
  *
  * @module theocompass-authoring/render
  */
 import { phaseInfo, summarize } from './checklist.js';
 import { AXIS_OPTIONS } from '../../../shared/rules/scoring.js';
-import { BATCH_STATUS_LABELS } from './batch.js';
+import { BATCH_STATUS_LABELS, MAX_BATCH_ENTITIES } from './batch.js';
+import { checkAuthoringItems } from '../../../shared/rules/authoring.js';
 
 /** Sanitize a key into a field id fragment. */
 export const san = (key) => String(key).replace(/[^A-Za-z0-9]+/g, '_');
 
-/** Skimmable (not carded) when the review-attention score is 0-3. */
-export const isSkim = (item) => Number.isInteger(item.score) && item.score <= 3;
+/**
+ * Hard deterministic rule ERROR findings for a review's items, keyed by
+ * lower-cased target. Only severity "error" findings card an item: soft
+ * warnings (preferred length, hints) are reported to the worker on save and do
+ * not open a human decision. Findings that cannot be attributed to any item
+ * target are collected under '*' (a global exception that cards the checklist).
+ * @param {{phase?: string, items?: any[]}} review
+ * @returns {Map<string, any[]>}
+ */
+export function flaggedTargets(review) {
+  const items = Array.isArray(review?.items) ? review.items : [];
+  const map = new Map();
+  let findings = [];
+  try {
+    findings = checkAuthoringItems(review?.phase, items);
+  } catch {
+    findings = [];
+  }
+  const targets = new Set(items.map((item) => String(item?.target ?? '').toLowerCase()));
+  for (const f of Array.isArray(findings) ? findings : []) {
+    if (f?.severity !== 'error') continue;
+    const raw = String(f?.target ?? '').toLowerCase();
+    const key = targets.has(raw) ? raw : '*';
+    const list = map.get(key);
+    if (list) list.push(f);
+    else map.set(key, [f]);
+  }
+  return map;
+}
+
+/**
+ * Why an item is a card (an exception), or null when it is deterministic-clean
+ * and belongs to the auto-handled list.
+ * @param {any} item
+ * @param {Map<string, any[]>} [flagged] Result of flaggedTargets().
+ * @returns {string | null}
+ */
+export function cardReason(item, flagged) {
+  const target = String(item?.target ?? '').toLowerCase();
+  const own = flagged && typeof flagged.get === 'function' ? flagged.get(target) ?? [] : [];
+  const global = flagged && typeof flagged.get === 'function' ? flagged.get('*') ?? [] : [];
+  const findings = own.length > 0 ? own : global;
+  if (findings.length > 0) return `flagged by ${findings[0].rule ?? 'rule'}`;
+  if (Number.isInteger(item?.score) && item.score >= 7) return `attention ${item.score}/10`;
+  return null;
+}
+
+/** True when an item needs a review card (judgment 7-10 or a hard rule error). */
+export const isCardItem = (item, flagged) => cardReason(item, flagged) !== null;
+
+/** True when an item is listed and handled automatically rather than carded. */
+export const isAutoItem = (item, flagged) => cardReason(item, flagged) === null;
+
+/**
+ * Auto-approve deterministic-clean listed items after a reviewer submission.
+ * Only pending, non-carded items that were not explicitly decided in this
+ * submission are touched; carded items and explicitly declined/reset items
+ * keep their state. A non-empty overall note pauses auto-approval.
+ * @param {string} phase Review phase.
+ * @param {any[]} items Review items after applying the submitted decisions.
+ * @param {{decidedKeys?: Iterable<string>, note?: string}} [options]
+ * @returns {{items: any[], autoApproved: string[]}}
+ */
+export function autoApproveClean(phase, items, { decidedKeys = [], note = '' } = {}) {
+  const list = Array.isArray(items) ? items : [];
+  if (typeof note === 'string' && note.trim() !== '') return { items: list, autoApproved: [] };
+  const flagged = flaggedTargets({ phase, items: list });
+  const decided = new Set(decidedKeys);
+  const autoApproved = [];
+  const next = list.map((item) => {
+    if (item?.decision === 'pending' && !decided.has(item.key) && isAutoItem(item, flagged)) {
+      autoApproved.push(item.key);
+      return { ...item, decision: 'implement', auto: true };
+    }
+    return item;
+  });
+  return { items: next, autoApproved };
+}
 
 /** Review-attention band label for a score. */
 export const band = (score) => {
   if (!Number.isInteger(score)) return 'unscored';
   if (score >= 7) return 'read closely and decide';
   if (score >= 4) return 'quick check';
-  return 'safe to skim';
+  return 'low attention (listed unless a rule error flags it)';
 };
 
 /** Answer-scoring lists: [{option_id, answer_text, score}] or [{option_id, score}]. */
@@ -141,13 +220,17 @@ const scoringTable = (valueList, beforeList, isChange, answerTexts) => {
 export function buildChecklistSpec(review, { answerTexts = new Map(), idPrefix = '', submit = true } = {}) {
   const info = phaseInfo(review.phase);
   const all = Array.isArray(review.items) ? review.items : [];
-  const skim = all.filter(isSkim);
-  const carded = all.filter((item) => !isSkim(item));
-  const counts = { change: 0, keep: 0, high: 0 };
+  const flagged = flaggedTargets(review);
+  const reasons = new Map(all.map((item) => [item, cardReason(item, flagged)]));
+  const skim = all.filter((item) => reasons.get(item) === null);
+  const carded = all.filter((item) => reasons.get(item) !== null);
+  const counts = { change: 0, keep: 0, high: 0, flagged: 0 };
   for (const item of all) {
     if (item.kind === 'keep') counts.keep += 1;
     else counts.change += 1;
     if (Number.isInteger(item.score) && item.score >= 7) counts.high += 1;
+    const reason = reasons.get(item);
+    if (typeof reason === 'string' && reason.startsWith('flagged by')) counts.flagged += 1;
   }
 
   const items = [];
@@ -156,17 +239,18 @@ export function buildChecklistSpec(review, { answerTexts = new Map(), idPrefix =
     size: 'body',
     content:
       `${all.length} pieces of data: ${counts.change} ${counts.change === 1 ? 'CHANGE' : 'CHANGEs'} (proposed changes) and ` +
-      `${counts.keep} unchanged (KEEP). ${counts.high} ${counts.high === 1 ? 'item needs' : 'items need'} a close read (score 7-10). ` +
-      `${carded.length} ${carded.length === 1 ? 'item is' : 'items are'} shown as cards for review; ${skim.length} skimmable ` +
-      `${skim.length === 1 ? 'item is' : 'items are'} shown only as a plain list (no checklist controls).`,
+      `${counts.keep} unchanged (KEEP). ${carded.length} ${carded.length === 1 ? 'item is' : 'items are'} shown as cards for review ` +
+      `(${counts.high} judgment ${counts.high === 1 ? 'item' : 'items'} scored 7-10, ${counts.flagged} flagged by a rule error); ` +
+      `${skim.length} ${skim.length === 1 ? 'other item is' : 'other items are'} shown only as a plain list (no checklist controls) and taken as Implement when you submit.`,
   });
   items.push({
     type: 'text',
     size: 'muted',
     content:
-      'Review score /10: 7-10 read closely and decide · 4-6 quick check · 0-3 safe to skim. ' +
+      'Review score /10: 7-10 read closely and decide (card) · below 7 deterministic-clean (plain list) — unless a deterministic rule error flags the item, which always makes it a card. ' +
+      'Soft warnings (e.g. preferred length) and unscored legacy items never open a card. ' +
       'On a card: Implement = accept the proposal (KEEP: keep as is), Not implement = reject it; a comment can stand alone. ' +
-      'Skimmed items are recorded as Implement unless your overall note asks for details or a different decision — the checklist is only for reviewing, ' +
+      'Listed items are recorded as Implement unless your overall note asks for details or a different decision — the checklist is only for reviewing, ' +
       'and nothing is written to the database until you ask me to apply.',
   });
 
@@ -183,7 +267,9 @@ export function buildChecklistSpec(review, { answerTexts = new Map(), idPrefix =
 
   for (const item of carded) {
     const kind = item.kind === 'keep' ? 'KEEP' : 'CHANGE';
-    const score = Number.isInteger(item.score) ? `${item.score}/10 — ${band(item.score)}` : 'unscored';
+    const reason = reasons.get(item);
+    const why = typeof reason === 'string' && reason.startsWith('flagged by') ? ` · ${reason}` : '';
+    const score = Number.isInteger(item.score) ? `${item.score}/10 — ${band(item.score)}${why}` : `unscored${why}`;
     const scoring = String(item.target ?? '').startsWith('scoring:');
     const axis = isAxisValue(item.value);
     const body = [];
@@ -383,7 +469,7 @@ export function buildBatchOverviewSpec(batch, entries) {
         content:
           `Parallel authoring batch ${batch.id} — ${info ? info.title : batch.phase}. ` +
           `${entries.length} entit${entries.length === 1 ? 'y' : 'ies'} of the same stage; ` +
-          `${entries.length} worker slot${entries.length === 1 ? '' : 's'} max 4; ${awaiting} awaiting your review. ` +
+          `${entries.length} worker slot${entries.length === 1 ? '' : 's'} max ${MAX_BATCH_ENTITIES}; ${awaiting} awaiting your review. ` +
           'Open the per-entity pages to review; apply always runs serially, one entity at a time.',
       },
       {

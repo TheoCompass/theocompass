@@ -243,6 +243,38 @@ test('denomination: rejects bad values, unknown questions/options and empty answ
   assert.equal(planDenomination('DENOM_001', denomData, [it('u', 'whatever:value', 'x')]).ok, false);
 });
 
+test('denomination: a blank answer is written only as a valid silence pair', () => {
+  const silence = planDenomination('DENOM_001', denomData, [
+    it('c', 'answer:GOD_04:certainty', 'Not Sure'),
+    it('t', 'answer:GOD_04:tolerance', 'Discerning'),
+  ]);
+  assert.equal(silence.ok, true);
+  const row = silence.body.answers.find((a) => a.question_id === 'GOD_04');
+  assert.deepEqual(row, { question_id: 'GOD_04', answer_text: '', certainty: 'Not Sure', tolerance: 'Discerning', option_ids: [] });
+  const wrong = planDenomination('DENOM_001', denomData, [
+    it('c', 'answer:GOD_04:certainty', 'Not Sure'),
+    it('t', 'answer:GOD_04:tolerance', 'Charitable'),
+  ]);
+  assert.equal(wrong.ok, false);
+  assert.match(wrong.errors[0].message, /silence pair/);
+});
+
+test('denomination: clearing an answer is only accepted when the row becomes a silence', () => {
+  const cleared = planDenomination('DENOM_001', denomData, [
+    it('x', 'answer:GOD_01:answer_text', ''),
+    it('t', 'answer:GOD_01:tolerance', 'Opposed'),
+  ]);
+  assert.equal(cleared.ok, true);
+  const row = cleared.body.answers.find((a) => a.question_id === 'GOD_01');
+  assert.deepEqual(row, { question_id: 'GOD_01', answer_text: '', certainty: 'Certain', tolerance: 'Opposed', option_ids: [] });
+  // Certain + Discerning is not a silence pair, so a blank answer is refused.
+  const bad = planDenomination('DENOM_001', denomData, [it('x', 'answer:GOD_01:answer_text', '')]);
+  assert.equal(bad.ok, false);
+  assert.match(bad.errors[0].message, /silence pair/);
+  // Non-string answer text is still rejected.
+  assert.equal(planDenomination('DENOM_001', denomData, [it('x', 'answer:GOD_01:answer_text', 7)]).ok, false);
+});
+
 test('question content: question:text updates the wording and keeps all options', () => {
   const plan = planQuestionContent('GOD_01', { ...questionRecord, full_text: 'Old wording?' }, [
     it('t', 'question:text', '  Which statement best describes God?  '),

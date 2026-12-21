@@ -63,6 +63,21 @@ export {
   validateSourceRef,
 } from './provenance.js';
 export { fail, preview, didYouMean, editDistance } from './text.js';
+export {
+  AUTHORING_LIMITS,
+  TECHNICAL_TERMS,
+  checkAuthoringItems,
+  checkDenominationItems,
+  checkDenominationItemFindings,
+  checkDenominationState,
+  checkHiddenItems,
+  checkHiddenState,
+  checkQuestionContentState,
+  countWords,
+  foundedYearError,
+  stateFromQuestionContentItems,
+  technicalTermHits,
+} from './authoring.js';
 
 /**
  * The rule that a question id exists in `questions.id`.

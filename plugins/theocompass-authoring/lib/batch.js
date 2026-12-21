@@ -1,7 +1,7 @@
 /**
  * Pure helpers for parallel authoring batches.
  *
- * A batch groups up to four entities of the SAME stage so independent workers
+ * A batch groups up to twelve entities of the SAME stage so independent workers
  * can prepare their checklists concurrently. The batch is only a grouping for
  * review, status and pagination: every entity still has its own review file,
  * its own decisions and its own apply call (applied serially, one at a time).
@@ -21,10 +21,10 @@ import {
 } from './checklist.js';
 
 /** Hard cap on entities (and therefore workers) in one batch. */
-export const MAX_BATCH_ENTITIES = 4;
+export const MAX_BATCH_ENTITIES = 12;
 
 /** Hard cap on reviews awaiting the reviewer's decision at any one time. */
-export const MAX_AWAITING_REVIEW = 4;
+export const MAX_AWAITING_REVIEW = 12;
 
 /** Denomination scopes that write to a row slice; disjoint slices may share a batch. */
 const SCOPE_ROWS = Object.freeze({

@@ -5,10 +5,12 @@
  * Usage: node scripts/render-checklist.mjs <taskKey> [--out file.json]
  *
  * The agent passes the output to validate_dsh_ui and emits the validated
- * fence. Cards (score 4-10, or unscored legacy items) carry the decision and
- * comment controls; skimmed items (score 0-3) appear only as a compact list.
- * The submit action is `save_<sanitized taskKey>`; its `fields` carry
- * `d_<key>` (decision) and `c_<key>` (comment) plus `review_note`.
+ * fence. Exception-based review: only judgment items (score 7-10) and items
+ * targeted by a hard deterministic rule error carry the decision and comment
+ * controls; every other item appears only in a compact plain list and is
+ * auto-approved as Implement on submission (unless the overall note is
+ * non-empty). The submit action is `save_<sanitized taskKey>`; its `fields`
+ * carry `d_<key>` (decision) and `c_<key>` (comment) plus `review_note`.
  * Answer-scoring tables show the answer text from the answer matrix CSV.
  * A question-hidden card is one axis: its dimension weight plus its full
  * answer-scoring table, decided together as a single item.

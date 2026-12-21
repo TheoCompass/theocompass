@@ -38,6 +38,9 @@ test('plugin registers the authoring and batch tools', () => {
     'tc_authoring_checklist_get',
     'tc_authoring_checklist_decide',
     'tc_authoring_apply',
+    'tc_authoring_context',
+    'tc_authoring_apply_batch',
+    'tc_authoring_export',
     'tc_authoring_batch_begin',
     'tc_authoring_batch_mark',
     'tc_authoring_batch_get',
@@ -136,10 +139,15 @@ test('begin -> save -> decide -> apply end to end (only implement items are writ
       { taskKey: 'question-content:GOD_01', items: contentItems },
       exec,
     );
-    assert.equal(saved.review.items.length, 7);
-    assert.deepEqual(saved.review.items.map((i) => i.decision), Array(7).fill('pending'));
-    assert.deepEqual(saved.review.items.map((i) => i.kind), ['change', 'change', 'keep', 'change', 'keep', 'change', 'keep']);
-    assert.equal(saved.review.items[1].sources[0].url, 'https://example.org/rules');
+    // The save result is slim: no review echo; read it back when needed.
+    assert.equal(saved.review, undefined);
+    assert.equal(saved.ok, true);
+    assert.deepEqual(saved.warnings, []);
+    const savedView = await tools.get('tc_authoring_checklist_get').execute({ taskKey: 'question-content:GOD_01' }, exec);
+    assert.equal(savedView.review.items.length, 7);
+    assert.deepEqual(savedView.review.items.map((i) => i.decision), Array(7).fill('pending'));
+    assert.deepEqual(savedView.review.items.map((i) => i.kind), ['change', 'change', 'keep', 'change', 'keep', 'change', 'keep']);
+    assert.equal(savedView.review.items[1].sources[0].url, 'https://example.org/rules');
 
     const decided = await tools.get('tc_authoring_checklist_decide').execute(
       {
@@ -157,8 +165,11 @@ test('begin -> save -> decide -> apply end to end (only implement items are writ
     );
     assert.deepEqual(
       decided.review.items.map((i) => i.decision),
-      ['implement', 'implement', 'implement', 'not_implement', 'implement', 'not_implement', 'pending'],
+      ['implement', 'implement', 'implement', 'not_implement', 'implement', 'not_implement', 'implement'],
     );
+    // The untouched keep item was deterministic-clean and listed, so submitting
+    // auto-approved it; it is marked as automatic and is never sent as a change.
+    assert.equal(decided.review.items[6].auto, true);
 
     // Missing admin code is a clear error and changes nothing.
     delete process.env.THEOCOMPASS_ADMIN_CODE;
@@ -172,8 +183,9 @@ test('begin -> save -> decide -> apply end to end (only implement items are writ
     const dry = await tools.get('tc_authoring_apply').execute({ taskKey: 'question-content:GOD_01', dryRun: true }, exec);
     assert.equal(dry.ok, true);
     assert.equal(dry.dryRun, true);
-    // Approved changes plus approved keep items; keep items are never sent.
-    assert.deepEqual(dry.applied, ['question.text', 'GOD_01_A01.answer_text', 'GOD_01_A01.description', 'GOD_01_A02.answer_text']);
+    // Approved items are listed, including keep items (whose value equals the
+    // current record, so keeping them changes nothing in the payload).
+    assert.deepEqual(dry.applied, ['question.text', 'GOD_01_A01.answer_text', 'GOD_01_A01.description', 'GOD_01_A02.answer_text', 'GOD_01_A02.theological_label']);
     assert.equal(dry.request.path, '/api/admin/questions/GOD_01');
     assert.equal(dry.request.body.full_text, 'Which statement best describes your understanding of God?');
     assert.equal(dry.request.body.options[0].answer_text, 'One God, three co-equal persons');
@@ -185,19 +197,28 @@ test('begin -> save -> decide -> apply end to end (only implement items are writ
 
     const real = await tools.get('tc_authoring_apply').execute({ taskKey: 'question-content:GOD_01' }, exec);
     assert.equal(real.ok, true);
-    assert.deepEqual(real.applied, ['question.text', 'GOD_01_A01.answer_text', 'GOD_01_A01.description', 'GOD_01_A02.answer_text']);
+    assert.deepEqual(real.applied, ['question.text', 'GOD_01_A01.answer_text', 'GOD_01_A01.description', 'GOD_01_A02.answer_text', 'GOD_01_A02.theological_label']);
     const patch = calls.find((c) => c.method === 'PATCH');
     assert.equal(patch.url, 'http://api.test/api/admin/questions/GOD_01');
     assert.equal(patch.body.full_text, 'Which statement best describes your understanding of God?');
     assert.deepEqual(patch.body.options.map((o) => o.answer_text), ['One God, three co-equal persons', 'One God in three modes']);
     assert.equal(patch.body.options[1].description, 'desc A02');
-    assert.equal(typeof real.review.items[0].appliedAt, 'string');
-    assert.equal(typeof real.review.items[1].appliedAt, 'string');
-    assert.equal(typeof real.review.items[2].appliedAt, 'string'); // keep item receipt, nothing extra written for it
-    assert.equal(real.review.items[3].appliedAt, null);
-    assert.equal(typeof real.review.items[4].appliedAt, 'string');
-    assert.equal(real.review.items[5].appliedAt, null);
-    assert.equal(real.review.items[6].appliedAt, null);
+    // The apply result is slim: keys + timestamp, never the full review and
+    // never the request body of a real write.
+    assert.equal(real.review, undefined);
+    assert.equal(real.request, undefined);
+    assert.equal(typeof real.appliedAt, 'string');
+    assert.ok(JSON.stringify(real).length < 2048, `real apply result should stay under 2 KB, got ${JSON.stringify(real).length}`);
+    const afterApply = await tools.get('tc_authoring_checklist_get').execute({ taskKey: 'question-content:GOD_01' }, exec);
+    assert.equal(afterApply.review.items[0].appliedAt, real.appliedAt);
+    assert.equal(typeof afterApply.review.items[1].appliedAt, 'string');
+    assert.equal(typeof afterApply.review.items[2].appliedAt, 'string'); // keep item receipt, nothing extra written for it
+    assert.equal(afterApply.review.items[3].appliedAt, null);
+    assert.equal(typeof afterApply.review.items[4].appliedAt, 'string');
+    assert.equal(afterApply.review.items[5].appliedAt, null);
+    // The untouched listed keep item was auto-approved, so it carries a receipt too.
+    assert.equal(typeof afterApply.review.items[6].appliedAt, 'string');
+    assert.equal(afterApply.review.items[6].auto, true);
     const persisted = JSON.parse(await readFile(file, 'utf8'));
     assert.equal(typeof persisted.items[0].appliedAt, 'string');
     assert.equal(persisted.items[2].kind, 'keep');
@@ -224,10 +245,12 @@ test('begin -> save -> decide -> apply end to end (only implement items are writ
       },
       exec,
     );
-    assert.equal(resaved.review.items.length, 1);
-    assert.equal(resaved.review.items[0].kind, 'change');
-    assert.equal(resaved.review.items[0].decision, 'pending');
-    assert.equal(resaved.review.items[0].appliedAt, null);
+    assert.equal(resaved.review, undefined);
+    const resavedView = await tools.get('tc_authoring_checklist_get').execute({ taskKey: 'question-content:GOD_01' }, exec);
+    assert.equal(resavedView.review.items.length, 1);
+    assert.equal(resavedView.review.items[0].kind, 'change');
+    assert.equal(resavedView.review.items[0].decision, 'pending');
+    assert.equal(resavedView.review.items[0].appliedAt, null);
   } finally {
     globalThis.fetch = originalFetch;
     if (previousEnv === undefined) delete process.env.THEOCOMPASS_ADMIN_CODE;
@@ -285,7 +308,7 @@ test('hidden and denomination phases route to their own admin endpoints', async 
           hidden_dimensions: { Theol_Cons_Lib: 85 },
           options: ALPHA.options.map((option, index) => ({
             ...option,
-            scoring: Object.fromEntries(AXIS_KEYS.map((axis) => [axis, axis === AXIS_KEYS[0] ? (index === 0 ? 20 : 80) : axis === AXIS_KEYS[1] ? 0 : 'N/A'])),
+            scoring: Object.fromEntries(AXIS_KEYS.map((axis) => [axis, axis === AXIS_KEYS[0] ? (index === 0 ? 20 : 80) : axis === AXIS_KEYS[1] ? (index === 0 ? 0 : 60) : 'N/A'])),
           })),
         },
       });
@@ -318,7 +341,7 @@ test('hidden and denomination phases route to their own admin endpoints', async 
     const currentHidden = { Theol_Cons_Lib: 85 };
     const currentScoring = (axis) => [
       { option_id: 'GOD_01_A01', answer_text: 'One God in three persons', score: axis === AXIS_KEYS[0] ? 20 : axis === AXIS_KEYS[1] ? 0 : 'N/A' },
-      { option_id: 'GOD_01_A02', answer_text: 'One God in three modes', score: axis === AXIS_KEYS[0] ? 80 : axis === AXIS_KEYS[1] ? 0 : 'N/A' },
+      { option_id: 'GOD_01_A02', answer_text: 'One God in three modes', score: axis === AXIS_KEYS[0] ? 80 : axis === AXIS_KEYS[1] ? 60 : 'N/A' },
     ];
     const axisItems = AXIS_KEYS.map((axis) => {
       const before = {
@@ -329,7 +352,7 @@ test('hidden and denomination phases route to their own admin endpoints', async 
         axis === AXIS_KEYS[0]
           ? { hidden: 30, scoring: [{ ...before.scoring[0], score: 30 }, before.scoring[1]] }
           : axis === AXIS_KEYS[1]
-            ? { hidden: 55, scoring: before.scoring }
+            ? { hidden: 55, scoring: [{ ...before.scoring[0] }, { ...before.scoring[1], score: 60 }] }
             : before;
       return { key: `axis.${axis}`, target: `axis:${axis}`, label: axis, before, value, rationale: 'Rule §2.', score: 5, sources: ['internal'] };
     });
@@ -356,10 +379,15 @@ test('hidden and denomination phases route to their own admin endpoints', async 
     assert.match(patches[1].url, /\/api\/admin\/questions\/GOD_01\/hidden$/);
     assert.equal(patches[1].body.axes.Theol_Cons_Lib, 30);
     assert.equal(patches[1].body.axes.Social_Cons_Lib, 55);
-    // The two approved axis items are marked applied once each; all 12 were
-    // reviewed, the other ten unchanged axes stay pending.
-    const marked = hidden.review.items.filter((item) => item.appliedAt).map((item) => item.key).sort();
-    assert.deepEqual(marked, [`axis.${AXIS_KEYS[0]}`, `axis.${AXIS_KEYS[1]}`].sort());
+    // All 12 axes are applied: the two explicitly approved ones, plus the ten
+    // deterministic-clean unchanged axes that were auto-approved on submit.
+    assert.equal(hidden.review, undefined);
+    assert.deepEqual([...hidden.applied].sort(), [...AXIS_KEYS.map((axis) => `axis.${axis}`)].sort());
+    const hiddenView = await tools.get('tc_authoring_checklist_get').execute({ taskKey: 'question-hidden:GOD_01' }, exec);
+    const marked = hiddenView.review.items.filter((item) => item.appliedAt).map((item) => item.key).sort();
+    assert.deepEqual(marked, [...AXIS_KEYS.map((axis) => `axis.${axis}`)].sort());
+    assert.equal(hiddenView.review.items.filter((item) => item.auto).length, 10);
+    assert.equal(hiddenView.review.items.length, 12);
 
     const begun = await tools.get('tc_authoring_begin').execute({ phase: 'denomination-data', id: 'DENOM_001' }, exec);
     assert.equal(begun.taskKey, 'denomination-data:all:DENOM_001');

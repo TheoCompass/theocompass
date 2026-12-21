@@ -110,6 +110,45 @@ export async function beginReview(cwd, phase, id, scope) {
 }
 
 /**
+ * Directory holding cached authoring briefs (one per task). Kept in its own
+ * subdirectory so review scans never mistake a brief for a review.
+ * @param {string} cwd Workspace root.
+ * @returns {string}
+ */
+export function briefsDir(cwd) {
+  return join(reviewsDir(cwd), 'briefs');
+}
+
+/**
+ * Read a cached brief, or null when absent/unreadable.
+ * @param {string} cwd Workspace root.
+ * @param {string} taskKey Canonical task key.
+ * @returns {Promise<object | null>}
+ */
+export async function readBriefCache(cwd, taskKey) {
+  try {
+    const parsed = JSON.parse(await readFile(join(briefsDir(cwd), `${taskKey.replace(/[^A-Za-z0-9_-]+/g, '_')}.json`), 'utf8'));
+    return parsed !== null && typeof parsed === 'object' && parsed.taskKey === taskKey ? parsed : null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Persist a cached brief.
+ * @param {string} cwd Workspace root.
+ * @param {string} taskKey Canonical task key.
+ * @param {object} brief Brief object.
+ * @returns {Promise<object>}
+ */
+export async function writeBriefCache(cwd, taskKey, brief) {
+  await mkdir(briefsDir(cwd), { recursive: true });
+  const next = { ...brief, taskKey, cachedAt: new Date().toISOString() };
+  await writeFile(join(briefsDir(cwd), `${taskKey.replace(/[^A-Za-z0-9_-]+/g, '_')}.json`), `${JSON.stringify(next, null, 2)}\n`, 'utf8');
+  return next;
+}
+
+/**
  * Directory holding batch files. Kept inside the authoring state directory but
  * in its own subdirectory so review scans never mistake a batch for a review.
  * @param {string} cwd Workspace root.

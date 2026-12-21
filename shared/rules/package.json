@@ -14,7 +14,8 @@
     "./pairing": "./pairing.js",
     "./questions": "./questions.js",
     "./scoring": "./scoring.js",
-    "./provenance": "./provenance.js"
+    "./provenance": "./provenance.js",
+    "./authoring": "./authoring.js"
   },
   "license": "MIT"
 }

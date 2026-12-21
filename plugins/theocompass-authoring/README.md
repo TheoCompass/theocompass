@@ -3,7 +3,12 @@
 DeepSeek Harness host plugin for the TheoCompass data-authoring workflow.
 It lets the agent generate or correct **one question or one denomination at a
 time**, present every piece of data as a review checklist, and write to the
-admin API only after the reviewer marks items **implement**.
+admin API only after the reviewer marks items **implement**. Review is
+**exception-based**: deterministic-clean items are listed in one compact plain
+list and auto-approved on submit; only judgment items (score 7–10) and items
+with a hard rule error get a decision card. Workers get their whole brief from
+`tc_authoring_context` in one call, and several approved reviews are applied
+serially in one call that refreshes the repository exports once.
 
 The rules the generated data must follow are in
 [`docs/DATA_AUTHORING_RULES.md`](../../docs/DATA_AUTHORING_RULES.md).
@@ -24,25 +29,29 @@ review; entities are never merged into a single checklist.
 ### Parallel batches
 
 When the user asks far-reaching work (e.g. "review the hidden scoring for
-GOD_01, GOD_02 and GOD_03"), batch **one stage** at a time with up to 4
+GOD_01, GOD_02 and GOD_03"), batch **one stage** at a time with up to 12
 entities:
 
 1. `tc_authoring_batch_begin { phase, entities }` where `entities` is an array
    of ids (e.g. `["GOD_01","GOD_02"]`) or, for `denomination-data`, objects
    `{ id, scope }`. Rules enforced: same phase only; no duplicate task keys;
-   slices of the same denomination must be disjoint; at most 4 entities; at
-   most 4 reviews may await the reviewer's decision at a time (pending
+   slices of the same denomination must be disjoint; at most 12 entities; at
+   most 12 reviews may await the reviewer's decision at a time (pending
    reviews outside the batch count). Existing reviews are resumed, never
    reset.
-2. Spawn **one worker per entity** (at most 4 in flight; the agent-team
-   capacity allows it). Each worker gets ONLY its own `taskKey` (and scope),
-   its own source rows and the pinned rules version — never a sibling's
-   findings or generated values. A worker resumes its review with
-   `tc_authoring_begin`, reads the rules, computes only for its entity, saves
-   a complete checklist (keep items included), and **never calls apply**.
-   Report explicit worker state with `tc_authoring_batch_mark` (`running`,
-   `failed` after retries exhausted, or `queued`); successful progress is
-   derived from the review itself.
+2. Spawn **one worker per entity**. Each worker gets ONLY its own `taskKey`
+   (and scope), its own source rows and the pinned rules version — never a
+   sibling's findings or generated values. For its entity the worker calls
+   `tc_authoring_context { phase, id, scope? }` once: that creates or resumes
+   the review and returns the in-scope current values, the exact target list,
+   the item contract and a digest of the deterministic rules (cached per
+   review until the digest changes; pass `refresh: true` to re-read the
+   record). It replaces reading the rules document and querying the admin API
+   by shell. The worker checks the actual numbers, saves a complete checklist
+   (keep items included, `score` set honestly: 7–10 only for genuine judgment
+   calls), and **never calls apply**. Report explicit worker state with
+   `tc_authoring_batch_mark` (`running`, `failed` after retries exhausted, or
+   `queued`); successful progress is derived from the review itself.
 3. Render the merged review as pages:
    `node plugins/theocompass-authoring/scripts/render-batch.mjs <batchId>`
    prints the batch overview (entity, derived status, items, decided,
@@ -56,12 +65,24 @@ entities:
    `tc_authoring_batch_decide { batchId, fields }`: it routes each entity's
    fields to that entity's review file and stores decisions, comments and
    notes separately per entity. Blank decision fields are ignored; unknown
-   ids or malformed values abort with nothing written. Skimmed items
-   (attention score 0–3) have no controls: record them as implement with
-   `tc_authoring_checklist_decide` unless the reviewer's overall note for that
-   entity asks for details or another decision.
-5. Apply remains serial and per entity, one at a time, with
-   `tc_authoring_apply` (only approved, unapplied items) — never in parallel.
+   ids or malformed values abort with nothing written. Listed
+   deterministic-clean items have no controls and are automatically recorded
+   as `implement` (`auto: true`) for every entity whose resulting overall
+   note is empty, unless that item was explicitly decided in the submission;
+   a non-empty overall note leaves that entity's listed items pending so the
+   note can be handled. No separate skim-recording call is needed.
+5. Apply is always serial and per entity. With `tc_authoring_apply_batch
+   { taskKeys }` or `{ batchId }` one call walks the entities in order, runs
+   the same guards as `tc_authoring_apply` on each (only approved, unapplied
+   items; completeness; deterministic §4 preflight; admin API), reports a
+   refused or failing entity and continues with the rest. After at least one
+   successful write it runs the export pipeline **once**: masters export
+   (`--local` D1 when the admin API base is loopback, remote D1 otherwise) →
+   `build_precomputed` → SQL seed. `dryRun: true` plans only;
+   `refreshExports: false` skips the pipeline. It never syncs or deploys
+   remote D1/KV. A single review can still use `tc_authoring_apply`; refresh
+   exports afterwards with `tc_authoring_export` (or apply it through
+   `tc_authoring_apply_batch`).
 
 Derived entity statuses shown by the batch view: `queued`, `running`,
 `failed` (explicit), `needs_review` (all items pending), `partially_decided`,
@@ -113,12 +134,15 @@ why the remaining levels and spread justify the base. Full rule:
 | `tc_authoring_begin` | Start (or resume) the checklist for `{ phase, id, scope? }`. Never resets an existing review. |
 | `tc_authoring_checklist_save` | Replace the checklist with the **complete** item list for the task (no item cap). Each item: `key`, `target`, `label`, `kind` (`change` \| `keep`), `score` (0–10 review-attention score, higher = closer read), `before`, `value`, `rationale` (≤ 50 words), `sources`. New items start as `pending`; for an item whose target, before and value are unchanged, the reviewer's decision and comment are kept. A changed proposal resets its decision but keeps the comment. |
 | `tc_authoring_checklist_get` | Read the current checklist and its decisions. |
-| `tc_authoring_checklist_decide` | Record the reviewer's decisions and comments: `{ key: "implement" \| "not_implement" \| "pending" \| { decision?, comment? } }`, plus optional top-level `note` for the whole checklist. A comment alone leaves the decision unchanged. |
-| `tc_authoring_apply` | Send **only approved, unapplied** items to the admin API. `dryRun: true` builds the request body without sending it. |
-| `tc_authoring_batch_begin` | Start/resume a parallel batch: `{ phase, entities }`, up to 4 same-stage entities, queue cap 4 awaiting reviews. Returns `batchId`, entries and page plan. |
+| `tc_authoring_checklist_decide` | Record the reviewer's decisions and comments: `{ key: "implement" \| "not_implement" \| "pending" \| { decision?, comment? } }`, plus optional top-level `note` for the whole checklist. A comment alone leaves the decision unchanged. After applying the submitted decisions, pending listed items that are not carded and were not explicitly decided are auto-approved as `implement` (`auto: true`) unless the overall note is non-empty. |
+| `tc_authoring_context` | One-call brief for one entity: creates/resumes its review, then returns in-scope current values, the exact target list, the item contract and the deterministic rules digest from the admin API record (cached per review; `refresh: true` re-reads). |
+| `tc_authoring_apply` | Send **only approved, unapplied** items of one review to the admin API. `dryRun: true` builds the request body without sending it. Does not run exports; follow with `tc_authoring_export` or use `tc_authoring_apply_batch`. |
+| `tc_authoring_apply_batch` | Apply several approved reviews serially in one call: `{ taskKeys }` or `{ batchId }`, optional `dryRun`, `refreshExports`. Per-entity guards are the same as `tc_authoring_apply`; after at least one write the export pipeline runs once. |
+| `tc_authoring_export` | Refresh repository exports (masters → precomputed → SQL seed) once; `--local` masters export for a loopback admin API base, remote D1 otherwise. Never deploys. |
+| `tc_authoring_batch_begin` | Start/resume a parallel batch: `{ phase, entities }`, up to 12 same-stage entities, queue cap 12 awaiting reviews. Returns `batchId`, entries and page plan. |
 | `tc_authoring_batch_mark` | Report a worker's explicit state for an entity: `queued` \| `running` \| `failed` (with `error`). |
 | `tc_authoring_batch_get` | Read the batch status board (derived statuses, item counts, page plan). |
-| `tc_authoring_batch_decide` | Record a submitted merged-review page: `{ batchId, fields }` routes each entity's prefixed fields to its own review and writes decisions, comments and notes separately per entity. |
+| `tc_authoring_batch_decide` | Record a submitted merged-review page: `{ batchId, fields }` routes each entity's prefixed fields to its own review and writes decisions, comments and notes separately per entity. For each entity whose resulting note is empty, its pending listed items not explicitly decided are auto-approved (`auto: true`); a non-empty note pauses that entity's auto-approval. |
 
 ### Target grammar
 
@@ -153,16 +177,31 @@ is no suggestion cap:
   value, rationale and sources.
 
 The checklist is a chat card rendered from the saved review JSON by
-`scripts/render-checklist.mjs` (the pure builder is `lib/render.js`). Items
-scored 4–10, plus unscored legacy items, are shown as cards with the target,
-label, `before → value`, rationale, sources, the review-attention score
-(0–10: 4–6 quick check, 7–10 read closely) and a two-way control —
-  `Implement` / `Not implement` — plus an optional comment box. Items scored
-  0–3 are **skimmable and always shown as a plain list, never as checklist
-  cards**: no Implement / Not implement control, no comment box; they are
-  recorded as `implement` unless the reviewer's overall note asks for details or
-  a different decision. The reviewer submits the card decisions, comments and
-  overall note, and the agent records them with `tc_authoring_checklist_decide`.
+`scripts/render-checklist.mjs` (the pure builder is `lib/render.js`). Review
+is **exception-based**. Only two kinds of item become cards with the target,
+label, `before → value`, rationale, sources, the review-attention score and a
+two-way control — `Implement` / `Not implement` — plus an optional comment
+box:
+
+- **judgment items** the worker scored 7–10 (read closely and decide); and
+- **items a hard deterministic rule error targets** (severity `error` from
+  `checkAuthoringItems` in `shared/rules/authoring.js`), whatever their score.
+
+Every other item — score 0–6 items that pass the deterministic checks, items
+that only draw a soft warning (e.g. preferred answer-text length, which is
+reported to the worker on save), and unscored legacy items — is shown only as
+one compact **plain list** with no Implement / Not implement control and no
+comment box. On submit these listed items are recorded as `implement`
+automatically (`auto: true`) unless the item was explicitly decided in that
+submission or the reviewer's overall note for the checklist is non-empty (a
+note pauses auto-approval so it can be handled first). Rationale length
+(≤ 50 words), score (integer 0–10) and hard rule errors are validated on save
+by the deterministic rule engine; soft warnings never open a card.
+Measured on the 32 existing reviews (574 items): 55 cards instead of 266
+under the old 4–10/unscored rule, with zero mechanical-clean items carded.
+The reviewer submits the card decisions, comments and overall note, and the
+agent records them with `tc_authoring_checklist_decide` (or
+`tc_authoring_batch_decide` for a merged batch page).
 `implement` on a `keep` item means keep the current value as it is (nothing is
 written); `not_implement` on a `keep` item means the reviewer wants a different
 value.
@@ -190,11 +229,17 @@ Items not marked `implement` are never included, and approved `keep` items
 are never sent — they only get their `appliedAt` receipt. For question
 content the checklist must cover the question wording and all three fields of
 every option; for hidden scoring it must cover all 12 axes. If a target is
-missing, apply refuses to write and lists the gaps. For denomination data the
-required targets follow the review scope: the 7 profile fields for `all` and
-`metadata`, plus the 4 answer fields (`answer_text`, `certainty`, `tolerance`,
-`option_ids`) of every question in scope. On success each applied item gets an
+missing (even when every listed item is a `keep`), apply refuses to write and
+lists the gaps. For denomination data the required targets follow the review
+scope: the 7 profile fields for `all` and `metadata`, plus the 4 answer
+fields (`answer_text`, `certainty`, `tolerance`, `option_ids`) of every
+question in scope. Every planned write also runs the deterministic §4
+preflight; violations refuse the write. On success each applied item gets an
 `appliedAt` receipt. Applying again does nothing until new items are approved.
+
+`tc_authoring_apply_batch` applies several reviews serially and refreshes the
+repository exports once after the first successful write; `tc_authoring_export`
+does the same refresh standalone after a single `tc_authoring_apply`.
 
 ## Configuration
 
@@ -228,7 +273,24 @@ way.
 
 ```sh
 cd plugins/theocompass-authoring && node --test test/*.test.mjs
+cd plugins/theocompass-authoring && node scripts/eval-authoring.mjs
+cd plugins/theocompass-authoring && node scripts/authoring-metrics.mjs
 ```
 
 The tests stub `globalThis.fetch` and use temporary workspaces; they do not
 touch a real admin API or database.
+
+- `scripts/eval-authoring.mjs` is the golden eval of `shared/rules/authoring.js`:
+  one seeded bad fixture per deterministic rule id (the engine must report that
+  exact rule; currently 26/26) and a replay of every review in
+  `.theocompass/authoring` (any error-level finding fails; currently 32 reviews /
+  574 items / 0 errors / 46 soft warnings). Its two suites also run as tests via
+  `test/eval-authoring.test.mjs`.
+- `scripts/authoring-metrics.mjs` prints the measured workflow numbers: session
+  cost from the local DeepSeek Harness session logs (sessions that used the
+  authoring workflow) and review load from the local review store under the
+  exception-based card rule (`--json` for machine output, `--exclude <session-id>`
+  to drop a session from the cohort, `--before <ISO date>` to pin one). Baseline
+  before the workflow revamp: 30 authoring sessions, 4,031 model steps, 3.96M
+  output tokens, 546.7M total tokens; 32 reviews / 574 items rendered 266 cards
+  before and 55 cards (9.6%) now, with 0 mechanical items carded.

@@ -17,18 +17,20 @@ const exec = (cwd) => ({ agent: { session: { header: { cwd } } } });
 
 /** Minimal complete question-hidden checklist: two carded axes, one skimmable. */
 function hiddenItems(choice = 40) {
-  const list = (score) => [{ option_id: 'GOD_01_A01', score }, { option_id: 'GOD_01_A02', score }];
+  const pair = (a, b) => [{ option_id: 'GOD_01_A01', score: a }, { option_id: 'GOD_01_A02', score: b }];
   return [
-    { key: 'axis.Theol_Cons_Lib', target: 'axis:Theol_Cons_Lib', label: 'Theology', score: 8, before: { hidden: 80, scoring: list(20) }, value: { hidden: 80, scoring: list(choice) }, rationale: 'distinct levels and spread justify the base' },
-    { key: 'axis.Counter_Pro_Modern', target: 'axis:Counter_Pro_Modern', label: 'Counter', score: 7, before: { hidden: 56, scoring: list(10) }, value: { hidden: 56, scoring: list(10) }, rationale: 'holds the same values' },
-    { key: 'axis.Super_Nat', target: 'axis:Super_Nat', label: 'Supernatural', score: 2, before: { hidden: 75, scoring: list(30) }, value: { hidden: 75, scoring: list(30) }, rationale: 'all tied' },
+    { key: 'axis.Theol_Cons_Lib', target: 'axis:Theol_Cons_Lib', label: 'Theology', score: 8, before: { hidden: 80, scoring: pair(20, 80) }, value: { hidden: 80, scoring: pair(20, choice) }, rationale: 'distinct levels and spread justify the base' },
+    { key: 'axis.Counter_Pro_Modern', target: 'axis:Counter_Pro_Modern', label: 'Counter', score: 7, before: { hidden: 56, scoring: pair(10, 70) }, value: { hidden: 56, scoring: pair(10, 70) }, rationale: 'distinct levels hold the same values' },
+    { key: 'axis.Super_Nat', target: 'axis:Super_Nat', label: 'Supernatural', score: 2, before: { hidden: 'N/A', scoring: pair('N/A', 'N/A') }, value: { hidden: 'N/A', scoring: pair('N/A', 'N/A') }, rationale: 'all tied, so the axis is dropped as N/A' },
   ];
 }
 
 test('normalizeBatchEntities enforces phase, caps, uniqueness and disjoint denomination slices', () => {
   assert.equal(normalizeBatchEntities('question-hidden', ['GOD_01', 'GOD_02']).ok, true);
   assert.equal(normalizeBatchEntities('question-hidden', ['GOD_01', 'GOD_01']).ok, false);
-  assert.equal(normalizeBatchEntities('question-hidden', ['GOD_01', 'GOD_02', 'GOD_03', 'GOD_04', 'GOD_05']).ok, false);
+  const thirteen = Array.from({ length: 13 }, (_, i) => `GOD_${String(i + 1).padStart(2, '0')}`);
+  assert.equal(normalizeBatchEntities('question-hidden', thirteen.slice(0, 12)).ok, true);
+  assert.equal(normalizeBatchEntities('question-hidden', thirteen).ok, false);
   assert.equal(normalizeBatchEntities('question-hidden', [{ id: 'GOD_01', scope: 'quick' }]).ok, false);
   assert.equal(normalizeBatchEntities('nonsense', ['GOD_01']).ok, false);
   const disjoint = normalizeBatchEntities('denomination-data', [{ id: 'DENOM_001', scope: 'quick' }, { id: 'DENOM_001', scope: 'deep-extra' }]);
@@ -127,7 +129,12 @@ test('batch_begin -> workers save -> merged page -> batch_decide -> statuses', a
 
     const final = await tools.get('tc_authoring_batch_get').execute({ batchId }, ex);
     assert.deepEqual(final.entries.map((e) => e.status), ['partially_decided', 'partially_decided']);
-    assert.deepEqual(final.entries.map((e) => e.pending), [2, 2]);
+    // Entity 0's clean low-attention item (Super_Nat) was auto-approved as Implement;
+    // entity 1 carries an overall note, which pauses auto-approval for its listed items.
+    assert.equal(r0.items.find((i) => i.key === 'axis.Super_Nat').decision, 'implement');
+    assert.equal(r0.items.find((i) => i.key === 'axis.Super_Nat').auto, true);
+    assert.equal(r1.items.find((i) => i.key === 'axis.Super_Nat').decision, 'pending');
+    assert.deepEqual(final.entries.map((e) => e.pending), [1, 2]);
 
     // Unknown prefixed field aborts without writing anything.
     await assert.rejects(
@@ -146,27 +153,32 @@ test('batch_begin -> workers save -> merged page -> batch_decide -> statuses', a
   }
 });
 
-test('batch_begin enforces the four-awaiting-review queue cap and keeps existing reviews intact', async () => {
+test('batch_begin enforces the twelve-awaiting-review queue cap and keeps existing reviews intact', async () => {
   const dir = await mkdtemp(join(tmpdir(), 'tc-batch-queue-'));
   try {
     const tools = fakeTools();
     const ex = exec(dir);
-    for (const id of ['GOD_01', 'GOD_02', 'GOD_03']) {
+    for (let n = 1; n <= 11; n++) {
+      const id = `GOD_${String(n).padStart(2, '0')}`;
       await tools.get('tc_authoring_begin').execute({ phase: 'question-hidden', id }, ex);
       await tools.get('tc_authoring_checklist_save').execute({ taskKey: `question-hidden:${id}`, items: hiddenItems() }, ex);
       await tools.get('tc_authoring_checklist_decide').execute({ taskKey: `question-hidden:${id}`, decisions: { 'axis.Theol_Cons_Lib': 'implement' } }, ex);
     }
-    // 3 reviews are pending; a batch of 2 would put 5 in front of the reviewer.
-    await assert.rejects(tools.get('tc_authoring_batch_begin').execute({ phase: 'question-hidden', entities: ['GOD_04', 'GOD_05'] }, ex), /at most 4 reviews/);
-    // Resuming one of the pending reviews does not add to the queue: 3 pending outside + 1 new = 4.
-    const ok = await tools.get('tc_authoring_batch_begin').execute({ phase: 'question-hidden', entities: ['GOD_01', 'GOD_04'] }, ex);
+    // 11 reviews still await a decision (the clean listed item is auto-approved,
+    // the judgment-scored axis stays pending); a batch of 2 would put 13 in front.
+    await assert.rejects(tools.get('tc_authoring_batch_begin').execute({ phase: 'question-hidden', entities: ['GOD_12', 'GOD_13'] }, ex), /at most 12 reviews/);
+    // Resuming one pending review does not add to the queue: 10 pending outside + 2 = 12.
+    const ok = await tools.get('tc_authoring_batch_begin').execute({ phase: 'question-hidden', entities: ['GOD_01', 'GOD_12'] }, ex);
     assert.equal(ok.entries.length, 2);
     assert.equal(ok.entries[0].status, 'partially_decided');
     assert.equal(ok.entries[0].itemCount, 3);
-    assert.equal(MAX_AWAITING_REVIEW, 4);
+    assert.equal(MAX_AWAITING_REVIEW, 12);
+    // A 13-entity batch is rejected outright.
+    const tooMany = Array.from({ length: 13 }, (_, i) => `GOD_${String(i + 20).padStart(2, '0')}`);
+    await assert.rejects(tools.get('tc_authoring_batch_begin').execute({ phase: 'question-hidden', entities: tooMany }, ex), /at most 12 entities/);
     // batch_mark rejects entities outside the batch and unknown states.
     await assert.rejects(tools.get('tc_authoring_batch_mark').execute({ batchId: ok.batchId, taskKey: 'question-hidden:GOD_05', state: 'running' }, ex), /not an entity/);
-    await assert.rejects(tools.get('tc_authoring_batch_mark').execute({ batchId: ok.batchId, taskKey: 'question-hidden:GOD_04', state: 'failed' }, ex), /error is required/);
+    await assert.rejects(tools.get('tc_authoring_batch_mark').execute({ batchId: ok.batchId, taskKey: 'question-hidden:GOD_12', state: 'failed' }, ex), /error is required/);
   } finally {
     await rm(dir, { recursive: true, force: true });
   }

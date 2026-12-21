@@ -1,0 +1,240 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { dirname, join } from 'node:path';
+import {
+  AUTHORING_LIMITS,
+  checkAuthoringItems,
+  checkDenominationItemFindings,
+  checkDenominationState,
+  checkHiddenItems,
+  checkHiddenState,
+  checkQuestionContentState,
+  countWords,
+  foundedYearError,
+  technicalTermHits,
+} from '../../../shared/rules/authoring.js';
+import { AXIS_KEYS } from '../../../shared/rules/labels.js';
+
+const rules = (findings, rule) => findings.filter((f) => f.rule === rule);
+const option = (id, over = {}) => ({
+  id,
+  answer_text: 'A short answer',
+  description: 'A short description of the position.',
+  theological_label: 'Label',
+  ...over,
+});
+
+test('question content: answer/description/word caps, preferred ranges and labels', () => {
+  const words = (n) => Array.from({ length: n }, (_, i) => `word${i}`).join(' ');
+  assert.equal(countWords('  one two   three '), 3);
+  const state = {
+    full_text: 'Which statement fits best?',
+    options: [
+      option('A1', { answer_text: words(16), description: words(36), theological_label: words(5) }),
+      option('A2', { answer_text: words(11), description: words(31) }),
+      option('A3', { answer_text: words(10), description: words(30) }),
+    ],
+  };
+  const out = checkQuestionContentState(state);
+  assert.equal(rules(out, 'authoring_answer_text_length').filter((f) => f.severity === 'error').length, 1);
+  assert.equal(rules(out, 'authoring_answer_text_length').filter((f) => f.severity === 'warn').length, 1);
+  assert.equal(rules(out, 'authoring_description_length').filter((f) => f.severity === 'error').length, 1);
+  assert.equal(rules(out, 'authoring_description_length').filter((f) => f.severity === 'warn').length, 1);
+  assert.equal(rules(out, 'authoring_label_length').length, 1);
+  const err = rules(out, 'authoring_answer_text_length').find((f) => f.severity === 'error');
+  assert.equal(err.target, 'option:A1:answer_text');
+  assert.equal(AUTHORING_LIMITS.answerTextMaxWords, 15);
+  // Exactly at the preferred boundary is fine.
+  const ok = checkQuestionContentState({ full_text: 'Q?', options: [option('B1'), option('B2')] });
+  assert.deepEqual(ok, []);
+});
+
+test('question content: fewer than two options is an error only for a complete state', () => {
+  const one = { full_text: 'Q?', options: [option('A1')] };
+  assert.equal(rules(checkQuestionContentState(one), 'authoring_option_count').length, 1);
+  assert.equal(rules(checkQuestionContentState(one, { complete: false }), 'authoring_option_count').length, 0);
+});
+
+test('technical words are errors in question wording, answers and descriptions but not in labels', () => {
+  const hits = technicalTermHits('Does the sacrament of the Eucharist convey grace? It is Trinitarian and about the filioque');
+  assert.deepEqual(hits, ['sacrament', 'trinitarian', 'filioque']);
+  assert.deepEqual(technicalTermHits('Believers are baptized with water and receive the Holy Spirit, as the Bible teaches.'), []);
+  const state = {
+    full_text: 'Is the Eucharist a means of grace?',
+    options: [
+      option('A1', { answer_text: 'Yes, by transubstantiation', theological_label: 'Transubstantiation' }),
+      option('A2', { description: 'The doctrine of sola scriptura applies.', theological_label: 'Sola Scriptura' }),
+    ],
+  };
+  const out = checkQuestionContentState(state);
+  const tech = rules(out, 'authoring_technical_word');
+  assert.deepEqual(tech.map((f) => f.target).sort(), ['option:A1:answer_text', 'option:A2:description']);
+  assert.equal(tech.every((f) => f.severity === 'error'), true);
+  assert.equal(tech.some((f) => f.target.includes('theological_label')), false);
+});
+
+function hiddenState({ hidden, a, b, axes = ['Theol_Cons_Lib'] }) {
+  return {
+    hidden_dimensions: Object.fromEntries(axes.map((axis, i) => [axis, hidden[i] ?? 'N/A'])),
+    options: [
+      { id: 'A1', scoring: Object.fromEntries(axes.map((axis, i) => [axis, a[i] ?? 'N/A'])) },
+      { id: 'A2', scoring: Object.fromEntries(axes.map((axis, i) => [axis, b[i] ?? 'N/A'])) },
+    ],
+  };
+}
+
+test('hidden: zero is invalid, all-tied numeric axes must be dropped, N/A must agree on both sides', () => {
+  // zero hidden weight
+  let out = checkHiddenState(hiddenState({ hidden: [0], a: [20], b: [80] }));
+  assert.equal(rules(out, 'authoring_hidden_zero').length, 1);
+  // all tied numeric
+  out = checkHiddenState(hiddenState({ hidden: [55], a: [40], b: [40] }));
+  assert.equal(rules(out, 'authoring_axis_all_tied').length, 1);
+  assert.equal(rules(out, 'authoring_axis_all_tied')[0].target, 'axis:Theol_Cons_Lib');
+  // numeric as string is coerced; distinct levels pass
+  out = checkHiddenState(hiddenState({ hidden: ['55'], a: ['20'], b: ['80'] }));
+  assert.deepEqual(out, []);
+  // dropped axis: both sides N/A
+  out = checkHiddenState(hiddenState({ hidden: ['N/A'], a: ['N/A'], b: ['N/A'] }));
+  assert.deepEqual(out, []);
+  // hidden N/A but option scored
+  out = checkHiddenState(hiddenState({ hidden: ['N/A'], a: [0], b: ['N/A'] }));
+  assert.equal(rules(out, 'authoring_axis_n_a_mismatch').length, 1);
+  // hidden numeric but one option N/A
+  out = checkHiddenState(hiddenState({ hidden: [55], a: ['N/A'], b: [80] }));
+  assert.equal(rules(out, 'authoring_axis_n_a_mismatch').length, 1);
+  // all numeric but equal to 0 is still an all-tied axis (drop it), never a 0 weight
+  out = checkHiddenState(hiddenState({ hidden: [40], a: [0], b: [0] }));
+  assert.equal(rules(out, 'authoring_axis_all_tied').length, 1);
+  assert.equal(rules(out, 'authoring_hidden_zero').length, 0);
+  // a positive weight below 50 counts; only a true zero is invalid
+  out = checkHiddenState(hiddenState({ hidden: [1], a: [10], b: [90] }));
+  assert.deepEqual(out, []);
+  // option value out of range
+  out = checkHiddenState(hiddenState({ hidden: [55], a: [120], b: [80] }));
+  assert.equal(rules(out, 'authoring_option_score_value').length, 1);
+});
+
+test('hidden: every axis item must list every option once', () => {
+  const items = [
+    {
+      target: `axis:${AXIS_KEYS[0]}`,
+      value: { hidden: 50, scoring: [{ option_id: 'A1', score: 20 }] },
+    },
+    {
+      target: `axis:${AXIS_KEYS[1]}`,
+      value: { hidden: 30, scoring: [{ option_id: 'A1', score: 20 }, { option_id: 'A2', score: 70 }] },
+    },
+  ];
+  const out = checkHiddenItems(items);
+  assert.ok(rules(out, 'authoring_hidden_option_coverage').some((f) => f.target === `axis:${AXIS_KEYS[0]}`));
+  // value shape
+  const bad = checkHiddenItems([{ target: `axis:${AXIS_KEYS[0]}`, value: 50 }]);
+  assert.equal(rules(bad, 'authoring_hidden_value_shape').length, 1);
+  // unknown axis
+  const unknown = checkHiddenItems([{ target: 'axis:Nope', value: { hidden: 5, scoring: [] } }]);
+  assert.equal(rules(unknown, 'authoring_axis_target').length, 1);
+});
+
+test('denomination: founded_year canonical forms and region word limit', () => {
+  for (const ok of ['', '33', 'c. 1534', '1534–1540', '1054; 1204', 'c. 1609–c. 1620', '1830–1844; 1863']) {
+    assert.equal(foundedYearError(ok), null, ok);
+  }
+  for (const bad of ['around 1534', '1534-1540', '16th century', '1534, 1540']) {
+    assert.ok(foundedYearError(bad), bad);
+  }
+  const base = {
+    denomination: { name: 'X', family: 'Restorationist', founded_year: 'c. 1534', region_origin: 'German lands', description: 'A short description.', est_members_global: null, is_active: false },
+    answers: [],
+    families: ['Restorationist'],
+  };
+  assert.deepEqual(checkDenominationState(base), []);
+  const region = checkDenominationState({ ...base, denomination: { ...base.denomination, region_origin: 'one two three four five' } });
+  assert.equal(rules(region, 'authoring_region_words').length, 1);
+  const family = checkDenominationState({ ...base, denomination: { ...base.denomination, family: 'Nope' }, families: ['Restorationist'] });
+  assert.equal(rules(family, 'denomination_family_known').length, 1);
+  const inactiveMembers = checkDenominationState({ ...base, denomination: { ...base.denomination, est_members_global: 1000 } });
+  assert.equal(rules(inactiveMembers, 'authoring_members_inactive').length, 1);
+});
+
+test('denomination: answer completeness, certainty/tolerance labels and silence pairs', () => {
+  const base = {
+    denomination: { name: 'X', family: 'Restorationist', description: 'A short description.', is_active: false },
+    questions: [{ id: 'Q1', options: [{ id: 'O1' }, { id: 'O2' }] }],
+  };
+  const row = (over) => ({
+    question_id: 'Q1', answer_text: 'One view', certainty: 'Certain', tolerance: 'Charitable', option_ids: ['O1'], ...over,
+  });
+  assert.deepEqual(checkDenominationState({ ...base, answers: [row()] }), []);
+  // answered but missing a label
+  let out = checkDenominationState({ ...base, answers: [row({ certainty: '' })] });
+  assert.ok(rules(out, 'authoring_answer_incomplete').some((f) => f.target === 'answer:Q1:certainty'));
+  out = checkDenominationState({ ...base, answers: [row({ tolerance: 'Bogus' })] });
+  assert.equal(rules(out, 'tolerance_allowed').length, 1);
+  // unknown option
+  out = checkDenominationState({ ...base, answers: [row({ option_ids: ['O9'] })] });
+  assert.equal(rules(out, 'authoring_answer_option_unknown').length, 1);
+  // valid silence rows pass
+  let silence = checkDenominationState({ ...base, answers: [row({ answer_text: '', option_ids: [], certainty: 'Not Sure', tolerance: 'Discerning' })] });
+  assert.deepEqual(silence, []);
+  silence = checkDenominationState({ ...base, answers: [row({ answer_text: '', option_ids: [], certainty: 'Certain', tolerance: 'Opposed' })] });
+  assert.deepEqual(silence, []);
+  // untouched blank rows are fine
+  silence = checkDenominationState({ ...base, answers: [row({ answer_text: '', option_ids: [], certainty: '', tolerance: '' })] });
+  assert.deepEqual(silence, []);
+  // invalid silence combos
+  for (const [certainty, tolerance] of [['Not Sure', 'Charitable'], ['Certain', 'Discerning'], ['Leaning', 'Discerning']]) {
+    const bad = checkDenominationState({ ...base, answers: [row({ answer_text: '', option_ids: [], certainty, tolerance })] });
+    assert.equal(rules(bad, 'authoring_silence_pair').length, 1, `${certainty}/${tolerance}`);
+  }
+  // blank answer with only one label filled is not a silence
+  const half = checkDenominationState({ ...base, answers: [row({ answer_text: '', option_ids: [], certainty: '', tolerance: 'Discerning' })] });
+  assert.equal(rules(half, 'authoring_silence_pair').length, 1);
+  // active row needs a description
+  const active = checkDenominationState({ ...base, denomination: { ...base.denomination, is_active: true, description: '' }, answers: [] });
+  assert.equal(rules(active, 'active_description_empty').length, 1);
+});
+
+test('save-time item checks are per-field: a partial checklist is not judged as incomplete', () => {
+  // A single option item in a question-content checklist does not trigger the option count.
+  const content = checkAuthoringItems('question-content', [
+    { target: 'option:Q1_A02:answer_text', value: 'Transubstantiation is the change' },
+  ]);
+  assert.deepEqual(content.map((f) => f.rule), ['authoring_technical_word']);
+  // A single certainty item is allowed on its own; only the label is validated.
+  const okCert = checkAuthoringItems('denomination-data', [{ target: 'answer:GOD_01:certainty', value: 'Leaning' }]);
+  assert.deepEqual(okCert, []);
+  const badCert = checkAuthoringItems('denomination-data', [{ target: 'answer:GOD_01:certainty', value: 'Pretty sure' }]);
+  assert.deepEqual(badCert.map((f) => f.rule), ['certainty_allowed']);
+  // Description word cap and technical word apply at save time.
+  const long = checkDenominationItemFindings([
+    { target: 'denomination:description', value: Array.from({ length: 36 }, () => 'w').join(' ') },
+  ]);
+  assert.equal(long[0].rule, 'authoring_description_length');
+  // Per-field checks do not judge the whole answer or the family.
+  const silent = checkDenominationItemFindings([
+    { target: 'answer:GOD_01:answer_text', value: '' },
+    { target: 'answer:GOD_01:certainty', value: 'Not Sure' },
+    { target: 'answer:GOD_01:tolerance', value: 'Charitable' },
+  ]);
+  assert.deepEqual(silent, []);
+});
+
+test('applied authoring corpus is free of error-level rule violations (when the local corpus is present)', () => {
+  const dir = join(dirname(fileURLToPath(import.meta.url)), '..', '..', '..', '.theocompass', 'authoring');
+  if (!existsSync(dir)) return;
+  const files = readdirSync(dir).filter((f) => f.endsWith('.json'));
+  let errors = 0;
+  for (const file of files) {
+    const review = JSON.parse(readFileSync(join(dir, file), 'utf8'));
+    if (!review?.phase || !Array.isArray(review.items)) continue;
+    for (const finding of checkAuthoringItems(review.phase, review.items)) {
+      if (finding.severity !== 'error') continue;
+      errors += 1;
+      assert.fail(`${file}: [${finding.rule}] ${finding.target}: ${finding.message}`);
+    }
+  }
+  assert.equal(errors, 0);
+});

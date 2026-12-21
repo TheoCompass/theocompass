@@ -358,11 +358,25 @@ export function planDenomination(id, data, items) {
         continue;
       }
       if (field === 'answer_text') {
-        if (typeof value !== 'string' || value.trim() === '') {
-          errors.push({ key: item.key, message: 'answer_text must be a non-empty string.' });
+        if (typeof value !== 'string') {
+          errors.push({ key: item.key, message: 'answer_text must be a string.' });
           continue;
         }
-        answer.answer_text = value.trim();
+        const text = value.trim();
+        if (text === '') {
+          // Clearing the text is allowed: when no option-backed answer is
+          // approved in the same batch the row becomes blank, and the
+          // end-of-plan check below only lets that through for a valid
+          // silence pair. With option_ids approved, the options win.
+          if (!optionIdsTouched.has(qid)) {
+            answer.answer_text = '';
+            answer.option_ids = [];
+            (touched.get(qid) ?? touched.set(qid, []).get(qid)).push(field);
+          }
+          applied.push(item);
+          continue;
+        }
+        answer.answer_text = text;
         if (!optionIdsTouched.has(qid)) answer.option_ids = [];
         applied.push(item);
         (touched.get(qid) ?? touched.set(qid, []).get(qid)).push(field);
@@ -408,7 +422,17 @@ export function planDenomination(id, data, items) {
     }
     const answer = answers.get(qid);
     if (answer && answer.answer_text === '' && answer.option_ids.length === 0) {
-      errors.push({ key: '', message: `question ${qid} would end up with an empty answer; add option_ids or answer_text for it.` });
+      // A deliberately blank answer is a valid silence only in one of the two
+      // rule-shaped pairs (§3.2); anything else is an unfinished answer.
+      const isSilence =
+        (answer.certainty === 'Not Sure' && answer.tolerance === 'Discerning') ||
+        (answer.certainty === 'Certain' && answer.tolerance === 'Opposed');
+      if (!isSilence) {
+        errors.push({
+          key: '',
+          message: `question ${qid} would end up with an empty answer; add option_ids or answer_text, or set the labels to a silence pair (Not Sure + Discerning, or Certain + Opposed).`,
+        });
+      }
     }
   }
   if (errors.length > 0) return { ok: false, errors };

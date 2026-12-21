@@ -24,10 +24,8 @@
 import { defineTool } from './lib/tool.js';
 import {
   COMMENT_MAX,
-  DENOMINATION_DEFAULT_SCOPE,
   DENOMINATION_SCOPES,
   PHASES,
-  approvedUnapplied,
   applyDecisions,
   commentedCount,
   normalizeEntityId,
@@ -39,21 +37,29 @@ import {
   summarize,
   taskKeyOf,
 } from './lib/checklist.js';
-import { beginReview, listReviews, readBatch, readReview, writeBatch, writeReview } from './lib/store.js';
 import {
-  missingTargets,
-  planDenomination,
-  planQuestionContent,
-  planQuestionHidden,
-} from './lib/apply.js';
-import { createAdminClient, resolveAdminConfig } from './lib/admin-client.js';
+  beginReview,
+  listReviews,
+  readBatch,
+  readBriefCache,
+  readReview,
+  writeBatch,
+  writeBriefCache,
+  writeReview,
+} from './lib/store.js';
+import { createAdminClient, isLocalBaseUrl, resolveAdminConfig } from './lib/admin-client.js';
 import {
   BATCH_STATUS_LABELS,
   MAX_AWAITING_REVIEW,
+  MAX_BATCH_ENTITIES,
   batchEntryStatus,
   normalizeBatchEntities,
 } from './lib/batch.js';
-import { buildBatchPages, san } from './lib/render.js';
+import { autoApproveClean, buildBatchPages, san } from './lib/render.js';
+import { checkAuthoringItems } from '../../shared/rules/authoring.js';
+import { applyReview, applyReviewsAndRefresh, requireReview } from './lib/execute.js';
+import { BRIEF_DIGEST_VERSION, ITEM_SCHEMA_TEXT, buildBrief } from './lib/brief.js';
+import { runExportPipeline } from './lib/pipeline.js';
 
 export const name = 'theocompass-authoring';
 export const inject = ['tools'];
@@ -122,23 +128,6 @@ function describeReview(review) {
     ...(typeof review.note === 'string' && review.note.trim() !== '' ? [`reviewer note: ${review.note}`] : []),
     `rules: ${review.ruleSection}`,
   ].join('\n');
-}
-
-/**
- * Load a review or fail with a clear message.
- * @param {string} cwd Workspace root.
- * @param {unknown} taskKey Task key.
- * @returns {Promise<object>}
- */
-async function requireReview(cwd, taskKey) {
-  const parsed = parseTaskKey(taskKey);
-  if (!parsed.ok) throw new Error(parsed.error);
-  const canonicalKey = taskKeyOf(parsed.phase, parsed.id, parsed.scope);
-  const review = await readReview(cwd, canonicalKey);
-  if (review === null) {
-    throw new Error(`No review exists for "${canonicalKey}" yet. Call tc_authoring_begin first.`);
-  }
-  return review;
 }
 
 /** Load a batch or fail with a clear message. */
@@ -305,9 +294,9 @@ export function apply(ctx, config) {
       name: 'tc_authoring_checklist_save',
       description:
         'Replace the complete checklist of one authoring review — EVERY piece of data in scope, no item cap. ' +
-        'Items: {key, target, label, kind: "change"|"keep", score: integer 0-10 review-attention (0-3 skim, 4-6 quick check, 7-10 close read), before, value, rationale, sources}. ' +
+        'Items: {key, target, label, kind: "change"|"keep", score: integer 0-10 review-attention (7-10 = judgment item shown as a card; below 7 = deterministic-clean and shown as a plain list line), before, value, rationale, sources}. ' +
         'Rationale is at most 50 words (counted on whitespace): say what was checked and why the value is right; longer rationales are rejected. ' +
-        'Items scored 0-3 are skimmable and are rendered as a plain list, never as checklist cards; only items scored 4-10 get Implement / Not implement controls. ' +
+        'Exception-based review: an item becomes a checklist card with Implement / Not implement controls only when its score is 7-10 or a hard deterministic rule error (severity "error", shared/rules/authoring.js) targets it; soft warnings (e.g. preferred length) and unscored legacy items never open a card. All other items are listed and auto-approved as Implement on submission unless the overall note is non-empty. ' +
         'review mode lists passing data as "keep"; "change" items carry before/value/rationale/sources. generate mode: every piece is a "change" with value, rationale, sources. ' +
         'Accuracy: never keep or accept a value just because it sits in a plausible band — check the actual numbers. For question-hidden judge answer scoring and hidden weights together ' +
         'against docs/DATA_AUTHORING_RULES.md §2.2-2.4: answer scores must match each option\'s operative claim in its full description (not its label or tone) and the gaps between positions; hidden weights must match the axis spread; the culture axis is scored against contemporary culture; a secondary but real axis stays at a lower positive weight rather than being dropped; ' +
@@ -319,7 +308,7 @@ export function apply(ctx, config) {
         taskKey: { type: 'string', description: 'Task key returned by tc_authoring_begin, e.g. "question-content:GOD_01".', required: true },
         items: {
           type: 'array',
-          description: 'Complete checklist — every piece of data in scope, no cap. Each: {key, target, label, kind, score (0-10 integer, higher = more review attention), before, value, rationale (≤50 words), sources}. Items scored 0-3 render as a plain list, not cards.',
+          description: 'Complete checklist — every piece of data in scope, no cap. Each: {key, target, label, kind, score (0-10 integer, higher = more review attention), before, value, rationale (≤50 words), sources}. Items below 7 render as a plain list (no form controls) unless a hard rule error targets them; items scored 7-10 become cards.',
           required: true,
           items: { type: 'object' },
         },
@@ -331,7 +320,7 @@ export function apply(ctx, config) {
           properties: {
             ok: { type: 'boolean', required: true },
             taskKey: { type: 'string', required: true },
-            review: { ...REVIEW_SCHEMA, required: true },
+            warnings: { type: 'array', required: true, items: { type: 'object' } },
             summary: { type: 'string', required: true },
           },
         },
@@ -348,6 +337,18 @@ export function apply(ctx, config) {
         const existing = await requireReview(cwd, args.taskKey);
         const normalized = normalizeItems(args.items);
         if (!normalized.ok) throw new Error(`Checklist not saved:\n- ${normalized.errors.join('\n- ')}`);
+        // Deterministic §4 authoring checks (shared/rules/authoring.js): hard
+        // errors reject the save with nothing persisted; warnings (preferred
+        // length ranges) ride along in the result.
+        const findings = checkAuthoringItems(existing.phase, normalized.items);
+        const errors = findings.filter((f) => f.severity === 'error');
+        const warnings = findings.filter((f) => f.severity !== 'error');
+        if (errors.length > 0) {
+          throw new Error(
+            `Checklist not saved — ${errors.length} rule violation(s):\n- ` +
+              errors.map((f) => `[${f.rule}] ${f.target}: ${f.message}`).join('\n- '),
+          );
+        }
         // Keep the reviewer work when an assistant re-saves a checklist: an
         // item that still proposes the same value keeps its decision and
         // comment; a changed proposal goes back to pending but keeps the note.
@@ -369,11 +370,12 @@ export function apply(ctx, config) {
           };
         });
         const review = await writeReview(cwd, { ...existing, items });
+        const warningText = warnings.length > 0 ? `\nWarnings (non-blocking):\n- ` + warnings.map((f) => `[${f.rule}] ${f.target}: ${f.message}`).join('\n- ') : '';
         return {
           ok: true,
           taskKey: review.taskKey,
-          review,
-          summary: `Saved ${review.items.length} checklist item(s) for ${review.taskKey}.\n${describeReview(review)}`,
+          warnings,
+          summary: `Saved ${review.items.length} checklist item(s) for ${review.taskKey}.\n${describeReview(review)}${warningText}`,
         };
       },
     }),
@@ -418,7 +420,7 @@ export function apply(ctx, config) {
         'for that item (a comment alone leaves the decision unchanged). A top-level "note" stores the reviewer overall comment on the checklist. ' +
         'Keys that were not sent keep their current decision and comment. Call this whenever the user submits the interactive checklist, ' +
         'then report the resulting counts and apply only when the user is done deciding. ' +
-        'Skimmed items listed (not carded) are recorded as implement unless the user\'s overall note asks for detail or another decision.',
+        'Exception-based review: after decisions are applied, pending deterministic-clean items that were not explicitly decided in this call and are not carded (score >= 7, or targeted by a deterministic rule error) are automatically recorded as implement (auto: true) — unless the resulting overall note is non-empty, in which case listed items stay pending so the note can be handled.',
       parameters: {
         taskKey: { type: 'string', description: 'Task key, e.g. "question-content:GOD_01" or "denomination-data:quick:DENOM_001".', required: true },
         decisions: {
@@ -455,8 +457,15 @@ export function apply(ctx, config) {
           if (trimmed.length > COMMENT_MAX) throw new Error(`note is longer than ${COMMENT_MAX} characters.`);
           note = trimmed;
         }
-        const next = await writeReview(cwd, { ...review, ...(note === undefined ? {} : { note }), items: result.items });
-        return { ok: true, taskKey: next.taskKey, review: next, summary: `Recorded decisions.\n${describeReview(next)}` };
+        const auto = autoApproveClean(review.phase, result.items, { decidedKeys: Object.keys(args.decisions ?? {}), note });
+        const next = await writeReview(cwd, { ...review, ...(note === undefined ? {} : { note }), items: auto.items });
+        const autoText =
+          auto.autoApproved.length > 0
+            ? ` Auto-approved ${auto.autoApproved.length} deterministic-clean listed item(s) as Implement.`
+            : typeof note === 'string' && note.trim() !== ''
+              ? ' Overall note present: listed items left pending for follow-up.'
+              : '';
+        return { ok: true, taskKey: next.taskKey, review: next, summary: `Recorded decisions.${autoText}\n${describeReview(next)}` };
       },
     }),
   );
@@ -470,8 +479,8 @@ export function apply(ctx, config) {
         'For denomination-data the checklist must cover the review scope (profile only, quick, standard-extra, deep-extra, or all); applying refuses while any target in scope is missing. ' +
         'Needs the admin API base (plugin config baseUrl, THEOCOMPASS_API_BASE, or default local http://127.0.0.1:8787) and, for a deployed API, ' +
         'THEOCOMPASS_ADMIN_CODE in the workspace environment; loopback URLs fall back to the local wrangler dev code when the variable is unset. ' +
-        'Set dryRun true to build the request body without sending it. After a successful apply, refresh the repository exports ' +
-        '(the data pipeline D1 -> masters -> precomputed -> KV) before reporting completion.',
+        'Set dryRun true to build the request body without sending it. This tool does not refresh exports: after a successful single apply call ' +
+        'tc_authoring_export (or apply several reviews with tc_authoring_apply_batch, which runs the existing export pipeline once).',
       parameters: {
         taskKey: { type: 'string', description: 'Task key whose approved items to apply.', required: true },
         dryRun: { type: 'boolean', description: 'When true, build and return the request body but send nothing.' },
@@ -485,10 +494,10 @@ export function apply(ctx, config) {
             taskKey: { type: 'string', required: true },
             dryRun: { type: 'boolean', required: true },
             applied: { type: 'array', required: true, items: { type: 'string' } },
+            appliedAt: { type: 'string', required: true },
             errors: { type: 'array', required: true, items: { type: 'object' } },
             request: {},
             response: {},
-            review: { ...REVIEW_SCHEMA, required: true },
             summary: { type: 'string', required: true },
           },
         },
@@ -498,161 +507,222 @@ export function apply(ctx, config) {
       isConcurrencySafe: false,
       async execute(args, exec) {
         const cwd = workspaceOf(exec);
-        const review = await requireReview(cwd, args.taskKey);
-        const dryRun = args.dryRun === true;
-        const pending = approvedUnapplied(review.items);
-        if (pending.length === 0) {
-          throw new Error(
-            `No approved, unapplied items on ${review.taskKey}. Items marked implement: ${summarize(review.items).implement}; ` +
-              'ask the user to mark items first (tc_authoring_checklist_decide).',
-          );
-        }
-        // "keep" items approved by the user change nothing in the database:
-        // they only record that the current value stays as it is.
-        const keepItems = pending.filter((item) => item.kind === 'keep');
-        const changeItems = pending.filter((item) => item.kind !== 'keep');
-        const keepKeys = keepItems.map((item) => item.key);
+        return applyReview(cwd, args.taskKey, { dryRun: args.dryRun === true, pluginConfig });
+      },
+    }),
+  );
 
-        if (changeItems.length === 0) {
-          if (dryRun) {
-            return {
-              ok: true,
-              taskKey: review.taskKey,
-              dryRun: true,
-              applied: keepKeys,
-              errors: [],
-              request: null,
-              response: null,
-              review,
-              summary: `Dry run: ${keepKeys.length} approved item(s) are "keep" — nothing would be written: ${keepKeys.join(', ')}`,
-            };
-          }
-          const keptAt = new Date().toISOString();
-          const keptKeys = new Set(keepKeys);
-          const keptItems = review.items.map((item) => (keptKeys.has(item.key) ? { ...item, appliedAt: keptAt } : item));
-          const nextKept = await writeReview(cwd, { ...review, items: keptItems });
-          return {
-            ok: true,
-            taskKey: nextKept.taskKey,
-            dryRun: false,
-            applied: keepKeys,
-            errors: [],
-            request: null,
-            response: null,
-            review: nextKept,
-            summary: `Kept ${keepKeys.length} approved item(s) as they are — nothing written.\n${describeReview(nextKept)}`,
-          };
+  ctx.tools.register(
+    defineTool({
+      name: 'tc_authoring_context',
+      description:
+        'One-call authoring brief for one entity (question-content, question-hidden or denomination-data): creates or resumes its review, ' +
+        'then returns the in-scope current values, the exact target list to cover, the checklist item contract and a digest of the deterministic authoring rules — ' +
+        'everything needed to draft the checklist, without reading the rules document or querying the admin API by shell. ' +
+        'The record is read from the admin API (same base/code as tc_authoring_apply) and cached per review until the digest changes or refresh is true. ' +
+        'Follow with tc_authoring_checklist_save using the returned targets; never call tc_authoring_apply from a worker.',
+      parameters: {
+        phase: { type: 'string', description: `One of: ${PHASE_NAMES.join(', ')}.`, required: true },
+        id: { type: 'string', description: 'Question id (e.g. GOD_01) or denomination id (e.g. DENOM_001), matching the phase.', required: true },
+        scope: {
+          type: 'string',
+          description: 'denomination-data only: one of ' + Object.keys(DENOMINATION_SCOPES).join(', ') + ' (default "all"). Not allowed for question phases.',
+        },
+        refresh: { type: 'boolean', description: 'Ignore the cached brief and re-read the record from the admin API.' },
+      },
+      output: {
+        schema: {
+          type: 'object',
+          additionalProperties: false,
+          properties: {
+            ok: { type: 'boolean', required: true },
+            taskKey: { type: 'string', required: true },
+            created: { type: 'boolean', required: true },
+            phase: { type: 'string', required: true },
+            title: { type: 'string', required: true },
+            scope: { type: 'string', required: true },
+            rules: { type: 'object', required: true },
+            digest: { type: 'array', required: true, items: { type: 'string' } },
+            record: { type: 'object', required: true },
+            targets: { type: 'array', required: true, items: { type: 'string' } },
+            schema: { type: 'string', required: true },
+            cached: { type: 'boolean', required: true },
+            summary: { type: 'string', required: true },
+          },
+        },
+        render: (_args, value) => [{ type: 'text', text: value.summary }],
+      },
+      timeoutMs: 60_000,
+      isConcurrencySafe: true,
+      async execute(args, exec) {
+        const info = phaseInfo(args.phase);
+        if (info === null) {
+          throw new Error(`Unknown phase "${args.phase}". Use one of: ${PHASE_NAMES.join(', ')}.`);
         }
-
-        const admin = resolveAdminConfig(pluginConfig, process.env);
-        if (!admin.hasAdminCode) {
-          throw new Error(
-            'THEOCOMPASS_ADMIN_CODE is not set in the workspace environment, so nothing could be written. ' +
-              'Ask the user to export THEOCOMPASS_ADMIN_CODE before applying, or set baseUrl / THEOCOMPASS_API_BASE if the API is not at ' +
-              `${admin.baseUrl}.`,
-          );
-        }
-        const client = createAdminClient({ baseUrl: admin.baseUrl, adminCode: admin.adminCode });
-
-        let plan;
-        let record;
-        if (review.phase === 'question-content') {
-          const got = await client.request('GET', `/api/admin/questions/${encodeURIComponent(review.id)}`);
-          if (!got.ok) throw new Error(`Could not read question ${review.id}: ${got.error ?? 'unknown error'}`);
-          record = got.body.record;
-          plan = planQuestionContent(review.id, record, changeItems);
-        } else if (review.phase === 'question-hidden') {
-          const got = await client.request('GET', `/api/admin/questions/${encodeURIComponent(review.id)}`);
-          if (!got.ok) throw new Error(`Could not read question ${review.id}: ${got.error ?? 'unknown error'}`);
-          record = got.body.record;
-          plan = planQuestionHidden(review.id, record, changeItems);
+        const id = normalizeEntityId(args.id);
+        if (id === null) throw new Error('id must be a single question or denomination id such as "GOD_01" or "DENOM_001".');
+        const isDenomination = args.phase === 'denomination-data';
+        if (!isDenomination && args.scope !== undefined) throw new Error('scope only applies to denomination-data reviews; drop it for question phases.');
+        const scoped = normalizeScope(args.scope);
+        if (!scoped.ok) throw new Error(scoped.error);
+        const scope = isDenomination ? scoped.scope : undefined;
+        const cwd = workspaceOf(exec);
+        const { review, created } = await beginReview(cwd, args.phase, id, scope);
+        const key = review.taskKey;
+        const cached = await readBriefCache(cwd, key);
+        const cacheValid =
+          cached !== null &&
+          args.refresh !== true &&
+          cached.digestVersion === BRIEF_DIGEST_VERSION &&
+          cached.schema === ITEM_SCHEMA_TEXT &&
+          cached.scope === (scope ?? 'all');
+        let brief;
+        let fromCache = false;
+        if (cacheValid) {
+          brief = cached;
+          fromCache = true;
         } else {
-          const got = await client.request('GET', `/api/admin/denominations/${encodeURIComponent(review.id)}`);
-          if (!got.ok) throw new Error(`Could not read denomination ${review.id}: ${got.error ?? 'unknown error'}`);
-          record = got.body.data;
-          plan = planDenomination(review.id, record, changeItems);
-        }
-
-        // A checklist that leaves out a piece of data cannot be trusted as a
-        // complete review, so refuse to write until the gap is filled in.
-        const scopeCheck = normalizeScope(review.scope);
-        const scope = scopeCheck.ok ? scopeCheck.scope : DENOMINATION_DEFAULT_SCOPE;
-        const omitted = missingTargets(review.phase, record, review.items, scope);
-        if (omitted.length > 0) {
-          const errors = omitted.map((target) => ({ key: '', message: `checklist omits ${target}; list every piece of data in scope before applying.` }));
-          const summary = `Nothing written — the checklist omits ${omitted.length} target(s): ${omitted.join(', ')}`;
-          return { ok: false, taskKey: review.taskKey, dryRun, applied: [], errors, request: null, response: null, review, summary };
-        }
-
-        if (!plan.ok) {
-          const errors = plan.errors;
-          const summary = `Nothing written — ${errors.length} problem(s) in the approved items:\n- ` + errors.map((e) => `${e.key ? e.key + ': ' : ''}${e.message}`).join('\n- ');
-          return { ok: false, taskKey: review.taskKey, dryRun, applied: [], errors, request: null, response: null, review, summary };
-        }
-
-        // Plans may need several sequential admin requests (question-hidden saves the
-        // answer-scoring matrix through /scoring and the hidden weights through /hidden).
-        const requests = plan.requests ?? [{ method: plan.method, path: plan.path, body: plan.body, applied: plan.applied }];
-        const request =
-          requests.length === 1
-            ? { method: requests[0].method, path: requests[0].path, body: requests[0].body }
-            : requests.map((step) => ({ method: step.method, path: step.path, body: step.body }));
-        if (dryRun) {
-          return {
-            ok: true,
-            taskKey: review.taskKey,
-            dryRun: true,
-            applied: [...plan.applied.map((item) => item.key), ...keepKeys],
-            errors: [],
-            request,
-            response: null,
-            review,
-            summary:
-              `Dry run: would send ${requests.length === 1 ? `${requests[0].method} ${requests[0].path}` : requests.map((s) => `${s.method} ${s.path}`).join(' then ')}` +
-              ` with ${plan.applied.length} approved change(s) and keep ${keepKeys.length} as is: ${[...plan.applied.map((i) => i.key), ...keepKeys].join(', ')}`,
-          };
-        }
-
-        const steps = [];
-        let failure = null;
-        let failedAt = -1;
-        for (let i = 0; i < requests.length; i++) {
-          const step = requests[i];
-          const sent = await client.request(step.method, step.path, step.body);
-          steps.push({ method: step.method, path: step.path, ok: sent.ok === true, status: sent.status ?? null });
-          if (!sent.ok) {
-            failure = sent;
-            failedAt = i;
-            break;
+          const admin = resolveAdminConfig(pluginConfig, process.env);
+          if (!admin.hasAdminCode) {
+            throw new Error(
+              'THEOCOMPASS_ADMIN_CODE is not set in the workspace environment, so the current record cannot be read from the admin API. ' +
+                `Ask the user to export THEOCOMPASS_ADMIN_CODE, or set baseUrl / THEOCOMPASS_API_BASE if the API is not at ${admin.baseUrl}.`,
+            );
           }
+          const client = createAdminClient({ baseUrl: admin.baseUrl, adminCode: admin.adminCode });
+          let record;
+          if (args.phase === 'denomination-data') {
+            const got = await client.request('GET', `/api/admin/denominations/${encodeURIComponent(id)}`);
+            if (!got.ok) throw new Error(`Could not read denomination ${id}: ${got.error ?? 'unknown error'}`);
+            record = got.body.data;
+          } else {
+            const got = await client.request('GET', `/api/admin/questions/${encodeURIComponent(id)}`);
+            if (!got.ok) throw new Error(`Could not read question ${id}: ${got.error ?? 'unknown error'}`);
+            record = got.body.record;
+          }
+          const built = buildBrief({ phase: args.phase, id, scope, record });
+          // Cache-validity metadata: read back on the next call to decide whether the cached brief is still current.
+          brief = await writeBriefCache(cwd, key, {
+            ...built,
+            digestVersion: BRIEF_DIGEST_VERSION,
+            schema: ITEM_SCHEMA_TEXT,
+            scope: built.scope,
+          });
         }
-        if (failure !== null) {
-          const errors = failure.errors && failure.errors.length > 0 ? failure.errors : [{ key: '', message: failure.error ?? 'admin API rejected the request' }];
-          const accepted = steps.filter((s) => s.ok).map((s) => `${s.method} ${s.path}`).join(', ');
-          const summary =
-            (failedAt === 0 && requests.length === 1 ? 'Nothing applied' : `Stopped at request ${failedAt + 1} of ${requests.length}; ${accepted ? `accepted before the failure: ${accepted} — those writes may already be saved; retrying is safe (idempotent PATCH)` : 'nothing was written'}`) +
-            ` — the admin API rejected ${requests[failedAt].method} ${requests[failedAt].path} (HTTP ${failure.status}): ${failure.error ?? 'unknown error'}`;
-          return { ok: false, taskKey: review.taskKey, dryRun: false, applied: [], errors, request, response: { steps }, review, summary };
-        }
-
-        const appliedAt = new Date().toISOString();
-        const keys = new Set([...plan.applied.map((item) => item.key), ...keepKeys]);
-        const items = review.items.map((item) => (keys.has(item.key) ? { ...item, appliedAt } : item));
-        const next = await writeReview(cwd, { ...review, items });
+        const summary = [
+          `${created ? 'Created' : 'Resumed'} review ${key} — ${brief.title}${fromCache ? ' (cached brief)' : ''}.`,
+          ...brief.digest.map((line) => `- ${line}`),
+          `Targets (${brief.targets.length}) — cover each exactly once: ${brief.targets.join(', ')}`,
+          ITEM_SCHEMA_TEXT,
+        ].join('\n');
         return {
           ok: true,
-          taskKey: next.taskKey,
-          dryRun: false,
-          applied: [...keys],
-          errors: [],
-          request,
-          response: { ok: true, status: steps[steps.length - 1].status, steps },
-          review: next,
-          summary:
-            `Applied ${plan.applied.length} approved change(s) to ${review.phase} ${review.id} through the admin API` +
-            (keepKeys.length > 0 ? ` and kept ${keepKeys.length} item(s) as they are` : '') +
-            `.\n${describeReview(next)}\nNext: refresh the exports / precomputed data per docs/DATA_AUTHORING_RULES.md before reporting completion.`,
+          created,
+          taskKey: key,
+          phase: brief.phase,
+          title: brief.title,
+          scope: brief.scope,
+          rules: brief.rules,
+          digest: brief.digest,
+          record: brief.record,
+          targets: brief.targets,
+          schema: ITEM_SCHEMA_TEXT,
+          cached: fromCache,
+          summary,
         };
+      },
+    }),
+  );
+
+  ctx.tools.register(
+    defineTool({
+      name: 'tc_authoring_apply_batch',
+      description:
+        'Apply several approved reviews serially in one call, then refresh the repository exports once. ' +
+        'Give taskKeys (in order) or batchId (every entity of that batch). Each entity goes through the same guards as tc_authoring_apply ' +
+        '(only approved, unapplied items; completeness; deterministic §4 preflight; admin API); a refused or failing entity is reported and the rest continue. ' +
+        'After at least one successful write the export pipeline runs once: masters export (local D1 when the admin API base is loopback, remote otherwise) -> precomputed -> SQL seed. ' +
+        'It never syncs or deploys remote D1/KV. Set refreshExports false to skip it, or dryRun true to plan only.',
+      parameters: {
+        taskKeys: {
+          type: 'array',
+          description: 'Task keys to apply, in order (e.g. ["question-content:GOD_01", "question-content:GOD_02"]).',
+          items: { type: 'string' },
+        },
+        batchId: { type: 'string', description: 'Alternative to taskKeys: apply every entity of this batch, in batch order.' },
+        dryRun: { type: 'boolean', description: 'When true, plan each entity but send nothing and skip exports.' },
+        refreshExports: { type: 'boolean', description: 'Refresh the repository exports once after a successful write (default true).' },
+      },
+      output: {
+        schema: {
+          type: 'object',
+          additionalProperties: false,
+          properties: {
+            ok: { type: 'boolean', required: true },
+            dryRun: { type: 'boolean', required: true },
+            results: { type: 'array', required: true, items: { type: 'object' } },
+            exports: {},
+            summary: { type: 'string', required: true },
+          },
+        },
+        render: (_args, value) => [{ type: 'text', text: value.summary }],
+      },
+      timeoutMs: 900_000,
+      isConcurrencySafe: false,
+      async execute(args, exec) {
+        const cwd = workspaceOf(exec);
+        const hasKeys = Array.isArray(args.taskKeys) && args.taskKeys.length > 0;
+        const hasBatch = typeof args.batchId === 'string' && args.batchId.trim() !== '';
+        if (hasKeys === hasBatch) throw new Error('Give exactly one of taskKeys (non-empty array) or batchId.');
+        let taskKeys;
+        if (hasBatch) {
+          const batch = await requireBatch(cwd, args.batchId);
+          taskKeys = batch.entities.map((entity) => entity.taskKey);
+        } else {
+          if (!args.taskKeys.every((key) => typeof key === 'string' && key.trim() !== '')) {
+            throw new Error('taskKeys must be non-empty task key strings.');
+          }
+          taskKeys = args.taskKeys;
+        }
+        return applyReviewsAndRefresh(cwd, taskKeys, {
+          dryRun: args.dryRun === true,
+          refreshExports: args.refreshExports !== false,
+          pluginConfig,
+        });
+      },
+    }),
+  );
+
+  ctx.tools.register(
+    defineTool({
+      name: 'tc_authoring_export',
+      description:
+        'Refresh the repository exports after approved data changes in one command: scripts/export_masters.py (D1 -> data/ masters, validated), ' +
+        'scripts/build_precomputed.js (-> precomputed/denomination_profiles.json) and scripts/generate_sql_seed.py (-> theocompass-api/seed.sql), serially, stopping at the first failure. ' +
+        'Uses --local for the masters export when the admin API base is loopback, the remote D1 otherwise. Never deploys or syncs remote D1/KV.',
+      parameters: {},
+      output: {
+        schema: {
+          type: 'object',
+          additionalProperties: false,
+          properties: {
+            ok: { type: 'boolean', required: true },
+            local: { type: 'boolean', required: true },
+            skipped: { type: 'boolean' },
+            reason: { type: 'string' },
+            steps: { type: 'array', required: true, items: { type: 'object' } },
+            changed: { type: 'array', required: true, items: { type: 'string' } },
+            summary: { type: 'string', required: true },
+          },
+        },
+        render: (_args, value) => [{ type: 'text', text: value.summary }],
+      },
+      timeoutMs: 900_000,
+      isConcurrencySafe: false,
+      async execute(_args, exec) {
+        const cwd = workspaceOf(exec);
+        const admin = resolveAdminConfig(pluginConfig, process.env);
+        return runExportPipeline(cwd, { local: isLocalBaseUrl(admin.baseUrl), env: process.env });
       },
     }),
   );
@@ -674,10 +744,10 @@ export function apply(ctx, config) {
     defineTool({
       name: 'tc_authoring_batch_begin',
       description:
-        'Start a parallel authoring batch: up to 4 entities of ONE stage (question-content, question-hidden or denomination-data), one independent worker per entity. ' +
+        'Start a parallel authoring batch: up to ' + MAX_BATCH_ENTITIES + ' entities of ONE stage (question-content, question-hidden or denomination-data), one independent worker per entity. ' +
         'Creates (or resumes) one review skeleton per entity and never resets an existing review. Rules enforced here: same phase only; duplicate task keys rejected; denomination slices of the same denomination must be disjoint (' +
         Object.keys(DENOMINATION_SCOPES).join(', ') +
-        '); at most 4 entities per batch; at most 4 reviews may await the reviewer\'s decision at a time (pending reviews outside this batch + new entities). ' +
+        '); at most ' + MAX_BATCH_ENTITIES + ' entities per batch; at most ' + MAX_AWAITING_REVIEW + ' reviews may await the reviewer\'s decision at a time (pending reviews outside this batch + new entities). ' +
         'Afterwards spawn at most one worker per entity and give each worker ONLY its own taskKey, its own entity rows and the pinned rules version — never sibling outputs. ' +
         'Workers resume with tc_authoring_begin, read/compute for their entity only, write only their own review checklist, and never call apply. ' +
         'Report worker progress with tc_authoring_batch_mark; render the merged paginated review with scripts/render-batch.mjs and record page submissions with tc_authoring_batch_decide. Apply stays serial, one entity at a time, via tc_authoring_apply.',
@@ -685,7 +755,7 @@ export function apply(ctx, config) {
         phase: { type: 'string', description: `One of: ${PHASE_NAMES.join(', ')}. All entities in the batch share this phase.`, required: true },
         entities: {
           type: 'array',
-          description: '1–4 entity ids (e.g. ["GOD_01","GOD_02"]) or objects { id, scope? }; scope is only for denomination-data.',
+          description: `1–${MAX_BATCH_ENTITIES} entity ids (e.g. ["GOD_01","GOD_02"]) or objects { id, scope? }; scope is only for denomination-data.`,
           required: true,
           items: {},
         },
@@ -736,7 +806,7 @@ export function apply(ctx, config) {
         const summary = [
           `Created batch ${batch.id} — ${batch.phase} — ${active} entit${active === 1 ? 'y' : 'ies'} (worker limit ${MAX_AWAITING_REVIEW}).`,
           ...view.entries.map((entry) => `- ${entry.taskKey}: ${BATCH_STATUS_LABELS[entry.status] ?? entry.status}`),
-          'Next: spawn at most one worker per entity (max 4 in flight), each with only its taskKey, its own rows and the pinned rules version; workers must not see sibling outputs. ' +
+          `Next: spawn at most one worker per entity (max ${MAX_BATCH_ENTITIES} in flight), each with only its taskKey, its own rows and the pinned rules version; workers must not see sibling outputs. ` +
             'Set each to running with tc_authoring_batch_mark. When checklists are saved, render the merged paginated view with: node plugins/theocompass-authoring/scripts/render-batch.mjs ' + batch.id + ' (add --page N for one page spec).',
         ].join('\n');
         return { ok: true, batchId: batch.id, batch, entries: view.entries, pages: view.pages, summary };
@@ -823,8 +893,8 @@ export function apply(ctx, config) {
       description:
         'Record a submitted merged review page for a batch. Pass the genui action\'s fields object unchanged (field ids are prefixed e<index>_ per batch entity: e0_d_<sanitized item key>, e0_c_<...>, e0_review_note). ' +
         'Routes each entity\'s fields to its own review and stores decisions/comments/notes separately per entity; blank decision fields are ignored; unknown or malformed values abort with nothing written. ' +
-        'Skimmed items (score 0-3) have no controls: after a page submission, record them as implement with tc_authoring_checklist_decide unless the reviewer\'s overall note asks for details or a different decision. ' +
-        'This only records the reviewer\'s decisions; applying stays a separate serial step (tc_authoring_apply one entity at a time).',
+        'Exception-based review: listed deterministic-clean items have no controls and are automatically recorded as implement (auto: true) for every entity whose resulting overall note is empty, unless the item was explicitly decided in this submission; a non-empty overall note leaves that entity\'s listed items pending for follow-up. Carded items (score 7-10 or targeted by a deterministic rule error) keep their decision. ' +
+        'This only records the reviewer\'s decisions; apply every approved review serially in one call with tc_authoring_apply_batch.',
       parameters: {
         batchId: { type: 'string', description: 'Batch id returned by tc_authoring_batch_begin.', required: true },
         fields: { type: 'object', description: 'The fields object from the [genui-action] save_batch_<batchId> submission.', required: true },
@@ -913,7 +983,9 @@ export function apply(ctx, config) {
             errors.push(...applied.errors.map((message) => `${entity.taskKey}: ${message}`));
             continue;
           }
-          writes.push({ entity, review, items: applied.items, note });
+          const effectiveNote = note === undefined ? review.note ?? '' : note;
+          const auto = autoApproveClean(review.phase, applied.items, { decidedKeys: Object.keys(decisions), note: effectiveNote });
+          writes.push({ entity, review, items: auto.items, note, autoApproved: auto.autoApproved, autoPaused: auto.autoApproved.length === 0 && String(effectiveNote).trim() !== '' });
         }
         if (errors.length > 0) throw new Error(`Decisions not recorded:\n- ${errors.join('\n- ')}`);
         if (writes.length === 0) {
@@ -927,9 +999,15 @@ export function apply(ctx, config) {
             ...(write.note === undefined ? {} : { note: write.note }),
             items: write.items,
           });
-          const summary = describeReview(next);
-          recorded.push({ taskKey: next.taskKey, summary, review: next });
-          lines.push(summary);
+          const base = describeReview(next);
+          const autoText =
+            write.autoApproved.length > 0
+              ? ` Auto-approved ${write.autoApproved.length} deterministic-clean listed item(s) as Implement.`
+              : write.autoPaused
+                ? ' Overall note present: listed items left pending for follow-up.'
+                : '';
+          recorded.push({ taskKey: next.taskKey, summary: base + autoText, review: next });
+          lines.push(base + autoText);
         }
         return {
           ok: true,
