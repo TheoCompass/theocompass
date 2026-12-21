@@ -142,7 +142,7 @@ changing its decision. Comments and decisions travel with the item.
 | --- | --- | --- | --- |
 | 1 | `theol_cons_lib` | **Progressive** — Scripture is read alongside modern scholarship and experience, and doctrine may be revised in light of them. | **Orthodox** — Scripture and the historic creeds are received as settled authority; doctrine is preserved, not rewritten. |
 | 2 | `social_cons_lib` | **Liberal** — Ethics centre on justice, inclusion, and personal autonomy. | **Conservative** — Ethics centre on traditional sexual and family norms, treated as binding teaching. |
-| 3 | `counter_pro_modern` | **Accommodating** — The church should restate its faith in the culture's language and forms. | **Counter-Cultural** — The church should stand against secular culture's assumptions rather than adapt to them. |
+| 3 | `counter_pro_modern` | **Accommodating** — The church should restate its faith in contemporary culture's language and forms, adapting to today's cultural assumptions. | **Counter-Cultural** — The church should stand against secular culture's assumptions rather than adapt to them. |
 | 4 | `super_nat` | **Naturalistic** — God works through ordinary natural processes; miracle accounts are read as symbol or history. | **Supernatural** — Miracles, healing, and spiritual forces are expected to be active today. |
 | 5 | `cult_sep_eng` | **Engaged** — Christians should work inside political and social institutions to shape them. | **Separatist** — Christians should keep their distance from worldly institutions, politics included. |
 | 6 | `cleric_egal` | **Congregational** — Final authority sits with the congregation or the individual believer. | **Hierarchical** — Authority flows through an ordered chain of bishops or elders. |
@@ -156,6 +156,14 @@ changing its decision. Comments and decisions travel with the item.
 Short names used for the same axes in prose: 1 Theology, 2 Society, 3 Culture,
 4 Worldview, 5 Politics, 6 Polity, 7 Salvation, 8 Focus, 9 Worship,
 10 Sacraments, 11 Scripture, 12 Practice.
+
+**The culture axis is judged against today's culture.** On `counter_pro_modern`,
+score the option's stance toward *contemporary* culture. Resisting an ancient or
+biblical-era culture's norms (for example, appealing to equality against the
+first-century social order) does not make an option Counter-Cultural: an option
+that rejects the historical culture while adopting the assumptions of today's
+culture is Accommodating. Counter-Cultural means standing against the
+contemporary secular culture's assumptions.
 
 The two meta-axes on the fingerprint — **Tolerance** (13th) and **Certainty**
 (14th) — are computed from the per-answer certainty and tolerance labels
@@ -181,6 +189,14 @@ The two meta-axes on the fingerprint — **Tolerance** (13th) and **Certainty**
   "looks reasonable" is not validation. Each number must be the closest honest
   position the axis supports; if the evidence only supports a rough range,
   narrow it or do not approve it.
+- **Score the option's operative claim, not its label or tone.** Read each
+  option's full description and score what it says the act, church, or God
+  actually does. A short label or traditional-sounding wording does not raise
+  or lower a score on its own. For example, "Baptism does not save; it pictures
+  new birth and seals God's promise" can be less supernatural and more symbolic
+  than "Baptism is when a repentant believer receives God's forgiveness,"
+  because the description says the sign can stand apart from the grace it
+  shows.
 - **`N/A` is "this axis does not apply to this option". `0` is a real pole
   position.** On an axis the question drops, the option cells are `N/A` — never
   `0`. Never use `0` as the marker for "not applicable".
@@ -246,6 +262,13 @@ and is never used for "not applicable" in `hidden_dimensions`.
 
 - The rating is about discrimination, not about how "important" the axis is in
   general.
+- **A secondary but real axis is kept at a lower weight, not dropped.** An
+  axis does not have to be the question's main driver to be kept: if it
+  explains part of the option structure, even partially or imperfectly, keep it
+  at a positive weight that reflects that weaker discrimination. Do not drop an
+  axis merely because another axis discriminates more strongly or because the
+  fit is imperfect. Use ties only where options genuinely hold the same stance
+  on that axis; never use a tie for uncertainty.
 - **Check the value itself, not just the verdict.** Read the actual number
   against the option-scoring list: its spread, the number of separated levels,
   and the tie groups. A weight is never accepted because it falls
