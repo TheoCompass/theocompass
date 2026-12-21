@@ -17,6 +17,7 @@
 import { AXIS_NOT_APPLICABLE, AXIS_NUMBER, axisValueError } from './axes.js';
 import { AXIS_KEYS } from './labels.js';
 import { answerScoringPairingError } from './pairing.js';
+import { isAxisNA } from './scoring.js';
 import { didYouMean, fail, preview } from './text.js';
 
 /** The three mode flags, in display order. */
@@ -66,6 +67,10 @@ export function filledAxisCount(scoring) {
   if (scoring === null || typeof scoring !== 'object') return 0;
   let count = 0;
   for (const axis of AXIS_KEYS) {
+    if (isAxisNA(scoring[axis])) {
+      count += 1;
+      continue;
+    }
     const raw = String(scoring[axis] ?? '').trim();
     if (raw === '') continue;
     if (AXIS_NOT_APPLICABLE.test(raw) || axisWeight(raw) !== null) count += 1;
@@ -249,6 +254,7 @@ export function validateQuestion(record, context) {
       errors.push(fail(row, 'answer_scoring', finding.rule, finding.message));
     } else if (scoring !== null) {
       for (const axis of AXIS_KEYS) {
+        if (isAxisNA(scoring?.[axis])) continue;
         const finding = axisValueError(axis, scoring?.[axis]);
         if (finding !== null) errors.push(fail(row, axis, finding.rule, finding.message));
       }
