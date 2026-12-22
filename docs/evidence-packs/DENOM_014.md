@@ -66,3 +66,14 @@ Status: **reviewed evidence ledger (quick scope) — structured single source of
 ## 4. Classification note
 
 Sethian texts vary, and Irenaeus, Hippolytus, Plotinus and Epiphanius are hostile witnesses. Rows whose Sources cell lists catalogue IDs are sourced answers (no inference label); rows with Sources — are inferred from Sethian world-rejection and contemplative practice with a specific explanation at Not Sure, Leaning or Pretty Sure.
+
+
+## 5. Additional legacy answers (outside the quick scope)
+
+These rows pre-existed in the public record but were not part of the 30-question
+quick review. They are listed here so every answer displayed on the page has a
+recorded provenance; they are not included in the one-pass quick prompt.
+
+| Q | Question | Certainty | Tolerance | Option | Sources | Note |
+|---|---|---|---|---|---|---|
+| GOD_04 | How does God relate to the created world and human actions? | Certain | Salvation issue | GOD_04_A07 — A distant High God; the material world is flawed or evil | S1 | The Apocryphon of John contrasts the transcendent Father with Yaldabaoth, the ignorant creator of the material world. Cited 2026-12-22 from the §2 catalogue. |

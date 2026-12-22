@@ -73,10 +73,12 @@ format, parsed by `scripts/evidence-pack.mjs` (`parseEvidencePack`) and required
 by the one-pass authoring workflow (`scripts/onepass.mjs`):
 
 - **§2 Source catalogue** — table `| ID | Citation | URL | Strength | Authoritative for |`. Every written source is one row with an `S#` id, a real URL and a strength label.
-- **§3 Question ledger (quick scope)** — table `| Q | Question | Sources | Inference / basis |`, one row per quick question.
+- **§3 Question ledger (quick scope)** — table `| Q | Question | Certainty | Tolerance | Option(s) | Sources | Inference basis |`, one row per quick question.
+  - `Certainty` is `Certain`, `Pretty Sure`, `Leaning` or `Not Sure`; `Tolerance` is `Discerning`, `Charitable`, `Extremely Accepting`, `Opposed` or `Salvation issue`. `Option(s)` lists the chosen option id(s) from the question bank.
   - If `Sources` lists catalogue ids (`S1, S3`), the row is **sourced**: the answer is written from those sources, the inference cell is `—`, and the stored citation carries the real URL with no inferred flag. Confidence may be `Certain` only when a listed source is `primary` or `strong_secondary`; a secondary-only row caps at `Pretty Sure`.
   - If `Sources` is `—`, the row is **inferred**: there is no direct source for that stance, and the inference cell is a specific 10–25-word explanation of WHY from the body's known authorities, practices or rejections. No source id is attached; the stored citation is an inferred basis (no URL, `is_inferred = 1`). Certainty may be `Not Sure`, `Leaning` or `Pretty Sure`, never `Certain`.
   - A row is never both. Inference is not silence: an inferred row still selects an option.
+- **§5 Additional legacy answers** (when present) — non-quick rows that already existed in the public record (for example `GOD_04` on DENOM_011–015). They document the primary source for those visible answers and are outside the one-pass quick prompt and validator.
 
 The one-pass prompt is generated from these tables only. Provenance is fixed by
 the pack, not by the drafting model: it cannot label a sourced row inferred or
