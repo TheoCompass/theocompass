@@ -370,3 +370,22 @@ Tests: `test/gold.test.mjs` covers the gold fixture, scoring and the blind
 verification packet/verdict scoring.
 
 Docs: `docs/AUTHORING_VERIFIER.md` documents the cap-aware packet semantics and the first blind run finding.
+
+## Cost round: per-question evidence excerpts
+
+`node scripts/evidence-excerpts.mjs <DENOM_ID> [--pack <file>] [--out <dir>] [--json]`
+splits a researched pack (`docs/evidence-packs/<ID>.md`) into one small file per
+question under `.theocompass/authoring/evidence/<ID>/`:
+
+- `<QID>.md` — that question's ledger row verbatim, only the §4 caution lines
+  that name it, and the §2 sources its evidence points at (compact: title,
+  URL, strength). Falls back to `_sources.md` when nothing matches
+  automatically.
+- `_index.md` — bytes, caution count, matched sources, and a flag for rows
+  whose ledger cell says TODO/unverified; read this first.
+- `_sources.md` — every §2 source as one compact line (URL + strength).
+- `_shared-cautions.md` — cautions that name no question.
+
+A drafter opens the excerpt for the rows that need judgment instead of reading
+the whole 26–54 KB pack. The script decides nothing. Tests:
+`test/evidence-excerpt.test.mjs`.

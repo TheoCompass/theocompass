@@ -162,23 +162,37 @@ and applied everything through the admin API + export pipeline on local D1
 - Cost (from worker session logs; verifier-session cost not yet measured):
   the five drafter workers used 392 model steps, 472,888 output tokens and
   52.95M total tokens in sum — on average **78 steps, 94.6K output tokens and
-  10.6M total tokens per denomination**. Against the baseline in §1 (~112.9K
-  output and ~15.0M total per completed review) that is ~0.84× output and ~0.70×
-  total: **the 10×/100× efficiency target was not reached by this pilot**, which
-  mainly validates the accuracy gate. The lead session and the 5 blind
+  10.6M total tokens per denomination**. The lead session and the 5 blind
   verifiers are not in that figure (the `--since` window also counts the whole
   lead session, so it overstates pilot cost).
+- **⚠ These pilot cost numbers are contaminated and do not measure steady-state
+  drafting cost.** While the pilot ran, the harness process still held the
+  previous build of the authoring plugin: `tc_authoring_checklist_save` rejected
+  the new sparse `proposals` input ("items must not be empty"). Each drafter
+  therefore had to read plugin/rules code, build and debug materialisation
+  scripts in `/tmp`, and call the plugin through `/tmp/tc-drive.mjs` via bash.
+  Of the five workers' 396 tool calls, 298 were bash commands and **210 of those
+  (70 %) were tooling workarounds** (reading `plugins/theocompass-authoring`,
+  `shared/rules`, `docs/DATA_AUTHORING_RULES.md`, `tc-drive`, or calling
+  `tc_authoring_*` through bash); direct `tc_authoring_*` tool calls numbered
+  only 4–8 per worker. Read-only evidence: session logs under
+  `~/.dsh/sessions/--Users-orian-Projects-TheoCompass--/` (workers
+  `3ac8d8ab`, `57d47652`, `76daaec9`, `83a9af10`, `c7a6b6c6`).
+  The figures above are therefore an **upper bound of an incident-affected
+  run**, not a cost measurement of the v2 workflow. A clean re-measurement needs
+  a harness restart (to drop the cached plugin module) before drafting another
+  batch.
 
 ## 7. Next steps (proposed)
 
 1. User spot-checks the 9 blind-verifier rejections (and samples implement
    verdicts) — the pilot's accuracy evidence so far is the verifier agreement,
    not an external ground truth.
-2. Close the cost gap before scaling out: the dominant drafter cost is reading
-   the whole evidence pack and emitting card rationales; per-question evidence
-   excerpts and a tighter card threshold are the next cost experiments, to be
-   re-measured on the same 5 packs.
-3. Then extend in small batches (5–10 denominations), quick scope first, with
+2. Restart the DSH process once so the harness loads the committed plugin build
+   (its in-process module cache still serves the pre-v2 `index.js`), then
+   re-measure the drafting cost on the same five packs to replace the
+   incident-contaminated numbers above.
+3. Extend in small batches (5–10 denominations), quick scope first, with
    the user naming quick/standard/deep each time; `standard` (30 Q) and `deep`
    (65 Q) scopes have no pilot yet.
 4. Commit or revert the pilot export (`DENOM_032/068/102/144/153` changes in
@@ -196,3 +210,66 @@ and applied everything through the admin API + export pipeline on local D1
   → `tc_authoring_apply_batch {batchId}` → masters:export 6.5s, build:precomputed 6.0s,
   generate:seed 0.6s; `sqlite3` verified 312 new `source_refs` rows (410 total) and
   that rejected rows kept their original values.
+
+## 8. Cost round (2026-12-22, after the pilot commit)
+
+### 8.1 Per-question evidence excerpts (implemented)
+
+`plugins/theocompass-authoring/scripts/evidence-excerpts.mjs` splits a researched
+pack into one compact file per question:
+
+```
+node plugins/theocompass-authoring/scripts/evidence-excerpts.mjs DENOM_068
+# → .theocompass/authoring/evidence/DENOM_068/{CHR_01.md, …, _index.md, _sources.md, _shared-cautions.md}
+```
+
+Each excerpt carries only that question's ledger row, the §4 caution lines that
+name it, and the §2 sources its evidence points at (acronyms like `CCC` / `LG`
+and title words are matched; ambiguous words that appear in many source titles
+are ignored). Sources that cannot be matched automatically fall back to
+`_sources.md`, a compact list of every §2 source with URL and strength.
+Cautions naming no question go to `_shared-cautions.md`. `_index.md` lists
+bytes, caution count, matched sources, and a flag for rows whose ledger cell
+says TODO/unverified. Nothing is decided by the script; cell text is verbatim
+(with markdown `**`/backticks removed in titles and bullets).
+
+| Pack | Pack bytes | Avg excerpt bytes | Min–Max | `_sources.md` | Excerpts with 0 auto-matched sources |
+|---|---|---|---|---|---|
+| DENOM_001 | 11,103 | 681 | 544–1,054 | 0 (2 prose entries, citations inline) | 0 |
+| DENOM_032 | 27,072 | 1,450 | 858–2,460 | 2,946 | 0 |
+| DENOM_068 | 25,943 | 1,848 | 741–3,496 | 1,782 | 0 |
+| DENOM_102 | 30,919 | 1,361 | 649–3,173 | 3,067 | 5 (AC/FC abbreviations) |
+| DENOM_144 | 29,308 | 1,283 | 634–2,629 | 1,971 | 14 (BF&M abbreviation) |
+| DENOM_153 | 53,829 | 3,614 | 1,446–5,301 | 5,746 | 0 |
+
+Reading one question's evidence therefore costs roughly 0.5–5 KB instead of
+26–54 KB for the whole pack (plus ~2–6 KB one-time for `_sources.md` when a URL
+is needed). Tests: `test/evidence-excerpt.test.mjs` (2 tests).
+
+### 8.2 Card threshold — data says do not raise it
+
+Across the 600 pilot items there were 107 changes (97 applied, 10 rejected by
+the blind verifier) and 107 cards. Change items by drafter score: 1→2 (0
+rejected), 5→37 (3 rejected), 6→6 (1 rejected), 7→48 (4 rejected), 8→13 (2
+rejected), 9→1 (0 rejected). Simulation of the card gate (`score >= T`):
+
+| Threshold | Cards | Change cards | Rejected change items still carded | Change items listed & auto-approved | Verifier-rejected changes that drop off the card list |
+|---|---|---|---|---|---|
+| ≥5 | 156 | 105 | 10 | 2 | 0 |
+| ≥6 | 114 | 68 | 7 | 39 | 3 |
+| ≥7 (current) | 107 | 62 | 6 | 45 | 4 (caught only by the lead's later overrides) |
+| ≥8 | 15 | 14 | 2 | 93 | 8 |
+| ≥9 | 1 | 1 | 0 | 106 | 10 |
+
+**Raising the threshold to 8 would cut cards by 86 % (107→15) but would let 8 of
+the 10 verifier-rejected changes through un-reviewed.** The threshold is an
+accuracy gate, not a cost knob, so it stays at 7. If anything, moving it to 6
+costs only 7 more cards across 600 items (+6.5 %) and puts the one rejected
+score-6 change on the card list — a small accuracy gain, not a cost saving.
+
+### 8.3 What is left for the next cost step
+
+- Re-measure drafting cost cleanly after the DSH restart (§7 item 2), using the
+  excerpt files (`_index.md` first) so workers open only the excerpts they need.
+- The clean-run budget to beat: baseline §1 ~112.9K output / ~15.0M total per
+  completed review; pilot-drafters (contaminated) 94.6K output / 10.6M total.
