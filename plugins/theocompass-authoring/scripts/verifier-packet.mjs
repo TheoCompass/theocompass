@@ -15,10 +15,12 @@
  * Verdict file format:
  *   { "verdicts": [ { "key": "<item key>", "verdict": "implement" | "not_implement", "reason": "..." } ] }
  */
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, isAbsolute, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { execFileSync } from 'node:child_process';
 import { flaggedTargets, isCardItem } from '../lib/render.js';
+import { certaintyCapFor } from '../../../shared/rules/provenance.js';
 
 const SCRIPT = fileURLToPath(import.meta.url);
 const ROOT = resolve(dirname(SCRIPT), '../../..');
@@ -28,6 +30,11 @@ export const VERIFIER_INSTRUCTIONS = [
   'You see only the proposed change, the evidence the drafter cited and the question context. You do NOT see the drafter\'s reasoning or attention score.',
   'For each item decide independently whether the proposed value is accurate, well-sourced and consistent with the evidence, or whether it must be rejected.',
   'Be sceptical: a citation that does not actually support the claim, a stance stronger than its evidence allows, or an answer text that outruns its sources is a reason to reject.',
+  'How to judge each kind of item:',
+  '- `answer_text` / `option_ids`: compare the proposed wording or selected option(s) against the cited sources. A split view (several option_ids, possibly including opposite options) is legitimate when the body genuinely teaches both views at once (e.g. different wings or rites) and the cited sources support each selected option; do not reject a selection merely because two selected options contradict each other. Reject when the sources do not support the selection or the text misstates them.',
+  '- `answer:*:certainty`: `certainty_cap` is the strongest certainty the cited evidence can support under the source-strength rules (Certain > Pretty Sure > Leaning > Not Sure). A value at or below the cap is acceptable; reject a value above the cap. Do NOT reject a certainty merely because the item itself has no citation: its evidence is the answer\'s co-cited evidence shown in `evidence`. If `certainty_cap` is null no strength is recorded, so judge whether the certainty is reasonable for the weight and number of sources.',
+  '- `answer:*:tolerance`: tolerance is how much room the stance allows for other views; it is not a citation claim. Its `evidence` is the answer\'s co-cited evidence. Accept the proposed tolerance unless it plainly contradicts the breadth or exclusivity of the selected answer and its evidence.',
+  '- Profile fields and other items: judge against the cited evidence and the proposal alone.',
   'Return strict JSON: {"verdicts":[{"key":"<item key>","verdict":"implement"|"not_implement","reason":"one short sentence"}]} covering every item exactly once.',
 ].join('\n');
 
@@ -77,6 +84,54 @@ function questionContext(brief, questionId) {
   };
 }
 
+function answerSourceKey(source) {
+  if (!source || typeof source !== 'object') return '';
+  return source.url ? `url:${source.url}` : `title:${source.title ?? ''}`;
+}
+
+/** Collect the co-cited sources of every answered question, deduplicated by url/title. */
+function collectAnswerEvidence(items) {
+  const byQuestion = new Map();
+  for (const item of items) {
+    const target = String(item?.target ?? '');
+    const m = /^answer:([^:]+):(answer_text|option_ids)$/.exec(target);
+    if (!m) continue;
+    if (!Array.isArray(item.sources)) continue;
+    const qid = m[1];
+    if (!byQuestion.has(qid)) byQuestion.set(qid, new Map());
+    const bucket = byQuestion.get(qid);
+    for (const source of item.sources) {
+      const key = answerSourceKey(source);
+      if (key && !bucket.has(key)) bucket.set(key, { ...source });
+    }
+  }
+  return byQuestion;
+}
+
+/**
+ * Recorded source strengths from the local D1 snapshot, keyed by citation text.
+ * Used only to complete packet evidence whose item sources predate the strength
+ * column; a failure (no sqlite3, no local DB) yields an empty map.
+ * @returns {Map<string, string>}
+ */
+export function loadLocalSourceStrengths(root = ROOT) {
+  const base = join(root, 'theocompass-api/.wrangler/state/v3/d1/miniflare-D1DatabaseObject');
+  if (!existsSync(base)) return new Map();
+  try {
+    const file = readdirSync(base).find((f) => f.endsWith('.sqlite'));
+    if (!file) return new Map();
+    const out = execFileSync('sqlite3', ['-json', join(base, file), 'select citation_text, source_strength from source_refs'], { encoding: 'utf8' }).trim();
+    const rows = out ? JSON.parse(out) : [];
+    const map = new Map();
+    for (const row of rows) {
+      if (row.citation_text && row.source_strength && !map.has(row.citation_text)) map.set(row.citation_text, row.source_strength);
+    }
+    return map;
+  } catch {
+    return new Map();
+  }
+}
+
 /**
  * Build the blind packet a fresh verifier session may see.
  * @param {object} review saved review JSON
@@ -86,6 +141,13 @@ function questionContext(brief, questionId) {
 export function buildVerifierPacket(review, brief = null, options = {}) {
   const flagged = flaggedTargets(review);
   const items = (review.items ?? []).filter((item) => options.all === true || isCardItem(item, flagged));
+  const strengthMap = options.strengths instanceof Map ? options.strengths : new Map(Object.entries(options.strengths ?? {}));
+  const withStrength = (source) => {
+    const copy = { ...source };
+    if (copy.strength == null && typeof copy.title === 'string' && strengthMap.has(copy.title)) copy.strength = strengthMap.get(copy.title);
+    return copy;
+  };
+  const answerEvidence = collectAnswerEvidence(review.items ?? []);
   return {
     taskKey: review.taskKey,
     phase: review.phase,
@@ -93,16 +155,21 @@ export function buildVerifierPacket(review, brief = null, options = {}) {
     instructions: VERIFIER_INSTRUCTIONS,
     items: items.map((item) => {
       const target = String(item.target ?? '');
+      const field = target.startsWith('answer:') ? target.split(':')[2] : null;
+      const qid = target.startsWith('answer:') ? target.split(':')[1] : null;
+      const own = Array.isArray(item.sources) ? item.sources.map(withStrength) : [];
+      const co = field === 'certainty' || field === 'tolerance' ? [...(answerEvidence.get(qid)?.values() ?? [])].map(withStrength) : [];
       const entry = {
         key: item.key,
         target,
         label: item.label,
         before: item.before,
         value: item.value,
-        evidence: Array.isArray(item.sources) ? item.sources.map((s) => ({ ...s })) : [],
+        evidence: own.length > 0 ? own : co,
       };
-      if (target.startsWith('answer:') && brief) {
-        const question = questionContext(brief, target.split(':')[1]);
+      if (field === 'certainty') entry.certainty_cap = certaintyCapFor(entry.evidence);
+      if (qid && brief) {
+        const question = questionContext(brief, qid);
         if (question) entry.question = question;
       }
       return entry;
@@ -225,7 +292,7 @@ function main(argv) {
       brief = null;
     }
   }
-  const packet = buildVerifierPacket(review, brief, { all: args.all });
+  const packet = buildVerifierPacket(review, brief, { all: args.all, strengths: loadLocalSourceStrengths(ROOT) });
   const text = `${JSON.stringify(packet, null, 2)}\n`;
   const out = args.out ?? join(ROOT, '.theocompass/verifier', `${String(review.taskKey).replace(/[^a-zA-Z0-9._-]+/g, '_')}.packet.json`);
   mkdirSync(dirname(out), { recursive: true });

@@ -58,7 +58,20 @@ The packet has `taskKey`, `phase`, `scope`, instructions, and `items`:
 
 - `key`, `target`, `label`, `before`, `value`
 - `evidence`: the cited sources (`title`, `url` or `inferred: true`, and the
-  source `strength` when recorded)
+  source `strength` when recorded). For `answer:*:certainty` and
+  `answer:*:tolerance` items — which carry no citations of their own — the
+  packet attaches the **answer's co-cited evidence** (union of the question's
+  `answer_text` / `option_ids` sources, deduplicated). When item sources predate
+  the strength column, the CLI completes `strength` from the local D1
+  `source_refs` table by citation text.
+- `certainty_cap` (certainty items only): the strongest certainty the attached
+  evidence can support under §3.3 (`Certain` / `Pretty Sure` / `Leaning`, or
+  `null` when no strength is recorded). The verifier accepts a value at or below
+  the cap and rejects one above it; it must not reject a certainty merely
+  because that item has no citation of its own.
+- Tolerance is not a citation claim; the verifier accepts the proposed
+  tolerance unless it plainly contradicts the breadth/exclusivity of the
+  selected answer and its evidence.
 - for `answer:*` items: `question` — id, text, and options with their answer
   text and theological label, read from the cached brief (exact slice, falling
   back to the cached full-record brief)
@@ -74,6 +87,11 @@ packet contains none of the stripped fields.
   a scope for a review, ask; do not default to deep or all.
 - Before the pilot: freeze the gold fixtures and record the baseline session
   metrics (`scripts/authoring-metrics.mjs --json`).
+- First blind run on DENOM_001 (2026-12-22): the original packet had no basis
+  for certainty/tolerance items, so the verifier rejected all 11 certainty
+  items and the one tolerance item as unsourced (agreement 48.1%). The packet
+  was then changed to attach the answer's co-evidence and `certainty_cap`; see
+  the re-run numbers in the pilot report.
 - During the pilot window: author only the named gold denominations via the v2
   plugin, then score with `scripts/eval-gold.mjs --review <saved review>` and
   measure cost with `scripts/authoring-metrics.mjs --since <pilot start ISO>`.

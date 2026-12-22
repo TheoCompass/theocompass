@@ -179,3 +179,28 @@ test('verdict reader validates shape and rejects duplicates', () => {
   );
   assert.equal(readVerdicts([{ key: 'a', verdict: 'implement' }]).get('a').verdict, 'implement');
 });
+
+test('blind packet attaches the answer co-evidence and certainty cap to certainty/tolerance items', () => {
+  const review = structuredClone(sampleReview);
+  review.items.push(
+    { key: 'q:Q1:tolerance', target: 'answer:Q1:tolerance', label: 'Q1 tolerance', before: 'Discerning', value: 'Discerning', kind: 'keep', score: 2, decision: 'implement', sources: [] },
+    { key: 'q:Q2:certainty', target: 'answer:Q2:certainty', label: 'Q2 certainty', before: 'Leaning', value: 'Leaning', kind: 'keep', score: 8, decision: 'implement', sources: [] },
+    { key: 'q:Q2:answer_text', target: 'answer:Q2:answer_text', label: 'Q2 answer text', before: 'A', value: 'A', kind: 'keep', score: 8, decision: 'implement', sources: [{ title: 'Source B', url: 'https://example.org/b' }] },
+  );
+  const packet = buildVerifierPacket(review, null, { all: true });
+  const cert = packet.items.find((i) => i.target === 'answer:Q1:certainty');
+  assert.deepEqual(cert.evidence, [{ title: 'Source A', url: 'https://example.org/a', strength: 'primary' }]);
+  assert.equal(cert.certainty_cap, 'Certain');
+  const tol = packet.items.find((i) => i.target === 'answer:Q1:tolerance');
+  assert.equal(tol.evidence.length, 1);
+  assert.equal(tol.certainty_cap, undefined);
+  assert.ok(!JSON.stringify(packet).includes('SECRET-DRAFTER-REASONING'));
+  // Legacy citations without a recorded strength can be completed from the strength map (Q2 → secondary).
+  const enriched = buildVerifierPacket(review, null, { all: true, strengths: { 'Source B': 'secondary' } });
+  const cert2 = enriched.items.find((i) => i.target === 'answer:Q2:certainty');
+  assert.equal(cert2.evidence.length, 1);
+  assert.equal(cert2.evidence[0].strength, 'secondary');
+  assert.equal(cert2.certainty_cap, 'Pretty Sure');
+  const cert2NoMap = packet.items.find((i) => i.target === 'answer:Q2:certainty');
+  assert.equal(cert2NoMap.certainty_cap, null);
+});

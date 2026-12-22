@@ -350,8 +350,10 @@ touch a real admin API or database.
   <review-path|taskKey> [--all] [--out <file>]` writes a fresh-context packet
   containing only carded items (or every item with `--all`): key, target,
   label, `before` → `value`, cited evidence with strength, and the question
-  context + options from the cached brief. Rationale, attention score,
-  comment, decision and auto flags are stripped. See
+  context + options from the cached brief. Certainty items also carry the
+  answer's co-cited evidence and `certainty_cap`; tolerance items carry the
+  co-evidence. Rationale, attention score, comment, decision and auto flags
+  are stripped. See
   `docs/AUTHORING_VERIFIER.md` for the workflow and verdict format.
 - **Verdict scoring:** `node scripts/verifier-packet.mjs <taskKey> --apply
   <verdicts.json>` compares the fresh verifier's implement / not_implement
@@ -366,3 +368,5 @@ touch a real admin API or database.
 
 Tests: `test/gold.test.mjs` covers the gold fixture, scoring and the blind
 verification packet/verdict scoring.
+
+Docs: `docs/AUTHORING_VERIFIER.md` documents the cap-aware packet semantics and the first blind run finding.

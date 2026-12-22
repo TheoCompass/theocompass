@@ -46,5 +46,22 @@ A stance may not be stronger than its **strongest** cited source allows. See
   `docs/audits/2026-12-22-denom001-source-audit.md` after source verification
   and the citation cleanup applied on 2026-12-22. Status: **audited sample**.
 
-The remaining pilot denominations still need their packs researched from
+## Pilot cohort (quick scope, researched 2026-12-22)
+
+| Pack | Denomination | Verified rows | Pure TODO rows | Notes |
+|---|---|---|---|---|
+| [DENOM_001](DENOM_001.md) | The Apostolic Church (Early Church) | 30/30 | 0 | audited sample; 97 cited refs |
+| [DENOM_032](DENOM_032.md) | Roman Catholic Church (Latin Rite) | 30/30 | 0 | vatican.va CCC + Vatican II + canon law; all rows carry official loci |
+| [DENOM_068](DENOM_068.md) | Eastern Orthodox Church | 28/30 (+1 partial) | 2 (ESC_02, SCR_07) | councils/confessions; some third-party English translations |
+| [DENOM_102](DENOM_102.md) | Lutheran Church–Missouri Synod | 29/30 | 1 (ESC_06) | Book of Concord + CTCR reports; some FAQ pages index-only |
+| [DENOM_144](DENOM_144.md) | Southern Baptist Convention | 28/30 (+1 partial) | 2 (WOR_05, WOR_06) | BF&M 2000 + resolutions; non-binding on autonomous churches |
+| [DENOM_153](DENOM_153.md) | United Methodist Church | 29/30 | 1 (CHR_19) | Book of Discipline 2020/2024 read in full; umc.org some pages search-index-only |
+
+These packs are a **source ledger for review, not corrections**: answers,
+certainty and tolerance columns were left unchanged. Each pack's §4 lists the
+wording that outruns or conflicts with the official sources. The cross-cutting
+findings (composite answer cells, over-strong certainty, misapplied loci) are
+summarised in `docs/AUTHORING_PILOT.md`.
+
+The remaining 224 denominations still need their packs researched from
 primary sources before they can be treated as evidence-complete.
