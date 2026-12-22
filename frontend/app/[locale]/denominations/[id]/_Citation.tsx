@@ -1,34 +1,29 @@
 import { BookOpen } from "lucide-react";
 import type { PublicSource } from "../_api";
 
-function shorten(text: string, max = 60): string {
-  if (text.length <= max) return text;
-  return `${text.slice(0, max - 1).trimEnd()}…`;
-}
-
 /** Only http(s) links become anchors; anything else is printed, so a stray scheme cannot navigate. */
 export function isHttpUrl(url: string): boolean {
   return url.startsWith("http://") || url.startsWith("https://");
 }
 
 /**
- * Inferred bases carry no written source: the citation text states the basis,
- * so it is printed with an "Inferred" chip instead of a link.
+ * Inferred bases carry no written source: the citation text is the explanation
+ * of why the stance was inferred, so it is printed in full with an "Inferred"
+ * chip instead of a link. Written sources are also printed in full — nothing
+ * is clipped behind an ellipsis when the citation is shown or expanded.
  */
 export function SourceAnchor({ source, label }: { source: PublicSource; label?: string }) {
-  const text = shorten(source.citation_text, 44);
   if (source.is_inferred === true || !isHttpUrl(source.url)) {
     return (
       <span
-        title={source.citation_text}
         aria-label={label ? `${label}: ${source.citation_text}` : undefined}
-        className="inline-flex min-w-0 flex-wrap items-center gap-x-1.5 gap-y-0.5 text-meta text-ink-muted"
+        className="inline-flex min-w-0 flex-wrap items-baseline gap-x-1.5 gap-y-0.5 text-meta text-ink-muted"
       >
-        <span>{text}</span>
+        <span className="min-w-0 break-words">{source.citation_text}</span>
         {source.is_inferred === true && (
           <span
-            className="meta rounded-card border border-rule px-1.5 py-[0.05rem] text-ink-soft"
-            title="Inferred basis — no written source; the basis is in the cited text"
+            className="meta shrink-0 rounded-card border border-rule px-1.5 py-[0.05rem] text-ink-soft"
+            title="Inferred — no direct written source; the text explains why this stance was inferred"
           >
             Inferred
           </span>
@@ -41,11 +36,10 @@ export function SourceAnchor({ source, label }: { source: PublicSource; label?: 
       href={source.url}
       target="_blank"
       rel="noopener noreferrer"
-      title={source.citation_text}
       aria-label={label ? `${label}: ${source.citation_text}` : undefined}
-      className="text-meta text-ink-muted underline decoration-rule-strong underline-offset-2 transition-colors hover:text-ink"
+      className="break-words text-meta text-ink-muted underline decoration-rule-strong underline-offset-2 transition-colors hover:text-ink"
     >
-      {text}
+      {source.citation_text}
     </a>
   );
 }

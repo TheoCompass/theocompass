@@ -9,18 +9,24 @@
  * tool-less subagent reply with ONE JSON object, then deterministically turn it
  * into the same sparse proposals the plugin already checks and applies:
  *
- *   node scripts/onepass.mjs prompt --ids DENOM_004,DENOM_009 --scope quick [--mode rework|full] [--out prompt.txt]
- *   node scripts/onepass.mjs save   --ids DENOM_004,DENOM_009 --scope quick --proposals reply.json [--dry-run]
+ *   node scripts/onepass.mjs prompt --ids DENOM_004,DENOM_009 --scope quick [--mode rework|inferred|full] [--out prompt.txt]
+ *   node scripts/onepass.mjs save   --ids DENOM_004,DENOM_009 --scope quick --mode rework|inferred|full --proposals reply.json [--dry-run]
  *
  * Modes
  *   rework (default)  every quick-scope answer that is a silence whose citation is
  *                     solely an inferred "No attestation" note (the lazy-silence
  *                     pattern) — re-derive the most probable stance from context.
+ *   inferred          every in-scope row that already carries an inferred citation —
+ *                     re-author it with a specific WHY explanation and a calibrated
+ *                     inference certainty (Not Sure / Leaning / Pretty Sure).
  *   full              every in-scope question of the denomination (fresh review).
  *
- * Never neutral: a probable inferred stance (Leaning + inferred basis) is always
- * preferred to silence; silence is only proposed when it is itself the most
- * probable stance, and it still carries a basis that explains why.
+ * Never neutral: a probable inferred stance is always preferred to silence; silence
+ * is only proposed when it is itself the most probable stance. Silence (blank
+ * answer) and inference (a chosen stance with an inferred basis) are distinct:
+ * an inference is never labelled "silence". Certainty of an inferred stance is
+ * Not Sure, Leaning or Pretty Sure depending on how strongly the body's known
+ * beliefs and practices support it — never Certain.
  */
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
@@ -129,6 +135,24 @@ export function reworkTargets(db, id, scope, validQids) {
   return [...out].filter((qid) => validQids(qid));
 }
 
+/** Rows whose answer cites an inferred basis: re-author their explanation and certainty. */
+export function inferredTargets(db, id, scope, validQids) {
+  const where = inScopeWhere(scope).replaceAll('include_quick', 'q.include_quick').replaceAll('include_standard', 'q.include_standard');
+  return db
+    .prepare(
+      `select distinct a.question_id from denomination_answers a
+       join questions q on q.id = a.question_id
+       join source_refs r on r.table_name = 'denomination_answers'
+         and r.row_id = a.denomination_id || '|' || a.question_id
+         and r.field_name = 'answer' and r.is_inferred = 1
+       where a.denomination_id = ? and ${where}
+       order by q.display_order_quick`,
+    )
+    .all(id)
+    .map((r) => r.question_id)
+    .filter((qid) => validQids(qid));
+}
+
 /* ------------------------------------------------------------------ packs */
 
 function parsePack(id) {
@@ -186,14 +210,14 @@ const INSTRUCTIONS = [
   '## Rule digest (binding)',
   '- Every listed question ID must get exactly one row. Choose option ids ONLY from that question\'s option list. Usually one option; several only when the body genuinely holds both (selecting two opposing options is almost always wrong).',
   '- EVIDENCE ORDER: primary source → solid secondary source → inference. These rows have no direct written attestation, so infer the MOST PROBABLE stance from the denomination\'s context: family, founding setting, region, accepted authorities, practices, what it explicitly rejected. Think like a careful historian of this tradition; avoid generic stereotypes about its family.',
-  '- NEVER TREAT AN ANSWER AS NEUTRAL. Silence is not a neutral midpoint: it scores 50, far from pole positions and near centrist bodies, distorting every comparison. A probable inferred stance at low certainty is ALWAYS better than silence. If the body probably holds a stance, choose the best option and set c=L (Leaning).',
-  '- Silence is allowed ONLY when the most probable stance is genuinely silence: (a) apathetic — the question does not apply to this body: c=N, t=D, opts []; or (b) hostile — the body rejects the question\'s premise: c=C, t=O, opts []. Silence must be argued (WHY it is, or why the question does not apply); "sources do not mention it" is NEVER a reason for silence.',
-  '- Certainty: c=N (Not Sure), L (Leaning), P (Pretty Sure), C (Certain). Inferred answers are capped at L; use P/C only for a hostile silence pair.',
+  '- NEVER TREAT AN ANSWER AS NEUTRAL. Silence is not a neutral midpoint: it scores 50, far from pole positions and near centrist bodies, distorting every comparison. A probable inferred stance is ALWAYS better than silence. If the body probably holds a stance, choose the best option and set its certainty from how strongly the context supports it (see below).',
+  '- Silence and inference are TWO DIFFERENT THINGS. An inferred stance selects an option; it is never written as a silence and never labelled "silence inferred". Silence is allowed ONLY when the most probable stance is genuinely silence: (a) apathetic — the question does not apply to this body: c=N, t=D, opts []; or (b) hostile — the body rejects the question\'s premise: c=C, t=O, opts []. Silence must be argued (WHY it is, or why the question does not apply); "sources do not mention it" is NEVER a reason for silence.',
+  '- Certainty: c=N (Not Sure), L (Leaning), P (Pretty Sure), C (Certain). For an INFERRED stance use N, L or P according to how strongly the body\'s known authorities, practices and rejections imply this stance: N = plausible but thin; L = a reasonable contextual inference; P = the known position strongly implies it. Never C (Certain) for an inference — Certain is only for a written primary/strong_secondary source, or the hostile-silence pair C+O. Rate the inference itself, not the absence of a quote.',
   '- ' + TOL_GLOSS,
   '- Output per row: [QID, c, t, [option ids], why, basis]',
   '   why   = rationale, <= 18 words: what the body holds/rejects and why that option is the probable stance (or why silence). No invented quotes, no URLs, no citations you cannot support.',
-  '   basis = inferred citation title, <= 12 words, naming the contextual basis (e.g. "Nazoraean Jewish-Christian Torah observance; Epiphanius Pan. 29"). Never "no attestation", never a URL unless it appears above.',
-  '- Reply with ONLY one JSON object (no markdown fences, no commentary): {"DENOM_XXX":[["QID","L","D",["OPT_ID"],"why","basis"], ...], ...}',
+  '   basis = THE VISIBLE INFERENCE EXPLANATION for an inferred stance: one specific sentence, 10-45 words, saying WHY this stance follows from THIS denomination\'s known history, authorities, practices or explicit rejections — name the concrete belief/practice and link it to the stance on this question. Example: "Historians reconstruct their general afterlife framework from their strict adherence to Second Temple Judaism and their rejection of Pauline theology…". Write it as a complete sentence a curious reader can understand. NOT a bare citation list, NOT "inferred from context", NEVER "no attestation", NEVER "silence inferred", no URLs. For a genuine silence, state why it is a silence.',
+  '- Reply with ONLY one JSON object (no markdown fences, no commentary): {"DENOM_XXX":[["QID","P","D",["OPT_ID"],"why","basis"], ...], ...}',
 ].join('\n');
 
 export function buildPrompt(ids, scope, mode = 'rework') {
@@ -203,6 +227,7 @@ export function buildPrompt(ids, scope, mode = 'rework') {
   const targets = {};
   for (const id of ids) {
     if (mode === 'rework') targets[id] = reworkTargets(db, id, scope, (qid) => qById.has(qid));
+    else if (mode === 'inferred') targets[id] = inferredTargets(db, id, scope, (qid) => qById.has(qid));
     else targets[id] = questions.map((q) => q.id);
   }
   const needed = new Set();
@@ -227,7 +252,7 @@ export function buildPrompt(ids, scope, mode = 'rework') {
       if (pack.status) parts.push(`Researcher status: ${pack.status}`);
       if (pack.sources.length) parts.push(`Sources studied: ${pack.sources.join(' ;; ')}`);
     }
-    parts.push(`Rows to author (${mode === 'rework' ? 'currently lazy-silence; re-derive each' : 'full ' + scope + ' scope'}):`, '');
+    parts.push(`Rows to author (${mode === 'rework' ? 'currently lazy-silence; re-derive each' : mode === 'inferred' ? 'currently inferred stance; re-author each with a specific WHY explanation and calibrated certainty' : 'full ' + scope + ' scope'}):`, '');
     const rows = targets[id];
     const ledger = pack?.ledger ?? {};
     for (const qid of rows) {
@@ -243,7 +268,7 @@ export function buildPrompt(ids, scope, mode = 'rework') {
 
 /* ------------------------------------------------------------------ save */
 
-function validateReply(reply, ids, targets, questionsById, scope) {
+export function validateReply(reply, ids, targets, questionsById, scope) {
   const errors = [];
   const parsed = {};
   for (const id of ids) {
@@ -270,8 +295,12 @@ function validateReply(reply, ids, targets, questionsById, scope) {
       if (w === '') errors.push(`${where} ${qid}: why is required`);
       if (b === '') errors.push(`${where} ${qid}: basis is required`);
       if (words(w) > 50) errors.push(`${where} ${qid}: why is ${words(w)} words (max 50)`);
-      if (words(b) > 16) errors.push(`${where} ${qid}: basis is ${words(b)} words (max 16)`);
-      if (/^https?:\/\//i.test(b)) errors.push(`${where} ${qid}: basis must name a contextual basis, not a URL`);
+      if (words(b) > 45) errors.push(`${where} ${qid}: basis/explanation is ${words(b)} words (max 45)`);
+      if (words(b) < 10) errors.push(`${where} ${qid}: basis/explanation is ${words(b)} words — write a specific 10-45 word explanation of WHY this stance is held/inferred`);
+      if (/^https?:\/\//i.test(b)) errors.push(`${where} ${qid}: basis must be an explanation, not a URL`);
+      if (/\bno attestation\b|\bsilence inferred\b|\binferred from (?:the )?context\b|\bgeneral context\b/i.test(b)) {
+        errors.push(`${where} ${qid}: explanation is generic/forbidden ("no attestation", "silence inferred" or "inferred from context"); state the specific belief/practice and why it implies this stance`);
+      }
       const silent = opts.length === 0;
       if (silent) {
         const pair = CERT[c] + '+' + TOL[t];
@@ -279,8 +308,11 @@ function validateReply(reply, ids, targets, questionsById, scope) {
           errors.push(`${where} ${qid}: empty opts requires a silence pair (N+D apathetic or C+O hostile), got ${pair}`);
         }
       } else {
-        if (CERT[c] !== 'Not Sure' && CERT[c] !== 'Leaning') {
-          errors.push(`${where} ${qid}: inferred answer certainty capped at Leaning (got ${CERT[c]}) — use c=L for a probable stance`);
+        if (CERT[c] === 'Certain') {
+          errors.push(`${where} ${qid}: an inferred stance cannot be Certain (got Certain) — use c=P (Pretty Sure), c=L (Leaning) or c=N (Not Sure) by how strongly the context supports it`);
+        }
+        if (!['Not Sure', 'Leaning', 'Pretty Sure'].includes(CERT[c])) {
+          errors.push(`${where} ${qid}: bad certainty ${JSON.stringify(c)} for an answered row`);
         }
       }
       normalized.push({ qid, c: CERT[c], t: TOL[t], opts: opts.map(String), why: w, basis: b });
@@ -361,7 +393,9 @@ async function save(ids, scope, replyFiles, dryRun) {
   const mode = process.env.ONEPASS_MODE || 'rework';
   const targets = {};
   for (const id of ids) {
-    targets[id] = mode === 'rework' ? reworkTargets(db, id, scope, (qid) => qById.has(qid)) : questions.map((q) => q.id);
+    targets[id] = mode === 'rework' ? reworkTargets(db, id, scope, (qid) => qById.has(qid))
+      : mode === 'inferred' ? inferredTargets(db, id, scope, (qid) => qById.has(qid))
+      : questions.map((q) => q.id);
   }
   const v = validateReply(reply, ids, targets, qById, scope);
   if (!v.ok) {
@@ -412,7 +446,7 @@ async function main() {
   };
   const flag = (name) => argv.includes('--' + name);
   if (!cmd || !['prompt', 'save'].includes(cmd)) {
-    console.error('usage: onepass.mjs prompt|save --ids DENOM_004,DENOM_009 --scope quick [--mode rework|full] [--out file] [--proposals file ...] [--dry-run]');
+    console.error('usage: onepass.mjs prompt|save --ids DENOM_004,DENOM_009 --scope quick [--mode rework|inferred|full] [--out file] [--proposals file ...] [--dry-run]');
     process.exit(2);
   }
   const ids = parseIds(arg('ids'));

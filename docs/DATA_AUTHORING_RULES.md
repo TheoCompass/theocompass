@@ -440,10 +440,20 @@ split they are shared by all the selected options and are not split per option.
   source is found, first seek a solid secondary source (settled scholarship,
   reference works, surveys). If none supports a stance, infer the most probable
   stance from the denomination's context: family, founding setting, accepted
-  authorities, practices and what it explicitly rejects. Set certainty at most
-  `Leaning` and attach an inferred citation whose title states the basis
-  (`{title, inferred: true}`). Always check that the inference is probably a
-  real fact rather than a stereotype; never record a stereotype.
+  authorities, practices and what it explicitly rejects. Attach an inferred
+  citation (`{title, inferred: true}`) whose title is a **specific
+  explanation of why** the stance is inferred: a complete sentence (10–45
+  words) naming the concrete belief, practice, authority or rejection of this
+  body and how it yields this stance — e.g. "Historians reconstruct their
+  general afterlife framework from their strict adherence to Second Temple
+  Judaism and their rejection of Pauline theology…". A bare citation list,
+  "inferred from context", "no attestation" or "silence inferred" is not an
+  explanation. Set certainty by how strongly the context supports the
+  inference: `Not Sure`, `Leaning` or `Pretty Sure` (never `Certain` — see the
+  caps below). Always check that the inference is probably a real fact rather
+  than a stereotype; never record a stereotype. **Silence and inference are
+  different things:** a silence leaves the answer blank; an inferred stance
+  selects an option and is never labelled a silence.
   **A probable inferred stance at low certainty is always better than a neutral
   stance.** A midpoint is not neutral: 50 diverges from denominations at the
   poles and converges to denominations at 50, which is not always true. A
@@ -453,8 +463,8 @@ split they are shared by all the selected options and are not split per option.
   evidence. Never treat an answer as neutral.
 - **Inferred flag** — every inferred stance must be flagged so the reviewer
   can filter it. This requires a new `is_inferred` column on `source_refs`
-  (inference with no written source: a provenance row whose citation text
-  describes the basis, URL empty, `is_inferred = 1`). See
+  (inference with no written source: a provenance row whose citation text is
+  the explanation of why the stance was inferred, URL empty, `is_inferred = 1`). See
   [Implementation requirements](#implementation-requirements).
 
 **Certainty caps:**
@@ -465,10 +475,15 @@ split they are shared by all the selected options and are not split per option.
 | Strong secondary source where scholarship is settled | `Certain` |
 | Credible secondary sources (not settled/strong) | `Pretty Sure` |
 | Debated/contested secondary sources | `Leaning` |
-| Inferred stance (no primary source) | `Leaning` — never `Certain` |
+| Inferred stance (no written source) | `Pretty Sure` — never `Certain`; use `Not Sure` or `Leaning` when the context is weaker |
 
-`Not Sure` remains available for weakly supported cases. Anything inferred or
-contested tops out at the cap regardless of how plausible it feels. The caps are
+`Not Sure` remains available for weakly supported cases and is the right label
+for a thin inference. An inferred stance is not automatically `Leaning`: rate
+the inference itself — `Not Sure` when plausible but thin, `Leaning` when a
+reasonable contextual inference, `Pretty Sure` when the body's known
+authorities, practices and rejections strongly imply it. It can never be
+`Certain`, which requires a primary or strong secondary written source.
+Contested secondary sources top out at `Leaning`. The caps are
 judged against the sources recorded on the answer (§3.3); certainty and
 tolerance carry no citations of their own. **Silences are judged by the same
 cap:** a hostile silence states `Certain` (with `Opposed`) and therefore needs
@@ -483,7 +498,8 @@ strength is stored per citation in `source_refs.source_strength` (migration
 `0014_source_refs_strength.sql`), with the vocabulary `primary`,
 `strong_secondary`, `secondary`, `contested` and `inferred`. Written sources
 saved without a strength default to `secondary`; an inferred basis is always
-`inferred` and cannot be `Certain` or `Pretty Sure`. Legacy citations that
+`inferred` and caps at `Pretty Sure` (so `Not Sure`, `Leaning` and
+`Pretty Sure` are allowed; `Certain` is rejected). Legacy citations that
 carry no recorded strength are left out of the cap judgement until a strength
 is recorded. The strongest cited source sets the cap; `Not Sure` is always
 allowed.

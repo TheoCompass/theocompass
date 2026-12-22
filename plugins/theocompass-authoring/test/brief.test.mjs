@@ -122,7 +122,9 @@ test('buildBrief: denomination brief respects scope (metadata vs all) and labels
   assert.match(digest, /Not Sure \+ Discerning|Not Sure \+ Discerning/);
   assert.match(digest, /Certain \+ Opposed/);
   assert.match(digest, /split view \(answer drawn from more than one option.*every selected option id.*evidence sources/);
-  assert.match(digest, /contested secondary sources or inferred bases cap at Leaning/);
+  assert.match(digest, /Pretty Sure with a credible secondary source or an inferred basis \(rate the inference Not Sure \/ Leaning \/ Pretty Sure; never Certain\); contested secondary sources cap at Leaning/);
+  assert.match(digest, /Silence and inference are different things/);
+  assert.match(digest, /specific 10-45 word full-sentence explanation of WHY/);
   assert.match(digest, /authoring_certainty_cap/);
   assert.match(digest, /strength primary \| strong_secondary \| secondary \| contested/);
   // is_active accepts 1/'1' and normalises to boolean.

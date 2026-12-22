@@ -146,10 +146,11 @@ test('certainty caps: Certain needs primary or settled scholarship evidence', ()
   assert.deepEqual(capFindings('Certain', [{ title: 'Legacy', url: 'https://example.org/legacy' }]), []);
 });
 
-test('certainty caps: contested or inferred evidence caps at Leaning and Not Sure is always allowed', () => {
+test('certainty caps: contested caps at Leaning, inferred caps at Pretty Sure, Not Sure is always allowed', () => {
   assert.equal(capFindings('Pretty Sure', written('secondary')).length, 0);
   assert.equal(capFindings('Pretty Sure', written('contested')).length, 1);
-  assert.equal(capFindings('Pretty Sure', inferred).length, 1);
+  // An inferred stance can be Not Sure, Leaning or Pretty Sure by how strongly the context supports it — never Certain.
+  assert.equal(capFindings('Pretty Sure', inferred).length, 0);
   assert.equal(capFindings('Certain', inferred).length, 1);
   assert.deepEqual(capFindings('Leaning', inferred), []);
   assert.deepEqual(capFindings('Not Sure', inferred), []);

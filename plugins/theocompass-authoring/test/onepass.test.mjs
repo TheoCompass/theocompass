@@ -3,10 +3,12 @@ import assert from 'node:assert/strict';
 import { DatabaseSync } from 'node:sqlite';
 import {
   existingCitationProposals,
+  inferredTargets,
   lazySilenceQuestionIds,
   legacyDirtyQuestionIds,
   reworkTargets,
   rowToProposals,
+  validateReply,
 } from '../scripts/onepass.mjs';
 
 function fixture() {
@@ -100,4 +102,33 @@ test('existingCitationProposals: carries stored citations only for untouched ans
   assert.equal(out.length, 1);
   assert.equal(out[0].target, 'answer:Q_CLEAN:answer_text');
   assert.deepEqual(out[0].sources, [{ title: 'Council of Somewhere, canon 4', url: 'https://example.org/d', strength: 'primary' }]);
+});
+
+
+test('inferredTargets: rows whose answer cites an inferred basis, within scope', () => {
+  const db = fixture();
+  db.prepare('insert into denomination_answers values (?, ?, ?, ?)').run('DENOM_001', 'Q_STANDARD', 'Pretty Sure', 'Discerning');
+  db.prepare("insert into source_refs (row_id, table_name, field_name, citation_text, url, is_inferred, source_strength) values (?, ?, ?, ?, ?, ?, ?)")
+    .run('DENOM_001|Q_STANDARD', 'denomination_answers', 'answer', 'Inference explanation for a standard-only row', null, 1, 'inferred');
+  const known = new Set(['Q_LAZY', 'Q_REAL', 'Q_LONG', 'Q_CONCAT', 'Q_UNCITED', 'Q_CLEAN', 'Q_STANDARD']);
+  // Q_LAZY has an inferred citation; Q_REAL/Q_CLEAN have written citations only.
+  assert.deepEqual(inferredTargets(db, 'DENOM_001', 'quick', (qid) => known.has(qid)).sort(), ['Q_LAZY']);
+  assert.deepEqual(inferredTargets(db, 'DENOM_001', 'standard', (qid) => known.has(qid)).sort(), ['Q_LAZY', 'Q_STANDARD']);
+});
+
+test('validateReply: inferred certainty may be N, L or P but never C; explanation must be specific', () => {
+  const questions = new Map([['Q1', { id: 'Q1', options: [{ id: 'Q1_A01' }, { id: 'Q1_A02' }] }]]);
+  const targets = { D: ['Q1'] };
+  const good = 'Historians reconstruct their general afterlife framework from their strict adherence to Second Temple Judaism and rejection of Pauline theology';
+  const run = (row) => validateReply({ D: [row] }, ['D'], targets, questions, 'quick');
+  for (const c of ['N', 'L', 'P']) {
+    assert.equal(run(['Q1', c, 'D', ['Q1_A01'], 'why the body holds this stance', good]).ok, true, 'certainty ' + c + ' should be allowed');
+  }
+  assert.equal(run(['Q1', 'C', 'D', ['Q1_A01'], 'why the body holds this stance', good]).ok, false, 'Certain is not allowed for inference');
+  assert.ok(run(['Q1', 'P', 'D', ['Q1_A01'], 'w', good]).errors.some((e) => /cannot be Certain/.test(e)) === false);
+  assert.equal(run(['Q1', 'L', 'D', ['Q1_A01'], 'w', 'Too short']).ok, false, 'short explanation rejected');
+  assert.equal(run(['Q1', 'L', 'D', ['Q1_A01'], 'w', 'No attestation for this question in the researched sources — silence inferred']).ok, false, 'silence-inferred / no attestation wording rejected');
+  assert.equal(run(['Q1', 'L', 'D', ['Q1_A01'], 'w', 'Inferred from context for this body because it is a family tradition']).ok, false, 'generic context wording rejected');
+  assert.equal(run(['Q1', 'L', 'D', ['Q1_A01'], 'w', 'They reject the Pauline doctrine of the resurrection body and hold to a general resurrection of the righteous alone']).ok, true, 'a specific 20+ word explanation is accepted');
+  assert.equal(run(['Q1', 'N', 'D', [], 'w', 'This body rejects the premise of the question as a later Western distinction with no analogue in its tradition']).ok, true, 'a specific silence explanation is accepted');
 });

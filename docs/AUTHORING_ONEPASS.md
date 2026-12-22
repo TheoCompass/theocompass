@@ -31,7 +31,7 @@ node scripts/onepass.mjs save --ids DENOM_004,DENOM_009 --scope quick --proposal
   in scope (answer over 15 words, option concatenation, or no citation on the
   answer); `--mode full` targets every in-scope question for a fresh review.
 - `save` validates the reply deterministically (every target exactly once, real
-  option ids, max 15-word answer text, Leaning cap on inferred answers, silence
+  option ids, max 15-word answer text, Pretty Sure cap on inferred answers (N/L/P allowed), silence
   pairs only with a rationale/basis) and converts it into the same sparse
   proposals `tc_authoring_checklist_save` uses: answer text (picked from the
   question's own options), option ids, certainty, tolerance, plus inferred
@@ -117,3 +117,55 @@ the 9 denominations are answered (0 silences remain there). Backup:
    (cap 15) and was not touched by this change.
 4. **Roll out gradually.** Repeat one-pass on the next 9–10 denominations, run
    the independent audit again, and only then scale to all 230.
+
+
+## Revision 2026-12-22: inference explanation & certainty
+
+Four inference problems reported and fixed in code (rework of the 9 denominations
+follows below):
+
+1. The inferred citation text was a short basis (or worse, stale) and did not
+   explain why. The `basis` field is now a specific 10–45 word, full-sentence
+   explanation: which concrete belief, practice, authority or rejection of this
+   body yields which stance on *this* question. It is shown verbatim under the
+   "Inferred" chip. The one-pass validator rejects short (<10 words) and generic
+   wording ("no attestation", "silence inferred", "inferred from context").
+2. "silence inferred" was stale citation text left on rows that had been lazy
+   silences before the one-pass rework. Inference and silence are now kept
+   distinct everywhere (rules, digest, prompts, evidence pack); reworked rows
+   get their old inferred citations replaced by the explanation.
+3. `SourceAnchor` used to clip citation text to 44 characters even in the
+   expanded `<details>` list. Citations now render in full, wrapped.
+4. `certaintyCapFor` now caps an inferred basis at `Pretty Sure` (not
+   `Leaning`). Inferred answers may be `Not Sure`, `Leaning` or `Pretty Sure`
+   depending on how strongly the context supports the inference; `Certain` is
+   still rejected without a written primary/strong_secondary source. The
+   one-pass prompt/validator and docs follow the same rule.
+
+### Rework result (2026-12-22, DENOM_002–DENOM_010 quick)
+
+- Regenerated inference rework for all 170 unattested quick rows across the 9
+  denominations: 103 rows in batch A (DENOM_004, 005, 009, 010) and 67 in
+  batch B (DENOM_002, 003, 006, 007, 008). Every row stayed an inferred stance
+  (0 silences); each carries a concrete explanation of 22–39 words (median 30,
+  0 shorter than 10 or generic).
+- Removed 337 old inferred citations for those rows (170 terse one-pass bases
+  plus 167 stale "No attestation … silence inferred" notes) and recorded 170
+  new inferred explanation citations; all written primary/secondary citations
+  were kept. Local `source_refs`: 1,150 total (947 written, 203 inferred; 170
+  of the inferred refs are on the 9 reworked denominations).
+- Certainty of the 257 quick rows in these denominations moved from Leaning
+  236 / Certain 11 / Pretty Sure 9 / Not Sure 1 to Leaning 185 / Certain 11 /
+  Pretty Sure 17 / Not Sure 44, reflecting per-row confidence in the inference.
+- Reviews: 590 checklist items applied across the 9 denomination quick reviews
+  (all 120 items per review implemented/applied); `tc_authoring_export`
+  regenerated the TSV (precomputed JSON and seed.sql are gitignored).
+
+### Not in this rework
+
+Four earlier pilot denominations still carry 14 legacy quick inferred rows
+written in the older "Inferred: …" style: DENOM_068 (2), DENOM_102 (1),
+DENOM_144 (3), DENOM_153 (8). Their quick reviews also contain pre-existing
+uncited-answer and answer-length rule violations on other rows that block the
+sparse-save preflight, so they are left for a separate cleanup; all other
+quick inferred rows on the 9 reworked denominations are covered above.

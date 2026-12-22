@@ -122,11 +122,15 @@ export function sourceStrengthOf(source) {
  * The highest certainty the evidence of one answer supports (§3.3).
  *
  * Primary or settled scholarship allows `Certain`; a credible secondary source
- * allows `Pretty Sure`; contested or only inferred evidence allows `Leaning`.
- * `Not Sure` is always allowed. Returns null when there is no citable source
- * (that gap is reported by the citation rule, not here).
+ * allows `Pretty Sure`; contested evidence allows `Leaning`. An inferred basis
+ * (no written source) also caps at `Pretty Sure`, so the author can state how
+ * strongly the context supports the inference: `Not Sure`, `Leaning` or
+ * `Pretty Sure` — never `Certain`. `Not Sure` is always allowed. Returns null
+ * when there is no citable source (that gap is reported by the citation rule,
+ * not here).
  */
 export function certaintyCapFor(sources) {
+  const rank = { Leaning: 1, 'Pretty Sure': 2, Certain: 3 };
   let best = null;
   for (const source of sources ?? []) {
     if (!isCitableSource(source)) continue;
@@ -134,9 +138,11 @@ export function certaintyCapFor(sources) {
     // Citations recorded before the strength column existed carry no rating;
     // they do not trigger a cap until someone records their strength.
     if (strength === null) continue;
-    if (strength === 'primary' || strength === 'strong_secondary') return 'Certain';
-    if (strength === 'secondary') best = best === 'Leaning' ? best : 'Pretty Sure';
-    else if (best === null) best = 'Leaning';
+    let cap;
+    if (strength === 'primary' || strength === 'strong_secondary') cap = 'Certain';
+    else if (strength === 'secondary' || strength === 'inferred') cap = 'Pretty Sure';
+    else cap = 'Leaning';
+    if (best === null || rank[cap] > rank[best]) best = cap;
   }
   return best;
 }
@@ -148,9 +154,10 @@ export function certaintyCapFor(sources) {
  * http(s); a retrieved_at that is not an ISO date. Everything else is
  * optional, including the field name (null means the whole row).
  *
- * `is_inferred` marks an inferred stance: the reference states its basis in
- * citation_text and carries no written source, so a URL is forbidden. A
- * written citation (the default) may carry one.
+ * `is_inferred` marks an inferred stance: the reference explains in
+ * citation_text how the stance was inferred (why it follows from the body's
+ * known belief and practice) and carries no written source, so a URL is
+ * forbidden. A written citation (the default) may carry one.
  *
  * @param {object} ref The reference to check.
  * @param {{row?: number}} [context] Optional 1-based row for the finding.

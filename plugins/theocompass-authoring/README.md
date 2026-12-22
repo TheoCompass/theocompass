@@ -135,7 +135,7 @@ the same complete review file for the reviewer and the apply path.
 Each written citation carries a `source_strength` (`primary`,
 `strong_secondary`, `secondary`, `contested`, or `inferred` for a flagged
 inference). Written sources saved without a strength default to `secondary`;
-an inferred basis cannot be `Certain` or `Pretty Sure`. The deterministic
+an inferred basis caps at `Pretty Sure`: `Not Sure`, `Leaning` and `Pretty Sure` are allowed according to how strongly the context supports the inference, and `Certain` is rejected. The deterministic
 rule `authoring_certainty_cap` rejects an answer whose certainty is firmer
 than its strongest citation allows (see `docs/DATA_AUTHORING_RULES.md` §3.3)
 at save time and in apply preflight. Legacy citations without a recorded

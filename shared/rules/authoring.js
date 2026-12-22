@@ -756,8 +756,10 @@ export function answerCitationFindings(items) {
 /**
  * Findings for answers whose stated certainty exceeds what their citations can
  * support (§3.3 certainty caps). Primary or settled-scholarship evidence allows
- * Certain; a credible secondary source allows Pretty Sure; contested or only
- * inferred bases allow Leaning. Not Sure is always below the cap. A silence is
+ * Certain; a credible secondary source or an inferred basis allows Pretty Sure
+ * (inferences may be Not Sure, Leaning or Pretty Sure by how strongly the
+ * context supports them — never Certain); contested evidence allows Leaning.
+ * Not Sure is always below the cap. A silence is
  * judged too: a hostile silence states Certain (Opposed) and needs primary or
  * strong_secondary evidence; an apathetic silence states Not Sure and never
  * trips the cap. Answers and silences without a citable source are reported by
