@@ -52,10 +52,18 @@ One subagent (`onepass-a`, session `c4142254-4795-4b01-a3f0-a37ae76f8d33`)
 drafted all nine denominations in one message with no tool calls except a
 single adaptive read of its prompt file. Rows: 170 reworked (10+16+30+22+16+8+
 17+28+23) — all `Leaning`, all with an inferred citation, 0 silences
-(tolerance Discerning 165 / Opposed 5). Saved as pending checklist items in
-`.theocompass/authoring/denomination-data_quick_DENOM_00*.json` (the 3 legacy
-double-answer rows needed a follow-up message and are saved too). **Not
-applied to D1 yet** — that is the user's decision.
+(tolerance Discerning 165 / Opposed 5). The 3 legacy double-answer rows were
+replaced too (DENOM_002 ESC_07, SAL_07; DENOM_003 SAL_08).
+
+**Approved and applied (2026-12-22).** All pending items were set to
+`implement` via `tc_authoring_checklist_decide`, applied serially with
+`tc_authoring_apply` (all 9 `ok: true`, 10/16/30/22/16/8/17/28/23 citations
+recorded), then `tc_authoring_export` refreshed the masters TSV. Every one of
+the 9 quick reviews is now 120/120 items `implement` + applied.
+Local D1 before → after: silences 201 → 34, selected-option rows 7,096 → 7,263,
+answer source refs 1,147 → 1,317, inferred refs 200 → 370. All quick rows of
+the 9 denominations are answered (0 silences remain there). Backup:
+`/tmp/theocompass-d1-pre-onepass-apply.sqlite`.
 
 | Metric (per denomination) | v1 baseline (§1) | clean pilot v2 (3.43M) | one-pass (9 denoms in one child session) |
 |---|---|---|---|
@@ -86,3 +94,26 @@ applied to D1 yet** — that is the user's decision.
 - `node --test test/*.test.mjs` → 121 tests, 119 pass, 2 pre-existing failures
   tied to the untouched DENOM_001 CHR_19 quick row in the local corpus
   (`authoring_answer_text_length`, 19 words > 15 cap in DENOM_001's review).
+
+## Next checks for the new workflow
+
+1. **Independent inference audit (accuracy).** Run `scripts/verifier-packet.mjs`
+   on a stratified sample of the 170 inferred rows (e.g. 10 per denomination,
+   or 30–50 rows spread across families) in a fresh context with the
+   verifier prompt only — it must not see our chosen option or rationale. Ask:
+   would a careful historian of this tradition pick the same option from the
+   bank? Report agreement rate + disagreement list; target ≥80% agreement.
+2. **Bias / collapse check (bias).** Compare the 9 quick profiles before and
+   after (backup vs current): distance from family centroid, dispersion of
+   certainty, option concentration per question (how often the modal option is
+   chosen), and how the 167 former midpoint-50 (silence) rows moved. This shows
+   whether removing silence improved differentiation rather than collapsing
+   everyone to the modal answer. `scripts/eval-gold.mjs` / `eval-authoring.mjs`
+   are the existing harnesses for gold-set and replay checks.
+3. **Pipeline health.** Re-run the plugin tests, check the regenerated TSV and
+   `data/precomputed`/seed output (`tc_authoring_export` already silent-passed),
+   and optionally start the local admin UI to confirm the 9 reviews show as
+   applied. Known pre-existing failure: DENOM_001 quick `CHR_19` is 19 words
+   (cap 15) and was not touched by this change.
+4. **Roll out gradually.** Repeat one-pass on the next 9–10 denominations, run
+   the independent audit again, and only then scale to all 230.

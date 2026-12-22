@@ -348,8 +348,9 @@ Full details: [AUTHORING_ONEPASS.md](./AUTHORING_ONEPASS.md).
   lazy silences ∪ legacy dirty answered rows (overlong / concatenated /
   uncited); untouched answered rows keep their stored citations.
 - Run on DENOM_002…010 quick by one child session: 170 rows reworked (all
-  Leaning + inferred citation, 0 silences), saved as pending review items,
-  not applied. Child cost 758,924 total / 105,488 output / 4 steps for 9
+  Leaning + inferred citation, 0 silences), then approved, applied and
+  exported (all 9 reviews 120/120 applied; silences 201 → 34 in local D1).
+  Child cost 758,924 total / 105,488 output / 4 steps for 9
   denominations → per denomination 84.3K total, 11.7K output, 0.44 steps:
   ≈41× fewer total tokens and ≈62× fewer steps than the clean pilot, ≈178×
   fewer total tokens than the §1 baseline. Not 100× vs the clean pilot —
