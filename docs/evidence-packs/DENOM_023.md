@@ -1,0 +1,67 @@
+# Evidence pack — DENOM_023 Paulianists (Samosatenes)
+
+Status: **reviewed evidence ledger (quick scope) — structured single source of truth — 2026-12-22**
+
+## 1. Identity card
+
+- **Name:** Paulianists (Samosatenes)
+- **Family:** Early Nontrinitarians & Adoptionists
+- **Founded:** c. 260
+- **Region of origin:** Antioch
+- **Estimated members (global):** null
+- **Active:** no
+
+**Self-description (data):** Followers of Paul of Samosata; taught Jesus was a man who became divine through will and union with God's wisdom/Logos (not a distinct person but an attribute); condemned at Antioch (268).
+
+## 2. Source catalogue
+
+| ID | Citation | URL | Strength | Authoritative for |
+|---|---|---|---|---|
+| S1 | Eusebius, *Church History* VII.27–30 | https://www.newadvent.org/fathers/250107.htm | primary | The synod of Antioch against Paul of Samosata (c. 264–268): his "low" view that Christ was a common man, the bishops' letter accusing him of immoral conduct and worldly pomp, his refusal to confess the Son came down from heaven, his excommunication, and Aurelian's decision (272) giving the church building to Domnus and those in communion with the bishops of Italy and Rome. |
+| S2 | First Council of Nicaea (325), canon 19 (on the Paulianists) | https://www.newadvent.org/fathers/3801.htm | primary | Conciliar verdict that Paulianist baptism was invalid and converts must be rebaptized; blameless Paulianist clergy to be rebaptized and ordained by the Catholic bishop, and their deaconesses treated as laity. |
+| S3 | Catholic Encyclopedia (1911), "Paul of Samosata" (J. Chapman) | https://www.newadvent.org/cathen/11589a.htm | secondary | Survey of Paul's doctrine and career: Paul's adoptionist/dynamistic Monarchianism, his Logos-as-attribute Christology, union of the man Jesus with the Word by will and love, his moral merit and growth in union with God, and the rejection of his doctrine at Antioch. |
+
+## 3. Question ledger (quick scope)
+
+| Q | Question | Sources | Inference / basis | Certainty | Tolerance | Option(s) | Why |
+|---|---|---|---|---|---|---|---|
+| GOD_01 | Which statement best describes your understanding of God? | S1, S3 | — | Pretty Sure | Opposed | GOD_01_A07 | Paul's monarchianism made Christ a common man adopted as Son, not a pre-existent Logos. |
+| SCR_01 | What is the ultimate source of authority for faith and practice? | — | They founded doctrine by syllogistic reasoning from Scripture and rejected the Alexandrian allegorizing of earlier exegetes. | Leaning | Discerning | SCR_01_A01 | Paul's party argued from Scripture alone and spurned rival exegetical traditions. |
+| SCR_02 | Which statement best describes the nature of biblical inspiration? | — | Their founder built doctrines syllogistically from the exact words of Scripture, treating the text as divinely given in its wording. | Leaning | Discerning | SCR_02_A02 | They argued syllogistically from every scriptural word as divine. |
+| SCR_07 | Is divine revelation ongoing, or did it cease with the apostolic age? | — | They looked for Christ's single future return and final judgment, not for new public revelations; the apostolic writings were already their rule. | Not Sure | Discerning | SCR_07_A03 | They expected final judgment, with no new scripture beyond the apostolic writings. |
+| SCR_09 | Who has the authority to definitively interpret Scripture? | — | Paul's party followed the exegesis of its bishop and presbyters, while the wider Church rejected that teaching. | Leaning | Discerning | SCR_09_A02 | Their bishop-led church claimed to read Scripture with apostolic authority. |
+| SAL_03 | What is the primary meaning of Christ's death on the cross? | S3 | — | Pretty Sure | Discerning | SAL_03_A07 | Paul made Christ's obedient suffering the demonstration of love that joins humanity to God. |
+| SAL_06 | What is the relationship between divine sovereignty and human free will in salvation? | — | Christ was united to God by unchangeable will and merited his exaltation through striving, so salvation turns on human cooperation with grace. | Leaning | Discerning | SAL_06_A05 | Paul's Christ earned union by free obedience; believers likewise cooperate. |
+| SAL_07 | How is a person justified before God? | — | Union with God is achieved by inward purity and love, as Christ was joined to the Father by remaining sinless. | Leaning | Discerning | SAL_07_A08 | They saw righteousness as a transformation wrought by obedience and love. |
+| SAL_08 | What is required for a person to be saved? | — | The Paulianists preached Christ and administered baptism to converts, while demanding a purified life of love and obedience. | Leaning | Discerning | SAL_08_A04 | Faith, repentance, baptism, and purified obedience marked their converts' salvation. |
+| SAL_14 | Is faith in Jesus Christ the only way to be saved? | — | They held their Christology to be the true apostolic gospel and no other way, so faith in the true Savior was required. | Leaning | Opposed | SAL_14_A01 | They treated their Christology as the only apostolic gospel. |
+| CHR_01 | What is the fundamental nature of the Church? | — | They continued as a separate bishop-led party after Paul's condemnation, treating their communion as the Church. | Leaning | Discerning | CHR_01_A01 | They kept Paul's episcopal church as the true visible communion. |
+| CHR_09 | Does a true church need an unbroken line of bishops from the apostles? | — | They valued the episcopal office Paul held, and the party continued under its own leaders, though they claimed no separate apostolic lineage. | Leaning | Discerning | CHR_09_A02 | They retained Paul's bishop-led structure as the church's norm. |
+| CHR_10 | Who mediates the relationship between the individual believer and God? | — | They retained baptism and Eucharist under their own bishops, so Christ mediated grace through the Church's earthly ministry. | Leaning | Discerning | CHR_10_A02 | Christ mediates through their bishop-led sacramental ministry. |
+| CHR_19 | When is it morally justified to formally separate from a church body? | — | They continued as a separate bishop-led church after repudiating the council that condemned Paul, treating doctrinal error as grounds for separation. | Leaning | Discerning | CHR_19_A03 | They rejected the Catholic synod and kept their own church beside it. |
+| SAC_02 | What does baptism do (or not do) in salvation? | — | They baptized converts as an ordinance of forgiveness, which is why Nicaea required Paulianist converts to be baptized again. | Leaning | Discerning | SAC_02_A06 | They tied baptism to the remission of a believer's sins. |
+| SAC_03 | Who is the proper recipient of baptism? | — | They baptized converts who confessed faith, and Nicaea required Paulianists to be baptized anew on entering the Catholic Church. | Leaning | Discerning | SAC_03_A03 | Baptism followed a convert's profession of faith in their church. |
+| WOR_05 | What role should emotion and personal experience play in the church's gathered worship? | — | Their worship was led by bishops and presbyters with Scripture and psalms at fixed feasts, not by spontaneous emotion. | Leaning | Discerning | WOR_05_A02 | Their liturgy was ordered by clergy, psalms, and readings. |
+| WOR_06 | Is it appropriate to use physical images, icons, or statues in worship and devotion? | — | The third-century Antiochene churches had no devotional images, and Paulianists worshipped God without icons or statues. | Leaning | Discerning | WOR_06_A01 | They continued the early church's aniconic worship. |
+| WOR_08 | Are spiritual gifts such as prophecy, speaking in tongues, and healing for today? | — | They were a scriptural debating party rather than a charismatic movement, so they did not expect prophecy, tongues, or healings. | Not Sure | Charitable | WOR_08_A02 | No Paulianist prophetic or Pentecostal practice is attested. |
+| WOR_20 | Who was Mary, and why does she matter? | S3 | — | Pretty Sure | Discerning | WOR_20_A05 | Paul said Mary bore only a man, not the Word, so she is not the Mother of God. |
+| WOR_21 | What role, if any, do Mary and the departed saints have in the Christian life? | — | They honored Mary as the mother of the man Jesus and martyrs as examples, while directing prayer to God alone. | Leaning | Discerning | WOR_21_A04 | They honored Mary and saints as examples, not intercessors. |
+| ESC_02 | Will the Church be physically removed from the earth (the "Rapture") before the final period of great tribulation? | — | They shared the early Church's expectation of one final judgment and bodily resurrection rather than a secret rapture before tribulation. | Not Sure | Discerning | ESC_02_A03 | They expected the Lord's single return to judge, not a rapture before tribulation. |
+| ESC_06 | What happens to believers immediately after death? | — | They shared the third-century belief that faithful souls are received into a blessed rest with God while awaiting resurrection. | Leaning | Discerning | ESC_06_A01 | The Antiochene churches expected the righteous to rest with God after death. |
+| ESC_07 | Which statement best describes hell and what happens to the wicked? | — | They accepted the apostolic threat of eternal punishment for the wicked, so Paulianists taught a final judgment with lasting condemnation. | Leaning | Discerning | ESC_07_A01 | Their Christ will judge, and the Church expected the wicked punished forever. |
+| ETH_01 | What is the primary source for making ethical decisions? | — | Their ethics came from Scripture: Paul demanded purity and love, and his followers judged conduct by the Bible rather than philosophy. | Leaning | Discerning | ETH_01_A01 | They grounded moral instruction in the Scripture they argued from. |
+| ETH_05 | Which view best describes your understanding of the origins of the universe and humanity? | — | Paul's account treats Adam's sin and Christ's victory as real history, so they read Genesis as the true story of human origins. | Leaning | Discerning | ETH_05_A01 | They read Genesis as straightforward history of creation and fall. |
+| ETH_06 | Is participation in warfare or military service permissible for a Christian? | — | The sources give Christian soldiers no special rule, so Paulianists left military service to individual conscience. | Not Sure | Charitable | ETH_06_A05 | No distinct Paulianist teaching on military service survives. |
+| ETH_09 | What should the church's stance be toward same-sex relationships and sexual ethics? | — | They inherited the apostolic condemnation of same-sex acts and required purity and repentance from their members. | Leaning | Opposed | ETH_09_A02 | They retained biblical sexual morality: acts outside marriage are sinful. |
+| MET_03 | How should one approach parts of the Bible that seem to conflict with modern science or history? | — | They treated Scriptural narratives, including Adam and the Virgin birth, as straightforward history, not as ancient accommodations to science. | Leaning | Discerning | MET_03_A01 | They read Genesis and the Gospels as reliable history throughout. |
+| MET_04 | The Christian life is best understood primarily as... | — | They understood the faith as a body of teaching to be defended by argument, so the Christian life was confession of true doctrine. | Leaning | Discerning | MET_04_A02 | Their church fought chiefly over doctrine, not mission or mystical experience. |
+
+## 4. Classification notes
+- **Primary-attested (ancestor of the group):** the synod of Antioch and Eusebius' extracts in S1 give Paul's person, conduct, and a few doctrinal notes; S1 is a hostile source (the synodal letter) and mainly documents Paul's condemnation, not a systematic theology. Nicaea canon 19 (S2) is a fourth-century conciliar ruling about the Paulianists' baptism and orders, not a Paulianist self-description. The detailed Christology comes from hostile secondary reconstruction in S3 (Catholic Encyclopedia), which labels Paul's doctrine "dynamistic Monarchianism" of the Theodotian type; the exact metaphysics are disputed (e.g., the sense in which Paul used *homoousios*).
+- **Sourced rows:** GOD_01 (S1, S3) — Paul's "common man" Christology; SAL_03 and WOR_20 (S3) — the overcoming of sin by obedience and the denial that Mary bore the Word.
+- **Inferred rows (27):** no Paulianist texts survive. Inferences extrapolate from Paul's monarchianism, his bishop-led Antiochene church, his literal/syllogistic use of Scripture, and third-century Antiochene practice; these are plausible reconstructions, not attested Paulianist positions, and are held at Leaning/Not Sure with Discerning or Charitable tolerance.
+- **Certainty caps:** S3 is an ordinary secondary, so rows relying on it alone are capped at Pretty Sure. All inferred rows are Leaning or Not Sure.
+- **Contested:** the date(s) of the Antiochene synods (c. 264–268; S3 says several synods about 264–66) and the exact content of Paul's Logos Christology; the reported moral scandals are from his accusers and not independently verified. The Paulianists were a very small, short-lived schism; estimates of their numbers and influence are uncertain.
+- **Tolerance rationale:** doctrine-exclusive in CHRISTOLOGY (viewing their own as the apostolic faith) but adiaphora (worship style, iconography, eschatological mechanism) rated Discerning/Charitable where the sources are simply silent.
+
+## 5. Additional legacy answers (optional, deep/standard)

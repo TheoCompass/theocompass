@@ -63,8 +63,10 @@ wording that outruns or conflicts with the official sources. The cross-cutting
 findings (composite answer cells, over-strong certainty, misapplied loci) are
 summarised in `docs/AUTHORING_PILOT.md`.
 
-The remaining 224 denominations still need their packs researched from
-primary sources before they can be treated as evidence-complete.
+After batches 9–11, 36 denominations have packs (DENOM_001–031 plus the five
+pilot packs 032, 068, 102, 144 and 153); the remaining 194 still need their
+packs researched from primary sources before they can be treated as
+evidence-complete.
 
 ## Structured single-source-of-truth packs (DENOM_011–DENOM_015, 2026-12-22)
 
@@ -85,3 +87,20 @@ the pack, not by the drafting model: it cannot label a sourced row inferred or
 attach a source to an inferred row, and its inference basis must match the
 pack's cell verbatim. When a real source is available for a question, the
 row is sourced and loses any inference label.
+
+## Structured packs, batch 11 (DENOM_016–DENOM_031, 2026-12-22)
+
+The sixteen quick-scope packs `DENOM_016` … `DENOM_031` use the same §2/§3
+structure as DENOM_011–015. They were written by four parallel research
+workers and all passed the one-pass `save --dry-run` validator.
+
+- **§1 identity cards** were re-synced from the live local D1 after the
+  metadata reviews were applied (families of 017, 021, 023, 027 updated;
+  founded years canonicalised; `est_members_global` null). Do not re-sync
+  them from `theocompass-api/seed.sql` before export.
+- **§3 rows**: 480 quick rows — 112 sourced, 368 inferred, 0 silence.
+  Metadata reviews for the same sixteen denominations were applied alongside.
+- **§5 Additional legacy answers** documents the two non-quick rows per
+  denomination (`CHR_13`, `GOD_04`); they were outside quick scope and left
+  unchanged.
+- Batch report: `docs/AUTHORING_BATCH_11.md`.
