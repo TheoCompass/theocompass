@@ -172,6 +172,7 @@ describe('GET /api/denominations/:id', () => {
         'question_id',
         'question_sources',
         'question_text',
+        'silence_type',
         'sources',
       ]);
       expect(stance).not.toHaveProperty('tolerance');
@@ -187,6 +188,7 @@ describe('GET /api/denominations/:id', () => {
     ]);
     expect(god.certainty).toBe('Certain');
     expect(god.importance).toBe(2);
+    expect(god.silence_type).toBeNull();
     expect(god.sources).toEqual({
       answer: [
         {
@@ -340,6 +342,67 @@ describe('GET /api/denominations/:id', () => {
     expect(blank.answer_labels).toEqual([]);
     expect(blank.answer_descriptions).toEqual([]);
     expect(blank.importance).toBeNull();
+    expect(blank.silence_type).toBeNull();
+  });
+
+  it('distinguishes apathetic and hostile silence and carries their citations and inferred bases', async () => {
+    await env.DB.batch([
+      env.DB.prepare(
+        "INSERT INTO questions (id, category_code, full_text) VALUES ('SAL_98', 'SAL', 'Does the question apply?')",
+      ),
+      env.DB.prepare(
+        "INSERT INTO questions (id, category_code, full_text) VALUES ('SAL_99', 'SAL', 'Is the premise accepted?')",
+      ),
+      env.DB.prepare(
+        "INSERT INTO denomination_answers (denomination_id, question_id, certainty, tolerance) VALUES (?, 'SAL_98', 'Not Sure', 'Discerning')",
+      ).bind(D_ACTIVE),
+      env.DB.prepare(
+        "INSERT INTO denomination_answers (denomination_id, question_id, certainty, tolerance) VALUES (?, 'SAL_99', 'Certain', 'Opposed')",
+      ).bind(D_ACTIVE),
+      env.DB.prepare(
+        "INSERT INTO source_refs (table_name, row_id, field_name, citation_text, url, retrieved_at, is_inferred) VALUES ('denomination_answers', ?, 'answer', 'Inferred from the church’s wider beliefs', '', null, 1)",
+      ).bind(`${D_ACTIVE}|SAL_98`),
+      env.DB.prepare(
+        "INSERT INTO source_refs (table_name, row_id, field_name, citation_text, url, retrieved_at, is_inferred) VALUES ('denomination_answers', ?, 'answer', 'The confession rejects the premise', 'https://example.com/confession', '2026-12-01', 0)",
+      ).bind(`${D_ACTIVE}|SAL_99`),
+    ]);
+
+    const response = await dispatch(get(`/api/denominations/${D_ACTIVE}`));
+    const body = (await response.json()) as Envelope;
+    const stances = body.denomination?.stances as Array<Record<string, any>>;
+
+    const apathetic = stances.find((stance) => stance.question_id === 'SAL_98')!;
+    expect(apathetic.answer_text).toBe('');
+    expect(apathetic.answer_parts).toEqual([]);
+    expect(apathetic.silence_type).toBe('apathetic');
+    expect(apathetic.certainty).toBe('Not Sure');
+    expect(apathetic.importance).toBe(2);
+    expect(apathetic.sources).toEqual({
+      answer: [
+        {
+          citation_text: 'Inferred from the church’s wider beliefs',
+          url: '',
+          retrieved_at: '',
+          is_inferred: true,
+        },
+      ],
+    });
+
+    const hostile = stances.find((stance) => stance.question_id === 'SAL_99')!;
+    expect(hostile.answer_text).toBe('');
+    expect(hostile.silence_type).toBe('hostile');
+    expect(hostile.certainty).toBe('Certain');
+    expect(hostile.importance).toBe(1);
+    expect(hostile.sources).toEqual({
+      answer: [
+        {
+          citation_text: 'The confession rejects the premise',
+          url: 'https://example.com/confession',
+          retrieved_at: '2026-12-01',
+          is_inferred: false,
+        },
+      ],
+    });
   });
 
   it('hides an unknown tolerance as a null importance', async () => {

@@ -49,6 +49,12 @@ export interface PublicStance {
   question_sources?: PublicSource[];
   /** Citations for each selected option's text, keyed by option id. Older API responses omit this. */
   option_sources?: Record<string, PublicSource[]>;
+  /**
+   * "apathetic" means the question does not apply to this tradition;
+   * "hostile" means the tradition rejects the question's premise. Null or
+   * absent for an affirmative stance or an older API response.
+   */
+  silence_type?: "apathetic" | "hostile" | null;
   certainty: string;
   /** 0 = Core Dogma … 4 = Non-Essential; null when the stored tolerance is unknown. */
   importance: 0 | 1 | 2 | 3 | 4 | null;

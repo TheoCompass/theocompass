@@ -114,6 +114,12 @@ type PublicStance = {
   question_sources: PublicSource[];
   /** Citations attached to each selected option's text or description, keyed by option id. */
   option_sources: Record<string, PublicSource[]>;
+  /**
+   * "apathetic" means the question does not apply to this tradition;
+   * "hostile" means the tradition rejects the question's premise. Null for an
+   * affirmative stance or an unrecognised blank row.
+   */
+  silence_type: "apathetic" | "hostile" | null;
   certainty: string;
   importance: 0 | 1 | 2 | 3 | 4 | null;
   /**
@@ -216,6 +222,22 @@ const IMPORTANCE_BY_TOLERANCE: Record<string, 0 | 1 | 2 | 3 | 4> = {
 function importanceOf(tolerance: string | null): 0 | 1 | 2 | 3 | 4 | null {
   if (!tolerance) return null;
   return IMPORTANCE_BY_TOLERANCE[tolerance] ?? null;
+}
+
+/**
+ * A silence is a stored stance with no selected option. Its two presets are
+ * distinct: "Not Sure" + "Discerning" means the question falls outside the
+ * tradition's beliefs, while "Certain" + "Opposed" rejects its premise. A
+ * blank row with any other pair is not a recognised silence.
+ */
+function silenceTypeOf(
+  answer: { certainty: string | null; tolerance: string | null } | undefined,
+  answerText: string,
+): "apathetic" | "hostile" | null {
+  if (answerText.trim() !== "") return null;
+  if (answer?.certainty === "Not Sure" && answer?.tolerance === "Discerning") return "apathetic";
+  if (answer?.certainty === "Certain" && answer?.tolerance === "Opposed") return "hostile";
+  return null;
 }
 
 function textOrNull(value: number | string | null): string | null {
@@ -439,6 +461,7 @@ export async function handleGetPublicDenomination(
         answer_option_ids: resolvedOptions.map((option) => option.id),
         question_sources: questionSources,
         option_sources: optionSources,
+        silence_type: silenceTypeOf(answer, answerText),
         certainty: answer?.certainty ?? "",
         importance: importanceOf(answer?.tolerance ?? null),
         sources,

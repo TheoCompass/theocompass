@@ -21,6 +21,7 @@ import { ExpandAll } from "./_ExpandAll";
 import { DenominationFeedback } from "./_DenominationFeedback";
 import { StanceLabel } from "./_StanceLabel";
 import { Citation } from "./_Citation";
+import { SILENCE_STANCE_COPY, silenceToneOf } from "./_silence";
 import {
   fetchPublicDenomination,
   fetchPublicDenominations,
@@ -180,6 +181,9 @@ function StanceRow({
     QUIZ_CATEGORY_SHORT_LABELS[stance.category_code] ??
     (stance.category_code === "" ? "General" : stance.category_code);
   const blank = stance.answer_text.trim() === "";
+  const silenceTone = blank ? silenceToneOf(stance) : null;
+  const silenceCopy =
+    silenceTone === null ? null : SILENCE_STANCE_COPY[silenceTone];
   const answerParts = (stance.answer_parts ?? [])
     .map((part) => part.trim())
     .filter((part) => part !== "");
@@ -238,7 +242,20 @@ function StanceRow({
             )}
           </div>
 
-          {blank ? (
+          {silenceTone !== null && silenceCopy !== null ? (
+            <>
+              <p
+                className={`mt-1 text-body font-semibold leading-relaxed ${
+                  silenceTone === "hostile" ? "text-punch-ink" : "text-ink"
+                }`}
+              >
+                {silenceCopy.headline}
+              </p>
+              <p className="mt-1 max-w-[62ch] text-control leading-relaxed text-ink-muted">
+                {silenceCopy.detail}
+              </p>
+            </>
+          ) : blank ? (
             <>
               <p className="mt-1 text-body font-semibold leading-relaxed text-ink-muted">
                 No answer recorded
@@ -260,9 +277,12 @@ function StanceRow({
                   {shownAnswerParts[0] ?? stance.answer_text}
                 </p>
               )}
+            </>
+          )}
 
-              {labelled.length > 0 && <StanceLabel entries={labelled} />}
+          {!blank && labelled.length > 0 && <StanceLabel entries={labelled} />}
 
+          {(!blank || silenceTone !== null) && (
               <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-rule pt-2.5">
                 {stance.certainty !== "" && (
                   <span className="flex items-center gap-1.5">
@@ -303,7 +323,6 @@ function StanceRow({
                   )}
                 </span>
               </div>
-            </>
           )}
         </div>
       </div>
