@@ -620,7 +620,7 @@ function writeSummaryCsv(profiles, outPath) {
   const lines = [[ 'Denomination_ID','Denomination_Name','Mode','ToleranceScore','CertaintyScore', ...TC.DIMS.map(d => `${d}_avg`) ].join(',')];
   for (const [denomId, obj] of Object.entries(profiles)) {
     for (const [mode, modeData] of Object.entries(obj.modes)) {
-      const row = [csvEscape(denomId), csvEscape(obj.denomination.name), csvEscape(mode), csvEscape(modeData.toleranceScore), csvEscape(modeData.certaintyScore), ...TC.DIMS.map(d => csvEscape(modeData.dimensionStats[d]?.avg))];
+      const row = [csvEscape(denomId), csvEscape(obj.denomination.name), csvEscape(mode), csvEscape(modeData.toleranceScore), csvEscape(modeData.certaintyScore), ...TC.DIMS.map(d => csvEscape(modeData.dimensionStats[d]?.avg ?? 'N/A'))];
       lines.push(row.join(','));
     }
   }

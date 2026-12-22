@@ -468,8 +468,8 @@ test('hidden and denomination phases route to their own admin endpoints', async 
     assert.ok(denomSources.length > 0);
     assert.deepEqual([...new Set(denomSources)], ['answer']);
 
-    // A new denomination review requires an explicit mode; "all" and "metadata"
-    // are legacy read-only scopes and are refused for new reviews.
+    // A new denomination review requires an explicit slice; "all" is legacy
+    // read-only and is refused for new reviews, while "metadata" is its own review.
     const quick = await tools.get('tc_authoring_begin').execute(
       { phase: 'denomination-data', id: 'DENOM_001', scope: 'quick' },
       exec,
@@ -485,6 +485,12 @@ test('hidden and denomination phases route to their own admin endpoints', async 
       () => tools.get('tc_authoring_begin').execute({ phase: 'denomination-data', id: 'DENOM_001', scope: 'all' }, exec),
       /not allowed for a new review/,
     );
+    const meta = await tools.get('tc_authoring_begin').execute(
+      { phase: 'denomination-data', id: 'DENOM_001', scope: 'metadata' },
+      exec,
+    );
+    assert.equal(meta.created, true);
+    assert.equal(meta.taskKey, 'denomination-data:metadata:DENOM_001');
     // Aliases normalise onto the same review task key.
     const alias = await tools.get('tc_authoring_begin').execute(
       { phase: 'denomination-data', id: 'DENOM_001', scope: 'quick' },

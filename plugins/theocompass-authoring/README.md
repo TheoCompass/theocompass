@@ -101,17 +101,18 @@ slices. Pass it to `tc_authoring_begin`; the scope is part of the task key.
 | `standard-extra` | the 30 questions standard adds beyond quick (`include_standard` minus `include_quick`) | `denomination-data:standard-extra:DENOM_001` |
 | `deep-extra` | the 65 questions deep adds beyond standard (`include_deep` minus `include_standard` and `include_quick`) | `denomination-data:deep-extra:DENOM_001` |
 | `all` | legacy reads only: profile + every answer row | `denomination-data:all:DENOM_001` |
-| `metadata` | legacy reads only: profile fields (name, family, founded year, region, description, members, active) | `denomination-data:metadata:DENOM_001` |
+| `metadata` | the 7 profile fields: name, family, founded year, region, description, members, active | `denomination-data:metadata:DENOM_001` |
 
 The modes nest (`quick ⊆ standard ⊆ deep`), so the extra slices are the new
 rows each mode adds. Older keys without a scope (`denomination-data:DENOM_001`)
 still resolve to the `all` slice.
 
-**New denomination reviews must name one mode explicitly** (`quick`,
-`standard` = `standard-extra`, or `deep` = `deep-extra`); omitting the scope
-or passing `all` is refused with a message asking the user which mode to
-review. Never review all 125 questions at once. A scope covers answers and
-stances only; the profile is its own review.
+**New denomination reviews must name one slice explicitly** (`metadata`,
+`quick`, `standard` = `standard-extra`, or `deep` = `deep-extra`); omitting
+the scope or passing `all` is refused with a message asking the user which
+slice to review. Never review all 125 questions at once. The profile
+(`metadata`, 7 fields) is its own review; `quick`/`standard`/`deep` cover
+answers and stances only.
 
 ### Sparse save (v2)
 
@@ -165,7 +166,7 @@ why the remaining levels and spread justify the base. Full rule:
 
 | Tool | Purpose |
 |------|---------|
-| `tc_authoring_begin` | Start (or resume) the checklist for `{ phase, id, scope }`; `scope` is required for a new `denomination-data` review (one of `quick`, `standard`, `deep`). Never resets an existing review. |
+| `tc_authoring_begin` | Start (or resume) the checklist for `{ phase, id, scope }`; `scope` is required for a new `denomination-data` review (one of `metadata`, `quick`, `standard`, `deep`). Never resets an existing review. |
 | `tc_authoring_checklist_save` | Preferred: sparse `proposals` (`[{ target, value?, rationale?, sources?, score?, label? }]`) — the server expands unchanged targets into automatic keeps from the cached brief. Complete `items` is still accepted: `key`, `target`, `label`, `kind` (`change` \| `keep`), `score` (0–10 review-attention score, higher = closer read), `before`, `value`, `rationale` (≤ 50 words), `sources` (`{ title, url, strength }` or `{ title, inferred: true }`). New items start as `pending`; for an item whose target, before and value are unchanged, the reviewer's decision and comment are kept. A changed proposal resets its decision but keeps the comment. |
 | `tc_authoring_checklist_get` | Read the current checklist and its decisions. |
 | `tc_authoring_checklist_decide` | Record the reviewer's decisions and comments: `{ key: "implement" \| "not_implement" \| "pending" \| { decision?, comment? } }`, plus optional top-level `note` for the whole checklist. A comment alone leaves the decision unchanged. After applying the submitted decisions, pending listed items that are not carded and were not explicitly decided are auto-approved as `implement` (`auto: true`) unless the overall note is non-empty. |

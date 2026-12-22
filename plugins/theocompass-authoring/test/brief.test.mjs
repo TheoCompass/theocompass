@@ -220,7 +220,7 @@ test('tc_authoring_context: denomination-data requires an explicit mode and quic
     });
   };
   try {
-    // No implicit default and no legacy all/metadata scopes for a new review.
+    // No implicit default and no legacy "all" scope for a new review; metadata is its own review.
     await assert.rejects(
       () => tools.get('tc_authoring_context').execute({ phase: 'denomination-data', id: 'DENOM_001' }, exec),
       /needs an explicit scope/,
@@ -229,6 +229,11 @@ test('tc_authoring_context: denomination-data requires an explicit mode and quic
       () => tools.get('tc_authoring_context').execute({ phase: 'denomination-data', id: 'DENOM_001', scope: 'all' }, exec),
       /not allowed for a new review/,
     );
+    const meta = await tools.get('tc_authoring_context').execute({ phase: 'denomination-data', id: 'DENOM_001', scope: 'metadata' }, exec);
+    assert.equal(meta.taskKey, 'denomination-data:metadata:DENOM_001');
+    assert.equal(meta.targets.length, 7);
+    assert.ok(meta.targets.every((t) => t.startsWith('denomination:')));
+    assert.equal(meta.record.questions.length, 0);
     const brief = await tools.get('tc_authoring_context').execute({ phase: 'denomination-data', id: 'DENOM_001', scope: 'quick' }, exec);
     assert.equal(brief.taskKey, 'denomination-data:quick:DENOM_001');
     assert.equal(brief.created, true);
@@ -243,7 +248,8 @@ test('tc_authoring_context: denomination-data requires an explicit mode and quic
     ]);
     assert.equal(brief.record.questions.length, 1);
     assert.equal(brief.scope, 'quick');
-    assert.equal(calls.length, 1);
+    // One fetch for the metadata slice above, one for quick (each slice caches its own brief).
+    assert.equal(calls.length, 2);
     assert.equal(calls[0], 'http://api.test/api/admin/denominations/DENOM_001');
     assert.ok(await readBriefCache(dir, 'denomination-data:quick:DENOM_001'));
 

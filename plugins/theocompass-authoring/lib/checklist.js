@@ -56,7 +56,7 @@ export const KINDS = Object.freeze(['change', 'keep']);
  */
 export const DENOMINATION_SCOPES = Object.freeze({
   all: { title: 'Denomination data — profile and every mode (legacy reviews only)' },
-  metadata: { title: 'Denomination data — profile only (legacy reviews only)' },
+  metadata: { title: 'Denomination data — metadata: the 7 profile fields' },
   quick: { title: 'Denomination data — quick mode: 30 questions (answers and stance)' },
   'standard-extra': { title: 'Denomination data — standard mode: 30 questions beyond quick (answers and stance)' },
   'deep-extra': { title: 'Denomination data — deep mode: 65 questions beyond standard (answers and stance)' },
@@ -77,12 +77,12 @@ export const DENOMINATION_SCOPE_ALIASES = Object.freeze({
   metadata: 'metadata',
 });
 
-/** The three scopes a new denomination review may use, one at a time. */
-export const REVIEW_SCOPES = Object.freeze(['quick', 'standard-extra', 'deep-extra']);
+/** The scopes a new denomination review may use, one at a time (metadata = the 7 profile fields). */
+export const REVIEW_SCOPES = Object.freeze(['metadata', 'quick', 'standard-extra', 'deep-extra']);
 
 /** Human wording of the requirement shown when no scope was named. */
 export const SCOPE_REQUIRED_MESSAGE =
-  'denomination-data needs an explicit scope: quick (30Q), standard (30Q, the questions standard adds beyond quick) or deep (65Q, the questions deep adds beyond standard). Ask the user to name quick, standard or deep; never default and never review all 125 questions at once.';
+  'denomination-data needs an explicit scope: metadata (7 profile fields), quick (30Q), standard (30Q, the questions standard adds beyond quick) or deep (65Q, the questions deep adds beyond standard). Ask the user which slice; never default and never review all 125 questions at once.';
 
 /**
  * Scope used only to read legacy reviews and task keys that predate explicit
@@ -164,7 +164,7 @@ export function normalizeScope(scope) {
   if (canonical === null) {
     return {
       ok: false,
-      error: `unknown denomination scope "${String(scope)}"; use quick (30Q), standard (30Q) or deep (65Q) — never all 125 questions at once.`,
+      error: `unknown denomination scope "${String(scope)}"; use metadata (7 profile fields), quick (30Q), standard (30Q) or deep (65Q) — never all 125 questions at once.`,
     };
   }
   return { ok: true, scope: canonical };
@@ -186,7 +186,7 @@ export function normalizeReviewScope(scope) {
   if (!REVIEW_SCOPES.includes(normalized.scope)) {
     return {
       ok: false,
-      error: `scope "${String(scope)}" is not allowed for a new review: reviews are one mode at a time — quick (30Q), standard (30Q) or deep (65Q). Never review all 125 questions at once; ask the user which mode to review.`,
+      error: `scope "${String(scope)}" is not allowed for a new review: reviews are one slice at a time — metadata (7 profile fields), quick (30Q), standard (30Q) or deep (65Q). Never review all 125 questions at once; ask the user which slice to review.`,
     };
   }
   return normalized;

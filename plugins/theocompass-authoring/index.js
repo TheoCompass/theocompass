@@ -227,8 +227,8 @@ export function apply(ctx, config) {
         ' (always worked in that order, one question or denomination at a time). Creates the review file for exactly this phase + id ' +
         '(plus scope for denomination-data), ' +
         'or returns the existing review with its items and decisions intact (never resets a review). ' +
-        'For denomination-data an explicit scope is REQUIRED — one mode at a time: "quick" (30Q), "standard" (30Q, the questions standard adds beyond quick) or "deep" (65Q, the questions deep adds beyond standard). ' +
-        'If the user has not named a mode, ask them; never default and never review all 125 questions at once. Aliases "standard-extra"/"deep-extra" are accepted; "all"/"metadata" are legacy only. ' +
+        'For denomination-data an explicit scope is REQUIRED — one slice at a time: "metadata" (7 profile fields), "quick" (30Q), "standard" (30Q, the questions standard adds beyond quick) or "deep" (65Q, the questions deep adds beyond standard). ' +
+        'If the user has not named a scope, ask them; never default and never review all 125 questions at once. Aliases "standard-extra"/"deep-extra" are accepted; "all" is legacy read-only. ' +
         'Call this first; then record only changed or evidence-carrying targets with tc_authoring_checklist_save proposals (sparse save).',
       parameters: {
         phase: { type: 'string', description: `One of: ${PHASE_NAMES.join(', ')}.`, required: true },
@@ -558,7 +558,7 @@ export function apply(ctx, config) {
         'then returns the in-scope current values, the exact target list to cover, the checklist item contract and a digest of the deterministic authoring rules — ' +
         'everything needed to draft the checklist, without reading the rules document or querying the admin API by shell. ' +
         'The record is read from the admin API (same base/code as tc_authoring_apply) and cached per review until the digest changes or refresh is true. ' +
-        'For denomination-data an explicit scope is REQUIRED: "quick" (30Q), "standard" (30Q) or "deep" (65Q) — ask the user which mode; never default, never review all 125 at once. ' +
+        'For denomination-data an explicit scope is REQUIRED: "metadata" (7 profile fields), "quick" (30Q), "standard" (30Q) or "deep" (65Q) — ask the user which slice; never default, never review all 125 at once. ' +
         'After reading the brief, call tc_authoring_checklist_save with sparse `proposals` (only changed or evidence-carrying targets); never call tc_authoring_apply from a worker.',
       parameters: {
         phase: { type: 'string', description: `One of: ${PHASE_NAMES.join(', ')}.`, required: true },
