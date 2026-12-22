@@ -168,3 +168,49 @@ test('the rendered checklist marks an inferred source as inferred', () => {
   assert.ok(text.includes('Inferred from early records (inferred)'));
   assert.ok(text.includes('A public source (https://example.org/src)'));
 });
+
+test('planSourceRequests replaces a stored inferred note with the pack source and deletes the stale row', async () => {
+  const { planSourceRequests } = await import('../lib/execute.js');
+  const calls = [];
+  const storedRef = {
+    id: 7, table_name: 'denomination_answers', row_id: 'DENOM_1|GOD_01', field_name: 'answer',
+    citation_text: 'An old inferred explanation', url: null, is_inferred: 1, source_strength: 'inferred',
+  };
+  const client = {
+    async request(method, path, body) {
+      calls.push({ method, path, body });
+      if (method === 'GET') return { ok: true, status: 200, body: { refs: [storedRef] } };
+      return { ok: true, status: 200, body: {} };
+    },
+  };
+  const review = { phase: 'denomination-data', id: 'DENOM_1' };
+  const items = [{
+    target: 'answer:GOD_01:answer_text',
+    sources: [{ title: 'Irenaeus, Against Heresies I.25', url: 'https://example.org/ah', strength: 'primary' }],
+  }];
+  const plan = await planSourceRequests(client, review, items);
+  assert.equal(plan.ok, true);
+  assert.deepEqual(plan.requests.map((r) => r.method), ['POST', 'DELETE']);
+  assert.equal(plan.requests[0].path, '/api/admin/source-refs/bulk');
+  assert.equal(plan.requests[0].body.refs.length, 1);
+  assert.equal(plan.requests[0].body.refs[0].is_inferred, 0);
+  assert.equal(plan.requests[0].body.refs[0].citation_text, 'Irenaeus, Against Heresies I.25');
+  assert.equal(plan.requests[0].body.refs[0].url, 'https://example.org/ah');
+  assert.equal(plan.requests[0].body.refs[0].source_strength, 'primary');
+  assert.equal(plan.requests[1].path, '/api/admin/source-refs/7');
+  assert.equal(plan.requests[1].body, undefined);
+  // Re-running after both writes: the source is stored, nothing remains to change.
+  const calls2 = [];
+  const storedReal = { id: 8, ...plan.requests[0].body.refs[0] };
+  const client2 = {
+    async request(method, path) {
+      calls2.push({ method, path });
+      if (method === 'GET') return { ok: true, status: 200, body: { refs: [storedReal] } };
+      return { ok: true, status: 200, body: {} };
+    },
+  };
+  const plan2 = await planSourceRequests(client2, review, items);
+  assert.equal(plan2.ok, true);
+  assert.deepEqual(plan2.requests, []);
+  assert.deepEqual(calls2.map((c) => c.method), ['GET']);
+});

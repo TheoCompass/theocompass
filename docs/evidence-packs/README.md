@@ -65,3 +65,21 @@ summarised in `docs/AUTHORING_PILOT.md`.
 
 The remaining 224 denominations still need their packs researched from
 primary sources before they can be treated as evidence-complete.
+
+## Structured single-source-of-truth packs (DENOM_011–DENOM_015, 2026-12-22)
+
+The quick-scope packs for `DENOM_011`–`DENOM_015` use a stricter machine-readable
+format, parsed by `scripts/evidence-pack.mjs` (`parseEvidencePack`) and required
+by the one-pass authoring workflow (`scripts/onepass.mjs`):
+
+- **§2 Source catalogue** — table `| ID | Citation | URL | Strength | Authoritative for |`. Every written source is one row with an `S#` id, a real URL and a strength label.
+- **§3 Question ledger (quick scope)** — table `| Q | Question | Sources | Inference / basis |`, one row per quick question.
+  - If `Sources` lists catalogue ids (`S1, S3`), the row is **sourced**: the answer is written from those sources, the inference cell is `—`, and the stored citation carries the real URL with no inferred flag. Confidence may be `Certain` only when a listed source is `primary` or `strong_secondary`; a secondary-only row caps at `Pretty Sure`.
+  - If `Sources` is `—`, the row is **inferred**: there is no direct source for that stance, and the inference cell is a specific 10–25-word explanation of WHY from the body's known authorities, practices or rejections. No source id is attached; the stored citation is an inferred basis (no URL, `is_inferred = 1`). Certainty may be `Not Sure`, `Leaning` or `Pretty Sure`, never `Certain`.
+  - A row is never both. Inference is not silence: an inferred row still selects an option.
+
+The one-pass prompt is generated from these tables only. Provenance is fixed by
+the pack, not by the drafting model: it cannot label a sourced row inferred or
+attach a source to an inferred row, and its inference basis must match the
+pack's cell verbatim. When a real source is available for a question, the
+row is sourced and loses any inference label.

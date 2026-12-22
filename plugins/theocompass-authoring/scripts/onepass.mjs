@@ -32,6 +32,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { DatabaseSync } from 'node:sqlite';
+import { parseEvidencePack } from './evidence-pack.mjs';
 
 export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
 const D1_DIR = join(ROOT, 'theocompass-api/.wrangler/state/v3/d1/miniflare-D1DatabaseObject');
@@ -159,65 +160,33 @@ function parsePack(id) {
   const file = join(PACK_DIR, `${id}.md`);
   if (!existsSync(file)) return null;
   const md = readFileSync(file, 'utf8');
-  const lines = md.split(/\r?\n/);
-  const statusLine = lines.find((l) => l.startsWith('Status:')) ?? '';
-  const sections = {};
-  let cur = null;
-  for (const line of lines) {
-    const m = line.match(/^##\s+(\d)\.\s/);
-    if (m) { cur = m[1]; sections[cur] = []; continue; }
-    if (cur) sections[cur].push(line);
-  }
-  // identity: - **Name:** value  and  **Self-description (data):** ...
-  const ident = {};
-  for (const l of sections['1'] ?? []) {
-    const m = l.match(/^- \*\*([^*]+):\*\*\s*(.+)$/);
-    if (m) ident[m[1].trim()] = clip(m[2], 400);
-  }
-  const selfDesc = (sections['1'] ?? []).find((l) => l.startsWith('**Self-description'));
-  if (selfDesc) ident['Self-description'] = clip(selfDesc.replace(/^\*\*Self-description[^*]*\*\*\s*/, ''), 400);
-  // sources: bullets "- **Title** — rest ... Authoritative for: ..."
-  const sources = (sections['2'] ?? [])
-    .filter((l) => /^- /.test(l))
-    .map((l) => {
-      const title = l.match(/^- \*\*(.+?)\*\*/)?.[1] ?? l.replace(/^- /, '').split(' — ')[0];
-      const auth = l.split(/Authoritative for:\s*/i)[1] ?? '';
-      return clip(`${title}${auth ? ' — ' + auth : ''}`, 200);
-    });
-  // ledger rows: | QID | Question | cert/tol | answer | evidence |
-  const ledger = {};
-  for (const l of sections['3'] ?? []) {
-    if (!l.startsWith('|')) continue;
-    const cells = l.split(/(?<!\\)\|/).slice(1, -1).map((c) => c.trim());
-    if (cells.length < 5 || !/^[A-Z]{2,4}_\d{2}$/.test(cells[0])) continue;
-    let ev = cells[4].replace(/\*\*|__|`/g, '');
-    ev = ev.replace(/candidate:\s*silence\s*\([^)]*\)\s*(?:—|–|-)?\s*inferred?/gi, '')
-      .replace(/\bunattested\b;?/gi, '')
-      .replace(/\s*—\s*\./g, ' —')
-      .replace(/^[\s—.;,]+/, '')
-      .replace(/\s+/g, ' ').trim();
-    ledger[cells[0]] = clip(ev, 150);
-  }
-  return { status: clip(statusLine, 260), ident, sources, ledger };
+  const parsed = parseEvidencePack(md);
+  const sources = [...parsed.catalogue.values()].map(
+    (s) => `${s.id} [${s.strength}] ${s.citation} — ${s.url}${s.authoritativeFor ? ` — authoritative for: ${s.authoritativeFor}` : ''}`,
+  );
+  return { status: clip(parsed.status, 260), ident: parsed.ident, sources, parsed };
 }
 
 /* ------------------------------------------------------------------ prompt */
 
 const INSTRUCTIONS = [
   '# Task: author one MINISTRY PROFILE batch (one-pass, no tools)',
-  'You are the drafter. Do NOT call any tool; do NOT browse. Use only this prompt (question bank + denomination context) and your own historical/theological knowledge. This batch replaces the multi-step tc_authoring workflow: you write one JSON object, the tc_authoring_checklist_save script validates and saves it.',
+  'You are the drafter. Do NOT call any tool; do NOT browse. Use ONLY this prompt (question bank + evidence pack) and your own historical/theological reasoning. You write one JSON object; the tc_authoring_checklist_save script validates and saves it.',
   '',
   '## Rule digest (binding)',
   '- Every listed question ID must get exactly one row. Choose option ids ONLY from that question\'s option list. Usually one option; several only when the body genuinely holds both (selecting two opposing options is almost always wrong).',
-  '- EVIDENCE ORDER: primary source → solid secondary source → inference. These rows have no direct written attestation, so infer the MOST PROBABLE stance from the denomination\'s context: family, founding setting, region, accepted authorities, practices, what it explicitly rejected. Think like a careful historian of this tradition; avoid generic stereotypes about its family.',
-  '- NEVER TREAT AN ANSWER AS NEUTRAL. Silence is not a neutral midpoint: it scores 50, far from pole positions and near centrist bodies, distorting every comparison. A probable inferred stance is ALWAYS better than silence. If the body probably holds a stance, choose the best option and set its certainty from how strongly the context supports it (see below).',
-  '- Silence and inference are TWO DIFFERENT THINGS. An inferred stance selects an option; it is never written as a silence and never labelled "silence inferred". Silence is allowed ONLY when the most probable stance is genuinely silence: (a) apathetic — the question does not apply to this body: c=N, t=D, opts []; or (b) hostile — the body rejects the question\'s premise: c=C, t=O, opts []. Silence must be argued (WHY it is, or why the question does not apply); "sources do not mention it" is NEVER a reason for silence.',
-  '- Certainty: c=N (Not Sure), L (Leaning), P (Pretty Sure), C (Certain). For an INFERRED stance use N, L or P according to how strongly the body\'s known authorities, practices and rejections imply this stance: N = plausible but thin; L = a reasonable contextual inference; P = the known position strongly implies it. Never C (Certain) for an inference — Certain is only for a written primary/strong_secondary source, or the hostile-silence pair C+O. Rate the inference itself, not the absence of a quote.',
+  '- THE EVIDENCE PACK IS THE SINGLE SOURCE OF TRUTH for provenance. Its Source catalogue lists every permitted source (ID, citation, URL, strength). The Question ledger fixes each question\'s provenance: Sources lists real catalogue IDs, or — means the row is inferred.',
+  '- PROVENANCE IS FIXED BY THE PACK, NOT BY YOU. If a row lists Sources (e.g. S1, S3), the answer is SOURCED: do not label it inferred (no inference label even if only a secondary source is listed; only `inferred: true` creates that label). Base the answer on the listed sources. If a row\'s Sources is —, the answer is INFERRED: choose the most probable stance supported by the row\'s Inference basis and the denomination context, and copy the pack\'s Inference / basis text UNCHANGED into the basis field.',
+  '- NEVER invent sources, URLs, titles or quotes. Never cite a source ID that is not in the row\'s Sources cell. Never attach an inference basis to a sourced row; never attach a real source to an inferred row.',
+  '- EVIDENCE FIRST: a primary source is preferred. When the pack assigns a primary (or other real) source to the question, the answer is sourced and must follow that source\'s sense — it is not an inference. Never turn a sourced row into silence or inference.',
+  '- NEVER TREAT AN ANSWER AS NEUTRAL. Silence is not a neutral midpoint: it scores 50, far from pole positions and near centrist bodies, distorting every comparison. A probable stance is ALWAYS better than silence. If the body probably holds a stance, choose the best option and set certainty from how strongly the context supports it (see below).',
+  '- Silence and inference are TWO DIFFERENT THINGS. An inferred stance selects an option; it is never written as a silence and never labelled "silence inferred". Silence is allowed ONLY when the most probable stance is genuinely silence: (a) apathetic — the question does not apply to this body: c=N, t=D, opts []; or (b) hostile — the body rejects the question\'s premise: c=C, t=O, opts []. Silence must be argued (WHY it is, or why the question does not apply); "sources do not mention it" is NEVER a reason for silence. A hostile silence (C+O) requires a real primary/strong_secondary source assigned in the pack; an inferred row cannot be hostile C+O.',
+  '- Certainty: c=N (Not Sure), L (Leaning), P (Pretty Sure), C (Certain). For an INFERRED row (Sources —) use N, L or P according to how strongly the known authorities, practices and rejections imply the stance: N = plausible but thin; L = a reasonable contextual inference; P = the known position strongly implies it. Never C (Certain) for an inferred row. For a SOURCED row, C is allowed only when its listed sources include a primary or strong_secondary source; otherwise use P (or lower). Rate the support, not the absence of a quote.',
   '- ' + TOL_GLOSS,
   '- IMPORTANCE IS INDEPENDENT OF CERTAINTY, INCLUDING FOR INFERENCES. An inferred answer\'s tolerance t still ranges across the whole importance spectrum according to how essential the inferred stance is to this body: E (non-essential, all options valid) ↔ H ↔ D ↔ O ↔ S (core dogma, no other option valid). Inference caps certainty only, never importance; do not default inferred rows to D or another single tier.',
   '- Output per row: [QID, c, t, [option ids], why, basis]',
-  '   why   = rationale, <= 18 words: what the body holds/rejects and why that option is the probable stance (or why silence). No invented quotes, no URLs, no citations you cannot support.',
-  '   basis = THE VISIBLE INFERENCE EXPLANATION for an inferred stance: one concise specific sentence, 10-25 words, saying WHY this stance follows from THIS denomination\'s known history, authorities, practices or explicit rejections — name the concrete belief/practice and link it to the stance on this question. Example: "Historians reconstruct their general afterlife framework from their strict adherence to Second Temple Judaism and their rejection of Pauline theology…". Write it as a complete sentence a curious reader can understand; shorter is better when the WHY stays concrete. NOT a bare citation list, NOT "inferred from context", NEVER "no attestation", NEVER "silence inferred", no URLs. For a genuine silence, state why it is a silence.',
+  '   why   = rationale, <= 18 words: what the body holds/rejects and why that option is the probable stance (or why silence). No invented quotes, no URLs.',
+  '   basis = for an INFERRED row (pack Sources —): copy the row\'s Inference / basis cell from the pack verbatim (it is already a specific 10-25 word explanation of WHY from this body\'s known history, authorities, practices or explicit rejections; do not shorten, paraphrase, or replace it; no URLs). For a SOURCED row (pack Sources lists IDs): write exactly "—".',
   '- Reply with ONLY one JSON object (no markdown fences, no commentary): {"DENOM_XXX":[["QID","P","D",["OPT_ID"],"why","basis"], ...], ...}',
 ].join('\n');
 
@@ -235,31 +204,46 @@ export function buildPrompt(ids, scope, mode = 'rework') {
   for (const id of ids) for (const q of targets[id]) needed.add(q);
   if (needed.size === 0) throw new Error('no target rows: nothing to author for ' + ids.join(', ') + ' / ' + mode);
 
+  const packs = {};
+  for (const id of ids) {
+    const pack = parsePack(id);
+    if (!pack) throw new Error(`evidence pack missing: docs/evidence-packs/${id}.md is the single source of truth`);
+    if (pack.parsed.errors.length > 0) {
+      throw new Error(`evidence pack ${id} is not valid (§2–§3 structured tables): ${pack.parsed.errors.join('; ')}`);
+    }
+    for (const qid of targets[id]) {
+      if (!pack.parsed.ledger.has(qid)) throw new Error(`evidence pack ${id} has no §3 ledger row for target ${qid}`);
+    }
+    packs[id] = pack;
+  }
+
   const parts = [INSTRUCTIONS, '', '## Question bank (shared by every denomination)', ''];
   for (const q of questions) {
     if (!needed.has(q.id)) continue;
     const bank = q.options.map((o) => `${o.id}=${clip(o.answer_text, 110)}`).join(' | ');
     parts.push(`${q.id}: ${q.text}`, `  options: ${bank}`);
   }
-  parts.push('', '## Denominations', '');
+  parts.push('', '## Denominations and their evidence packs', '');
   for (const id of ids) {
     const d = db.prepare('select id, name, family, founded_year, region_origin, description, is_active from denominations where id = ?').get(id);
     if (!d) throw new Error('unknown denomination ' + id);
-    const pack = parsePack(id);
+    const pack = packs[id];
     parts.push(`### ${id} — ${d.name}`);
     parts.push(`Family: ${d.family} | Founded: ${d.founded_year} | Region: ${d.region_origin} | Active: ${d.is_active ? 'yes' : 'no'}`);
     parts.push(`Description: ${clip(d.description, 480)}`);
-    if (pack) {
-      if (pack.status) parts.push(`Researcher status: ${pack.status}`);
-      if (pack.sources.length) parts.push(`Sources studied: ${pack.sources.join(' ;; ')}`);
-    }
-    parts.push(`Rows to author (${mode === 'rework' ? 'currently lazy-silence; re-derive each' : mode === 'inferred' ? 'currently inferred stance; re-author each with a specific WHY explanation and calibrated certainty' : 'full ' + scope + ' scope'}):`, '');
+    if (pack.status) parts.push(`Researcher status: ${pack.status}`);
+    parts.push('', '**Source catalogue (single source of truth; cite only these IDs):**', '');
+    for (const line of pack.sources) parts.push(`- ${line}`);
+    parts.push('', `**Rows to author (${mode === 'rework' ? 'currently lazy-silence; re-derive each' : mode === 'inferred' ? 'currently inferred stance; re-author each using the pack provenance' : 'full ' + scope + ' scope'}):**`, '');
     const rows = targets[id];
-    const ledger = pack?.ledger ?? {};
     for (const qid of rows) {
       const q = qById.get(qid);
-      const cue = ledger[qid] || '';
-      parts.push(`- ${qid} (${clip(q.text, 70)})${cue ? ` — evidence cue: ${cue}` : ' — no direct evidence in pack; infer from context'}`);
+      const lr = pack.parsed.ledger.get(qid);
+      if (lr.sources.length > 0) {
+        parts.push(`- ${qid} (${clip(q.text, 70)}) — SOURCED; use Sources: ${lr.sources.join(', ')}; answer must follow these cited sources; basis "—".`);
+      } else {
+        parts.push(`- ${qid} (${clip(q.text, 70)}) — INFERRED; Sources: —; Inference / basis (copy verbatim into basis): ${lr.inference}`);
+      }
     }
     parts.push('');
   }
@@ -269,11 +253,16 @@ export function buildPrompt(ids, scope, mode = 'rework') {
 
 /* ------------------------------------------------------------------ save */
 
-export function validateReply(reply, ids, targets, questionsById, scope) {
+export function validateReply(reply, ids, targets, questionsById, scope, packs = {}) {
   const errors = [];
   const parsed = {};
   for (const id of ids) {
     const rows = reply[id];
+    const pack = packs[id];
+    if (!pack || pack.errors?.length) {
+      errors.push(`${id}: valid structured evidence pack (§2–§3) is required (${(pack?.errors ?? ['missing pack']).join('; ')})`);
+      continue;
+    }
     if (!Array.isArray(rows)) { errors.push(`${id}: missing rows array`); continue; }
     const want = new Set(targets[id]);
     const got = new Set();
@@ -281,7 +270,7 @@ export function validateReply(reply, ids, targets, questionsById, scope) {
     for (const [i, raw] of rows.entries()) {
       const where = `${id}[${i}]`;
       if (!Array.isArray(raw) || raw.length !== 6) { errors.push(`${where}: expected [QID,c,t,[opts],why,basis]`); continue; }
-      const [qid, c, t, opts, why, basis] = raw;
+      const [qid, c, t, opts, why, basisRaw] = raw;
       if (!want.has(qid)) { errors.push(`${where}: ${qid} is not a target question`); continue; }
       if (got.has(qid)) { errors.push(`${where}: duplicate ${qid}`); continue; }
       got.add(qid);
@@ -291,16 +280,35 @@ export function validateReply(reply, ids, targets, questionsById, scope) {
       if (!Array.isArray(opts)) { errors.push(`${where} ${qid}: opts must be an array`); continue; }
       const valid = new Set(q.options.map((o) => o.id));
       for (const o of opts) if (!valid.has(o)) errors.push(`${where} ${qid}: unknown option ${JSON.stringify(o)}`);
+      const lr = pack.ledger.get(qid);
+      if (!lr) { errors.push(`${where} ${qid}: no §3 ledger row in the evidence pack`); continue; }
       let w = String(why ?? '').trim();
-      const b = String(basis ?? '').trim();
       if (w === '') errors.push(`${where} ${qid}: why is required`);
-      if (b === '') errors.push(`${where} ${qid}: basis is required`);
       if (words(w) > 50) errors.push(`${where} ${qid}: why is ${words(w)} words (max 50)`);
-      if (words(b) > 25) errors.push(`${where} ${qid}: basis/explanation is ${words(b)} words (max 25)`);
-      if (words(b) < 10) errors.push(`${where} ${qid}: basis/explanation is ${words(b)} words — write a specific 10-25 word explanation of WHY this stance is held/inferred`);
-      if (/^https?:\/\//i.test(b)) errors.push(`${where} ${qid}: basis must be an explanation, not a URL`);
-      if (/\bno attestation\b|\bsilence inferred\b|\binferred from (?:the )?context\b|\bgeneral context\b/i.test(b)) {
-        errors.push(`${where} ${qid}: explanation is generic/forbidden ("no attestation", "silence inferred" or "inferred from context"); state the specific belief/practice and why it implies this stance`);
+      let sourceRefs = [];
+      const bRaw = String(basisRaw ?? '').trim();
+      const b = bRaw === '—' || bRaw === '–' || bRaw === '-' ? '' : bRaw;
+      if (lr.sources.length > 0) {
+        // The pack assigns real sources: this row is sourced, never inferred.
+        sourceRefs = lr.sources.map((sid) => {
+          const s = pack.catalogue.get(sid);
+          return { id: sid, citation: s.citation, url: s.url, strength: s.strength };
+        });
+        if (b !== '') {
+          errors.push(`${where} ${qid}: row is SOURCED from the evidence pack (${lr.sources.join(', ')}), so basis must be "—"; it must not carry an inference explanation`);
+        }
+      } else {
+        // The pack leaves Sources as —: this row is inferred, so it needs the specific basis.
+        if (b === '') errors.push(`${where} ${qid}: inferred row (Sources —) requires basis copied from the pack's Inference / basis cell`);
+        if (words(b) > 25) errors.push(`${where} ${qid}: basis/explanation is ${words(b)} words (max 25)`);
+        if (words(b) < 10) errors.push(`${where} ${qid}: basis/explanation is ${words(b)} words — write a specific 10-25 word explanation of WHY this stance is inferred`);
+        if (/^https?:\/\//i.test(b)) errors.push(`${where} ${qid}: basis must be an explanation, not a URL`);
+        if (/\bno attestation\b|\bsilence inferred\b|\binferred from (?:the )?context\b|\bgeneral context\b/i.test(b)) {
+          errors.push(`${where} ${qid}: explanation is generic/forbidden ("no attestation", "silence inferred" or "inferred from context"); state the specific belief/practice and why it implies this stance`);
+        }
+        if (b && lr.inference && b.replace(/\s+/g, ' ') !== lr.inference.replace(/\s+/g, ' ')) {
+          errors.push(`${where} ${qid}: basis must match the pack's Inference / basis cell verbatim (the pack is the single source of truth)`);
+        }
       }
       const silent = opts.length === 0;
       if (silent) {
@@ -308,15 +316,19 @@ export function validateReply(reply, ids, targets, questionsById, scope) {
         if (pair !== 'Not Sure+Discerning' && pair !== 'Certain+Opposed') {
           errors.push(`${where} ${qid}: empty opts requires a silence pair (N+D apathetic or C+O hostile), got ${pair}`);
         }
+        if (pair === 'Certain+Opposed' && !sourceRefs.some((s) => s.strength === 'primary' || s.strength === 'strong_secondary')) {
+          errors.push(`${where} ${qid}: hostile silence (C+O) requires a primary or strong_secondary source assigned by the pack`);
+        }
       } else {
         if (CERT[c] === 'Certain') {
-          errors.push(`${where} ${qid}: an inferred stance cannot be Certain (got Certain) — use c=P (Pretty Sure), c=L (Leaning) or c=N (Not Sure) by how strongly the context supports it`);
-        }
-        if (!['Not Sure', 'Leaning', 'Pretty Sure'].includes(CERT[c])) {
-          errors.push(`${where} ${qid}: bad certainty ${JSON.stringify(c)} for an answered row`);
+          if (sourceRefs.length === 0) {
+            errors.push(`${where} ${qid}: an inferred row (Sources —) cannot be Certain (got Certain) — use c=P (Pretty Sure), c=L (Leaning) or c=N (Not Sure)`);
+          } else if (!sourceRefs.some((s) => s.strength === 'primary' || s.strength === 'strong_secondary')) {
+            errors.push(`${where} ${qid}: Certain requires a primary or strong_secondary source; the pack assigned only ${sourceRefs.map((s) => s.strength).join(', ')} — use c=P or lower`);
+          }
         }
       }
-      normalized.push({ qid, c: CERT[c], t: TOL[t], opts: opts.map(String), why: w, basis: b });
+      normalized.push({ qid, c: CERT[c], t: TOL[t], opts: opts.map(String), why: w, basis: b, sourceRefs, inference: sourceRefs.length === 0 });
     }
     for (const qid of want) if (!got.has(qid)) errors.push(`${id}: missing target ${qid}`);
     parsed[id] = normalized;
@@ -330,7 +342,11 @@ export function rowToProposals(row, question) {
   const text = silent
     ? ''
     : question.options.filter((o) => row.opts.includes(o.id)).map((o) => o.answer_text).join(', ');
-  const src = [{ title: row.basis, inferred: true }];
+  // A real source wins: the answer is sourced and carries no inferred flag.
+  // Only an inferred row (no sourceRefs) stores the inference basis instead.
+  const src = Array.isArray(row.sourceRefs) && row.sourceRefs.length > 0
+    ? row.sourceRefs.map((s) => ({ title: s.citation, url: s.url, strength: s.strength }))
+    : [{ title: row.basis, inferred: true }];
   const why = row.why;
   if (words(why) > 50) throw new Error(`rationale too long for ${question.id}: ${words(why)} words`);
   return [
@@ -398,7 +414,12 @@ async function save(ids, scope, replyFiles, dryRun) {
       : mode === 'inferred' ? inferredTargets(db, id, scope, (qid) => qById.has(qid))
       : questions.map((q) => q.id);
   }
-  const v = validateReply(reply, ids, targets, qById, scope);
+  const packs = {};
+  for (const id of ids) {
+    const pack = parsePack(id);
+    if (pack) packs[id] = pack.parsed;
+  }
+  const v = validateReply(reply, ids, targets, qById, scope, packs);
   if (!v.ok) {
     console.error('INVALID reply:\n- ' + v.errors.join('\n- '));
     process.exitCode = 1;
@@ -419,7 +440,9 @@ async function save(ids, scope, replyFiles, dryRun) {
       proposals.push(...rowToProposals(row, qById.get(row.qid)));
     }
     proposals.push(...existingCitationProposals(db, id, questions, new Set(rows.map((r) => r.qid))));
-    console.log(`\n${id}: ${rows.length} rows, ${rows.length - silent} inferred stance(s), ${silent} justified silence(s)`);
+    const inferredRows = rows.filter((r) => r.inference).length;
+    const sourcedRows = rows.length - silent - inferredRows;
+    console.log(`\n${id}: ${rows.length} rows — ${sourcedRows} sourced stance(s), ${inferredRows} inferred stance(s), ${silent} justified silence(s)`);
     if (dryRun) continue;
     try {
       await tools.get('tc_authoring_context').execute({ phase: 'denomination-data', id, scope, refresh: true }, exec);

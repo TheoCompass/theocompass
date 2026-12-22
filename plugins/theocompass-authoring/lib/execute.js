@@ -38,39 +38,58 @@ function sourceIdentity(row) {
 
 /**
  * Citations carried by approved items, minus those the admin API already
- * stores. A citation POST is safe to retry: after a partial failure the stored
- * rows are read again, so only the missing ones are sent.
+ * stores, plus deletion of stored rows for the same answer that the approved
+ * items no longer carry. Replacing provenance is therefore idempotent: a
+ * retry after a partial failure re-reads what is stored and only sends what
+ * is still missing or still stale.
  *
- * @returns {Promise<{ok: true, requests: Array<{method: 'POST', path: string, body: object}>} | {ok: false, error: string}>}
+ * @returns {Promise<{ok: true, requests: Array<{method: 'POST'|'DELETE', path: string, body?: object}>} | {ok: false, error: string}>}
  */
-async function planSourceRequests(client, review, items) {
+export async function planSourceRequests(client, review, items) {
   const rows = sourceRowsFromItems(review.phase, review.id, items);
   if (rows.length === 0) return { ok: true, requests: [] };
   const stored = new Set();
-  const seenPair = new Set();
+  const storedByPair = new Map();
+  const desiredByPair = new Map();
   for (const row of rows) {
-    const key = `${row.table_name}\u0000${row.row_id}`;
-    if (seenPair.has(key)) continue;
-    seenPair.add(key);
+    const pair = `${row.table_name}\u0000${row.row_id}`;
+    if (!desiredByPair.has(pair)) desiredByPair.set(pair, new Set());
+    desiredByPair.get(pair).add(sourceIdentity(row));
+  }
+  for (const pair of desiredByPair.keys()) {
+    const [table, rowId] = pair.split('\u0000');
     const got = await client.request(
       'GET',
-      `/api/admin/source-refs?table=${encodeURIComponent(row.table_name)}&row=${encodeURIComponent(row.row_id)}`,
+      `/api/admin/source-refs?table=${encodeURIComponent(table)}&row=${encodeURIComponent(rowId)}`,
     );
     if (!got.ok) {
       return {
         ok: false,
-        error: `Could not read stored citations for ${row.table_name} ${row.row_id}: ${got.error ?? 'unknown error'}`,
+        error: `Could not read stored citations for ${table} ${rowId}: ${got.error ?? 'unknown error'}`,
       };
     }
-    for (const ref of Array.isArray(got.body?.refs) ? got.body.refs : []) stored.add(sourceIdentity(ref));
+    const refs = Array.isArray(got.body?.refs) ? got.body.refs : [];
+    storedByPair.set(pair, refs);
+    for (const ref of refs) stored.add(sourceIdentity(ref));
   }
   const pendingRows = rows.filter((row) => !stored.has(sourceIdentity(row)));
+  const requests = [];
   // One bulk write per review: the admin API validates every row on its own,
   // reports the rejected ones and skips citations that are already stored.
-  const requests =
-    pendingRows.length === 0
-      ? []
-      : [{ method: 'POST', path: '/api/admin/source-refs/bulk', body: { refs: pendingRows } }];
+  if (pendingRows.length > 0) {
+    requests.push({ method: 'POST', path: '/api/admin/source-refs/bulk', body: { refs: pendingRows } });
+  }
+  // A sourced answer must not keep the old inferred note alongside its real
+  // source: delete stored rows for the same answer that the approved items
+  // no longer carry. Deletes run after the POSTs so a failed write never
+  // removes provenance before the replacement is stored.
+  for (const [pair, refs] of storedByPair) {
+    const desired = desiredByPair.get(pair) ?? new Set();
+    for (const ref of refs) {
+      if (desired.has(sourceIdentity(ref)) || ref.id == null) continue;
+      requests.push({ method: 'DELETE', path: `/api/admin/source-refs/${encodeURIComponent(ref.id)}` });
+    }
+  }
   return { ok: true, requests };
 }
 
@@ -208,8 +227,11 @@ export async function applyReview(cwd, taskKey, options = {}) {
     return refuse([{ key: '', message: sourcePlan.error }], `Nothing written — ${sourcePlan.error}`);
   }
   const sourceRequests = sourcePlan.requests;
-  const citationsNote = (count) => (count > 0 ? ` ${count} citation(s) recorded from their sources.` : '');
-  const citationRows = sourceCount(sourceRequests);
+  const citationRows = sourceCount(sourceRequests.filter((r) => r.method === 'POST'));
+  const removedRows = sourceRequests.filter((r) => r.method === 'DELETE').length;
+  const citationsNote = (recorded, removed) =>
+    (recorded > 0 ? ` ${recorded} citation(s) recorded from their sources.` : '') +
+    (removed > 0 ? ` ${removed} stale citation(s) removed.` : '');
 
   if (changeItems.length === 0) {
     if (dryRun) {
@@ -226,7 +248,7 @@ export async function applyReview(cwd, taskKey, options = {}) {
           `Dry run: ${keepKeys.length} approved item(s) are "keep" — ` +
           (sourceRequests.length === 0
             ? 'nothing would be written.'
-            : `would record ${citationRows} citation(s) from their sources.`),
+            : `would record ${citationRows} citation(s) and remove ${removedRows} stale citation(s).`),
       };
     }
     const sent = await sendSourceRequests(client, sourceRequests);
@@ -245,7 +267,7 @@ export async function applyReview(cwd, taskKey, options = {}) {
       request: null,
       response: { ok: true, steps: sent.steps },
       summary:
-        `Kept ${keepKeys.length} approved item(s) as they are — nothing written.` + citationsNote(citationRows),
+        `Kept ${keepKeys.length} approved item(s) as they are — nothing written.` + citationsNote(citationRows, removedRows),
     };
   }
 
@@ -294,7 +316,9 @@ export async function applyReview(cwd, taskKey, options = {}) {
       summary:
         `Dry run: would send ${requests.length === 1 ? `${requests[0].method} ${requests[0].path}` : requests.map((s) => `${s.method} ${s.path}`).join(' then ')}` +
         ` with ${plan.applied.length} approved change(s) and keep ${keepKeys.length} as is.` +
-        (citationRows > 0 ? ` Would record ${citationRows} citation(s) from their sources.` : ''),
+        (citationRows > 0 || removedRows > 0
+          ? ` Would record ${citationRows} citation(s) and remove ${removedRows} stale citation(s).`
+          : ''),
     };
   }
 
@@ -339,6 +363,7 @@ export async function applyReview(cwd, taskKey, options = {}) {
       (keepKeys.length > 0 ? ` and kept ${keepKeys.length} item(s) as they are` : '') +
       `.` +
       (citationRows > 0 ? ` ${citationRows} citation(s) recorded from their sources.` : '') +
+      (removedRows > 0 ? ` ${removedRows} stale citation(s) removed.` : '') +
       ` Next: refresh exports with tc_authoring_export.`,
   };
 }

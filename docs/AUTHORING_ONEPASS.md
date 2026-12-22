@@ -203,3 +203,49 @@ Four follow-up issues reported and fixed:
    `tsc --noEmit` and ESLint on `_Citation.tsx` pass. Citations were updated
    through the local admin API (184 PATCHes, 0 failures); the export pipeline
    regenerated precomputed profiles and seed SQL without errors.
+
+
+## Revision 2026-12-22: evidence-pack tables are the single source of truth
+
+The one-pass workflow now reads the structured tables in each evidence pack
+instead of a separate reply file:
+
+- `## 2. Source catalogue` lists each primary source with its `id`, citation,
+  URL, strength and what it is authoritative for (per-question strength
+  overrides are supported in the ID column, e.g. `S3!secondary`).
+- `## 3. Question ledger (quick scope)` has one row per question with
+  `QID | Question | Certainty | Tolerance | Option(s) | Sources | Inference basis`.
+  An inferred answer leaves `Sources` empty and gives a concrete `Inference basis`
+  explaining WHY the stance is probable (10–25 words, never generic).
+- If a primary source is available for a question the row MUST cite it and is
+  `sourced` (no inference label). `inferred` is used only when no source
+  attests the position and no real source id is allowed. `silence` is reserved
+  for questions the denomination genuinely does not address (Not Sure /
+  Discerning, or Certain / Opposed with primary evidence); it is not an
+  inference and is never auto-labelled.
+- `onepass.mjs save` builds proposals from these rows, enforces the pack as the
+  source of truth (all rows loaded, bases valid, sourced rows cited, inferred
+  rows uncited), and replaces the live citation set so old citations cannot
+  linger. `execute.js` removes stale source references when an answer's cited
+  set shrinks, including answered rows that previously carried inferred refs.
+
+### Batch DENOM_011–DENOM_015 (structured packs)
+
+150 quick rows (5 × 30): 123 sourced (163 citations) and 27 inferred across 20
+rows; 0 silences. After apply: source_refs total 1,340; per-denomination refs
+32 / 43 / 33 / 47 / 35. All 150 rows have an option, certainty and tolerance;
+inferred rows use Leaning or Pretty Sure only, never Certain; sourced Certain
+rows carry primary evidence; no row mixes inferred and sourced provenance.
+
+Also fixed during this batch: a sparse checklist re-save previously treated an
+item as unchanged when only `sources` changed, retaining an old `appliedAt`
+receipt and skipping the new citations; `sources` now participate in the
+unchanged check and a regression test covers it.
+
+Measured subagent cost for all five packs (one child session, 3 steps, two
+prompt reads): 366,598 total tokens (22,219 input + 65,723 output + 278,656
+cache read), 246.3 s, ≈73.3K total / 13.1K output per denomination. Against the
+v1 ~15.0M baseline that is ≈205× fewer total tokens; against the clean pilot v2
+(3.43M) ≈46.8× fewer total and ≈3.6× fewer output tokens. The 100× total goal
+vs the clean pilot is still not reached: the harness prefix (≈84–91K per step)
+and reasoning-heavy output dominate.

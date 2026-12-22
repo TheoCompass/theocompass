@@ -607,6 +607,17 @@ test('comments, review note and decisions survive a checklist re-save', async ()
     assert.equal(reverted.review.items[0].comment, 'Prefer this shorter form.');
     assert.equal(reverted.review.items[1].comment, 'Double-check against the source.');
 
+    // A changed citation set on an otherwise unchanged value is a changed
+    // proposal: it must reset the approval receipt so the new sources are applied.
+    const recited = changed.map((item, i) => (i === 0
+      ? { ...item, sources: [{ title: 'A primary source', url: 'https://example.org/source', strength: 'primary' }] }
+      : item));
+    await tools.get('tc_authoring_checklist_save').execute({ taskKey: key, items: recited }, exec);
+    const recitation = await tools.get('tc_authoring_checklist_get').execute({ taskKey: key }, exec);
+    assert.equal(recitation.review.items[0].decision, 'pending');
+    assert.equal(recitation.review.items[0].appliedAt, null);
+    assert.equal(recitation.review.items[0].sources[0].url, 'https://example.org/source');
+
     await assert.rejects(
       () => tools.get('tc_authoring_checklist_decide').execute({ taskKey: key, decisions: { nope: 'implement' } }, exec),
       /unknown item key/,

@@ -397,7 +397,8 @@ export function apply(ctx, config) {
             prev.target === item.target &&
             prev.kind === item.kind &&
             JSON.stringify(prev.before) === JSON.stringify(item.before) &&
-            JSON.stringify(prev.value) === JSON.stringify(item.value);
+            JSON.stringify(prev.value) === JSON.stringify(item.value) &&
+            JSON.stringify(prev.sources ?? []) === JSON.stringify(item.sources ?? []);
           return {
             ...item,
             comment: typeof prev.comment === 'string' ? prev.comment : '',
