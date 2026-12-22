@@ -18,6 +18,7 @@ import {
   handleSaveQuestionMatrix,
 } from "./admin-questions";
 import {
+  handleBulkCreateSourceRefs,
   handleCreateSourceRef,
   handleDeleteSourceRef,
   handleListSourceRefs,
@@ -740,6 +741,11 @@ export default {
       // Citations are user data: they survive re-seeds and record edits, and
       // each endpoint validates with shared/rules/provenance.js. Same
       // X-Admin-Code gate as the editors that render them.
+      if (url.pathname === "/api/admin/source-refs/bulk" && request.method === "POST") {
+        const denied = adminGate(request, env, corsHeaders);
+        if (denied) return denied;
+        return await handleBulkCreateSourceRefs(request, env, corsHeaders);
+      }
       const adminSourceRefItemMatch = /^\/api\/admin\/source-refs\/(\d{1,10})$/.exec(
         url.pathname,
       );

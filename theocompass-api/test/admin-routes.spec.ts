@@ -24,6 +24,7 @@ const ROUTES: Route[] = [
 	{ method: 'POST', path: '/api/admin/questions/x1/import' },
 	{ method: 'GET', path: '/api/admin/questions' },
 	{ method: 'PATCH', path: '/api/admin/source-refs/1' },
+	{ method: 'POST', path: '/api/admin/source-refs/bulk' },
 	{ method: 'GET', path: '/api/admin/source-refs' },
 ];
 

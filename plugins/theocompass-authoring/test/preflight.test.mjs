@@ -197,7 +197,9 @@ test('preflight denomination: profile and answer rules on the proposed state', (
     scope: 'all',
   });
   assert.deepEqual(out, []);
-  // Split view without evidence blocks; with evidence on any item of the question it passes.
+  // Every answered row needs a citable source on its answer items; a title-only
+  // rule reference is not a citation.
+  const answerCitation = { sources: [{ title: 'Denominational statement', url: 'https://example.org/a' }] };
   const split = answer({ option_ids: ['O1', 'O2'] });
   out = preflightPlan({
     phase: 'denomination-data',
@@ -207,7 +209,9 @@ test('preflight denomination: profile and answer rules on the proposed state', (
     allItems: [change('answer:Q1:option_ids', ['O1', 'O2'], { sources: [] })],
     scope: 'all',
   });
-  assert.deepEqual(out.map((f) => f.rule), ['authoring_split_evidence']);
+  assert.deepEqual(out.map((f) => f.rule), ['authoring_split_evidence', 'authoring_answer_uncited']);
+  // Evidence placed on a certainty/tolerance item is not answer evidence: the
+  // split still lacks sources and the answer is still uncited.
   out = preflightPlan({
     phase: 'denomination-data',
     record,
@@ -217,6 +221,50 @@ test('preflight denomination: profile and answer rules on the proposed state', (
       change('answer:Q1:option_ids', ['O1', 'O2'], { sources: [] }),
       change('answer:Q1:certainty', 'Certain', { sources: [{ title: 'Denominational statement', url: 'https://example.org/a' }] }),
     ],
+    scope: 'all',
+  });
+  assert.deepEqual(out.map((f) => f.rule), ['authoring_split_evidence', 'authoring_answer_uncited']);
+  // A title-only rule reference is a working note, not a stored citation.
+  out = preflightPlan({
+    phase: 'denomination-data',
+    record,
+    plan: planBody({ answers: [split] }),
+    changeItems: [change('answer:Q1:option_ids', ['O1', 'O2'])],
+    allItems: [
+      change('answer:Q1:option_ids', ['O1', 'O2'], { sources: [{ title: 'Rule §3.3' }] }),
+    ],
+    scope: 'all',
+  });
+  assert.deepEqual(out.map((f) => f.rule), ['authoring_split_evidence', 'authoring_answer_uncited']);
+  // Citable evidence on the answer's option_ids item clears both rules.
+  out = preflightPlan({
+    phase: 'denomination-data',
+    record,
+    plan: planBody({ answers: [split] }),
+    changeItems: [change('answer:Q1:option_ids', ['O1', 'O2'])],
+    allItems: [change('answer:Q1:option_ids', ['O1', 'O2'], answerCitation)],
+    scope: 'all',
+  });
+  assert.deepEqual(out, []);
+  // An inferred basis ({title, inferred: true}) is a citable source too; a
+  // filled answer item on the answer_text side also clears the rule.
+  out = preflightPlan({
+    phase: 'denomination-data',
+    record,
+    plan: planBody({ answers: [{ ...answer({ option_ids: ['O1', 'O2'] }) }] }),
+    changeItems: [change('answer:Q1:answer_text')],
+    allItems: [
+      change('answer:Q1:answer_text', 'One view', { sources: [{ title: 'Inferred from early records', inferred: true }] }),
+    ],
+    scope: 'all',
+  });
+  assert.deepEqual(out, []);
+  // A silence row (blank answer, empty option_ids) needs no citation.
+  out = preflightPlan({
+    phase: 'denomination-data',
+    record: blankRecord,
+    plan: planBody({ answers: [answer({ answer_text: '', option_ids: [], certainty: 'Certain', tolerance: 'Opposed' })] }),
+    changeItems: [change('answer:Q1:certainty'), change('answer:Q1:tolerance')],
     scope: 'all',
   });
   assert.deepEqual(out, []);
@@ -284,7 +332,10 @@ function denominationChecklist(record, overrides = {}) {
         value: next,
         rationale: 'Rule §3.',
         score: 6,
-        sources: [{ title: 'Denominational statement', url: 'https://example.org/statement' }],
+        sources:
+          field === 'answer_text' || field === 'option_ids'
+            ? [{ title: 'Denominational statement', url: 'https://example.org/statement', strength: 'primary' }]
+            : [],
       });
     }
   }
@@ -308,19 +359,19 @@ test('apply blocks a denomination change that would leave an active row without 
     },
     families: ['Restorationist'],
     answers: [{ question_id: 'Q1', answer_text: 'One view', certainty: 'Certain', tolerance: 'Charitable', option_ids: ['O1'] }],
-    questions: [{ id: 'Q1', options: [{ id: 'O1' }, { id: 'O2' }], modes: {} }],
+    questions: [{ id: 'Q1', options: [{ id: 'O1' }, { id: 'O2' }], modes: { quick: true } }],
   };
   const rig = integrationRig(record);
   try {
     const exec = { agent: { session: { header: { cwd: dir } } } };
-    await rig.tools.get('tc_authoring_begin').execute({ phase: 'denomination-data', id: 'DENOM_001' }, exec);
+    await rig.tools.get('tc_authoring_begin').execute({ phase: 'denomination-data', id: 'DENOM_001', scope: 'quick' }, exec);
     const items = denominationChecklist(record, { 'denomination:is_active': true });
-    await rig.tools.get('tc_authoring_checklist_save').execute({ taskKey: 'denomination-data:all:DENOM_001', items }, exec);
+    await rig.tools.get('tc_authoring_checklist_save').execute({ taskKey: 'denomination-data:quick:DENOM_001', items }, exec);
     await rig.tools.get('tc_authoring_checklist_decide').execute(
-      { taskKey: 'denomination-data:all:DENOM_001', decisions: { 'denom.is_active': 'implement' } },
+      { taskKey: 'denomination-data:quick:DENOM_001', decisions: { 'denom.is_active': 'implement' } },
       exec,
     );
-    const res = await rig.tools.get('tc_authoring_apply').execute({ taskKey: 'denomination-data:all:DENOM_001' }, exec);
+    const res = await rig.tools.get('tc_authoring_apply').execute({ taskKey: 'denomination-data:quick:DENOM_001' }, exec);
     assert.equal(res.ok, false);
     assert.match(res.summary, /rule violation/);
     assert.equal(res.errors[0].key, 'denomination:description');
@@ -351,40 +402,58 @@ test('apply blocks a split view recorded without sources and allows it with sour
     },
     families: ['Restorationist'],
     answers: [{ question_id: 'Q1', answer_text: 'One view', certainty: 'Certain', tolerance: 'Charitable', option_ids: ['O1'] }],
-    questions: [{ id: 'Q1', options: [{ id: 'O1' }, { id: 'O2' }], modes: {} }],
+    questions: [{ id: 'Q1', options: [{ id: 'O1' }, { id: 'O2' }], modes: { quick: true } }],
   };
   const rig = integrationRig(record);
   try {
     const exec = { agent: { session: { header: { cwd: dir } } } };
-    // Round 1: no sources anywhere on the answer's items.
-    await rig.tools.get('tc_authoring_begin').execute({ phase: 'denomination-data', id: 'DENOM_001' }, exec);
+      // Round 1: an answered row with no citation is refused at save time with
+    // nothing persisted.
+    await rig.tools.get('tc_authoring_begin').execute({ phase: 'denomination-data', id: 'DENOM_001', scope: 'quick' }, exec);
     let items = denominationChecklist(record, { 'answer:Q1:option_ids': ['O1', 'O2'] });
     items = items.map((item) => (item.target.startsWith('answer:Q1:') ? { ...item, sources: [] } : item));
-    await rig.tools.get('tc_authoring_checklist_save').execute({ taskKey: 'denomination-data:all:DENOM_001', items }, exec);
-    await rig.tools.get('tc_authoring_checklist_decide').execute(
-      { taskKey: 'denomination-data:all:DENOM_001', decisions: { 'answer.Q1.option_ids': 'implement' } },
-      exec,
+    await assert.rejects(
+      rig.tools.get('tc_authoring_checklist_save').execute({ taskKey: 'denomination-data:quick:DENOM_001', items }, exec),
+      /authoring_answer_uncited/,
     );
-    const refused = await rig.tools.get('tc_authoring_apply').execute({ taskKey: 'denomination-data:all:DENOM_001' }, exec);
-    assert.equal(refused.ok, false);
-    assert.match(refused.summary, /authoring_split_evidence/);
-    assert.equal(rig.calls.filter((c) => c.method === 'PATCH').length, 0);
 
-    // Round 2: evidence on the certainty item is enough for the split.
+    // Round 2: evidence on a certainty/tolerance item is not answer evidence;
+    // the save is refused for the citation on the judgment item.
     items = denominationChecklist(record, { 'answer:Q1:option_ids': ['O1', 'O2'] }).map((item) =>
+      item.target.startsWith('answer:Q1:') ? { ...item, sources: [] } : item,
+    );
+    items = items.map((item) =>
       item.target === 'answer:Q1:certainty'
         ? { ...item, sources: [{ title: 'Denominational statement', url: 'https://example.org/statement' }] }
-        : { ...item, sources: [] },
+        : item,
     );
-    await rig.tools.get('tc_authoring_checklist_save').execute({ taskKey: 'denomination-data:all:DENOM_001', items }, exec);
+    await assert.rejects(
+      rig.tools.get('tc_authoring_checklist_save').execute({ taskKey: 'denomination-data:quick:DENOM_001', items }, exec),
+      (error) => {
+        assert.match(error.message, /authoring_answer_label_cited/);
+        assert.match(error.message, /authoring_answer_uncited/);
+        return true;
+      },
+    );
+
+    // Round 3: a citable source on the answer's option_ids item passes save and apply.
+    items = denominationChecklist(record, { 'answer:Q1:option_ids': ['O1', 'O2'] });
+    await rig.tools.get('tc_authoring_checklist_save').execute({ taskKey: 'denomination-data:quick:DENOM_001', items }, exec);
     await rig.tools.get('tc_authoring_checklist_decide').execute(
-      { taskKey: 'denomination-data:all:DENOM_001', decisions: { 'answer.Q1.option_ids': 'implement' } },
+      { taskKey: 'denomination-data:quick:DENOM_001', decisions: { 'answer.Q1.option_ids': 'implement' } },
       exec,
     );
-    const applied = await rig.tools.get('tc_authoring_apply').execute({ taskKey: 'denomination-data:all:DENOM_001' }, exec);
+    const applied = await rig.tools.get('tc_authoring_apply').execute({ taskKey: 'denomination-data:quick:DENOM_001' }, exec);
     assert.equal(applied.ok, true);
     const patch = rig.calls.find((c) => c.method === 'PATCH');
     assert.deepEqual(patch.body.answers[0].option_ids, ['O1', 'O2']);
+    const answerRows = rig.calls
+      .filter((c) => c.method === 'POST' && /source-refs/.test(c.url))
+      .flatMap((c) => c.body?.refs ?? [])
+      .filter((row) => row.table_name === 'denomination_answers');
+    assert.ok(answerRows.length > 0);
+    // Only the answer bucket is ever written for an answer: never certainty or tolerance.
+    assert.deepEqual([...new Set(answerRows.map((row) => row.field_name))], ['answer']);
   } finally {
     rig.restore();
     if (previous === undefined) delete process.env.THEOCOMPASS_ADMIN_CODE;

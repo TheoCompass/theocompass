@@ -92,6 +92,7 @@ export function SourcesPanel({
   const [citation, setCitation] = useState("");
   const [url, setUrl] = useState("");
   const [retrievedAt, setRetrievedAt] = useState("");
+  const [inferred, setInferred] = useState(false);
   const [fieldName, setFieldName] = useState(defaultField ?? "");
   const [findings, setFindings] = useState<RuleFinding[]>([]);
   const [warnings, setWarnings] = useState<RuleFinding[]>([]);
@@ -105,6 +106,7 @@ export function SourcesPanel({
     (citation.trim() !== "" ||
       url.trim() !== "" ||
       retrievedAt !== "" ||
+      inferred ||
       (fields !== undefined && fieldName !== (defaultField ?? "")));
 
   useEffect(() => {
@@ -174,12 +176,14 @@ export function SourcesPanel({
         row_id: rowId,
         field_name: fieldName.trim() === "" ? null : fieldName.trim(),
         citation_text: citation.trim(),
-        url: url.trim() === "" ? null : url.trim(),
+        url: inferred || url.trim() === "" ? null : url.trim(),
         retrieved_at: retrievedAt === "" ? null : retrievedAt,
+        is_inferred: inferred ? 1 : 0,
       });
       setCitation("");
       setUrl("");
       setRetrievedAt("");
+      setInferred(false);
       setFieldName(defaultField ?? "");
       await refresh();
       setAdding(false);
@@ -258,7 +262,17 @@ export function SourcesPanel({
               className="flex items-start justify-between gap-3 border-b border-rule pb-2 last:border-b-0 last:pb-0"
             >
               <div className="min-w-0">
-                <p className="text-control leading-snug text-ink">{ref.citation_text}</p>
+                <p className="flex flex-wrap items-center gap-2 text-control leading-snug text-ink">
+                  <span>{ref.citation_text}</span>
+                  {ref.is_inferred === 1 ? (
+                    <span
+                      className="meta rounded-card border border-rule px-1.5 py-0.5 text-ink-muted"
+                      title="Inferred basis — no written source; the basis is in the citation text"
+                    >
+                      Inferred
+                    </span>
+                  ) : null}
+                </p>
                 <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-micro text-ink-muted">
                   {ref.field_name !== null ? <span className="num">{ref.field_name}</span> : null}
                   {ref.retrieved_at !== null ? (
@@ -314,7 +328,17 @@ export function SourcesPanel({
                       className="flex items-start justify-between gap-3 border-b border-rule pb-2 last:border-b-0 last:pb-0"
                     >
                       <div className="min-w-0">
-                        <p className="text-control leading-snug text-ink">{ref.citation_text}</p>
+                        <p className="flex flex-wrap items-center gap-2 text-control leading-snug text-ink">
+                          <span>{ref.citation_text}</span>
+                          {ref.is_inferred === 1 ? (
+                            <span
+                              className="meta rounded-card border border-rule px-1.5 py-0.5 text-ink-muted"
+                              title="Inferred basis — no written source; the basis is in the citation text"
+                            >
+                              Inferred
+                            </span>
+                          ) : null}
+                        </p>
                         <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-micro text-ink-muted">
                           {ref.retrieved_at !== null ? (
                             <time className="num" dateTime={ref.retrieved_at}>
@@ -397,6 +421,26 @@ export function SourcesPanel({
               onChange={(event) => setCitation(event.target.value)}
             />
           </div>
+          <div className="md:col-span-2">
+            <label className="flex items-start gap-2 text-control leading-snug text-ink">
+              <input
+                type="checkbox"
+                className="mt-1 h-4 w-4"
+                checked={inferred}
+                data-testid="admin-source-inferred"
+                onChange={(event) => {
+                  setInferred(event.target.checked);
+                  if (event.target.checked) setUrl("");
+                }}
+              />
+              <span>
+                Inferred — no written source
+                <span className="block text-meta text-ink-muted">
+                  The citation text states the basis; the URL stays empty.
+                </span>
+              </span>
+            </label>
+          </div>
           <div>
             <label className={FIELD_LABEL} htmlFor={`${uid}-url`}>
               URL
@@ -405,9 +449,10 @@ export function SourcesPanel({
               id={`${uid}-url`}
               type="url"
               inputMode="url"
-              placeholder="https://"
+              placeholder={inferred ? "Not used for an inferred basis" : "https://"}
               className={FIELD}
-              value={url}
+              value={inferred ? "" : url}
+              disabled={inferred}
               onChange={(event) => setUrl(event.target.value)}
             />
           </div>

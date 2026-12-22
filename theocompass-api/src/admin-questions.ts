@@ -1431,7 +1431,7 @@ export async function handleImportQuestion(
   let sourceDiff: SourceDiffEntry[] = [];
   if (body.sources !== undefined) {
     const storedSources = await env.DB.prepare(
-      `SELECT table_name, row_id, field_name, citation_text, url, retrieved_at
+      `SELECT table_name, row_id, field_name, citation_text, url, retrieved_at, is_inferred
          FROM source_refs
         WHERE row_id = ? OR substr(row_id, 1, ?) = ?`,
     )
@@ -1613,8 +1613,8 @@ export async function handleImportQuestion(
       statements.push(
         env.DB.prepare(
           `INSERT INTO source_refs
-             (table_name, row_id, field_name, citation_text, url, retrieved_at)
-           VALUES (?, ?, ?, ?, ?, ?)`,
+             (table_name, row_id, field_name, citation_text, url, retrieved_at, is_inferred)
+           VALUES (?, ?, ?, ?, ?, ?, ?)`,
         ).bind(
           String(source.table_name),
           String(source.row_id),
@@ -1624,6 +1624,9 @@ export async function handleImportQuestion(
           source.retrieved_at === null || source.retrieved_at === undefined
             ? null
             : String(source.retrieved_at),
+          source.is_inferred === true || source.is_inferred === 1 || source.is_inferred === "1"
+            ? 1
+            : 0,
         ),
       );
     }

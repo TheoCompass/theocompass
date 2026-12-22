@@ -70,17 +70,34 @@ interface FamilyRow {
 }
 
 interface SourceRow {
+  table_name: string;
   row_id: string;
   field_name: string | null;
   citation_text: string | null;
   url: string | null;
   retrieved_at: string | null;
+  is_inferred: number | boolean | null;
 }
 
 interface PublicSource {
   citation_text: string;
   url: string;
   retrieved_at: string;
+  is_inferred: boolean;
+}
+
+/** A reference as the page reads it: an inferred stance keeps its basis text and has no link. */
+function publicSource(source: SourceRow): PublicSource {
+  return {
+    citation_text: source.citation_text ?? "",
+    url: source.url ?? "",
+    retrieved_at: source.retrieved_at ?? "",
+    is_inferred: source.is_inferred === true || source.is_inferred === 1,
+  };
+}
+
+function sourceKey(tableName: string, rowId: string): string {
+  return `${tableName}\u0000${rowId}`;
 }
 
 type PublicStance = {
@@ -91,26 +108,31 @@ type PublicStance = {
   answer_parts: string[];
   answer_labels: string[];
   answer_descriptions: string[];
+  /** The selected option ids, aligned with answer_labels and answer_descriptions. */
+  answer_option_ids: string[];
+  /** Citations attached to the question text itself (table questions, whole row). */
+  question_sources: PublicSource[];
+  /** Citations attached to each selected option's text or description, keyed by option id. */
+  option_sources: Record<string, PublicSource[]>;
   certainty: string;
   importance: 0 | 1 | 2 | 3 | 4 | null;
+  /**
+   * Citations for the answer. Certainty and tolerance are judgments about the
+   * answer and are not cited separately, so the answer is the only bucket.
+   */
   sources: {
     answer: PublicSource[];
-    certainty: PublicSource[];
-    importance: PublicSource[];
   };
 };
 
-type SourceBucket = "answer" | "certainty" | "importance";
-
 /**
- * Which datum a source reference cites. "tolerance" is the stored name for the
- * user-facing importance tier, so both names land in the importance bucket. An
- * empty or unknown field name is the whole row, which reads as the answer.
+ * Whether a stored reference cites the answer itself. A whole-row reference
+ * (null/empty field) and the `answer` field qualify. Anything else is ignored:
+ * certainty/tolerance are no longer citable fields, so legacy rows naming them
+ * do not surface as answer citations.
  */
-function sourceBucket(fieldName: string | null): SourceBucket {
-  if (fieldName === "certainty") return "certainty";
-  if (fieldName === "tolerance" || fieldName === "importance") return "importance";
-  return "answer";
+function citesAnswer(fieldName: string | null): boolean {
+  return fieldName === null || fieldName === "" || fieldName === "answer";
 }
 
 /**
@@ -293,13 +315,17 @@ export async function handleGetPublicDenomination(
       .bind(denominationId)
       .all<AnswerRow>(),
     loadSelections(env.DB, withIds, denominationId),
+    // One read covers every citation the page can show: the tradition's own
+    // record columns, each question and option text, and the per-stance answer
+    // rows. Scoring and hidden-dimension sources are deliberately not selected:
+    // the public payload never carries the model.
     env.DB
       .prepare(
-        "SELECT row_id, field_name, citation_text, url, retrieved_at FROM source_refs" +
-          " WHERE table_name = 'denomination_answers' AND substr(row_id, 1, ?) = ?" +
+        "SELECT table_name, row_id, field_name, citation_text, url, retrieved_at, is_inferred" +
+          " FROM source_refs" +
+          " WHERE table_name IN ('denomination_answers', 'denominations', 'questions', 'answer_options')" +
           " ORDER BY id",
       )
-      .bind(denominationId.length + 1, `${denominationId}|`)
       .all<SourceRow>(),
   ]);
 
@@ -324,9 +350,19 @@ export async function handleGetPublicDenomination(
 
   const sourcesByRow = new Map<string, SourceRow[]>();
   for (const source of sources.results ?? []) {
-    const list = sourcesByRow.get(source.row_id) ?? [];
+    const key = sourceKey(source.table_name, source.row_id);
+    const list = sourcesByRow.get(key) ?? [];
     list.push(source);
-    sourcesByRow.set(source.row_id, list);
+    sourcesByRow.set(key, list);
+  }
+
+  // Record-level citations, grouped by the denomination column they support.
+  // A whole-row citation (field_name null) is filed under "" so the page can
+  // still show it beside the record.
+  const recordSources: Record<string, PublicSource[]> = {};
+  for (const source of sourcesByRow.get(sourceKey("denominations", row.id)) ?? []) {
+    const field = source.field_name ?? "";
+    (recordSources[field] ??= []).push(publicSource(source));
   }
 
   const questionIds = new Set<string>([
@@ -379,19 +415,17 @@ export async function handleGetPublicDenomination(
               .filter((text) => text !== "")
           : texts;
       const answer = answersByQuestion.get(questionId);
-      const sourceRows = sourcesByRow.get(`${denominationId}|${questionId}`) ?? [];
+      const sourceRows = sourcesByRow.get(sourceKey("denomination_answers", `${denominationId}|${questionId}`)) ?? [];
       const sources = {
-        answer: [] as PublicSource[],
-        certainty: [] as PublicSource[],
-        importance: [] as PublicSource[],
+        answer: sourceRows.filter((source) => citesAnswer(source.field_name)).map(publicSource),
       };
-      for (const source of sourceRows) {
-        const publicSource: PublicSource = {
-          citation_text: source.citation_text ?? "",
-          url: source.url ?? "",
-          retrieved_at: source.retrieved_at ?? "",
-        };
-        sources[sourceBucket(source.field_name)].push(publicSource);
+      const questionSources = (sourcesByRow.get(sourceKey("questions", questionId)) ?? []).map(
+        publicSource,
+      );
+      const optionSources: Record<string, PublicSource[]> = {};
+      for (const option of resolvedOptions) {
+        const rows = sourcesByRow.get(sourceKey("answer_options", option.id)) ?? [];
+        if (rows.length > 0) optionSources[option.id] = rows.map(publicSource);
       }
 
       return {
@@ -402,6 +436,9 @@ export async function handleGetPublicDenomination(
         answer_parts: answerParts,
         answer_labels: answerLabels,
         answer_descriptions: answerDescriptions,
+        answer_option_ids: resolvedOptions.map((option) => option.id),
+        question_sources: questionSources,
+        option_sources: optionSources,
         certainty: answer?.certainty ?? "",
         importance: importanceOf(answer?.tolerance ?? null),
         sources,
@@ -446,6 +483,7 @@ export async function handleGetPublicDenomination(
         region_origin: row.region_origin ?? null,
         est_members_global: row.est_members_global ?? null,
         is_active: activeFlag(row.is_active),
+        record_sources: recordSources,
         stances,
         categories,
       },
@@ -464,6 +502,7 @@ export const PUBLIC_DENOMINATION_KEYS = [
   "region_origin",
   "est_members_global",
   "is_active",
+  "record_sources",
   "stances",
   "categories",
 ];
@@ -471,12 +510,15 @@ export const PUBLIC_DENOMINATION_KEYS = [
 export const PUBLIC_STANCE_KEYS = [
   "answer_descriptions",
   "answer_labels",
+  "answer_option_ids",
   "answer_parts",
   "answer_text",
   "category_code",
   "certainty",
   "importance",
+  "option_sources",
   "question_id",
+  "question_sources",
   "question_text",
   "sources",
 ];

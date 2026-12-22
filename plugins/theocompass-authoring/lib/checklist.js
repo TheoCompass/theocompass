@@ -15,6 +15,7 @@
  */
 
 import { isDeepStrictEqual } from 'node:util';
+import { SOURCE_STRENGTHS } from '../../../shared/rules/provenance.js';
 
 /** The three ordered authoring stages, in the order the user prompts them. */
 export const PHASES = Object.freeze({
@@ -54,14 +55,39 @@ export const KINDS = Object.freeze(['change', 'keep']);
  * "deep minus standard and quick" are the new rows each mode adds.
  */
 export const DENOMINATION_SCOPES = Object.freeze({
-  all: { title: 'Denomination data — profile and every mode' },
-  metadata: { title: 'Denomination data — profile only' },
-  quick: { title: 'Denomination data — quick mode answers and stance' },
-  'standard-extra': { title: 'Denomination data — standard minus quick (answers and stance)' },
-  'deep-extra': { title: 'Denomination data — deep minus standard and quick (answers and stance)' },
+  all: { title: 'Denomination data — profile and every mode (legacy reviews only)' },
+  metadata: { title: 'Denomination data — profile only (legacy reviews only)' },
+  quick: { title: 'Denomination data — quick mode: 30 questions (answers and stance)' },
+  'standard-extra': { title: 'Denomination data — standard mode: 30 questions beyond quick (answers and stance)' },
+  'deep-extra': { title: 'Denomination data — deep mode: 65 questions beyond standard (answers and stance)' },
 });
 
-/** Scope used when a denomination task does not name one. */
+/**
+ * Plain-language aliases the user (and an agent's call) may use for a scope.
+ * `standard` is the 30 questions the standard mode adds beyond quick, `deep`
+ * the 65 it adds beyond standard; each mode is reviewed on its own.
+ */
+export const DENOMINATION_SCOPE_ALIASES = Object.freeze({
+  quick: 'quick',
+  standard: 'standard-extra',
+  'standard-extra': 'standard-extra',
+  deep: 'deep-extra',
+  'deep-extra': 'deep-extra',
+  all: 'all',
+  metadata: 'metadata',
+});
+
+/** The three scopes a new denomination review may use, one at a time. */
+export const REVIEW_SCOPES = Object.freeze(['quick', 'standard-extra', 'deep-extra']);
+
+/** Human wording of the requirement shown when no scope was named. */
+export const SCOPE_REQUIRED_MESSAGE =
+  'denomination-data needs an explicit scope: quick (30Q), standard (30Q, the questions standard adds beyond quick) or deep (65Q, the questions deep adds beyond standard). Ask the user to name quick, standard or deep; never default and never review all 125 questions at once.';
+
+/**
+ * Scope used only to read legacy reviews and task keys that predate explicit
+ * scopes. New denomination reviews must pass an explicit review scope.
+ */
 export const DENOMINATION_DEFAULT_SCOPE = 'all';
 
 /** Longest accepted user comment, in characters. */
@@ -131,13 +157,39 @@ export function normalizeScope(scope) {
   if (scope === undefined || scope === null || scope === '') {
     return { ok: true, scope: DENOMINATION_DEFAULT_SCOPE };
   }
-  if (typeof scope !== 'string' || !Object.prototype.hasOwnProperty.call(DENOMINATION_SCOPES, scope)) {
+  const key = typeof scope === 'string' ? scope.trim() : '';
+  const canonical = Object.prototype.hasOwnProperty.call(DENOMINATION_SCOPE_ALIASES, key)
+    ? DENOMINATION_SCOPE_ALIASES[key]
+    : null;
+  if (canonical === null) {
     return {
       ok: false,
-      error: `unknown denomination scope "${String(scope)}"; use one of: ${Object.keys(DENOMINATION_SCOPES).join(', ')}.`,
+      error: `unknown denomination scope "${String(scope)}"; use quick (30Q), standard (30Q) or deep (65Q) — never all 125 questions at once.`,
     };
   }
-  return { ok: true, scope };
+  return { ok: true, scope: canonical };
+}
+
+/**
+ * Validate the scope of a NEW denomination review. Unlike `normalizeScope`
+ * (which stays tolerant so legacy `all` reviews and task keys can still be
+ * read), this requires the caller to name one mode explicitly.
+ * @param {unknown} scope Candidate scope.
+ * @returns {{ok: true, scope: string} | {ok: false, error: string}}
+ */
+export function normalizeReviewScope(scope) {
+  if (scope === undefined || scope === null || (typeof scope === 'string' && scope.trim() === '')) {
+    return { ok: false, error: SCOPE_REQUIRED_MESSAGE };
+  }
+  const normalized = normalizeScope(scope);
+  if (!normalized.ok) return normalized;
+  if (!REVIEW_SCOPES.includes(normalized.scope)) {
+    return {
+      ok: false,
+      error: `scope "${String(scope)}" is not allowed for a new review: reviews are one mode at a time — quick (30Q), standard (30Q) or deep (65Q). Never review all 125 questions at once; ask the user which mode to review.`,
+    };
+  }
+  return normalized;
 }
 
 /**
@@ -250,7 +302,7 @@ export function normalizeItem(raw, index) {
   if (sources === null) {
     return {
       ok: false,
-      error: `${where} (${key}).sources must be an array of strings or {title, url} objects.`,
+      error: `${where} (${key}).sources must be an array of strings, {title, url} objects, or {title, inferred: true} objects.`,
     };
   }
   const label = typeof record.label === 'string' && record.label.trim() !== '' ? record.label.trim() : target;
@@ -275,9 +327,10 @@ export function normalizeItem(raw, index) {
 
 /**
  * Normalize a sources list: strings become `{title}`; objects keep a short
- * title and an optional http(s) URL.
+ * title and an optional http(s) URL. `{title, inferred: true}` marks an
+ * inferred basis: the title states the basis and a URL is not allowed.
  * @param {unknown} raw Candidate sources.
- * @returns {Array<{title: string, url?: string}> | null} Normalized list, or null when invalid.
+ * @returns {Array<{title: string, url?: string, inferred?: true}> | null} Normalized list, or null when invalid.
  */
 export function normalizeSources(raw) {
   if (raw === undefined || raw === null) return [];
@@ -291,12 +344,27 @@ export function normalizeSources(raw) {
       continue;
     }
     if (entry === null || typeof entry !== 'object' || Array.isArray(entry)) return null;
-    const { title, url } = /** @type {Record<string, unknown>} */ (entry);
+    const { title, url, inferred, strength } = /** @type {Record<string, unknown>} */ (entry);
     const cleanTitle = typeof title === 'string' ? title.trim() : '';
     const cleanUrl = typeof url === 'string' ? url.trim() : '';
+    if (strength !== undefined && strength !== null && !SOURCE_STRENGTHS.includes(/** @type {string} */ (strength))) {
+      return null;
+    }
+    if (inferred === true) {
+      if (cleanTitle === '' || cleanUrl !== '') return null;
+      if (strength !== undefined && strength !== null && strength !== 'inferred') return null;
+      out.push({ title: cleanTitle, inferred: true });
+      continue;
+    }
+    if (inferred !== undefined && inferred !== false) return null;
     if (cleanTitle === '' && cleanUrl === '') return null;
     if (cleanUrl !== '' && !/^https?:\/\//i.test(cleanUrl)) return null;
-    out.push(cleanUrl === '' ? { title: cleanTitle } : { title: cleanTitle || cleanUrl, url: cleanUrl });
+    if (strength === 'inferred') return null;
+    const written = cleanUrl === '' ? { title: cleanTitle } : { title: cleanTitle || cleanUrl, url: cleanUrl };
+    // Written sources always carry a strength: an explicit one, or the
+    // conservative default of a credible secondary source (cap Pretty Sure).
+    written.strength = typeof strength === 'string' ? strength : 'secondary';
+    out.push(written);
   }
   return out;
 }

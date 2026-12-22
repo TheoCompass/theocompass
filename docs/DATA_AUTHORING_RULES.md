@@ -399,6 +399,18 @@ split they are shared by all the selected options and are not split per option.
 
 ### 3.3 Sources, inference, certainty caps
 
+- **Citations belong to the answer.** Every answered row must be cited: attach
+  at least one citable source to the answer's items
+  (`answer:<QID>:answer_text` or `answer:<QID>:option_ids`). A citable source is
+  a written source with an `http(s)` URL, or an inferred basis flagged
+  `inferred: true` with its title. The answer's sources cover the answer text
+  and its selected options together. A rule-document title without a URL is a
+  working note, not a citation, and does not satisfy this rule.
+- **Certainty and tolerance are not cited separately.** They are judgments
+  about the answer (how firmly the denomination holds it, how far it accepts
+  other views) and share the evidence recorded on the answer. Never attach
+  `sources` to `answer:<QID>:certainty` or `answer:<QID>:tolerance`; stored
+  citations for a denomination answer use only the `answer` field.
 - **A primary source is required to validate the data.** Every source is
   treated the same way: primary > secondary > inference + inferred flag.
   Primary is always preferred.
@@ -433,7 +445,22 @@ split they are shared by all the selected options and are not split per option.
 | Inferred stance (no primary source) | `Leaning` — never `Certain` |
 
 `Not Sure` remains available for weakly supported cases. Anything inferred or
-contested tops out at the cap regardless of how plausible it feels.
+contested tops out at the cap regardless of how plausible it feels. The caps are
+judged against the sources recorded on the answer (§3.3); certainty and
+tolerance carry no citations of their own.
+
+**Enforcement (v2).** The plugin enforces the table deterministically as the
+error rule `authoring_certainty_cap` at save time and in §4 preflight: an
+answer whose stated certainty is firmer than its evidence allows is rejected
+until the certainty is lowered or stronger evidence is cited. The evidence
+strength is stored per citation in `source_refs.source_strength` (migration
+`0014_source_refs_strength.sql`), with the vocabulary `primary`,
+`strong_secondary`, `secondary`, `contested` and `inferred`. Written sources
+saved without a strength default to `secondary`; an inferred basis is always
+`inferred` and cannot be `Certain` or `Pretty Sure`. Legacy citations that
+carry no recorded strength are left out of the cap judgement until a strength
+is recorded. The strongest cited source sets the cap; `Not Sure` is always
+allowed.
 
 ---
 
@@ -468,11 +495,18 @@ document:
    answered row requires all three fields.
 9. Split: multiple answers allowed; a single certainty/tolerance per
    (denomination, question); evidence required.
-10. Certainty caps against the source type/flag.
-11. Denominations: family must be an existing family; founded-year format;
+10. Citations: every answered denomination row must carry at least one
+    citable source on its answer items (`authoring_answer_uncited`); certainty
+    and tolerance are not cited separately, and sources attached to
+    `answer:<QID>:certainty` or `answer:<QID>:tolerance` are rejected
+    (`authoring_answer_label_cited`). Only an answered row needs citations;
+    silence rows carry none. Question-content option items are not covered by
+    this rule.
+11. Certainty caps against the source type/flag of the answer's citations.
+12. Denominations: family must be an existing family; founded-year format;
     region 1–4 words; members only for active denominations; description
     length.
-12. Checklist completeness: review and generate checklists list every in-scope
+13. Checklist completeness: review and generate checklists list every in-scope
     piece (keep items included) with rationale and, for changes, sources;
     applying refuses to write if a target is missing.
 
@@ -510,6 +544,13 @@ this way.
    denominations to apathetic C=0/T=2.
 4. **`source_refs.is_inferred`** column plus admin/API/export support, so
    inferred provenance can be flagged and filtered.
+   **Citations attach to answers only — enforced.** `denomination_answers`
+   citations accept `field_name = 'answer'` only (admin API rejects
+   `certainty`/`tolerance`); the plugin stores sources from
+   `answer_text`/`option_ids` items only; checklist save and apply reject an
+   answered row without a citable source and any source on a
+   `certainty`/`tolerance` item; the public payload exposes
+   `sources.answer` only.
 5. **`est_members_global` as a range**: D1, the admin API (`numberOrNull`
    today) and the editor currently accept a single number only; support a
    range so the rule in §3.1 can be entered.

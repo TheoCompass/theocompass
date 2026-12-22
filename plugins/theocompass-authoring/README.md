@@ -97,15 +97,49 @@ slices. Pass it to `tc_authoring_begin`; the scope is part of the task key.
 
 | `scope` | Covers | Example task key |
 |---------|--------|------------------|
-| `all` (default) | profile + every answer row | `denomination-data:all:DENOM_001` |
-| `metadata` | profile fields only (name, family, founded year, region, description, members, active) | `denomination-data:metadata:DENOM_001` |
-| `quick` | questions with `include_quick` | `denomination-data:quick:DENOM_001` |
-| `standard-extra` | `include_standard` minus `include_quick` | `denomination-data:standard-extra:DENOM_001` |
-| `deep-extra` | `include_deep` minus `include_standard` and `include_quick` | `denomination-data:deep-extra:DENOM_001` |
+| `quick` | the 30 quick-mode questions: answers and stances only (`include_quick`) | `denomination-data:quick:DENOM_001` |
+| `standard-extra` | the 30 questions standard adds beyond quick (`include_standard` minus `include_quick`) | `denomination-data:standard-extra:DENOM_001` |
+| `deep-extra` | the 65 questions deep adds beyond standard (`include_deep` minus `include_standard` and `include_quick`) | `denomination-data:deep-extra:DENOM_001` |
+| `all` | legacy reads only: profile + every answer row | `denomination-data:all:DENOM_001` |
+| `metadata` | legacy reads only: profile fields (name, family, founded year, region, description, members, active) | `denomination-data:metadata:DENOM_001` |
 
 The modes nest (`quick ⊆ standard ⊆ deep`), so the extra slices are the new
 rows each mode adds. Older keys without a scope (`denomination-data:DENOM_001`)
 still resolve to the `all` slice.
+
+**New denomination reviews must name one mode explicitly** (`quick`,
+`standard` = `standard-extra`, or `deep` = `deep-extra`); omitting the scope
+or passing `all` is refused with a message asking the user which mode to
+review. Never review all 125 questions at once. A scope covers answers and
+stances only; the profile is its own review.
+
+### Sparse save (v2)
+
+The model no longer authors unchanged rows. After `tc_authoring_context`,
+`tc_authoring_checklist_save` accepts `proposals` instead of the complete
+`items` list: `[{ target, value?, rationale?, sources?, score?, label? }]`
+naming only targets that change or carry evidence. A proposal without `value`
+keeps the current value and attaches evidence. The server expands proposals
+against the cached brief into the complete checklist: changed targets become
+`change` items (score 5 unless given), citation-only proposals become `keep`
+with score 3, and every unmentioned target becomes an automatic keep
+(`auto: true`, score 1, rationale "No change proposed; the current value is
+kept."). Validation is stricter where it matters: a `change` needs a
+rationale (≤ 50 words), unknown or duplicate targets are rejected, and
+passing both `proposals` and `items` is refused. Sparse saves still produce
+the same complete review file for the reviewer and the apply path.
+
+### Evidence strength and certainty caps (v2)
+
+Each written citation carries a `source_strength` (`primary`,
+`strong_secondary`, `secondary`, `contested`, or `inferred` for a flagged
+inference). Written sources saved without a strength default to `secondary`;
+an inferred basis cannot be `Certain` or `Pretty Sure`. The deterministic
+rule `authoring_certainty_cap` rejects an answer whose certainty is firmer
+than its strongest citation allows (see `docs/DATA_AUTHORING_RULES.md` §3.3)
+at save time and in apply preflight. Legacy citations without a recorded
+strength are not judged until a strength is recorded. Citations are written
+in one bulk call (`POST /api/admin/source-refs/bulk`) per apply.
 
 ### Scoring accuracy bar (`question-hidden`)
 
@@ -131,8 +165,8 @@ why the remaining levels and spread justify the base. Full rule:
 
 | Tool | Purpose |
 |------|---------|
-| `tc_authoring_begin` | Start (or resume) the checklist for `{ phase, id, scope? }`. Never resets an existing review. |
-| `tc_authoring_checklist_save` | Replace the checklist with the **complete** item list for the task (no item cap). Each item: `key`, `target`, `label`, `kind` (`change` \| `keep`), `score` (0–10 review-attention score, higher = closer read), `before`, `value`, `rationale` (≤ 50 words), `sources`. New items start as `pending`; for an item whose target, before and value are unchanged, the reviewer's decision and comment are kept. A changed proposal resets its decision but keeps the comment. |
+| `tc_authoring_begin` | Start (or resume) the checklist for `{ phase, id, scope }`; `scope` is required for a new `denomination-data` review (one of `quick`, `standard`, `deep`). Never resets an existing review. |
+| `tc_authoring_checklist_save` | Preferred: sparse `proposals` (`[{ target, value?, rationale?, sources?, score?, label? }]`) — the server expands unchanged targets into automatic keeps from the cached brief. Complete `items` is still accepted: `key`, `target`, `label`, `kind` (`change` \| `keep`), `score` (0–10 review-attention score, higher = closer read), `before`, `value`, `rationale` (≤ 50 words), `sources` (`{ title, url, strength }` or `{ title, inferred: true }`). New items start as `pending`; for an item whose target, before and value are unchanged, the reviewer's decision and comment are kept. A changed proposal resets its decision but keeps the comment. |
 | `tc_authoring_checklist_get` | Read the current checklist and its decisions. |
 | `tc_authoring_checklist_decide` | Record the reviewer's decisions and comments: `{ key: "implement" \| "not_implement" \| "pending" \| { decision?, comment? } }`, plus optional top-level `note` for the whole checklist. A comment alone leaves the decision unchanged. After applying the submitted decisions, pending listed items that are not carded and were not explicitly decided are auto-approved as `implement` (`auto: true`) unless the overall note is non-empty. |
 | `tc_authoring_context` | One-call brief for one entity: creates/resumes its review, then returns in-scope current values, the exact target list, the item contract and the deterministic rules digest from the admin API record (cached per review; `refresh: true` re-reads). |

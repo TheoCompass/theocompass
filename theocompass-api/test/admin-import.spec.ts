@@ -191,9 +191,9 @@ describe('import /api/admin/denominations/:id/import', () => {
 						{
 							table_name: 'denomination_answers',
 							row_id: 'DENOM_032|GOD_01',
-							field_name: 'certainty',
-							citation_text: 'Certainty citation',
-							url: null,
+							field_name: 'answer',
+							citation_text: 'Additional answer citation',
+							url: 'https://example.com/extra',
 							retrieved_at: null,
 						},
 					],
@@ -224,8 +224,8 @@ describe('import /api/admin/denominations/:id/import', () => {
 		expect(body.source_diff).toContainEqual(
 			expect.objectContaining({
 				action: 'added',
-				field_name: 'certainty',
-				after: expect.objectContaining({ citation_text: 'Certainty citation' }),
+				field_name: 'answer',
+				after: expect.objectContaining({ citation_text: 'Additional answer citation' }),
 			})
 		);
 

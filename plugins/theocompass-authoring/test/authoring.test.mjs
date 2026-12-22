@@ -7,6 +7,7 @@ import {
   AUTHORING_LIMITS,
   checkAuthoringItems,
   checkDenominationItemFindings,
+  checkDenominationItems,
   checkDenominationState,
   checkHiddenItems,
   checkHiddenState,
@@ -16,6 +17,7 @@ import {
   technicalTermHits,
 } from '../../../shared/rules/authoring.js';
 import { AXIS_KEYS } from '../../../shared/rules/labels.js';
+import { isCitableSource, validateSourceRef } from '../../../shared/rules/provenance.js';
 
 const rules = (findings, rule) => findings.filter((f) => f.rule === rule);
 const option = (id, over = {}) => ({
@@ -220,6 +222,98 @@ test('save-time item checks are per-field: a partial checklist is not judged as 
     { target: 'answer:GOD_01:tolerance', value: 'Charitable' },
   ]);
   assert.deepEqual(silent, []);
+});
+
+test('denomination citations: every answered row cites its answer, judgment fields are never cited', () => {
+  const URL_SRC = { title: 'Denominational statement', url: 'https://example.org/statement' };
+  const INFERRED = { title: 'Inferred from early records', inferred: true };
+  const TITLE_ONLY = { title: 'Rule §3.3' };
+  const row = (extra = {}, answer = { answer_text: 'One view', certainty: 'Certain', tolerance: 'Charitable', option_ids: ['O1'] }) => {
+    const sourcesFor = { answer_text: [], certainty: [], tolerance: [], option_ids: [], ...extra };
+    return Object.entries(answer).map(([field, value]) => ({
+      target: `answer:Q1:${field}`,
+      value,
+      sources: sourcesFor[field],
+    }));
+  };
+
+  // Family membership is out of scope for a checklist (no families list here);
+  // keep the answer-target findings.
+  const citeRules = (items) =>
+    checkDenominationItems(items).filter(
+      (f) =>
+        f.target.startsWith('answer:') &&
+        ['authoring_answer_uncited', 'authoring_answer_label_cited', 'authoring_split_evidence'].includes(f.rule),
+    );
+
+  // No citation at all on an answered row -> uncited, reported on the answer_text item.
+  let findings = citeRules(row());
+  assert.deepEqual(findings.map((f) => f.rule), ['authoring_answer_uncited']);
+  assert.equal(findings[0].target, 'answer:Q1:answer_text');
+
+  // A bare rule-document title is a working note, not a stored citation.
+  findings = citeRules(row({ answer_text: [TITLE_ONLY] }));
+  assert.deepEqual(findings.map((f) => f.rule), ['authoring_answer_uncited']);
+  assert.deepEqual(
+    citeRules(row({ answer_text: [{ title: 'A doc with no link' }] })).map((f) => f.rule),
+    ['authoring_answer_uncited'],
+  );
+
+  // Certainty and tolerance carry no citations of their own; doing so is an error,
+  // and their sources do not count as answer evidence.
+  findings = citeRules(row({ certainty: [URL_SRC], tolerance: [INFERRED] }));
+  assert.deepEqual(findings.map((f) => f.rule).sort(), [
+    'authoring_answer_label_cited',
+    'authoring_answer_label_cited',
+    'authoring_answer_uncited',
+  ]);
+  assert.deepEqual(
+    findings.filter((f) => f.rule === 'authoring_answer_label_cited').map((f) => f.target).sort(),
+    ['answer:Q1:certainty', 'answer:Q1:tolerance'],
+  );
+
+  // A stored citation on the answer's own items (URL, or an inferred basis) clears the rule.
+  assert.deepEqual(citeRules(row({ answer_text: [URL_SRC] })), []);
+  assert.deepEqual(citeRules(row({ option_ids: [INFERRED] })), []);
+  assert.deepEqual(citeRules(row({ answer_text: [URL_SRC], certainty: [], tolerance: [] })), []);
+
+  // A silence row has no answer to cite and needs none.
+  const silent = { answer_text: '', certainty: 'Not Sure', tolerance: 'Discerning', option_ids: [] };
+  assert.deepEqual(citeRules(row({}, silent)), []);
+
+  // Split views need citable evidence on the answer's items; a source on the
+  // certainty item is not answer evidence.
+  const split = { answer_text: 'One view', certainty: 'Certain', tolerance: 'Charitable', option_ids: ['O1', 'O2'] };
+  findings = citeRules(row({ certainty: [URL_SRC] }, split));
+  assert.ok(findings.some((f) => f.rule === 'authoring_split_evidence'));
+  assert.ok(!findings.some((f) => f.rule === 'authoring_split_evidence' && f.severity !== 'error'));
+  assert.deepEqual(
+    citeRules(row({ option_ids: [URL_SRC] }, split)).map((f) => f.rule),
+    [],
+  );
+
+  // Save-time item checks flag the same two rules.
+  const answeredNoCitation = checkDenominationItemFindings([{ target: 'answer:Q1:answer_text', value: 'One view', sources: [] }]);
+  assert.deepEqual(answeredNoCitation.map((f) => f.rule), ['authoring_answer_uncited']);
+  const labelCited = checkDenominationItemFindings([{ target: 'answer:Q1:certainty', value: 'Certain', sources: [URL_SRC] }]);
+  assert.deepEqual(labelCited.map((f) => f.rule), ['authoring_answer_label_cited']);
+
+  // Provenance: denomination_answers accepts only the `answer` field; certainty
+  // and tolerance are rejected as source fields.
+  const base = { table_name: 'denomination_answers', row_id: 'DENOM_001|GOD_01', citation_text: 'A source', url: 'https://example.org/statement' };
+  assert.deepEqual(validateSourceRef({ ...base, field_name: 'answer' }).errors, []);
+  assert.deepEqual(validateSourceRef({ ...base, field_name: null }).errors, []);
+  for (const field_name of ['certainty', 'tolerance']) {
+    const error = validateSourceRef({ ...base, field_name }).errors.find((e) => e.rule === 'source_ref_field');
+    assert.ok(error, `${field_name} must be rejected as a source field`);
+    assert.match(error.message, /is not one of answer for denomination_answers/);
+  }
+  assert.equal(isCitableSource({ title: 'Statement', url: 'https://example.org/s' }), true);
+  assert.equal(isCitableSource({ title: 'Inferred basis', inferred: true }), true);
+  assert.equal(isCitableSource({ title: 'Rule §3.3' }), false);
+  assert.equal(isCitableSource('Rule §3.3'), false);
+  assert.equal(isCitableSource({ title: 'Inferred with link', inferred: true, url: 'https://example.org/x' }), false);
+  assert.equal(isCitableSource({ title: 'Not web', url: 'ftp://example.org/x' }), false);
 });
 
 test('applied authoring corpus is free of error-level rule violations (when the local corpus is present)', () => {

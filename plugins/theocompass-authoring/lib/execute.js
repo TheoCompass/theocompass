@@ -16,10 +16,109 @@ import {
   taskKeyOf,
 } from './checklist.js';
 import { readReview, writeReview } from './store.js';
-import { missingTargets, planDenomination, planQuestionContent, planQuestionHidden } from './apply.js';
+import { missingTargets, planDenomination, planQuestionContent, planQuestionHidden, sourceRowsFromItems } from './apply.js';
 import { createAdminClient, isLocalBaseUrl, resolveAdminConfig } from './admin-client.js';
 import { preflightPlan } from './preflight.js';
 import { runExportPipeline } from './pipeline.js';
+
+/** One identity for a source_refs row, as stored (is_inferred 0/1) or planned (0/1). */
+function sourceIdentity(row) {
+  const inferred =
+    row?.is_inferred === true || row?.is_inferred === 1 || row?.is_inferred === '1' ? 1 : 0;
+  return [
+    row?.table_name ?? '',
+    row?.row_id ?? '',
+    row?.field_name ?? '',
+    String(row?.citation_text ?? '').trim(),
+    String(row?.url ?? '').trim(),
+    inferred,
+    String(row?.source_strength ?? (inferred === 1 ? 'inferred' : 'secondary')),
+  ].join('\u0000');
+}
+
+/**
+ * Citations carried by approved items, minus those the admin API already
+ * stores. A citation POST is safe to retry: after a partial failure the stored
+ * rows are read again, so only the missing ones are sent.
+ *
+ * @returns {Promise<{ok: true, requests: Array<{method: 'POST', path: string, body: object}>} | {ok: false, error: string}>}
+ */
+async function planSourceRequests(client, review, items) {
+  const rows = sourceRowsFromItems(review.phase, review.id, items);
+  if (rows.length === 0) return { ok: true, requests: [] };
+  const stored = new Set();
+  const seenPair = new Set();
+  for (const row of rows) {
+    const key = `${row.table_name}\u0000${row.row_id}`;
+    if (seenPair.has(key)) continue;
+    seenPair.add(key);
+    const got = await client.request(
+      'GET',
+      `/api/admin/source-refs?table=${encodeURIComponent(row.table_name)}&row=${encodeURIComponent(row.row_id)}`,
+    );
+    if (!got.ok) {
+      return {
+        ok: false,
+        error: `Could not read stored citations for ${row.table_name} ${row.row_id}: ${got.error ?? 'unknown error'}`,
+      };
+    }
+    for (const ref of Array.isArray(got.body?.refs) ? got.body.refs : []) stored.add(sourceIdentity(ref));
+  }
+  const pendingRows = rows.filter((row) => !stored.has(sourceIdentity(row)));
+  // One bulk write per review: the admin API validates every row on its own,
+  // reports the rejected ones and skips citations that are already stored.
+  const requests =
+    pendingRows.length === 0
+      ? []
+      : [{ method: 'POST', path: '/api/admin/source-refs/bulk', body: { refs: pendingRows } }];
+  return { ok: true, requests };
+}
+
+/** Number of citation rows a planned source request carries. */
+function sourceCount(requests) {
+  return requests.reduce((sum, request) => sum + (Array.isArray(request.body?.refs) ? request.body.refs.length : 1), 0);
+}
+
+/** Shape a planned request the way dry runs report it. */
+function dryRequest(request) {
+  return { method: request.method, path: request.path, body: request.body };
+}
+
+/** Send a list of citation POSTs, returning the recorded steps and any failure. */
+async function sendSourceRequests(client, requests) {
+  const steps = [];
+  for (let i = 0; i < requests.length; i++) {
+    const step = requests[i];
+    const sent = await client.request(step.method, step.path, step.body);
+    steps.push({ method: step.method, path: step.path, ok: sent.ok === true, status: sent.status ?? null });
+    if (!sent.ok) return { steps, failure: sent, failedAt: i };
+  }
+  return { steps, failure: null, failedAt: -1 };
+}
+
+/** Failure summary for a citation write that the admin API rejected. */
+function sourceFailure(result, requests, review) {
+  const { steps, failure, failedAt } = result;
+  const errors =
+    failure.errors && failure.errors.length > 0
+      ? failure.errors
+      : [{ key: '', message: failure.error ?? 'admin API rejected the citation' }];
+  return {
+    ok: false,
+    taskKey: review.taskKey,
+    dryRun: false,
+    applied: [],
+    appliedAt: null,
+    errors,
+    request: null,
+    response: { ok: false, steps },
+    summary:
+      (failedAt === 0
+        ? 'No citation was stored'
+        : `Citation write stopped at request ${failedAt + 1} of ${requests.length} — earlier citations may be stored; retrying is safe because stored citations are skipped`) +
+      ` — the admin API rejected ${requests[failedAt].method} ${requests[failedAt].path} (HTTP ${failure.status}): ${failure.error ?? 'unknown error'}`,
+  };
+}
 
 /**
  * Load a review or fail with a clear message.
@@ -102,6 +201,16 @@ export async function applyReview(cwd, taskKey, options = {}) {
     return refuse(errors, `Nothing written — the checklist omits ${omitted.length} target(s): ${omitted.join(', ')}`);
   }
 
+  // Citations travel with every approved item, whether its data changed or was
+  // confirmed as is. They are planned now and sent after the plan's own writes.
+  const sourcePlan = await planSourceRequests(client, review, pending);
+  if (!sourcePlan.ok) {
+    return refuse([{ key: '', message: sourcePlan.error }], `Nothing written — ${sourcePlan.error}`);
+  }
+  const sourceRequests = sourcePlan.requests;
+  const citationsNote = (count) => (count > 0 ? ` ${count} citation(s) recorded from their sources.` : '');
+  const citationRows = sourceCount(sourceRequests);
+
   if (changeItems.length === 0) {
     if (dryRun) {
       return {
@@ -111,11 +220,17 @@ export async function applyReview(cwd, taskKey, options = {}) {
         applied: keepKeys,
         appliedAt: null,
         errors: [],
-        request: null,
+        request: sourceRequests.length === 0 ? null : sourceRequests.map(dryRequest),
         response: null,
-        summary: `Dry run: ${keepKeys.length} approved item(s) are "keep" — nothing would be written.`,
+        summary:
+          `Dry run: ${keepKeys.length} approved item(s) are "keep" — ` +
+          (sourceRequests.length === 0
+            ? 'nothing would be written.'
+            : `would record ${citationRows} citation(s) from their sources.`),
       };
     }
+    const sent = await sendSourceRequests(client, sourceRequests);
+    if (sent.failure !== null) return sourceFailure(sent, sourceRequests, review);
     const keptAt = new Date().toISOString();
     const keptKeys = new Set(keepKeys);
     const keptItems = review.items.map((item) => (keptKeys.has(item.key) ? { ...item, appliedAt: keptAt } : item));
@@ -128,8 +243,9 @@ export async function applyReview(cwd, taskKey, options = {}) {
       appliedAt: keptAt,
       errors: [],
       request: null,
-      response: null,
-      summary: `Kept ${keepKeys.length} approved item(s) as they are — nothing written.`,
+      response: { ok: true, steps: sent.steps },
+      summary:
+        `Kept ${keepKeys.length} approved item(s) as they are — nothing written.` + citationsNote(citationRows),
     };
   }
 
@@ -157,7 +273,9 @@ export async function applyReview(cwd, taskKey, options = {}) {
 
   // Plans may need several sequential admin requests (question-hidden saves the
   // answer-scoring matrix through /scoring and the hidden weights through /hidden).
-  const requests = plan.requests ?? [{ method: plan.method, path: plan.path, body: plan.body, applied: plan.applied }];
+  // Citations come last: a citation is never stored without the value it describes.
+  const dataRequests = plan.requests ?? [{ method: plan.method, path: plan.path, body: plan.body, applied: plan.applied }];
+  const requests = [...dataRequests, ...sourceRequests];
   const request =
     requests.length === 1
       ? { method: requests[0].method, path: requests[0].path, body: requests[0].body }
@@ -175,7 +293,8 @@ export async function applyReview(cwd, taskKey, options = {}) {
       response: null,
       summary:
         `Dry run: would send ${requests.length === 1 ? `${requests[0].method} ${requests[0].path}` : requests.map((s) => `${s.method} ${s.path}`).join(' then ')}` +
-        ` with ${plan.applied.length} approved change(s) and keep ${keepKeys.length} as is.`,
+        ` with ${plan.applied.length} approved change(s) and keep ${keepKeys.length} as is.` +
+        (citationRows > 0 ? ` Would record ${citationRows} citation(s) from their sources.` : ''),
     };
   }
 
@@ -218,7 +337,9 @@ export async function applyReview(cwd, taskKey, options = {}) {
     summary:
       `Applied ${plan.applied.length} approved change(s) to ${review.phase} ${review.id} through the admin API` +
       (keepKeys.length > 0 ? ` and kept ${keepKeys.length} item(s) as they are` : '') +
-      `. Next: refresh exports with tc_authoring_export.`,
+      `.` +
+      (citationRows > 0 ? ` ${citationRows} citation(s) recorded from their sources.` : '') +
+      ` Next: refresh exports with tc_authoring_export.`,
   };
 }
 

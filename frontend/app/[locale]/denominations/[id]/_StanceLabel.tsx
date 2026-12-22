@@ -2,10 +2,14 @@
 
 import { useId, useState } from "react";
 import { ChevronDown } from "lucide-react";
+import type { PublicSource } from "../_api";
+import { Citation } from "./_Citation";
 
 export interface StanceLabelEntry {
   label: string;
   description: string;
+  /** Citations attached to the option text behind this label. */
+  sources?: PublicSource[];
 }
 
 /**
@@ -45,6 +49,11 @@ export function StanceLabel({ entries }: { entries: StanceLabelEntry[] }) {
         {entries.map((entry, index) => (
           <div key={`${entry.label}-${index}`}>
             <dt className="text-control font-semibold text-ink">{entry.label}</dt>
+            {entry.sources !== undefined && entry.sources.length > 0 && (
+              <div className="mt-0.5">
+                <Citation sources={entry.sources} label={`Citation for ${entry.label}`} />
+              </div>
+            )}
             {entry.description !== "" && (
               <dd className="mt-0.5 max-w-[62ch] text-control leading-relaxed text-ink-soft">
                 {entry.description}

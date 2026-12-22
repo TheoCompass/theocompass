@@ -36,7 +36,9 @@ const scoring = (a, b) => [
 /** All authoring rule ids the engine is expected to produce. */
 export const RULE_IDS = [
   'authoring_answer_incomplete',
+  'authoring_answer_label_cited',
   'authoring_answer_option_unknown',
+  'authoring_answer_uncited',
   'authoring_answer_text_length',
   'authoring_axis_all_tied',
   'authoring_axis_n_a_mismatch',
@@ -91,8 +93,20 @@ const baseContent = {
 export const SEEDS = {
   authoring_answer_incomplete: () =>
     checkDenominationState({ ...baseDenom, answers: [denomRow({ certainty: '' })] }),
+  authoring_answer_label_cited: () =>
+    checkAuthoringItems('denomination-data', [
+      {
+        target: 'answer:Q1:certainty',
+        value: 'Certain',
+        sources: [{ title: 'Denominational statement', url: 'https://example.org/s' }],
+      },
+    ]),
   authoring_answer_option_unknown: () =>
     checkDenominationState({ ...baseDenom, answers: [denomRow({ option_ids: ['O9'] })] }),
+  authoring_answer_uncited: () =>
+    checkAuthoringItems('denomination-data', [
+      { target: 'answer:Q1:answer_text', value: 'One view', sources: [{ title: 'Rule §3.3' }] },
+    ]),
   authoring_answer_text_length: () =>
     checkAuthoringItems('question-content', [item('option:Q_A01:answer_text', words(16))]),
   authoring_axis_all_tied: () => checkHiddenItems([axisItem({ hidden: 55, scoring: scoring(40, 40) })]),

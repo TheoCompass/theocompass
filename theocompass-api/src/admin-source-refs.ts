@@ -18,11 +18,13 @@ interface SourceRefRow {
   citation_text: string;
   url: string | null;
   retrieved_at: string | null;
+  is_inferred: number;
+  source_strength: string;
   created_at: string;
 }
 
 const SELECT_REF = `SELECT id, table_name, row_id, field_name, citation_text, url,
-                           retrieved_at, created_at
+                           retrieved_at, is_inferred, source_strength, created_at
                       FROM source_refs`;
 
 function json(body: unknown, status: number, headers: HeadersInit): Response {
@@ -38,6 +40,13 @@ function textOrNull(value: unknown): string | null {
   return text === "" ? null : text;
 }
 
+/** True/1 spell the inferred flag; anything else is passed through for the rule to reject. */
+function inferredValue(value: unknown): unknown {
+  if (value === true || value === 1 || value === "1") return 1;
+  if (value === false || value === 0 || value === "0") return 0;
+  return value;
+}
+
 /** The reference as the wire and the rule spell it. */
 function readRef(body: Record<string, unknown>): Record<string, unknown> {
   return {
@@ -47,7 +56,21 @@ function readRef(body: Record<string, unknown>): Record<string, unknown> {
     citation_text: textOrNull(body.citation_text),
     url: textOrNull(body.url),
     retrieved_at: textOrNull(body.retrieved_at),
+    is_inferred: inferredValue(body.is_inferred),
+    source_strength: textOrNull(body.source_strength),
   };
+}
+
+/**
+ * Resolve the strength a row is stored with: an inferred basis is always
+ * `inferred`; a written source with no strength given is a credible secondary
+ * source. A contradictory strength passes through for the rule to reject.
+ */
+function withStrength(ref: Record<string, unknown>): Record<string, unknown> {
+  const inferred = ref.is_inferred === 1;
+  const strength = textOrNull(ref.source_strength);
+  if (inferred) return { ...ref, source_strength: strength ?? "inferred" };
+  return { ...ref, source_strength: strength ?? "secondary" };
 }
 
 async function readJsonObject(
@@ -114,17 +137,26 @@ export async function handleCreateSourceRef(
 ): Promise<Response> {
   const body = await readJsonObject(request, headers);
   if (body instanceof Response) return body;
-  const ref = readRef(body);
+  const ref = withStrength(readRef(body));
   const parsed = validateSourceRef(ref);
   if (!parsed.ok) {
     return json({ ok: false, errors: parsed.errors, warnings: parsed.warnings }, 422, headers);
   }
   const result = await env.DB
     .prepare(
-      `INSERT INTO source_refs (table_name, row_id, field_name, citation_text, url, retrieved_at)
-       VALUES (?, ?, ?, ?, ?, ?)`,
+      `INSERT INTO source_refs (table_name, row_id, field_name, citation_text, url, retrieved_at, is_inferred, source_strength)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
     )
-    .bind(ref.table_name, ref.row_id, ref.field_name, ref.citation_text, ref.url, ref.retrieved_at)
+    .bind(
+      ref.table_name,
+      ref.row_id,
+      ref.field_name,
+      ref.citation_text,
+      ref.url,
+      ref.retrieved_at,
+      ref.is_inferred === 1 ? 1 : 0,
+      ref.source_strength,
+    )
     .run();
   const id = (result.meta as { last_row_id?: number }).last_row_id;
   const created = id === undefined ? null : await findRef(env, String(id));
@@ -153,24 +185,32 @@ export async function handleUpdateSourceRef(
     url: body.url === undefined ? existing.url : textOrNull(body.url),
     retrieved_at:
       body.retrieved_at === undefined ? existing.retrieved_at : textOrNull(body.retrieved_at),
+    is_inferred:
+      body.is_inferred === undefined ? existing.is_inferred : inferredValue(body.is_inferred),
+    source_strength:
+      body.source_strength === undefined ? existing.source_strength : textOrNull(body.source_strength),
   };
-  const parsed = validateSourceRef(merged);
+  const resolved = withStrength(merged);
+  const parsed = validateSourceRef(resolved);
   if (!parsed.ok) {
     return json({ ok: false, errors: parsed.errors, warnings: parsed.warnings }, 422, headers);
   }
   await env.DB
     .prepare(
       `UPDATE source_refs
-          SET table_name = ?, row_id = ?, field_name = ?, citation_text = ?, url = ?, retrieved_at = ?
+          SET table_name = ?, row_id = ?, field_name = ?, citation_text = ?, url = ?, retrieved_at = ?,
+              is_inferred = ?, source_strength = ?
         WHERE id = ?`,
     )
     .bind(
-      merged.table_name,
-      merged.row_id,
-      merged.field_name,
-      merged.citation_text,
-      merged.url,
-      merged.retrieved_at,
+      resolved.table_name,
+      resolved.row_id,
+      resolved.field_name,
+      resolved.citation_text,
+      resolved.url,
+      resolved.retrieved_at,
+      resolved.is_inferred === 1 ? 1 : 0,
+      resolved.source_strength,
       Number(id),
     )
     .run();
@@ -190,6 +230,96 @@ export async function handleDeleteSourceRef(
   }
   await env.DB.prepare("DELETE FROM source_refs WHERE id = ?").bind(Number(id)).run();
   return json({ ok: true, deleted: true, id: existing.id }, 200, headers);
+}
+
+/**
+ * POST /api/admin/source-refs/bulk — record a whole scope's citations in one
+ * write. Each row is validated on its own; a bad row is reported in `rejected`
+ * without discarding the valid ones. Re-sending an already stored citation is
+ * a no-op counted in `skipped`, so the call is safe to retry after a failure.
+ */
+export async function handleBulkCreateSourceRefs(
+  request: Request,
+  env: AdminEnv,
+  headers: HeadersInit,
+): Promise<Response> {
+  const body = await readJsonObject(request, headers);
+  if (body instanceof Response) return body;
+  const refs = body.refs;
+  if (!Array.isArray(refs) || refs.length === 0) {
+    return json(
+      { ok: false, error: "refs is required and must be a non-empty array of source references." },
+      400,
+      headers,
+    );
+  }
+  if (refs.length > 500) {
+    return json({ ok: false, error: "refs is limited to 500 rows per request." }, 400, headers);
+  }
+  const inserted: SourceRefRow[] = [];
+  const rejected: Array<{ index: number; errors: unknown[]; warnings?: unknown[] }> = [];
+  let skipped = 0;
+  for (let index = 0; index < refs.length; index++) {
+    const raw = refs[index];
+    if (raw === null || typeof raw !== "object" || Array.isArray(raw)) {
+      rejected.push({
+        index,
+        errors: [{ rule: "source_ref_shape", message: "each ref must be a JSON object." }],
+      });
+      continue;
+    }
+    const ref = withStrength(readRef(raw as Record<string, unknown>));
+    const parsed = validateSourceRef(ref);
+    if (!parsed.ok) {
+      rejected.push({ index, errors: parsed.errors, warnings: parsed.warnings });
+      continue;
+    }
+    const existing = await env.DB
+      .prepare(
+        `SELECT id FROM source_refs
+          WHERE table_name = ? AND row_id = ? AND COALESCE(field_name, '') = ?
+            AND citation_text = ? AND COALESCE(url, '') = ? AND is_inferred = ? AND source_strength = ?
+          LIMIT 1`,
+      )
+      .bind(
+        ref.table_name,
+        ref.row_id,
+        ref.field_name ?? "",
+        ref.citation_text,
+        ref.url ?? "",
+        ref.is_inferred === 1 ? 1 : 0,
+        ref.source_strength,
+      )
+      .first<{ id: number }>();
+    if (existing !== null && existing !== undefined) {
+      skipped++;
+      continue;
+    }
+    const result = await env.DB
+      .prepare(
+        `INSERT INTO source_refs (table_name, row_id, field_name, citation_text, url, retrieved_at, is_inferred, source_strength)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+      )
+      .bind(
+        ref.table_name,
+        ref.row_id,
+        ref.field_name,
+        ref.citation_text,
+        ref.url,
+        ref.retrieved_at,
+        ref.is_inferred === 1 ? 1 : 0,
+        ref.source_strength,
+      )
+      .run();
+    const id = (result.meta as { last_row_id?: number }).last_row_id;
+    const created = id === undefined ? null : await findRef(env, String(id));
+    if (created) inserted.push(created);
+  }
+  return json(
+    { ok: true, inserted: inserted.length, skipped, rejected, refs: inserted },
+    rejected.length > 0 ? 200 : 201,
+    headers,
+  );
 }
 
 export { SOURCE_TABLES };

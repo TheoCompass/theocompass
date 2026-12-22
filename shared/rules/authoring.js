@@ -23,6 +23,12 @@
 
 import { familyError } from './families.js';
 import { AXIS_KEYS, CERTAINTY_LABELS, TOLERANCE_LABELS, isActive } from './labels.js';
+import {
+  CERTAINTY_ORDER,
+  certaintyCapFor,
+  isCitableSource,
+  sourceStrengthOf,
+} from './provenance.js';
 
 /** Hard caps and preferred ranges from §1 and §3.1. */
 export const AUTHORING_LIMITS = Object.freeze({
@@ -631,11 +637,154 @@ export function checkDenominationState(state) {
   return out;
 }
 
+/** Answer fields that carry the answer itself; citations attach here only. */
+const ANSWER_EVIDENCE_FIELDS = new Set(['answer_text', 'option_ids']);
+/** Answer fields that are judgments about the answer and are never cited. */
+const ANSWER_JUDGMENT_FIELDS = new Set(['certainty', 'tolerance']);
+
+/** @param {any} item @returns {boolean} */
+function hasSources(item) {
+  return Array.isArray(item?.sources) && item.sources.length > 0;
+}
+
+/**
+ * @param {any} item Checklist item.
+ * @returns {{qid: string, field: string} | null} Answer target parts, when the item names an answer field.
+ */
+function answerTarget(item) {
+  const parts = String(item?.target ?? '').split(':');
+  if (parts[0] !== 'answer' || parts.length !== 3 || parts[1] === '' || parts[2] === '') return null;
+  return { qid: parts[1], field: parts[2] };
+}
+
+/**
+ * Findings for citations placed on certainty/tolerance items: they are
+ * judgments about the answer, never cited separately (§3.3).
+ * @param {Array<{target?: string, sources?: unknown[]}>} items Checklist items.
+ * @returns {AuthoringFinding[]}
+ */
+export function answerLabelCitationFindings(items) {
+  const out = [];
+  for (const item of Array.isArray(items) ? items : []) {
+    const at = answerTarget(item);
+    if (at === null || !ANSWER_JUDGMENT_FIELDS.has(at.field) || !hasSources(item)) continue;
+    out.push(
+      finding(
+        'authoring_answer_label_cited',
+        `answer:${at.qid}:${at.field}`,
+        'error',
+        `question ${at.qid} attaches sources to ${at.field}; certainty and tolerance are judgments about the answer and are not cited separately. Cite the answer's items (answer_text or option_ids) instead.`,
+      ),
+    );
+  }
+  return out;
+}
+
+/**
+ * Findings for answered rows whose answer carries no citable source (§3.3):
+ * every answer must be cited. Only stored citations count (a written source
+ * with an http(s) URL, or an inferred basis flagged inferred: true); bare
+ * rule-document titles do not. Silence rows have no answer and need none.
+ * @param {Array<{target?: string, value?: unknown, sources?: unknown[]}>} items Checklist items.
+ * @returns {AuthoringFinding[]}
+ */
+export function answerCitationFindings(items) {
+  const list = Array.isArray(items) ? items : [];
+  /** @type {Map<string, {answered: boolean, cited: boolean}>} */
+  const rows = new Map();
+  for (const item of list) {
+    const at = answerTarget(item);
+    if (at === null) continue;
+    if (!rows.has(at.qid)) rows.set(at.qid, { answered: false, cited: false });
+    const row = rows.get(at.qid);
+    if (at.field === 'answer_text') {
+      if (String(item?.value ?? '').trim() !== '') row.answered = true;
+    } else if (at.field === 'option_ids') {
+      if (Array.isArray(item?.value) && item.value.length > 0) row.answered = true;
+    } else if (!ANSWER_EVIDENCE_FIELDS.has(at.field)) {
+      continue;
+    }
+    if (ANSWER_EVIDENCE_FIELDS.has(at.field) && Array.isArray(item?.sources) && item.sources.some(isCitableSource)) {
+      row.cited = true;
+    }
+  }
+  const out = [];
+  for (const [qid, row] of rows) {
+    if (row.answered && !row.cited) {
+      out.push(
+        finding(
+          'authoring_answer_uncited',
+          `answer:${qid}:answer_text`,
+          'error',
+          `question ${qid} has an answer but no citation; every answered row must carry at least one citable source on its answer items (answer_text or option_ids).`,
+        ),
+      );
+    }
+  }
+  return out;
+}
+
+/**
+ * Findings for answers whose stated certainty exceeds what their citations can
+ * support (§3.3 certainty caps). Primary or settled-scholarship evidence allows
+ * Certain; a credible secondary source allows Pretty Sure; contested or only
+ * inferred bases allow Leaning. Not Sure is always below the cap. Answers
+ * without a citable source are reported by the citation rule instead.
+ * @param {Array<{target?: string, value?: unknown, sources?: unknown[]}>} items Checklist items.
+ * @returns {AuthoringFinding[]}
+ */
+export function answerCertaintyCapFindings(items) {
+  const list = Array.isArray(items) ? items : [];
+  /** @type {Map<string, {answered: boolean, sources: unknown[], certainty: unknown, raw: string}>} */
+  const rows = new Map();
+  for (const item of list) {
+    const at = answerTarget(item);
+    if (at === null) continue;
+    if (!rows.has(at.qid)) rows.set(at.qid, { answered: false, sources: [], certainty: undefined, raw: '' });
+    const row = rows.get(at.qid);
+    if (at.field === 'answer_text') {
+      if (String(item?.value ?? '').trim() !== '') row.answered = true;
+    } else if (at.field === 'option_ids') {
+      if (Array.isArray(item?.value) && item.value.length > 0) row.answered = true;
+    } else if (at.field === 'certainty') {
+      row.certainty = item?.value;
+      row.raw = item?.raw ?? '';
+    }
+    if (
+      ANSWER_EVIDENCE_FIELDS.has(at.field) &&
+      Array.isArray(item?.sources)
+    ) {
+      for (const source of item.sources) if (isCitableSource(source)) row.sources.push(source);
+    }
+  }
+  const out = [];
+  for (const [qid, row] of rows) {
+    if (!row.answered) continue;
+    const cap = certaintyCapFor(row.sources);
+    if (cap === null) continue;
+    if (typeof row.certainty !== 'string' || !CERTAINTY_ORDER.includes(row.certainty)) continue;
+    // CERTAINTY_ORDER runs from firmest to weakest, so a smaller index is stricter.
+    if (CERTAINTY_ORDER.indexOf(row.certainty) >= CERTAINTY_ORDER.indexOf(cap)) continue;
+    const strengths = [...new Set(row.sources.map((source) => sourceStrengthOf(source)))].join(', ');
+    out.push(
+      finding(
+        'authoring_certainty_cap',
+        `answer:${qid}:certainty`,
+        'error',
+        `question ${qid} states certainty "${row.certainty}" but its evidence (${strengths}) supports at most "${cap}"; lower the certainty or cite stronger evidence.`,
+      ),
+    );
+  }
+  return out;
+}
+
 /**
  * Rebuild the proposed post-state of a denomination checklist and run the
  * denomination checks. Family membership is skipped here (the checklist does
  * not carry the family list); apply preflight checks it against the admin
- * record. Split views need evidence on the answer's items (§3.2).
+ * record. Every answered row must cite its answer, citations never sit on
+ * certainty/tolerance items, and split views need evidence on the answer's
+ * items (§3.2, §3.3).
  * @param {Array<{target: string, value: unknown, sources?: unknown[]}>} items
  * @returns {AuthoringFinding[]}
  */
@@ -643,7 +792,7 @@ export function checkDenominationItems(items) {
   const list = Array.isArray(items) ? items : [];
   const profile = {};
   const answers = new Map();
-  const sourcesByQuestion = new Map();
+  const citedQuestions = new Set();
   for (const item of list) {
     const target = String(item?.target ?? '');
     const parts = target.split(':');
@@ -660,8 +809,9 @@ export function checkDenominationItems(items) {
       const row = answers.get(qid);
       if (field === 'option_ids') row.option_ids = Array.isArray(item.value) ? item.value.map(String) : [];
       else row[field] = typeof item.value === 'string' ? item.value : item.value ?? '';
-      const count = Array.isArray(item.sources) ? item.sources.length : 0;
-      sourcesByQuestion.set(qid, (sourcesByQuestion.get(qid) ?? 0) + count);
+      if (ANSWER_EVIDENCE_FIELDS.has(field) && Array.isArray(item.sources) && item.sources.some(isCitableSource)) {
+        citedQuestions.add(qid);
+      }
     }
   }
   const out = checkDenominationState({
@@ -670,37 +820,47 @@ export function checkDenominationItems(items) {
     families: null,
   });
   for (const item of list) {
-    const target = String(item?.target ?? '');
-    const parts = target.split(':');
-    if (parts[0] !== 'answer' || parts.length !== 3 || parts[2] !== 'option_ids') continue;
+    const at = answerTarget(item);
+    if (at === null || at.field !== 'option_ids') continue;
     const ids = Array.isArray(item.value) ? item.value : [];
-    if (ids.length > 1 && (sourcesByQuestion.get(parts[1]) ?? 0) === 0) {
+    if (ids.length > 1 && !citedQuestions.has(at.qid)) {
       out.push(
         finding(
           'authoring_split_evidence',
-          target,
+          `answer:${at.qid}:option_ids`,
           'error',
-          `question ${parts[1]} selects ${ids.length} options (a split view) but answers no evidence; every split must carry sources.`,
+          `question ${at.qid} selects ${ids.length} options (a split view) but answers no evidence; every split must carry sources.`,
         ),
       );
     }
   }
+  out.push(
+    ...answerLabelCitationFindings(list),
+    ...answerCitationFindings(list),
+    ...answerCertaintyCapFindings(list),
+  );
   return out;
 }
 
 /**
- * Per-field denomination findings computable from individual checklist items
- * without knowing the rest of the record (used at save time, where the
- * checklist may legitimately be partial). Cross-field rules — family
- * membership, silence pairs, answered completeness, members on an inactive
- * row, active rows needing a description — need the record and run in the
- * apply preflight.
- * @param {Array<{target: string, value: unknown}>} items
+ * Denomination findings computable from the checklist items themselves (used
+ * at save time). Cross-field rules — family membership, silence pairs,
+ * answered completeness, members on an inactive row, active rows needing a
+ * description — need the record and run in the apply preflight. The answer
+ * citation rules (§3.3) are computed here so a worker learns about an uncited
+ * answer or a citation on certainty/tolerance as soon as the checklist is saved.
+ * @param {Array<{target: string, value: unknown, sources?: unknown[]}>} items
  * @returns {AuthoringFinding[]}
  */
 export function checkDenominationItemFindings(items) {
   const out = [];
-  for (const item of Array.isArray(items) ? items : []) {
+  const list = Array.isArray(items) ? items : [];
+  out.push(
+    ...answerLabelCitationFindings(list),
+    ...answerCitationFindings(list),
+    ...answerCertaintyCapFindings(list),
+  );
+  for (const item of list) {
     const target = String(item?.target ?? '');
     const parts = target.split(':');
     if (parts[0] === 'denomination' && parts.length === 2) {

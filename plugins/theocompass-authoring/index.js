@@ -30,6 +30,7 @@ import {
   commentedCount,
   normalizeEntityId,
   normalizeItems,
+  normalizeReviewScope,
   normalizeScope,
   parseTaskKey,
   phaseInfo,
@@ -60,6 +61,7 @@ import { checkAuthoringItems } from '../../shared/rules/authoring.js';
 import { applyReview, applyReviewsAndRefresh, requireReview } from './lib/execute.js';
 import { BRIEF_DIGEST_VERSION, ITEM_SCHEMA_TEXT, buildBrief } from './lib/brief.js';
 import { runExportPipeline } from './lib/pipeline.js';
+import { materializeSparseItems } from './lib/sparse.js';
 
 export const name = 'theocompass-authoring';
 export const inject = ['tools'];
@@ -225,16 +227,16 @@ export function apply(ctx, config) {
         ' (always worked in that order, one question or denomination at a time). Creates the review file for exactly this phase + id ' +
         '(plus scope for denomination-data), ' +
         'or returns the existing review with its items and decisions intact (never resets a review). ' +
-        'For denomination-data pass scope to slice the review: "all" (default: profile + every mode), "metadata" (profile only), ' +
-        '"quick" (quick-mode questions), "standard-extra" (standard minus quick), "deep-extra" (deep minus standard and quick). ' +
-        'Call this first; then draft the proposals and record them with tc_authoring_checklist_save.',
+        'For denomination-data an explicit scope is REQUIRED — one mode at a time: "quick" (30Q), "standard" (30Q, the questions standard adds beyond quick) or "deep" (65Q, the questions deep adds beyond standard). ' +
+        'If the user has not named a mode, ask them; never default and never review all 125 questions at once. Aliases "standard-extra"/"deep-extra" are accepted; "all"/"metadata" are legacy only. ' +
+        'Call this first; then record only changed or evidence-carrying targets with tc_authoring_checklist_save proposals (sparse save).',
       parameters: {
         phase: { type: 'string', description: `One of: ${PHASE_NAMES.join(', ')}.`, required: true },
         id: { type: 'string', description: 'Question id (e.g. GOD_01) or denomination id (e.g. DENOM_001), matching the phase.', required: true },
         scope: {
           type: 'string',
           description:
-            'denomination-data only: one of ' + Object.keys(DENOMINATION_SCOPES).join(', ') + ' (default "all"). Not allowed for question phases.',
+            'denomination-data only (REQUIRED there): "quick" (30Q), "standard" (30Q) or "deep" (65Q). Ask the user which mode; never default, never review all 125 questions at once. Not allowed for question phases.',
         },
       },
       output: {
@@ -270,7 +272,7 @@ export function apply(ctx, config) {
         if (!isDenomination && args.scope !== undefined) {
           throw new Error('scope only applies to denomination-data reviews; drop it for question phases.');
         }
-        const scoped = normalizeScope(args.scope);
+        const scoped = isDenomination ? normalizeReviewScope(args.scope) : { ok: true, scope: undefined };
         if (!scoped.ok) throw new Error(scoped.error);
         const scope = isDenomination ? scoped.scope : null;
         const cwd = workspaceOf(exec);
@@ -294,8 +296,12 @@ export function apply(ctx, config) {
     defineTool({
       name: 'tc_authoring_checklist_save',
       description:
-        'Replace the complete checklist of one authoring review — EVERY piece of data in scope, no item cap. ' +
-        'Items: {key, target, label, kind: "change"|"keep", score: integer 0-10 review-attention (7-10 = judgment item shown as a card; below 7 = deterministic-clean and shown as a plain list line), before, value, rationale, sources}. ' +
+        'Save the checklist of one authoring review. TWO MODES (pass exactly one): ' +
+        'SPARSE `proposals` (PREFERRED, ~5-10x less output): [{target, value?, rationale?, sources?, score?, label?}] naming ONLY targets you change or that carry evidence/corrections; the server expands them into the complete checklist from the cached brief (call tc_authoring_context first). ' +
+        'Omitted targets auto-keep their current value; a proposal without `value` keeps the current value (use it to attach citations). ' +
+        'Change proposals need a rationale (≤50 words). score optional: defaults 5 for a change, 3 for evidence-only keep, 1 for auto-keep; passing 7-10 makes the item a user-facing card. ' +
+        'For every answered denomination row attach evidence in its own proposal: {target:"answer:<QID>:answer_text", sources:[{title, url, strength}]} — at least one citable source per answered row, or the save fails. strength is one of primary | strong_secondary | secondary | contested (written) or use {title, inferred:true} for an inferred basis. Certainty caps are enforced: Certain needs primary/strong_secondary, Pretty Sure needs credible secondary, contested or inferred tops out at Leaning (authoring_certainty_cap). ' +
+        'Full `items` mode (rarely needed): replace the complete checklist — EVERY piece of data in scope, no item cap: {key, target, label, kind: "change"|"keep", score: integer 0-10 review-attention (7-10 = judgment item shown as a card; below 7 = deterministic-clean and shown as a plain list line), before, value, rationale, sources}. ' +
         'Rationale is at most 50 words (counted on whitespace): say what was checked and why the value is right; longer rationales are rejected. ' +
         'Exception-based review: an item becomes a checklist card with Implement / Not implement controls only when its score is 7-10 or a hard deterministic rule error (severity "error", shared/rules/authoring.js) targets it; soft warnings (e.g. preferred length) and unscored legacy items never open a card. All other items are listed and auto-approved as Implement on submission unless the overall note is non-empty. ' +
         'review mode lists passing data as "keep"; "change" items carry before/value/rationale/sources. generate mode: every piece is a "change" with value, rationale, sources. ' +
@@ -303,14 +309,19 @@ export function apply(ctx, config) {
         'against docs/DATA_AUTHORING_RULES.md §2.2-2.4: answer scores must match each option\'s operative claim in its full description (not its label or tone) and the gaps between positions; hidden weights must match the axis spread; the culture axis is scored against contemporary culture; a secondary but real axis stays at a lower positive weight rather than being dropped; ' +
         'and distinct levels (set the hidden weight to the single base value judged once; genuine ties are allowed when options share a stance, and lower the weight only through fewer distinct levels and reduced spread — no separate tie formula or discount; every positive weight counts, including below 50; all tied = N/A). The ≤50-word rationale states those checks, lists any tie groups and why the remaining levels and spread justify the base. ' +
         'For question-hidden the checklist has exactly 12 items, one per axis (target axis:<AxisKey>), each carrying that axis\'s hidden weight AND its full answer-scoring list together — the card shows both, and the user decides on the pair as one item; never split them into separate scoring:/hidden: items. ' +
+        'Citation rules (denomination-data): every answered row needs at least one citable source (http(s) URL, or {title, inferred: true}) on its answer_text/option_ids items (authoring_answer_uncited); certainty and tolerance are not cited separately, so sources on answer:<QID>:certainty or :tolerance items are rejected (authoring_answer_label_cited). ' +
         'The user decides Implement/Not implement via the checklist; record with tc_authoring_checklist_decide. Re-saving keeps decision/comment when target, before and value are unchanged. ' +
         TARGET_GRAMMAR,
       parameters: {
-        taskKey: { type: 'string', description: 'Task key returned by tc_authoring_begin, e.g. "question-content:GOD_01".', required: true },
+        taskKey: { type: 'string', description: 'Task key returned by tc_authoring_begin, e.g. "question-content:GOD_01" or "denomination-data:quick:DENOM_001".', required: true },
+        proposals: {
+          type: 'array',
+          description: 'PREFERRED sparse mode: only targets that change or carry evidence. Each: {target, value? (omit to keep current value), rationale? (required when value changes; ≤50 words), sources? [{title, url, strength} | {title, inferred: true}], score? 0-10, label?}. Server expands to every in-scope target as keep/change. Needs the cached brief from tc_authoring_context.',
+          items: { type: 'object' },
+        },
         items: {
           type: 'array',
-          description: 'Complete checklist — every piece of data in scope, no cap. Each: {key, target, label, kind, score (0-10 integer, higher = more review attention), before, value, rationale (≤50 words), sources}. Items below 7 render as a plain list (no form controls) unless a hard rule error targets them; items scored 7-10 become cards.',
-          required: true,
+          description: 'Complete checklist mode: every piece of data in scope, no cap. Each: {key, target, label, kind, score (0-10 integer, higher = more review attention), before, value, rationale (≤50 words), sources}. Items below 7 render as a plain list (no form controls) unless a hard rule error targets them; items scored 7-10 become cards.',
           items: { type: 'object' },
         },
       },
@@ -336,7 +347,32 @@ export function apply(ctx, config) {
         // Requiring an existing review keeps a typo in the task key from
         // silently creating a stray checklist.
         const existing = await requireReview(cwd, args.taskKey);
-        const normalized = normalizeItems(args.items);
+        const hasProposals = args.proposals !== undefined;
+        const hasItems = args.items !== undefined;
+        if (hasProposals === hasItems) {
+          throw new Error('Checklist not saved: pass exactly one of `proposals` (sparse, preferred) or `items` (complete checklist).');
+        }
+        let rawItems = args.items;
+        let sparseCount = null;
+        if (hasProposals) {
+          const cached = await readBriefCache(cwd, existing.taskKey);
+          const cacheValid =
+            cached !== null &&
+            cached.digestVersion === BRIEF_DIGEST_VERSION &&
+            cached.schema === ITEM_SCHEMA_TEXT &&
+            cached.scope === (existing.scope ?? 'all') &&
+            cached.phase === existing.phase;
+          if (!cacheValid) {
+            throw new Error(
+              'Checklist not saved: sparse proposals need the current cached brief for this review. Call tc_authoring_context first (same phase, id and scope), then re-send the proposals.',
+            );
+          }
+          const materialized = materializeSparseItems(cached, args.proposals);
+          if (!materialized.ok) throw new Error(`Checklist not saved:\n- ${materialized.errors.join('\n- ')}`);
+          rawItems = materialized.items;
+          sparseCount = materialized.proposed;
+        }
+        const normalized = normalizeItems(rawItems);
         if (!normalized.ok) throw new Error(`Checklist not saved:\n- ${normalized.errors.join('\n- ')}`);
         // Deterministic §4 authoring checks (shared/rules/authoring.js): hard
         // errors reject the save with nothing persisted; warnings (preferred
@@ -372,11 +408,12 @@ export function apply(ctx, config) {
         });
         const review = await writeReview(cwd, { ...existing, items });
         const warningText = warnings.length > 0 ? `\nWarnings (non-blocking):\n- ` + warnings.map((f) => `[${f.rule}] ${f.target}: ${f.message}`).join('\n- ') : '';
+        const modeText = sparseCount === null ? '' : ` (${sparseCount} proposal(s), ${review.items.length - sparseCount} auto-kept)`;
         return {
           ok: true,
           taskKey: review.taskKey,
           warnings,
-          summary: `Saved ${review.items.length} checklist item(s) for ${review.taskKey}.\n${describeReview(review)}${warningText}`,
+          summary: `Saved ${review.items.length} checklist item(s)${modeText} for ${review.taskKey}.\n${describeReview(review)}${warningText}`,
         };
       },
     }),
@@ -521,13 +558,14 @@ export function apply(ctx, config) {
         'then returns the in-scope current values, the exact target list to cover, the checklist item contract and a digest of the deterministic authoring rules — ' +
         'everything needed to draft the checklist, without reading the rules document or querying the admin API by shell. ' +
         'The record is read from the admin API (same base/code as tc_authoring_apply) and cached per review until the digest changes or refresh is true. ' +
-        'Follow with tc_authoring_checklist_save using the returned targets; never call tc_authoring_apply from a worker.',
+        'For denomination-data an explicit scope is REQUIRED: "quick" (30Q), "standard" (30Q) or "deep" (65Q) — ask the user which mode; never default, never review all 125 at once. ' +
+        'After reading the brief, call tc_authoring_checklist_save with sparse `proposals` (only changed or evidence-carrying targets); never call tc_authoring_apply from a worker.',
       parameters: {
         phase: { type: 'string', description: `One of: ${PHASE_NAMES.join(', ')}.`, required: true },
         id: { type: 'string', description: 'Question id (e.g. GOD_01) or denomination id (e.g. DENOM_001), matching the phase.', required: true },
         scope: {
           type: 'string',
-          description: 'denomination-data only: one of ' + Object.keys(DENOMINATION_SCOPES).join(', ') + ' (default "all"). Not allowed for question phases.',
+          description: 'denomination-data only (REQUIRED there): "quick" (30Q), "standard" (30Q) or "deep" (65Q). Ask the user; never default or review all 125 at once. Not allowed for question phases.',
         },
         refresh: { type: 'boolean', description: 'Ignore the cached brief and re-read the record from the admin API.' },
       },
@@ -564,7 +602,7 @@ export function apply(ctx, config) {
         if (id === null) throw new Error('id must be a single question or denomination id such as "GOD_01" or "DENOM_001".');
         const isDenomination = args.phase === 'denomination-data';
         if (!isDenomination && args.scope !== undefined) throw new Error('scope only applies to denomination-data reviews; drop it for question phases.');
-        const scoped = normalizeScope(args.scope);
+        const scoped = isDenomination ? normalizeReviewScope(args.scope) : { ok: true, scope: undefined };
         if (!scoped.ok) throw new Error(scoped.error);
         const scope = isDenomination ? scoped.scope : undefined;
         const cwd = workspaceOf(exec);

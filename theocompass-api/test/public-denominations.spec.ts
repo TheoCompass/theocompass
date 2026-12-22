@@ -148,6 +148,7 @@ describe('GET /api/denominations/:id', () => {
         'id',
         'is_active',
         'name',
+        'record_sources',
         'region_origin',
         'stances',
       ],
@@ -161,21 +162,20 @@ describe('GET /api/denominations/:id', () => {
       expect(Object.keys(stance).sort()).toEqual([
         'answer_descriptions',
         'answer_labels',
+        'answer_option_ids',
         'answer_parts',
         'answer_text',
         'category_code',
         'certainty',
         'importance',
+        'option_sources',
         'question_id',
+        'question_sources',
         'question_text',
         'sources',
       ]);
       expect(stance).not.toHaveProperty('tolerance');
-      expect(Object.keys(stance.sources as object).sort()).toEqual([
-        'answer',
-        'certainty',
-        'importance',
-      ]);
+      expect(Object.keys(stance.sources as object).sort()).toEqual(['answer']);
     }
 
     const god = stances.find((stance) => stance.question_id === 'GOD_01')!;
@@ -193,10 +193,9 @@ describe('GET /api/denominations/:id', () => {
           citation_text: 'The Baptist Faith and Message',
           url: 'https://example.com/bfm',
           retrieved_at: '2026-12-01',
+          is_inferred: false,
         },
       ],
-      certainty: [],
-      importance: [],
     });
 
     const church = stances.find((stance) => stance.question_id === 'CHR_01')!;
@@ -208,7 +207,7 @@ describe('GET /api/denominations/:id', () => {
     expect(church.answer_labels).toEqual(['', '']);
     expect(church.answer_descriptions).toEqual(['', '']);
     expect(church.importance).toBe(3);
-    expect(church.sources).toEqual({ answer: [], certainty: [], importance: [] });
+    expect(church.sources).toEqual({ answer: [] });
 
     const categories = denomination.categories as Array<{ code: string; label: string }>;
     expect(categories.map((category) => category.code)).toEqual(['GOD', 'CHR']);
@@ -235,7 +234,7 @@ describe('GET /api/denominations/:id', () => {
     expect(response.headers.get('Cache-Control')).toBe('public, max-age=300');
   });
 
-  it('buckets citations next to the datum they cite and reads tolerance as importance', async () => {
+  it('keeps only answer citations: legacy certainty/tolerance rows are not shown as answer sources', async () => {
     await env.DB.batch([
       env.DB
         .prepare(
@@ -258,13 +257,67 @@ describe('GET /api/denominations/:id', () => {
     const body = (await response.json()) as Envelope;
     const stances = body.denomination?.stances as Array<Record<string, unknown>>;
     const god = stances.find((stance) => stance.question_id === 'GOD_01')!;
-    const sources = god.sources as { answer: unknown[]; certainty: unknown[]; importance: unknown[] };
-    expect(sources.answer).toHaveLength(2);
-    expect(sources.certainty).toHaveLength(1);
-    expect(sources.importance).toHaveLength(1);
-    expect((sources.importance[0] as { citation_text: string }).citation_text).toBe(
-      'An importance note',
+    const sources = god.sources as Record<string, unknown[]>;
+    expect(Object.keys(sources)).toEqual(['answer']);
+    // Only the seeded answer citation remains; the certainty, tolerance and
+    // unknown-field rows (and any bare rows without a URL) are never surfaced.
+    expect(sources.answer).toHaveLength(1);
+    expect((sources.answer[0] as { citation_text: string }).citation_text).toBe(
+      'The Baptist Faith and Message',
     );
+  });
+
+  it('carries citations for the record, the question and each chosen option, with inferred bases flagged', async () => {
+    await env.DB.batch([
+      env.DB.prepare(
+        "INSERT INTO source_refs (table_name, row_id, field_name, citation_text, url, retrieved_at, is_inferred) VALUES ('denominations', ?, 'founded_year', 'Early Baptist records', 'https://example.com/founded', '2026-12-01', 0)",
+      ).bind(D_ACTIVE),
+      env.DB.prepare(
+        "INSERT INTO source_refs (table_name, row_id, field_name, citation_text, url, retrieved_at, is_inferred) VALUES ('denominations', ?, 'description', 'Inferred from early congregational records', '', null, 1)",
+      ).bind(D_ACTIVE),
+      env.DB.prepare(
+        "INSERT INTO source_refs (table_name, row_id, field_name, citation_text, url, retrieved_at, is_inferred) VALUES ('questions', 'GOD_01', null, 'A question wording note', 'https://example.com/question', '2026-12-01', 0)",
+      ),
+      env.DB.prepare(
+        "INSERT INTO source_refs (table_name, row_id, field_name, citation_text, url, retrieved_at, is_inferred) VALUES ('answer_options', 'GOD_01_A01', 'answer_text', 'A trinitarian confession', 'https://example.com/option', '2026-12-01', 0)",
+      ),
+      env.DB.prepare(
+        "INSERT INTO source_refs (table_name, row_id, field_name, citation_text, url, retrieved_at, is_inferred) VALUES ('answer_options', 'GOD_01_A01', 'description', 'Inferred from the confession wording', '', null, 1)",
+      ),
+      env.DB.prepare(
+        "INSERT INTO answer_options (id, question_id, answer_text, theological_label, description) VALUES ('GOD_01_A99', 'GOD_01', 'An option nobody chose', 'Not chosen', '')",
+      ),
+      env.DB.prepare(
+        "INSERT INTO source_refs (table_name, row_id, field_name, citation_text, url, retrieved_at, is_inferred) VALUES ('answer_options', 'GOD_01_A99', 'answer_text', 'Not chosen, so not returned', 'https://example.com/not-chosen', '2026-12-01', 0)",
+      ),
+    ]);
+
+    const response = await dispatch(get(`/api/denominations/${D_ACTIVE}`));
+    const body = (await response.json()) as Envelope;
+    const denomination = body.denomination as Record<string, any>;
+    expect(denomination.record_sources).toEqual({
+      description: [
+        { citation_text: 'Inferred from early congregational records', url: '', retrieved_at: '', is_inferred: true },
+      ],
+      founded_year: [
+        { citation_text: 'Early Baptist records', url: 'https://example.com/founded', retrieved_at: '2026-12-01', is_inferred: false },
+      ],
+    });
+
+    const stances = denomination.stances as Array<Record<string, any>>;
+    const god = stances.find((stance) => stance.question_id === 'GOD_01')!;
+    expect(god.answer_option_ids).toEqual(['GOD_01_A01']);
+    expect(god.question_sources).toEqual([
+      { citation_text: 'A question wording note', url: 'https://example.com/question', retrieved_at: '2026-12-01', is_inferred: false },
+    ]);
+    expect(god.option_sources).toEqual({
+      GOD_01_A01: [
+        { citation_text: 'A trinitarian confession', url: 'https://example.com/option', retrieved_at: '2026-12-01', is_inferred: false },
+        { citation_text: 'Inferred from the confession wording', url: '', retrieved_at: '', is_inferred: true },
+      ],
+    });
+    // An unchosen option's citations never travel with this denomination.
+    expect(JSON.stringify(denomination)).not.toContain('Not chosen');
   });
 
   it('orders stances by importance and keeps a blank stance', async () => {

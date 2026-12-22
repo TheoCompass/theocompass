@@ -16,6 +16,7 @@ import {
   checkQuestionContentState,
 } from '../../../shared/rules/authoring.js';
 import { AXIS_KEYS } from '../../../shared/rules/labels.js';
+import { isCitableSource } from '../../../shared/rules/provenance.js';
 import { scopeQuestions } from './apply.js';
 
 /**
@@ -84,21 +85,55 @@ export function preflightPlan({ phase, record, plan, changeItems, allItems = [],
       families: record?.families ?? null,
     });
 
+    // Citations attach to the answer's items only (§3.3): certainty and
+    // tolerance items never supply evidence, and a bare rule-document title is
+    // not a stored citation.
+    const citableSourcesFor = (qid) =>
+      allItems
+        .filter((it) => {
+          const p = String(it?.target ?? '').split(':');
+          return p[0] === 'answer' && p.length === 3 && p[1] === qid && (p[2] === 'answer_text' || p[2] === 'option_ids');
+        })
+        .reduce((sum, it) => sum + (Array.isArray(it.sources) ? it.sources.filter(isCitableSource).length : 0), 0);
+
     // Split views need evidence on the answer's items (§3.2).
     for (const item of changeItems) {
       const parts = String(item.target).split(':');
-      if (parts[0] !== 'answer' || parts[2] !== 'option_ids') continue;
+      if (parts[0] !== 'answer' || parts.length !== 3 || parts[2] !== 'option_ids') continue;
       if (!Array.isArray(item.value) || item.value.length <= 1) continue;
       const qid = parts[1];
-      const sources = allItems
-        .filter((it) => String(it.target).startsWith(`answer:${qid}:`))
-        .reduce((sum, it) => sum + (Array.isArray(it.sources) ? it.sources.length : 0), 0);
-      if (sources === 0) {
+      if (citableSourcesFor(qid) === 0) {
         findings.push({
           rule: 'authoring_split_evidence',
           target: `answer:${qid}:option_ids`,
           severity: 'error',
           message: `question ${qid} selects ${item.value.length} options (a split view) but answers no evidence; every split must carry sources.`,
+        });
+      }
+    }
+
+    // Every answered row must be cited (§3.3). Checked for the questions this
+    // apply touches; untouched rows are the concern of their own review.
+    const plannedAnswers = Array.isArray(bodyAnswers) ? bodyAnswers : [];
+    const plannedByQuestion = new Map(plannedAnswers.map((answer) => [answer.question_id, answer]));
+    const checkedQuestions = new Set();
+    for (const item of changeItems) {
+      const parts = String(item.target).split(':');
+      if (parts[0] !== 'answer' || parts.length !== 3) continue;
+      const qid = parts[1];
+      if (checkedQuestions.has(qid)) continue;
+      checkedQuestions.add(qid);
+      const planned = plannedByQuestion.get(qid) ?? rows.find((answer) => answer.question_id === qid);
+      const answered =
+        String(planned?.answer_text ?? '').trim() !== '' ||
+        (Array.isArray(planned?.option_ids) && planned.option_ids.length > 0);
+      if (!answered) continue; // silence or unfinished row: nothing to cite yet
+      if (citableSourcesFor(qid) === 0) {
+        findings.push({
+          rule: 'authoring_answer_uncited',
+          target: `answer:${qid}:answer_text`,
+          severity: 'error',
+          message: `question ${qid} has an answer but no citation; every answered row must carry at least one citable source on its answer items (answer_text or option_ids).`,
         });
       }
     }

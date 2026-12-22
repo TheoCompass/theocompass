@@ -27,12 +27,12 @@ export const SOURCE_TABLES = Object.freeze([
 
 /**
  * The datum fields a table's citations may name. A table that is not listed
- * accepts any field name; denomination_answers is listed because the public
- * page groups its citations by datum, so an invented field would silently
- * disappear from every bucket.
+ * accepts any field name; denomination_answers is listed because its citations
+ * belong to the answer alone: certainty and tolerance are judgments about the
+ * answer and are not cited separately, so only `answer` is accepted.
  */
 const SOURCE_FIELDS = Object.freeze({
-  denomination_answers: Object.freeze(['answer', 'certainty', 'tolerance']),
+  denomination_answers: Object.freeze(['answer']),
 });
 
 /** ISO 8601 date or date-time, the only two shapes retrieved_at accepts. */
@@ -68,11 +68,89 @@ export function isHttpUrl(text) {
 }
 
 /**
+ * The strength of a source, from most to least authoritative. One vocabulary
+ * shared by the stored `source_refs.source_strength` column, the admin API and
+ * the authoring checklist (where a checklist source calls it `strength`).
+ *
+ * `primary`           official denominational document
+ * `strong_secondary`  scholarship that is settled
+ * `secondary`         credible secondary source
+ * `contested`         debated or contested secondary source
+ * `inferred`          no written source, an explicitly flagged inference
+ */
+export const SOURCE_STRENGTHS = Object.freeze([
+  'primary',
+  'strong_secondary',
+  'secondary',
+  'contested',
+  'inferred',
+]);
+
+/** Human-readable labels for the strength vocabulary. */
+export const SOURCE_STRENGTH_LABELS = Object.freeze({
+  primary: 'Primary (official denominational document)',
+  strong_secondary: 'Strong secondary (scholarship settled)',
+  secondary: 'Credible secondary',
+  contested: 'Contested secondary',
+  inferred: 'Inferred (no written source)',
+});
+
+/** Certainty levels from firmest to weakest. */
+export const CERTAINTY_ORDER = Object.freeze(['Certain', 'Pretty Sure', 'Leaning', 'Not Sure']);
+
+/** Whether a value is one of SOURCE_STRENGTHS. */
+export function isSourceStrength(value) {
+  return typeof value === 'string' && SOURCE_STRENGTHS.includes(value);
+}
+
+/**
+ * The strength a stored citation or checklist source records. An inferred
+ * basis is always `inferred`; a written source without a recorded strength
+ * (a citation saved before the strength column existed) returns null and is
+ * left out of certainty-cap judgement until its strength is recorded.
+ */
+export function sourceStrengthOf(source) {
+  if (source === null || typeof source !== 'object') return null;
+  if (source.inferred === true || source.is_inferred === true || source.is_inferred === 1) {
+    return 'inferred';
+  }
+  const raw = source.source_strength ?? source.strength;
+  return isSourceStrength(raw) ? raw : null;
+}
+
+/**
+ * The highest certainty the evidence of one answer supports (§3.3).
+ *
+ * Primary or settled scholarship allows `Certain`; a credible secondary source
+ * allows `Pretty Sure`; contested or only inferred evidence allows `Leaning`.
+ * `Not Sure` is always allowed. Returns null when there is no citable source
+ * (that gap is reported by the citation rule, not here).
+ */
+export function certaintyCapFor(sources) {
+  let best = null;
+  for (const source of sources ?? []) {
+    if (!isCitableSource(source)) continue;
+    const strength = sourceStrengthOf(source);
+    // Citations recorded before the strength column existed carry no rating;
+    // they do not trigger a cap until someone records their strength.
+    if (strength === null) continue;
+    if (strength === 'primary' || strength === 'strong_secondary') return 'Certain';
+    if (strength === 'secondary') best = best === 'Leaning' ? best : 'Pretty Sure';
+    else if (best === null) best = 'Leaning';
+  }
+  return best;
+}
+
+/**
  * Validate one source reference.
  *
  * Errors (blocking): a citation, a known table, a row id; a url that is not
  * http(s); a retrieved_at that is not an ISO date. Everything else is
  * optional, including the field name (null means the whole row).
+ *
+ * `is_inferred` marks an inferred stance: the reference states its basis in
+ * citation_text and carries no written source, so a URL is forbidden. A
+ * written citation (the default) may carry one.
  *
  * @param {object} ref The reference to check.
  * @param {{row?: number}} [context] Optional 1-based row for the finding.
@@ -166,5 +244,93 @@ export function validateSourceRef(ref, context) {
     }
   }
 
+  const inferred = ref.is_inferred;
+  if (
+    inferred !== null &&
+    inferred !== undefined &&
+    inferred !== true &&
+    inferred !== false &&
+    inferred !== 0 &&
+    inferred !== 1
+  ) {
+    errors.push(
+      fail(row, 'is_inferred', 'source_ref_inferred', 'is_inferred must be true or false'),
+    );
+  } else if (
+    (inferred === true || inferred === 1) &&
+    ref.url !== null &&
+    ref.url !== undefined &&
+    String(ref.url).trim() !== ''
+  ) {
+    errors.push(
+      fail(
+        row,
+        'url',
+        'source_ref_inferred_url',
+        'an inferred reference has no written source, so its URL must be empty',
+      ),
+    );
+  }
+
+  const strength = ref.source_strength;
+  if (strength !== null && strength !== undefined && String(strength).trim() !== '') {
+    if (!isSourceStrength(strength)) {
+      errors.push(
+        fail(
+          row,
+          'source_strength',
+          'source_ref_strength',
+          preview(strength, 40) + ' is not one of ' + SOURCE_STRENGTHS.join(', '),
+        ),
+      );
+    }
+  }
+
+  const inferredFlag = inferred === true || inferred === 1;
+  if (isSourceStrength(strength)) {
+    if (inferredFlag && strength !== 'inferred') {
+      errors.push(
+        fail(
+          row,
+          'source_strength',
+          'source_ref_strength_inferred',
+          'an inferred reference has no written source, so its source_strength must be inferred',
+        ),
+      );
+    }
+    if (!inferredFlag && strength === 'inferred') {
+      errors.push(
+        fail(
+          row,
+          'source_strength',
+          'source_ref_strength_written',
+          'source_strength inferred is reserved for references flagged is_inferred',
+        ),
+      );
+    }
+  }
+
   return { ok: errors.length === 0, errors, warnings };
+}
+
+
+/**
+ * Whether a checklist source becomes a stored citation.
+ *
+ * One definition shared by the authoring rules and the apply planner: a written
+ * source with an http(s) URL, or an inferred basis flagged `inferred: true`
+ * with its title. Bare titles (rule-document and working references) are not
+ * stored citations and do not count as evidence for an answer.
+ *
+ * @param {unknown} source A checklist `sources` entry.
+ * @returns {boolean} True when the entry is persisted as a citation.
+ */
+export function isCitableSource(source) {
+  if (source === null || typeof source !== 'object' || Array.isArray(source)) return false;
+  const url = typeof source.url === 'string' ? source.url.trim() : '';
+  if (source.inferred === true) {
+    // An inferred basis states its basis in the title and carries no URL.
+    return url === '' && typeof source.title === 'string' && source.title.trim() !== '';
+  }
+  return /^https?:\/\//i.test(url);
 }

@@ -143,6 +143,7 @@ const sourcesText = (sources) =>
     .map((source) => {
       if (typeof source === 'string') return source;
       if (!source) return '';
+      if (source.inferred === true) return `${source.title} (inferred)`;
       return source.url ? `${source.title} (${source.url})` : source.title;
     })
     .filter(Boolean)

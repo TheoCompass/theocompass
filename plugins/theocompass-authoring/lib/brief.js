@@ -18,17 +18,21 @@ import { expectedTargets, scopeQuestions } from './apply.js';
 import { phaseInfo, taskKeyOf } from './checklist.js';
 
 /** Bump when the digest wording or item contract changes, to invalidate cached briefs. */
-export const BRIEF_DIGEST_VERSION = '2026-12-21.3';
+export const BRIEF_DIGEST_VERSION = '2026-12-22.2';
 
 /** Checklist item contract, shared by every phase. */
 export const ITEM_SCHEMA_TEXT =
-  'items[] = {key: unique string, target: one of targets[], label: short human label, ' +
-  'kind: "change" | "keep" (keep iff value deep-equals before), score: integer 0-10 review attention ' +
-  '(7-10 = judgment item the reviewer sees as a card; below 7 = deterministic-clean, shown in a plain list and auto-approved on submit unless a deterministic rule error flags it; soft preferred-length warnings never open a card), before: current value exactly as in record, value: proposed value ' +
-  '(= before for keep; hidden = {hidden, scoring:[{option_id, score}]}), rationale: <=50 words (what was checked and why the value is right), ' +
-  'sources: [{title, url?}] (authoritative reference; required for a split-view answer)}. ' +
-  'Score honestly: reserve 7-10 for genuine judgment calls (evidence conflicts, contested scoring, wording choices a human should confirm); use 0-6 for mechanical items that pass every deterministic check. ' +
-  'Call tc_authoring_begin once, then tc_authoring_checklist_save({taskKey, items}) with EVERY target covered exactly once. The platform renders the checklist for the user; never call tc_authoring_apply yourself.';
+  'SAVE SPARSELY: call tc_authoring_checklist_save({taskKey, proposals:[...]}) naming ONLY targets you change or that carry evidence/corrections. ' +
+  'Each proposal: {target, value? (omit = keep current value; use this to attach citations), rationale? (required when value changes; <=50 words: what was checked and why), ' +
+  'sources? [{title, url, strength}] or {title, inferred: true}, score? integer 0-10 review attention, label?}. ' +
+  'The server expands proposals into the complete checklist (every target covered exactly once); omitted targets auto-keep the current value with score 1. ' +
+  'Default scores: change 5, evidence-only keep 3. Score honestly: reserve 7-10 for genuine judgment calls (evidence conflicts, contested scoring, wording choices a human should confirm); use 0-6 for mechanical items that pass every deterministic check. ' +
+  'source strength (written sources): primary = official denominational document; strong_secondary = settled scholarship; secondary = credible secondary source; contested = debated/contested scholarship. ' +
+  'An inferred basis uses {title, inferred: true} and its title states the basis. ' +
+  'stored citation = http(s) URL, or an inferred basis; required on the answer_text/option_ids items of EVERY answered denomination row; never on certainty/tolerance items. ' +
+  'CERTAINTY CAPS enforced as authoring_certainty_cap: Certain only with primary or strong_secondary evidence (otherwise max Pretty Sure with secondary, Leaning with contested/inferred only; Not Sure always allowed). ' +
+  '(Full checklist mode still exists: items[] = {key, target, label, kind, score, before, value, rationale, sources}; before = current value, hidden = {hidden, scoring:[{option_id, score}]}.) ' +
+  'Call tc_authoring_context once for the brief, then save with proposals. The platform renders the checklist for the user; never call tc_authoring_apply yourself.';
 
 /** The hard content limits, rendered from the shared constants. */
 const LIMITS = `answer text <= ${AUTHORING_LIMITS.answerTextMaxWords} words (<=${AUTHORING_LIMITS.answerTextPreferredMaxWords} preferred), description <= ${AUTHORING_LIMITS.descriptionMaxWords} words (<=${AUTHORING_LIMITS.descriptionPreferredMaxWords} preferred), label <= ${AUTHORING_LIMITS.labelMaxWords} words (1-2 preferred)`;
@@ -55,9 +59,10 @@ const DENOMINATION_RULES = [
   'denomination.family must be one of families[]. founded_year canonical forms only: "c. 1534", "1534–1540" (en dash), "1054; 1204". region_origin 1-4 words. description <=35 words (<=30 preferred); required when is_active is true. est_members_global is null or a single non-negative number and only set for active denominations. is_active is a boolean.',
   `One answer row per question in scope. An answered row (non-empty answer_text or option_ids) carries answer + certainty + tolerance. certainty in ${CERTAINTY_LABELS.join(' / ')}; tolerance in ${TOLERANCE_LABELS.join(' / ')}.`,
   'Silence (blank answer_text and empty option_ids) is allowed ONLY with certainty/tolerance exactly (Not Sure + Discerning) or (Certain + Opposed); every other blank-answer pair is invalid.',
-  "Certainty caps: Certain only for the denomination's own settled/primary teaching; Pretty Sure for credible secondary sources; Leaning for debated, unclear or inferred answers. An inference is never Certain.",
-  'option_ids must come from the question\'s options[]. A split view (answer drawn from more than one option, or worded as a mix) lists every selected option id and carries evidence sources on the answer\'s checklist items.',
-  'sources: cite the statements you relied on (title + url when available) on each item; explain the check in the rationale (<=50 words).',
+  "Certainty caps (enforced as authoring_certainty_cap against the strength of the answer's citations): Certain only with a primary (official document) or strong_secondary (settled scholarship) source; Pretty Sure with a credible secondary source; contested secondary sources or inferred bases cap at Leaning. Not Sure is always allowed. certainty and tolerance carry no citations of their own.",
+  'option_ids must come from the question\'s options[]. A split view (answer drawn from more than one option, or worded as a mix) lists every selected option id and carries evidence sources on the answer\'s answer_text/option_ids checklist items.',
+  'Citations belong to the answer. Attach sources to answer:<QID>:answer_text or answer:<QID>:option_ids: {title, url, strength} with an http(s) URL and strength primary | strong_secondary | secondary | contested, or {title, inferred: true} for an inferred basis (title states the basis; no URL). A bare rule-document title is a working note, not a citation. EVERY answered row must carry at least one citable source on its answer items; a silence row needs none. Attach citations as evidence-only proposals in the sparse save ({target, sources}) for rows whose value stays unchanged.',
+  'Certainty and tolerance are judgments about the answer and are NEVER cited separately: put no sources on answer:<QID>:certainty or answer:<QID>:tolerance items - the plugin rejects a checklist that does and never stores such citations. Cite the statements you relied on on the answer items; explain the check in the rationale (<=50 words).',
 ];
 
 /**

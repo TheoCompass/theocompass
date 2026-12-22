@@ -58,6 +58,13 @@ export {
 } from './scoring.js';
 export {
   SOURCE_TABLES,
+  SOURCE_STRENGTHS,
+  SOURCE_STRENGTH_LABELS,
+  CERTAINTY_ORDER,
+  isSourceStrength,
+  sourceStrengthOf,
+  certaintyCapFor,
+  isCitableSource,
   isHttpUrl,
   isIsoDate,
   validateSourceRef,
@@ -66,6 +73,7 @@ export { fail, preview, didYouMean, editDistance } from './text.js';
 export {
   AUTHORING_LIMITS,
   TECHNICAL_TERMS,
+  answerCertaintyCapFindings,
   checkAuthoringItems,
   checkDenominationItems,
   checkDenominationItemFindings,

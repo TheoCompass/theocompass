@@ -15,14 +15,18 @@
  *   denomination     : denomination:name|family|founded_year|region_origin|description|est_members_global|is_active
  *                      answer:<QUESTION_ID>:answer_text|certainty|tolerance|option_ids
  *
- * Nothing else is applied: creating/removing options, source rows and the
- * rest of the question metadata are outside this plugin's write path.
+ * Nothing else is applied: creating/removing options and the rest of the
+ * question metadata are outside this plugin's write path. Citations travel
+ * beside the plan: `sourceRowsFromItems` turns approved items' sources into
+ * `source_refs` rows that `lib/execute.js` persists after the plan's own
+ * writes. Only sources with an http(s) URL become stored citations (rule and
+ * document references stay review rationale), plus explicitly inferred bases.
  *
  * @module theocompass-authoring/apply
  */
 
 import { ALLOWED_LABELS, AXIS_KEYS } from '../../../shared/rules/labels.js';
-import { selectedOptionText } from '../../../shared/rules/index.js';
+import { isCitableSource, selectedOptionText, sourceStrengthOf } from '../../../shared/rules/index.js';
 
 const HIDDEN_NA = 'N/A';
 
@@ -346,6 +350,13 @@ export function planDenomination(id, data, items) {
         answers.set(qid, answer);
       }
       const value = item.value;
+      if ((field === 'certainty' || field === 'tolerance') && Array.isArray(item.sources) && item.sources.length > 0) {
+        errors.push({
+          key: item.key,
+          message: `${field} for ${qid} carries sources; certainty and tolerance are judgments about the answer and are not cited separately. Attach sources to answer:${qid}:answer_text or answer:${qid}:option_ids instead.`,
+        });
+        continue;
+      }
       if (field === 'certainty' || field === 'tolerance') {
         const allowed = ALLOWED_LABELS[field];
         if (typeof value !== 'string' || (value !== '' && !allowed.includes(value))) {
@@ -463,6 +474,104 @@ export function planDenomination(id, data, items) {
  * @param {string} [scope] Denomination scope.
  * @returns {string[]} Targets that must appear in the checklist.
  */
+/** Denomination columns that a `denomination:<field>` item can cite. */
+const CITABLE_RECORD_FIELDS = new Set([
+  'name',
+  'family',
+  'founded_year',
+  'region_origin',
+  'description',
+  'est_members_global',
+  'is_active',
+]);
+
+/**
+ * The `source_refs.field_name` an answer item's sources are stored under.
+ * Citations belong to the answer alone: certainty and tolerance are judgments
+ * about the answer and are never cited separately, so only answer_text and
+ * option_ids map to the `answer` bucket.
+ */
+function answerSourceField(sub) {
+  if (sub === 'answer_text' || sub === 'option_ids') return 'answer';
+  return null;
+}
+
+/**
+ * Turn the sources attached to approved items into `source_refs` rows.
+ *
+ * Pure: nothing is written here. Rows are deduplicated within the call; the
+ * caller compares them against what the admin API already stores, which makes
+ * persisting them idempotent. A source without an http(s) URL is only kept
+ * when it is explicitly marked `{inferred: true}` (an inferred basis carries
+ * the basis in citation_text and no URL); plain rule references are dropped.
+ *
+ * @param {'question-content'|'question-hidden'|'denomination-data'} phase
+ * @param {string} id Question id or denomination id of the review.
+ * @param {Array<{target: string, sources?: unknown[], value?: unknown}>} items Approved items (change or keep).
+ * @returns {Array<{table_name: string, row_id: string, field_name: string | null, citation_text: string, url: string | null, retrieved_at: null, is_inferred: 0 | 1, source_strength: string}>}
+ */
+export function sourceRowsFromItems(phase, id, items) {
+  const rows = [];
+  const seen = new Set();
+  const push = (table_name, row_id, field_name, raw) => {
+    // One definition of a stored citation (shared with the authoring rules):
+    // a written source with an http(s) URL, or an inferred basis flagged
+    // inferred: true. A bare title is a rule/document reference, not a citation.
+    if (!isCitableSource(raw)) return;
+    let row;
+    const source_strength = sourceStrengthOf(raw) ?? 'secondary';
+    if (raw.inferred === true) {
+      const basis = String(raw.title).trim();
+      row = { table_name, row_id, field_name, citation_text: basis, url: null, retrieved_at: null, is_inferred: 1, source_strength };
+    } else {
+      const url = String(raw.url).trim();
+      const title = typeof raw?.title === 'string' ? raw.title.trim() : '';
+      row = { table_name, row_id, field_name, citation_text: title || url, url, retrieved_at: null, is_inferred: 0, source_strength };
+    }
+    const key = [row.table_name, row.row_id, row.field_name ?? '', row.citation_text, row.url ?? '', row.is_inferred, row.source_strength].join('\u0000');
+    if (seen.has(key)) return;
+    seen.add(key);
+    rows.push(row);
+  };
+  for (const item of items ?? []) {
+    const sources = Array.isArray(item?.sources) ? item.sources : [];
+    if (sources.length === 0) continue;
+    const target = typeof item.target === 'string' ? item.target : '';
+    for (const source of sources) {
+      if (phase === 'question-content') {
+        if (target === 'question:text') {
+          push('questions', id, null, source);
+          continue;
+        }
+        const [head, optionId, field] = target.split(':');
+        if (head === 'option' && optionId && ['answer_text', 'description', 'theological_label'].includes(field)) {
+          push('answer_options', optionId, field, source);
+        }
+      } else if (phase === 'question-hidden') {
+        const [head, axis] = target.split(':');
+        if (head !== 'axis' || !axis) continue;
+        push('hidden_dimensions', id, axis, source);
+        const scoring = Array.isArray(item.value?.scoring) ? item.value.scoring : [];
+        for (const entry of scoring) {
+          const optionId = typeof entry?.option_id === 'string' ? entry.option_id : '';
+          if (optionId !== '' && entry.score !== 'N/A' && entry.score !== null && entry.score !== undefined) {
+            push('answer_scoring', optionId, axis, source);
+          }
+        }
+      } else if (phase === 'denomination-data') {
+        const [head, second, third] = target.split(':');
+        if (head === 'denomination' && second && CITABLE_RECORD_FIELDS.has(second)) {
+          push('denominations', id, second, source);
+        } else if (head === 'answer' && second && third) {
+          const field = answerSourceField(third);
+          if (field !== null) push('denomination_answers', `${id}|${second}`, field, source);
+        }
+      }
+    }
+  }
+  return rows;
+}
+
 export function expectedTargets(phase, record, scope = 'all') {
   if (phase === 'question-content') {
     const expected = ['question:text'];

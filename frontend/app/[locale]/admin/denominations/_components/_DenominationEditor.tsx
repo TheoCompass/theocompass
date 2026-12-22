@@ -980,11 +980,7 @@ export function DenominationEditor({
             tableName="denomination_answers"
             rowId={`${detail.denomination.id}|${sourcesFor}`}
             onLock={onLock}
-            fields={[
-              { value: "answer", label: "Answer" },
-              { value: "certainty", label: "Certainty" },
-              { value: "tolerance", label: "Importance" },
-            ]}
+            fields={[{ value: "answer", label: "Answer" }]}
             defaultField="answer"
             onDirtyChange={setDialogSourcesDirty}
           />

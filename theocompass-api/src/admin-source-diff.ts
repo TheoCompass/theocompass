@@ -13,6 +13,7 @@ export interface SourceSnapshot {
   citation_text: string;
   url: string | null;
   retrieved_at: string | null;
+  is_inferred: number;
 }
 
 export interface SourceDiffEntry {
@@ -38,6 +39,7 @@ export function sourceSnapshot(row: Record<string, unknown>): SourceSnapshot {
     citation_text: String(row.citation_text ?? ""),
     url: textOrNull(row.url),
     retrieved_at: textOrNull(row.retrieved_at),
+    is_inferred: row.is_inferred === true || row.is_inferred === 1 || row.is_inferred === "1" ? 1 : 0,
   };
 }
 
@@ -49,6 +51,7 @@ function identity(source: SourceSnapshot): string {
     source.citation_text,
     source.url ?? "",
     source.retrieved_at ?? "",
+    String(source.is_inferred ?? 0),
   ].join("\u0000");
 }
 

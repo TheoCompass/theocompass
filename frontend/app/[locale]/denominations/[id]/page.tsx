@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Link } from "../../../../i18n/navigation";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, BookOpen, ChevronDown } from "lucide-react";
+import { ArrowLeft, ArrowRight, ChevronDown } from "lucide-react";
 import { Container } from "../../_components/_Container";
 import { Breadcrumbs } from "../../_components/_Breadcrumbs";
 import { Heading } from "../../_components/_Heading";
@@ -20,12 +20,12 @@ import {
 import { ExpandAll } from "./_ExpandAll";
 import { DenominationFeedback } from "./_DenominationFeedback";
 import { StanceLabel } from "./_StanceLabel";
+import { Citation } from "./_Citation";
 import {
   fetchPublicDenomination,
   fetchPublicDenominations,
   type PublicDenomination,
   type PublicDenominationSummary,
-  type PublicSource,
   type PublicStance,
 } from "../_api";
 
@@ -152,95 +152,11 @@ function groupByTopic(stances: PublicStance[]): StanceGroup[] {
 }
 
 /** A source citation long enough to identify, short enough to sit in a row. */
-function shorten(text: string, max = 60): string {
-  if (text.length <= max) return text;
-  return `${text.slice(0, max - 1).trimEnd()}…`;
-}
-
 function Badge({ children }: { children: string }) {
   return (
     <span className="meta rounded-card border border-rule px-1.5 py-[0.05rem] text-ink-soft">
       {children}
     </span>
-  );
-}
-
-/** Only http(s) links become anchors; anything else is printed, so a stray scheme cannot navigate. */
-function isHttpUrl(url: string): boolean {
-  return url.startsWith("http://") || url.startsWith("https://");
-}
-
-function SourceAnchor({ source, label }: { source: PublicSource; label?: string }) {
-  const text = shorten(source.citation_text, 44);
-  if (!isHttpUrl(source.url)) {
-    return (
-      <span
-        title={source.citation_text}
-        aria-label={label ? `${label}: ${source.citation_text}` : undefined}
-        className="text-meta text-ink-muted"
-      >
-        {text}
-      </span>
-    );
-  }
-  return (
-    <a
-      href={source.url}
-      target="_blank"
-      rel="noopener noreferrer"
-      title={source.citation_text}
-      aria-label={label ? `${label}: ${source.citation_text}` : undefined}
-      className="text-meta text-ink-muted underline decoration-rule-strong underline-offset-2 transition-colors hover:text-ink"
-    >
-      {text}
-    </a>
-  );
-}
-
-/**
- * The citation for one datum.
- *
- * A datum with no source shows nothing at all — no dash, no "not cited". A datum
- * with one source shows a book icon and the citation; several sources fold into
- * a summary that expands in place, because a long list on every row would bury
- * the answers.
- */
-function Citation({
-  sources,
-  label,
-}: {
-  sources: PublicSource[];
-  /** What this citation is for, e.g. "Citation for certainty". */
-  label: string;
-}) {
-  if (!sources || sources.length === 0) return null;
-
-  if (sources.length === 1) {
-    return (
-      <span className="inline-flex min-w-0 items-center gap-1">
-        <BookOpen aria-hidden className="h-3.5 w-3.5 shrink-0 text-ink-muted" strokeWidth={1.75} />
-        <SourceAnchor source={sources[0]} label={label} />
-      </span>
-    );
-  }
-
-  return (
-    <details className="min-w-0">
-      <summary
-        aria-label={`${label}: ${sources.length} sources`}
-        className="flex w-fit cursor-pointer items-center gap-1 text-meta text-ink-muted marker:content-none hover:text-ink"
-      >
-        <BookOpen aria-hidden className="h-3.5 w-3.5 shrink-0" strokeWidth={1.75} />
-        {sources.length} sources
-      </summary>
-      <ul className="mt-1 space-y-1 border-l border-rule pl-3">
-        {sources.map((source, index) => (
-          <li key={`${source.citation_text}-${index}`} className="min-w-0 break-words">
-            <SourceAnchor source={source} />
-          </li>
-        ))}
-      </ul>
-    </details>
   );
 }
 
@@ -255,7 +171,7 @@ function StanceRow({
   denominationId: string;
   denominationName: string;
 }) {
-  const sources = stance.sources ?? { answer: [], certainty: [], importance: [] };
+  const sources = stance.sources ?? { answer: [] };
   const importance =
     typeof stance.importance === "number" ? stance.importance : null;
   const importanceLabel = importance === null ? null : TIER_LABELS[importance];
@@ -271,8 +187,14 @@ function StanceRow({
     answerParts.length > 0 ? answerParts : blank ? [] : [stance.answer_text];
   const labels = stance.answer_labels ?? [];
   const descriptions = stance.answer_descriptions ?? [];
+  const optionIds = stance.answer_option_ids ?? [];
+  const optionSources = stance.option_sources ?? {};
   const labelled = labels
-    .map((label, index) => ({ label: label.trim(), description: (descriptions[index] ?? "").trim() }))
+    .map((label, index) => ({
+      label: label.trim(),
+      description: (descriptions[index] ?? "").trim(),
+      sources: optionIds[index] ? optionSources[optionIds[index]] ?? [] : [],
+    }))
     .filter((entry) => entry.label !== "");
   return (
     <li className="rounded-card border border-rule bg-paper-raised p-4 shadow-plate sm:p-5">
@@ -294,6 +216,9 @@ function StanceRow({
           >
             {stance.question_text}
           </p>
+          <div className="mt-1.5">
+            <Citation sources={stance.question_sources} label="Citation for question" />
+          </div>
         </div>
 
         <div className={`min-w-0 border-l-2 ${tone.border} pl-4 sm:pl-5`}>
@@ -343,7 +268,6 @@ function StanceRow({
                   <span className="flex items-center gap-1.5">
                     <span className="meta">Certainty</span>
                     <Badge>{stance.certainty}</Badge>
-                    <Citation sources={sources.certainty} label="Citation for certainty" />
                   </span>
                 )}
 
@@ -356,7 +280,6 @@ function StanceRow({
                     >
                       {importanceLabel}
                     </span>
-                    <Citation sources={sources.importance} label="Citation for importance" />
                   </span>
                 )}
 
@@ -464,14 +387,17 @@ export default async function DenominationPage({ params, searchParams }: Denomin
 
   const stances = denomination.stances ?? [];
   const groups = view === "topic" ? groupByTopic(stances) : groupByImportance(stances);
-  const citations = stances.reduce(
-    (total, stance) =>
-      total +
-      stance.sources.answer.length +
-      stance.sources.certainty.length +
-      stance.sources.importance.length,
-    0,
+  const recordSources = denomination.record_sources ?? {};
+  const inlineRecordFields = new Set(["family", "region_origin", "founded_year", "is_active"]);
+  const RECORD_FIELD_LABELS: Record<string, string> = {
+    name: "Name",
+    description: "Description",
+    est_members_global: "Members",
+  };
+  const otherRecordSources = Object.entries(recordSources).filter(
+    ([field, list]) => !inlineRecordFields.has(field) && list.length > 0,
   );
+  const citations = stances.reduce((total, stance) => total + stance.sources.answer.length, 0);
 
   // Siblings are a courtesy, not a requirement: a directory that is asleep must
   // not take the record down with it.
@@ -607,26 +533,51 @@ export default async function DenominationPage({ params, searchParams }: Denomin
                     >
                       {denomination.family === "" ? "Not recorded" : denomination.family}
                     </Link>
+                    <div>
+                      <Citation sources={recordSources.family} label="Citation for family" />
+                    </div>
                   </dd>
                 </div>
                 <div>
                   <dt className="meta">Region</dt>
                   <dd className="mt-0.5 text-ink-soft">
                     {denomination.region_origin ?? "Not recorded"}
+                    <div>
+                      <Citation sources={recordSources.region_origin} label="Citation for region" />
+                    </div>
                   </dd>
                 </div>
                 {denomination.founded_year !== null && denomination.founded_year !== "" && (
                   <div>
                     <dt className="meta">Founded</dt>
-                    <dd className="mt-0.5 text-ink-soft">{denomination.founded_year}</dd>
+                    <dd className="mt-0.5 text-ink-soft">
+                      {denomination.founded_year}
+                      <div>
+                        <Citation sources={recordSources.founded_year} label="Citation for founded year" />
+                      </div>
+                    </dd>
                   </div>
                 )}
                 <div>
                   <dt className="meta">Status</dt>
                   <dd className="mt-0.5 text-ink-soft">
                     {denomination.is_active === 0 ? "Historic" : "Active"}
+                    <div>
+                      <Citation sources={recordSources.is_active} label="Citation for status" />
+                    </div>
                   </dd>
                 </div>
+                {otherRecordSources.map(([field, list]) => (
+                  <div key={field === "" ? "record" : field}>
+                    <dt className="meta">{field === "" ? "Record sources" : RECORD_FIELD_LABELS[field] ?? field}</dt>
+                    <dd className="mt-0.5 text-ink-soft">
+                      <Citation
+                        sources={list}
+                        label={field === "" ? "Citation for record" : `Citation for ${RECORD_FIELD_LABELS[field] ?? field}`}
+                      />
+                    </dd>
+                  </div>
+                ))}
               </dl>
 
               {groups.length > 0 && (

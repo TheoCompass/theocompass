@@ -48,7 +48,8 @@ test('buildBrief: question-content brief carries record, targets, item contract 
   assert.ok(brief.digest.some((line) => line.includes('<= 15 words')));
   assert.ok(brief.digest.some((line) => /technical theological words are rejected/.test(line)));
   assert.ok(brief.digest.some((line) => /Banned technical words/.test(line)));
-  assert.match(ITEM_SCHEMA_TEXT, /targets\[\]/);
+  assert.match(ITEM_SCHEMA_TEXT, /targets/);
+  assert.match(ITEM_SCHEMA_TEXT, /proposals/);
   assert.match(ITEM_SCHEMA_TEXT, /<=50 words/);
 });
 
@@ -121,7 +122,9 @@ test('buildBrief: denomination brief respects scope (metadata vs all) and labels
   assert.match(digest, /Not Sure \+ Discerning|Not Sure \+ Discerning/);
   assert.match(digest, /Certain \+ Opposed/);
   assert.match(digest, /split view \(answer drawn from more than one option.*every selected option id.*evidence sources/);
-  assert.match(digest, /Leaning for debated, unclear or inferred/);
+  assert.match(digest, /contested secondary sources or inferred bases cap at Leaning/);
+  assert.match(digest, /authoring_certainty_cap/);
+  assert.match(digest, /strength primary \| strong_secondary \| secondary \| contested/);
   // is_active accepts 1/'1' and normalises to boolean.
   assert.equal(briefRecord('denomination-data', { ...data, denomination: { ...data.denomination, is_active: 1 } }, 'metadata').denomination.is_active, true);
   assert.equal(briefRecord('denomination-data', { ...data, denomination: { ...data.denomination, is_active: '1' } }, 'metadata').denomination.is_active, true);
@@ -196,7 +199,7 @@ test('tc_authoring_context: one call creates the review, fetches the record once
   }
 });
 
-test('tc_authoring_context: denomination scope metadata asks only the profile targets and uses the denomination endpoint', async () => {
+test('tc_authoring_context: denomination-data requires an explicit mode and quick scope asks only quick targets', async () => {
   const dir = await mkdtemp(join(tmpdir(), 'tc-context-'));
   const previousEnv = process.env.THEOCOMPASS_ADMIN_CODE;
   process.env.THEOCOMPASS_ADMIN_CODE = 'test-code';
@@ -217,16 +220,32 @@ test('tc_authoring_context: denomination scope metadata asks only the profile ta
     });
   };
   try {
-    const brief = await tools.get('tc_authoring_context').execute({ phase: 'denomination-data', id: 'DENOM_001', scope: 'metadata' }, exec);
-    assert.equal(brief.taskKey, 'denomination-data:metadata:DENOM_001');
+    // No implicit default and no legacy all/metadata scopes for a new review.
+    await assert.rejects(
+      () => tools.get('tc_authoring_context').execute({ phase: 'denomination-data', id: 'DENOM_001' }, exec),
+      /needs an explicit scope/,
+    );
+    await assert.rejects(
+      () => tools.get('tc_authoring_context').execute({ phase: 'denomination-data', id: 'DENOM_001', scope: 'all' }, exec),
+      /not allowed for a new review/,
+    );
+    const brief = await tools.get('tc_authoring_context').execute({ phase: 'denomination-data', id: 'DENOM_001', scope: 'quick' }, exec);
+    assert.equal(brief.taskKey, 'denomination-data:quick:DENOM_001');
     assert.equal(brief.created, true);
-    assert.equal(brief.targets.length, 7);
-    assert.ok(brief.targets.every((t) => t.startsWith('denomination:')));
-    assert.equal(brief.record.questions.length, 0);
-    assert.equal(brief.scope, 'metadata');
+    // A quick-scope review covers the answers and stances of the quick-mode
+    // questions only (4 fields per question); the profile is its own review.
+    assert.equal(brief.targets.length, 4);
+    assert.deepEqual(brief.targets, [
+      'answer:GOD_01:answer_text',
+      'answer:GOD_01:certainty',
+      'answer:GOD_01:tolerance',
+      'answer:GOD_01:option_ids',
+    ]);
+    assert.equal(brief.record.questions.length, 1);
+    assert.equal(brief.scope, 'quick');
     assert.equal(calls.length, 1);
     assert.equal(calls[0], 'http://api.test/api/admin/denominations/DENOM_001');
-    assert.ok(await readBriefCache(dir, 'denomination-data:metadata:DENOM_001'));
+    assert.ok(await readBriefCache(dir, 'denomination-data:quick:DENOM_001'));
 
     await assert.rejects(() => tools.get('tc_authoring_context').execute({ phase: 'denomination-data', id: 'DENOM_001', scope: 'weekly' }, exec), /unknown denomination scope/);
   } finally {

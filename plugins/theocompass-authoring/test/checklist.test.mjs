@@ -86,8 +86,20 @@ test('every item must carry an integer review-attention score from 0 to 10', () 
 test('normalizeSources accepts strings and {title,url} and rejects non-http urls', () => {
   assert.deepEqual(normalizeSources(['Book']), [{ title: 'Book' }]);
   assert.deepEqual(normalizeSources([{ title: 'Site', url: 'https://example.org/a' }]), [
-    { title: 'Site', url: 'https://example.org/a' },
+    { title: 'Site', url: 'https://example.org/a', strength: 'secondary' },
   ]);
+  assert.deepEqual(normalizeSources([{ title: 'Official', url: 'https://example.org/a', strength: 'primary' }]), [
+    { title: 'Official', url: 'https://example.org/a', strength: 'primary' },
+  ]);
+  assert.deepEqual(normalizeSources([{ title: 'Contested', url: 'https://example.org/b', strength: 'contested' }]), [
+    { title: 'Contested', url: 'https://example.org/b', strength: 'contested' },
+  ]);
+  assert.equal(normalizeSources([{ title: 'Bad', url: 'https://example.org/a', strength: 'inferred' }]), null);
+  assert.equal(normalizeSources([{ title: 'Bad', url: 'https://example.org/a', strength: 'unknown' }]), null);
+  assert.deepEqual(normalizeSources([{ title: 'Inferred basis', inferred: true }]), [
+    { title: 'Inferred basis', inferred: true },
+  ]);
+  assert.equal(normalizeSources([{ title: 'Bad', inferred: true, strength: 'primary' }]), null);
   assert.equal(normalizeSources([{ title: 'x', url: 'javascript:alert(1)' }]), null);
   assert.equal(normalizeSources([42]), null);
 });

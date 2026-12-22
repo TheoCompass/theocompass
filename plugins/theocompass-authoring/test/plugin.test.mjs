@@ -58,7 +58,11 @@ test('begin -> save -> decide -> apply end to end (only implement items are writ
   const originalFetch = globalThis.fetch;
   globalThis.fetch = async (url, init) => {
     const method = init?.method ?? 'GET';
-    calls.push({ url, method, body: init?.body ? JSON.parse(init.body) : undefined, headers: init?.headers });
+    const target = String(url);
+    calls.push({ url: target, method, body: init?.body ? JSON.parse(init.body) : undefined, headers: init?.headers });
+    if (target.includes('/api/admin/source-refs')) {
+      return jsonResponse({ ok: true, refs: method === 'GET' ? [] : [{ id: 1 }] });
+    }
     return jsonResponse({ ok: true, record: { ...ALPHA } });
   };
   try {
@@ -186,13 +190,30 @@ test('begin -> save -> decide -> apply end to end (only implement items are writ
     // Approved items are listed, including keep items (whose value equals the
     // current record, so keeping them changes nothing in the payload).
     assert.deepEqual(dry.applied, ['question.text', 'GOD_01_A01.answer_text', 'GOD_01_A01.description', 'GOD_01_A02.answer_text', 'GOD_01_A02.theological_label']);
-    assert.equal(dry.request.path, '/api/admin/questions/GOD_01');
-    assert.equal(dry.request.body.full_text, 'Which statement best describes your understanding of God?');
-    assert.equal(dry.request.body.options[0].answer_text, 'One God, three co-equal persons');
-    assert.equal(dry.request.body.options[0].description, 'desc A01');
-    assert.equal(dry.request.body.options[0].theological_label, 'Trinitarian');
-    assert.equal(dry.request.body.options[1].description, 'desc A02');
+    // The dry run now lists the data write followed by the citation writes
+    // carried by the approved items' http(s) sources.
+    assert.ok(Array.isArray(dry.request));
+    assert.equal(dry.request[0].method, 'PATCH');
+    assert.equal(dry.request[0].path, '/api/admin/questions/GOD_01');
+    assert.equal(dry.request[0].body.full_text, 'Which statement best describes your understanding of God?');
+    assert.equal(dry.request[0].body.options[0].answer_text, 'One God, three co-equal persons');
+    assert.equal(dry.request[0].body.options[0].description, 'desc A01');
+    assert.equal(dry.request[0].body.options[0].theological_label, 'Trinitarian');
+    assert.equal(dry.request[0].body.options[1].description, 'desc A02');
+    const drySources = dry.request.slice(1);
+    assert.equal(drySources.length, 1);
+    assert.equal(drySources[0].method, 'POST');
+    assert.equal(drySources[0].path, '/api/admin/source-refs/bulk');
+    assert.deepEqual(
+      drySources[0].body.refs.map((row) => [row.table_name, row.row_id, row.field_name, row.url]),
+      [
+        ['questions', 'GOD_01', null, 'https://example.org/rules'],
+        ['answer_options', 'GOD_01_A01', 'answer_text', 'https://example.org/rules'],
+      ],
+    );
+    assert.match(dry.summary, /Would record 2 citation\(s\)/);
     assert.equal(calls.filter((c) => c.method === 'PATCH').length, 0);
+    assert.equal(calls.filter((c) => c.method === 'POST').length, 0);
     assert.equal(calls[0].headers['X-Admin-Code'], 'test-code');
 
     const real = await tools.get('tc_authoring_apply').execute({ taskKey: 'question-content:GOD_01' }, exec);
@@ -203,6 +224,28 @@ test('begin -> save -> decide -> apply end to end (only implement items are writ
     assert.equal(patch.body.full_text, 'Which statement best describes your understanding of God?');
     assert.deepEqual(patch.body.options.map((o) => o.answer_text), ['One God, three co-equal persons', 'One God in three modes']);
     assert.equal(patch.body.options[1].description, 'desc A02');
+    // Citations travel after the data write, so a citation is never stored
+    // without the value it describes.
+    const sourcePosts = calls.filter((c) => c.method === 'POST' && c.url.includes('/api/admin/source-refs'));
+    assert.equal(sourcePosts.length, 1);
+    assert.equal(sourcePosts[0].url, 'http://api.test/api/admin/source-refs/bulk');
+    assert.equal(calls.filter((c) => c.method === 'PATCH').at(-1)?.url.endsWith('/questions/GOD_01'), true);
+    assert.ok(calls.indexOf(sourcePosts[0]) > calls.indexOf(patch));
+    const sourceRows = sourcePosts[0].body.refs;
+    assert.equal(sourceRows.length, 2);
+    assert.deepEqual(sourceRows[0], {
+      table_name: 'questions',
+      row_id: 'GOD_01',
+      field_name: null,
+      citation_text: 'Rule §1',
+      url: 'https://example.org/rules',
+      retrieved_at: null,
+      is_inferred: 0,
+      source_strength: 'secondary',
+    });
+    assert.equal(sourceRows[1].table_name, 'answer_options');
+    assert.equal(sourceRows[1].field_name, 'answer_text');
+    assert.match(real.summary, /2 citation\(s\) recorded from their sources/);
     // The apply result is slim: keys + timestamp, never the full review and
     // never the request body of a real write.
     assert.equal(real.review, undefined);
@@ -389,72 +432,65 @@ test('hidden and denomination phases route to their own admin endpoints', async 
     assert.equal(hiddenView.review.items.filter((item) => item.auto).length, 10);
     assert.equal(hiddenView.review.items.length, 12);
 
-    const begun = await tools.get('tc_authoring_begin').execute({ phase: 'denomination-data', id: 'DENOM_001' }, exec);
-    assert.equal(begun.taskKey, 'denomination-data:all:DENOM_001');
-    assert.equal(begun.review.scope, 'all');
-    // Complete checklist for the default scope: 7 profile fields + 4 answer
-    // fields for the single question.
-    const profile = {
-      name: 'Apostolic Church',
-      family: 'Restorationist',
-      founded_year: 33,
-      region_origin: 'Jerusalem',
-      description: 'Old description',
-      est_members_global: null,
-      is_active: false,
-    };
-    const denomItems = Object.entries(profile).map(([field, value]) => ({
-      key: `denom.${field}`,
-      target: `denomination:${field}`,
-      label: field,
-      before: value,
-      value: field === 'description' ? 'New description' : value,
-      rationale: 'Rule §3.', score: 5,
-      sources: ['internal'],
-    }));
+    const begun = await tools.get('tc_authoring_begin').execute({ phase: 'denomination-data', id: 'DENOM_001', scope: 'quick' }, exec);
+    assert.equal(begun.taskKey, 'denomination-data:quick:DENOM_001');
+    assert.equal(begun.review.scope, 'quick');
+    // Complete checklist for the explicit quick scope: the 4 answer fields of
+    // the single quick question (the profile is a separate review).
+    const answerCitation = { title: 'Denominational statement', url: 'https://example.org/statement', strength: 'primary' };
     const answerItems = [
-      { key: 'answer.answer_text', target: 'answer:GOD_01:answer_text', before: 'One God in three persons', value: 'One God in three persons', rationale: 'Rule §3.', score: 5 },
-      { key: 'cert', target: 'answer:GOD_01:certainty', before: 'Certain', value: 'Leaning', rationale: 'Rule §3.', score: 5, sources: ['internal'] },
-      { key: 'answer.tolerance', target: 'answer:GOD_01:tolerance', before: 'Discerning', value: 'Discerning', rationale: 'Rule §3.', score: 5 },
-      { key: 'answer.option_ids', target: 'answer:GOD_01:option_ids', before: ['GOD_01_A01'], value: ['GOD_01_A01'], rationale: 'Rule §3.', score: 5 },
+      { key: 'answer.answer_text', target: 'answer:GOD_01:answer_text', before: 'One God in three persons', value: 'One God in three persons', rationale: 'Rule §3.', score: 5, sources: [answerCitation] },
+      // Certainty and tolerance are judgments about the answer: no sources here.
+      { key: 'cert', target: 'answer:GOD_01:certainty', before: 'Certain', value: 'Leaning', rationale: 'Rule §3.', score: 5, sources: [] },
+      { key: 'answer.tolerance', target: 'answer:GOD_01:tolerance', before: 'Discerning', value: 'Discerning', rationale: 'Rule §3.', score: 5, sources: [] },
+      { key: 'answer.option_ids', target: 'answer:GOD_01:option_ids', before: ['GOD_01_A01'], value: ['GOD_01_A01'], rationale: 'Rule §3.', score: 5, sources: [] },
     ];
     await tools.get('tc_authoring_checklist_save').execute(
-      { taskKey: 'denomination-data:all:DENOM_001', items: [...denomItems, ...answerItems] },
-      exec,
-    );
-    await tools.get('tc_authoring_checklist_decide').execute(
-      { taskKey: 'denomination-data:all:DENOM_001', decisions: { cert: 'implement', 'denom.description': 'not_implement' } },
-      exec,
-    );
-    const denom = await tools.get('tc_authoring_apply').execute({ taskKey: 'denomination-data:all:DENOM_001' }, exec);
-    assert.equal(denom.ok, true);
-    const denomPatch = calls.filter((c) => c.method === 'PATCH').find((c) => c.url.includes('/denominations/'));
-    assert.equal(denomPatch.url, 'http://api.test/api/admin/denominations/DENOM_001');
-    assert.equal(denomPatch.body.answers[0].certainty, 'Leaning');
-    assert.equal(denomPatch.body.description, undefined);
-
-    // A scoped slice only demands its own targets: quick = quick-mode
-    // questions, while metadata asks for the 7 profile fields alone.
-    const quick = await tools.get('tc_authoring_begin').execute(
-      { phase: 'denomination-data', id: 'DENOM_001', scope: 'quick' },
-      exec,
-    );
-    assert.equal(quick.created, true);
-    assert.equal(quick.taskKey, 'denomination-data:quick:DENOM_001');
-    assert.equal(JSON.parse(await readFile(join(dir, '.theocompass', 'authoring', 'denomination-data_quick_DENOM_001.json'), 'utf8')).scope, 'quick');
-    await tools.get('tc_authoring_checklist_save').execute(
-      { taskKey: 'denomination-data:quick:DENOM_001', items: [answerItems[1]] },
+      { taskKey: 'denomination-data:quick:DENOM_001', items: answerItems },
       exec,
     );
     await tools.get('tc_authoring_checklist_decide').execute(
       { taskKey: 'denomination-data:quick:DENOM_001', decisions: { cert: 'implement' } },
       exec,
     );
-    const patchesBefore = calls.filter((c) => c.method === 'PATCH').length;
-    const refused = await tools.get('tc_authoring_apply').execute({ taskKey: 'denomination-data:quick:DENOM_001' }, exec);
-    assert.equal(refused.ok, false);
-    assert.match(refused.summary, /omits 3 target\(s\)/);
-    assert.equal(calls.filter((c) => c.method === 'PATCH').length, patchesBefore);
+    const denom = await tools.get('tc_authoring_apply').execute({ taskKey: 'denomination-data:quick:DENOM_001' }, exec);
+    assert.equal(denom.ok, true);
+    const denomPatch = calls.filter((c) => c.method === 'PATCH').find((c) => c.url.includes('/denominations/'));
+    assert.equal(denomPatch.url, 'http://api.test/api/admin/denominations/DENOM_001');
+    assert.equal(denomPatch.body.answers[0].certainty, 'Leaning');
+    assert.equal(denomPatch.body.description, undefined);
+    // Only the answer citation is stored: no certainty/tolerance rows.
+    const denomSources = calls
+      .filter((c) => c.method === 'POST' && /source-refs/.test(c.url))
+      .flatMap((c) => c.body?.refs ?? [])
+      .filter((row) => row.table_name === 'denomination_answers')
+      .map((row) => row.field_name);
+    assert.ok(denomSources.length > 0);
+    assert.deepEqual([...new Set(denomSources)], ['answer']);
+
+    // A new denomination review requires an explicit mode; "all" and "metadata"
+    // are legacy read-only scopes and are refused for new reviews.
+    const quick = await tools.get('tc_authoring_begin').execute(
+      { phase: 'denomination-data', id: 'DENOM_001', scope: 'quick' },
+      exec,
+    );
+    assert.equal(quick.created, false);
+    assert.equal(quick.taskKey, 'denomination-data:quick:DENOM_001');
+    assert.equal(JSON.parse(await readFile(join(dir, '.theocompass', 'authoring', 'denomination-data_quick_DENOM_001.json'), 'utf8')).scope, 'quick');
+    await assert.rejects(
+      () => tools.get('tc_authoring_begin').execute({ phase: 'denomination-data', id: 'DENOM_001' }, exec),
+      /needs an explicit scope/,
+    );
+    await assert.rejects(
+      () => tools.get('tc_authoring_begin').execute({ phase: 'denomination-data', id: 'DENOM_001', scope: 'all' }, exec),
+      /not allowed for a new review/,
+    );
+    // Aliases normalise onto the same review task key.
+    const alias = await tools.get('tc_authoring_begin').execute(
+      { phase: 'denomination-data', id: 'DENOM_001', scope: 'quick' },
+      exec,
+    );
+    assert.equal(alias.taskKey, quick.taskKey);
     await assert.rejects(
       () => tools.get('tc_authoring_begin').execute({ phase: 'question-content', id: 'GOD_01', scope: 'quick' }, exec),
       /scope only applies to denomination-data/,

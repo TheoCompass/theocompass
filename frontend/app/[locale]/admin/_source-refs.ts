@@ -14,6 +14,8 @@ export interface SourceRef {
   citation_text: string;
   url: string | null;
   retrieved_at: string | null;
+  /** 1 when this reference is an inferred basis (no written source, URL empty). */
+  is_inferred: number;
   created_at: string;
 }
 
@@ -36,10 +38,11 @@ export interface SourceRefInput {
   citation_text: string;
   url?: string | null;
   retrieved_at?: string | null;
+  is_inferred?: boolean | number;
 }
 
 export type SourceRefPatch = Partial<
-  Pick<SourceRefInput, "field_name" | "citation_text" | "url" | "retrieved_at">
+  Pick<SourceRefInput, "field_name" | "citation_text" | "url" | "retrieved_at" | "is_inferred">
 >;
 
 /**

@@ -20,13 +20,16 @@ export interface PublicSource {
   citation_text: string;
   url: string;
   retrieved_at: string;
+  /** True for an inferred basis: the citation text states the basis and there is no written source to link. */
+  is_inferred?: boolean;
 }
 
-/** Cites one datum of a stance: the answer itself, its certainty, or its importance tier. */
+/**
+ * Citations for a stance. Certainty and tolerance (importance) are judgments
+ * about the answer and are not cited separately, so the answer is the only bucket.
+ */
 export interface PublicStanceSources {
   answer: PublicSource[];
-  certainty: PublicSource[];
-  importance: PublicSource[];
 }
 
 export interface PublicStance {
@@ -40,6 +43,12 @@ export interface PublicStance {
   answer_labels: string[];
   /** Plain-language descriptions for those labels, parallel to `answer_labels`. */
   answer_descriptions: string[];
+  /** Selected option ids, parallel to `answer_labels` and `answer_descriptions`. Older API responses omit this. */
+  answer_option_ids?: string[];
+  /** Citations for the question text itself. Older API responses omit this. */
+  question_sources?: PublicSource[];
+  /** Citations for each selected option's text, keyed by option id. Older API responses omit this. */
+  option_sources?: Record<string, PublicSource[]>;
   certainty: string;
   /** 0 = Core Dogma … 4 = Non-Essential; null when the stored tolerance is unknown. */
   importance: 0 | 1 | 2 | 3 | 4 | null;
@@ -73,6 +82,8 @@ export interface PublicDenomination {
   region_origin: string | null;
   est_members_global: string | number | null;
   is_active: 0 | 1;
+  /** Citations for the tradition's own record columns, keyed by column name ("" = whole record). */
+  record_sources?: Record<string, PublicSource[]>;
   stances: PublicStance[];
   categories: PublicCategory[];
 }
