@@ -47,10 +47,11 @@ export function SourceAnchor({ source, label }: { source: PublicSource; label?: 
 /**
  * The citation for one datum.
  *
- * A datum with no source shows nothing at all — no dash, no "not cited". A datum
- * with one source shows a book icon and the citation; several sources fold into
- * a summary that expands in place, because a long list on every row would bury
- * the answers.
+ * A datum with no source shows nothing at all — no dash, no "not cited". Every
+ * citation — one source or several — folds behind a short summary and expands
+ * in place, because printed source text or a long list on every row would bury
+ * the answers. An inferred-only citation keeps its "Inferred" chip visible in
+ * the summary so the source type is clear before expanding.
  */
 export function Citation({
   sources,
@@ -62,23 +63,25 @@ export function Citation({
 }) {
   if (!sources || sources.length === 0) return null;
 
-  if (sources.length === 1) {
-    return (
-      <span className="inline-flex min-w-0 items-center gap-1">
-        <BookOpen aria-hidden className="h-3.5 w-3.5 shrink-0 text-ink-muted" strokeWidth={1.75} />
-        <SourceAnchor source={sources[0]} label={label} />
-      </span>
-    );
-  }
+  const countLabel = `${sources.length} ${sources.length === 1 ? "source" : "sources"}`;
+  const allInferred = sources.every((source) => source.is_inferred === true);
 
   return (
     <details className="min-w-0">
       <summary
-        aria-label={`${label}: ${sources.length} sources`}
-        className="flex w-fit cursor-pointer items-center gap-1 text-meta text-ink-muted marker:content-none hover:text-ink"
+        aria-label={`${label}: ${countLabel}${allInferred ? " (inferred)" : ""}`}
+        className="flex w-fit cursor-pointer list-none items-center gap-1 text-meta text-ink-muted marker:content-none hover:text-ink [&::-webkit-details-marker]:hidden"
       >
         <BookOpen aria-hidden className="h-3.5 w-3.5 shrink-0" strokeWidth={1.75} />
-        {sources.length} sources
+        {countLabel}
+        {allInferred && (
+          <span
+            className="meta shrink-0 rounded-card border border-rule px-1.5 py-[0.05rem] text-ink-soft"
+            title="Inferred — no direct written source; the text explains why this stance was inferred"
+          >
+            Inferred
+          </span>
+        )}
       </summary>
       <ul className="mt-1 space-y-1 border-l border-rule pl-3">
         {sources.map((source, index) => (

@@ -125,10 +125,11 @@ Four inference problems reported and fixed in code (rework of the 9 denomination
 follows below):
 
 1. The inferred citation text was a short basis (or worse, stale) and did not
-   explain why. The `basis` field is now a specific 10–45 word, full-sentence
+   explain why. The `basis` field is now a specific 10–25 word, full-sentence
    explanation: which concrete belief, practice, authority or rejection of this
-   body yields which stance on *this* question. It is shown verbatim under the
-   "Inferred" chip. The one-pass validator rejects short (<10 words) and generic
+   body yields which stance on *this* question. It is shown verbatim when the
+   citation's "Inferred" entry is expanded. The one-pass validator rejects
+   short (<10 words), long (>25 words) and generic
    wording ("no attestation", "silence inferred", "inferred from context").
 2. "silence inferred" was stale citation text left on rows that had been lazy
    silences before the one-pass rework. Inference and silence are now kept
@@ -169,3 +170,36 @@ DENOM_144 (3), DENOM_153 (8). Their quick reviews also contain pre-existing
 uncited-answer and answer-length rule violations on other rows that block the
 sparse-save preflight, so they are left for a separate cleanup; all other
 quick inferred rows on the 9 reworked denominations are covered above.
+
+## Follow-up 2026-12-22: shorter explanations, independent importance, collapsed sources
+
+Four follow-up issues reported and fixed:
+
+1. **Inference explanations were too long.** The rule is now 10–25 words (was
+   10–45) in the one-pass prompt, validator, authoring digest, data-authoring
+   rules and evidence-pack prompt. All 184 inferred quick explanations were
+   rewritten as concise complete sentences naming the concrete WHY: the 170
+   rows on DENOM_002–DENOM_010 (now 21–25 words, median 25) and the 14 legacy
+   rows on DENOM_068/102/144/153 (now 15–24 words, median 20.5). The legacy
+   `"Inferred: …"` prefixes and trailing "no verified source" hedging were
+   removed; the inferred chip already names the provenance. `validateReply`
+   rejects explanations over 25 words.
+2. **Inference must not lower importance.** Inference caps certainty only. An
+   inferred answer's tolerance — and therefore its public importance — ranges
+   from `Extremely Accepting` (Non-Essential) through `Charitable` and
+   `Discerning` to `Opposed` and `Salvation issue` (Core Dogma) according to
+   the most probable stance. This is stated explicitly in the one-pass prompt,
+   the authoring digest, the data-authoring rules and the provenance comment;
+   the validator accepts every certainty (N/L/P) with every tolerance (E/H/D/O/S)
+   and a test now exercises all 15 combinations. There was no code cap on
+   inferred tolerance; the current 184 inferred quick rows already span all
+   five tiers (Discerning 93, Opposed 63, Salvation issue 21, Charitable 5,
+   Extremely Accepting 2).
+3. **Single sources were not collapsible.** `Citation` now renders a collapsed
+   `<details>` summary (`1 source` / `N sources`) for every citation, including
+   a single one; expanding prints the complete citation text. An inferred-only
+   citation keeps its `Inferred` chip visible in the summary.
+4. **Validation.** Plugin tests (`brief`, `onepass`) pass 14/14; frontend
+   `tsc --noEmit` and ESLint on `_Citation.tsx` pass. Citations were updated
+   through the local admin API (184 PATCHes, 0 failures); the export pipeline
+   regenerated precomputed profiles and seed SQL without errors.

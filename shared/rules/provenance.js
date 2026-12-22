@@ -125,7 +125,10 @@ export function sourceStrengthOf(source) {
  * allows `Pretty Sure`; contested evidence allows `Leaning`. An inferred basis
  * (no written source) also caps at `Pretty Sure`, so the author can state how
  * strongly the context supports the inference: `Not Sure`, `Leaning` or
- * `Pretty Sure` — never `Certain`. `Not Sure` is always allowed. Returns null
+ * `Pretty Sure` — never `Certain`. The cap applies to certainty alone: tolerance
+ * (public importance) is independent and still spans the full range from
+ * `Extremely Accepting` to `Salvation issue` for an inferred stance, according
+ * to the most probable stance. `Not Sure` is always allowed. Returns null
  * when there is no citable source (that gap is reported by the citation rule,
  * not here).
  */

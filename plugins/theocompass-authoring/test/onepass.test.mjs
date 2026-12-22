@@ -116,13 +116,18 @@ test('inferredTargets: rows whose answer cites an inferred basis, within scope',
   assert.deepEqual(inferredTargets(db, 'DENOM_001', 'standard', (qid) => known.has(qid)).sort(), ['Q_LAZY', 'Q_STANDARD']);
 });
 
-test('validateReply: inferred certainty may be N, L or P but never C; explanation must be specific', () => {
+test('validateReply: inferred certainty may be N, L or P but never C; tolerance spans all five tiers; explanation is specific and 10-25 words', () => {
   const questions = new Map([['Q1', { id: 'Q1', options: [{ id: 'Q1_A01' }, { id: 'Q1_A02' }] }]]);
   const targets = { D: ['Q1'] };
   const good = 'Historians reconstruct their general afterlife framework from their strict adherence to Second Temple Judaism and rejection of Pauline theology';
   const run = (row) => validateReply({ D: [row] }, ['D'], targets, questions, 'quick');
   for (const c of ['N', 'L', 'P']) {
     assert.equal(run(['Q1', c, 'D', ['Q1_A01'], 'why the body holds this stance', good]).ok, true, 'certainty ' + c + ' should be allowed');
+  }
+  for (const t of ['S', 'O', 'D', 'H', 'E']) {
+    for (const c of ['N', 'L', 'P']) {
+      assert.equal(run(['Q1', c, t, ['Q1_A01'], 'why the body holds this stance', good]).ok, true, `inferred ${c} may carry tolerance ${t}`);
+    }
   }
   assert.equal(run(['Q1', 'C', 'D', ['Q1_A01'], 'why the body holds this stance', good]).ok, false, 'Certain is not allowed for inference');
   assert.ok(run(['Q1', 'P', 'D', ['Q1_A01'], 'w', good]).errors.some((e) => /cannot be Certain/.test(e)) === false);
@@ -131,4 +136,7 @@ test('validateReply: inferred certainty may be N, L or P but never C; explanatio
   assert.equal(run(['Q1', 'L', 'D', ['Q1_A01'], 'w', 'Inferred from context for this body because it is a family tradition']).ok, false, 'generic context wording rejected');
   assert.equal(run(['Q1', 'L', 'D', ['Q1_A01'], 'w', 'They reject the Pauline doctrine of the resurrection body and hold to a general resurrection of the righteous alone']).ok, true, 'a specific 20+ word explanation is accepted');
   assert.equal(run(['Q1', 'N', 'D', [], 'w', 'This body rejects the premise of the question as a later Western distinction with no analogue in its tradition']).ok, true, 'a specific silence explanation is accepted');
+  const tooLong = run(['Q1', 'L', 'D', ['Q1_A01'], 'w', good + ' and this extra tail makes the explanation much longer than the concise sentence the reader asked for here']);
+  assert.equal(tooLong.ok, false, 'an explanation over 25 words is rejected');
+  assert.ok(tooLong.errors.some((e) => /max 25/.test(e)), 'the rejection names the 25-word limit');
 });

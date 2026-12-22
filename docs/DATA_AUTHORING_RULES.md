@@ -442,8 +442,8 @@ split they are shared by all the selected options and are not split per option.
   stance from the denomination's context: family, founding setting, accepted
   authorities, practices and what it explicitly rejects. Attach an inferred
   citation (`{title, inferred: true}`) whose title is a **specific
-  explanation of why** the stance is inferred: a complete sentence (10–45
-  words) naming the concrete belief, practice, authority or rejection of this
+  explanation of why** the stance is inferred: a concise complete sentence
+  (10–25 words) naming the concrete belief, practice, authority or rejection of this
   body and how it yields this stance — e.g. "Historians reconstruct their
   general afterlife framework from their strict adherence to Second Temple
   Judaism and their rejection of Pauline theology…". A bare citation list,
@@ -454,6 +454,11 @@ split they are shared by all the selected options and are not split per option.
   than a stereotype; never record a stereotype. **Silence and inference are
   different things:** a silence leaves the answer blank; an inferred stance
   selects an option and is never labelled a silence.
+  **Inference limits certainty only, never importance.** An inferred answer
+  still carries a tolerance, and it may range across the entire importance
+  spectrum according to the most probable stance: from `Extremely Accepting`
+  (non-essential) through `Charitable` and `Discerning` to `Opposed` and
+  `Salvation issue` (core dogma). Do not default inferred rows to one tier.
   **A probable inferred stance at low certainty is always better than a neutral
   stance.** A midpoint is not neutral: 50 diverges from denominations at the
   poles and converges to denominations at 50, which is not always true. A
