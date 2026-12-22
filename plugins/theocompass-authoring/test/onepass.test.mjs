@@ -174,3 +174,32 @@ test('validateReply + rowToProposals: pack-listed sources make a row sourced (ne
   const inf = validateReply({ D: [['Q1', 'L', 'D', ['Q1_A01'], 'w', 'A different paraphrase about rejecting the Creator and its rites and oaths.']] }, ['D'], targets, questions, 'quick', make([]));
   assert.ok(inf.errors.some((e) => /must match the pack/.test(e)));
 });
+
+test('validateReply: compact 5-element replies inherit provenance and basis from the pack (saves output tokens)', () => {
+  const questions = new Map([['Q1', { id: 'Q1', options: [{ id: 'Q1_A01', answer_text: 'Stance one' }, { id: 'Q1_A02', answer_text: 'Stance two' }] }]]);
+  const targets = { D: ['Q1'] };
+  const basis = 'They rejected the Creator and its rites, so they refused its oaths and its civic religion.';
+  const catalogue = new Map([['S1', { id: 'S1', citation: 'Against Heresies I.25', url: 'https://example.org/ah', strength: 'primary' }]]);
+  const packs = {
+    D: { errors: [], catalogue, ledger: new Map([['Q1', { qid: 'Q1', question: '?', sources: [], inference: basis }]]) },
+  };
+  const v = validateReply({ D: [['Q1', 'L', 'D', ['Q1_A01'], 'a concise reason']] }, ['D'], targets, questions, 'quick', packs);
+  assert.equal(v.ok, true, v.errors.join('; '));
+  assert.equal(v.parsed.D[0].basis, basis);
+  assert.equal(v.parsed.D[0].inference, true);
+  const props = rowToProposals(v.parsed.D[0], questions.get('Q1'));
+  assert.deepEqual(props[0].sources, [{ title: basis, inferred: true }]);
+  // Sourced rows derive a sourced provenance with no basis echo.
+  const sourced = validateReply(
+    { D: [['Q1', 'C', 'D', ['Q1_A01'], 'a concise reason']] },
+    ['D'], targets, questions, 'quick',
+    { D: { errors: [], catalogue, ledger: new Map([['Q1', { qid: 'Q1', sources: ['S1'], inference: '' }]]) } },
+  );
+  assert.equal(sourced.ok, true, sourced.errors.join('; '));
+  assert.equal(sourced.parsed.D[0].inference, false);
+  assert.equal(sourced.parsed.D[0].basis, '');
+  assert.equal(sourced.parsed.D[0].sourceRefs[0].citation, 'Against Heresies I.25');
+  // Legacy 6-element replies remain accepted.
+  const legacy = validateReply({ D: [['Q1', 'L', 'D', ['Q1_A01'], 'w', basis]] }, ['D'], targets, questions, 'quick', packs);
+  assert.equal(legacy.ok, true, legacy.errors.join('; '));
+});

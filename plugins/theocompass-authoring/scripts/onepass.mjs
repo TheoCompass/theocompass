@@ -162,7 +162,7 @@ function parsePack(id) {
   const md = readFileSync(file, 'utf8');
   const parsed = parseEvidencePack(md);
   const sources = [...parsed.catalogue.values()].map(
-    (s) => `${s.id} [${s.strength}] ${s.citation} — ${s.url}${s.authoritativeFor ? ` — authoritative for: ${s.authoritativeFor}` : ''}`,
+    (s) => `${s.id} [${s.strength}] ${s.citation}${s.authoritativeFor ? ` — ${clip(s.authoritativeFor, 110)}` : ''}`,
   );
   return { status: clip(parsed.status, 260), ident: parsed.ident, sources, parsed };
 }
@@ -170,24 +170,22 @@ function parsePack(id) {
 /* ------------------------------------------------------------------ prompt */
 
 const INSTRUCTIONS = [
-  '# Task: author one MINISTRY PROFILE batch (one-pass, no tools)',
-  'You are the drafter. Do NOT call any tool; do NOT browse. Use ONLY this prompt (question bank + evidence pack) and your own historical/theological reasoning. You write one JSON object; the tc_authoring_checklist_save script validates and saves it.',
+  '# Task: author one MINISTRY PROFILE quick batch (one-pass, no tools)',
+  'You are the drafter. Do NOT call any tool or browse. Use ONLY this prompt (question bank + evidence packs) and your own historical/theological reasoning. Reply with ONE JSON object; a script validates and saves it. The script supplies the inferred basis from the pack automatically.',
   '',
-  '## Rule digest (binding)',
-  '- Every listed question ID must get exactly one row. Choose option ids ONLY from that question\'s option list. Usually one option; several only when the body genuinely holds both (selecting two opposing options is almost always wrong).',
-  '- THE EVIDENCE PACK IS THE SINGLE SOURCE OF TRUTH for provenance. Its Source catalogue lists every permitted source (ID, citation, URL, strength). The Question ledger fixes each question\'s provenance: Sources lists real catalogue IDs, or — means the row is inferred.',
-  '- PROVENANCE IS FIXED BY THE PACK, NOT BY YOU. If a row lists Sources (e.g. S1, S3), the answer is SOURCED: do not label it inferred (no inference label even if only a secondary source is listed; only `inferred: true` creates that label). Base the answer on the listed sources. If a row\'s Sources is —, the answer is INFERRED: choose the most probable stance supported by the row\'s Inference basis and the denomination context, and copy the pack\'s Inference / basis text UNCHANGED into the basis field.',
-  '- NEVER invent sources, URLs, titles or quotes. Never cite a source ID that is not in the row\'s Sources cell. Never attach an inference basis to a sourced row; never attach a real source to an inferred row.',
-  '- EVIDENCE FIRST: a primary source is preferred. When the pack assigns a primary (or other real) source to the question, the answer is sourced and must follow that source\'s sense — it is not an inference. Never turn a sourced row into silence or inference.',
-  '- NEVER TREAT AN ANSWER AS NEUTRAL. Silence is not a neutral midpoint: it scores 50, far from pole positions and near centrist bodies, distorting every comparison. A probable stance is ALWAYS better than silence. If the body probably holds a stance, choose the best option and set certainty from how strongly the context supports it (see below).',
-  '- Silence and inference are TWO DIFFERENT THINGS. An inferred stance selects an option; it is never written as a silence and never labelled "silence inferred". Silence is allowed ONLY when the most probable stance is genuinely silence: (a) apathetic — the question does not apply to this body: c=N, t=D, opts []; or (b) hostile — the body rejects the question\'s premise: c=C, t=O, opts []. Silence must be argued (WHY it is, or why the question does not apply); "sources do not mention it" is NEVER a reason for silence. A hostile silence (C+O) requires a real primary/strong_secondary source assigned in the pack; an inferred row cannot be hostile C+O.',
-  '- Certainty: c=N (Not Sure), L (Leaning), P (Pretty Sure), C (Certain). For an INFERRED row (Sources —) use N, L or P according to how strongly the known authorities, practices and rejections imply the stance: N = plausible but thin; L = a reasonable contextual inference; P = the known position strongly implies it. Never C (Certain) for an inferred row. For a SOURCED row, C is allowed only when its listed sources include a primary or strong_secondary source; otherwise use P (or lower). Rate the support, not the absence of a quote.',
+  '## Binding rules',
+  '- Every listed QID exactly once. Choose option ids ONLY from that question\'s option list. Usually one option; several only when the body genuinely holds both (two opposing options is almost always wrong).',
+  '- The evidence pack fixes provenance; you cannot change it. Row lists Sources (e.g. S1, S3) => SOURCED: base the answer on those cited sources; never label it inferred. Row has Sources — => INFERRED: choose the most probable stance supported by the pack\'s Inference basis and the denomination context.',
+  '- NEVER invent sources, URLs, titles or quotes. Never attach an inference basis to a sourced row; never attach a real source to an inferred row.',
+  '- EVIDENCE FIRST: a primary source is preferred. When the pack assigns a real source, the answer is sourced and must follow that source\'s sense — never turn a sourced row into silence or inference.',
+  '- NEVER TREAT AN ANSWER AS NEUTRAL. Silence is not a neutral midpoint; it scores 50, far from pole positions and near centrist bodies. A probable stance is ALWAYS better than silence. If the body probably holds a stance, choose the best option and rate certainty by how strongly the context supports it.',
+  '- Silence and inference are TWO DIFFERENT THINGS. An inferred stance selects an option; it is never written as silence and never labelled "silence inferred". Silence is allowed ONLY when the most probable stance is genuinely silence: (a) apathetic — the question does not apply to this body: c=N, t=D, opts []; or (b) hostile — the body rejects the question\'s premise: c=C, t=O, opts []. Silence must be argued (WHY it is, or why the question does not apply); "sources do not mention it" is NEVER a reason for silence. Hostile silence (C+O) requires a real primary/strong_secondary source in the pack; an inferred row cannot be hostile C+O.',
+  '- Certainty: c=N (Not Sure), L (Leaning), P (Pretty Sure), C (Certain). INFERRED row (Sources —): use N, L or P by how strongly known authorities, practices and rejections imply the stance: N = plausible but thin; L = reasonable contextual inference; P = strongly implied. Never C. SOURCED row: C only when its listed sources include a primary or strong_secondary source; otherwise use P or lower. Rate the support, not the absence of a quote.',
   '- ' + TOL_GLOSS,
-  '- IMPORTANCE IS INDEPENDENT OF CERTAINTY, INCLUDING FOR INFERENCES. An inferred answer\'s tolerance t still ranges across the whole importance spectrum according to how essential the inferred stance is to this body: E (non-essential, all options valid) ↔ H ↔ D ↔ O ↔ S (core dogma, no other option valid). Inference caps certainty only, never importance; do not default inferred rows to D or another single tier.',
-  '- Output per row: [QID, c, t, [option ids], why, basis]',
-  '   why   = rationale, <= 18 words: what the body holds/rejects and why that option is the probable stance (or why silence). No invented quotes, no URLs.',
-  '   basis = for an INFERRED row (pack Sources —): copy the row\'s Inference / basis cell from the pack verbatim (it is already a specific 10-25 word explanation of WHY from this body\'s known history, authorities, practices or explicit rejections; do not shorten, paraphrase, or replace it; no URLs). For a SOURCED row (pack Sources lists IDs): write exactly "—".',
-  '- Reply with ONLY one JSON object (no markdown fences, no commentary): {"DENOM_XXX":[["QID","P","D",["OPT_ID"],"why","basis"], ...], ...}',
+  '- IMPORTANCE IS INDEPENDENT OF CERTAINTY, INCLUDING FOR INFERENCES. An inferred answer\'s tolerance t still ranges across E (non-essential, all options valid) ↔ H ↔ D ↔ O ↔ S (core dogma, no other option valid) according to how essential the stance is to this body. Inference caps certainty only, never importance; never default inferred rows to D or another single tier.',
+  '- Output one row per QID as a 5-element array: [QID, c, t, [option ids], why]',
+  '   why = rationale, <= 18 words: what the body holds/rejects and why that option is the probable stance (or why silence). No invented quotes or URLs.',
+  '- Reply with ONLY one JSON object (no markdown fences, no commentary): {"DENOM_XXX":[["QID","P","D",["OPT_ID"],"why"], ...], ...}',
 ].join('\n');
 
 export function buildPrompt(ids, scope, mode = 'rework') {
@@ -232,17 +230,16 @@ export function buildPrompt(ids, scope, mode = 'rework') {
     parts.push(`Family: ${d.family} | Founded: ${d.founded_year} | Region: ${d.region_origin} | Active: ${d.is_active ? 'yes' : 'no'}`);
     parts.push(`Description: ${clip(d.description, 480)}`);
     if (pack.status) parts.push(`Researcher status: ${pack.status}`);
-    parts.push('', '**Source catalogue (single source of truth; cite only these IDs):**', '');
+    parts.push('', '**Source catalogue:**', '');
     for (const line of pack.sources) parts.push(`- ${line}`);
-    parts.push('', `**Rows to author (${mode === 'rework' ? 'currently lazy-silence; re-derive each' : mode === 'inferred' ? 'currently inferred stance; re-author each using the pack provenance' : 'full ' + scope + ' scope'}):**`, '');
+    parts.push('', '**Rows to author:**', '');
     const rows = targets[id];
     for (const qid of rows) {
-      const q = qById.get(qid);
       const lr = pack.parsed.ledger.get(qid);
       if (lr.sources.length > 0) {
-        parts.push(`- ${qid} (${clip(q.text, 70)}) — SOURCED; use Sources: ${lr.sources.join(', ')}; answer must follow these cited sources; basis "—".`);
+        parts.push(`- ${qid} — SOURCED; use Sources: ${lr.sources.join(', ')}; answer must follow these cited sources.`);
       } else {
-        parts.push(`- ${qid} (${clip(q.text, 70)}) — INFERRED; Sources: —; Inference / basis (copy verbatim into basis): ${lr.inference}`);
+        parts.push(`- ${qid} — INFERRED; basis: ${lr.inference}`);
       }
     }
     parts.push('');
@@ -269,8 +266,11 @@ export function validateReply(reply, ids, targets, questionsById, scope, packs =
     const normalized = [];
     for (const [i, raw] of rows.entries()) {
       const where = `${id}[${i}]`;
-      if (!Array.isArray(raw) || raw.length !== 6) { errors.push(`${where}: expected [QID,c,t,[opts],why,basis]`); continue; }
-      const [qid, c, t, opts, why, basisRaw] = raw;
+      if (!Array.isArray(raw) || (raw.length !== 5 && raw.length !== 6)) {
+        errors.push(`${where}: expected [QID,c,t,[opts],why] or legacy [QID,c,t,[opts],why,basis]`);
+        continue;
+      }
+      const [qid, c, t, opts, why] = raw;
       if (!want.has(qid)) { errors.push(`${where}: ${qid} is not a target question`); continue; }
       if (got.has(qid)) { errors.push(`${where}: duplicate ${qid}`); continue; }
       got.add(qid);
@@ -286,6 +286,9 @@ export function validateReply(reply, ids, targets, questionsById, scope, packs =
       if (w === '') errors.push(`${where} ${qid}: why is required`);
       if (words(w) > 50) errors.push(`${where} ${qid}: why is ${words(w)} words (max 50)`);
       let sourceRefs = [];
+      // Compact replies omit the basis: the pack already owns it, so derive it
+      // here. Legacy 6-element replies are still validated against the pack.
+      const basisRaw = raw.length === 6 ? raw[5] : lr.sources.length > 0 ? '—' : lr.inference;
       const bRaw = String(basisRaw ?? '').trim();
       const b = bRaw === '—' || bRaw === '–' || bRaw === '-' ? '' : bRaw;
       if (lr.sources.length > 0) {

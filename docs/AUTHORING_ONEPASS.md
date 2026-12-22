@@ -249,3 +249,50 @@ v1 ~15.0M baseline that is ≈205× fewer total tokens; against the clean pilot 
 (3.43M) ≈46.8× fewer total and ≈3.6× fewer output tokens. The 100× total goal
 vs the clean pilot is still not reached: the harness prefix (≈84–91K per step)
 and reasoning-heavy output dominate.
+
+## Revision 2026-12-22: cheapest protocol (compact replies + bounded research)
+
+Batch 11 (16 denominations, four researchers) cost 7.47M total tokens per
+denomination all-in because each worker averaged 43.8 steps and ~139K tokens
+per step (research + pack writing was 85% of worker time; cache reads were
+~98% of all tokens). Two changes target the dominant costs without weakening
+the pack-as-source-of-truth or validation:
+
+1. **Bounded pack researcher** — `scripts/research-pack.mjs` builds a
+   ≤5-step worker prompt: one `research` call per denomination (`depth: 2`) in
+   the first step, all complete packs written in the next step, one validation
+   run with `onepass.mjs prompt --mode full`, then DONE. No page-by-page
+   `web_fetch` loops or repeated searches. One-denomination prompt is ~6.4K
+   characters (~1.6K tokens). The researcher prompt requires real URLs from the
+   research brief, 4–10 sources, and a specific 10–25 word inference basis for
+   every unsourced row; `—` Sources always means inferred (not silence).
+2. **Compact drafting** — `onepass.mjs prompt` drops repetitive prompt text
+   (4-denomination prompt 60,412 → 43,379 chars, ~28% smaller) and the reply
+   row is now `[QID, certainty, tolerance, [option ids], why]` (5 elements).
+   The inferred basis is owned by the pack and filled in by `save`; sourced
+   rows derive no basis. Legacy 6-element replies remain accepted. `save` also
+   prints sourced / inferred / silence row counts.
+
+### Pilot DENOM_033 (Maronite Church)
+
+- Researcher session `099a0049-e264-4232-808f-3a8ed0702528`: 4 steps, 1
+  `research` call, 1 `write`, 1 validation; 390,756 total tokens (14,217 input
+  + 2,395 output + 374,144 cache read), ~15s between steps. Pack: 5 sources
+  (2 primary, 3 secondary), 30 quick rows: 8 sourced (6 primary + 2 secondary
+  citations) and 22 inferred with specific bases; 0 silences.
+- Drafter session `b7026a1c-5cb2-4dd6-b857-9456f1097123`: 1 step, 0 tools;
+  114,426 total tokens (13,064 input + 17,522 output + 83,840 cache read).
+  Reply validated and saved; 120 checklist items approved; `apply` and
+  `tc_authoring_export` succeeded (master export, precomputed, SQL seed).
+- Subagent total: **505,182 tokens for one denomination** (4+1 = 5 steps).
+  Against batch 11 all-in 7,472,957/denomination that is **14.8× fewer
+  tokens**; against v1 ~15.0M it is **~29.7× fewer**; against clean pilot v2
+  (3.43M) it is **~6.8× fewer**. It remains far from 100×; the drafter's single
+  reasoning-heavy output (17.5K tokens) and the ~84–99K per-step cache prefix
+  are the remaining floor. Root hand-off prompts (~8K output tokens) are not
+  included in the 505,182 figure.
+
+Local D1 verification: 30 quick rows — certainty Certain 6 / Pretty Sure 24;
+tolerance Opposed 15 / Discerning 13 / Charitable 1 / Salvation issue 1;
+8 sourced refs (6 primary, 2 secondary) and 22 inferred refs. The public-site
+visual check was not run (no browser check requested).
