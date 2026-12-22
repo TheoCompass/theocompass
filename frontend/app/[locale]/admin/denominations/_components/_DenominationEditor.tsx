@@ -105,6 +105,31 @@ function primaryOption(question: QuestionView, cell: string): AnswerOptionView |
     );
 }
 
+/** Sentinel values of the first-class silence choices in the stance select. */
+const SILENCE_APATHETIC = "__silence_apathetic__";
+const SILENCE_HOSTILE = "__silence_hostile__";
+
+type SilenceKind = "apathetic" | "hostile";
+
+/**
+ * The silence a row records, if any. A silence is a blank answer explained by
+ * one of the two canonical judgement pairs (shared/rules/labels.js).
+ */
+function silenceKindOf(answer: AnswerView | undefined): SilenceKind | null {
+  if (answer === undefined || answer.answer_text.trim() !== "") return null;
+  if (answer.certainty === "Not Sure" && answer.tolerance === "Discerning") return "apathetic";
+  if (answer.certainty === "Certain" && answer.tolerance === "Opposed") return "hostile";
+  return null;
+}
+
+/** A question is recorded when it has an answer or a silence stance. */
+function isRecorded(answer: AnswerView | undefined): boolean {
+  return (
+    answer !== undefined &&
+    (answer.answer_text.trim() !== "" || silenceKindOf(answer) !== null)
+  );
+}
+
 export function DenominationEditor({
   detail,
   code,
@@ -183,7 +208,13 @@ export function DenominationEditor({
 
   const answeredCount = useMemo(
     () =>
-      Object.values(answers).filter((answer) => answer.answer_text.trim() !== "").length,
+      Object.values(answers).filter(isRecorded).length,
+    [answers],
+  );
+
+  const silenceCount = useMemo(
+    () =>
+      Object.values(answers).filter((answer) => silenceKindOf(answer) !== null).length,
     [answers],
   );
 
@@ -251,7 +282,7 @@ export function DenominationEditor({
     const needle = search.trim().toLowerCase();
     return modeQuestions.filter((question) => {
       if (category !== "all" && (question.category_code ?? "GEN") !== category) return false;
-      if (onlyUnanswered && (answers[question.id]?.answer_text ?? "").trim() !== "") return false;
+      if (onlyUnanswered && isRecorded(answers[question.id])) return false;
       if (needle === "") return true;
       return (
         question.id.toLowerCase().includes(needle) ||
@@ -328,7 +359,13 @@ export function DenominationEditor({
         tolerance: "",
       };
       const next: AnswerView = { ...existing, ...patch, question_id: questionId };
-      if (next.answer_text.trim() === "") {
+      // Keep a blank-answer row while it carries labels: it is either a
+      // recorded silence or an in-progress pair the validation panel reports.
+      if (
+        next.answer_text.trim() === "" &&
+        next.certainty.trim() === "" &&
+        next.tolerance.trim() === ""
+      ) {
         const rest = { ...current };
         delete rest[questionId];
         return rest;
@@ -641,6 +678,13 @@ export function DenominationEditor({
                   <span className="num">{filteredQuestions.length}</span>
                   <span>shown</span>
                   <span aria-hidden="true">&middot;</span>
+                  <span>
+                    <span className="num text-control font-semibold text-ink">
+                      {silenceCount}
+                    </span>{" "}
+                    silent
+                  </span>
+                  <span aria-hidden="true">&middot;</span>
                   {panelOk ? (
                     <span className="text-ink-muted">ok</span>
                   ) : (
@@ -764,7 +808,7 @@ export function DenominationEditor({
               <div className="mt-3 space-y-3">
                 {questionGroups.map((group, groupIndex) => {
                   const answeredCount = group.questions.filter(
-                    (question) => (answers[question.id]?.answer_text ?? "").trim() !== "",
+                    (question) => isRecorded(answers[question.id]),
                   ).length;
                   const categoryLabel = QUIZ_CATEGORY_SHORT_LABELS[group.code] ?? group.code;
                   return (
@@ -791,13 +835,22 @@ export function DenominationEditor({
                           {categoryLabel}
                         </span>
                         <span className="meta shrink-0 text-ink-muted">
-                          {answeredCount} of {group.questions.length} answered
+                          {answeredCount} of {group.questions.length} recorded
                         </span>
                       </summary>
                       <ul className="space-y-3 border-t border-rule p-4">
                         {group.questions.map((question) => {
                   const answer = answers[question.id];
                   const cell = answer?.answer_text ?? "";
+                  const silenceKind = silenceKindOf(answer);
+                  const stanceValue =
+                    cell !== ""
+                      ? cell
+                      : silenceKind === "apathetic"
+                        ? SILENCE_APATHETIC
+                        : silenceKind === "hostile"
+                          ? SILENCE_HOSTILE
+                          : "";
                   const option = cell === "" ? undefined : primaryOption(question, cell);
                   const scores = option === undefined ? undefined : detail.scoring[option.id];
                   const rowFailed = errors.some((finding) =>
@@ -842,23 +895,58 @@ export function DenominationEditor({
                             className={FIELD_LABEL}
                             htmlFor={`answer-${question.id}`}
                           >
-                            Answer
+                            Answer or silence
                           </label>
                           <select
                             id={`answer-${question.id}`}
                             className={FIELD_INPUT}
-                            value={cell}
-                            onChange={(event) =>
-                              setAnswer(question.id, { answer_text: event.target.value })
-                            }
+                            value={stanceValue}
+                            onChange={(event) => {
+                              const value = event.target.value;
+                              if (value === "") {
+                                setAnswer(question.id, {
+                                  answer_text: "",
+                                  certainty: "",
+                                  tolerance: "",
+                                });
+                              } else if (value === SILENCE_APATHETIC) {
+                                setAnswer(question.id, {
+                                  answer_text: "",
+                                  certainty: "Not Sure",
+                                  tolerance: "Discerning",
+                                });
+                              } else if (value === SILENCE_HOSTILE) {
+                                setAnswer(question.id, {
+                                  answer_text: "",
+                                  certainty: "Certain",
+                                  tolerance: "Opposed",
+                                });
+                              } else {
+                                setAnswer(question.id, { answer_text: value });
+                              }
+                            }}
                           >
-                            <option value="">&mdash; no answer &mdash;</option>
+                            <option value="">&mdash; unanswered &mdash;</option>
+                            <option value={SILENCE_APATHETIC}>
+                              Silent &mdash; not addressed (Not Sure &middot; Discerning)
+                            </option>
+                            <option value={SILENCE_HOSTILE}>
+                              Silent &mdash; opposed to the question (Certain &middot; Opposed)
+                            </option>
                             {question.options.map((candidate) => (
                               <option key={candidate.id} value={candidate.answer_text}>
                                 {candidate.answer_text}
                               </option>
                             ))}
                           </select>
+                          {silenceKind !== null && (
+                            <p className="mt-1.5 text-meta leading-snug text-ink-muted">
+                              Recorded as a{" "}
+                              {silenceKind === "hostile" ? "hostile" : "not-addressed"} silence:
+                              no accepted answer, with the labels fixed to this pair. Add a
+                              source under Sources to explain why the tradition is silent.
+                            </p>
+                          )}
                         </div>
 
                         <div>

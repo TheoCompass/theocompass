@@ -1009,10 +1009,13 @@ const results = activeDenominations.map((denom: any) => {
     for (const [qid, uData] of userProfile.entries()) {
         const dStats = denomStats[qid] || {};
         const dAnswered = dStats.answered || false;
-        const dPosture = dAnswered ? (dStats.posture || 'affirmed') : 'apathetic';
+        // A stored silence is not an unanswered row: the precomputed profile
+        // carries its posture (apathetic or hostile) and its stored C/T.
+        // Profiles without a posture fall back to the old default.
+        const dPosture = dStats.posture || (dAnswered ? 'affirmed' : 'apathetic');
 
-        const dC = dAnswered ? (dStats.C || 0) : 0;
-        const dT = dAnswered ? (dStats.T || 2) : 2;
+        const dC = dStats.C ?? 0;
+        const dT = dStats.T ?? 2;
         const dImp = importanceSide(dPosture, dC, dT);
         const effW = uData.bw * ((uData.uImp + dImp) / 2);
 

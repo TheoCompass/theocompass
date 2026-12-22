@@ -273,6 +273,43 @@ test('denomination: clearing an answer is only accepted when the row becomes a s
   assert.match(bad.errors[0].message, /silence pair/);
   // Non-string answer text is still rejected.
   assert.equal(planDenomination('DENOM_001', denomData, [it('x', 'answer:GOD_01:answer_text', 7)]).ok, false);
+
+  // A silence from an option-backed row clears both option_ids and answer_text.
+  const optionBacked = {
+    ...denomData,
+    answers: [
+      { question_id: 'GOD_01', answer_text: 'A view', certainty: 'Certain', tolerance: 'Opposed', option_ids: ['GOD_01_A01'] },
+    ],
+  };
+  const bothCleared = planDenomination('DENOM_001', optionBacked, [
+    it('ids', 'answer:GOD_01:option_ids', []),
+    it('x', 'answer:GOD_01:answer_text', ''),
+  ]);
+  assert.equal(bothCleared.ok, true, JSON.stringify(bothCleared.errors));
+  assert.deepEqual(bothCleared.body.answers[0], {
+    question_id: 'GOD_01', answer_text: '', certainty: 'Certain', tolerance: 'Opposed', option_ids: [],
+  });
+  // Item order does not matter: option_ids first, then answer_text.
+  const reversed = planDenomination('DENOM_001', optionBacked, [
+    it('x', 'answer:GOD_01:answer_text', ''),
+    it('ids', 'answer:GOD_01:option_ids', []),
+  ]);
+  assert.equal(reversed.ok, true, JSON.stringify(reversed.errors));
+  assert.deepEqual(reversed.body.answers[0].option_ids, []);
+
+  // Clearing option_ids while keeping a free-text answer would leave text with
+  // no backing option; the planner refuses it.
+  const idsOnly = planDenomination('DENOM_001', optionBacked, [it('ids', 'answer:GOD_01:option_ids', [])]);
+  assert.equal(idsOnly.ok, false);
+  assert.match(idsOnly.errors[0].message, /clears option_ids but keeps its answer text/);
+  // Clearing both sides with labels that are not a silence pair is refused.
+  const badPair = planDenomination('DENOM_001', optionBacked, [
+    it('x', 'answer:GOD_01:answer_text', ''),
+    it('ids', 'answer:GOD_01:option_ids', []),
+    it('t', 'answer:GOD_01:tolerance', 'Charitable'),
+  ]);
+  assert.equal(badPair.ok, false);
+  assert.match(badPair.errors[0].message, /silence pair/);
 });
 
 test('question content: question:text updates the wording and keeps all options', () => {

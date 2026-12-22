@@ -122,6 +122,11 @@ LEGACY_JUDGEMENT_ONLY_CELLS = frozenset({
     ('DENOM_193', 'GOD_04'), ('DENOM_193', 'SAL_07'), ('DENOM_211', 'ETH_09'),
 })
 
+# The two canonical silence pairs (docs/DATA_AUTHORING_RULES.md §3.2): a
+# recorded silence is a denomination_answers row with a blank answer and one
+# of these judgement pairs, plus no selected option.
+SILENCE_PAIRS = frozenset({('Not Sure', 'Discerning'), ('Certain', 'Opposed')})
+
 
 class ExportError(Exception):
     pass
@@ -756,6 +761,7 @@ def build_denominations(db, meta, maps):
             optional(9),
         ]
         record_answers = []
+        legacy_invalid_silences = []
         for qid in qids:
             sel = selected.get((did, qid)) or {}
             ans = answers.get((did, qid)) or {}
@@ -780,7 +786,16 @@ def build_denominations(db, meta, maps):
                         old_tolerance.strip()):
                     certainty, tolerance = old_certainty, old_tolerance
                     present = legacy_judgement = True
-            if present and not (answer and certainty and tolerance) and not legacy_judgement:
+            valid_silence = bool(
+                present and not answer and certainty and tolerance and
+                (certainty, tolerance) in SILENCE_PAIRS)
+            if legacy_judgement and not valid_silence:
+                # These are the committed workbook's legacy cells whose labels
+                # are not a canonical silence pair: flagged, not resurrected
+                # into new data (no labels are invented for them).
+                legacy_invalid_silences.append(qid)
+            if (present and not ((answer or valid_silence) and certainty and tolerance)
+                    and not legacy_judgement):
                 missing = ('answer' if not answer else
                            'certainty' if not certainty else 'tolerance')
                 column = qid + '_' + missing.capitalize()
@@ -814,6 +829,7 @@ def build_denominations(db, meta, maps):
         rows.append(out)
         entries.append({
             'index': index, 'id': did,
+            'legacyInvalidSilences': legacy_invalid_silences,
             'record': {
                 'id': did, 'name': row.get('name'), 'family': row.get('family'),
                 'is_active': row.get('is_active'), 'description': row.get('description'),
@@ -845,6 +861,7 @@ const rules = await import(pathToFileURL(payload.rules).href);
 const files = [];
 let warnings = 0;
 let optionlessRows = 0;
+let legacyInvalidSilences = 0;
 const record = (kind, entry, result) => {
   warnings += (result.warnings || []).length;
   for (const error of result.errors || []) {
@@ -858,6 +875,15 @@ const record = (kind, entry, result) => {
         entry.legacyOptionless === true &&
         (entry.record.options || []).length === 0) {
       optionlessRows += 1;
+      continue;
+    }
+    // Two committed legacy cells (DENOM_059 GOD_01 / WOR_20) carry a blank
+    // answer with labels that are not one of the two silence pairs. They are
+    // reported (counted below) and kept untouched; no labels are invented for
+    // them. Only these exact legacy cells carry the exporter marker.
+    if (kind === 'validateDenomination' && error.rule === 'denomination_silence_pair' &&
+        (entry.legacyInvalidSilences || []).some(qid => String(error.column || '').startsWith(qid + '_'))) {
+      legacyInvalidSilences += 1;
       continue;
     }
     files.push({file: entry.file, validator: kind, index: entry.index,
@@ -878,7 +904,7 @@ for (const entry of payload.denominations || []) {
   record('validateDenomination', entry, rules.validateDenomination(
     entry.record, payload.denomContext));
 }
-process.stdout.write(JSON.stringify({findings: files, warnings, optionlessRows}));
+process.stdout.write(JSON.stringify({findings: files, warnings, optionlessRows, legacyInvalidSilences}));
 """
 
 
@@ -929,10 +955,12 @@ def validate_outputs(outputs):
             })
         warnings = int(checked.get('warnings') or 0)
         skipped_optionless = int(checked.get('optionlessRows') or 0)
+        skipped_legacy_silence = int(checked.get('legacyInvalidSilences') or 0)
     else:
         warnings = 0
         skipped_optionless = 0
-    return findings, warnings, skipped_optionless
+        skipped_legacy_silence = 0
+    return findings, warnings, skipped_optionless, skipped_legacy_silence
 
 
 def drift(output, before_bytes, after_bytes):
@@ -1125,7 +1153,7 @@ def main(argv=None):
             # QUIZ_SEQUENCE has no validator of its own; its flags and display
             # orders are checked by validateQuestion along with the master row.
             validation_outputs[QUESTIONS] = build_questions(db, meta, maps)
-        findings, warnings, skipped_optionless = validate_outputs(validation_outputs)
+        findings, warnings, skipped_optionless, skipped_legacy_silence = validate_outputs(validation_outputs)
         if findings:
             for finding in findings:
                 extra = ''
@@ -1168,6 +1196,10 @@ def main(argv=None):
         if skipped_optionless:
             print('note: validateQuestion option-count rule not applied to %d '
                   'committed optionless reference row(s)' % skipped_optionless)
+        if skipped_legacy_silence:
+            print('note: denomination_silence_pair rule not applied to %d '
+                  'committed legacy judgement-only cell(s) with a non-silence '
+                  'label pair (flagged; no labels invented)' % skipped_legacy_silence)
         return 0
     except ExportError as error:
         die(str(error))

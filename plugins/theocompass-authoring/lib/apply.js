@@ -27,6 +27,7 @@
 
 import { ALLOWED_LABELS, AXIS_KEYS } from '../../../shared/rules/labels.js';
 import { isCitableSource, selectedOptionText, sourceStrengthOf } from '../../../shared/rules/index.js';
+import { silenceKind } from '../../../shared/rules/authoring.js';
 
 const HIDDEN_NA = 'N/A';
 
@@ -375,15 +376,13 @@ export function planDenomination(id, data, items) {
         }
         const text = value.trim();
         if (text === '') {
-          // Clearing the text is allowed: when no option-backed answer is
-          // approved in the same batch the row becomes blank, and the
-          // end-of-plan check below only lets that through for a valid
-          // silence pair. With option_ids approved, the options win.
-          if (!optionIdsTouched.has(qid)) {
-            answer.answer_text = '';
-            answer.option_ids = [];
-            (touched.get(qid) ?? touched.set(qid, []).get(qid)).push(field);
-          }
+          // Clearing the text is allowed: the row is meant to become blank.
+          // When option_ids are approved in the same batch the end-of-plan
+          // check below reconciles the two; without them the row is a valid
+          // silence only for one of the two rule-shaped pairs (§3.2).
+          answer.answer_text = '';
+          if (!optionIdsTouched.has(qid)) answer.option_ids = [];
+          (touched.get(qid) ?? touched.set(qid, []).get(qid)).push(field);
           applied.push(item);
           continue;
         }
@@ -418,27 +417,45 @@ export function planDenomination(id, data, items) {
   for (const [qid, fields] of touched) {
     if (fields.includes('answer_text') && fields.includes('option_ids')) {
       const answer = answers.get(qid);
-      const question = questions.get(qid);
-      const derived = selectedOptionText(
-        answer.option_ids,
-        (question.options ?? []).map((option) => ({ id: option.id, answer_text: option.answer_text ?? '' })),
-      );
-      if (derived === '' || derived !== answer.answer_text) {
+      const blank = answer.answer_text === '' && answer.option_ids.length === 0;
+      if (blank) {
+        // Both sides were cleared to record a silence; fall through to the
+        // silence-pair check below.
+      } else if (answer.answer_text !== '' && answer.option_ids.length === 0) {
         errors.push({
           key: '',
-          message: `question ${qid} approves both answer_text and option_ids, but the text does not match the selected options; pick one representation or make them agree.`,
+          message: `question ${qid} clears option_ids but keeps its answer text; approve answer_text: "" in the same batch to record a silence, or keep matching option_ids.`,
         });
+        continue;
+      } else {
+        const question = questions.get(qid);
+        const derived = selectedOptionText(
+          answer.option_ids,
+          (question.options ?? []).map((option) => ({ id: option.id, answer_text: option.answer_text ?? '' })),
+        );
+        if (derived === '' || derived !== answer.answer_text) {
+          errors.push({
+            key: '',
+            message: `question ${qid} approves both answer_text and option_ids, but the text does not match the selected options; pick one representation or make them agree.`,
+          });
+        }
+        continue;
       }
-      continue;
+    } else if (fields.includes('option_ids')) {
+      const answer = answers.get(qid);
+      if (answer.answer_text !== '' && answer.option_ids.length === 0) {
+        errors.push({
+          key: '',
+          message: `question ${qid} clears option_ids but keeps its answer text; approve answer_text: "" in the same batch to record a silence, or keep matching option_ids.`,
+        });
+        continue;
+      }
     }
     const answer = answers.get(qid);
     if (answer && answer.answer_text === '' && answer.option_ids.length === 0) {
       // A deliberately blank answer is a valid silence only in one of the two
       // rule-shaped pairs (§3.2); anything else is an unfinished answer.
-      const isSilence =
-        (answer.certainty === 'Not Sure' && answer.tolerance === 'Discerning') ||
-        (answer.certainty === 'Certain' && answer.tolerance === 'Opposed');
-      if (!isSilence) {
+      if (silenceKind(answer.certainty, answer.tolerance) === null) {
         errors.push({
           key: '',
           message: `question ${qid} would end up with an empty answer; add option_ids or answer_text, or set the labels to a silence pair (Not Sure + Discerning, or Certain + Opposed).`,

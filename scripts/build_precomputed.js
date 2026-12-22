@@ -150,6 +150,35 @@ rawDoctrines.forEach(row => {
     rawQuestions.forEach(q => {
       const qid = q.Question_ID;
       const ansString = row[`${qid}_Answer`];
+      const cStr = row[`${qid}_Certainty`];
+      const tStr = row[`${qid}_Tolerance`];
+
+      // A stored silence: a blank answer explained by one of the two canonical
+      // judgement pairs (docs/DATA_AUTHORING_RULES.md §3.2). It is a real entry
+      // with no accepted view and its own posture / certainty / tolerance, so it
+      // must not fall through to the "unanswered → apathetic C=0 T=2" default.
+      if ((ansString === undefined || ansString === null || String(ansString).trim() === '') &&
+          String(cStr ?? '').trim() !== '' && String(tStr ?? '').trim() !== '') {
+        const c = String(cStr).trim();
+        const t = String(tStr).trim();
+        const posture = c === 'Not Sure' && t === 'Discerning' ? 'apathetic'
+          : c === 'Certain' && t === 'Opposed' ? 'hostile'
+          : null;
+        if (posture === null) {
+          // Committed legacy judgement-only cells with a non-canonical pair
+          // are flagged and skipped (no labels invented, no stance recorded).
+          console.warn(`build:precomputed: skipping ${denomId} ${qid}: blank answer carries labels ${JSON.stringify(c)} + ${JSON.stringify(t)} that are not a canonical silence pair`);
+          return;
+        }
+        denominationsMap[denomId].doctrines[qid] = {
+          answers: [],
+          C: certMap[c],
+          T: tolMap[t],
+          posture,
+          silence: true,
+        };
+        return;
+      }
       
       if (ansString && ansString.trim() !== '') {
         const answersList = [];
@@ -170,9 +199,6 @@ rawDoctrines.forEach(row => {
         }
 
         if (answersList.length > 0) {
-            const cStr = row[`${qid}_Certainty`];
-            const tStr = row[`${qid}_Tolerance`];
-            
             denominationsMap[denomId].doctrines[qid] = {
                 answers: answersList,
                 C: certMap[cStr] !== undefined ? certMap[cStr] : 1, // Default Leaning
@@ -311,8 +337,10 @@ function computeQuestionSimilarity(entryA, entryB, question) {
   const subScores = [];
   for (const ansA of aList) {
     for (const ansB of bList) {
-      const pA = ansA ? aPosture : TC.POSTURE.APATHETIC;
-      const pB = ansB ? bPosture : TC.POSTURE.APATHETIC;
+      // A silence entry (no accepted view) keeps its own posture: an apathetic
+      // silence is C=0/T=2 like an unanswered row, a hostile silence is not.
+      const pA = aPosture;
+      const pB = bPosture;
       const score = computeSubScore(ansA, ansB, C_A, T_A, C_B, T_B, pA, pB, qid, priority);
       if (score !== null) subScores.push(score);
     }
@@ -329,7 +357,8 @@ function computeQuestionSimilarity(entryA, entryB, question) {
 
 function normalizeDoctrineEntry(doc) {
   if (!doc || !doc.answers || doc.answers.length === 0) {
-    return { answers: [], C: doc?.C ?? 0, T: doc?.T ?? 2, posture: TC.POSTURE.APATHETIC };
+    const posture = doc?.posture === TC.POSTURE.HOSTILE ? TC.POSTURE.HOSTILE : TC.POSTURE.APATHETIC;
+    return { answers: [], C: doc?.C ?? 0, T: doc?.T ?? 2, posture, silence: doc?.silence === true };
   }
   return { answers: doc.answers, C: doc.C ?? 0, T: doc.T ?? 2, posture: TC.POSTURE.AFFIRMED };
 }
@@ -444,7 +473,7 @@ function computeQuestionDimStats(profileAnswers, qid) {
   const entry = profileAnswers[qid] ?? { answers: [], C: 0, T: 2, posture: TC.POSTURE.APATHETIC };
   const out = {
     qid,
-    answered: entry.answers.length > 0,
+    answered: entry.answers.length > 0 || entry.silence === true,
     C: entry.C,
     T: entry.T,
     posture: entry.posture,

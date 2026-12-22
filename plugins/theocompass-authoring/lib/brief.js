@@ -18,7 +18,7 @@ import { expectedTargets, scopeQuestions } from './apply.js';
 import { phaseInfo, taskKeyOf } from './checklist.js';
 
 /** Bump when the digest wording or item contract changes, to invalidate cached briefs. */
-export const BRIEF_DIGEST_VERSION = '2026-12-22.2';
+export const BRIEF_DIGEST_VERSION = '2026-12-22.3';
 
 /** Checklist item contract, shared by every phase. */
 export const ITEM_SCHEMA_TEXT =
@@ -29,8 +29,9 @@ export const ITEM_SCHEMA_TEXT =
   'Default scores: change 5, evidence-only keep 3. Score honestly: reserve 7-10 for genuine judgment calls (evidence conflicts, contested scoring, wording choices a human should confirm); use 0-6 for mechanical items that pass every deterministic check. ' +
   'source strength (written sources): primary = official denominational document; strong_secondary = settled scholarship; secondary = credible secondary source; contested = debated/contested scholarship. ' +
   'An inferred basis uses {title, inferred: true} and its title states the basis. ' +
-  'stored citation = http(s) URL, or an inferred basis; required on the answer_text/option_ids items of EVERY answered denomination row; never on certainty/tolerance items. ' +
-  'CERTAINTY CAPS enforced as authoring_certainty_cap: Certain only with primary or strong_secondary evidence (otherwise max Pretty Sure with secondary, Leaning with contested/inferred only; Not Sure always allowed). ' +
+  'stored citation = http(s) URL, or an inferred basis; required on the answer_text/option_ids items of EVERY answered denomination row AND of EVERY silence row (it explains why the tradition is silent); never on certainty/tolerance items. ' +
+  'To record a silence, propose answer_text: "" (and option_ids: [] if they are set), certainty/tolerance as one of the two silence pairs, and a citation explaining the silence. ' +
+  'CERTAINTY CAPS enforced as authoring_certainty_cap: Certain only with primary or strong_secondary evidence (otherwise max Pretty Sure with secondary, Leaning with contested/inferred only; Not Sure always allowed). A hostile silence (Certain + Opposed) states Certain and needs primary or strong_secondary evidence; an apathetic silence (Not Sure + Discerning) never trips the cap. ' +
   '(Full checklist mode still exists: items[] = {key, target, label, kind, score, before, value, rationale, sources}; before = current value, hidden = {hidden, scoring:[{option_id, score}]}.) ' +
   'Call tc_authoring_context once for the brief, then save with proposals. The platform renders the checklist for the user; never call tc_authoring_apply yourself.';
 
@@ -58,10 +59,10 @@ const HIDDEN_SCORING_RULES = [
 const DENOMINATION_RULES = [
   'denomination.family must be one of families[]. founded_year canonical forms only: "c. 1534", "1534–1540" (en dash), "1054; 1204". region_origin 1-4 words. description <=35 words (<=30 preferred); required when is_active is true. est_members_global is null or a single non-negative number and only set for active denominations. is_active is a boolean.',
   `One answer row per question in scope. An answered row (non-empty answer_text or option_ids) carries answer + certainty + tolerance. certainty in ${CERTAINTY_LABELS.join(' / ')}; tolerance in ${TOLERANCE_LABELS.join(' / ')}.`,
-  'Silence (blank answer_text and empty option_ids) is allowed ONLY with certainty/tolerance exactly (Not Sure + Discerning) or (Certain + Opposed); every other blank-answer pair is invalid.',
-  "Certainty caps (enforced as authoring_certainty_cap against the strength of the answer's citations): Certain only with a primary (official document) or strong_secondary (settled scholarship) source; Pretty Sure with a credible secondary source; contested secondary sources or inferred bases cap at Leaning. Not Sure is always allowed. certainty and tolerance carry no citations of their own.",
+  'Silence (blank answer_text and empty option_ids) is allowed ONLY with certainty/tolerance exactly (Not Sure + Discerning) or (Certain + Opposed); every other blank-answer pair is invalid. A silence must be explained with at least one citable source on its answer:<QID>:answer_text or answer:<QID>:option_ids items — the source that documents the tradition\'s silence — or the save fails with authoring_silence_uncited. To record a silence from an existing answer, propose answer_text: "" and option_ids: [] together when option_ids are set.',
+  "Certainty caps (enforced as authoring_certainty_cap against the strength of the answer's citations) apply to answered rows and to silences: Certain only with a primary (official document) or strong_secondary (settled scholarship) source; Pretty Sure with a credible secondary source; contested secondary sources or inferred bases cap at Leaning. Not Sure is always allowed. A hostile silence (Certain + Opposed) therefore needs primary or strong_secondary evidence; an apathetic silence (Not Sure + Discerning) is always within the cap. certainty and tolerance carry no citations of their own.",
   'option_ids must come from the question\'s options[]. A split view (answer drawn from more than one option, or worded as a mix) lists every selected option id and carries evidence sources on the answer\'s answer_text/option_ids checklist items.',
-  'Citations belong to the answer. Attach sources to answer:<QID>:answer_text or answer:<QID>:option_ids: {title, url, strength} with an http(s) URL and strength primary | strong_secondary | secondary | contested, or {title, inferred: true} for an inferred basis (title states the basis; no URL). A bare rule-document title is a working note, not a citation. EVERY answered row must carry at least one citable source on its answer items; a silence row needs none. Attach citations as evidence-only proposals in the sparse save ({target, sources}) for rows whose value stays unchanged.',
+  'Citations belong to the answer. Attach sources to answer:<QID>:answer_text or answer:<QID>:option_ids: {title, url, strength} with an http(s) URL and strength primary | strong_secondary | secondary | contested, or {title, inferred: true} for an inferred basis (title states the basis; no URL). A bare rule-document title is a working note, not a citation. EVERY answered row AND every silence row must carry at least one citable source on its answer items; for a silence it explains why the tradition is silent (rule authoring_silence_uncited). Attach citations as evidence-only proposals in the sparse save ({target, sources}) for rows whose value stays unchanged, including silence rows.',
   'Certainty and tolerance are judgments about the answer and are NEVER cited separately: put no sources on answer:<QID>:certainty or answer:<QID>:tolerance items - the plugin rejects a checklist that does and never stores such citations. Cite the statements you relied on on the answer items; explain the check in the rationale (<=50 words).',
 ];
 

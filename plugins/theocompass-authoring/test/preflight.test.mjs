@@ -185,6 +185,9 @@ test('preflight denomination: profile and answer rules on the proposed state', (
     record: blankRecord,
     plan: planBody({ answers: [answer({ answer_text: '', option_ids: [], certainty: 'Certain', tolerance: 'Opposed' })] }),
     changeItems: [change('answer:Q1:certainty'), change('answer:Q1:tolerance')],
+    allItems: [
+      change('answer:Q1:answer_text', '', { sources: [{ title: 'Denominational statement', url: 'https://example.org/a', strength: 'primary' }] }),
+    ],
     scope: 'all',
   });
   assert.deepEqual(out, []);
@@ -259,12 +262,56 @@ test('preflight denomination: profile and answer rules on the proposed state', (
     scope: 'all',
   });
   assert.deepEqual(out, []);
-  // A silence row (blank answer, empty option_ids) needs no citation.
+  // A silence row (blank answer, empty option_ids) must be explained with a
+  // citable source on its answer items.
   out = preflightPlan({
     phase: 'denomination-data',
     record: blankRecord,
     plan: planBody({ answers: [answer({ answer_text: '', option_ids: [], certainty: 'Certain', tolerance: 'Opposed' })] }),
     changeItems: [change('answer:Q1:certainty'), change('answer:Q1:tolerance')],
+    scope: 'all',
+  });
+  assert.deepEqual(out.map((f) => f.rule), ['authoring_silence_uncited']);
+  const silenceCited = [
+    change('answer:Q1:answer_text', '', { sources: [answerCitation.sources[0]] }),
+  ];
+  out = preflightPlan({
+    phase: 'denomination-data',
+    record: blankRecord,
+    plan: planBody({ answers: [answer({ answer_text: '', option_ids: [], certainty: 'Certain', tolerance: 'Opposed' })] }),
+    changeItems: [change('answer:Q1:certainty'), change('answer:Q1:tolerance')],
+    allItems: silenceCited,
+    scope: 'all',
+  });
+  assert.deepEqual(out, []);
+  // The certainty cap applies to a silence too: a hostile silence (Certain +
+  // Opposed) backed only by a secondary source is refused at apply preflight.
+  out = preflightPlan({
+    phase: 'denomination-data',
+    record: blankRecord,
+    plan: planBody({ answers: [answer({ answer_text: '', option_ids: [], certainty: 'Certain', tolerance: 'Opposed' })] }),
+    changeItems: [change('answer:Q1:certainty'), change('answer:Q1:tolerance')],
+    allItems: [
+      change('answer:Q1:answer_text', '', { sources: [{ title: 'Credible survey', url: 'https://example.org/v', strength: 'secondary' }] }),
+      change('answer:Q1:option_ids', []),
+      change('answer:Q1:certainty', 'Certain'),
+      change('answer:Q1:tolerance', 'Opposed'),
+    ],
+    scope: 'all',
+  });
+  assert.deepEqual(out.map((f) => f.rule), ['authoring_certainty_cap']);
+  // An apathetic silence (Not Sure + Discerning) never trips the cap.
+  out = preflightPlan({
+    phase: 'denomination-data',
+    record: blankRecord,
+    plan: planBody({ answers: [answer({ answer_text: '', option_ids: [], certainty: 'Not Sure', tolerance: 'Discerning' })] }),
+    changeItems: [change('answer:Q1:certainty')],
+    allItems: [
+      change('answer:Q1:answer_text', '', { sources: [{ title: 'Credible survey', url: 'https://example.org/v', strength: 'secondary' }] }),
+      change('answer:Q1:option_ids', []),
+      change('answer:Q1:certainty', 'Not Sure'),
+      change('answer:Q1:tolerance', 'Discerning'),
+    ],
     scope: 'all',
   });
   assert.deepEqual(out, []);

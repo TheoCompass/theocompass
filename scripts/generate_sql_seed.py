@@ -427,14 +427,27 @@ def main(check_only=False):
             ans_col = f"{q_id}_Answer"
             cert_col = f"{q_id}_Certainty"
             tol_col = f"{q_id}_Tolerance"
-            
-            if ans_col not in row or pd.isna(row[ans_col]):
+
+            raw_answer = ''
+            if ans_col in row and not pd.isna(row[ans_col]):
+                raw_answer = str(row[ans_col]).strip()
+                if raw_answer == 'nan':
+                    raw_answer = ''
+            cert_text = '' if pd.isna(row.get(cert_col)) else str(row.get(cert_col)).strip()
+            tol_text = '' if pd.isna(row.get(tol_col)) else str(row.get(tol_col)).strip()
+            # A blank answer with a judgement pair is a stored silence: it keeps
+            # its denomination_answers row (certainty + tolerance) and has no
+            # selected option. Only the two canonical pairs are valid.
+            is_silence = raw_answer == '' and (cert_text != '' or tol_text != '')
+            if raw_answer == '' and not is_silence:
                 continue
-                
-            raw_answer = str(row[ans_col]).strip()
-            if not raw_answer or raw_answer == 'nan':
+            if is_silence and (cert_text, tol_text) not in (('Not Sure', 'Discerning'), ('Certain', 'Opposed')):
+                # Committed legacy workbook cells whose labels are not a
+                # canonical silence pair are flagged and skipped, never seeded.
+                print('WARNING: %s %s: blank answer carries %r / %r, not a canonical silence pair; skipped'
+                      % (d_id, q_id, cert_text, tol_text))
                 continue
-                
+
             certainty = clean_str(row.get(cert_col))
             tolerance = clean_str(row.get(tol_col))
             sql_q_id = clean_str(q_id)
@@ -448,6 +461,9 @@ def main(check_only=False):
             # Insert main answer record
             sql_ans = f"INSERT OR REPLACE INTO denomination_answers (denomination_id, question_id, certainty, tolerance) VALUES ({d_id}, {sql_q_id}, {certainty}, {tolerance});"
             sql_statements.append(sql_ans)
+
+            if is_silence:
+                continue
             
             # Handle splits (separated by |)
             splits = [s.strip() for s in raw_answer.split('|')]

@@ -243,7 +243,7 @@ test('denomination citations: every answered row cites its answer, judgment fiel
     checkDenominationItems(items).filter(
       (f) =>
         f.target.startsWith('answer:') &&
-        ['authoring_answer_uncited', 'authoring_answer_label_cited', 'authoring_split_evidence'].includes(f.rule),
+        ['authoring_answer_uncited', 'authoring_silence_uncited', 'authoring_answer_label_cited', 'authoring_split_evidence'].includes(f.rule),
     );
 
   // No citation at all on an answered row -> uncited, reported on the answer_text item.
@@ -277,9 +277,24 @@ test('denomination citations: every answered row cites its answer, judgment fiel
   assert.deepEqual(citeRules(row({ option_ids: [INFERRED] })), []);
   assert.deepEqual(citeRules(row({ answer_text: [URL_SRC], certainty: [], tolerance: [] })), []);
 
-  // A silence row has no answer to cite and needs none.
+  // A silence row must be explained with a citable source on its answer items.
   const silent = { answer_text: '', certainty: 'Not Sure', tolerance: 'Discerning', option_ids: [] };
-  assert.deepEqual(citeRules(row({}, silent)), []);
+  findings = citeRules(row({}, silent));
+  assert.deepEqual(findings.map((f) => f.rule), ['authoring_silence_uncited']);
+  assert.equal(findings[0].target, 'answer:Q1:answer_text');
+  assert.match(findings[0].message, /apathetic silence \(Not Sure \+ Discerning\)/);
+  assert.deepEqual(citeRules(row({ answer_text: [URL_SRC] }, silent)), []);
+  assert.deepEqual(citeRules(row({ option_ids: [INFERRED] }, silent)), []);
+  // A bare rule-document title does not explain a silence either.
+  assert.deepEqual(citeRules(row({ answer_text: [TITLE_ONLY] }, silent)).map((f) => f.rule), ['authoring_silence_uncited']);
+  // Certainty/tolerance sources are rejected and do not count as the silence's explanation.
+  findings = citeRules(row({ certainty: [URL_SRC] }, { ...silent, certainty: 'Certain', tolerance: 'Opposed' }));
+  assert.deepEqual(findings.map((f) => f.rule).sort(), ['authoring_answer_label_cited', 'authoring_silence_uncited']);
+  // An unfinished row (no answer, no labels) is not a silence and needs no source.
+  assert.deepEqual(
+    citeRules(row({}, { answer_text: '', certainty: '', tolerance: '', option_ids: [] })),
+    [],
+  );
 
   // Split views need citable evidence on the answer's items; a source on the
   // certainty item is not answer evidence.
@@ -292,11 +307,17 @@ test('denomination citations: every answered row cites its answer, judgment fiel
     [],
   );
 
-  // Save-time item checks flag the same two rules.
+  // Save-time item checks flag the same rules, including an uncited silence.
   const answeredNoCitation = checkDenominationItemFindings([{ target: 'answer:Q1:answer_text', value: 'One view', sources: [] }]);
   assert.deepEqual(answeredNoCitation.map((f) => f.rule), ['authoring_answer_uncited']);
   const labelCited = checkDenominationItemFindings([{ target: 'answer:Q1:certainty', value: 'Certain', sources: [URL_SRC] }]);
   assert.deepEqual(labelCited.map((f) => f.rule), ['authoring_answer_label_cited']);
+  const silentItems = (extra = {}) => row(extra, silent);
+  assert.deepEqual(
+    checkDenominationItemFindings(silentItems()).map((f) => f.rule),
+    ['authoring_silence_uncited'],
+  );
+  assert.deepEqual(checkDenominationItemFindings(silentItems({ answer_text: [URL_SRC] })), []);
 
   // Provenance: denomination_answers accepts only the `answer` field; certainty
   // and tolerance are rejected as source fields.
@@ -314,6 +335,41 @@ test('denomination citations: every answered row cites its answer, judgment fiel
   assert.equal(isCitableSource('Rule §3.3'), false);
   assert.equal(isCitableSource({ title: 'Inferred with link', inferred: true, url: 'https://example.org/x' }), false);
   assert.equal(isCitableSource({ title: 'Not web', url: 'ftp://example.org/x' }), false);
+});
+
+test('certainty caps cover silences: hostile silence needs strong evidence, apathetic silence never trips the cap', () => {
+  const PRIMARY = { title: 'Denominational constitution', url: 'https://example.org/c', strength: 'primary' };
+  const STRONG = { title: 'Settled scholarship', url: 'https://example.org/s', strength: 'strong_secondary' };
+  const SECONDARY = { title: 'Credible survey', url: 'https://example.org/v', strength: 'secondary' };
+  const CONTESTED = { title: 'Debated account', url: 'https://example.org/d', strength: 'contested' };
+  const INFERRED = { title: 'Inferred from early records', inferred: true };
+  const row = (labels, sources = []) =>
+    [
+      { target: 'answer:Q1:answer_text', value: '', sources },
+      { target: 'answer:Q1:option_ids', value: [], sources: [] },
+      { target: 'answer:Q1:certainty', value: labels[0], sources: [] },
+      { target: 'answer:Q1:tolerance', value: labels[1], sources: [] },
+    ];
+  const capRules = (items) => checkDenominationItems(items).filter((f) => f.rule === 'authoring_certainty_cap');
+  const hostile = ['Certain', 'Opposed'];
+  const apathetic = ['Not Sure', 'Discerning'];
+
+  // Hostile silence states Certain (Opposed): only primary or strong_secondary evidence carries it.
+  assert.deepEqual(capRules(row(hostile, [PRIMARY])), []);
+  assert.deepEqual(capRules(row(hostile, [STRONG])), []);
+  for (const weak of [SECONDARY, CONTESTED, INFERRED]) {
+    const found = capRules(row(hostile, [weak]));
+    assert.equal(found.length, 1, JSON.stringify(weak));
+    assert.equal(found[0].target, 'answer:Q1:certainty');
+  }
+  // A hostile silence with no citation is reported by the citation rule, not by the cap.
+  assert.deepEqual(capRules(row(hostile, [])), []);
+  // Apathetic silence states Not Sure: always within the cap, whatever the source strength.
+  for (const weak of [SECONDARY, CONTESTED, INFERRED, PRIMARY, []]) {
+    assert.deepEqual(capRules(row(apathetic, weak)), [], JSON.stringify(weak));
+  }
+  // Unfinished rows are not judged by the cap.
+  assert.deepEqual(capRules(row(['', ''], [SECONDARY])), []);
 });
 
 test('applied authoring corpus is free of error-level rule violations (when the local corpus is present)', () => {

@@ -369,6 +369,11 @@ The answers are what a denomination actually **holds**; what it merely
   - **Hostile silence** ("the denomination rejects the premise of the
     question") — certainty `Certain` (C = 3) and tolerance `Opposed` (T = 1).
   - Any other certainty/tolerance pairing on a blank answer is invalid.
+  - **A silence must be explained with sources.** Record at least one citable
+    source on the silence row's answer items (`answer:<QID>:answer_text` or
+    `answer:<QID>:option_ids`) that documents why the tradition is silent on
+    this question. A silence without such a source is an error
+    (`authoring_silence_uncited`), just like an uncited answer.
   - An answered row always carries all three: answer + certainty + tolerance.
 
 **Certainty** — how certain it is that the denomination holds this stance.
@@ -405,7 +410,10 @@ split they are shared by all the selected options and are not split per option.
   a written source with an `http(s)` URL, or an inferred basis flagged
   `inferred: true` with its title. The answer's sources cover the answer text
   and its selected options together. A rule-document title without a URL is a
-  working note, not a citation, and does not satisfy this rule.
+  working note, not a citation, and does not satisfy this rule. **A silence row
+  must be cited too:** the same answer items carry at least one citable source
+  explaining why the tradition is silent (a blank answer with no source is
+  `authoring_silence_uncited`).
 - **Certainty and tolerance are not cited separately.** They are judgments
   about the answer (how firmly the denomination holds it, how far it accepts
   other views) and share the evidence recorded on the answer. Never attach
@@ -447,7 +455,10 @@ split they are shared by all the selected options and are not split per option.
 `Not Sure` remains available for weakly supported cases. Anything inferred or
 contested tops out at the cap regardless of how plausible it feels. The caps are
 judged against the sources recorded on the answer (§3.3); certainty and
-tolerance carry no citations of their own.
+tolerance carry no citations of their own. **Silences are judged by the same
+cap:** a hostile silence states `Certain` (with `Opposed`) and therefore needs
+primary or strong secondary evidence; an apathetic silence states `Not Sure`
+(with `Discerning`) and is always within the cap.
 
 **Enforcement (v2).** The plugin enforces the table deterministically as the
 error rule `authoring_certainty_cap` at save time and in §4 preflight: an
@@ -495,14 +506,18 @@ document:
    answered row requires all three fields.
 9. Split: multiple answers allowed; a single certainty/tolerance per
    (denomination, question); evidence required.
-10. Citations: every answered denomination row must carry at least one
-    citable source on its answer items (`authoring_answer_uncited`); certainty
+10. Citations: every answered denomination row AND every silence row (blank
+    answer with a valid silence pair) must carry at least one citable source on
+    its answer items (`authoring_answer_uncited` / `authoring_silence_uncited`);
+    for a silence the source explains why the tradition is silent. Certainty
     and tolerance are not cited separately, and sources attached to
     `answer:<QID>:certainty` or `answer:<QID>:tolerance` are rejected
-    (`authoring_answer_label_cited`). Only an answered row needs citations;
-    silence rows carry none. Question-content option items are not covered by
-    this rule.
-11. Certainty caps against the source type/flag of the answer's citations.
+    (`authoring_answer_label_cited`). Question-content option items are not
+    covered by this rule.
+11. Certainty caps against the source type/flag of the answer's citations,
+    applied to answered rows and to silences (hostile silence = `Certain` +
+    `Opposed` needs primary/strong secondary evidence; apathetic silence =
+    `Not Sure` + `Discerning` is always allowed).
 12. Denominations: family must be an existing family; founded-year format;
     region 1–4 words; members only for active denominations; description
     length.
@@ -535,16 +550,20 @@ this way.
    `intellect_exper` 40); each is reviewed and becomes `N/A` unless it has a
    clear rationale. N/A must load as `null`, not `0` (precompute currently does
    `Number(value) || 0`).
-3. **Silence storage and plumbing**: the admin save handler currently drops any
-   row with a blank answer (even with certainty/tolerance filled); validation
-   must accept only the two C/T pairs for a blank answer; precompute must
-   build a silence entry (blank answer + filled C/T → posture apathetic or
-   hostile, carrying the stored C/T); the Worker must honour a stored
-   non-affirmed posture and its C/T instead of forcing answer-less
-   denominations to apathetic C=0/T=2.
+3. **Silence storage and plumbing — done (local D1 backfilled).** The admin
+   save/import handlers keep a blank-answer row whose labels form a canonical
+   silence pair (and its sources); `validateDenomination` accepts only
+   (Not Sure + Discerning) or (Certain + Opposed) for a blank answer;
+   `scripts/generate_sql_seed.py` seeds those rows into `denomination_answers`
+   (no selection rows); `scripts/build_precomputed.js` writes a silence entry
+   (posture apathetic or hostile, carrying the stored C/T); the Worker honours
+   the stored posture and C/T instead of forcing answer-less denominations to
+   apathetic C=0/T=2. The admin editor offers a first-class silence choice.
+   The 37 valid committed legacy judgement-only cells were backfilled; the 2
+   (Certain + Salvation issue) cells are flagged as invalid, not invented.
 4. **`source_refs.is_inferred`** column plus admin/API/export support, so
    inferred provenance can be flagged and filtered.
-   **Citations attach to answers only — enforced.** `denomination_answers`
+    **Citations attach to the answer items of answers and silences — enforced.** `denomination_answers`
    citations accept `field_name = 'answer'` only (admin API rejects
    `certainty`/`tolerance`); the plugin stores sources from
    `answer_text`/`option_ids` items only; checklist save and apply reject an

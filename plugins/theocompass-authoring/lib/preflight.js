@@ -11,9 +11,11 @@
  */
 
 import {
+  answerCertaintyCapFindings,
   checkDenominationState,
   checkHiddenState,
   checkQuestionContentState,
+  silenceKind,
 } from '../../../shared/rules/authoring.js';
 import { AXIS_KEYS } from '../../../shared/rules/labels.js';
 import { isCitableSource } from '../../../shared/rules/provenance.js';
@@ -84,6 +86,9 @@ export function preflightPlan({ phase, record, plan, changeItems, allItems = [],
       questions,
       families: record?.families ?? null,
     });
+    // Certainty caps (§3.3) apply to answered rows and to silences: a hostile
+    // silence states Certain and needs primary/strong_secondary evidence.
+    findings.push(...answerCertaintyCapFindings(allItems));
 
     // Citations attach to the answer's items only (§3.3): certainty and
     // tolerance items never supply evidence, and a bare rule-document title is
@@ -127,7 +132,21 @@ export function preflightPlan({ phase, record, plan, changeItems, allItems = [],
       const answered =
         String(planned?.answer_text ?? '').trim() !== '' ||
         (Array.isArray(planned?.option_ids) && planned.option_ids.length > 0);
-      if (!answered) continue; // silence or unfinished row: nothing to cite yet
+      if (!answered) {
+        // A silence must be explained by a source too; an unfinished row (no
+        // answer and no labels) is still ignored here.
+        const kind = silenceKind(planned?.certainty, planned?.tolerance);
+        if (kind === null) continue;
+        if (citableSourcesFor(qid) === 0) {
+          findings.push({
+            rule: 'authoring_silence_uncited',
+            target: `answer:${qid}:answer_text`,
+            severity: 'error',
+            message: `question ${qid} is recorded as a ${kind} silence (${planned.certainty} + ${planned.tolerance}) but has no citation; every silence must carry at least one citable source on its answer items (answer_text or option_ids) explaining why the tradition is silent.`,
+          });
+        }
+        continue;
+      }
       if (citableSourcesFor(qid) === 0) {
         findings.push({
           rule: 'authoring_answer_uncited',

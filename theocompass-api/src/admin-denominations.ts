@@ -579,7 +579,14 @@ export async function handleSaveAdminDenomination(
     const stored = (await loadAnswerRecords(env.DB, reference, id)).get(id);
     if (stored !== undefined) {
       for (const record of stored.values()) {
-        if (record.answer_text === "") continue;
+        // A stored silence row (blank answer with its judgement pair) is part of
+        // the record and must survive an unrelated PATCH.
+        if (
+          record.answer_text === "" &&
+          record.option_ids.length === 0 &&
+          record.certainty === "" &&
+          record.tolerance === ""
+        ) continue;
         pending.set(record.question_id, {
           question_id: record.question_id,
           answer_text: record.answer_text,
@@ -614,15 +621,17 @@ export async function handleSaveAdminDenomination(
         const optionId = textOrNull(entry);
         if (optionId !== null && !optionIds.includes(optionId)) optionIds.push(optionId);
       }
-      if (answerText === "" && optionIds.length === 0) {
+      const certainty = textOrNull(answer.certainty) ?? "";
+      const tolerance = textOrNull(answer.tolerance) ?? "";
+      if (answerText === "" && optionIds.length === 0 && certainty === "" && tolerance === "") {
         pending.delete(questionId);
         continue;
       }
       pending.set(questionId, {
         question_id: questionId,
         answer_text: answerText,
-        certainty: textOrNull(answer.certainty) ?? "",
-        tolerance: textOrNull(answer.tolerance) ?? "",
+        certainty,
+        tolerance,
         option_ids: optionIds,
       });
     }
@@ -719,6 +728,9 @@ export async function handleSaveAdminDenomination(
   // own error shape; fill the ids in now.
   for (const answer of resolvedAnswers) {
     if (answer.option_ids.length > 0) continue;
+    // A validated silence row (blank answer + its judgement pair) has no
+    // selection to resolve; the shared validator already accepted its labels.
+    if (answer.answer_text === "" && (answer.certainty !== "" || answer.tolerance !== "")) continue;
     const options = reference.optionsByQuestion.get(answer.question_id) ?? [];
     answer.option_ids = rowOptionIds(
       {
@@ -808,6 +820,7 @@ export async function handleSaveAdminDenomination(
   }
 
   for (const answer of record.answers) {
+    if (answer.option_ids.length === 0) continue;
     statements.push(
       selectionInsert(
         env.DB,
@@ -936,7 +949,12 @@ export async function handleImportDenomination(
   const pending = new Map<string, PendingAnswer>();
   if (body.answers === undefined) {
     for (const stored of currentAnswers?.values() ?? []) {
-      if (stored.answer_text === "" && stored.option_ids.length === 0) continue;
+      if (
+        stored.answer_text === "" &&
+        stored.option_ids.length === 0 &&
+        stored.certainty === "" &&
+        stored.tolerance === ""
+      ) continue;
       pending.set(stored.question_id, {
         question_id: stored.question_id,
         answer_text: stored.answer_text,
@@ -999,6 +1017,20 @@ export async function handleImportDenomination(
       }
       if (ids.length === 0) {
         const legacyText = String(answer.answer_text ?? "").trim();
+        const certainty = textOrNull(answer.certainty) ?? "";
+        const tolerance = textOrNull(answer.tolerance) ?? "";
+        if (legacyText === "" && (certainty !== "" || tolerance !== "")) {
+          // A silence row (blank answer with a judgement pair). The shared
+          // validator decides whether the pair is one of the two canonical ones.
+          pending.set(questionId, {
+            question_id: questionId,
+            answer_text: "",
+            certainty,
+            tolerance,
+            option_ids: [],
+          });
+          return;
+        }
         const resolved = rowOptionIds(
           {
             denomination_id: id,
@@ -1031,7 +1063,11 @@ export async function handleImportDenomination(
   }
 
   const resolvedAnswers = [...pending.values()]
-    .filter((answer) => answer.option_ids.length > 0)
+    .filter(
+      (answer) =>
+        answer.option_ids.length > 0 ||
+        (answer.answer_text === "" && (answer.certainty !== "" || answer.tolerance !== "")),
+    )
     .sort((left, right) => left.question_id.localeCompare(right.question_id));
   record.answers = resolvedAnswers;
 
@@ -1161,6 +1197,7 @@ export async function handleImportDenomination(
     );
   }
   for (const answer of resolvedAnswers) {
+    if (answer.option_ids.length === 0) continue;
     statements.push(
       selectionInsert(
         env.DB,

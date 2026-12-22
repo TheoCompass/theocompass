@@ -19,7 +19,8 @@
 import { answerTextError } from './answers.js';
 import { axisValueError } from './axes.js';
 import { familyError } from './families.js';
-import { isActive, judgementErrors } from './labels.js';
+import { CERTAINTY_LABELS, TOLERANCE_LABELS, isActive, judgementErrors } from './labels.js';
+import { silenceKind } from './authoring.js';
 import { fail } from './text.js';
 
 export {
@@ -199,6 +200,27 @@ export function validateDenomination(record, context) {
     for (const finding of judgementErrors(questionId, certainty, tolerance)) {
       errors.push(
         fail(row, `${questionId}_${finding.suffix}`, finding.rule, finding.message),
+      );
+    }
+
+    // A blank answer with filled labels is a silence, and only the two
+    // canonical silence pairs are valid (docs/DATA_AUTHORING_RULES.md §3.2).
+    // A partial/unknown label is already reported by judgementErrors above.
+    if (
+      answerText === '' &&
+      certainty !== '' &&
+      tolerance !== '' &&
+      CERTAINTY_LABELS.includes(certainty) &&
+      TOLERANCE_LABELS.includes(tolerance) &&
+      silenceKind(certainty, tolerance) === null
+    ) {
+      errors.push(
+        fail(
+          row,
+          `${questionId}_Certainty`,
+          'denomination_silence_pair',
+          `question ${questionId} has no answer, so its labels must be one of the two silence pairs: Not Sure + Discerning (apathetic) or Certain + Opposed (hostile); got ${certainty} + ${tolerance}.`,
+        ),
       );
     }
   });

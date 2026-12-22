@@ -330,6 +330,78 @@ describe('save /api/admin/denominations/:id', () => {
 		expect((await storedDenomination())?.name).toBe('Roman Catholic Church, Latin Rite');
 	});
 
+	it('PATCH records a silence (blank answer + canonical pair) and keeps it on later edits', async () => {
+		const response = await dispatch(
+			adminRequest('/api/admin/denominations/DENOM_032', {
+				method: 'PATCH',
+				body: JSON.stringify({
+					answers: [
+						{ question_id: 'GOD_01', answer_text: '', option_ids: [], certainty: 'Certain', tolerance: 'Opposed' },
+					],
+				}),
+			})
+		);
+		expect(response.status).toBe(200);
+		const body = (await response.json()) as {
+			ok: boolean;
+			data: { validation: { ok: boolean }; answers: Array<Record<string, unknown>> };
+		};
+		expect(body.ok).toBe(true);
+		expect(body.data.validation.ok).toBe(true);
+		expect(body.data.answers.find((answer) => answer.question_id === 'GOD_01')).toMatchObject({
+			answer_text: '',
+			certainty: 'Certain',
+			tolerance: 'Opposed',
+			option_ids: [],
+		});
+		expect(await storedAnswer('GOD_01')).toEqual({ certainty: 'Certain', tolerance: 'Opposed' });
+		expect(await storedOptionText('GOD_01')).toBeNull();
+		// The unanswered selection is gone; the other answer is untouched.
+		expect(await storedOptionText('CHR_01')).toBe('Answer C');
+
+		// An unrelated PATCH no longer drops the stored silence.
+		const second = await dispatch(
+			adminRequest('/api/admin/denominations/DENOM_032', {
+				method: 'PATCH',
+				body: JSON.stringify({
+					answers: [{ question_id: 'CHR_01', option_ids: ['opt-chr-d'], certainty: 'Leaning', tolerance: 'Charitable' }],
+				}),
+			})
+		);
+		expect(second.status).toBe(200);
+		expect(await storedOptionText('CHR_01')).toBe('Answer D');
+		expect(await storedAnswer('GOD_01')).toEqual({ certainty: 'Certain', tolerance: 'Opposed' });
+		expect(await storedOptionText('GOD_01')).toBeNull();
+	});
+
+	it('rejects a blank answer whose labels are not a canonical silence pair', async () => {
+		const response = await dispatch(
+			adminRequest('/api/admin/denominations/DENOM_032', {
+				method: 'POST',
+				body: JSON.stringify({
+					name: 'Roman Catholic Church, Latin Rite',
+					family: 'Catholic',
+					is_active: true,
+					description: 'Original description',
+					answers: [
+						{ question_id: 'GOD_01', answer_text: '', option_ids: [], certainty: 'Not Sure', tolerance: 'Charitable' },
+					],
+				}),
+			})
+		);
+		expect(response.status).toBe(422);
+		const body = (await response.json()) as {
+			ok: boolean;
+			errors: Array<{ row: number; column: string; rule: string }>;
+		};
+		expect(body.ok).toBe(false);
+		expect(body.errors).toContainEqual(
+			expect.objectContaining({ rule: 'denomination_silence_pair', column: 'GOD_01_Certainty' })
+		);
+		expect(await storedOptionText('GOD_01')).toBe('Answer A');
+		expect(await storedAnswer('GOD_01')).toEqual({ certainty: 'Certain', tolerance: 'Discerning' });
+	});
+
 	it('rejects a missing X-Admin-Code with 401 and writes nothing', async () => {
 		const response = await dispatch(
 			new IncomingRequest(`${API}/api/admin/denominations/DENOM_032`, {

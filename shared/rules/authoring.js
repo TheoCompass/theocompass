@@ -621,9 +621,7 @@ export function checkDenominationState(state) {
       continue;
     }
     if (certainty === '' && tolerance === '') continue; // not yet completed — not a silence
-    const validSilence =
-      (certainty === 'Not Sure' && tolerance === 'Discerning') || (certainty === 'Certain' && tolerance === 'Opposed');
-    if (!validSilence) {
+    if (silenceKind(certainty, tolerance) === null) {
       out.push(
         finding(
           'authoring_silence_pair',
@@ -635,6 +633,21 @@ export function checkDenominationState(state) {
     }
   }
   return out;
+}
+
+/**
+ * The two canonical silences (§3.2): a blank answer explained by a judgment
+ * pair. `apathetic` = Not Sure + Discerning; `hostile` = Certain + Opposed.
+ * @param {unknown} certainty
+ * @param {unknown} tolerance
+ * @returns {'apathetic' | 'hostile' | null}
+ */
+export function silenceKind(certainty, tolerance) {
+  const c = String(certainty ?? '').trim();
+  const t = String(tolerance ?? '').trim();
+  if (c === 'Not Sure' && t === 'Discerning') return 'apathetic';
+  if (c === 'Certain' && t === 'Opposed') return 'hostile';
+  return null;
 }
 
 /** Answer fields that carry the answer itself; citations attach here only. */
@@ -684,23 +697,28 @@ export function answerLabelCitationFindings(items) {
  * Findings for answered rows whose answer carries no citable source (§3.3):
  * every answer must be cited. Only stored citations count (a written source
  * with an http(s) URL, or an inferred basis flagged inferred: true); bare
- * rule-document titles do not. Silence rows have no answer and need none.
+ * rule-document titles do not. A silence must also be explained by at least
+ * one citable source on its answer items, or `authoring_silence_uncited`.
  * @param {Array<{target?: string, value?: unknown, sources?: unknown[]}>} items Checklist items.
  * @returns {AuthoringFinding[]}
  */
 export function answerCitationFindings(items) {
   const list = Array.isArray(items) ? items : [];
-  /** @type {Map<string, {answered: boolean, cited: boolean}>} */
+  /** @type {Map<string, {answered: boolean, cited: boolean, certainty: string, tolerance: string}>} */
   const rows = new Map();
   for (const item of list) {
     const at = answerTarget(item);
     if (at === null) continue;
-    if (!rows.has(at.qid)) rows.set(at.qid, { answered: false, cited: false });
+    if (!rows.has(at.qid)) rows.set(at.qid, { answered: false, cited: false, certainty: '', tolerance: '' });
     const row = rows.get(at.qid);
     if (at.field === 'answer_text') {
       if (String(item?.value ?? '').trim() !== '') row.answered = true;
     } else if (at.field === 'option_ids') {
       if (Array.isArray(item?.value) && item.value.length > 0) row.answered = true;
+    } else if (at.field === 'certainty') {
+      row.certainty = String(item?.value ?? '').trim();
+    } else if (at.field === 'tolerance') {
+      row.tolerance = String(item?.value ?? '').trim();
     } else if (!ANSWER_EVIDENCE_FIELDS.has(at.field)) {
       continue;
     }
@@ -710,13 +728,24 @@ export function answerCitationFindings(items) {
   }
   const out = [];
   for (const [qid, row] of rows) {
-    if (row.answered && !row.cited) {
+    if (row.cited) continue;
+    if (row.answered) {
       out.push(
         finding(
           'authoring_answer_uncited',
           `answer:${qid}:answer_text`,
           'error',
           `question ${qid} has an answer but no citation; every answered row must carry at least one citable source on its answer items (answer_text or option_ids).`,
+        ),
+      );
+    } else if (silenceKind(row.certainty, row.tolerance) !== null) {
+      const kind = silenceKind(row.certainty, row.tolerance);
+      out.push(
+        finding(
+          'authoring_silence_uncited',
+          `answer:${qid}:answer_text`,
+          'error',
+          `question ${qid} is recorded as a ${kind} silence (${row.certainty} + ${row.tolerance}) but has no citation; every silence must carry at least one citable source on its answer items (answer_text or option_ids) explaining why the tradition is silent.`,
         ),
       );
     }
@@ -728,19 +757,22 @@ export function answerCitationFindings(items) {
  * Findings for answers whose stated certainty exceeds what their citations can
  * support (§3.3 certainty caps). Primary or settled-scholarship evidence allows
  * Certain; a credible secondary source allows Pretty Sure; contested or only
- * inferred bases allow Leaning. Not Sure is always below the cap. Answers
- * without a citable source are reported by the citation rule instead.
+ * inferred bases allow Leaning. Not Sure is always below the cap. A silence is
+ * judged too: a hostile silence states Certain (Opposed) and needs primary or
+ * strong_secondary evidence; an apathetic silence states Not Sure and never
+ * trips the cap. Answers and silences without a citable source are reported by
+ * the citation rules instead.
  * @param {Array<{target?: string, value?: unknown, sources?: unknown[]}>} items Checklist items.
  * @returns {AuthoringFinding[]}
  */
 export function answerCertaintyCapFindings(items) {
   const list = Array.isArray(items) ? items : [];
-  /** @type {Map<string, {answered: boolean, sources: unknown[], certainty: unknown, raw: string}>} */
+  /** @type {Map<string, {answered: boolean, sources: unknown[], certainty: unknown, tolerance: unknown, raw: string}>} */
   const rows = new Map();
   for (const item of list) {
     const at = answerTarget(item);
     if (at === null) continue;
-    if (!rows.has(at.qid)) rows.set(at.qid, { answered: false, sources: [], certainty: undefined, raw: '' });
+    if (!rows.has(at.qid)) rows.set(at.qid, { answered: false, sources: [], certainty: undefined, tolerance: undefined, raw: '' });
     const row = rows.get(at.qid);
     if (at.field === 'answer_text') {
       if (String(item?.value ?? '').trim() !== '') row.answered = true;
@@ -749,6 +781,8 @@ export function answerCertaintyCapFindings(items) {
     } else if (at.field === 'certainty') {
       row.certainty = item?.value;
       row.raw = item?.raw ?? '';
+    } else if (at.field === 'tolerance') {
+      row.tolerance = item?.value;
     }
     if (
       ANSWER_EVIDENCE_FIELDS.has(at.field) &&
@@ -759,7 +793,8 @@ export function answerCertaintyCapFindings(items) {
   }
   const out = [];
   for (const [qid, row] of rows) {
-    if (!row.answered) continue;
+    const silent = !row.answered && silenceKind(row.certainty, row.tolerance) !== null;
+    if (!row.answered && !silent) continue;
     const cap = certaintyCapFor(row.sources);
     if (cap === null) continue;
     if (typeof row.certainty !== 'string' || !CERTAINTY_ORDER.includes(row.certainty)) continue;
