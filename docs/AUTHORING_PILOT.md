@@ -1,7 +1,8 @@
 # Authoring v2 — pilot report (quick scope, 2026-12-22)
 
-Status: **pilot groundwork done; full authoring pilot not yet run**. Nothing in this
-report changed D1 data except the previously audited DENOM_001 citations.
+Status: **pilot run on 5 denominations (quick scope) applied to local D1 on
+2026-12-22**; exports regenerated. The changes are not committed yet. One wide
+quick-scope pilot for the other 225 denominations has not been run.
 
 ## 1. Baseline recorded before v2 (from local authoring session logs)
 
@@ -118,20 +119,72 @@ Per completed review that averages ~112.9K output tokens and ~15.0M total tokens
    D1. If reviewers rely on the cap rule, these strengths must be upgraded with
    a recorded basis.
 
-## 6. Next steps (proposed)
+## 6. Pilot run — DENOM_032, 068, 102, 144, 153 (quick scope: 30 questions, 120 targets each)
 
-1. Review the flagged split rows (at least DENOM_001 CHR_19 and the packs'
-   multi-option rows) for genuine two-view teaching and adequate evidence —
-   valid splits stay; unsupported ones are corrected. Needs a decided scope
-   from the user.
-2. Run the actual pilot authoring window on 3–5 of these packs via the v2
-   plugin with gold fixtures; score with `eval-gold.mjs`, measure tokens/steps
-   with `authoring-metrics.mjs --since`, and gate on the agreed ≥10× target.
-3. User spot-checks the blind verifier overrides and samples implement verdicts.
-4. Only then extend to the remaining 224 denominations, quick scope first, with
-   the user naming quick/standard/deep each time.
+Method: one isolated worker session per denomination drafted a sparse checklist
+from that denomination's evidence pack; a fresh-context blind verifier received
+only the generated verifier packet and returned per-card verdicts; the lead
+recorded the verdicts as decisions (auto-approving the listed rule-clean items),
+explicitly rejected four listed items that were companions of a rejected card,
+and applied everything through the admin API + export pipeline on local D1
+(backup: `/tmp/theocompass-d1-pre-pilot.sqlite`).
 
-## 7. Commands used
+| ID | Applied changes | Citations recorded | Cards | Verifier: implement / reject | Items implement / reject |
+|---|---|---|---|---|---|
+| DENOM_032 | 8 | 54 | 12 | 12 / 0 | 120 / 0 |
+| DENOM_068 | 16 | 46 | 10 | 9 / 1 | 117 / 3 |
+| DENOM_102 | 22 | 79 | 22 | 21 / 1 | 119 / 1 |
+| DENOM_144 | 16 | 42 | 32 | 28 / 4 | 116 / 4 |
+| DENOM_153 | 35 | 91 | 31 | 28 / 3 | 115 / 5 |
+| **Total** | **97** | **312** | **107** | **98 / 9 (91.6 %)** | **587 / 13** |
+
+- `source_refs` grew from 98 to 410 rows (14 inferred); every recorded source
+  carries a strength. Resulting export: `data/TheoCompass (v2.0) - Denominations & Doctrines_EXPORT.tsv`.
+- 600 items decided: 587 implement, 13 not_implement, 0 pending. All 107 cards
+  were judged by the blind verifier; 9 (8.4 %) were rejected, so the stored data
+  kept the original answer for those items.
+- Card rejections (kept the original data):
+  - 068 `ETH_05:option_ids` — no cited Orthodox source addresses evolution.
+  - 102 `WOR_06:option_ids` — the cited Lutheran symbols do not discuss images.
+  - 144 `ESC_02:option_ids` — the SBC denies an official end-times stance.
+  - 144 `ETH_05:answer_text`, `ETH_05:option_ids` — sources affirm direct
+    creation but never an old universe or progressive creation.
+  - 144 `ETH_09:option_ids` — sources condemn acts/unions, not attraction itself.
+  - 153 `CHR_19:option_ids` — A03 rested only on an unstated inference.
+  - 153 `ESC_02:option_ids` — sources deny Rapture teaching and allow A03 and A04.
+  - 153 `ETH_09:option_ids` — "Fully affirming" outruns the 2024 Discipline's
+    permissive, conscience-protected settlement.
+- Four listed items were explicitly rejected by the lead because they were
+  companions of a rejected card and auto-approving them would have applied the
+  same rejected narrowing through `answer_text` (which clears `option_ids` when
+  set alone): 068 `ETH_05:answer_text`, `ETH_05:certainty`; 153
+  `CHR_19:answer_text`, `ESC_02:answer_text`.
+- Cost (from worker session logs; verifier-session cost not yet measured):
+  the five drafter workers used 392 model steps, 472,888 output tokens and
+  52.95M total tokens in sum — on average **78 steps, 94.6K output tokens and
+  10.6M total tokens per denomination**. Against the baseline in §1 (~112.9K
+  output and ~15.0M total per completed review) that is ~0.84× output and ~0.70×
+  total: **the 10×/100× efficiency target was not reached by this pilot**, which
+  mainly validates the accuracy gate. The lead session and the 5 blind
+  verifiers are not in that figure (the `--since` window also counts the whole
+  lead session, so it overstates pilot cost).
+
+## 7. Next steps (proposed)
+
+1. User spot-checks the 9 blind-verifier rejections (and samples implement
+   verdicts) — the pilot's accuracy evidence so far is the verifier agreement,
+   not an external ground truth.
+2. Close the cost gap before scaling out: the dominant drafter cost is reading
+   the whole evidence pack and emitting card rationales; per-question evidence
+   excerpts and a tighter card threshold are the next cost experiments, to be
+   re-measured on the same 5 packs.
+3. Then extend in small batches (5–10 denominations), quick scope first, with
+   the user naming quick/standard/deep each time; `standard` (30 Q) and `deep`
+   (65 Q) scopes have no pilot yet.
+4. Commit or revert the pilot export (`DENOM_032/068/102/144/153` changes in
+   the export TSV) on the user's decision.
+
+## 8. Commands used
 
 - `node --test --test-reporter=tap test/*.test.mjs` → 112 tests, 110 pass, 2 fail
   (the 2 are the pre-existing CHR_19/15-word baseline failures on the applied
@@ -139,3 +192,7 @@ Per completed review that averages ~112.9K output tokens and ~15.0M total tokens
 - `node scripts/verifier-packet.mjs denomination-data:quick:DENOM_001 [--apply]`
 - `python3` ledger lint: 6 packs × 30 rows, all rows 6 pipe-delimited columns,
   0 `**no citation**`; TODO rows: 032 0, 068 2 (+1 partial), 102 1, 144 2 (+1 partial), 153 1.
+- Pilot: `tc_authoring_checklist_decide` per taskKey → `verifier-packet.mjs <taskKey> --apply /tmp/verdicts-<ID>.json`
+  → `tc_authoring_apply_batch {batchId}` → masters:export 6.5s, build:precomputed 6.0s,
+  generate:seed 0.6s; `sqlite3` verified 312 new `source_refs` rows (410 total) and
+  that rejected rows kept their original values.
