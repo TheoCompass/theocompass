@@ -328,3 +328,41 @@ touch a real admin API or database.
   before the workflow revamp: 30 authoring sessions, 4,031 model steps, 3.96M
   output tokens, 546.7M total tokens; 32 reviews / 574 items rendered 266 cards
   before and 55 cards (9.6%) now, with 0 mechanical items carded.
+
+## Gold set, pilot measurement and blind verification (v2)
+
+- **Gold fixtures** live in `fixtures/gold/<taskKey>.json` (one file per task;
+  `denomination-data_quick_DENOM_001.json` is the seed, frozen from the
+  audited quick review of DENOM_001, 127 items). A fixture stores only
+  `key`, `target`, `label` and the reviewed `value` for every in-scope item.
+- **Accuracy scoring:** `node scripts/eval-gold.mjs --review <review.json>
+  [--min-stance 0.8] [--json]`. It reports item and per-field accuracy,
+  full-stance accuracy (certainty + tolerance + option_ids all exact) and
+  answer-text normalised match plus token-Jaccard similarity. A
+  `not_implement` item counts as its `before` value; pending/implemented
+  items count as their proposed value. Exit code 1 when a gold file or review
+  is unreadable, or when `--min-stance` is set and missed.
+- **Pilot cost window:** `node scripts/authoring-metrics.mjs --since <ISO>
+  [--json]` counts only sessions whose last assistant message is at/after
+  that instant. Record the window start before the pilot and compare the
+  session cost, card count and agreement against the recorded baseline.
+- **Blind verifier packet:** `node scripts/verifier-packet.mjs
+  <review-path|taskKey> [--all] [--out <file>]` writes a fresh-context packet
+  containing only carded items (or every item with `--all`): key, target,
+  label, `before` → `value`, cited evidence with strength, and the question
+  context + options from the cached brief. Rationale, attention score,
+  comment, decision and auto flags are stripped. See
+  `docs/AUTHORING_VERIFIER.md` for the workflow and verdict format.
+- **Verdict scoring:** `node scripts/verifier-packet.mjs <taskKey> --apply
+  <verdicts.json>` compares the fresh verifier's implement / not_implement
+  verdicts with the recorded review decisions and prints agreement and every
+  override with its reason.
+- **Baseline before v2** (recorded 2026-12-22 from the local session logs):
+  88 authoring sessions, 7,038 model steps, 7.11M output tokens, 943.7M total
+  tokens; 63 review files / 1,175 items / 169 cards (14.4%); quick save
+  checklists averaged ~33.9 KB. The sparse-JSON bench reports 77.2% smaller
+  emitted payload across 116 saved reviews; actual token/step/wall-clock gains
+  need the pilot.
+
+Tests: `test/gold.test.mjs` covers the gold fixture, scoring and the blind
+verification packet/verdict scoring.

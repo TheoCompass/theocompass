@@ -12,7 +12,12 @@ import {
   createSourceRef,
   deleteSourceRef,
   fetchSourceRefs,
+  updateSourceRef,
+  SOURCE_STRENGTH_OPTIONS,
+  SOURCE_STRENGTH_SHORT,
   type SourceRef,
+  type SourceStrength,
+  type WrittenSourceStrength,
 } from "../../_source-refs";
 
 const FIELD = "field w-full bg-paper px-3 py-2 text-control text-ink";
@@ -93,6 +98,8 @@ export function SourcesPanel({
   const [url, setUrl] = useState("");
   const [retrievedAt, setRetrievedAt] = useState("");
   const [inferred, setInferred] = useState(false);
+  const [strength, setStrength] = useState<WrittenSourceStrength>("secondary");
+  const [updatingStrengthId, setUpdatingStrengthId] = useState<number | null>(null);
   const [fieldName, setFieldName] = useState(defaultField ?? "");
   const [findings, setFindings] = useState<RuleFinding[]>([]);
   const [warnings, setWarnings] = useState<RuleFinding[]>([]);
@@ -179,11 +186,13 @@ export function SourcesPanel({
         url: inferred || url.trim() === "" ? null : url.trim(),
         retrieved_at: retrievedAt === "" ? null : retrievedAt,
         is_inferred: inferred ? 1 : 0,
+        source_strength: inferred ? "inferred" : strength,
       });
       setCitation("");
       setUrl("");
       setRetrievedAt("");
       setInferred(false);
+      setStrength("secondary");
       setFieldName(defaultField ?? "");
       await refresh();
       setAdding(false);
@@ -235,6 +244,80 @@ export function SourcesPanel({
     }
   }
 
+  async function changeStrength(id: number, value: WrittenSourceStrength): Promise<void> {
+    setFindings([]);
+    setWarnings([]);
+    setError(null);
+    setNotice(null);
+    setUpdatingStrengthId(id);
+    try {
+      await updateSourceRef(code, id, { source_strength: value });
+      await refresh();
+      setNotice("Source strength updated.");
+    } catch (caught: unknown) {
+      if (caught instanceof RuleErrors) {
+        setFindings(caught.errors);
+        setWarnings(caught.warnings);
+      } else {
+        const message = messageOf(caught);
+        if (isCodeRefused(caught)) {
+          forgetModCode();
+          onLockRef.current();
+          return;
+        }
+        setError(message);
+      }
+    } finally {
+      setUpdatingStrengthId(null);
+    }
+  }
+
+  function strengthBadge(ref: SourceRef) {
+    const value: SourceStrength =
+      ref.source_strength ?? (ref.is_inferred === 1 ? "inferred" : "secondary");
+    return (
+      <span
+        className="meta rounded-card border border-rule px-1.5 py-0.5 text-ink-muted"
+        data-testid={`admin-source-strength-badge-${ref.id}`}
+        title={
+          ref.is_inferred === 1
+            ? "Inferred basis — no written source; certainty is capped at Leaning"
+            : `Evidence strength: ${SOURCE_STRENGTH_SHORT[value] ?? value}`
+        }
+      >
+        {SOURCE_STRENGTH_SHORT[value] ?? value}
+      </span>
+    );
+  }
+
+  function strengthSelect(ref: SourceRef) {
+    if (ref.is_inferred === 1) return null;
+    const value: WrittenSourceStrength =
+      ref.source_strength === "primary" ||
+      ref.source_strength === "strong_secondary" ||
+      ref.source_strength === "contested"
+        ? ref.source_strength
+        : "secondary";
+    return (
+      <select
+        aria-label={`Evidence strength for ${ref.citation_text}`}
+        className="field bg-paper px-2 py-0.5 text-micro text-ink"
+        value={value}
+        disabled={updatingStrengthId !== null || deletingId !== null}
+        data-testid={`admin-source-strength-${ref.id}`}
+        onChange={(event) =>
+          void changeStrength(ref.id, event.target.value as WrittenSourceStrength)
+        }
+      >
+        {SOURCE_STRENGTH_OPTIONS.map((option) => (
+          <option key={option.value} value={option.value}>
+            {option.label}
+          </option>
+        ))}
+      </select>
+    );
+  }
+
   return (
     <div className="well p-3" onKeyDown={preventEnterSubmit}>
       <div className="flex flex-wrap items-baseline justify-between gap-2">
@@ -264,14 +347,8 @@ export function SourcesPanel({
               <div className="min-w-0">
                 <p className="flex flex-wrap items-center gap-2 text-control leading-snug text-ink">
                   <span>{ref.citation_text}</span>
-                  {ref.is_inferred === 1 ? (
-                    <span
-                      className="meta rounded-card border border-rule px-1.5 py-0.5 text-ink-muted"
-                      title="Inferred basis — no written source; the basis is in the citation text"
-                    >
-                      Inferred
-                    </span>
-                  ) : null}
+                  {strengthBadge(ref)}
+                  {strengthSelect(ref)}
                 </p>
                 <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-micro text-ink-muted">
                   {ref.field_name !== null ? <span className="num">{ref.field_name}</span> : null}
@@ -330,14 +407,8 @@ export function SourcesPanel({
                       <div className="min-w-0">
                         <p className="flex flex-wrap items-center gap-2 text-control leading-snug text-ink">
                           <span>{ref.citation_text}</span>
-                          {ref.is_inferred === 1 ? (
-                            <span
-                              className="meta rounded-card border border-rule px-1.5 py-0.5 text-ink-muted"
-                              title="Inferred basis — no written source; the basis is in the citation text"
-                            >
-                              Inferred
-                            </span>
-                          ) : null}
+                          {strengthBadge(ref)}
+                          {strengthSelect(ref)}
                         </p>
                         <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-micro text-ink-muted">
                           {ref.retrieved_at !== null ? (
@@ -430,6 +501,7 @@ export function SourcesPanel({
                 data-testid="admin-source-inferred"
                 onChange={(event) => {
                   setInferred(event.target.checked);
+                  setStrength("secondary");
                   if (event.target.checked) setUrl("");
                 }}
               />
@@ -440,6 +512,35 @@ export function SourcesPanel({
                 </span>
               </span>
             </label>
+          </div>
+          <div>
+            <label className={FIELD_LABEL} htmlFor={`${uid}-strength`}>
+              Evidence strength
+            </label>
+            <select
+              id={`${uid}-strength`}
+              className={FIELD}
+              data-testid="admin-source-strength"
+              value={inferred ? "inferred" : strength}
+              disabled={inferred}
+              aria-describedby={`${uid}-strength-hint`}
+              onChange={(event) => setStrength(event.target.value as WrittenSourceStrength)}
+            >
+              {inferred ? (
+                <option value="inferred">Inferred — no written source</option>
+              ) : (
+                SOURCE_STRENGTH_OPTIONS.map((option) => (
+                  <option key={option.value} value={option.value}>
+                    {option.label}
+                  </option>
+                ))
+              )}
+            </select>
+            <p id={`${uid}-strength-hint`} className="mt-1 text-micro text-ink-muted">
+              {inferred
+                ? "An inferred basis caps certainty at Leaning."
+                : "Stronger evidence allows higher certainty (§3.3)."}
+            </p>
           </div>
           <div>
             <label className={FIELD_LABEL} htmlFor={`${uid}-url`}>

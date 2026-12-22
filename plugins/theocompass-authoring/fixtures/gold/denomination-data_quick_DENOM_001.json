@@ -1,0 +1,835 @@
+{
+  "taskKey": "denomination-data:quick:DENOM_001",
+  "phase": "denomination-data",
+  "scope": "quick",
+  "id": "DENOM_001",
+  "title": "Gold standard — DENOM_001 quick scope (profile, 30 answers, stances)",
+  "status": "reviewed-gold",
+  "provenance": "Derived from the applied quick review of DENOM_001 after the source audit docs/audits/2026-12-22-denom001-source-audit.md (commit 81464fe + follow-up citation cleanup in v2 commit 5b2a1c1). Every item was reviewed item by item; all 127 decisions were implement.",
+  "frozenAt": "2026-12-22",
+  "items": [
+    {
+      "key": "profile:name",
+      "target": "denomination:name",
+      "label": "Denomination name",
+      "value": "The Apostolic Church (Early Church)"
+    },
+    {
+      "key": "profile:family",
+      "target": "denomination:family",
+      "label": "Family",
+      "value": "Apostolic & Early Christianity"
+    },
+    {
+      "key": "profile:founded_year",
+      "target": "denomination:founded_year",
+      "label": "Founded year",
+      "value": "c. 30"
+    },
+    {
+      "key": "profile:region_origin",
+      "target": "denomination:region_origin",
+      "label": "Region of origin",
+      "value": "Judea (Jerusalem)"
+    },
+    {
+      "key": "profile:description",
+      "target": "denomination:description",
+      "label": "Description",
+      "value": "The original community of Jesus' followers; initially a sect within Second Temple Judaism practicing temple worship, communal living, and adherence to the Torah while proclaiming Jesus as Messiah."
+    },
+    {
+      "key": "profile:is_active",
+      "target": "denomination:is_active",
+      "label": "Is active",
+      "value": false
+    },
+    {
+      "key": "profile:est_members_global",
+      "target": "denomination:est_members_global",
+      "label": "Estimated members (global)",
+      "value": null
+    },
+    {
+      "key": "q:CHR_01:answer_text",
+      "target": "answer:CHR_01:answer_text",
+      "label": "CHR_01 answer text",
+      "value": "A fellowship of local churches gathered around the Lord's Supper"
+    },
+    {
+      "key": "q:CHR_01:option_ids",
+      "target": "answer:CHR_01:option_ids",
+      "label": "CHR_01 selected option(s)",
+      "value": [
+        "CHR_01_A02"
+      ]
+    },
+    {
+      "key": "q:CHR_01:certainty",
+      "target": "answer:CHR_01:certainty",
+      "label": "CHR_01 certainty",
+      "value": "Pretty Sure"
+    },
+    {
+      "key": "q:CHR_01:tolerance",
+      "target": "answer:CHR_01:tolerance",
+      "label": "CHR_01 tolerance",
+      "value": "Discerning"
+    },
+    {
+      "key": "q:CHR_09:answer_text",
+      "target": "answer:CHR_09:answer_text",
+      "label": "CHR_09 answer text",
+      "value": "No, faithful teaching handed down through ordained leaders is what counts"
+    },
+    {
+      "key": "q:CHR_09:option_ids",
+      "target": "answer:CHR_09:option_ids",
+      "label": "CHR_09 selected option(s)",
+      "value": [
+        "CHR_09_A05"
+      ]
+    },
+    {
+      "key": "q:CHR_09:certainty",
+      "target": "answer:CHR_09:certainty",
+      "label": "CHR_09 certainty",
+      "value": "Pretty Sure"
+    },
+    {
+      "key": "q:CHR_09:tolerance",
+      "target": "answer:CHR_09:tolerance",
+      "label": "CHR_09 tolerance",
+      "value": "Discerning"
+    },
+    {
+      "key": "q:CHR_10:answer_text",
+      "target": "answer:CHR_10:answer_text",
+      "label": "CHR_10 answer text",
+      "value": "Christ alone mediates; every believer has direct access"
+    },
+    {
+      "key": "q:CHR_10:option_ids",
+      "target": "answer:CHR_10:option_ids",
+      "label": "CHR_10 selected option(s)",
+      "value": [
+        "CHR_10_A03"
+      ]
+    },
+    {
+      "key": "q:CHR_10:certainty",
+      "target": "answer:CHR_10:certainty",
+      "label": "CHR_10 certainty",
+      "value": "Certain"
+    },
+    {
+      "key": "q:CHR_10:tolerance",
+      "target": "answer:CHR_10:tolerance",
+      "label": "CHR_10 tolerance",
+      "value": "Opposed"
+    },
+    {
+      "key": "q:CHR_19:answer_text",
+      "target": "answer:CHR_19:answer_text",
+      "label": "CHR_19 answer text",
+      "value": "Never; dividing Christ's church is always a grave sin, When a church officially teaches or tolerates significant doctrinal error"
+    },
+    {
+      "key": "q:CHR_19:option_ids",
+      "target": "answer:CHR_19:option_ids",
+      "label": "CHR_19 selected option(s)",
+      "value": [
+        "CHR_19_A01",
+        "CHR_19_A03"
+      ]
+    },
+    {
+      "key": "q:CHR_19:certainty",
+      "target": "answer:CHR_19:certainty",
+      "label": "CHR_19 certainty",
+      "value": "Leaning"
+    },
+    {
+      "key": "q:CHR_19:tolerance",
+      "target": "answer:CHR_19:tolerance",
+      "label": "CHR_19 tolerance",
+      "value": "Discerning"
+    },
+    {
+      "key": "q:ESC_02:answer_text",
+      "target": "answer:ESC_02:answer_text",
+      "label": "ESC_02 answer text",
+      "value": "No, the Church endures the entire future tribulation"
+    },
+    {
+      "key": "q:ESC_02:option_ids",
+      "target": "answer:ESC_02:option_ids",
+      "label": "ESC_02 selected option(s)",
+      "value": [
+        "ESC_02_A02"
+      ]
+    },
+    {
+      "key": "q:ESC_02:certainty",
+      "target": "answer:ESC_02:certainty",
+      "label": "ESC_02 certainty",
+      "value": "Leaning"
+    },
+    {
+      "key": "q:ESC_02:tolerance",
+      "target": "answer:ESC_02:tolerance",
+      "label": "ESC_02 tolerance",
+      "value": "Discerning"
+    },
+    {
+      "key": "q:ESC_06:answer_text",
+      "target": "answer:ESC_06:answer_text",
+      "label": "ESC_06 answer text",
+      "value": "Immediate, conscious presence with God in heaven"
+    },
+    {
+      "key": "q:ESC_06:option_ids",
+      "target": "answer:ESC_06:option_ids",
+      "label": "ESC_06 selected option(s)",
+      "value": [
+        "ESC_06_A01"
+      ]
+    },
+    {
+      "key": "q:ESC_06:certainty",
+      "target": "answer:ESC_06:certainty",
+      "label": "ESC_06 certainty",
+      "value": "Pretty Sure"
+    },
+    {
+      "key": "q:ESC_06:tolerance",
+      "target": "answer:ESC_06:tolerance",
+      "label": "ESC_06 tolerance",
+      "value": "Discerning"
+    },
+    {
+      "key": "q:ESC_07:answer_text",
+      "target": "answer:ESC_07:answer_text",
+      "label": "ESC_07 answer text",
+      "value": "An eternal state of conscious suffering and condemnation"
+    },
+    {
+      "key": "q:ESC_07:option_ids",
+      "target": "answer:ESC_07:option_ids",
+      "label": "ESC_07 selected option(s)",
+      "value": [
+        "ESC_07_A01"
+      ]
+    },
+    {
+      "key": "q:ESC_07:certainty",
+      "target": "answer:ESC_07:certainty",
+      "label": "ESC_07 certainty",
+      "value": "Pretty Sure"
+    },
+    {
+      "key": "q:ESC_07:tolerance",
+      "target": "answer:ESC_07:tolerance",
+      "label": "ESC_07 tolerance",
+      "value": "Discerning"
+    },
+    {
+      "key": "q:ETH_01:answer_text",
+      "target": "answer:ETH_01:answer_text",
+      "label": "ETH_01 answer text",
+      "value": "The teachings of Jesus, discerned by the local community"
+    },
+    {
+      "key": "q:ETH_01:option_ids",
+      "target": "answer:ETH_01:option_ids",
+      "label": "ETH_01 selected option(s)",
+      "value": [
+        "ETH_01_A07"
+      ]
+    },
+    {
+      "key": "q:ETH_01:certainty",
+      "target": "answer:ETH_01:certainty",
+      "label": "ETH_01 certainty",
+      "value": "Pretty Sure"
+    },
+    {
+      "key": "q:ETH_01:tolerance",
+      "target": "answer:ETH_01:tolerance",
+      "label": "ETH_01 tolerance",
+      "value": "Discerning"
+    },
+    {
+      "key": "q:ETH_05:answer_text",
+      "target": "answer:ETH_05:answer_text",
+      "label": "ETH_05 answer text",
+      "value": "Six literal days and a recent, young creation"
+    },
+    {
+      "key": "q:ETH_05:option_ids",
+      "target": "answer:ETH_05:option_ids",
+      "label": "ETH_05 selected option(s)",
+      "value": [
+        "ETH_05_A01"
+      ]
+    },
+    {
+      "key": "q:ETH_05:certainty",
+      "target": "answer:ETH_05:certainty",
+      "label": "ETH_05 certainty",
+      "value": "Leaning"
+    },
+    {
+      "key": "q:ETH_05:tolerance",
+      "target": "answer:ETH_05:tolerance",
+      "label": "ETH_05 tolerance",
+      "value": "Charitable"
+    },
+    {
+      "key": "q:ETH_06:answer_text",
+      "target": "answer:ETH_06:answer_text",
+      "label": "ETH_06 answer text",
+      "value": "Christians must always refuse violence and military service"
+    },
+    {
+      "key": "q:ETH_06:option_ids",
+      "target": "answer:ETH_06:option_ids",
+      "label": "ETH_06 selected option(s)",
+      "value": [
+        "ETH_06_A01"
+      ]
+    },
+    {
+      "key": "q:ETH_06:certainty",
+      "target": "answer:ETH_06:certainty",
+      "label": "ETH_06 certainty",
+      "value": "Pretty Sure"
+    },
+    {
+      "key": "q:ETH_06:tolerance",
+      "target": "answer:ETH_06:tolerance",
+      "label": "ETH_06 tolerance",
+      "value": "Opposed"
+    },
+    {
+      "key": "q:ETH_09:answer_text",
+      "target": "answer:ETH_09:answer_text",
+      "label": "ETH_09 answer text",
+      "value": "Both same-sex attraction and the acts are inherently sinful"
+    },
+    {
+      "key": "q:ETH_09:option_ids",
+      "target": "answer:ETH_09:option_ids",
+      "label": "ETH_09 selected option(s)",
+      "value": [
+        "ETH_09_A01"
+      ]
+    },
+    {
+      "key": "q:ETH_09:certainty",
+      "target": "answer:ETH_09:certainty",
+      "label": "ETH_09 certainty",
+      "value": "Certain"
+    },
+    {
+      "key": "q:ETH_09:tolerance",
+      "target": "answer:ETH_09:tolerance",
+      "label": "ETH_09 tolerance",
+      "value": "Opposed"
+    },
+    {
+      "key": "q:GOD_01:answer_text",
+      "target": "answer:GOD_01:answer_text",
+      "label": "GOD_01 answer text",
+      "value": "One God existing as three distinct, equal persons"
+    },
+    {
+      "key": "q:GOD_01:option_ids",
+      "target": "answer:GOD_01:option_ids",
+      "label": "GOD_01 selected option(s)",
+      "value": [
+        "GOD_01_A01"
+      ]
+    },
+    {
+      "key": "q:GOD_01:certainty",
+      "target": "answer:GOD_01:certainty",
+      "label": "GOD_01 certainty",
+      "value": "Pretty Sure"
+    },
+    {
+      "key": "q:GOD_01:tolerance",
+      "target": "answer:GOD_01:tolerance",
+      "label": "GOD_01 tolerance",
+      "value": "Discerning"
+    },
+    {
+      "key": "q:MET_03:answer_text",
+      "target": "answer:MET_03:answer_text",
+      "label": "MET_03 answer text",
+      "value": "The Bible is scientifically and historically accurate as written"
+    },
+    {
+      "key": "q:MET_03:option_ids",
+      "target": "answer:MET_03:option_ids",
+      "label": "MET_03 selected option(s)",
+      "value": [
+        "MET_03_A01"
+      ]
+    },
+    {
+      "key": "q:MET_03:certainty",
+      "target": "answer:MET_03:certainty",
+      "label": "MET_03 certainty",
+      "value": "Pretty Sure"
+    },
+    {
+      "key": "q:MET_03:tolerance",
+      "target": "answer:MET_03:tolerance",
+      "label": "MET_03 tolerance",
+      "value": "Discerning"
+    },
+    {
+      "key": "q:MET_04:answer_text",
+      "target": "answer:MET_04:answer_text",
+      "label": "MET_04 answer text",
+      "value": "Embodying the peaceful, counter-cultural reign of God on earth"
+    },
+    {
+      "key": "q:MET_04:option_ids",
+      "target": "answer:MET_04:option_ids",
+      "label": "MET_04 selected option(s)",
+      "value": [
+        "MET_04_A08"
+      ]
+    },
+    {
+      "key": "q:MET_04:certainty",
+      "target": "answer:MET_04:certainty",
+      "label": "MET_04 certainty",
+      "value": "Pretty Sure"
+    },
+    {
+      "key": "q:MET_04:tolerance",
+      "target": "answer:MET_04:tolerance",
+      "label": "MET_04 tolerance",
+      "value": "Discerning"
+    },
+    {
+      "key": "q:SAC_02:answer_text",
+      "target": "answer:SAC_02:answer_text",
+      "label": "SAC_02 answer text",
+      "value": "Baptism itself gives new birth and washes away sin the moment the water is applied."
+    },
+    {
+      "key": "q:SAC_02:option_ids",
+      "target": "answer:SAC_02:option_ids",
+      "label": "SAC_02 selected option(s)",
+      "value": [
+        "SAC_02_A01"
+      ]
+    },
+    {
+      "key": "q:SAC_02:certainty",
+      "target": "answer:SAC_02:certainty",
+      "label": "SAC_02 certainty",
+      "value": "Pretty Sure"
+    },
+    {
+      "key": "q:SAC_02:tolerance",
+      "target": "answer:SAC_02:tolerance",
+      "label": "SAC_02 tolerance",
+      "value": "Discerning"
+    },
+    {
+      "key": "q:SAC_03:answer_text",
+      "target": "answer:SAC_03:answer_text",
+      "label": "SAC_03 answer text",
+      "value": "Believers making a conscious, personal profession of faith"
+    },
+    {
+      "key": "q:SAC_03:option_ids",
+      "target": "answer:SAC_03:option_ids",
+      "label": "SAC_03 selected option(s)",
+      "value": [
+        "SAC_03_A03"
+      ]
+    },
+    {
+      "key": "q:SAC_03:certainty",
+      "target": "answer:SAC_03:certainty",
+      "label": "SAC_03 certainty",
+      "value": "Pretty Sure"
+    },
+    {
+      "key": "q:SAC_03:tolerance",
+      "target": "answer:SAC_03:tolerance",
+      "label": "SAC_03 tolerance",
+      "value": "Discerning"
+    },
+    {
+      "key": "q:SAL_03:answer_text",
+      "target": "answer:SAL_03:answer_text",
+      "label": "SAL_03 answer text",
+      "value": "A victory over death and evil powers"
+    },
+    {
+      "key": "q:SAL_03:option_ids",
+      "target": "answer:SAL_03:option_ids",
+      "label": "SAL_03 selected option(s)",
+      "value": [
+        "SAL_03_A02"
+      ]
+    },
+    {
+      "key": "q:SAL_03:certainty",
+      "target": "answer:SAL_03:certainty",
+      "label": "SAL_03 certainty",
+      "value": "Pretty Sure"
+    },
+    {
+      "key": "q:SAL_03:tolerance",
+      "target": "answer:SAL_03:tolerance",
+      "label": "SAL_03 tolerance",
+      "value": "Charitable"
+    },
+    {
+      "key": "q:SAL_06:answer_text",
+      "target": "answer:SAL_06:answer_text",
+      "label": "SAL_06 answer text",
+      "value": "God initiates salvation; the weakened will must cooperate with grace"
+    },
+    {
+      "key": "q:SAL_06:option_ids",
+      "target": "answer:SAL_06:option_ids",
+      "label": "SAL_06 selected option(s)",
+      "value": [
+        "SAL_06_A05"
+      ]
+    },
+    {
+      "key": "q:SAL_06:certainty",
+      "target": "answer:SAL_06:certainty",
+      "label": "SAL_06 certainty",
+      "value": "Leaning"
+    },
+    {
+      "key": "q:SAL_06:tolerance",
+      "target": "answer:SAL_06:tolerance",
+      "label": "SAL_06 tolerance",
+      "value": "Discerning"
+    },
+    {
+      "key": "q:SAL_07:answer_text",
+      "target": "answer:SAL_07:answer_text",
+      "label": "SAL_07 answer text",
+      "value": "An inward transformation through grace, requiring love and good works"
+    },
+    {
+      "key": "q:SAL_07:option_ids",
+      "target": "answer:SAL_07:option_ids",
+      "label": "SAL_07 selected option(s)",
+      "value": [
+        "SAL_07_A08"
+      ]
+    },
+    {
+      "key": "q:SAL_07:certainty",
+      "target": "answer:SAL_07:certainty",
+      "label": "SAL_07 certainty",
+      "value": "Pretty Sure"
+    },
+    {
+      "key": "q:SAL_07:tolerance",
+      "target": "answer:SAL_07:tolerance",
+      "label": "SAL_07 tolerance",
+      "value": "Discerning"
+    },
+    {
+      "key": "q:SAL_08:answer_text",
+      "target": "answer:SAL_08:answer_text",
+      "label": "SAL_08 answer text",
+      "value": "Faith, repentance, and water baptism"
+    },
+    {
+      "key": "q:SAL_08:option_ids",
+      "target": "answer:SAL_08:option_ids",
+      "label": "SAL_08 selected option(s)",
+      "value": [
+        "SAL_08_A04"
+      ]
+    },
+    {
+      "key": "q:SAL_08:certainty",
+      "target": "answer:SAL_08:certainty",
+      "label": "SAL_08 certainty",
+      "value": "Pretty Sure"
+    },
+    {
+      "key": "q:SAL_08:tolerance",
+      "target": "answer:SAL_08:tolerance",
+      "label": "SAL_08 tolerance",
+      "value": "Opposed"
+    },
+    {
+      "key": "q:SAL_14:answer_text",
+      "target": "answer:SAL_14:answer_text",
+      "label": "SAL_14 answer text",
+      "value": "Yes, conscious faith in Christ during this life is strictly required"
+    },
+    {
+      "key": "q:SAL_14:option_ids",
+      "target": "answer:SAL_14:option_ids",
+      "label": "SAL_14 selected option(s)",
+      "value": [
+        "SAL_14_A01"
+      ]
+    },
+    {
+      "key": "q:SAL_14:certainty",
+      "target": "answer:SAL_14:certainty",
+      "label": "SAL_14 certainty",
+      "value": "Certain"
+    },
+    {
+      "key": "q:SAL_14:tolerance",
+      "target": "answer:SAL_14:tolerance",
+      "label": "SAL_14 tolerance",
+      "value": "Opposed"
+    },
+    {
+      "key": "q:SCR_01:answer_text",
+      "target": "answer:SCR_01:answer_text",
+      "label": "SCR_01 answer text",
+      "value": "Scripture and Tradition as one inseparable authority"
+    },
+    {
+      "key": "q:SCR_01:option_ids",
+      "target": "answer:SCR_01:option_ids",
+      "label": "SCR_01 selected option(s)",
+      "value": [
+        "SCR_01_A04"
+      ]
+    },
+    {
+      "key": "q:SCR_01:certainty",
+      "target": "answer:SCR_01:certainty",
+      "label": "SCR_01 certainty",
+      "value": "Pretty Sure"
+    },
+    {
+      "key": "q:SCR_01:tolerance",
+      "target": "answer:SCR_01:tolerance",
+      "label": "SCR_01 tolerance",
+      "value": "Discerning"
+    },
+    {
+      "key": "q:SCR_02:answer_text",
+      "target": "answer:SCR_02:answer_text",
+      "label": "SCR_02 answer text",
+      "value": "Every word guided by God through human authors"
+    },
+    {
+      "key": "q:SCR_02:option_ids",
+      "target": "answer:SCR_02:option_ids",
+      "label": "SCR_02 selected option(s)",
+      "value": [
+        "SCR_02_A02"
+      ]
+    },
+    {
+      "key": "q:SCR_02:certainty",
+      "target": "answer:SCR_02:certainty",
+      "label": "SCR_02 certainty",
+      "value": "Pretty Sure"
+    },
+    {
+      "key": "q:SCR_02:tolerance",
+      "target": "answer:SCR_02:tolerance",
+      "label": "SCR_02 tolerance",
+      "value": "Discerning"
+    },
+    {
+      "key": "q:SCR_07:answer_text",
+      "target": "answer:SCR_07:answer_text",
+      "label": "SCR_07 answer text",
+      "value": "Prophetic gifts continue but are subject to Scripture"
+    },
+    {
+      "key": "q:SCR_07:option_ids",
+      "target": "answer:SCR_07:option_ids",
+      "label": "SCR_07 selected option(s)",
+      "value": [
+        "SCR_07_A05"
+      ]
+    },
+    {
+      "key": "q:SCR_07:certainty",
+      "target": "answer:SCR_07:certainty",
+      "label": "SCR_07 certainty",
+      "value": "Pretty Sure"
+    },
+    {
+      "key": "q:SCR_07:tolerance",
+      "target": "answer:SCR_07:tolerance",
+      "label": "SCR_07 tolerance",
+      "value": "Discerning"
+    },
+    {
+      "key": "q:SCR_09:answer_text",
+      "target": "answer:SCR_09:answer_text",
+      "label": "SCR_09 answer text",
+      "value": "A divinely chosen messenger or governing body"
+    },
+    {
+      "key": "q:SCR_09:option_ids",
+      "target": "answer:SCR_09:option_ids",
+      "label": "SCR_09 selected option(s)",
+      "value": [
+        "SCR_09_A01"
+      ]
+    },
+    {
+      "key": "q:SCR_09:certainty",
+      "target": "answer:SCR_09:certainty",
+      "label": "SCR_09 certainty",
+      "value": "Pretty Sure"
+    },
+    {
+      "key": "q:SCR_09:tolerance",
+      "target": "answer:SCR_09:tolerance",
+      "label": "SCR_09 tolerance",
+      "value": "Discerning"
+    },
+    {
+      "key": "q:WOR_05:answer_text",
+      "target": "answer:WOR_05:answer_text",
+      "label": "WOR_05 answer text",
+      "value": "Emotions are valid, but truth and order must lead"
+    },
+    {
+      "key": "q:WOR_05:option_ids",
+      "target": "answer:WOR_05:option_ids",
+      "label": "WOR_05 selected option(s)",
+      "value": [
+        "WOR_05_A02"
+      ]
+    },
+    {
+      "key": "q:WOR_05:certainty",
+      "target": "answer:WOR_05:certainty",
+      "label": "WOR_05 certainty",
+      "value": "Pretty Sure"
+    },
+    {
+      "key": "q:WOR_05:tolerance",
+      "target": "answer:WOR_05:tolerance",
+      "label": "WOR_05 tolerance",
+      "value": "Discerning"
+    },
+    {
+      "key": "q:WOR_06:answer_text",
+      "target": "answer:WOR_06:answer_text",
+      "label": "WOR_06 answer text",
+      "value": "All religious images of the divine must be strictly avoided"
+    },
+    {
+      "key": "q:WOR_06:option_ids",
+      "target": "answer:WOR_06:option_ids",
+      "label": "WOR_06 selected option(s)",
+      "value": [
+        "WOR_06_A01"
+      ]
+    },
+    {
+      "key": "q:WOR_06:certainty",
+      "target": "answer:WOR_06:certainty",
+      "label": "WOR_06 certainty",
+      "value": "Certain"
+    },
+    {
+      "key": "q:WOR_06:tolerance",
+      "target": "answer:WOR_06:tolerance",
+      "label": "WOR_06 tolerance",
+      "value": "Opposed"
+    },
+    {
+      "key": "q:WOR_08:answer_text",
+      "target": "answer:WOR_08:answer_text",
+      "label": "WOR_08 answer text",
+      "value": "Active today, but practiced with careful order"
+    },
+    {
+      "key": "q:WOR_08:option_ids",
+      "target": "answer:WOR_08:option_ids",
+      "label": "WOR_08 selected option(s)",
+      "value": [
+        "WOR_08_A04"
+      ]
+    },
+    {
+      "key": "q:WOR_08:certainty",
+      "target": "answer:WOR_08:certainty",
+      "label": "WOR_08 certainty",
+      "value": "Certain"
+    },
+    {
+      "key": "q:WOR_08:tolerance",
+      "target": "answer:WOR_08:tolerance",
+      "label": "WOR_08 tolerance",
+      "value": "Discerning"
+    },
+    {
+      "key": "q:WOR_20:answer_text",
+      "target": "answer:WOR_20:answer_text",
+      "label": "WOR_20 answer text",
+      "value": "Mother of God, later had other children, not prayed to"
+    },
+    {
+      "key": "q:WOR_20:option_ids",
+      "target": "answer:WOR_20:option_ids",
+      "label": "WOR_20 selected option(s)",
+      "value": [
+        "WOR_20_A04"
+      ]
+    },
+    {
+      "key": "q:WOR_20:certainty",
+      "target": "answer:WOR_20:certainty",
+      "label": "WOR_20 certainty",
+      "value": "Leaning"
+    },
+    {
+      "key": "q:WOR_20:tolerance",
+      "target": "answer:WOR_20:tolerance",
+      "label": "WOR_20 tolerance",
+      "value": "Charitable"
+    },
+    {
+      "key": "q:WOR_21:answer_text",
+      "target": "answer:WOR_21:answer_text",
+      "label": "WOR_21 answer text",
+      "value": "Honored as historical examples, but we pray only to God"
+    },
+    {
+      "key": "q:WOR_21:option_ids",
+      "target": "answer:WOR_21:option_ids",
+      "label": "WOR_21 selected option(s)",
+      "value": [
+        "WOR_21_A04"
+      ]
+    },
+    {
+      "key": "q:WOR_21:certainty",
+      "target": "answer:WOR_21:certainty",
+      "label": "WOR_21 certainty",
+      "value": "Pretty Sure"
+    },
+    {
+      "key": "q:WOR_21:tolerance",
+      "target": "answer:WOR_21:tolerance",
+      "label": "WOR_21 tolerance",
+      "value": "Discerning"
+    }
+  ]
+}

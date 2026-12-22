@@ -16,8 +16,35 @@ export interface SourceRef {
   retrieved_at: string | null;
   /** 1 when this reference is an inferred basis (no written source, URL empty). */
   is_inferred: number;
+  /** Evidence strength: what certainty this citation can support (rules §3.3). */
+  source_strength: SourceStrength;
   created_at: string;
 }
+
+/** Evidence strength vocabulary, owned by shared/rules/provenance.js. */
+export const WRITTEN_SOURCE_STRENGTHS = [
+  "primary",
+  "strong_secondary",
+  "secondary",
+  "contested",
+] as const;
+export type WrittenSourceStrength = (typeof WRITTEN_SOURCE_STRENGTHS)[number];
+export type SourceStrength = WrittenSourceStrength | "inferred";
+
+export const SOURCE_STRENGTH_SHORT: Record<SourceStrength, string> = {
+  primary: "Primary",
+  strong_secondary: "Strong secondary",
+  secondary: "Secondary",
+  contested: "Contested",
+  inferred: "Inferred",
+};
+
+export const SOURCE_STRENGTH_OPTIONS: Array<{ value: WrittenSourceStrength; label: string }> = [
+  { value: "primary", label: "Primary — official document" },
+  { value: "strong_secondary", label: "Strong secondary — settled scholarship" },
+  { value: "secondary", label: "Secondary — credible source (default)" },
+  { value: "contested", label: "Contested — debated secondary source" },
+];
 
 export interface SourceRefList {
   ok: boolean;
@@ -39,10 +66,14 @@ export interface SourceRefInput {
   url?: string | null;
   retrieved_at?: string | null;
   is_inferred?: boolean | number;
+  source_strength?: SourceStrength;
 }
 
 export type SourceRefPatch = Partial<
-  Pick<SourceRefInput, "field_name" | "citation_text" | "url" | "retrieved_at" | "is_inferred">
+  Pick<
+    SourceRefInput,
+    "field_name" | "citation_text" | "url" | "retrieved_at" | "is_inferred" | "source_strength"
+  >
 >;
 
 /**

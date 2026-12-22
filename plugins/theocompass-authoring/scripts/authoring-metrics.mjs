@@ -17,7 +17,9 @@
  *
  * Usage:
  *   node scripts/authoring-metrics.mjs [--json] [--exclude <substr,...>]
- *        [--before <ISO date>] [--sessions <dir>] [--reviews <dir>]
+ *        [--before <ISO date>] [--since <ISO date>] [--sessions <dir>] [--reviews <dir>]
+ * `--since` keeps only sessions whose last assistant message is at/after that
+ * instant, so a pilot window can be measured against the recorded baseline.
  */
 import { execFileSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
@@ -35,6 +37,7 @@ function parseArgs(argv) {
     if (arg === '--json') out.json = true;
     else if (arg === '--exclude') out.exclude = (argv[++i] ?? '').split(',').map((s) => s.trim()).filter(Boolean);
     else if (arg === '--before') out.before = Date.parse(argv[++i] ?? '');
+    else if (arg === '--since') out.since = Date.parse(argv[++i] ?? '');
     else if (arg === '--sessions') out.sessions = resolve(argv[++i] ?? '');
     else if (arg === '--reviews') out.reviews = resolve(argv[++i] ?? '');
     else throw new Error(`Unknown argument: ${arg}`);
@@ -44,12 +47,12 @@ function parseArgs(argv) {
 
 /**
  * Sum session-log usage for the sessions that used the authoring workflow.
- * @param {{sessions?: string, exclude?: string[], before?: number}} options
+ * @param {{sessions?: string, exclude?: string[], before?: number, since?: number}} options
  * @returns {{ok: boolean, error?: string, sessionsDir: string, sessions: number, steps: number,
  *   tokens: {input: number, output: number, cacheRead: number, total: number},
  *   toolCalls: number, toolCallsByName: Record<string, number>}}
  */
-export function collectSessionMetrics({ sessions, exclude = [], before } = {}) {
+export function collectSessionMetrics({ sessions, exclude = [], before, since } = {}) {
   const dir = sessions ?? join(homedir(), '.dsh', 'sessions', `--${ROOT.slice(1).replaceAll('/', '-')}--`);
   const result = {
     ok: true,
@@ -98,6 +101,7 @@ export function collectSessionMetrics({ sessions, exclude = [], before } = {}) {
       }
     }
     if (before !== undefined && Number.isFinite(before) && last > before) continue;
+    if (since !== undefined && Number.isFinite(since) && last < since) continue;
     result.sessions += 1;
     result.steps += steps;
     for (const key of Object.keys(tokens)) result.tokens[key] += tokens[key];
@@ -168,7 +172,7 @@ const fmt = (n) => (typeof n === 'number' ? n.toLocaleString('en-US') : String(n
 const pct = (part, whole) => (whole > 0 ? `${((part / whole) * 100).toFixed(1)}%` : 'n/a');
 
 /**
- * @param {{json?: boolean, sessions?: string, exclude?: string[], before?: number, reviews?: string}} options
+ * @param {{json?: boolean, sessions?: string, exclude?: string[], before?: number, since?: number, reviews?: string}} options
  * @returns {{sessions: object, reviews: object}}
  */
 export function runMetrics(options = {}) {
