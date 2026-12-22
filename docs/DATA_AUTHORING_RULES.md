@@ -375,6 +375,13 @@ The answers are what a denomination actually **holds**; what it merely
     this question. A silence without such a source is an error
     (`authoring_silence_uncited`), just like an uncited answer.
   - An answered row always carries all three: answer + certainty + tolerance.
+  - **Silence is never a neutral default.** It is a positive judgement that the most
+    probable stance *is* silence (the question does not apply, or the tradition rejects
+    its premise), not a placeholder for missing evidence. "No attestation found" alone
+    is not a reason for silence. A midpoint is not neutral: it scores 50 — far from
+    denominations at the poles and close to centrist bodies — so recording silence for
+    an unknown row silently biases every comparison. Prefer the most probable stance
+    (§3.3 Inference).
 
 **Certainty** — how certain it is that the denomination holds this stance.
 This is confidence that the denomination actually holds the stance (official
@@ -429,13 +436,21 @@ split they are shared by all the selected options and are not split per option.
   "debated" and its certainty is capped (below).
 - **No limit on the number of sources**: add every reliable source, most
   authoritative first.
-- **Inference when no primary source is found** — a probable stance may be
-  inferred from historical/theological context, with certainty reduced in
-  proportion to how certain the inference is. Always check that the inference
-  is probably a real fact rather than a stereotype. Never record a stereotype.
-  An approximate stance is better than silence when the question applies; leave
-  the answer blank only when the question truly does not apply (which is
-  recorded as apathetic silence, §3.2).
+- **Order of evidence: primary → solid secondary → inference.** When no primary
+  source is found, first seek a solid secondary source (settled scholarship,
+  reference works, surveys). If none supports a stance, infer the most probable
+  stance from the denomination's context: family, founding setting, accepted
+  authorities, practices and what it explicitly rejects. Set certainty at most
+  `Leaning` and attach an inferred citation whose title states the basis
+  (`{title, inferred: true}`). Always check that the inference is probably a
+  real fact rather than a stereotype; never record a stereotype.
+  **A probable inferred stance at low certainty is always better than a neutral
+  stance.** A midpoint is not neutral: 50 diverges from denominations at the
+  poles and converges to denominations at 50, which is not always true. A
+  silence remains an allowed outcome — the most probable stance may itself be
+  silence (§3.2), and it still needs a source/justification explaining why —
+  but never use silence, a blank row or a midpoint as a fallback for missing
+  evidence. Never treat an answer as neutral.
 - **Inferred flag** — every inferred stance must be flagged so the reviewer
   can filter it. This requires a new `is_inferred` column on `source_refs`
   (inference with no written source: a provenance row whose citation text

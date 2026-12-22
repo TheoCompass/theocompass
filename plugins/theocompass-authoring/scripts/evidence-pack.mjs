@@ -59,7 +59,7 @@ export function buildEvidenceSkeleton(db, id) {
     const ev = rs.map((x) => `${esc(x.citation_text)} (${x.source_strength || 'secondary'})`).join('; ') || '**no citation**';
     out.push(`| ${r.question_id} | ${esc(r.full_text)} | ${esc(r.certainty)} / ${esc(r.tolerance)} | ${esc(r.answer_text)} | ${ev} |`);
   }
-  out.push('', '## 4. Gaps, cautions and open questions', '', 'TODO: researcher — questions with no written source yet (candidates unverified), wording that outruns the evidence, inferred items (always inferred, certainty capped at Leaning).', '');
+  out.push('', '## 4. Gaps, cautions and open questions', '', 'TODO: researcher — questions with no written source yet, wording that outruns the evidence, inferred items (always inferred, certainty capped at Leaning). NEVER fill a gap with silence by default: silence is not a neutral midpoint. For each unattested question: seek a solid secondary source, then infer the most probable stance from the denomination\'s context (Leaning + inferred citation stating the basis). Record a silence only when the most probable stance is genuinely silence (the question does not apply, or the tradition rejects its premise) and say why.', '');
   return { markdown: out.join('\n') + '\n', questions: qs.length, refs: refs.length, denomination: d };
 }
 

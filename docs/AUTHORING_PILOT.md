@@ -333,3 +333,24 @@ refs; the five reviews are back to the applied pilot state).
 spilled context result) and save-error retries dominate the remaining steps.
 Slimming the `tc_authoring_context` output and surfacing the word/technical-term
 rule failures before saving are the obvious next levers.
+
+## 10. One-pass rework and never-neutral policy (2026-12-22)
+
+Full details: [AUTHORING_ONEPASS.md](./AUTHORING_ONEPASS.md).
+
+- Policy: docs/DATA_AUTHORING_RULES.md §3.2–3.3, brief.js `DENOMINATION_RULES`
+  (digest `2026-12-22.4`) and evidence-pack gaps now forbid silence/midpoint
+  as a fallback when evidence is missing; order is primary → solid secondary
+  → inferred probable stance (`Leaning` + inferred citation stating the
+  basis). Silence remains only a justified positive judgement.
+- Workflow: `scripts/onepass.mjs prompt|save` (single tool-less subagent, one
+  JSON reply, deterministic validation + sparse proposals). Rework targets =
+  lazy silences ∪ legacy dirty answered rows (overlong / concatenated /
+  uncited); untouched answered rows keep their stored citations.
+- Run on DENOM_002…010 quick by one child session: 170 rows reworked (all
+  Leaning + inferred citation, 0 silences), saved as pending review items,
+  not applied. Child cost 758,924 total / 105,488 output / 4 steps for 9
+  denominations → per denomination 84.3K total, 11.7K output, 0.44 steps:
+  ≈41× fewer total tokens and ≈62× fewer steps than the clean pilot, ≈178×
+  fewer total tokens than the §1 baseline. Not 100× vs the clean pilot —
+  the harness per-turn prefix (~84–91K cached tokens) is now the binding floor.
