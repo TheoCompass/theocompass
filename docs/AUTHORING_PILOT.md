@@ -273,3 +273,63 @@ score-6 change on the card list — a small accuracy gain, not a cost saving.
   excerpt files (`_index.md` first) so workers open only the excerpts they need.
 - The clean-run budget to beat: baseline §1 ~112.9K output / ~15.0M total per
   completed review; pilot-drafters (contaminated) 94.6K output / 10.6M total.
+
+## 9. Clean re-measurement after the harness restart (2026-12-22)
+
+After `cbb6b74` the harness was restarted, so the committed plugin build was
+loaded. Same five packs, same quick scope, fresh context.
+
+**Setup.** Local D1 was temporarily restored to the pre-pilot snapshot (98
+`source_refs`), the five post-pilot review/brief files were parked, the
+evidence excerpts were regenerated with the committed script, and the local
+admin API was started. Five fresh drafter subagents (one per pack, no shared
+context) were each given only their taskKey and the same instructions: call
+`tc_authoring_context` once, read `_index.md` first and then only the
+per-question excerpts needed, save once with sparse `proposals` via
+`tc_authoring_checklist_save`; no `decide` / `apply` / `export`, no repo
+edits, no scripts. Window 15:46:53Z–15:51:29Z (review files created 15:47:12Z).
+Post-pilot D1/reviews/briefs were then restored (409 `denomination_answers`
+refs; the five reviews are back to the applied pilot state).
+
+| Pack | Steps (old → clean) | Output tokens (old → clean) | Total tokens (old → clean) |
+|---|---|---|---|
+| DENOM_032 | 81 → 15 | 94,567 → 37,895 | 10.93M → 1.77M |
+| DENOM_068 | 103 → 26 | 87,203 → 41,656 | 14.26M → 3.10M |
+| DENOM_102 | 62 → 33 | 73,211 → 52,387 | 7.75M → 4.21M |
+| DENOM_144 | 66 → 21 | 88,407 → 37,523 | 8.69M → 2.36M |
+| DENOM_153 | 80 → 42 | 129,500 → 65,329 | 11.32M → 5.72M |
+| **Total (avg per pack)** | **392 → 137** (78.4 → 27.4) | **472,888 → 234,790** (94,578 → 46,958) | **52.95M → 17.17M** (10.59M → 3.43M) |
+
+- Steps −65.1 % (2.86× fewer), output tokens −50.3 % (2.01× fewer), total
+  tokens −67.6 % (3.08× fewer); tool calls 396 → 246 (−37.9 %); bash
+  298 → 75 (−74.8 %).
+- Against the §1 baseline (~112.9K output / ~15.0M total per completed
+  review): output −58.4 % (2.4× fewer), total −77.1 % (4.4× fewer).
+  **Not** the 100× target — a real but single-digit-factor gain.
+
+**Was it clean?**
+
+- All five reviews were saved natively with sparse `proposals`
+  (32 / 45 / 51 / 46 / 44 proposals → 120 items each); no proposal-building
+  scripts, no plugin-library drives via Node, no repo edits, no
+  `decide` / `apply` / `export`. Four of nine save attempts were rejected by
+  real rule validation and fixed in-conversation: DENOM_032 (2 answer_text
+  word-length), DENOM_144 (2 word-length), DENOM_153 (8 word-length, then the
+  technical term "penal substitution" on SAL_03); DENOM_068 and DENOM_102
+  saved first try.
+- Remaining non-model overhead: of 75 bash calls, 35 were workers reading the
+  oversized brief (the ~69 KB JSON / spilled `tc_authoring_context` output),
+  13 shell-read excerpt files, 14 read rules or rule source (13 of them by
+  DENOM_153 after its save errors), 9 inspected data/docs, 4 misc. DENOM_032
+  used no bash at all. Each worker made 34–37 `read` calls (index, excerpts,
+  `_sources.md`).
+- The clean drafts are **not** the pilot decisions and were not applied or
+  blind-verified: they produced 85 changes / 101 cards (032: 4 / 15,
+  068: 18 / 16, 102: 24 / 24, 144: 14 / 17, 153: 25 / 29) versus the pilot's
+  97 changes / 107 cards (expected — drafted against the pre-pilot state).
+  Archived under `/tmp/pilot-remeasure/fresh/` (outside the repo).
+
+**Where the next cost win is.** The brief payload (~69 KB JSON per pack, one
+spilled context result) and save-error retries dominate the remaining steps.
+Slimming the `tc_authoring_context` output and surfacing the word/technical-term
+rule failures before saving are the obvious next levers.
