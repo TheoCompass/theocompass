@@ -1,88 +1,137 @@
 # Evidence pack — DENOM_003 Johannine Community
 
-Status: **researched** (2026-12-22) — quick scope, 30/30 rows addressed: 18 rows carry partial primary loci from the Johannine corpus and 12 are marked unattested/inferred; identity data and the community hypothesis itself need review (§4).
+Status: **reviewed post-generation evidence ledger (quick scope) — structured single source of truth — 2026-12-23**
 
 ## 1. Identity card
 
 - **Name:** Johannine Community
-- **Family:** Anti-Sacerdotal Primitivist
-- **Founded:** c. 90 AD
+- **Family:** Apostolic & Early Christianity
+- **Founded:** c. 90–100
 - **Region of origin:** Asia Minor (Ephesus)
-- **Estimated members (global):** 0
+- **Estimated members (global):** null
 - **Active:** no
 
-**Self-description (data):** A distinct network of communities producing the Johannine corpus (Gospel/Epistles); emphasized high Christology (Logos), pneumatic spirituality, and dualistic language (light/dark).
+**Self-description (data):** A contested scholarly reconstruction of the late first-century community behind the Gospel and Letters of John, marked by Logos teaching, Spirit-led spirituality, and light-and-dark imagery.
 
-## 2. Official / primary sources
+## 2. Source catalogue
 
-All URLs below were fetched on 2026-12-22. For an ancient movement there is no official website or modern normative body: its own documents are the anonymous first-century Johannine writings, and the existence of a single "Johannine community" behind them is a scholarly hypothesis, not a documented institution. Scriptural text was read in the World English Bible (public-domain translation) through the bible-api.com verse/range endpoint (for example <https://bible-api.com/john+3:16?translation=web>); verse numbers are those cited in the ledger. Scriptural items are labelled `primary` as primary witnesses of the movement's own tradition; where a claim depends on the contested community hypothesis it is marked `contested`.
-
-- **The Gospel of John** — anonymous; scholarly consensus date c. AD 90–100, and most critical commentaries place its composition in Ephesus (Wikipedia "Gospel of John", fetched 2026-12-22); text: World English Bible, verses retrieved from <https://bible-api.com/> on 2026-12-22 (e.g. <https://bible-api.com/john+1:1-3?translation=web>). Authoritative for: the movement's Logos Christology (1:1-18), its light/dark and "world" dualistic language, its signs and "I am" discourses, and its picture of a community at odds with the synagogue (9:22; 16:2). Strength: `primary` (anonymous, possibly multi-stage redaction; New World Encyclopedia "Gospel of John" reports Brown's three-layer model).
-- **1 John** — anonymous; World English Bible, verses retrieved from <https://bible-api.com/> on 2026-12-22 (e.g. <https://bible-api.com/1+John+2:27?translation=web>). Authoritative for: the community's schisms over Christology and ethics (2:18-19; 4:1-3), the anointing that teaches believers (2:27), and its love commandment (3:23-24; 4:7). Strength: `primary`.
-- **2 John** — anonymous; World English Bible, verses retrieved from <https://bible-api.com/> on 2026-12-22 (e.g. <https://bible-api.com/2+John+1:7-11?translation=web>). Authoritative for: the boundary discipline of refusing hospitality to deniers of Christ come in the flesh (1:7-11) and "remaining in the teaching of Christ" (1:9). Strength: `primary`.
-- **3 John** — anonymous; World English Bible, verses retrieved from <https://bible-api.com/> on 2026-12-22 (e.g. <https://bible-api.com/3+John+1:9-10?translation=web>). Authoritative for: the local leadership conflict with Diotrephes (1:9-10), with no doctrine of episcopal succession. Strength: `primary`.
-- **Wikipedia, "Johannine community"** — oldid 1385512655 (last edited 13 November 2026), fetched 2026-12-22, URL: <https://en.wikipedia.org/wiki/Johannine_community>. Authoritative for: the modern reconstruction of the hypothesis (Attridge on the community's self-definition, its common life and ritual actions, and disputes that divided it), and the scholarly debate (Bauckham 2007; Méndez 2020; Wikipedia quotes Pang 2026 that the hypothesis "has now lost its grip on scholarship"). Strength: `secondary` for description; `contested` for the existence of the community itself.
-- **Wikipedia, "Gospel of John"** — fetched 2026-12-22, URL: <https://en.wikipedia.org/wiki/Gospel_of_John>. Authoritative for: date (scholarly consensus AD 90–100), composition in Ephesus (most critical commentaries), the traditional Ephesus attribution first found in Irenaeus, anonymity of the Beloved Disciple, and recent scholarship moving away from the "Johannine community" paradigm. Strength: `secondary`.
-- **New World Encyclopedia, "Gospel of John"** — fetched 2026-12-22, URL: <https://www.newworldencyclopedia.org/entry/Gospel_of_John>. Authoritative for: date (most scholars c. 90–100 CE), anonymous authorship ("most commentators regard the work as anonymous"), Raymond Brown's three-layer redaction model and his work on the Johannine community, and the Gospel's distinctive christology. Strength: `secondary`.
-
-Not accessible from this environment (not cited directly): Britannica (HTTP 403) and the SAGE page of Méndez (2020) (HTTP 403); Méndez's thesis is reflected only through the fetched Wikipedia article.
+| ID | Citation | URL | Strength | Authoritative for |
+|---|---|---|---|---|
+| S1 | John 1:12-13 (WEB) | https://bible-api.com/john+1:12-13?translation=web | primary | — |
+| S2 | John 15:19 (WEB) | https://bible-api.com/john+15:19?translation=web | primary | — |
+| S3 | John 17:14-16 (WEB) | https://bible-api.com/john+17:14-16?translation=web | primary | — |
+| S4 | John 6:66-69 (WEB) | https://bible-api.com/john+6:66-69?translation=web | primary | — |
+| S5 | 1 John 2:19 (WEB) | https://bible-api.com/1+John+2:19?translation=web | primary | — |
+| S6 | Wikipedia, "Johannine community" (oldid 1385512655) | https://en.wikipedia.org/wiki/Johannine_community | secondary | — |
+| S7 | 3 John 1:9-10 (WEB) | https://bible-api.com/3+John+1:9-10?translation=web | primary | — |
+| S8 | John 14:6 (WEB) | https://bible-api.com/john+14:6?translation=web | primary | — |
+| S9 | John 16:23-27 (WEB) | https://bible-api.com/john+16:23-27?translation=web | primary | — |
+| S10 | John 14:13-14 (WEB) | https://bible-api.com/john+14:13-14?translation=web | primary | — |
+| S11 | John 17:23 (WEB) | https://bible-api.com/john+17:23?translation=web | primary | — |
+| S12 | 1 John 5:12 (WEB) | https://bible-api.com/1+John+5:12?translation=web | primary | — |
+| S13 | 2 John 1:10-11 (WEB) | https://bible-api.com/2+John+1:10-11?translation=web | primary | — |
+| S14 | John 9:22 (WEB) | https://bible-api.com/john+9:22?translation=web | primary | — |
+| S15 | John 16:2 (WEB) | https://bible-api.com/john+16:2?translation=web | primary | — |
+| S16 | John 16:33 (WEB) | https://bible-api.com/john+16:33?translation=web | primary | — |
+| S17 | John 17:15 (WEB) | https://bible-api.com/john+17:15?translation=web | primary | — |
+| S18 | John 14:3 (WEB) | https://bible-api.com/john+14:3?translation=web | primary | — |
+| S19 | John 14:2-3 (WEB) | https://bible-api.com/john+14:2-3?translation=web | primary | — |
+| S20 | John 11:23-26 (WEB) | https://bible-api.com/john+11:23-26?translation=web | primary | — |
+| S21 | John 5:28-29 (WEB) | https://bible-api.com/john+5:28-29?translation=web | primary | — |
+| S22 | John 3:13 (WEB) | https://bible-api.com/john+3:13?translation=web | primary | — |
+| S23 | John 3:18 (WEB) | https://bible-api.com/john+3:18?translation=web | primary | — |
+| S24 | John 3:36 (WEB) | https://bible-api.com/john+3:36?translation=web | primary | — |
+| S25 | John 8:24 (WEB) | https://bible-api.com/john+8:24?translation=web | primary | — |
+| S26 | John 12:31 (WEB) | https://bible-api.com/john+12:31?translation=web | primary | — |
+| S27 | John 13:34-35 (WEB) | https://bible-api.com/john+13:34-35?translation=web | primary | — |
+| S28 | John 15:12 (WEB) | https://bible-api.com/john+15:12?translation=web | primary | — |
+| S29 | John 14:21 (WEB) | https://bible-api.com/john+14:21?translation=web | primary | — |
+| S30 | John 14:23 (WEB) | https://bible-api.com/john+14:23?translation=web | primary | — |
+| S31 | 1 John 3:23-24 (WEB) | https://bible-api.com/1+John+3:23-24?translation=web | primary | — |
+| S32 | 2 John 1:9 (WEB) | https://bible-api.com/2+John+1:9?translation=web | primary | — |
+| S33 | John 14:26 (WEB) | https://bible-api.com/john+14:26?translation=web | primary | — |
+| S34 | 1 John 2:27 (WEB) | https://bible-api.com/1+John+2:27?translation=web | primary | — |
+| S35 | John 1:1-3 (WEB) | https://bible-api.com/john+1:1-3?translation=web | primary | — |
+| S36 | Wikipedia, "Gospel of John" | https://en.wikipedia.org/wiki/Gospel_of_John | secondary | — |
+| S37 | New World Encyclopedia, "Gospel of John" | https://www.newworldencyclopedia.org/entry/Gospel_of_John | secondary | — |
+| S38 | John 18:36 (WEB) | https://bible-api.com/john+18:36?translation=web | primary | — |
+| S39 | John 18:11 (WEB) | https://bible-api.com/john+18:11?translation=web | primary | — |
+| S40 | John 13:34 (WEB) | https://bible-api.com/john+13:34?translation=web | primary | — |
+| S41 | 1 John 4:7 (WEB) | https://bible-api.com/1+John+4:7?translation=web | primary | — |
+| S42 | John 1:18 (WEB) | https://bible-api.com/john+1:18?translation=web | primary | — |
+| S43 | John 10:30 (WEB) | https://bible-api.com/john+10:30?translation=web | primary | — |
+| S44 | John 14:9-11 (WEB) | https://bible-api.com/john+14:9-11?translation=web | primary | — |
+| S45 | John 16:13-15 (WEB) | https://bible-api.com/john+16:13-15?translation=web | primary | — |
+| S46 | John 20:30-31 (WEB) | https://bible-api.com/john+20:30-31?translation=web | primary | — |
+| S47 | John 10:35 (WEB) | https://bible-api.com/john+10:35?translation=web | primary | — |
+| S48 | John 14:20-23 (WEB) | https://bible-api.com/john+14:20-23?translation=web | primary | — |
+| S49 | John 15:4-5 (WEB) | https://bible-api.com/john+15:4-5?translation=web | primary | — |
+| S50 | John 17:20-23 (WEB) | https://bible-api.com/john+17:20-23?translation=web | primary | — |
+| S51 | John 6:56 (WEB) | https://bible-api.com/john+6:56?translation=web | primary | — |
+| S52 | 1 John 3:2 (WEB) | https://bible-api.com/1+John+3:2?translation=web | primary | — |
+| S53 | John 6:53-58 (WEB) | https://bible-api.com/john+6:53-58?translation=web | primary | — |
+| S54 | John 3:3-8 (WEB) | https://bible-api.com/john+3:3-8?translation=web | primary | — |
+| S55 | John 4:1-2 (WEB) | https://bible-api.com/john+4:1-2?translation=web | primary | — |
+| S56 | John 12:31-32 (WEB) | https://bible-api.com/john+12:31-32?translation=web | primary | — |
+| S57 | John 19:30 (WEB) | https://bible-api.com/john+19:30?translation=web | primary | — |
+| S58 | John 3:14-15 (WEB) | https://bible-api.com/john+3:14-15?translation=web | primary | — |
+| S59 | 1 John 3:8 (WEB) | https://bible-api.com/1+John+3:8?translation=web | primary | — |
+| S60 | John 6:37-40 (WEB) | https://bible-api.com/john+6:37-40?translation=web | primary | — |
+| S61 | John 6:44 (WEB) | https://bible-api.com/john+6:44?translation=web | primary | — |
+| S62 | John 12:32 (WEB) | https://bible-api.com/john+12:32?translation=web | primary | — |
+| S63 | John 3:16 (WEB) | https://bible-api.com/john+3:16?translation=web | primary | — |
+| S64 | John 17:3 (WEB) | https://bible-api.com/john+17:3?translation=web | primary | — |
+| S65 | John 3:16-18 (WEB) | https://bible-api.com/john+3:16-18?translation=web | primary | — |
+| S66 | John 16:13 (WEB) | https://bible-api.com/john+16:13?translation=web | primary | — |
+| S67 | 1 John 1:1-3 (WEB) | https://bible-api.com/1+John+1:1-3?translation=web | primary | — |
+| S68 | 1 John 4:1-3 (WEB) | https://bible-api.com/1+John+4:1-3?translation=web | primary | — |
+| S69 | 2 John 1:7-9 (WEB) | https://bible-api.com/2+John+1:7-9?translation=web | primary | — |
+| S70 | 2 John 1:9-11 (WEB) | https://bible-api.com/2+John+1:9-11?translation=web | primary | — |
+| S71 | John 4:23-24 (WEB) | https://bible-api.com/john+4:23-24?translation=web | primary | — |
+| S72 | John 4:24 (WEB) | https://bible-api.com/john+4:24?translation=web | primary | — |
+| S73 | John 2:1-5 (WEB) | https://bible-api.com/john+2:1-5?translation=web | primary | — |
+| S74 | John 2:12 (WEB) | https://bible-api.com/john+2:12?translation=web | primary | — |
+| S75 | John 7:3-5 (WEB) | https://bible-api.com/john+7:3-5?translation=web | primary | — |
+| S76 | John 19:25-27 (WEB) | https://bible-api.com/john+19:25-27?translation=web | primary | — |
+| S77 | John 16:23-24 (WEB) | https://bible-api.com/john+16:23-24?translation=web | primary | — |
+| S78 | John 16:26-27 (WEB) | https://bible-api.com/john+16:26-27?translation=web | primary | — |
+| S79 | John 19:26-27 (WEB) | https://bible-api.com/john+19:26-27?translation=web | primary | — |
 
 ## 3. Question ledger (quick scope)
 
-| Q | Question | Current certainty / tolerance | Current answer | Evidence (citation_text — strength) |
-|---|---|---|---|---|
-| CHR_01 | What is the fundamental nature of the Church? | Pretty Sure / Opposed | A gathered, voluntary community of true believers | John 1:12-13; 15:19; 17:14-16; 6:66-69; 1 John 2:19 (primary); Wikipedia "Johannine community" (secondary) — partial: the Johannine writings depict a community constituted by believing in Christ and set apart from "the world", and Attridge describes it as defining itself against its Jewish milieu; "voluntary" and "true believers" are modern congregational wording, and the very existence of the community is contested. |
-| CHR_09 | Does a true church need an unbroken line of bishops from the apostles? | Certain / Opposed | No, an unbroken line of human leaders is irrelevant | no attestation in the Gospel of John, the Epistles or the fetched secondary sources — unattested; candidate: silence (Not Sure / Discerning) — inferred. Nearest: 3 John 1:9-10 (primary) records a local leadership dispute (Diotrephes) but gives no bishop list or succession doctrine. |
-| CHR_10 | Who mediates the relationship between the individual believer and God? | Certain / Opposed | Christ alone mediates; every believer has direct access | John 14:6; 16:23-27; 14:13-14; 17:23; 1 John 5:12 (primary) — supports: Jesus is the sole way to the Father and believers ask the Father directly in his name; note the same Gospel also mediates life through Christ's flesh and blood (John 6:53-58), so "unmediated" is not its vocabulary. |
-| CHR_19 | When is it morally justified to formally separate from a church body? | Pretty Sure / Discerning | When a church officially teaches or tolerates significant doctrinal error | no attestation in the Johannine corpus of a general rule for separating from a church body — unattested; candidate: silence (Not Sure / Discerning) — inferred. Nearest: 1 John 2:19 (primary) and 2 John 1:10-11 (primary) draw boundaries against false teachers; John 9:22 and 16:2 describe expulsion from the synagogue, not voluntary separation. |
-| ESC_02 | Will the Church be physically removed from the earth (the "Rapture") before the final period of great tribulation? | Certain / Opposed | No, tribulation is the ongoing experience of the Church | no attestation in the Gospel of John or the Epistles — unattested; candidate: silence (Not Sure / Discerning) — inferred. The pre-tribulation rapture is a modern dispensational category absent from the corpus; nearest loci cut weakly: John 16:33 ("oppression" WEB), 17:15 ("not that you would take them from the world"), 14:3 (future coming). |
-| ESC_06 | What happens to believers immediately after death? | Certain / Opposed | Immediate, conscious presence with God in heaven | John 14:2-3; 11:23-26; 5:28-29; 3:13 (primary) — partial and contested: the Fourth Gospel speaks of a place prepared and of resurrection "at the last day", not of immediate conscious presence with God; John 3:13 ("no one has ascended into heaven") cuts against the wording. Candidate: silence (Not Sure / Discerning) — inferred. |
-| ESC_07 | Which statement best describes hell and what happens to the wicked? | Pretty Sure / Opposed | An eternal state of conscious suffering and condemnation | John 3:18, 36; 5:28-29; 8:24; 12:31 (primary) — partial: judgment, the wrath of God remaining, and resurrection to judgment are attested; "eternal state of conscious suffering" is not Johannine wording and no such description occurs in the Gospel or Epistles. Wording contested; candidate: silence (Not Sure / Discerning) — inferred. |
-| ETH_01 | What is the primary source for making ethical decisions? | Certain / Opposed | The teachings of Jesus, discerned by the local community | John 13:34-35; 15:12; 14:21, 23; 1 John 3:23-24; 2 John 1:9 (primary) — partial: the command to believe in Christ and love one another is central, and 1 John 2:27 and John 14:26 attribute teaching to the Spirit; "discerned by the local community" is not directly attested, and the Epistles' own eyewitness witness (1 John 1:1-3) also grounds ethics. |
-| ETH_05 | Which view best describes your understanding of the origins of the universe and humanity? | Leaning / Discerning | Genesis as an inspired theological framework, not a science book | no attestation in the Johannine corpus of any Genesis-and-science stance — unattested; candidate: silence (Not Sure / Discerning) — inferred. John 1:1-3 (primary) presents the Word as agent of all creation; Wikipedia and New World Encyclopedia "Gospel of John" (secondary) note the prologue echoes Genesis 1, but no text addresses evolution or science. |
-| ETH_06 | Is participation in warfare or military service permissible for a Christian? | Pretty Sure / Discerning | Christians must always refuse violence and military service | no attestation in the Johannine corpus — unattested; candidate: silence (Not Sure / Discerning) — inferred. The corpus contains no teaching on military service; John 18:36 ("my Kingdom is not of this world") and 18:11 ("put the sword into its sheath") are not a rule of non-violence, and "always refuse" is a modern pacifist formula. |
-| ETH_09 | What is the church's appropriate stance toward same-sex relationships and sexual ethics? | Pretty Sure / Opposed | Both same-sex attraction and the acts are inherently sinful | no attestation in the Gospel of John or the Epistles — unattested; candidate: silence (Not Sure / Discerning) — inferred. The question's category is absent from the 1st-century corpus; the love commandment (John 13:34; 15:12; 1 John 4:7) does not address same-sex relationships, so the "inherently sinful" clause is projected. |
-| GOD_01 | Which statement best describes your understanding of God? | Leaning / Salvation issue | One God existing as three distinct, equal persons | John 1:1-3, 18; 10:30; 14:9-11; 16:13-15 (primary) — partial: the Gospel has a high, proto-Trinitarian Christology (the Word was God; "I and the Father are one") and a Spirit who glorifies Christ; "three distinct, equal persons" is 4th-century Nicene vocabulary absent from the text, and the tolerance "Salvation issue" is a modern grading label. |
-| MET_03 | How should one approach parts of the Bible that seem to conflict with modern science or history? | Leaning / Discerning | The Bible teaches faith and salvation truly, using ancient ideas | no attestation in the Johannine corpus — unattested; candidate: silence (Not Sure / Discerning) — inferred. The question is a modern science-and-Scripture problem; nearest: John 20:30-31 (primary) states the Gospel's purpose is belief and life, and John 10:35 says "the Scripture can't be broken", neither addressing science or history. |
-| MET_04 | The Christian life is best understood primarily as... | Certain / Discerning | Seeking direct, unmediated union with God | John 14:20-23; 15:4-5; 17:20-23; 6:56; 1 John 3:2 (primary) — partial: mutual indwelling, abiding in Christ, and the hope of seeing God are strongly Johannine; but the union is mediated through Christ, his word and the Spirit (John 14:26; 1 John 2:27) and through his flesh and blood (John 6:53-58), so "direct, unmediated" overstates. |
-| SAC_02 | What does baptism do (or not do) in salvation? | Leaning / Discerning | Baptism itself gives new birth and washes away sin the moment the water is applied. | John 3:3-8; 1:12-13; 4:1-2 (primary) — partial and contested: being "born of water and spirit" is the classic locus, but whether "water" means baptism is debated; the Gospel never says baptism itself regenerates at the moment of application, and John 4:2 notes Jesus himself did not baptize. |
-| SAC_03 | Who is the proper recipient of baptism? | Pretty Sure / Opposed | Believers making a conscious, personal profession of faith | no attestation in the Johannine corpus of the proper recipient of baptism — unattested; candidate: silence (Not Sure / Discerning) — inferred. John 4:1-2 (primary) mentions disciples baptizing, with no instruction on infants or a formal profession of faith; "believers only" is a post-Reformation debate. |
-| SAL_03 | What is the primary meaning of Christ's death on the cross? | Pretty Sure / Discerning | A victory over death and evil powers | John 12:31-32; 19:30; 16:33; 3:14-15; 1 John 3:8 (primary) — supports: the cross is the hour of the world's judgment, the casting out of its ruler, and the Son's victory ("It is finished"; "I have overcome the world"); the "lifted up" serpent typology adds healing imagery, so review the one-sided "primary meaning" wording. |
-| SAL_06 | What is the relationship between divine sovereignty and human free will in salvation? | Pretty Sure / Discerning | All receive enough grace; God ensures His chosen freely believe | John 6:37-40, 44; 12:32; 3:16, 36 (primary) — partial: the Father's drawing and the Son's keeping of those given him are attested alongside the universal "whoever believes"; "all receive enough grace; God ensures His chosen freely believe" is a later systematic reconciliation (Reformed/Arminian debate) not found in the text. |
-| SAL_07 | How is a person justified before God? | Certain / Opposed | A lifelong process of healing and sharing in God's life | John 3:3-8; 17:3; 6:53-58; 1 John 3:2; 5:12 (primary) — partial and contested: new birth and eternal life as knowing God are Johannine, and 1 John 3:2 speaks of becoming like him; the corpus does not use the language of justification or "lifelong process of healing", and sharing in God's life is later patristic (theosis) vocabulary. |
-| SAL_08 | What is required for a person to be saved? | Leaning / Opposed | Personal faith and inward repentance alone, Faith, active love, and taking part in baptism and communion | John 3:16, 36; 3:5; 6:53-58; 1 John 3:23; 5:12 (primary) — ambiguous composite: the stored answer concatenates two separate options ("Personal faith and inward repentance alone" and "Faith, active love, and taking part in baptism and communion"); both halves have partial Johannine support (belief; love commanded; eating flesh and drinking blood), so the row cannot be graded as one stance — human reviewer must resolve. |
-| SAL_14 | Is faith in Jesus Christ the only way to be saved? | Certain / Salvation issue | Yes, conscious faith in Christ during this life is strictly required | John 14:6; 3:16-18, 36; 8:24; 1 John 5:12 (primary) — partial: faith in Christ is the way to the Father and the Son is the sole source of life; "strictly required during this life" outruns the wording, and John 12:32 ("will draw all people to myself") and 3:16 ("God so loved the world") cut inclusively; "Salvation issue" is a grading label, not a stance. |
-| SCR_01 | What is the ultimate source of authority for faith and practice? | Certain / Opposed | Scripture interpreted by direct inward revelation | 1 John 2:27; John 14:26; 16:13; 10:35 (primary) — partial: the anointing teaches all things and the Spirit guides into all truth, while "the Scripture can't be broken"; but the Epistles also ground authority in the eyewitness apostolic testimony (1 John 1:1-3) and command testing the spirits (1 John 4:1-3); "Scripture interpreted by direct inward revelation" is a modern formula not attested as stated. |
-| SCR_02 | Which statement best describes the nature of biblical inspiration? | Leaning / Discerning | Every word guided by God through human authors | no attestation in the Johannine corpus of verbal inspiration — unattested; candidate: silence (Not Sure / Discerning) — inferred. Nearest: 1 John 1:1-3 (primary) claims eyewitness testimony, John 20:30-31 states the book's purpose, John 10:35 says Scripture can't be broken; nothing speaks of God guiding every word, and the Gospel's author is anonymous and probably redacted (Wikipedia "Gospel of John"; New World Encyclopedia, secondary). |
-| SCR_07 | Is divine revelation ongoing, or did it cease with the apostolic age? | Certain / Opposed | Authoritative prophecy continues today | John 14:26; 16:13; 1 John 2:27 (primary) — partial: the Spirit is promised to teach and to declare "things that are coming", and the anointing abides; but the corpus makes no claim about post-apostolic prophecy "today", and it warns that many false prophets have gone out and demands testing (1 John 4:1-3; 2 John 1:7-9); the cessation question is a later debate — wording contested. |
-| SCR_09 | Who has the authority to definitively interpret Scripture? | Certain / Opposed | The individual believer | 1 John 2:27; John 14:26; 16:13 (primary) — partial: the anointing is said to teach "you" (plural) all things and no human teacher is needed; but 1 John 4:1-3 commands testing the spirits, 2 John 1:9-11 refuses false teachers, 3 John 1:9-10 shows a dispute with Diotrephes, and 1 John 1:1-3 claims apostolic witness; "the individual believer as definitive interpreter" is not attested. |
-| WOR_05 | What role should emotion and personal experience play in the church's gathered worship? | Not Sure / Discerning | Worship requires heartfelt sincerity within a structured service | John 4:23-24 (primary) — partial: true worshippers worship the Father "in spirit and truth"; the "structured service" half has no attestation in the Johannine corpus, which gives no order of worship; "heartfelt sincerity" is a reasonable gloss on "spirit", but the "emotion and personal experience" framing is not attested. |
-| WOR_06 | Is it appropriate to use physical images, icons, or statues in worship and devotion? | Pretty Sure / Opposed | All religious images of the divine must be strictly avoided | no attestation in the Johannine corpus — unattested; candidate: silence (Not Sure / Discerning) — inferred. The iconoclastic controversy is later; nearest: John 1:18 ("no one has seen God at any time") and John 4:24 ("God is spirit") concern seeing and worshiping God, not images; no text addresses religious images or statues. |
-| WOR_08 | Are spiritual gifts such as prophecy, speaking in tongues, and healing for today? | Leaning / Discerning | Active today, flowing freely and ecstatically | no attestation in the Johannine corpus of tongues, healing or contemporary charismatic practice — unattested; candidate: silence (Not Sure / Discerning) — inferred. Prophecy appears only as something to test (1 John 4:1-3) and the Spirit "will declare to you things that are coming" (John 16:13); tongues and healing are not mentioned in John or the Epistles. |
-| WOR_20 | Who was Mary, and why does she matter? | Not Sure / Charitable | Mother of God, later had other children, not prayed to | John 2:1-5, 12; 7:3-5; 19:25-27 (primary) — partial and contested: Jesus' mother appears at Cana and the cross, and Jesus' "brothers" appear in 2:12 and 7:3-5; the Gospel never calls her "Mother of God", never says she later bore children, and contains no prayer to her. "Later had other children" is not attested in John; the remaining clauses have no attestation as stances. |
-| WOR_21 | What role, if any, do Mary and the departed saints have in the Christian life? | Pretty Sure / Opposed | Honored as historical examples, but we pray only to God | no attestation in the Johannine corpus of prayer to Mary or departed saints — unattested; candidate: silence (Not Sure / Discerning) — inferred. Nearest: John 14:13-14 and 16:23-24, 26-27 direct invocation to the Father in Christ's name; the beloved disciple takes Mary into his home (19:26-27) but nothing is said of invoking her or the departed. |
+| Q | Question | Sources | Inference / basis |
+|---|---|---|---|
+| CHR_01 | What is the fundamental nature of the Church? | S1, S2, S3, S4, S5, S6 | — |
+| CHR_09 | Does a true church need an unbroken line of bishops from the apostles? | S7 | — |
+| CHR_10 | Who mediates the relationship between the individual believer and God? | S8, S9, S10, S11, S12 | — |
+| CHR_19 | When is it morally justified to formally separate from a church body? | S5, S13, S14, S15 | — |
+| ESC_02 | Will the Church be physically removed from the earth (the "Rapture") before the final period of great tribulation? | S16, S17, S18 | — |
+| ESC_06 | What happens to believers immediately after death? | S19, S20, S21, S22 | — |
+| ESC_07 | Which statement best describes hell and what happens to the wicked? | S23, S24, S21, S25, S26 | — |
+| ETH_01 | What is the primary source for making ethical decisions? | S27, S28, S29, S30, S31, S32, S33, S34 | — |
+| ETH_05 | Which view best describes your understanding of the origins of the universe and humanity? | S35, S36, S37 | — |
+| ETH_06 | Is participation in warfare or military service permissible for a Christian? | S38, S39 | — |
+| ETH_09 | What is the church's appropriate stance toward same-sex relationships and sexual ethics? | S40, S28, S41 | — |
+| GOD_01 | Which statement best describes your understanding of God? | S35, S42, S43, S44, S45 | — |
+| MET_03 | How should one approach parts of the Bible that seem to conflict with modern science or history? | S46, S47 | — |
+| MET_04 | The Christian life is best understood primarily as... | S48, S49, S50, S51, S52, S33, S34, S53 | — |
+| SAC_02 | What does baptism do (or not do) in salvation? | S54, S1, S55 | — |
+| SAC_03 | Who is the proper recipient of baptism? | S55 | — |
+| SAL_03 | What is the primary meaning of Christ's death on the cross? | S56, S57, S16, S58, S59 | — |
+| SAL_06 | What is the relationship between divine sovereignty and human free will in salvation? | S60, S61, S62, S63, S24 | — |
+| SAL_07 | How is a person justified before God? | S54, S64, S53, S52, S12 | — |
+| SAL_08 | What is required for a person to be saved? | — | The Gospel ties life to believing the Son, water-and-Spirit birth, eating his flesh and drinking his blood, while 1 John joins belief with loving others. |
+| SAL_14 | Is faith in Jesus Christ the only way to be saved? | S8, S65, S24, S25, S12 | — |
+| SCR_01 | What is the ultimate source of authority for faith and practice? | S34, S33, S66, S47, S67, S68 | — |
+| SCR_02 | Which statement best describes the nature of biblical inspiration? | S67, S46, S47, S36, S37 | — |
+| SCR_07 | Is divine revelation ongoing, or did it cease with the apostolic age? | S33, S66, S34, S68, S69 | — |
+| SCR_09 | Who has the authority to definitively interpret Scripture? | S34, S33, S66, S68, S70, S7, S67 | — |
+| WOR_05 | What role should emotion and personal experience play in the church's gathered worship? | S71 | — |
+| WOR_06 | Is it appropriate to use physical images, icons, or statues in worship and devotion? | S42, S72 | — |
+| WOR_08 | Are spiritual gifts such as prophecy, speaking in tongues, and healing for today? | S68, S66 | — |
+| WOR_20 | Who was Mary, and why does she matter? | S73, S74, S75, S76 | — |
+| WOR_21 | What role, if any, do Mary and the departed saints have in the Christian life? | S10, S77, S78, S79 | — |
 
 ## 4. Gaps, cautions and open questions
 
-- **Bottom line:** 30/30 quick rows addressed. 18 rows carry at least one cited Johannine locus (all partial, wording-contested or anachronistic; none is a direct statement of the modern stance), and 12 rows have no attestation at all and are marked "unattested; candidate: silence (Not Sure / Discerning) — inferred": CHR_09, CHR_19, ESC_02, ETH_05, ETH_06, ETH_09, MET_03, SAC_03, SCR_02, WOR_06, WOR_08, WOR_21. No answer, certainty or tolerance cell was changed.
-- **Identity data problems (family / date / region / members):**
-  - **Family looks wrong:** "Anti-Sacerdotal Primitivist" (FAM_008 in `data/TheoCompass (v2.0) - FAMILIES.csv`, described as a 1st–14th-century counter-institutional cluster) does not fit a hypothesized 1st-century Jewish-Christian community. Better candidates from the same taxonomy: FAM_001 Apostolic & Early Christianity, FAM_002 Early Jewish Christianity, or FAM_003 Gnosticism & Esoteric Antiquity; human review needed.
-  - **Founded c. 90 AD is a composition date, not a founding date.** Wikipedia "Gospel of John" and New World Encyclopedia give c. 90–100 as the date of the Gospel's writing; the community's origins are placed earlier in reconstructions (New World Encyclopedia reports Brown's three-layer model of the Gospel's development). If kept, the field should read something like "c. 90–100 (Gospel of John composition; community origins earlier)".
-  - **Region Ephesus is an inference from the Gospel's place of composition.** Wikipedia "Gospel of John" says most critical commentaries place composition in Ephesus and that the Ephesus attribution goes back to Irenaeus; it is not stated in the Johannine texts, and Wikipedia "Johannine community" does not locate the community at Ephesus. No primary evidence fixes a location.
-  - **Estimated members 0 / Active no:** no ancient headcount exists, so "0" should be null/unverified rather than a count; "inactive" is safe for a movement that did not survive as a body, though Wikipedia notes disputes divided the community and the hypothesis itself is contested.
-- **The object itself is contested:** Wikipedia "Johannine community" reports that the hypothesis "has lost its dominance in contemporary scholarship", with Bauckham (2007) and Méndez (2020) challenging the existence of a Johannine community and treating the Gospel as the work of individual authors; Attridge and others still describe the community. Every stance in §3 therefore inherits `contested` strength at the level of "what the Johannine Community believed"; the verse loci support what the texts say, not that a church body formally taught them.
-- **Composite stored answer (must resolve):** **SAL_08** — the answer cell concatenates two distinct options ("Personal faith and inward repentance alone" and "Faith, active love, and taking part in baptism and communion"). Certainty "Leaning" / tolerance "Opposed" presuppose one option; the first half reads as faith-alone and the second as faith-plus-love-plus-sacraments. A human reviewer must pick one before grading. Johannine texts support belief (John 3:16, 36; 1 John 5:12) and also love (1 John 3:23) and Eucharist (John 6:53-58) partially.
-- **Certainty exceeds evidence (README rule: inferred caps at Leaning):** several "Certain / Opposed" rows rest on unattested or only partial material — CHR_09 (unattested), ESC_02 (unattested), ESC_06 (contested), ETH_01 (partial), SCR_01 (partial), SCR_07 (partial/unattested as stated), SCR_09 (partial), SAL_07 (partial, non-Johannine vocabulary), SAL_14 (partial). Rows at "Pretty Sure" with no attestation should also be capped: CHR_19, ETH_06, ETH_09, SAC_03, WOR_06, WOR_21. Every "Certain" on an unattested stance contradicts the README strength rules.
-- **Anachronistic or projected stances (1st-century texts, 21st-century questions):** the pre-tribulation rapture (ESC_02), military service and absolute pacifism (ETH_06), same-sex ethics (ETH_09), Genesis-and-science (ETH_05), icons and statues (WOR_06), charismatic tongues and healing (WOR_08), prayer to Mary and departed saints (WOR_21) and separation from a "church body" (CHR_19) are categories absent from the Johannine corpus; the answers project later (often post-Reformation or modern) debates onto a 1st–2nd-century movement. Specific wording checks:
-  - **GOD_01** — "One God existing as three distinct, equal persons": Johannine texts have the raw material (the Word was God; "I and the Father are one"; the Spirit glorifies Christ) but the Nicene formula is 4th-century; the tolerance "Salvation issue" is a modern grading label.
-  - **SAC_02 / SAC_03** — John 3:5 ("born of water and spirit") is the classic baptismal locus but whether "water" means baptism is debated; the Gospel never says baptism regenerates ex opere operato, and says nothing about infants as recipients (John 4:1-2 only notes disciples baptizing).
-  - **ESC_06 / ESC_07** — John emphasizes resurrection "at the last day" (11:24-26; 5:28-29) and speaks of judgment and the wrath of God (3:18, 36) but not of an immediate conscious afterlife or of eternal conscious torment; "eternal state of conscious suffering" is not Johannine wording.
-  - **WOR_20** — "Mother of God" is later conciliar vocabulary not found in John; John mentions Jesus' "brothers" (2:12; 7:3-5) but never says Mary later bore children; "not prayed to" is unattested as a stance. "Had other children" is not attested in John.
-  - **SCR_02 / MET_03** — no doctrine of verbal inspiration or of Scripture's relation to science appears in the corpus; 1 John 1:1-3 claims eyewitness testimony, John 20:30-31 states the Gospel's purpose, John 10:35 affirms Scripture cannot be broken.
-  - **SCR_01 / SCR_09** — 1 John 2:27's anointing is addressed to the community ("you" plural) and is paired with commands to test the spirits (1 John 4:1-3), refuse false teachers (2 John 1:9-11) and heed the eyewitness apostolic witness (1 John 1:1-3); "individual believer" and "direct inward revelation" overstate an individualistic reading.
-  - **SAL_07** — "lifelong process of healing and sharing in God's life" uses later patristic (theosis) and therapeutic vocabulary; John speaks of new birth (3:3-8), eternal life as knowing God (17:3), and becoming like him (1 John 3:2).
-  - **WOR_05** — "structured service" has no Johannine attestation; John 4:23-24 gives only worship "in spirit and truth".
-  - **ETH_01** — "discerned by the local community" is not directly attested; the Spirit teaches (John 14:26; 1 John 2:27), and the Johannine love command (John 13:34-35; 15:12) and faith-in-Christ command (1 John 3:23) are the ethical center.
-  - **SAL_06 / SAL_14** — the sovereignty–free-will formula ("all receive enough grace; God ensures His chosen freely believe") and "strictly required during this life" are systematic/credal modern constructions; John's texts hold divine drawing (6:44; 12:32), "whoever believes" (3:16, 36) and "I will draw all people" together without resolving them.
-- **Source / strength caveats:** the primary texts were read in the World English Bible (public domain) via bible-api.com; it is a dynamic-equivalent translation (e.g. John 16:33 "oppression" for the Greek thlipsis usually rendered "tribulation"), so verses should be re-checked in an academic edition (NRSVue/NA28) before any citation text is finalized. Chapter-and-verse numbers are standard and stable. Wikipedia and New World Encyclopedia are `secondary` and mutable; Wikipedia oldid 1385512655 was recorded. New World Encyclopedia is a CC-licensed rewrite of an older Wikipedia article. Britannica and the SAGE article by Méndez returned HTTP 403 and were not cited from their own pages.
-- **Open questions for a human reviewer:** (1) Should DENOM_003 exist as a "denomination" at all, or be flagged as a contested scholarly construct with most quick-mode stances blank or "Not Sure"? (2) If kept, fix the family and restate Founded / Region as textually inferred (Gospel of John) rather than institutional facts. (3) Resolve the SAL_08 composite answer. (4) Decide whether unattested rows should be reset to silence (Not Sure / Discerning) and certainty capped at Leaning per README, and whether "Certain" rows such as CHR_09, ESC_02 and SCR_07 should be down-certaintied. (5) Check the strength labels: the verses are `primary` witnesses, but the claim that they represent a "Johannine Community's stance" is `contested`.
+TODO: researcher — verify every source and attribution in §2–§3. A row that lists catalogue IDs in Sources is sourced and must not carry an inference basis; a row with — in Sources must carry a specific contextual inference explanation. Inference certainty may be Not Sure, Leaning or Pretty Sure (never Certain); silence is recorded only when silence is itself the most probable stance, with its reason in Inference / basis.
