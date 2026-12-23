@@ -239,3 +239,13 @@ Live D1 now has 1,200 quick answers for `DENOM_001`–`040` (0 absent) and
 Doctrines master TSV was re-exported; exactly those 13 answer cells changed
 from blank to populated. `npm run data:check` passed with the project
 virtualenv.
+
+## Follow-up — review tooling (2026-12-23)
+
+`review-batch.mjs` now requires a fifth `audit` element on every reply row
+(`dispositions` for every option plus `basis` authority notes for every
+selected option). `held` and `permitted` are treated the same way for `opts`;
+`tolerated`, `excluded` and `not_plausible` are not selected. The prompt
+includes same-family/rite split precedents, and `quick-audit` exposes
+`weak_evidence` and `sibling_split` worklists. Reports and replies from the
+original 14 batches above keep their historical four-element format.

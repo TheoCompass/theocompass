@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { DatabaseSync } from 'node:sqlite';
 import {
+  auditQuickRows,
   buildApplyPlan,
   buildReviewPrompt,
   formatSummary,
@@ -247,7 +248,13 @@ test('summarizeReport and formatSummary report counts per denomination and total
       DENOM_016: {
         name: 'Basilideans',
         rows: [
-          { qid: 'Q_01', failed: [], proposed: null, descriptions: [{ kept: true }, { kept: true }] },
+          {
+            qid: 'Q_01',
+            failed: [],
+            proposed: null,
+            descriptions: [{ kept: true }, { kept: true }],
+            audit: { dispositions: { Q_01_A01: { status: 'held' }, Q_01_A02: { status: 'tolerated' } }, basis: { Q_01_A01: 'Teaching.' } },
+          },
           { qid: 'Q_02', failed: ['F', 'C'], proposed: { opts: [] }, descriptions: [{ kept: false }] },
         ],
       },
@@ -266,11 +273,15 @@ test('summarizeReport and formatSummary report counts per denomination and total
   assert.equal(s.totals.descriptions, 4);
   assert.equal(s.totals.descriptionsNew, 2);
   assert.equal(s.totals.contentChanges, 2);
+  assert.equal(s.totals.auditedRows, 1);
+  assert.equal(s.totals.dispositions.held, 1);
+  assert.equal(s.totals.dispositions.tolerated, 1);
   assert.equal(s.denominations[0].name, 'Basilideans');
   const text = formatSummary([r]);
   assert.match(text, /\[quick\] 2 denomination\(s\), 3 rows: pass 1, flagged 2 \(F=1 C=1 R=1\); descriptions new 2\/4; fixes 2/);
   assert.match(text, /  DENOM_016 Basilideans: 2 rows \| pass 1 flagged 1 \(F=1 C=1\) \| desc new 1\/3 \| fixes 1/);
   assert.match(text, /  DENOM_017 Valentinians: 1 rows \| pass 0 flagged 1 \(R=1\) \| desc new 1\/1 \| fixes 1/);
+  assert.match(text, /DENOM_016 Basilideans:.*\| audit held=1 permitted=0 tolerated=1 excluded=0 not_plausible=0/);
 });
 
 test('storedSourcesCompatible: accepts untouched, applied and interrupted source states only', () => {
@@ -325,12 +336,20 @@ function reviewData() {
 
 test('validateReviewReply: an absent row can be edited (filled) as a stance with a full fix', () => {
   const data = reviewData();
+  const audit = {
+    dispositions: {
+      Q_01_A01: { status: 'tolerated', reason: 'Allowed only as a borderline opinion.', source: 'S1' },
+      Q_01_A02: { status: 'held', reason: 'The body itself teaches this stance.' },
+    },
+    basis: { Q_01_A02: 'Received teaching of the body.' },
+  };
   const reply = {
-    DENOM_016: [['Q_01', 'FSZCIR', null, { opts: ['Q_01_A02'], certainty: 'L', tolerance: 'D', why: 'Context and practice imply this stance.', sources: [['inferred', DESC_C]] }]],
+    DENOM_016: [['Q_01', 'FSZCIR', null, { opts: ['Q_01_A02'], certainty: 'L', tolerance: 'D', why: 'Context and practice imply this stance.', sources: [['inferred', DESC_C]] }, audit]],
   };
   const v = validateReviewReply(reply, ['DENOM_016'], data);
   assert.equal(v.ok, true, JSON.stringify(v.errors));
   const r = v.parsed.DENOM_016[0];
+  assert.deepEqual(r.audit, audit);
   assert.equal(r.current.missing, true);
   assert.equal(r.proposed.answer_text, 'Option two');
   assert.equal(r.proposed.certainty, 'Leaning');
@@ -359,7 +378,7 @@ test('validateReviewReply: an absent row can be edited (filled) as a stance with
 test('validateReviewReply: an absent row can be filled as an explicit, sourced silence', () => {
   const data = reviewData();
   const reply = {
-    DENOM_016: [['Q_01', 'FSZCIR', null, { opts: [], certainty: 'N', tolerance: 'D', why: 'The question does not apply to this body.', sources: [['inferred', DESC_C]] }]],
+    DENOM_016: [['Q_01', 'FSZCIR', null, { opts: [], certainty: 'N', tolerance: 'D', why: 'The question does not apply to this body.', sources: [['inferred', DESC_C]] }, null]],
   };
   const v = validateReviewReply(reply, ['DENOM_016'], data);
   assert.equal(v.ok, true, JSON.stringify(v.errors));
@@ -382,25 +401,85 @@ test('validateReviewReply: an absent row can be filled as an explicit, sourced s
 test('validateReviewReply: absent rows need the full edit/fill fix and sourced silence', () => {
   const data = reviewData();
   const call = (row) => validateReviewReply({ DENOM_016: [row] }, ['DENOM_016'], data);
-  const noFix = call(['Q_01', '......', null, null]);
+  const noFix = call(['Q_01', '......', null, null, null]);
   assert.equal(noFix.ok, false);
   assert.match(noFix.errors.join('\n'), /requires flags "FSZCIR"/);
-  const noWhy = call(['Q_01', 'FSZCIR', null, { opts: ['Q_01_A01'], certainty: 'L', tolerance: 'D', sources: [['S1', DESC_A]] }]);
+  const noWhy = call(['Q_01', 'FSZCIR', null, { opts: ['Q_01_A01'], certainty: 'L', tolerance: 'D', sources: [['S1', DESC_A]] }, null]);
   assert.equal(noWhy.ok, false);
   assert.match(noWhy.errors.join('\n'), /fix\.why/);
-  const noSources = call(['Q_01', 'FSZCIR', null, { opts: [], certainty: 'N', tolerance: 'D', why: 'Held in tension without a ruling.', sources: [] }]);
+  const noSources = call(['Q_01', 'FSZCIR', null, { opts: [], certainty: 'N', tolerance: 'D', why: 'Held in tension without a ruling.', sources: [] }, null]);
   assert.equal(noSources.ok, false);
   assert.match(noSources.errors.join('\n'), /silence needs at least one source/);
-  const noDescriptionsNull = call(['Q_01', 'FSZCIR', ['desc'], { opts: ['Q_01_A01'], certainty: 'L', tolerance: 'D', why: 'Implied by practice.', sources: [['inferred', DESC_C]] }]);
+  const noDescriptionsNull = call(['Q_01', 'FSZCIR', ['desc'], { opts: ['Q_01_A01'], certainty: 'L', tolerance: 'D', why: 'Implied by practice.', sources: [['inferred', DESC_C]] }, null]);
   assert.equal(noDescriptionsNull.ok, false);
   assert.match(noDescriptionsNull.errors.join('\n'), /descriptions must be null/);
+  const noAudit = call(['Q_01', 'FSZCIR', null, { opts: ['Q_01_A01'], certainty: 'L', tolerance: 'D', why: 'Implied by practice.', sources: [['inferred', DESC_C]] }]);
+  assert.equal(noAudit.ok, false);
+  assert.match(noAudit.errors.join('\n'), /expected \[QID, flags, descriptions, fix, audit\]/);
+});
+
+test('validateReviewReply: permitted counts as held for opts; tolerated does not', () => {
+  const data = reviewData();
+  const call = (fix, audit) => validateReviewReply({ DENOM_016: [['Q_01', 'FSZCIR', null, fix, audit]] }, ['DENOM_016'], data);
+  const fix = { opts: ['Q_01_A01', 'Q_01_A02'], certainty: 'L', tolerance: 'D', why: 'The body holds one view and permits the other.', sources: [['inferred', DESC_C]] };
+  const goodAudit = {
+    dispositions: {
+      Q_01_A01: { status: 'held', reason: 'The body teaches this.' },
+      Q_01_A02: { status: 'permitted', reason: 'An approved school, fully orthodox.', source: 'S1' },
+    },
+    basis: { Q_01_A01: 'Defined teaching.', Q_01_A02: 'Approved school.' },
+  };
+  const v = call(fix, goodAudit);
+  assert.equal(v.ok, true, JSON.stringify(v.errors));
+  assert.deepEqual(v.parsed.DENOM_016[0].proposed.opts, ['Q_01_A01', 'Q_01_A02']);
+
+  const toleratedSelected = call(fix, {
+    dispositions: {
+      Q_01_A01: { status: 'held', reason: 'The body teaches this.' },
+      Q_01_A02: { status: 'tolerated', reason: 'Only a borderline allowance.', source: 'S1' },
+    },
+    basis: { Q_01_A01: 'Defined teaching.', Q_01_A02: 'Temporary allowance.' },
+  });
+  assert.equal(toleratedSelected.ok, false);
+  assert.match(toleratedSelected.errors.join('\n'), /opts contains Q_01_A02 but its disposition is not held\/permitted/);
+
+  const permittedMissing = call({ ...fix, opts: ['Q_01_A01'] }, goodAudit);
+  assert.equal(permittedMissing.ok, false);
+  assert.match(permittedMissing.errors.join('\n'), /Q_01_A02 is disposed held\/permitted but is not in opts/);
+
+  const noSource = call(fix, {
+    dispositions: {
+      Q_01_A01: { status: 'held', reason: 'The body teaches this.' },
+      Q_01_A02: { status: 'permitted', reason: 'An approved school.' },
+    },
+    basis: { Q_01_A01: 'Defined teaching.', Q_01_A02: 'Approved school.' },
+  });
+  assert.equal(noSource.ok, false);
+  assert.match(noSource.errors.join('\n'), /requires source/);
+
+  const noBasis = call(fix, {
+    dispositions: goodAudit.dispositions,
+    basis: { Q_01_A01: 'Defined teaching.' },
+  });
+  assert.equal(noBasis.ok, false);
+  assert.match(noBasis.errors.join('\n'), /audit\.basis missing authority note for selected option Q_01_A02/);
+
+  const incomplete = call(fix, { dispositions: { Q_01_A01: goodAudit.dispositions.Q_01_A01 }, basis: goodAudit.basis });
+  assert.equal(incomplete.ok, false);
+  assert.match(incomplete.errors.join('\n'), /audit\.dispositions missing option Q_01_A02/);
 });
 
 test('buildReviewPrompt: absent rows are marked as legacy gaps to fill by editing, not silence', () => {
-  const text = buildReviewPrompt(['DENOM_016'], 'quick', reviewData());
+  const data = reviewData();
+  data.denominations.DENOM_016.siblings = new Map([['Q_01', [{ id: 'DENOM_017', opts: ['Q_01_A01', 'Q_01_A02'] }]]]);
+  const text = buildReviewPrompt(['DENOM_016'], 'quick', data);
   assert.match(text, /MISSING ANSWER ROW \(absent from data, NOT silence\)/);
   assert.match(text, /Absent rows — incomplete legacy data, never silence/);
   assert.match(text, /flags must be "FSZCIR"/);
+  assert.match(text, /sibling\/rite precedents in Test family: DENOM_017=Q_01_A01\+Q_01_A02/);
+  assert.match(text, /Rows are 5 elements: \[QID, flags, descriptions, fix, audit\]/);
+  assert.match(text, /Permitted counts as held; tolerated does not/);
+  assert.match(text, /status permitted — fully orthodox and safe to hold/);
 });
 
 test('scopeQuestions: refuses a scope whose questions have no answer options yet', () => {
@@ -419,4 +498,42 @@ test('scopeQuestions: refuses a scope whose questions have no answer options yet
   assert.throws(() => scopeQuestions(db, 'standard-extra'), /no answer options yet \(Q_02\); author their options/);
   assert.throws(() => scopeQuestions(db, 'standard'), /1 in-scope question\(s\) have no answer options yet/);
   assert.throws(() => scopeQuestions(db, 'deep'), /1 in-scope question\(s\) have no answer options yet/);
+});
+
+test('auditQuickRows: flags single-option weak evidence and same-family sibling splits', () => {
+  const db = new DatabaseSync(':memory:');
+  db.exec(`
+    create table questions (id text, full_text text, include_quick integer, display_order_quick integer);
+    create table answer_options (id text, question_id text, answer_text text);
+    create table denominations (id text, name text, family text);
+    create table denomination_answers (denomination_id text, question_id text, certainty text, tolerance text);
+    create table denomination_selected_options (denomination_id text, question_id text, answer_option_id text, answer_option_ids text, answer_text text);
+    create table source_refs (id integer primary key, table_name text, row_id text, field_name text, citation_text text, description text, url text, is_inferred integer, source_strength text);
+  `);
+  db.exec(`
+    insert into questions values ('Q1', 'Question one?', 1, 1);
+    insert into answer_options values ('Q1_A01', 'Q1', 'Option one'), ('Q1_A02', 'Q1', 'Option two');
+    insert into denominations values ('D1', 'Body one', 'Test family'), ('D2', 'Body two', 'Test family');
+    insert into denomination_answers values ('D1', 'Q1', 'Leaning', 'Discerning'), ('D2', 'Q1', 'Leaning', 'Discerning');
+    insert into denomination_selected_options values
+      ('D1', 'Q1', 'Q1_A01', '["Q1_A01"]', 'Option one'),
+      ('D2', 'Q1', null, '["Q1_A01","Q1_A02"]', 'Option one, Option two');
+    insert into source_refs values
+      (1, 'denomination_answers', 'D1|Q1', 'answer', 'One document', 'Description', 'https://example.org/1', 0, 'secondary'),
+      (2, 'denomination_answers', 'D2|Q1', 'answer', 'Document A', 'Description', 'https://example.org/a', 0, 'secondary'),
+      (3, 'denomination_answers', 'D2|Q1', 'answer', 'Document B', 'Description', 'https://example.org/b', 0, 'secondary');
+  `);
+  const report = auditQuickRows(db);
+  assert.equal(report.rows, 2);
+  assert.equal(report.summary.byKind.weak_evidence, 1);
+  assert.equal(report.summary.byKind.sibling_split, 1);
+  const weak = report.issues.find((i) => i.kind === 'weak_evidence');
+  assert.equal(weak.id, 'D1');
+  assert.equal(weak.distinctDocuments, 1);
+  const split = report.issues.find((i) => i.kind === 'sibling_split');
+  assert.equal(split.id, 'D1');
+  assert.deepEqual(split.siblings, [{ id: 'D2', opts: ['Q1_A01', 'Q1_A02'] }]);
+  // A single-option row in a different family is not flagged by the sibling split check.
+  db.exec("update denominations set family = 'Other family' where id = 'D2'");
+  assert.equal(auditQuickRows(db).summary.byKind.sibling_split, 0);
 });

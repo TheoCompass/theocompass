@@ -357,9 +357,27 @@ The answers are what a denomination actually **holds**; what it merely
   (different answers to the same question held by different wings or rites of
   the same body), select several answer options. Multiple answers are allowed
   for a denomination with no cap (the quiz's user-side cap of 3 does not apply).
-  A split is legitimate only where the body genuinely teaches both views at
-  once — mere toleration of another view is recorded through tolerance, not by
-  selecting it. Every split must carry evidence.
+  A split is legitimate only where the body genuinely holds or permits both
+  views at once — mere toleration of another view is recorded through
+  tolerance, not by selecting it. Every split must carry evidence.
+- **Permitted vs tolerated** — a *permitted* (approved) view is fully orthodox
+  and safe to hold; it is treated the same way as a held view and is selected
+  in the answer option set. A *tolerated* view is borderline, defective, or
+  only temporarily allowed to avoid greater harm; it is not considered held
+  and is not selected. The row's tolerance field records how far the body
+  accepts other options.
+- **Review audit** — every answered row in a post-generation review reply
+  carries a fifth `audit` element: `dispositions` for every option of the
+  question (`held`, `permitted`, `tolerated`, `excluded`, `not_plausible`, each
+  with a short reason; permitted/tolerated/excluded need a source) and `basis`
+  authority notes for every selected option (held or permitted). The options
+  disposed `held` or `permitted` must equal the selected option set exactly.
+  This keeps the reasons for permitting or rejecting alternatives visible in
+  the review report instead of storing only the final option set. Silent rows
+  use `audit: null`. Run
+  `node plugins/theocompass-authoring/scripts/review-batch.mjs quick-audit
+  [--ids ...] [--json] [--strict]` for a read-only list of single-option
+  weak-evidence rows and same-family split conflicts.
 - **Unanswered / incomplete** — answer blank *and* certainty and tolerance both
   blank means the data has not been completed yet. It is not a silence.
 - **Absent row** — no `denomination_answers` record for an in-scope question is
