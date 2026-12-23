@@ -12,6 +12,8 @@ export interface SourceRef {
   row_id: string;
   field_name: string | null;
   citation_text: string;
+  /** 15–25 word note on what this source says about this answer, or why it is inferred. */
+  description: string;
   url: string | null;
   retrieved_at: string | null;
   /** 1 when this reference is an inferred basis (no written source, URL empty). */
@@ -63,6 +65,7 @@ export interface SourceRefInput {
   row_id: string;
   field_name?: string | null;
   citation_text: string;
+  description?: string;
   url?: string | null;
   retrieved_at?: string | null;
   is_inferred?: boolean | number;
@@ -72,7 +75,7 @@ export interface SourceRefInput {
 export type SourceRefPatch = Partial<
   Pick<
     SourceRefInput,
-    "field_name" | "citation_text" | "url" | "retrieved_at" | "is_inferred" | "source_strength"
+    "field_name" | "citation_text" | "description" | "url" | "retrieved_at" | "is_inferred" | "source_strength"
   >
 >;
 

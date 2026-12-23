@@ -67,6 +67,33 @@ export function isHttpUrl(text) {
   }
 }
 
+/** Word limits for the short note attached to every citation. */
+export const SOURCE_DESCRIPTION_MIN_WORDS = 15;
+export const SOURCE_DESCRIPTION_MAX_WORDS = 25;
+
+/**
+ * Word count used for source descriptions (whitespace-delimited).
+ * @param {unknown} text Candidate description.
+ * @returns {number} Number of words.
+ */
+export function sourceDescriptionWordCount(text) {
+  return String(text ?? '').trim().split(/\s+/).filter(Boolean).length;
+}
+
+/**
+ * A source description is a 15-25 word note explaining what this source says
+ * about this answer (or why the answer is inferred). Empty is treated as
+ * absent, not valid, so callers can tell the two apart.
+ * @param {unknown} text Candidate description.
+ * @returns {boolean} True when non-empty and within the word range.
+ */
+export function isValidSourceDescription(text) {
+  if (typeof text !== 'string') return false;
+  if (text.trim() === '') return false;
+  const count = sourceDescriptionWordCount(text);
+  return count >= SOURCE_DESCRIPTION_MIN_WORDS && count <= SOURCE_DESCRIPTION_MAX_WORDS;
+}
+
 /**
  * The strength of a source, from most to least authoritative. One vocabulary
  * shared by the stored `source_refs.source_strength` column, the admin API and
@@ -317,6 +344,28 @@ export function validateSourceRef(ref, context) {
           'source_strength inferred is reserved for references flagged is_inferred',
         ),
       );
+    }
+  }
+
+  const description = ref.description;
+  if (description !== null && description !== undefined) {
+    if (typeof description !== 'string') {
+      errors.push(
+        fail(row, 'description', 'source_ref_description', 'a source description must be text'),
+      );
+    } else if (description.trim() !== '') {
+      const count = sourceDescriptionWordCount(description);
+      if (count < SOURCE_DESCRIPTION_MIN_WORDS || count > SOURCE_DESCRIPTION_MAX_WORDS) {
+        errors.push(
+          fail(
+            row,
+            'description',
+            'source_ref_description',
+            preview(description, 60) +
+              ` is ${count} words; a source description must be ${SOURCE_DESCRIPTION_MIN_WORDS}-${SOURCE_DESCRIPTION_MAX_WORDS} words explaining what the source says about this answer`,
+          ),
+        );
+      }
     }
   }
 

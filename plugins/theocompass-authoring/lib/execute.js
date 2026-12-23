@@ -21,7 +21,12 @@ import { createAdminClient, isLocalBaseUrl, resolveAdminConfig } from './admin-c
 import { preflightPlan } from './preflight.js';
 import { runExportPipeline } from './pipeline.js';
 
-/** One identity for a source_refs row, as stored (is_inferred 0/1) or planned (0/1). */
+/**
+ * One identity for a source_refs row, as stored (is_inferred 0/1) or planned (0/1).
+ * The short description is deliberately not part of identity: it is a note
+ * about the citation, not a second citation. A changed note is sent as its
+ * own bulk request that updates the stored row in place.
+ */
 function sourceIdentity(row) {
   const inferred =
     row?.is_inferred === true || row?.is_inferred === 1 || row?.is_inferred === '1' ? 1 : 0;
@@ -49,6 +54,7 @@ export async function planSourceRequests(client, review, items) {
   const rows = sourceRowsFromItems(review.phase, review.id, items);
   if (rows.length === 0) return { ok: true, requests: [] };
   const stored = new Set();
+  const storedByKey = new Map();
   const storedByPair = new Map();
   const desiredByPair = new Map();
   for (const row of rows) {
@@ -70,9 +76,19 @@ export async function planSourceRequests(client, review, items) {
     }
     const refs = Array.isArray(got.body?.refs) ? got.body.refs : [];
     storedByPair.set(pair, refs);
-    for (const ref of refs) stored.add(sourceIdentity(ref));
+    for (const ref of refs) {
+      const identity = sourceIdentity(ref);
+      stored.add(identity);
+      storedByKey.set(identity, ref);
+    }
   }
-  const pendingRows = rows.filter((row) => !stored.has(sourceIdentity(row)));
+  const pendingRows = rows.filter((row) => {
+    const identity = sourceIdentity(row);
+    if (!stored.has(identity)) return true;
+    const wanted = String(row.description ?? '');
+    if (wanted === '') return false;
+    return wanted !== String(storedByKey.get(identity)?.description ?? '');
+  });
   const requests = [];
   // One bulk write per review: the admin API validates every row on its own,
   // reports the rejected ones and skips citations that are already stored.

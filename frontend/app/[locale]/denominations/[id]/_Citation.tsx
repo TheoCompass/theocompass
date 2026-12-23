@@ -87,6 +87,11 @@ export function Citation({
         {sources.map((source, index) => (
           <li key={`${source.citation_text}-${index}`} className="min-w-0 break-words">
             <SourceAnchor source={source} />
+            {source.description ? (
+              <p className="mt-0.5 max-w-prose text-meta leading-snug text-ink-soft">
+                {source.description}
+              </p>
+            ) : null}
           </li>
         ))}
       </ul>

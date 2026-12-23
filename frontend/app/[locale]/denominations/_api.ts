@@ -18,6 +18,8 @@ import { ApiError, request } from "../../../lib/http.ts";
 
 export interface PublicSource {
   citation_text: string;
+  /** A short (15–25 word) note on what this source says about this answer, or why it is inferred. */
+  description?: string;
   url: string;
   retrieved_at: string;
   /** True for an inferred basis: the citation text states the basis and there is no written source to link. */

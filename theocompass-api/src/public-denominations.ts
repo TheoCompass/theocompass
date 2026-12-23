@@ -74,6 +74,7 @@ interface SourceRow {
   row_id: string;
   field_name: string | null;
   citation_text: string | null;
+  description: string | null;
   url: string | null;
   retrieved_at: string | null;
   is_inferred: number | boolean | null;
@@ -81,6 +82,7 @@ interface SourceRow {
 
 interface PublicSource {
   citation_text: string;
+  description: string;
   url: string;
   retrieved_at: string;
   is_inferred: boolean;
@@ -90,6 +92,7 @@ interface PublicSource {
 function publicSource(source: SourceRow): PublicSource {
   return {
     citation_text: source.citation_text ?? "",
+    description: source.description ?? "",
     url: source.url ?? "",
     retrieved_at: source.retrieved_at ?? "",
     is_inferred: source.is_inferred === true || source.is_inferred === 1,
@@ -343,7 +346,7 @@ export async function handleGetPublicDenomination(
     // the public payload never carries the model.
     env.DB
       .prepare(
-        "SELECT table_name, row_id, field_name, citation_text, url, retrieved_at, is_inferred" +
+        "SELECT table_name, row_id, field_name, citation_text, description, url, retrieved_at, is_inferred" +
           " FROM source_refs" +
           " WHERE table_name IN ('denomination_answers', 'denominations', 'questions', 'answer_options')" +
           " ORDER BY id",

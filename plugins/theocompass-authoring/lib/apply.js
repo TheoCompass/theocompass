@@ -545,6 +545,8 @@ export function sourceRowsFromItems(phase, id, items) {
       const title = typeof raw?.title === 'string' ? raw.title.trim() : '';
       row = { table_name, row_id, field_name, citation_text: title || url, url, retrieved_at: null, is_inferred: 0, source_strength };
     }
+    const note = typeof raw?.description === 'string' ? raw.description.trim() : '';
+    if (note !== '') row.description = note;
     const key = [row.table_name, row.row_id, row.field_name ?? '', row.citation_text, row.url ?? '', row.is_inferred, row.source_strength].join('\u0000');
     if (seen.has(key)) return;
     seen.add(key);

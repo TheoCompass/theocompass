@@ -95,6 +95,7 @@ export function SourcesPanel({
   const [saving, setSaving] = useState(false);
   const [deletingId, setDeletingId] = useState<number | null>(null);
   const [citation, setCitation] = useState("");
+  const [description, setDescription] = useState("");
   const [url, setUrl] = useState("");
   const [retrievedAt, setRetrievedAt] = useState("");
   const [inferred, setInferred] = useState(false);
@@ -111,6 +112,7 @@ export function SourcesPanel({
   const draftDirty =
     adding &&
     (citation.trim() !== "" ||
+      description.trim() !== "" ||
       url.trim() !== "" ||
       retrievedAt !== "" ||
       inferred ||
@@ -183,12 +185,14 @@ export function SourcesPanel({
         row_id: rowId,
         field_name: fieldName.trim() === "" ? null : fieldName.trim(),
         citation_text: citation.trim(),
+        description: description.trim(),
         url: inferred || url.trim() === "" ? null : url.trim(),
         retrieved_at: retrievedAt === "" ? null : retrievedAt,
         is_inferred: inferred ? 1 : 0,
         source_strength: inferred ? "inferred" : strength,
       });
       setCitation("");
+      setDescription("");
       setUrl("");
       setRetrievedAt("");
       setInferred(false);
@@ -350,6 +354,9 @@ export function SourcesPanel({
                   {strengthBadge(ref)}
                   {strengthSelect(ref)}
                 </p>
+                {ref.description ? (
+                  <p className="mt-1 text-meta leading-snug text-ink-soft">{ref.description}</p>
+                ) : null}
                 <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-micro text-ink-muted">
                   {ref.field_name !== null ? <span className="num">{ref.field_name}</span> : null}
                   {ref.retrieved_at !== null ? (
@@ -410,6 +417,9 @@ export function SourcesPanel({
                           {strengthBadge(ref)}
                           {strengthSelect(ref)}
                         </p>
+                        {ref.description ? (
+                          <p className="mt-1 text-meta leading-snug text-ink-soft">{ref.description}</p>
+                        ) : null}
                         <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-micro text-ink-muted">
                           {ref.retrieved_at !== null ? (
                             <time className="num" dateTime={ref.retrieved_at}>
@@ -491,6 +501,23 @@ export function SourcesPanel({
               aria-required="true"
               onChange={(event) => setCitation(event.target.value)}
             />
+          </div>
+          <div className="md:col-span-2">
+            <label className={FIELD_LABEL} htmlFor={`${uid}-description`}>
+              Description (15–25 words)
+            </label>
+            <textarea
+              id={`${uid}-description`}
+              rows={2}
+              className={`${FIELD} leading-relaxed`}
+              data-testid="admin-source-description"
+              value={description}
+              aria-describedby={`${uid}-description-hint`}
+              onChange={(event) => setDescription(event.target.value)}
+            />
+            <p id={`${uid}-description-hint`} className="mt-1 text-micro text-ink-muted">
+              What this source says about this answer, or why this stance is inferred.
+            </p>
           </div>
           <div className="md:col-span-2">
             <label className="flex items-start gap-2 text-control leading-snug text-ink">

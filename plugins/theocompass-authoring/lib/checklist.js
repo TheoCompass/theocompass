@@ -15,7 +15,7 @@
  */
 
 import { isDeepStrictEqual } from 'node:util';
-import { SOURCE_STRENGTHS } from '../../../shared/rules/provenance.js';
+import { SOURCE_STRENGTHS, isValidSourceDescription } from '../../../shared/rules/provenance.js';
 
 /** The three ordered authoring stages, in the order the user prompts them. */
 export const PHASES = Object.freeze({
@@ -328,7 +328,9 @@ export function normalizeItem(raw, index) {
 /**
  * Normalize a sources list: strings become `{title}`; objects keep a short
  * title and an optional http(s) URL. `{title, inferred: true}` marks an
- * inferred basis: the title states the basis and a URL is not allowed.
+ * inferred basis: the title states the basis and a URL is not allowed. An
+ * optional `description` (15–25 words) explains what the source says about
+ * this answer, or why the stance is inferred; it is kept only when supplied.
  * @param {unknown} raw Candidate sources.
  * @returns {Array<{title: string, url?: string, inferred?: true}> | null} Normalized list, or null when invalid.
  */
@@ -344,16 +346,22 @@ export function normalizeSources(raw) {
       continue;
     }
     if (entry === null || typeof entry !== 'object' || Array.isArray(entry)) return null;
-    const { title, url, inferred, strength } = /** @type {Record<string, unknown>} */ (entry);
+    const { title, url, inferred, strength, description } = /** @type {Record<string, unknown>} */ (entry);
     const cleanTitle = typeof title === 'string' ? title.trim() : '';
     const cleanUrl = typeof url === 'string' ? url.trim() : '';
+    let cleanDescription;
+    if (description !== undefined && description !== null) {
+      if (typeof description !== 'string') return null;
+      cleanDescription = description.trim();
+      if (cleanDescription !== '' && !isValidSourceDescription(cleanDescription)) return null;
+    }
     if (strength !== undefined && strength !== null && !SOURCE_STRENGTHS.includes(/** @type {string} */ (strength))) {
       return null;
     }
     if (inferred === true) {
       if (cleanTitle === '' || cleanUrl !== '') return null;
       if (strength !== undefined && strength !== null && strength !== 'inferred') return null;
-      out.push({ title: cleanTitle, inferred: true });
+      out.push(cleanDescription ? { title: cleanTitle, inferred: true, description: cleanDescription } : { title: cleanTitle, inferred: true });
       continue;
     }
     if (inferred !== undefined && inferred !== false) return null;
@@ -364,6 +372,7 @@ export function normalizeSources(raw) {
     // Written sources always carry a strength: an explicit one, or the
     // conservative default of a credible secondary source (cap Pretty Sure).
     written.strength = typeof strength === 'string' ? strength : 'secondary';
+    if (cleanDescription) written.description = cleanDescription;
     out.push(written);
   }
   return out;

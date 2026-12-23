@@ -16,6 +16,7 @@ interface SourceRefRow {
   row_id: string;
   field_name: string | null;
   citation_text: string;
+  description: string;
   url: string | null;
   retrieved_at: string | null;
   is_inferred: number;
@@ -23,7 +24,7 @@ interface SourceRefRow {
   created_at: string;
 }
 
-const SELECT_REF = `SELECT id, table_name, row_id, field_name, citation_text, url,
+const SELECT_REF = `SELECT id, table_name, row_id, field_name, citation_text, description, url,
                            retrieved_at, is_inferred, source_strength, created_at
                       FROM source_refs`;
 
@@ -54,6 +55,7 @@ function readRef(body: Record<string, unknown>): Record<string, unknown> {
     row_id: textOrNull(body.row_id),
     field_name: textOrNull(body.field_name),
     citation_text: textOrNull(body.citation_text),
+    description: typeof body.description === "string" ? body.description.trim() : textOrNull(body.description) ?? "",
     url: textOrNull(body.url),
     retrieved_at: textOrNull(body.retrieved_at),
     is_inferred: inferredValue(body.is_inferred),
@@ -144,14 +146,15 @@ export async function handleCreateSourceRef(
   }
   const result = await env.DB
     .prepare(
-      `INSERT INTO source_refs (table_name, row_id, field_name, citation_text, url, retrieved_at, is_inferred, source_strength)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+      `INSERT INTO source_refs (table_name, row_id, field_name, citation_text, description, url, retrieved_at, is_inferred, source_strength)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     )
     .bind(
       ref.table_name,
       ref.row_id,
       ref.field_name,
       ref.citation_text,
+      ref.description ?? "",
       ref.url,
       ref.retrieved_at,
       ref.is_inferred === 1 ? 1 : 0,
@@ -182,6 +185,12 @@ export async function handleUpdateSourceRef(
     field_name: body.field_name === undefined ? existing.field_name : textOrNull(body.field_name),
     citation_text:
       body.citation_text === undefined ? existing.citation_text : textOrNull(body.citation_text),
+    description:
+      body.description === undefined
+        ? existing.description ?? ""
+        : typeof body.description === "string"
+          ? body.description.trim()
+          : textOrNull(body.description) ?? "",
     url: body.url === undefined ? existing.url : textOrNull(body.url),
     retrieved_at:
       body.retrieved_at === undefined ? existing.retrieved_at : textOrNull(body.retrieved_at),
@@ -198,7 +207,7 @@ export async function handleUpdateSourceRef(
   await env.DB
     .prepare(
       `UPDATE source_refs
-          SET table_name = ?, row_id = ?, field_name = ?, citation_text = ?, url = ?, retrieved_at = ?,
+          SET table_name = ?, row_id = ?, field_name = ?, citation_text = ?, description = ?, url = ?, retrieved_at = ?,
               is_inferred = ?, source_strength = ?
         WHERE id = ?`,
     )
@@ -207,6 +216,7 @@ export async function handleUpdateSourceRef(
       resolved.row_id,
       resolved.field_name,
       resolved.citation_text,
+      resolved.description ?? "",
       resolved.url,
       resolved.retrieved_at,
       resolved.is_inferred === 1 ? 1 : 0,
@@ -259,6 +269,7 @@ export async function handleBulkCreateSourceRefs(
   const inserted: SourceRefRow[] = [];
   const rejected: Array<{ index: number; errors: unknown[]; warnings?: unknown[] }> = [];
   let skipped = 0;
+  let updated = 0;
   for (let index = 0; index < refs.length; index++) {
     const raw = refs[index];
     if (raw === null || typeof raw !== "object" || Array.isArray(raw)) {
@@ -276,7 +287,7 @@ export async function handleBulkCreateSourceRefs(
     }
     const existing = await env.DB
       .prepare(
-        `SELECT id FROM source_refs
+        `SELECT id, description FROM source_refs
           WHERE table_name = ? AND row_id = ? AND COALESCE(field_name, '') = ?
             AND citation_text = ? AND COALESCE(url, '') = ? AND is_inferred = ? AND source_strength = ?
           LIMIT 1`,
@@ -290,21 +301,34 @@ export async function handleBulkCreateSourceRefs(
         ref.is_inferred === 1 ? 1 : 0,
         ref.source_strength,
       )
-      .first<{ id: number }>();
+      .first<{ id: number; description: string | null }>();
     if (existing !== null && existing !== undefined) {
-      skipped++;
+      const wanted = String(ref.description ?? "");
+      // A re-save can add or correct the short explanation without minting a
+      // duplicate citation row. An empty incoming note never erases an
+      // existing one (older callers simply omit the field).
+      if (wanted.trim() !== "" && wanted !== (existing.description ?? "")) {
+        await env.DB
+          .prepare("UPDATE source_refs SET description = ? WHERE id = ?")
+          .bind(wanted, existing.id)
+          .run();
+        updated++;
+      } else {
+        skipped++;
+      }
       continue;
     }
     const result = await env.DB
       .prepare(
-        `INSERT INTO source_refs (table_name, row_id, field_name, citation_text, url, retrieved_at, is_inferred, source_strength)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+        `INSERT INTO source_refs (table_name, row_id, field_name, citation_text, description, url, retrieved_at, is_inferred, source_strength)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       )
       .bind(
         ref.table_name,
         ref.row_id,
         ref.field_name,
         ref.citation_text,
+        ref.description ?? "",
         ref.url,
         ref.retrieved_at,
         ref.is_inferred === 1 ? 1 : 0,
@@ -316,7 +340,7 @@ export async function handleBulkCreateSourceRefs(
     if (created) inserted.push(created);
   }
   return json(
-    { ok: true, inserted: inserted.length, skipped, rejected, refs: inserted },
+    { ok: true, inserted: inserted.length, updated, skipped, rejected, refs: inserted },
     rejected.length > 0 ? 200 : 201,
     headers,
   );
