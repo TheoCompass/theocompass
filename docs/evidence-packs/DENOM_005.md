@@ -13,7 +13,56 @@ Status: **researched** (2026-12-22) — quick scope: 11/30 rows carry a written 
 
 **Self-description (data):** The Poor; a strict Jewish-Christian sect that rejected the Virgin Birth (adoptionist), rejected Paul as an apostate, required vegetarianism and poverty, and emphasized the Law.
 
-## 2. Official / primary sources
+> Re-catalogued 2026-12-23 for derived source-id review prompts; original research notes preserved in §4.
+
+## 2. Source catalogue
+
+| ID | Citation | URL | Strength | Authoritative for |
+|---|---|---|---|---|
+| S1 | Irenaeus of Lyons, Against Heresies (Adversus Haereses) I.26.2 | https://www.newadvent.org/fathers/0103126.htm | primary | — |
+| S2 | Eusebius of Caesarea, Church History (Historia Ecclesiastica) III.27 | https://www.newadvent.org/fathers/250103.htm | primary | — |
+| S3 | "Ebionites", Wikipedia | https://en.wikipedia.org/wiki/Ebionites | secondary | — |
+| S4 | "Ebionites", New World Encyclopedia | https://www.newworldencyclopedia.org/entry/Ebionites | secondary | — |
+| S5 | John Arendzen, "Ebionites", The Catholic Encyclopedia, vol. 5 (1909) | https://www.newadvent.org/cathen/05242c.htm | secondary | — |
+
+## 3. Question ledger (quick scope)
+
+| Q | Question | Sources | Inference / basis |
+|---|---|---|---|
+| CHR_01 | What is the fundamental nature of the Church? | — | See legacy research notes (§4) and current sources. |
+| CHR_09 | Does a true church need an unbroken line of bishops from the apostles? | — | See legacy research notes (§4) and current sources. |
+| CHR_10 | Who mediates the relationship between the individual believer and God? | — | See legacy research notes (§4) and current sources. |
+| CHR_19 | When is it morally justified to formally separate from a church body? | — | See legacy research notes (§4) and current sources. |
+| ESC_02 | Will the Church be physically removed from the earth (the "Rapture") before the final period of great tribulation? | — | See legacy research notes (§4) and current sources. |
+| ESC_06 | What happens to believers immediately after death? | — | See legacy research notes (§4) and current sources. |
+| ESC_07 | Which statement best describes hell and what happens to the wicked? | — | See legacy research notes (§4) and current sources. |
+| ETH_01 | What is the primary source for making ethical decisions? | — | See legacy research notes (§4) and current sources. |
+| ETH_05 | Which view best describes your understanding of the origins of the universe and humanity? | — | See legacy research notes (§4) and current sources. |
+| ETH_06 | Is participation in warfare or military service permissible for a Christian? | — | See legacy research notes (§4) and current sources. |
+| ETH_09 | What is the church's appropriate stance toward same-sex relationships and sexual ethics? | — | See legacy research notes (§4) and current sources. |
+| GOD_01 | Which statement best describes your understanding of God? | — | See legacy research notes (§4) and current sources. |
+| MET_03 | How should one approach parts of the Bible that seem to conflict with modern science or history? | — | See legacy research notes (§4) and current sources. |
+| MET_04 | The Christian life is best understood primarily as... | — | See legacy research notes (§4) and current sources. |
+| SAC_02 | What does baptism do (or not do) in salvation? | — | See legacy research notes (§4) and current sources. |
+| SAC_03 | Who is the proper recipient of baptism? | — | See legacy research notes (§4) and current sources. |
+| SAL_03 | What is the primary meaning of Christ's death on the cross? | — | See legacy research notes (§4) and current sources. |
+| SAL_06 | What is the relationship between divine sovereignty and human free will in salvation? | — | See legacy research notes (§4) and current sources. |
+| SAL_07 | How is a person justified before God? | — | See legacy research notes (§4) and current sources. |
+| SAL_08 | What is required for a person to be saved? | — | See legacy research notes (§4) and current sources. |
+| SAL_14 | Is faith in Jesus Christ the only way to be saved? | — | See legacy research notes (§4) and current sources. |
+| SCR_01 | What is the ultimate source of authority for faith and practice? | — | See legacy research notes (§4) and current sources. |
+| SCR_02 | Which statement best describes the nature of biblical inspiration? | — | See legacy research notes (§4) and current sources. |
+| SCR_07 | Is divine revelation ongoing, or did it cease with the apostolic age? | — | See legacy research notes (§4) and current sources. |
+| SCR_09 | Who has the authority to definitively interpret Scripture? | — | See legacy research notes (§4) and current sources. |
+| WOR_05 | What role should emotion and personal experience play in the church's gathered worship? | — | See legacy research notes (§4) and current sources. |
+| WOR_06 | Is it appropriate to use physical images, icons, or statues in worship and devotion? | — | See legacy research notes (§4) and current sources. |
+| WOR_08 | Are spiritual gifts such as prophecy, speaking in tongues, and healing for today? | — | See legacy research notes (§4) and current sources. |
+| WOR_20 | Who was Mary, and why does she matter? | — | See legacy research notes (§4) and current sources. |
+| WOR_21 | What role, if any, do Mary and the departed saints have in the Christian life? | — | See legacy research notes (§4) and current sources. |
+
+## 4. Legacy research notes (pre-structured)
+
+### Legacy §2. Official / primary sources
 
 No writings of the Ebionites themselves survive (only fragments quoted by opponents), and there is no living body with an official website. The primary witnesses are therefore hostile external heresiologists, labelled `primary` only as historical witnesses, not as the group's own voice. Secondary reference works below are labelled `secondary`. Each URL was fetched and returned HTTP 200 on 2026-12-22; loci were read in the fetched text.
 
@@ -22,7 +71,7 @@ No writings of the Ebionites themselves survive (only fragments quoted by oppone
 - **John Arendzen, "Ebionites", *The Catholic Encyclopedia*, vol. 5** — Robert Appleton Company, New York, 1909; online New Advent edition, URL: <https://www.newadvent.org/cathen/05242c.htm>; retrieved 2026-12-22. Authoritative for: a reference summary of the heresiological data — denied divinity and virginal birth of Christ, clung to the Jewish Law, regarded Paul as an apostate, used only Matthew; Origen and Eusebius distinguish two classes (some accept, others reject the virgin birth, all reject pre-existence and divinity); small communities still existed in hamlets of Syria and Palestine in Epiphanius's time (late 4th c.); "Ebionite Gnostics" as a later development. Strength: `secondary` (credible older reference work).
 - **"Ebionites", *Wikipedia*** — URL: <https://en.wikipedia.org/wiki/Ebionites>; retrieved 2026-12-22. Authoritative for: a current synthesis with citations — definition as an adoptionist, Mosaic law-observant Jewish-Christian movement "in and around Transjordan"; first appear in heresiographies of the later 2nd century; Britannica suggests it "may have arisen about the time of the destruction of the Jewish Temple" (70 CE); communities in Nabatea, Paneas, Moabitis and Kochaba (Bashan) under Epiphanius; gradual disappearance, attested to the 5th century; "functional adoptionist" Christology and rejection of the virgin birth by the majority; James the Just revered; Paul rejected; Epiphanius-derived practices (vegetarianism, ritual washing, annual Passover meal, opposition to animal sacrifice) and scholarly doubts about them (Pines); scholarly debate over atonement and the fate of the wicked (Ehrman; Bauckham/Viljoen; Atkins). Strength: `secondary` (tertiary synthesis; statements traceable to its cited sources but not all primary loci were fetched here).
 - **"Ebionites", *New World Encyclopedia*** — URL: <https://www.newworldencyclopedia.org/entry/Ebionites>; retrieved 2026-12-22. Authoritative for: a parallel reference summary — flourished from the 1st to the 5th century "in and around the Land of Israel"; saw Jesus as a mortal holy man chosen by God, not God; insisted on Jewish dietary and religious laws; rejected Paul; called themselves "Poor Ones" with a vow of poverty (citing Kohler); revered James; Desposyni regarded as legitimate apostolic successors; denied Trinity, pre-existence, divinity, virgin birth and "the death of Jesus as an atonement"; notes modern revivalist groups claiming Ebionite heritage. Strength: `secondary`.
-## 3. Question ledger (quick scope)
+### Legacy §3. Question ledger (quick scope)
 
 | Q | Question | Current certainty / tolerance | Current answer | Evidence (citation_text — strength) |
 |---|---|---|---|---|
@@ -57,7 +106,7 @@ No writings of the Ebionites themselves survive (only fragments quoted by oppone
 | WOR_20 | Who was Mary, and why does she matter? | Certain / Salvation issue | A natural human mother; the virgin birth is not literal | supported for the majority with caveat: Irenaeus AH I.26.2 (primary) likens them to Cerinthus and Carpocrates, who held Jesus was not born of a virgin; Eusebius HE III.27.2 (primary) calls him 'the fruit of the intercourse of a man with Mary'; but Eusebius III.27.3–4 and Origen (via CE 1909) say a second Ebionite group did not deny the virgin birth while all denied pre-existence; Wikipedia and CE say the majority rejected the virgin birth; Certain / Salvation issue overstates a split, polemical report — strength primary for the report. |
 | WOR_21 | What role, if any, do Mary and the departed saints have in the Christian life? | Leaning / Opposed | Unconscious until the resurrection, so they have no role now | no attestation in Irenaeus AH I.26.2, Eusebius HE III.27, CE 1909, Wikipedia or NWE — unattested; nothing on invocation of Mary or departed saints, or on the intermediate state; they revered James and Jerusalem (Irenaeus AH I.26.2; Wikipedia) but no prayer to saints is attested; candidate: silence (Not Sure / Discerning) — inferred. |
 
-## 4. Gaps, cautions and open questions
+### Legacy §4. Gaps, cautions and open questions
 
 - **Coverage summary.** 11 of 30 quick rows have some written attestation: 2 supported with caveat (**GOD_01**, **WOR_20**), 7 partial or indirect (**CHR_09**, **ETH_01**, **MET_04**, **SAL_07**, **SAL_08**, **SCR_01**, **SCR_09**), 2 contested (**SAL_03**, **ESC_07**). The other 19 rows are **unattested**: **CHR_01**, **CHR_10**, **CHR_19**, **ESC_02**, **ESC_06**, **ETH_05**, **ETH_06**, **ETH_09**, **MET_03**, **SAC_02**, **SAC_03**, **SAL_06**, **SAL_14**, **SCR_02**, **SCR_07**, **WOR_05**, **WOR_06**, **WOR_08**, **WOR_21**. Each of those is marked "candidate: silence (Not Sure / Discerning) — inferred"; the inferred candidates are unverified and certainty must be capped at Leaning if kept.
 - **No self-description exists.** No Ebionite writing survives outside a few fragments quoted by opponents, and there is no archaeology. Everything in the "Self-description (data)" line is a reconstruction from hostile heresiologists (Irenaeus c. 180, Origen, Eusebius c. 313–324, Epiphanius c. 375) writing decades to centuries later. "Vegetarianism", "ritual washings", "denial of parts of the Law" and the annual Passover meal rest on Epiphanius alone (reported here via Wikipedia and CE) and are questioned (Pines, via Wikipedia, suggests some may be Elcesaite/Gnostic traits misattributed); they were not independently verified in Epiphanius in this pass.

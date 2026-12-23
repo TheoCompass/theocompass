@@ -13,7 +13,61 @@ Status: **researched** (2026-12-22) — quick-scope desk research from five fetc
 
 **Self-description (data):** Regarded as the first heretical sect by Church Fathers; followers of Simon Magus who allegedly claimed to be the "Great Power" of God and practiced magic; a precursor to later Gnosticism.
 
-## 2. Official / primary sources
+> Re-catalogued 2026-12-23 for derived source-id review prompts; original research notes preserved in §4.
+
+## 2. Source catalogue
+
+| ID | Citation | URL | Strength | Authoritative for |
+|---|---|---|---|---|
+| S1 | Irenaeus, Against Heresies I.23.1 (primary historical witness, hostile outsider) | https://www.newadvent.org/fathers/0103123.htm | primary | — |
+| S2 | Irenaeus, Against Heresies I.23.1–3 (primary historical witness, hostile outsider) | https://www.newadvent.org/fathers/0103123.htm | primary | — |
+| S3 | Catholic Encyclopedia, "Simonians" (1912) | https://www.newadvent.org/cathen/13797a.htm | secondary | — |
+| S4 | Hippolytus, Refutation of All Heresies VI.4–9 (primary historical witness, quoting the Great Declaration) | https://www.newadvent.org/fathers/050106.htm | primary | — |
+| S5 | Wikipedia, "Simonians" (oldid 1372755121) | https://en.wikipedia.org/wiki/Simonians | secondary | — |
+| S6 | Irenaeus, Against Heresies I.23.5 (primary historical witness, hostile outsider) | https://www.newadvent.org/fathers/0103123.htm | primary | — |
+| S7 | Irenaeus, Against Heresies I.23.3 (primary historical witness, hostile outsider) | https://www.newadvent.org/fathers/0103123.htm | primary | — |
+| S8 | Hippolytus, Refutation of All Heresies VI.4–11 (primary historical witness, quoting the Great Declaration) | https://www.newadvent.org/fathers/050106.htm | primary | — |
+| S9 | Hippolytus, Refutation of All Heresies VI.4–14 (primary historical witness, quoting the Great Declaration) | https://www.newadvent.org/fathers/050106.htm | primary | — |
+| S10 | Irenaeus, Against Heresies I.23.4 (primary historical witness, hostile outsider) | https://www.newadvent.org/fathers/0103123.htm | primary | — |
+
+## 3. Question ledger (quick scope)
+
+| Q | Question | Sources | Inference / basis |
+|---|---|---|---|
+| CHR_01 | What is the fundamental nature of the Church? | — | See legacy research notes (§4) and current sources. |
+| CHR_09 | Does a true church need an unbroken line of bishops from the apostles? | — | See legacy research notes (§4) and current sources. |
+| CHR_10 | Who mediates the relationship between the individual believer and God? | — | See legacy research notes (§4) and current sources. |
+| CHR_19 | When is it morally justified to formally separate from a church body? | — | See legacy research notes (§4) and current sources. |
+| ESC_02 | Will the Church be physically removed from the earth (the "Rapture") before the final period of great tribulation? | — | See legacy research notes (§4) and current sources. |
+| ESC_06 | What happens to believers immediately after death? | — | See legacy research notes (§4) and current sources. |
+| ESC_07 | Which statement best describes hell and what happens to the wicked? | — | See legacy research notes (§4) and current sources. |
+| ETH_01 | What is the primary source for making ethical decisions? | — | See legacy research notes (§4) and current sources. |
+| ETH_05 | Which view best describes your understanding of the origins of the universe and humanity? | — | See legacy research notes (§4) and current sources. |
+| ETH_06 | Is participation in warfare or military service permissible for a Christian? | — | See legacy research notes (§4) and current sources. |
+| ETH_09 | What is the church's appropriate stance toward same-sex relationships and sexual ethics? | — | See legacy research notes (§4) and current sources. |
+| GOD_01 | Which statement best describes your understanding of God? | — | See legacy research notes (§4) and current sources. |
+| MET_03 | How should one approach parts of the Bible that seem to conflict with modern science or history? | — | See legacy research notes (§4) and current sources. |
+| MET_04 | The Christian life is best understood primarily as... | — | See legacy research notes (§4) and current sources. |
+| SAC_02 | What does baptism do (or not do) in salvation? | — | See legacy research notes (§4) and current sources. |
+| SAC_03 | Who is the proper recipient of baptism? | — | See legacy research notes (§4) and current sources. |
+| SAL_03 | What is the primary meaning of Christ's death on the cross? | — | See legacy research notes (§4) and current sources. |
+| SAL_06 | What is the relationship between divine sovereignty and human free will in salvation? | — | See legacy research notes (§4) and current sources. |
+| SAL_07 | How is a person justified before God? | — | See legacy research notes (§4) and current sources. |
+| SAL_08 | What is required for a person to be saved? | — | See legacy research notes (§4) and current sources. |
+| SAL_14 | Is faith in Jesus Christ the only way to be saved? | — | See legacy research notes (§4) and current sources. |
+| SCR_01 | What is the ultimate source of authority for faith and practice? | — | See legacy research notes (§4) and current sources. |
+| SCR_02 | Which statement best describes the nature of biblical inspiration? | — | See legacy research notes (§4) and current sources. |
+| SCR_07 | Is divine revelation ongoing, or did it cease with the apostolic age? | — | See legacy research notes (§4) and current sources. |
+| SCR_09 | Who has the authority to definitively interpret Scripture? | — | See legacy research notes (§4) and current sources. |
+| WOR_05 | What role should emotion and personal experience play in the church's gathered worship? | — | See legacy research notes (§4) and current sources. |
+| WOR_06 | Is it appropriate to use physical images, icons, or statues in worship and devotion? | — | See legacy research notes (§4) and current sources. |
+| WOR_08 | Are spiritual gifts such as prophecy, speaking in tongues, and healing for today? | — | See legacy research notes (§4) and current sources. |
+| WOR_20 | Who was Mary, and why does she matter? | — | See legacy research notes (§4) and current sources. |
+| WOR_21 | What role, if any, do Mary and the departed saints have in the Christian life? | — | See legacy research notes (§4) and current sources. |
+
+## 4. Legacy research notes (pre-structured)
+
+### Legacy §2. Official / primary sources
 
 No Simonian self-authored document survives: there is no official website, confession, catechism or church constitution. The sect is extinct and is known almost entirely through hostile heresiologists (plus one fragmentary Nag Hammadi mention); the reputed Simonian work *Great Declaration* (*Apophasis Megale*) survives only in Hippolytus' quotation. All URLs below were fetched and returned HTTP 200 on 2026-12-22. Strength labels follow §3.3: the patristic texts are labelled `primary` only as **primary historical witnesses** (near-contemporary, but outsiders writing against the sect, not the group's own voice); the two reference works are `secondary`.
 
@@ -23,7 +77,7 @@ No Simonian self-authored document survives: there is no official website, confe
 - **Catholic Encyclopedia, "Simonians"** — Johann Peter Kirsch, Vol. 13, New York: Robert Appleton Company, 1912; New Advent transcription, URL: <https://www.newadvent.org/cathen/13797a.htm>; retrieved 2026-12-22. Authoritative for: compact reference summary — "a Gnostic, Antinomian sect of the second century"; sources Hegesippus (in Eusebius, *Church History* IV.22), Irenaeus, the *Philosophumena* and Epiphanius; doctrine of the *Great Declaration*; the demiurge as the God of the Jews and the Old Testament law as bondage; men saved by accepting Simon's doctrine and recognizing him as the great power of God; flourished in Syria, various districts of Asia Minor and at Rome; remnants in the 3rd century survived until the 4th; Menander's disciples obtain resurrection "by his baptism". Strength: `secondary` (older reference work; plainly dependent on the hostile sources).
 - **Wikipedia, "Simonians"** — oldid 1372755121, last edited 2026-09-02; URL: <https://en.wikipedia.org/wiki/Simonians>; retrieved 2026-12-22. Authoritative for: orientation only — "a Gnostic sect of the 2nd century" that flourished in Syria, Asia Minor and Rome and survived until the 4th century; the patristic notice (Justin, Hegesippus, Irenaeus, Philosophumena, Epiphanius, Origen's "Heleniani"); John D. Turner's reconstruction that the movement began as a non-Gnostic syncretistic Samaritan cult in the 1st century and became Gnostic in the 2nd; the pseudo-Cyprian *De Rebaptismate* report of a Simonian baptism of fire on the water; the fragmentary Nag Hammadi *Testimony of Truth* (58,1–60,3), where the Simonians are said to "get married and produce children". Strength: `secondary` (encyclopedia; incorporates 1911 Britannica and 1913 Catholic Encyclopedia text).
 
-## 3. Question ledger (quick scope)
+### Legacy §3. Question ledger (quick scope)
 
 | Q | Question | Current certainty / tolerance | Current answer | Evidence (citation_text — strength) |
 |---|---|---|---|---|
@@ -53,7 +107,7 @@ No Simonian self-authored document survives: there is no official website, confe
 | WOR_06 | Is it appropriate to use physical images, icons, or statues in worship and devotion? | Certain / Opposed | Both flat images and statues are honored and used for devotion | **attested, with caution**: Irenaeus, Against Heresies I.23.4 (primary witness, hostile) — "they also have an image of Simon fashioned after the likeness of Jupiter, and another of Helena in the shape of Minerva; and these they worship"; Catholic Encyclopedia "Simonians" (secondary) repeats it. Wikipedia "Simonians" (secondary) notes Hippolytus adds that calling the images by those names brought expulsion as ignorance of the mysteries, so the sense (worship vs mystery-symbol) is contested. |
 | WOR_08 | Are spiritual gifts such as prophecy, speaking in tongues, and healing for today? | Certain / Opposed | Active today, flowing freely and ecstatically | **no attestation** in the fetched sources — unattested; candidate: silence (Not Sure / Discerning) — inferred. Magic and theurgy are attested (Irenaeus I.23.4; Catholic Encyclopedia "Simonians") but not prophecy, speaking in tongues, healing, or ecstatic worship. |
 
-## 4. Gaps, cautions and open questions
+### Legacy §4. Gaps, cautions and open questions
 
 - **Row count is short of quick scope:** the ledger has 25 rows, not 30. Compared with the Roman Catholic pack (DENOM_032) the missing quick questions are ETH_06, ETH_09, SAL_06, WOR_20 and WOR_21. This is a data/scope gap, not a research decision.
 - **Rows with no written evidence (11 of 25):** CHR_01, CHR_19, ESC_02, ESC_06, ESC_07, ETH_01, MET_03, SAL_08, SCR_07, WOR_05, WOR_08. Each is marked `**no attestation**` and carries only an inferred candidate (silence: Not Sure / Discerning). Per docs/evidence-packs/README.md an inferred item caps certainty at Leaning, yet every one of these rows currently says `Certain`; a human reviewer must downgrade them or supply a source.

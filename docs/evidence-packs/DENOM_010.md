@@ -13,7 +13,52 @@ Status: **researched** (2026-12-22) — quick scope, all 23 rows reviewed: no ro
 
 **Self-description (data):** Mentioned in Revelation; an antinomian group that likely taught that spiritual freedom allowed for participation in idolatrous feasts and sexual libertinism.
 
-## 2. Official / primary sources
+> Re-catalogued 2026-12-23 for derived source-id review prompts; original research notes preserved in §4.
+
+## 2. Source catalogue
+
+| ID | Citation | URL | Strength | Authoritative for |
+|---|---|---|---|---|
+
+
+## 3. Question ledger (quick scope)
+
+| Q | Question | Sources | Inference / basis |
+|---|---|---|---|
+| CHR_01 | What is the fundamental nature of the Church? | — | See legacy research notes (§4) and current sources. |
+| CHR_09 | Does a true church need an unbroken line of bishops from the apostles? | — | See legacy research notes (§4) and current sources. |
+| CHR_10 | Who mediates the relationship between the individual believer and God? | — | See legacy research notes (§4) and current sources. |
+| CHR_19 | When is it morally justified to formally separate from a church body? | — | See legacy research notes (§4) and current sources. |
+| ESC_02 | Will the Church be physically removed from the earth (the "Rapture") before the final period of great tribulation? | — | See legacy research notes (§4) and current sources. |
+| ESC_06 | What happens to believers immediately after death? | — | See legacy research notes (§4) and current sources. |
+| ESC_07 | Which statement best describes hell and what happens to the wicked? | — | See legacy research notes (§4) and current sources. |
+| ETH_01 | What is the primary source for making ethical decisions? | — | See legacy research notes (§4) and current sources. |
+| ETH_05 | Which view best describes your understanding of the origins of the universe and humanity? | — | See legacy research notes (§4) and current sources. |
+| ETH_06 | Is participation in warfare or military service permissible for a Christian? | — | See legacy research notes (§4) and current sources. |
+| ETH_09 | What is the church's appropriate stance toward same-sex relationships and sexual ethics? | — | See legacy research notes (§4) and current sources. |
+| GOD_01 | Which statement best describes your understanding of God? | — | See legacy research notes (§4) and current sources. |
+| MET_03 | How should one approach parts of the Bible that seem to conflict with modern science or history? | — | See legacy research notes (§4) and current sources. |
+| MET_04 | The Christian life is best understood primarily as... | — | See legacy research notes (§4) and current sources. |
+| SAC_02 | What does baptism do (or not do) in salvation? | — | See legacy research notes (§4) and current sources. |
+| SAC_03 | Who is the proper recipient of baptism? | — | See legacy research notes (§4) and current sources. |
+| SAL_03 | What is the primary meaning of Christ's death on the cross? | — | See legacy research notes (§4) and current sources. |
+| SAL_06 | What is the relationship between divine sovereignty and human free will in salvation? | — | See legacy research notes (§4) and current sources. |
+| SAL_07 | How is a person justified before God? | — | See legacy research notes (§4) and current sources. |
+| SAL_08 | What is required for a person to be saved? | — | See legacy research notes (§4) and current sources. |
+| SAL_14 | Is faith in Jesus Christ the only way to be saved? | — | See legacy research notes (§4) and current sources. |
+| SCR_01 | What is the ultimate source of authority for faith and practice? | — | See legacy research notes (§4) and current sources. |
+| SCR_02 | Which statement best describes the nature of biblical inspiration? | — | See legacy research notes (§4) and current sources. |
+| SCR_07 | Is divine revelation ongoing, or did it cease with the apostolic age? | — | See legacy research notes (§4) and current sources. |
+| SCR_09 | Who has the authority to definitively interpret Scripture? | — | See legacy research notes (§4) and current sources. |
+| WOR_05 | What role should emotion and personal experience play in the church's gathered worship? | — | See legacy research notes (§4) and current sources. |
+| WOR_06 | Is it appropriate to use physical images, icons, or statues in worship and devotion? | — | See legacy research notes (§4) and current sources. |
+| WOR_08 | Are spiritual gifts such as prophecy, speaking in tongues, and healing for today? | — | See legacy research notes (§4) and current sources. |
+| WOR_20 | Who was Mary, and why does she matter? | — | See legacy research notes (§4) and current sources. |
+| WOR_21 | What role, if any, do Mary and the departed saints have in the Christian life? | — | See legacy research notes (§4) and current sources. |
+
+## 4. Legacy research notes (pre-structured)
+
+### Legacy §2. Official / primary sources
 
 **No official or primary source from the group itself survives.** The Nicolaitans left no known writings; all testimony is external and largely hostile. The ancient witnesses below are labelled `primary` only in the historian's sense of "earliest direct witness to the existence and reported teaching of the group" — not as the group's own document — and any claim resting on them alone is `contested`. Each URL was fetched on 2026-12-22.
 
@@ -23,7 +68,7 @@ Status: **researched** (2026-12-22) — quick scope, all 23 rows reviewed: no ro
 - **Catholic Encyclopedia, "Nicolaites" (P. Healy, 1911)** — New York: Robert Appleton Company, URL: <https://www.newadvent.org/cathen/11067a.htm>; retrieved 2026-12-22. Authoritative for: reference-work assessment — "little certainty" about their character and existence; Irenaeus adds only "unrestrained indulgence"; Hippolytus and Clement on Nicholas; "the common statement that the Nicolaites held the antinomian heresy of Corinth has not been proved"; alternative symbolic reading as Balaamites. Strength: `secondary`.
 - **Wikipedia, "Nicolaism"** — URL: <https://en.wikipedia.org/wiki/Nicolaitans> (redirects to Nicolaism; full article text read via the Wikipedia API extract); retrieved 2026-12-22. Authoritative for: modern survey of the evidence — "due to the scanty surviving evidence, there is no present consensus on their origin, beliefs, or practices"; Nicholas of Antioch; patristic variants (Epiphanius, Jerome, Isidore); later interpretations (Blunt's antinomianism, Victorinus, Scofield's hierarchy reading); Tertullian's remark about "another sort of Nicolaitans" (the Gaian heresy). Strength: `secondary` (encyclopaedic survey, not a primary witness).
 
-## 3. Question ledger (quick scope)
+### Legacy §3. Question ledger (quick scope)
 
 | Q | Question | Current certainty / tolerance | Current answer | Evidence (citation_text — strength) |
 |---|---|---|---|---|
@@ -51,7 +96,7 @@ Status: **researched** (2026-12-22) — quick scope, all 23 rows reviewed: no ro
 | WOR_06 | Is it appropriate to use physical images, icons, or statues in worship and devotion? | Certain / Salvation issue | Both flat images and statues are honored and used for devotion | No attestation — unattested; candidate: silence (Not Sure / Discerning) — inferred. The icon/statue question is anachronistic (iconoclast controversy, 8th–9th c.); no Nicolaitan view is recorded. Strength: contested. |
 | WOR_08 | Are spiritual gifts such as prophecy, speaking in tongues, and healing for today? | Leaning / Discerning | Active today, flowing freely and ecstatically | No attestation — unattested; candidate: silence (Not Sure / Discerning) — inferred. No source attributes prophecy, tongues or healing to them; "Jezebel" at Thyatira (Rev 2:20) is a prophetess but is not called a Nicolaitan. Strength: contested. |
 
-## 4. Gaps, cautions and open questions
+### Legacy §4. Gaps, cautions and open questions
 
 - **No self-attestation at all:** the Nicolaitans left no known writings. All 23 quick rows are marked **unattested**: 0 rows have direct written evidence for the stated answer; 23/23 answers are external candidates. Two rows (ETH_01, ETH_09) carry indirect hostile testimony on their topic; the other 21 have no relevant attestation. Every certainty/tolerance in column 3 comes from the template, not from evidence, and a human reviewer should treat all 23 as inferred (capped at Leaning) or as silence.
 - **Blank answers (data defect):** ETH_09 and SCR_02 have empty "Current answer" cells while still carrying Certain/Leaning certainty labels; they cannot be graded until an answer option is supplied.

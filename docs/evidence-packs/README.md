@@ -63,10 +63,28 @@ wording that outruns or conflicts with the official sources. The cross-cutting
 findings (composite answer cells, over-strong certainty, misapplied loci) are
 summarised in `docs/AUTHORING_PILOT.md`.
 
-After batches 9–11, 36 denominations have packs (DENOM_001–031 plus the five
-pilot packs 032, 068, 102, 144 and 153); the remaining 194 still need their
-packs researched from primary sources before they can be treated as
+After batch 13, 44 denominations have packs (DENOM_001–040 plus the four
+remaining pilot packs 068, 102, 144 and 153); the remaining 190 still need
+their packs researched from primary sources before they can be treated as
 evidence-complete.
+
+## Batch 13 packs (DENOM_034–DENOM_040, 2026-12-23)
+
+Seven new structured packs were researched for the tail of the batch-13
+review cohort: `DENOM_034` Syro-Malabar, `DENOM_035` Ukrainian Greek
+Catholic, `DENOM_036` Chaldean Catholic, `DENOM_037` Melkite Greek Catholic,
+`DENOM_038` Benedictines, `DENOM_039` Carthusians and `DENOM_040`
+Cistercians / Trappists. Each parses with `parseEvidencePack` (0 errors),
+30 quick ledger rows, 10–16 catalogue sources. The first four rely on
+official Eastern Catholic / Holy See documents; 038–040 rely on the orders'
+own constitutions, statistics and official sites. Metadata membership
+figures are date-sensitive and flagged in each pack's §4.
+
+During the same batch, the legacy packs for `DENOM_005`–`010` and
+`DENOM_032` were re-catalogued into the §2/§3 table shape so source-ID
+prompts could be generated from them; their old research notes remain in
+§4. Their §3 rows still point to the legacy notes (`—` + placeholder
+inference), so these packs are **not evidence-complete** for those rows.
 
 ## Structured single-source-of-truth packs (DENOM_011–DENOM_015, 2026-12-22)
 

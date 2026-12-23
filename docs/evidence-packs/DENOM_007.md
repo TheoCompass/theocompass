@@ -13,7 +13,61 @@ Status: **researched** (2026-12-22) — 30/30 quick rows carry evidence cells: 2
 
 **Self-description (data):** The emerging consensus of the majority church; defined by apostolic succession, the rule of faith, the fourfold Gospel canon, and opposition to Gnosticism; the direct ancestor of modern Catholicism and Orthodoxy.
 
-## 2. Official / primary sources
+> Re-catalogued 2026-12-23 for derived source-id review prompts; original research notes preserved in §4.
+
+## 2. Source catalogue
+
+| ID | Citation | URL | Strength | Authoritative for |
+|---|---|---|---|---|
+| S1 | Irenaeus, Against Heresies III.4.1 (Ante-Nicene Fathers vol. 1) | https://www.newadvent.org/fathers/0103304.htm | primary | — |
+| S2 | Cyprian of Carthage, On the Unity of the Church (Ante-Nicene Fathers vol. 5) | https://www.newadvent.org/fathers/050701.htm | primary | — |
+| S3 | The Didache (Ante-Nicene Fathers vol. 7) | https://www.newadvent.org/fathers/0714.htm | primary | — |
+| S4 | Irenaeus of Lyons, Against Heresies III.3.1–4 (Ante-Nicene Fathers vol. 1) | https://www.newadvent.org/fathers/0103303.htm | primary | — |
+| S5 | Irenaeus, Against Heresies III.18 (Ante-Nicene Fathers vol. 1) | https://www.newadvent.org/fathers/0103318.htm | primary | — |
+| S6 | Irenaeus, Against Heresies V.35 (Ante-Nicene Fathers vol. 1) | https://www.newadvent.org/fathers/0103535.htm | primary | — |
+| S7 | Wikipedia, "Christianity in the ante-Nicene period" | https://en.wikipedia.org/wiki/Ante-Nicene_period | secondary | — |
+| S8 | Tertullian, De Corona (The Chaplet) (Ante-Nicene Fathers vol. 3) | https://www.newadvent.org/fathers/0304.htm | primary | — |
+| S9 | Justin Martyr, First Apology (Ante-Nicene Fathers vol. 1) | https://www.newadvent.org/fathers/0126.htm | primary | — |
+| S10 | Tertullian, On Baptism (Ante-Nicene Fathers vol. 3) | https://www.newadvent.org/fathers/0321.htm | primary | — |
+
+## 3. Question ledger (quick scope)
+
+| Q | Question | Sources | Inference / basis |
+|---|---|---|---|
+| CHR_01 | What is the fundamental nature of the Church? | — | See legacy research notes (§4) and current sources. |
+| CHR_09 | Does a true church need an unbroken line of bishops from the apostles? | — | See legacy research notes (§4) and current sources. |
+| CHR_10 | Who mediates the relationship between the individual believer and God? | — | See legacy research notes (§4) and current sources. |
+| CHR_19 | When is it morally justified to formally separate from a church body? | — | See legacy research notes (§4) and current sources. |
+| ESC_02 | Will the Church be physically removed from the earth (the "Rapture") before the final period of great tribulation? | — | See legacy research notes (§4) and current sources. |
+| ESC_06 | What happens to believers immediately after death? | — | See legacy research notes (§4) and current sources. |
+| ESC_07 | Which statement best describes hell and what happens to the wicked? | — | See legacy research notes (§4) and current sources. |
+| ETH_01 | What is the primary source for making ethical decisions? | — | See legacy research notes (§4) and current sources. |
+| ETH_05 | Which view best describes your understanding of the origins of the universe and humanity? | — | See legacy research notes (§4) and current sources. |
+| ETH_06 | Is participation in warfare or military service permissible for a Christian? | — | See legacy research notes (§4) and current sources. |
+| ETH_09 | What is the church's appropriate stance toward same-sex relationships and sexual ethics? | — | See legacy research notes (§4) and current sources. |
+| GOD_01 | Which statement best describes your understanding of God? | — | See legacy research notes (§4) and current sources. |
+| MET_03 | How should one approach parts of the Bible that seem to conflict with modern science or history? | — | See legacy research notes (§4) and current sources. |
+| MET_04 | The Christian life is best understood primarily as... | — | See legacy research notes (§4) and current sources. |
+| SAC_02 | What does baptism do (or not do) in salvation? | — | See legacy research notes (§4) and current sources. |
+| SAC_03 | Who is the proper recipient of baptism? | — | See legacy research notes (§4) and current sources. |
+| SAL_03 | What is the primary meaning of Christ's death on the cross? | — | See legacy research notes (§4) and current sources. |
+| SAL_06 | What is the relationship between divine sovereignty and human free will in salvation? | — | See legacy research notes (§4) and current sources. |
+| SAL_07 | How is a person justified before God? | — | See legacy research notes (§4) and current sources. |
+| SAL_08 | What is required for a person to be saved? | — | See legacy research notes (§4) and current sources. |
+| SAL_14 | Is faith in Jesus Christ the only way to be saved? | — | See legacy research notes (§4) and current sources. |
+| SCR_01 | What is the ultimate source of authority for faith and practice? | — | See legacy research notes (§4) and current sources. |
+| SCR_02 | Which statement best describes the nature of biblical inspiration? | — | See legacy research notes (§4) and current sources. |
+| SCR_07 | Is divine revelation ongoing, or did it cease with the apostolic age? | — | See legacy research notes (§4) and current sources. |
+| SCR_09 | Who has the authority to definitively interpret Scripture? | — | See legacy research notes (§4) and current sources. |
+| WOR_05 | What role should emotion and personal experience play in the church's gathered worship? | — | See legacy research notes (§4) and current sources. |
+| WOR_06 | Is it appropriate to use physical images, icons, or statues in worship and devotion? | — | See legacy research notes (§4) and current sources. |
+| WOR_08 | Are spiritual gifts such as prophecy, speaking in tongues, and healing for today? | — | See legacy research notes (§4) and current sources. |
+| WOR_20 | Who was Mary, and why does she matter? | — | See legacy research notes (§4) and current sources. |
+| WOR_21 | What role, if any, do Mary and the departed saints have in the Christian life? | — | See legacy research notes (§4) and current sources. |
+
+## 4. Legacy research notes (pre-structured)
+
+### Legacy §2. Official / primary sources
 
 "The Ante-Nicene Church" is a historical-period label (the Church between the apostolic age and the First Council of Nicaea, 325), not an organisation with an official website, confession or central teaching office. There is therefore no single "official" document; the witnesses below are representative primary texts, each authoritative only for its own author or community. All URLs were fetched on 2026-12-22. Strength `primary` = primary historical witness (the group's own era), `secondary` = reference overview.
 
@@ -28,7 +82,7 @@ Status: **researched** (2026-12-22) — 30/30 quick rows carry evidence cells: 2
 - **Tertullian, *De Corona* (The Chaplet)** — c. 211; trans. S. Thelwall, *Ante-Nicene Fathers* vol. 3 (1885), New Advent text, URL: <https://www.newadvent.org/fathers/0304.htm>; retrieved 2026-12-22. Authoritative for: the unlawfulness of warfare for Christians (11), the natural moral law (6), and unwritten apostolic tradition (3–4). Strength: `primary`.
 - **Cyprian of Carthage, *On the Unity of the Church*** — c. 251; trans. R. E. Wallis, *Ante-Nicene Fathers* vol. 5 (1886), New Advent text, URL: <https://www.newadvent.org/fathers/050701.htm>; retrieved 2026-12-22. Authoritative for: the unity of the Church and the sin of schism, the Church as mother, and "he who does not hold this unity does not hold life and salvation" (5–6, 23). Strength: `primary`.
 
-## 3. Question ledger (quick scope)
+### Legacy §3. Question ledger (quick scope)
 
 | Q | Question | Current certainty / tolerance | Current answer | Evidence (citation_text — strength) |
 |---|---|---|---|---|
@@ -63,7 +117,7 @@ Status: **researched** (2026-12-22) — 30/30 quick rows carry evidence cells: 2
 | WOR_20 | Who was Mary, and why does she matter? | Pretty Sure / Discerning | Born with original sin, Mother of God, ever-virgin, prayed to, Mother of God and ever-virgin, but not prayed to | No attestation in the fetched sources — unattested; candidate: silence (Not Sure / Discerning) — inferred. The stored answer selects both "prayed to" and "not prayed to", which is self-contradictory; "Mother of God, ever-virgin" and Marian devotion need a targeted check (e.g. Sub Tuum Praesidium) not done in this pack. |
 | WOR_21 | What role, if any, do Mary and the departed saints have in the Christian life? | Certain / Discerning | Honored members of the Church who intercede for us | No attestation in the fetched sources — unattested; candidate: silence (Not Sure / Discerning) — inferred. The fetched sources do not address invocation of Mary or departed saints; Cyprian's unity ecclesiology (On the Unity of the Church 5–6) is not evidence for intercession. |
 
-## 4. Gaps, cautions and open questions
+### Legacy §4. Gaps, cautions and open questions
 
 - **Construct, not a denomination.** "Ante-Nicene Church" names a historical period (apostolic age to Nicaea I, 325), not a body with a self-description, official website or central teaching office. The sources above are individual primary witnesses; they often differ (e.g. Tertullian the rigorist on warfare and baptism, Cyprian the bishop on unity), and it is illegitimate to treat any one of them as "the Church's official position".
 - **Identity card problems (left untouched as data, must be reviewed):**

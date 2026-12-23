@@ -13,7 +13,56 @@ Status: **researched** (2026-12-22) — quick-scope baseline from six directly f
 
 **Self-description (data):** A syncretic baptist sect emphasizing repeated immersions for sin; blended Jewish Law with Gnostic elements, astrology, and a belief in the cyclic incarnation of the "True Prophet."
 
-## 2. Official / primary sources
+> Re-catalogued 2026-12-23 for derived source-id review prompts; original research notes preserved in §4.
+
+## 2. Source catalogue
+
+| ID | Citation | URL | Strength | Authoritative for |
+|---|---|---|---|---|
+| S1 | Hippolytus, Refutation of All Heresies IX.8–12 (ANF V, New Advent) | https://www.newadvent.org/fathers/050109.htm | primary | — |
+| S2 | Jewish Encyclopedia (1906), 'Elcesaites' | https://www.jewishencyclopedia.com/articles/5513-elcesaites | secondary | — |
+| S3 | Wikipedia, 'Book of Elchasai' | https://en.wikipedia.org/wiki/Book_of_Elchasai | secondary | — |
+| S4 | Catholic Encyclopedia (1909), 'Elcesaites' | https://www.newadvent.org/cathen/05372a.htm | secondary | — |
+| S5 | Eusebius, Church History VI.38 (quoting Origen; NPNF, New Advent) | https://www.newadvent.org/fathers/250106.htm | primary | — |
+
+## 3. Question ledger (quick scope)
+
+| Q | Question | Sources | Inference / basis |
+|---|---|---|---|
+| CHR_01 | What is the fundamental nature of the Church? | — | See legacy research notes (§4) and current sources. |
+| CHR_09 | Does a true church need an unbroken line of bishops from the apostles? | — | See legacy research notes (§4) and current sources. |
+| CHR_10 | Who mediates the relationship between the individual believer and God? | — | See legacy research notes (§4) and current sources. |
+| CHR_19 | When is it morally justified to formally separate from a church body? | — | See legacy research notes (§4) and current sources. |
+| ESC_02 | Will the Church be physically removed from the earth (the "Rapture") before the final period of great tribulation? | — | See legacy research notes (§4) and current sources. |
+| ESC_06 | What happens to believers immediately after death? | — | See legacy research notes (§4) and current sources. |
+| ESC_07 | Which statement best describes hell and what happens to the wicked? | — | See legacy research notes (§4) and current sources. |
+| ETH_01 | What is the primary source for making ethical decisions? | — | See legacy research notes (§4) and current sources. |
+| ETH_05 | Which view best describes your understanding of the origins of the universe and humanity? | — | See legacy research notes (§4) and current sources. |
+| ETH_06 | Is participation in warfare or military service permissible for a Christian? | — | See legacy research notes (§4) and current sources. |
+| ETH_09 | What is the church's appropriate stance toward same-sex relationships and sexual ethics? | — | See legacy research notes (§4) and current sources. |
+| GOD_01 | Which statement best describes your understanding of God? | — | See legacy research notes (§4) and current sources. |
+| MET_03 | How should one approach parts of the Bible that seem to conflict with modern science or history? | — | See legacy research notes (§4) and current sources. |
+| MET_04 | The Christian life is best understood primarily as... | — | See legacy research notes (§4) and current sources. |
+| SAC_02 | What does baptism do (or not do) in salvation? | — | See legacy research notes (§4) and current sources. |
+| SAC_03 | Who is the proper recipient of baptism? | — | See legacy research notes (§4) and current sources. |
+| SAL_03 | What is the primary meaning of Christ's death on the cross? | — | See legacy research notes (§4) and current sources. |
+| SAL_06 | What is the relationship between divine sovereignty and human free will in salvation? | — | See legacy research notes (§4) and current sources. |
+| SAL_07 | How is a person justified before God? | — | See legacy research notes (§4) and current sources. |
+| SAL_08 | What is required for a person to be saved? | — | See legacy research notes (§4) and current sources. |
+| SAL_14 | Is faith in Jesus Christ the only way to be saved? | — | See legacy research notes (§4) and current sources. |
+| SCR_01 | What is the ultimate source of authority for faith and practice? | — | See legacy research notes (§4) and current sources. |
+| SCR_02 | Which statement best describes the nature of biblical inspiration? | — | See legacy research notes (§4) and current sources. |
+| SCR_07 | Is divine revelation ongoing, or did it cease with the apostolic age? | — | See legacy research notes (§4) and current sources. |
+| SCR_09 | Who has the authority to definitively interpret Scripture? | — | See legacy research notes (§4) and current sources. |
+| WOR_05 | What role should emotion and personal experience play in the church's gathered worship? | — | See legacy research notes (§4) and current sources. |
+| WOR_06 | Is it appropriate to use physical images, icons, or statues in worship and devotion? | — | See legacy research notes (§4) and current sources. |
+| WOR_08 | Are spiritual gifts such as prophecy, speaking in tongues, and healing for today? | — | See legacy research notes (§4) and current sources. |
+| WOR_20 | Who was Mary, and why does she matter? | — | See legacy research notes (§4) and current sources. |
+| WOR_21 | What role, if any, do Mary and the departed saints have in the Christian life? | — | See legacy research notes (§4) and current sources. |
+
+## 4. Legacy research notes (pre-structured)
+
+### Legacy §2. Official / primary sources
 
 The Elchasaites left no surviving official documents, website or confession; the Book of Elchasai is lost and survives only in hostile quotations and summaries by early Christian writers. The patristic witnesses below are therefore **primary** only in the sense of being the earliest extant attestations (all hostile), not the group's own self-description. The reference works are labelled **secondary**. All URLs were fetched and returned HTTP 200 on 2026-12-22.
 
@@ -25,7 +74,7 @@ The Elchasaites left no surviving official documents, website or confession; the
 - **Wikipedia, "Elcesaites"** — URL: <https://en.wikipedia.org/wiki/Elcesaites>; retrieved 2026-12-22. Authoritative for: the overview and scholarly framing — a Jewish Christian sect in Lower Mesopotamia (Asoristan) active from the early second to the fifth century, originating in Transjordan; the Cologne Mani Codex describing Mani's parents as followers of the prophet Alchasaios; Mani's criticism of repeated baptism. Strength: `secondary`.
 - **Wikipedia, "Book of Elchasai"** — URL: <https://en.wikipedia.org/wiki/Book_of_Elchasai>; retrieved 2026-12-22. Authoritative for: the lost book's description — written in Aramaic around the Parthian War of 114–117 by a Mesopotamian Jew; Law and circumcision; sexual desire as wickedness curable through baptism; astrology and healing rituals; God "the great and most high"; the Son and a female Holy Spirit as giant angels; Christ's repeated incarnation through reincarnation, sometimes through virgin births; seven witnesses; apocalyptic expectation; rejection of meat and sacrifice. Strength: `secondary`.
 
-## 3. Question ledger (quick scope)
+### Legacy §3. Question ledger (quick scope)
 
 | Q | Question | Current certainty / tolerance | Current answer | Evidence (citation_text — strength) |
 |---|---|---|---|---|
@@ -59,7 +108,7 @@ The Elchasaites left no surviving official documents, website or confession; the
 | WOR_20 | Who was Mary, and why does she matter? | Pretty Sure / Opposed | A natural human mother; the virgin birth is not literal | Hippolytus, Ref. IX.9 (primary); Catholic Encyclopedia (secondary) — contrary on the virgin birth: Christ was "not for the first time born of a virgin", having been born repeatedly of a virgin; no statement about Mary herself survives. The current "virgin birth is not literal" is not supported; candidate: Mary unattested. |
 | WOR_21 | What role, if any, do Mary and the departed saints have in the Christian life? | Leaning / Discerning | Unconscious until the resurrection, so they have no role now | No attestation in the fetched sources — unattested: no role for Mary or departed saints is recorded. CE and Epiphanius report two living female descendants of Elchasai, Marthus and Marthana, revered as goddesses and whose foot-dust and spittle cured diseases — not departed saints. Candidate: silence (Not Sure / Discerning) — inferred. |
 
-## 4. Gaps, cautions and open questions
+### Legacy §4. Gaps, cautions and open questions
 
 - **No self-documents; hostile witnesses only:** the Book of Elchasai is lost; everything known comes from opponents (Hippolytus, Origen/Eusebius, Epiphanius), mostly in polemical "heresy" catalogues. The "primary" label for those witnesses means earliest attestation, not the group's own voice. The "official / primary sources" section cannot contain a single Elchasaite document.
 - **Unattested rows (no written source):** CHR_01, CHR_09, CHR_19, ESC_02, ESC_07, ETH_05, ETH_06, MET_03, SAL_03, WOR_05, WOR_21. For these, the stored answers are candidates at best and should be treated as inferred silence (Not Sure / Discerning), not "Certain" or "Leaning".

@@ -13,7 +13,57 @@ Status: **researched** (2026-12-22) — no Cerinthian writings survive; 10 rows 
 
 **Self-description (data):** Taught that the "Christ" spirit descended on the human Jesus at baptism and left before crucifixion; rejected the creator god of the Jews but retained some Jewish observances.
 
-## 2. Official / primary sources
+> Re-catalogued 2026-12-23 for derived source-id review prompts; original research notes preserved in §4.
+
+## 2. Source catalogue
+
+| ID | Citation | URL | Strength | Authoritative for |
+|---|---|---|---|---|
+| S1 | Irenaeus, Against Heresies I.26 | https://www.newadvent.org/fathers/0103126.htm | primary | — |
+| S2 | Eusebius, Church History III.28 | https://www.newadvent.org/fathers/250103.htm | primary | — |
+| S3 | CDAMM, “Cerinthus” (Michael Kok, 2021) | https://www.cdamm.org/articles/cerinthus | strong_secondary | — |
+| S4 | Epiphanius, Panarion 28 | https://catholiclibrary.org/library/view?docId=/Fathers-Synchronized-EN/Epiphanius__Panarion.en.html;chunk.id=00000129 | contested | — |
+| S5 | Catholic Encyclopedia, “Cerinthus” (John Arendzen, 1908) | https://www.newadvent.org/cathen/03539a.htm | secondary | — |
+| S6 | Wikipedia, “Cerinthus” (revision 1385203351) | https://en.wikipedia.org/wiki/Cerinthus | secondary | — |
+
+## 3. Question ledger (quick scope)
+
+| Q | Question | Sources | Inference / basis |
+|---|---|---|---|
+| CHR_01 | What is the fundamental nature of the Church? | — | See legacy research notes (§4) and current sources. |
+| CHR_09 | Does a true church need an unbroken line of bishops from the apostles? | — | See legacy research notes (§4) and current sources. |
+| CHR_10 | Who mediates the relationship between the individual believer and God? | — | See legacy research notes (§4) and current sources. |
+| CHR_19 | When is it morally justified to formally separate from a church body? | — | See legacy research notes (§4) and current sources. |
+| ESC_02 | Will the Church be physically removed from the earth (the "Rapture") before the final period of great tribulation? | — | See legacy research notes (§4) and current sources. |
+| ESC_06 | What happens to believers immediately after death? | — | See legacy research notes (§4) and current sources. |
+| ESC_07 | Which statement best describes hell and what happens to the wicked? | — | See legacy research notes (§4) and current sources. |
+| ETH_01 | What is the primary source for making ethical decisions? | — | See legacy research notes (§4) and current sources. |
+| ETH_05 | Which view best describes your understanding of the origins of the universe and humanity? | — | See legacy research notes (§4) and current sources. |
+| ETH_06 | Is participation in warfare or military service permissible for a Christian? | — | See legacy research notes (§4) and current sources. |
+| ETH_09 | What is the church's appropriate stance toward same-sex relationships and sexual ethics? | — | See legacy research notes (§4) and current sources. |
+| GOD_01 | Which statement best describes your understanding of God? | — | See legacy research notes (§4) and current sources. |
+| MET_03 | How should one approach parts of the Bible that seem to conflict with modern science or history? | — | See legacy research notes (§4) and current sources. |
+| MET_04 | The Christian life is best understood primarily as... | — | See legacy research notes (§4) and current sources. |
+| SAC_02 | What does baptism do (or not do) in salvation? | — | See legacy research notes (§4) and current sources. |
+| SAC_03 | Who is the proper recipient of baptism? | — | See legacy research notes (§4) and current sources. |
+| SAL_03 | What is the primary meaning of Christ's death on the cross? | — | See legacy research notes (§4) and current sources. |
+| SAL_06 | What is the relationship between divine sovereignty and human free will in salvation? | — | See legacy research notes (§4) and current sources. |
+| SAL_07 | How is a person justified before God? | — | See legacy research notes (§4) and current sources. |
+| SAL_08 | What is required for a person to be saved? | — | See legacy research notes (§4) and current sources. |
+| SAL_14 | Is faith in Jesus Christ the only way to be saved? | — | See legacy research notes (§4) and current sources. |
+| SCR_01 | What is the ultimate source of authority for faith and practice? | — | See legacy research notes (§4) and current sources. |
+| SCR_02 | Which statement best describes the nature of biblical inspiration? | — | See legacy research notes (§4) and current sources. |
+| SCR_07 | Is divine revelation ongoing, or did it cease with the apostolic age? | — | See legacy research notes (§4) and current sources. |
+| SCR_09 | Who has the authority to definitively interpret Scripture? | — | See legacy research notes (§4) and current sources. |
+| WOR_05 | What role should emotion and personal experience play in the church's gathered worship? | — | See legacy research notes (§4) and current sources. |
+| WOR_06 | Is it appropriate to use physical images, icons, or statues in worship and devotion? | — | See legacy research notes (§4) and current sources. |
+| WOR_08 | Are spiritual gifts such as prophecy, speaking in tongues, and healing for today? | — | See legacy research notes (§4) and current sources. |
+| WOR_20 | Who was Mary, and why does she matter? | — | See legacy research notes (§4) and current sources. |
+| WOR_21 | What role, if any, do Mary and the departed saints have in the Christian life? | — | See legacy research notes (§4) and current sources. |
+
+## 4. Legacy research notes (pre-structured)
+
+### Legacy §2. Official / primary sources
 
 No Cerinthian document, website, or confession survives; nothing written by the group itself is extant. The evidence consists of hostile patristic reports (the primary witnesses below, which README permits as `primary` though they are not the group's own documents) and modern reference works. Every URL below was fetched and returned HTTP 200 on 2026-12-22.
 
@@ -24,7 +74,7 @@ No Cerinthian document, website, or confession survives; nothing written by the 
 - **Catholic Encyclopedia, "Cerinthus" (John Arendzen, 1908), New Advent** — URL: <https://www.newadvent.org/cathen/03539a.htm>; retrieved 2026-12-22. Authoritative for: a summary of the heresiological portrait — "Gnostic-Ebionite", educated in Egypt, founded a school in Asia, creator-angels ignorant of the Supreme God, distinction between Jesus and Christ, earthly millennium, disciples soon fused with Nazarenes and Ebionites; and for the caution that no information reaches back to his own times. Strength: `secondary`.
 - **Wikipedia, "Cerinthus"** (revision 1385203351, 12 November 2026) — URL: <https://en.wikipedia.org/wiki/Cerinthus>; retrieved 2026-12-22. Authoritative for: only as a tertiary overview (fl. c. 50–100 CE; all knowledge from hostile witnesses; Epiphanius on Torah observance; categorized under both Early Jewish Christian sects and Gnostics). Strength: `secondary`.
 
-## 3. Question ledger (quick scope)
+### Legacy §3. Question ledger (quick scope)
 
 | Q | Question | Current certainty / tolerance | Current answer | Evidence (citation_text — strength) |
 |---|---|---|---|---|
@@ -59,7 +109,7 @@ No Cerinthian document, website, or confession survives; nothing written by the 
 | WOR_20 | Who was Mary, and why does she matter? | Certain / Salvation issue | A natural human mother; the virgin birth is not literal | Irenaeus, AH 1.26.1 (primary, hostile); CDAMM (strong_secondary) — supports: Cerinthus taught Jesus was not born of a virgin but was the son of Joseph and Mary by ordinary human generation; Wikipedia (secondary) likewise. No further Marian doctrine is reported. |
 | WOR_21 | What role, if any, do Mary and the departed saints have in the Christian life? | Pretty Sure / Opposed | Unconscious until the resurrection, so they have no role now | No attestation on Mary or the departed saints in Irenaeus, Eusebius, Epiphanius or CDAMM — unattested; candidate: silence (Not Sure / Discerning) — inferred. No Cerinthian teaching on intercession or the intermediate state is recorded. |
 
-## 4. Gaps, cautions and open questions
+### Legacy §4. Gaps, cautions and open questions
 
 - **No self-witness:** nothing written by Cerinthus or his followers survives; every report is hostile, second-hand, and separated from him by 70–300 years (Irenaeus c. 170–180; Gaius c. 200; Dionysius c. 250; Epiphanius c. 374–377). Catholic Encyclopedia: "We possess no information concerning this early sectary which reaches back to his own times." The `primary` labels above follow the README's "primary witness" allowance; they are not the group's own documents, so claims should be framed as "reported by" rather than "taught".
 - **Coverage tally:** 2 rows carry attested substance (GOD_01, WOR_20); 8 rows are partial or contested (ESC_02, ETH_01, SAL_03, SAL_07, SAL_08, SAL_14, SCR_01, SCR_07); 20 rows have no attestation at all and are marked `unattested` with candidate `silence (Not Sure / Discerning) — inferred`. Those 20 are: CHR_01, CHR_09, CHR_10, CHR_19, ESC_06, ESC_07, ETH_05, ETH_06, ETH_09, MET_03, MET_04, SAC_02, SAC_03, SAL_06, SCR_02, SCR_09, WOR_05, WOR_06, WOR_08, WOR_21.

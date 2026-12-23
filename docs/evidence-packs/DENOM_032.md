@@ -13,7 +13,104 @@ Status: **researched — quick-scope baseline, pending review** (official-source
 
 **Self-description (data):** The largest Christian church; defined by full communion with the Bishop of Rome (Pope), usage of the Latin Rites (mostly), and acceptance of all 21 Ecumenical Councils.
 
-## 2. Official / primary sources
+> Re-catalogued 2026-12-23 for derived source-id review prompts; original research notes preserved in §4.
+
+## 2. Source catalogue
+
+| ID | Citation | URL | Strength | Authoritative for |
+|---|---|---|---|---|
+| S1 | Catechism of the Catholic Church (CCC 770–771, 811–816, 830–831) | https://www.vatican.va/archive/ENG0015/_INDEX.HTM | primary | — |
+| S2 | Second Vatican Council, Lumen Gentium (LG 8) | https://www.vatican.va/archive/hist_councils/ii_vatican_council/documents/vat-ii_const_19641121_lumen-gentium_en.html | primary | — |
+| S3 | Catechism of the Catholic Church (CCC 77, 815, 861–862) | https://www.vatican.va/archive/ENG0015/_INDEX.HTM | primary | — |
+| S4 | Second Vatican Council, Lumen Gentium (LG 20–21) | https://www.vatican.va/archive/hist_councils/ii_vatican_council/documents/vat-ii_const_19641121_lumen-gentium_en.html | primary | — |
+| S5 | Catechism of the Catholic Church (CCC 480, 618, 956, 969–970, 1544–1547, 2674–2679, 2683) | https://www.vatican.va/archive/ENG0015/_INDEX.HTM | primary | — |
+| S6 | Second Vatican Council, Lumen Gentium (LG 49) | https://www.vatican.va/archive/hist_councils/ii_vatican_council/documents/vat-ii_const_19641121_lumen-gentium_en.html | primary | — |
+| S7 | Catechism of the Catholic Church (CCC 817–818, 2089) | https://www.vatican.va/archive/ENG0015/_INDEX.HTM | primary | — |
+| S8 | Code of Canon Law 1983 (CIC can. 751) | https://www.vatican.va/archive/cod-iuris-canonici/cic_index_en.html | primary | — |
+| S9 | Code of Canon Law 1983 (CIC can. 1364 §1) | https://www.vatican.va/archive/cod-iuris-canonici/cic_index_en.html | primary | — |
+| S10 | Second Vatican Council, Unitatis Redintegratio (UR 3) | https://www.vatican.va/archive/hist_councils/ii_vatican_council/documents/vat-ii_decree_19641121_unitatis-redintegratio_en.html | primary | — |
+| S11 | Catechism of the Catholic Church (CCC 673–677) | https://www.vatican.va/archive/ENG0015/_INDEX.HTM | primary | — |
+| S12 | Catechism of the Catholic Church (CCC 1021–1022, 1030–1032) | https://www.vatican.va/archive/ENG0015/_INDEX.HTM | primary | — |
+| S13 | Catechism of the Catholic Church (CCC 1033–1037, 1056–1058) | https://www.vatican.va/archive/ENG0015/_INDEX.HTM | primary | — |
+| S14 | Catechism of the Catholic Church (CCC 1776–1778, 1783–1784, 1790–1791, 1954–1960) | https://www.vatican.va/archive/ENG0015/_INDEX.HTM | primary | — |
+| S15 | Catechism of the Catholic Church (CCC 282–286, 109–110) | https://www.vatican.va/archive/ENG0015/_INDEX.HTM | primary | — |
+| S16 | Pope Pius XII, Humani generis (§36) | https://www.vatican.va/content/pius-xii/en/encyclicals/documents/hf_p-xii_enc_12081950_humani-generis.html | primary | — |
+| S17 | International Theological Commission, Communion and Stewardship (n. 64) | https://www.vatican.va/roman_curia/congregations/cfaith/cti_documents/rc_con_cfaith_doc_20040723_communion-stewardship_en.html | strong_secondary | — |
+| S18 | Catechism of the Catholic Church (CCC 2302–2304, 2309–2311) | https://www.vatican.va/archive/ENG0015/_INDEX.HTM | primary | — |
+| S19 | Second Vatican Council, Gaudium et Spes (GS 79–80) | https://www.vatican.va/archive/hist_councils/ii_vatican_council/documents/vat-ii_const_19651207_gaudium-et-spes_en.html | primary | — |
+| S20 | Catechism of the Catholic Church (CCC 2357–2359) | https://www.vatican.va/archive/ENG0015/_INDEX.HTM | primary | — |
+| S21 | Congregation for the Doctrine of the Faith, Homosexualitatis problema (n. 3) | https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_con_cfaith_doc_19861001_homosexual-persons_en.html | primary | — |
+| S22 | Catechism of the Catholic Church (CCC 232–234, 253–256, 266, 195–197) | https://www.vatican.va/archive/ENG0015/_INDEX.HTM | primary | — |
+| S23 | Catechism of the Catholic Church (CCC 105–110) | https://www.vatican.va/archive/ENG0015/_INDEX.HTM | primary | — |
+| S24 | Second Vatican Council, Dei Verbum (DV 11–12) | https://www.vatican.va/archive/hist_councils/ii_vatican_council/documents/vat-ii_const_19651118_dei-verbum_en.html | primary | — |
+| S25 | Catechism of the Catholic Church (CCC 1127–1131, 1210, 1213, 1324, 1389) | https://www.vatican.va/archive/ENG0015/_INDEX.HTM | primary | — |
+| S26 | Catechism of the Catholic Church (CCC 1213, 1257, 1262–1265) | https://www.vatican.va/archive/ENG0015/_INDEX.HTM | primary | — |
+| S27 | Catechism of the Catholic Church (CCC 1246, 1250–1252) | https://www.vatican.va/archive/ENG0015/_INDEX.HTM | primary | — |
+| S28 | Code of Canon Law 1983 (CIC can. 864) | https://www.vatican.va/archive/cod-iuris-canonici/cic_index_en.html | primary | — |
+| S29 | Code of Canon Law 1983 (CIC can. 867 §1) | https://www.vatican.va/archive/cod-iuris-canonici/cic_index_en.html | primary | — |
+| S30 | Catechism of the Catholic Church (CCC 599–618, 1992) | https://www.vatican.va/archive/ENG0015/_INDEX.HTM | primary | — |
+| S31 | Catechism of the Catholic Church (CCC 1987–1995, 2001–2003, 2010, 405) | https://www.vatican.va/archive/ENG0015/_INDEX.HTM | primary | — |
+| S32 | Catechism of the Catholic Church (CCC 1987–1995, 2010–2011) | https://www.vatican.va/archive/ENG0015/_INDEX.HTM | primary | — |
+| S33 | Catechism of the Catholic Church (CCC 1257–1260, 1324, 1392, 1415, 1814–1815) | https://www.vatican.va/archive/ENG0015/_INDEX.HTM | primary | — |
+| S34 | Catechism of the Catholic Church (CCC 846–848, 1260) | https://www.vatican.va/archive/ENG0015/_INDEX.HTM | primary | — |
+| S35 | Second Vatican Council, Lumen Gentium (LG 16) | https://www.vatican.va/archive/hist_councils/ii_vatican_council/documents/vat-ii_const_19641121_lumen-gentium_en.html | primary | — |
+| S36 | Congregation for the Doctrine of the Faith, Dominus Iesus (n. 20) | https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_con_cfaith_doc_20000806_dominus-iesus_en.html | primary | — |
+| S37 | Catechism of the Catholic Church (CCC 80–87) | https://www.vatican.va/archive/ENG0015/_INDEX.HTM | primary | — |
+| S38 | Second Vatican Council, Dei Verbum (DV 9–10) | https://www.vatican.va/archive/hist_councils/ii_vatican_council/documents/vat-ii_const_19651118_dei-verbum_en.html | primary | — |
+| S39 | Catechism of the Catholic Church (CCC 105–108) | https://www.vatican.va/archive/ENG0015/_INDEX.HTM | primary | — |
+| S40 | Second Vatican Council, Dei Verbum (DV 11) | https://www.vatican.va/archive/hist_councils/ii_vatican_council/documents/vat-ii_const_19651118_dei-verbum_en.html | primary | — |
+| S41 | Catechism of the Catholic Church (CCC 65–67) | https://www.vatican.va/archive/ENG0015/_INDEX.HTM | primary | — |
+| S42 | Second Vatican Council, Dei Verbum (DV 4) | https://www.vatican.va/archive/hist_councils/ii_vatican_council/documents/vat-ii_const_19651118_dei-verbum_en.html | primary | — |
+| S43 | Catechism of the Catholic Church (CCC 85–87, 888–892) | https://www.vatican.va/archive/ENG0015/_INDEX.HTM | primary | — |
+| S44 | Second Vatican Council, Dei Verbum (DV 10) | https://www.vatican.va/archive/hist_councils/ii_vatican_council/documents/vat-ii_const_19651118_dei-verbum_en.html | primary | — |
+| S45 | Second Vatican Council, Lumen Gentium (LG 25) | https://www.vatican.va/archive/hist_councils/ii_vatican_council/documents/vat-ii_const_19641121_lumen-gentium_en.html | primary | — |
+| S46 | Code of Canon Law 1983 (CIC can. 749–750) | https://www.vatican.va/archive/cod-iuris-canonici/cic_index_en.html | primary | — |
+| S47 | Catechism of the Catholic Church (CCC 1156–1158, 2702–2708) | https://www.vatican.va/archive/ENG0015/_INDEX.HTM | primary | — |
+| S48 | Second Vatican Council, Sacrosanctum Concilium (SC 112) | https://www.vatican.va/archive/hist_councils/ii_vatican_council/documents/vat-ii_const_19631204_sacrosanctum-concilium_en.html | primary | — |
+| S49 | Catechism of the Catholic Church (CCC 1159–1162, 2129–2132) | https://www.vatican.va/archive/ENG0015/_INDEX.HTM | primary | — |
+| S50 | Catechism of the Catholic Church (CCC 799–801, 1507–1508) | https://www.vatican.va/archive/ENG0015/_INDEX.HTM | primary | — |
+| S51 | Second Vatican Council, Lumen Gentium (LG 12) | https://www.vatican.va/archive/hist_councils/ii_vatican_council/documents/vat-ii_const_19641121_lumen-gentium_en.html | primary | — |
+| S52 | Catechism of the Catholic Church (CCC 490–493, 495, 499, 510, 963, 966, 971, 2674–2679) | https://www.vatican.va/archive/ENG0015/_INDEX.HTM | primary | — |
+| S53 | Catechism of the Catholic Church (CCC 946–962, 2683) | https://www.vatican.va/archive/ENG0015/_INDEX.HTM | primary | — |
+
+## 3. Question ledger (quick scope)
+
+| Q | Question | Sources | Inference / basis |
+|---|---|---|---|
+| CHR_01 | What is the fundamental nature of the Church? | — | See legacy research notes (§4) and current sources. |
+| CHR_09 | Does a true church need an unbroken line of bishops from the apostles? | — | See legacy research notes (§4) and current sources. |
+| CHR_10 | Who mediates the relationship between the individual believer and God? | — | See legacy research notes (§4) and current sources. |
+| CHR_19 | When is it morally justified to formally separate from a church body? | — | See legacy research notes (§4) and current sources. |
+| ESC_02 | Will the Church be physically removed from the earth (the "Rapture") before the final period of great tribulation? | — | See legacy research notes (§4) and current sources. |
+| ESC_06 | What happens to believers immediately after death? | — | See legacy research notes (§4) and current sources. |
+| ESC_07 | Which statement best describes hell and what happens to the wicked? | — | See legacy research notes (§4) and current sources. |
+| ETH_01 | What is the primary source for making ethical decisions? | — | See legacy research notes (§4) and current sources. |
+| ETH_05 | Which view best describes your understanding of the origins of the universe and humanity? | — | See legacy research notes (§4) and current sources. |
+| ETH_06 | Is participation in warfare or military service permissible for a Christian? | — | See legacy research notes (§4) and current sources. |
+| ETH_09 | What is the church's appropriate stance toward same-sex relationships and sexual ethics? | — | See legacy research notes (§4) and current sources. |
+| GOD_01 | Which statement best describes your understanding of God? | — | See legacy research notes (§4) and current sources. |
+| MET_03 | How should one approach parts of the Bible that seem to conflict with modern science or history? | — | See legacy research notes (§4) and current sources. |
+| MET_04 | The Christian life is best understood primarily as... | — | See legacy research notes (§4) and current sources. |
+| SAC_02 | What does baptism do (or not do) in salvation? | — | See legacy research notes (§4) and current sources. |
+| SAC_03 | Who is the proper recipient of baptism? | — | See legacy research notes (§4) and current sources. |
+| SAL_03 | What is the primary meaning of Christ's death on the cross? | — | See legacy research notes (§4) and current sources. |
+| SAL_06 | What is the relationship between divine sovereignty and human free will in salvation? | — | See legacy research notes (§4) and current sources. |
+| SAL_07 | How is a person justified before God? | — | See legacy research notes (§4) and current sources. |
+| SAL_08 | What is required for a person to be saved? | — | See legacy research notes (§4) and current sources. |
+| SAL_14 | Is faith in Jesus Christ the only way to be saved? | — | See legacy research notes (§4) and current sources. |
+| SCR_01 | What is the ultimate source of authority for faith and practice? | — | See legacy research notes (§4) and current sources. |
+| SCR_02 | Which statement best describes the nature of biblical inspiration? | — | See legacy research notes (§4) and current sources. |
+| SCR_07 | Is divine revelation ongoing, or did it cease with the apostolic age? | — | See legacy research notes (§4) and current sources. |
+| SCR_09 | Who has the authority to definitively interpret Scripture? | — | See legacy research notes (§4) and current sources. |
+| WOR_05 | What role should emotion and personal experience play in the church's gathered worship? | — | See legacy research notes (§4) and current sources. |
+| WOR_06 | Is it appropriate to use physical images, icons, or statues in worship and devotion? | — | See legacy research notes (§4) and current sources. |
+| WOR_08 | Are spiritual gifts such as prophecy, speaking in tongues, and healing for today? | — | See legacy research notes (§4) and current sources. |
+| WOR_20 | Who was Mary, and why does she matter? | — | See legacy research notes (§4) and current sources. |
+| WOR_21 | What role, if any, do Mary and the departed saints have in the Christian life? | — | See legacy research notes (§4) and current sources. |
+
+## 4. Legacy research notes (pre-structured)
+
+### Legacy §2. Official / primary sources
 
 Each URL below was fetched and returned HTTP 200 on 2026-12-22; the cited loci were checked in the fetched official text. All are **primary** (the denomination's own official documents) unless noted.
 
@@ -30,7 +127,7 @@ Each URL below was fetched and returned HTTP 200 on 2026-12-22; the cited loci w
 - **Congregation for the Doctrine of the Faith, Letter to the Bishops of the Catholic Church on the Pastoral Care of Homosexual Persons (*Homosexualitatis problema*)** — 1 October 1986, URL: <https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_con_cfaith_doc_19861001_homosexual-persons_en.html>; retrieved 2026-12-22. Authoritative for: the distinction between the homosexual inclination (not a sin, yet objectively disordered) and homosexual acts (intrinsically disordered) (n. 3). Strength: `primary`.
 - **The Niceno-Constantinopolitan (Nicene) Creed (325/381)** — text and ecclesial authority presented in the CCC (CCC 195–197), URL as for the CCC: <https://www.vatican.va/archive/ENG0015/_INDEX.HTM>; retrieved 2026-12-22. Authoritative for: the Trinitarian confession ("one God… three persons") common to East and West. Strength: `primary`.
 
-## 3. Question ledger (quick scope, 30 questions)
+### Legacy §3. Question ledger (quick scope, 30 questions)
 
 | Q | Question | Current certainty / tolerance | Current answer | Evidence (citation_text — strength) |
 |---|---|---|---|---|
@@ -65,7 +162,7 @@ Each URL below was fetched and returned HTTP 200 on 2026-12-22; the cited loci w
 | WOR_20 | Who was Mary, and why does she matter? | Certain / Opposed | Born without sin, Mother of God, ever-virgin, and prayed to | CCC 490–493, 495, 499, 510, 963, 966, 971, 2674–2679 (primary) — supports: Immaculate Conception (CCC 491–492), Mother of God (CCC 495), perpetual virginity (CCC 499, 510), Assumption (CCC 966), devotion and prayer to Mary (CCC 971, 2674–2679). "Born without sin" = preserved free from original sin from the first instant of her conception. |
 | WOR_21 | What role, if any, do Mary and the departed saints have in the Christian life? | Certain / Opposed | Honored members of the Church who intercede for us | CCC 946–962, 2683 (primary); LG 49 (primary) — supports: the saints in heaven intercede with the Father for us (CCC 956; LG 49); "we can and should ask them to intercede for us and for the whole world" (CCC 2683); Mary's intercession is wholly dependent on Christ's unique mediation (CCC 969–970). |
 
-## 4. Gaps, cautions and open questions
+### Legacy §4. Gaps, cautions and open questions
 
 - **Uncited / TODO rows:** none. All 30 quick rows now carry at least one official locus verified in a fetched vatican.va text on 2026-12-22. No row is marked `inferred`; no certainty/answer column was changed.
 - **Ambiguous selection (must fix or re-ask):** **WOR_08** — the current answer contains two options joined by a comma ("Not actively expected, but God may still act, Active today, but practiced with careful order"). The certainty "Certain" and tolerance "Discerning" presuppose a single option; a human reviewer must decide which stance is intended. Official sources support charisms as real but subject to discernment, not the seeking of extraordinary gifts (LG 12; CCC 799–801).
