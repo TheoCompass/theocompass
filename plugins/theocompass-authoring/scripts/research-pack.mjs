@@ -24,7 +24,19 @@ function dbPath() {
   if (process.env.THEOCOMPASS_DB) return process.env.THEOCOMPASS_DB;
   const files = readdirSync(D1_DIR).filter((f) => f.endsWith('.sqlite'));
   if (files.length === 0) throw new Error('no local D1 sqlite under ' + D1_DIR);
-  return join(D1_DIR, files[0]);
+  // Miniflare keeps several object files here (some empty); pick the one that
+  // actually holds the schema instead of trusting readdir order.
+  for (const f of files) {
+    try {
+      const db = new DatabaseSync(join(D1_DIR, f), { readOnly: true });
+      const hasSchema = db.prepare("select 1 from sqlite_master where type = 'table' and name = 'questions'").get();
+      db.close();
+      if (hasSchema) return join(D1_DIR, f);
+    } catch {
+      // not a usable database file — try the next one
+    }
+  }
+  throw new Error('no local D1 sqlite file with the questions table under ' + D1_DIR);
 }
 
 function clip(s, n) {
