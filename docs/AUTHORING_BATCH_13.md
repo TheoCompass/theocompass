@@ -216,3 +216,26 @@ local D1 and regenerated in the masters TSV.
   errors.
 - Not run: browser/UI checks (data-only change), `git commit` (not
   authorized).
+
+## Follow-up — 13 absent rows filled (2026-12-23)
+
+After the authoring rules were widened to allow editing absent rows, the 13
+missing quick answers were filled from the evidence packs in a follow-up
+review report (`/tmp/report13.json`, validated for `DENOM_006`, `DENOM_008`
+and `DENOM_010`). Three rows received a new answer, certainty and tolerance;
+19 answer source refs were inserted (8 primary, 4 secondary, 7 inferred).
+The follow-up report was applied with `ok: true`.
+
+- `DENOM_006`: `SAL_06` — Leaning / Discerning, A05.
+- `DENOM_008`: `SAL_06` (L/D, A05), `WOR_20` (L/D, A07), `WOR_21` (L/D,
+  A04), `ETH_06` (L/D, A01), `ETH_09` (L/D, A03).
+- `DENOM_010`: `SAL_06` (N/D, A05), `WOR_20` (N/D, A06), `WOR_21` (N/D,
+  A04), `ESC_02` (N/D, A02), `ESC_07` (N/D, A01), `ETH_05` (N/D, A01),
+  `ETH_06` (N/D, A01).
+
+Live D1 now has 1,200 quick answers for `DENOM_001`–`040` (0 absent) and
+1,831 quick answer `source_refs` (1,061 primary / 175 secondary /
+8 strong_secondary / 5 contested / 582 inferred). The Denominations &
+Doctrines master TSV was re-exported; exactly those 13 answer cells changed
+from blank to populated. `npm run data:check` passed with the project
+virtualenv.
