@@ -1,0 +1,5 @@
+denomination,name,allocation,root_tokens,reviewer_tokens,all_in_total_tokens,output_tokens,steps,root_steps,reviewer_steps,amortized_wall_s
+DENOM_001,The Apostolic Church (Early Church),even_split_estimate,4687407.8,530339.8,5217747.5,40802.75,38.0,34.75,3.25,192.86
+DENOM_002,Pauline Communities (Gentile Christianity),even_split_estimate,4687407.8,530339.8,5217747.5,40802.75,38.0,34.75,3.25,192.86
+DENOM_003,Johannine Community,even_split_estimate,4687407.8,530339.8,5217747.5,40802.75,38.0,34.75,3.25,192.86
+DENOM_004,Nazarenes,even_split_estimate,4687407.8,530339.8,5217747.5,40802.75,38.0,34.75,3.25,192.86

@@ -1,0 +1,905 @@
+{
+  "meta": {
+    "title": "Batch 12 session efficiency report — DENOM_001–004 (metadata + quick answers)",
+    "date": "2026-12-23",
+    "timezone": "Europe/Paris (CET, UTC+01:00)",
+    "scope": "Root turn 1 plus the single reviewer subagent for the DENOM_001–004 batch review. Root turn 2 (commit and efficiency-review request) is excluded from batch totals.",
+    "accounting": "A model step = one assistant message with usage, deduplicated by message id. totalTokens = inputTokens + outputTokens + cacheReadTokens + cacheWriteTokens; cacheWriteTokens is zero on every step.",
+    "root_session": "session-589ce956-448a-4aa5-9e57-87bcbdb889fd",
+    "reviewer_session": "9edaa341-9f41-4045-8311-6b381147f0aa",
+    "log_snapshot": "Root decompressed at 2026-12-23T12:22:33.332+01:00 (turn 2 partial); reviewer session complete.",
+    "steps_csv": "2026-12-23-batch12-session-efficiency-steps.csv"
+  },
+  "sessions": [
+    {
+      "id": "session-589ce956-448a-4aa5-9e57-87bcbdb889fd",
+      "label": "root",
+      "role": "root_coordinator",
+      "parent": null,
+      "createdAt": "2026-12-23T12:06:15.971+01:00",
+      "turn1": {
+        "start": "2026-12-23T12:06:57.286+01:00",
+        "end": "2026-12-23T12:19:48.730+01:00",
+        "start_ms": 1798024017286,
+        "end_ms": 1798024788730
+      },
+      "turn2_partial_steps": 8
+    },
+    {
+      "id": "9edaa341-9f41-4045-8311-6b381147f0aa",
+      "label": "reviewer-001-004",
+      "role": "drafting_subagent",
+      "parent": "session-589ce956-448a-4aa5-9e57-87bcbdb889fd",
+      "createdAt": "2026-12-23T12:08:00.998+01:00",
+      "turn1": {
+        "start": "2026-12-23T12:08:01.013+01:00",
+        "end": "2026-12-23T12:13:27.850+01:00",
+        "start_ms": 1798024081013,
+        "end_ms": 1798024407850
+      },
+      "turn2_partial_steps": 0
+    }
+  ],
+  "totals": {
+    "root_turn1": {
+      "steps": 139,
+      "tool_calls": 144,
+      "inputTokens": 227439,
+      "outputTokens": 70224,
+      "cacheReadTokens": 18451968,
+      "cacheWriteTokens": 0,
+      "totalTokens": 18749631,
+      "promptTokens": 18679407,
+      "cache_hit_rate": 98.782,
+      "cache_read_share_of_total_pct": 98.412,
+      "output_share_of_total_pct": 0.375,
+      "avg_total_tokens_per_step": 134889.4,
+      "avg_prompt_tokens_per_step": 134384.2,
+      "avg_output_tokens_per_step": 505.2,
+      "max_prompt_tokens": 170369,
+      "sum_step_cycles_s": 771.29,
+      "sum_generation_s": 428.664,
+      "sum_post_generation_s": 342.626,
+      "first_step_prompt_tokens": 90442,
+      "first_step_total_tokens": 90652
+    },
+    "reviewer": {
+      "steps": 13,
+      "tool_calls": 12,
+      "inputTokens": 56404,
+      "outputTokens": 92987,
+      "cacheReadTokens": 1971968,
+      "cacheWriteTokens": 0,
+      "totalTokens": 2121359,
+      "promptTokens": 2028372,
+      "cache_hit_rate": 97.219,
+      "cache_read_share_of_total_pct": 92.958,
+      "output_share_of_total_pct": 4.383,
+      "avg_total_tokens_per_step": 163181.5,
+      "avg_prompt_tokens_per_step": 156028.6,
+      "avg_output_tokens_per_step": 7152.8,
+      "max_prompt_tokens": 215411,
+      "sum_step_cycles_s": 326.691,
+      "sum_generation_s": 325.739,
+      "sum_post_generation_s": 0.952,
+      "first_step_prompt_tokens": 90880,
+      "first_step_total_tokens": 90937
+    },
+    "combined": {
+      "steps": 152,
+      "tool_calls": 156,
+      "inputTokens": 283843,
+      "outputTokens": 163211,
+      "cacheReadTokens": 20423936,
+      "cacheWriteTokens": 0,
+      "totalTokens": 20870990,
+      "promptTokens": 20707779,
+      "cache_hit_rate": 98.629,
+      "cache_read_share_of_total_pct": 97.858,
+      "output_share_of_total_pct": 0.782,
+      "avg_total_tokens_per_step": 137309.1,
+      "avg_prompt_tokens_per_step": 136235.4,
+      "avg_output_tokens_per_step": 1073.8,
+      "max_prompt_tokens": 215411,
+      "sum_step_cycles_s": 1097.981,
+      "sum_generation_s": 754.403,
+      "sum_post_generation_s": 343.578,
+      "first_step_prompt_tokens": 90442,
+      "first_step_total_tokens": 90652
+    }
+  },
+  "derived": {
+    "root_turn1": {
+      "steps": 139,
+      "tool_calls": 144,
+      "inputTokens": 227439,
+      "outputTokens": 70224,
+      "cacheReadTokens": 18451968,
+      "cacheWriteTokens": 0,
+      "totalTokens": 18749631,
+      "promptTokens": 18679407,
+      "cache_hit_rate": 98.782,
+      "cache_read_share_of_total_pct": 98.412,
+      "output_share_of_total_pct": 0.375,
+      "avg_total_tokens_per_step": 134889.4,
+      "avg_prompt_tokens_per_step": 134384.2,
+      "avg_output_tokens_per_step": 505.2,
+      "max_prompt_tokens": 170369,
+      "sum_step_cycles_s": 771.29,
+      "sum_generation_s": 428.664,
+      "sum_post_generation_s": 342.626,
+      "first_step_prompt_tokens": 90442,
+      "first_step_total_tokens": 90652,
+      "wall_seconds": 771.444,
+      "created_to_turn_end_seconds": 812.759,
+      "generation_seconds": 428.664,
+      "post_generation_wait_seconds": 342.626,
+      "wait_agent_seconds": 296.37,
+      "bash_seconds": 42.244,
+      "tool_result_chars": 505705
+    },
+    "reviewer": {
+      "steps": 13,
+      "tool_calls": 12,
+      "inputTokens": 56404,
+      "outputTokens": 92987,
+      "cacheReadTokens": 1971968,
+      "cacheWriteTokens": 0,
+      "totalTokens": 2121359,
+      "promptTokens": 2028372,
+      "cache_hit_rate": 97.219,
+      "cache_read_share_of_total_pct": 92.958,
+      "output_share_of_total_pct": 4.383,
+      "avg_total_tokens_per_step": 163181.5,
+      "avg_prompt_tokens_per_step": 156028.6,
+      "avg_output_tokens_per_step": 7152.8,
+      "max_prompt_tokens": 215411,
+      "sum_step_cycles_s": 326.691,
+      "sum_generation_s": 325.739,
+      "sum_post_generation_s": 0.952,
+      "first_step_prompt_tokens": 90880,
+      "first_step_total_tokens": 90937,
+      "wall_seconds": 326.837,
+      "generation_seconds": 325.739,
+      "post_generation_wait_seconds": 0.952,
+      "tool_result_chars": 93075
+    },
+    "combined": {
+      "steps": 152,
+      "tool_calls": 156,
+      "inputTokens": 283843,
+      "outputTokens": 163211,
+      "cacheReadTokens": 20423936,
+      "cacheWriteTokens": 0,
+      "totalTokens": 20870990,
+      "promptTokens": 20707779,
+      "cache_hit_rate": 98.629,
+      "cache_read_share_of_total_pct": 97.858,
+      "output_share_of_total_pct": 0.782,
+      "avg_total_tokens_per_step": 137309.1,
+      "avg_prompt_tokens_per_step": 136235.4,
+      "avg_output_tokens_per_step": 1073.8,
+      "max_prompt_tokens": 215411,
+      "sum_step_cycles_s": 1097.981,
+      "sum_generation_s": 754.403,
+      "sum_post_generation_s": 343.578,
+      "first_step_prompt_tokens": 90442,
+      "first_step_total_tokens": 90652,
+      "critical_path_wall_seconds": 771.444,
+      "search_person_time_seconds": 1098.281,
+      "root_share_total_pct": 89.84,
+      "reviewer_share_total_pct": 10.16,
+      "root_share_output_pct": 43.03,
+      "reviewer_share_output_pct": 56.97,
+      "output_per_total_ratio": 127.88
+    }
+  },
+  "root_turn1_phases": [
+    {
+      "inputTokens": 42599,
+      "outputTokens": 8896,
+      "cacheReadTokens": 2428160,
+      "cacheWriteTokens": 0,
+      "totalTokens": 2479655,
+      "label": "setup_through_spawn",
+      "root_steps": [
+        1,
+        22
+      ],
+      "step_count": 22
+    },
+    {
+      "inputTokens": 15278,
+      "outputTokens": 3814,
+      "cacheReadTokens": 1560448,
+      "cacheWriteTokens": 0,
+      "totalTokens": 1579540,
+      "label": "overlap_while_reviewer_runs",
+      "root_steps": [
+        23,
+        33
+      ],
+      "step_count": 11
+    },
+    {
+      "inputTokens": 26417,
+      "outputTokens": 6697,
+      "cacheReadTokens": 1260800,
+      "cacheWriteTokens": 0,
+      "totalTokens": 1293914,
+      "label": "validate_reply_and_reset",
+      "root_steps": [
+        34,
+        41
+      ],
+      "step_count": 8
+    },
+    {
+      "inputTokens": 67993,
+      "outputTokens": 21200,
+      "cacheReadTokens": 4937216,
+      "cacheWriteTokens": 0,
+      "totalTokens": 5026409,
+      "label": "structured_packs_normalize_descriptions",
+      "root_steps": [
+        42,
+        78
+      ],
+      "step_count": 37
+    },
+    {
+      "inputTokens": 56981,
+      "outputTokens": 28472,
+      "cacheReadTokens": 8061184,
+      "cacheWriteTokens": 0,
+      "totalTokens": 8146637,
+      "label": "apply_metadata_verify_export_report",
+      "root_steps": [
+        79,
+        137
+      ],
+      "step_count": 59
+    },
+    {
+      "inputTokens": 18171,
+      "outputTokens": 1145,
+      "cacheReadTokens": 204160,
+      "cacheWriteTokens": 0,
+      "totalTokens": 223476,
+      "label": "cleanup_and_final_answer",
+      "root_steps": [
+        138,
+        139
+      ],
+      "step_count": 2
+    }
+  ],
+  "root_turn1_phase_wall": {
+    "pre_spawn_s": 63.712,
+    "overlap_child_s": 326.852,
+    "post_child_s": 380.88
+  },
+  "tool_calls_by_name": {
+    "root_turn1": {
+      "mnemon_document_search": 1,
+      "bash": 130,
+      "read": 1,
+      "tc_authoring_batch_begin": 1,
+      "tc_authoring_batch_get": 1,
+      "subagent": 1,
+      "wait_agent": 2,
+      "list_agents": 1,
+      "compress": 4,
+      "validate_theocompass_csv": 1,
+      "apply_patch": 1
+    },
+    "reviewer": {
+      "read": 2,
+      "bash": 8,
+      "write": 1,
+      "edit": 1
+    }
+  },
+  "tool_summary": {
+    "root_turn1": {
+      "bash": {
+        "calls": 130,
+        "duration_s": 42.244,
+        "result_chars": 491010
+      },
+      "compress": {
+        "calls": 4,
+        "duration_s": 0.126,
+        "result_chars": 8311
+      },
+      "wait_agent": {
+        "calls": 2,
+        "duration_s": 296.37,
+        "result_chars": 35
+      },
+      "apply_patch": {
+        "calls": 1,
+        "duration_s": 0.014,
+        "result_chars": 100
+      },
+      "list_agents": {
+        "calls": 1,
+        "duration_s": 0.007,
+        "result_chars": 121
+      },
+      "mnemon_document_search": {
+        "calls": 1,
+        "duration_s": 0.022,
+        "result_chars": 3351
+      },
+      "read": {
+        "calls": 1,
+        "duration_s": 0.006,
+        "result_chars": 1110
+      },
+      "subagent": {
+        "calls": 1,
+        "duration_s": 0.027,
+        "result_chars": 33
+      },
+      "tc_authoring_batch_begin": {
+        "calls": 1,
+        "duration_s": 0.078,
+        "result_chars": 778
+      },
+      "tc_authoring_batch_get": {
+        "calls": 1,
+        "duration_s": 0.008,
+        "result_chars": 479
+      },
+      "validate_theocompass_csv": {
+        "calls": 1,
+        "duration_s": 0.076,
+        "result_chars": 377
+      }
+    },
+    "reviewer": {
+      "bash": {
+        "calls": 8,
+        "duration_s": 0.613,
+        "result_chars": 29628
+      },
+      "read": {
+        "calls": 2,
+        "duration_s": 0.02,
+        "result_chars": 63266
+      },
+      "edit": {
+        "calls": 1,
+        "duration_s": 0.013,
+        "result_chars": 78
+      },
+      "write": {
+        "calls": 1,
+        "duration_s": 0.044,
+        "result_chars": 103
+      }
+    }
+  },
+  "top_steps": {
+    "root_turn1": [
+      {
+        "step": 137,
+        "time": "2026-12-23 12:19:42",
+        "totalTokens": 171529,
+        "inputTokens": 2433,
+        "outputTokens": 1160,
+        "cacheReadTokens": 167936,
+        "generation_s": 6.022,
+        "tools": [
+          "compress"
+        ]
+      },
+      {
+        "step": 78,
+        "time": "2026-12-23 12:16:14",
+        "totalTokens": 170588,
+        "inputTokens": 3543,
+        "outputTokens": 1925,
+        "cacheReadTokens": 165120,
+        "generation_s": 9.089,
+        "tools": [
+          "compress"
+        ]
+      },
+      {
+        "step": 41,
+        "time": "2026-12-23 12:14:00",
+        "totalTokens": 168851,
+        "inputTokens": 2823,
+        "outputTokens": 2060,
+        "cacheReadTokens": 163968,
+        "generation_s": 7.026,
+        "tools": [
+          "compress"
+        ]
+      },
+      {
+        "step": 40,
+        "time": "2026-12-23 12:13:53",
+        "totalTokens": 168507,
+        "inputTokens": 3272,
+        "outputTokens": 2035,
+        "cacheReadTokens": 163200,
+        "generation_s": 8.653,
+        "tools": [
+          "compress"
+        ]
+      },
+      {
+        "step": 136,
+        "time": "2026-12-23 12:19:36",
+        "totalTokens": 167983,
+        "inputTokens": 158,
+        "outputTokens": 273,
+        "cacheReadTokens": 167552,
+        "generation_s": 2.092,
+        "tools": [
+          "bash"
+        ]
+      },
+      {
+        "step": 135,
+        "time": "2026-12-23 12:19:34",
+        "totalTokens": 167671,
+        "inputTokens": 401,
+        "outputTokens": 2918,
+        "cacheReadTokens": 164352,
+        "generation_s": 12.016,
+        "tools": [
+          "apply_patch"
+        ]
+      },
+      {
+        "step": 39,
+        "time": "2026-12-23 12:13:44",
+        "totalTokens": 165979,
+        "inputTokens": 5169,
+        "outputTokens": 298,
+        "cacheReadTokens": 160512,
+        "generation_s": 2.13,
+        "tools": [
+          "bash"
+        ]
+      },
+      {
+        "step": 77,
+        "time": "2026-12-23 12:16:04",
+        "totalTokens": 165153,
+        "inputTokens": 1738,
+        "outputTokens": 2007,
+        "cacheReadTokens": 161408,
+        "generation_s": 10.082,
+        "tools": [
+          "bash"
+        ]
+      }
+    ],
+    "reviewer": [
+      {
+        "step": 13,
+        "time": "2026-12-23 12:13:27",
+        "totalTokens": 215511,
+        "inputTokens": 243,
+        "outputTokens": 100,
+        "cacheReadTokens": 215168,
+        "generation_s": 1.161,
+        "tools": []
+      },
+      {
+        "step": 12,
+        "time": "2026-12-23 12:13:26",
+        "totalTokens": 215180,
+        "inputTokens": 209,
+        "outputTokens": 827,
+        "cacheReadTokens": 214144,
+        "generation_s": 3.545,
+        "tools": [
+          "bash"
+        ]
+      },
+      {
+        "step": 11,
+        "time": "2026-12-23 12:13:22",
+        "totalTokens": 214323,
+        "inputTokens": 250,
+        "outputTokens": 697,
+        "cacheReadTokens": 213376,
+        "generation_s": 3.306,
+        "tools": [
+          "edit"
+        ]
+      },
+      {
+        "step": 10,
+        "time": "2026-12-23 12:13:19",
+        "totalTokens": 213590,
+        "inputTokens": 251,
+        "outputTokens": 475,
+        "cacheReadTokens": 212864,
+        "generation_s": 2.496,
+        "tools": [
+          "bash"
+        ]
+      },
+      {
+        "step": 9,
+        "time": "2026-12-23 12:13:16",
+        "totalTokens": 213065,
+        "inputTokens": 14420,
+        "outputTokens": 1013,
+        "cacheReadTokens": 197632,
+        "generation_s": 3.92,
+        "tools": [
+          "bash"
+        ]
+      },
+      {
+        "step": 8,
+        "time": "2026-12-23 12:13:12",
+        "totalTokens": 211975,
+        "inputTokens": 3531,
+        "outputTokens": 65212,
+        "cacheReadTokens": 143232,
+        "generation_s": 195.354,
+        "tools": [
+          "write"
+        ]
+      },
+      {
+        "step": 7,
+        "time": "2026-12-23 12:09:57",
+        "totalTokens": 143326,
+        "inputTokens": 7152,
+        "outputTokens": 3054,
+        "cacheReadTokens": 133120,
+        "generation_s": 15.21,
+        "tools": [
+          "bash"
+        ]
+      },
+      {
+        "step": 6,
+        "time": "2026-12-23 12:09:42",
+        "totalTokens": 133146,
+        "inputTokens": 2482,
+        "outputTokens": 616,
+        "cacheReadTokens": 130048,
+        "generation_s": 3.412,
+        "tools": [
+          "bash"
+        ]
+      }
+    ]
+  },
+  "top_output_steps": {
+    "root_turn1": [
+      {
+        "step": 135,
+        "time": "2026-12-23 12:19:34",
+        "outputTokens": 2918,
+        "totalTokens": 167671,
+        "generation_s": 12.016,
+        "tools": [
+          "apply_patch"
+        ]
+      },
+      {
+        "step": 87,
+        "time": "2026-12-23 12:16:40",
+        "outputTokens": 2624,
+        "totalTokens": 114732,
+        "generation_s": 10.931,
+        "tools": [
+          "bash"
+        ]
+      },
+      {
+        "step": 58,
+        "time": "2026-12-23 12:14:56",
+        "outputTokens": 2087,
+        "totalTokens": 133224,
+        "generation_s": 10.392,
+        "tools": [
+          "bash"
+        ]
+      },
+      {
+        "step": 69,
+        "time": "2026-12-23 12:15:36",
+        "outputTokens": 2073,
+        "totalTokens": 154103,
+        "generation_s": 10.226,
+        "tools": [
+          "bash"
+        ]
+      },
+      {
+        "step": 41,
+        "time": "2026-12-23 12:14:00",
+        "outputTokens": 2060,
+        "totalTokens": 168851,
+        "generation_s": 7.026,
+        "tools": [
+          "compress"
+        ]
+      }
+    ],
+    "reviewer": [
+      {
+        "step": 8,
+        "time": "2026-12-23 12:13:12",
+        "outputTokens": 65212,
+        "totalTokens": 211975,
+        "generation_s": 195.354,
+        "tools": [
+          "write"
+        ]
+      },
+      {
+        "step": 5,
+        "time": "2026-12-23 12:09:38",
+        "outputTokens": 16069,
+        "totalTokens": 132279,
+        "generation_s": 72.051,
+        "tools": [
+          "bash"
+        ]
+      },
+      {
+        "step": 3,
+        "time": "2026-12-23 12:08:25",
+        "outputTokens": 4608,
+        "totalTokens": 115313,
+        "generation_s": 20.71,
+        "tools": [
+          "bash"
+        ]
+      },
+      {
+        "step": 7,
+        "time": "2026-12-23 12:09:57",
+        "outputTokens": 3054,
+        "totalTokens": 143326,
+        "generation_s": 15.21,
+        "tools": [
+          "bash"
+        ]
+      },
+      {
+        "step": 9,
+        "time": "2026-12-23 12:13:16",
+        "outputTokens": 1013,
+        "totalTokens": 213065,
+        "generation_s": 3.92,
+        "tools": [
+          "bash"
+        ]
+      }
+    ]
+  },
+  "top_tool_results_root_turn1": [
+    {
+      "assistantStep": 6,
+      "tool": "bash",
+      "callId": "call_01_UaPW1D7SQQBoOBBhrHng8123",
+      "durationMs": 172,
+      "resultChars": 33412,
+      "resultTokensApprox": 8353,
+      "argumentsPreview": "{\"description\": \"Preview evidence packs for denominations 001-004\", \"command\": \"for f in docs/evidence-packs/DENOM_001.md docs/evidence-packs/DENOM_002.md docs/evidence-packs/DENOM"
+    },
+    {
+      "assistantStep": 46,
+      "tool": "bash",
+      "callId": "call_00_0VkAu0m1EbKsWbthFQFc2578",
+      "durationMs": 34,
+      "resultChars": 18085,
+      "resultTokensApprox": 4521,
+      "argumentsPreview": "{\"description\": \"Inspect old pack layout and parser expectations\", \"command\": \"sed -n 1,70p docs/evidence-packs/DENOM_001.md; echo '......'; grep -n '^## \\\\|^### ' docs/evidence-pa"
+    },
+    {
+      "assistantStep": 27,
+      "tool": "bash",
+      "callId": "call_00_0cSKFsUWmwQApmk95bLU5892",
+      "durationMs": 22,
+      "resultChars": 15791,
+      "resultTokensApprox": 3948,
+      "argumentsPreview": "{\"description\": \"Read DENOM_001 source audit record\", \"command\": \"sed -n 1,120p docs/audits/2026-12-22-denom001-source-audit.md\"}"
+    },
+    {
+      "assistantStep": 28,
+      "tool": "bash",
+      "callId": "call_00_Gi5tKNSMm0xno9FxcuCt3462",
+      "durationMs": 25,
+      "resultChars": 15574,
+      "resultTokensApprox": 3894,
+      "argumentsPreview": "{\"description\": \"Read applied changes in DENOM_001 audit\", \"command\": \"grep -n \\\"Applied changes\\\" -A 90 docs/audits/2026-12-22-denom001-source-audit.md | head -120\"}"
+    },
+    {
+      "assistantStep": 36,
+      "tool": "bash",
+      "callId": "call_00_XrmsVTjznpDGDFGRUGJF1391",
+      "durationMs": 127,
+      "resultChars": 13647,
+      "resultTokensApprox": 3412,
+      "argumentsPreview": "{\"description\": \"Inspect DENOM_001 pack format and source strengths\", \"command\": \"sed -n 1,80p docs/evidence-packs/DENOM_001.md; echo ====; cat > /tmp/tc-001strength.mjs <<'EOF'\\ni"
+    },
+    {
+      "assistantStep": 15,
+      "tool": "bash",
+      "callId": "call_00_e33dhTc71KPIulcsfue23970",
+      "durationMs": 20,
+      "resultChars": 13250,
+      "resultTokensApprox": 3312,
+      "argumentsPreview": "{\"description\": \"Read review-batch validation and apply logic\", \"command\": \"sed -n 120,360p plugins/theocompass-authoring/scripts/review-batch.mjs\"}"
+    },
+    {
+      "assistantStep": 58,
+      "tool": "bash",
+      "callId": "call_00_t1wcuYJ1ywOIFdUpIxJB8148",
+      "durationMs": 131,
+      "resultChars": 11986,
+      "resultTokensApprox": 2996,
+      "argumentsPreview": "{\"description\": \"Inspect current answers for reviewer-flagged rows\", \"command\": \"cat > /tmp/tc-flagdb.mjs <<'EOF'\\nimport { DatabaseSync } from 'node:sqlite';\\nimport { readdirSync"
+    },
+    {
+      "assistantStep": 49,
+      "tool": "bash",
+      "callId": "call_00_LKscECDlt8reU3bWZWUC3602",
+      "durationMs": 24,
+      "resultChars": 11894,
+      "resultTokensApprox": 2974,
+      "argumentsPreview": "{\"description\": \"Read review prompt generation and validation logic\", \"command\": \"sed -n 120,330p plugins/theocompass-authoring/scripts/review-batch.mjs\"}"
+    },
+    {
+      "assistantStep": 16,
+      "tool": "bash",
+      "callId": "call_00_fw8uZhWCELGZD4j48N4R0696",
+      "durationMs": 19,
+      "resultChars": 11761,
+      "resultTokensApprox": 2940,
+      "argumentsPreview": "{\"description\": \"Read remainder of review-batch script\", \"command\": \"sed -n 360,732p plugins/theocompass-authoring/scripts/review-batch.mjs\"}"
+    },
+    {
+      "assistantStep": 20,
+      "tool": "bash",
+      "callId": "call_00_TBQIr16gBKYTytWuqAe30810",
+      "durationMs": 19,
+      "resultChars": 11424,
+      "resultTokensApprox": 2856,
+      "argumentsPreview": "{\"description\": \"Read review-batch report and apply section\", \"command\": \"sed -n 420,660p plugins/theocompass-authoring/scripts/review-batch.mjs\"}"
+    }
+  ],
+  "top10_tool_result_chars": 156824,
+  "cache_proxy_snapshot": {
+    "snapshot_note": "ACP proxy ledger read at the start of turn 2; 140 requests. Root turn-1 logs contain 139 steps; the extra request is the first request of turn 2. The reviewer session has its own ledger and is not included here.",
+    "requests": 140,
+    "total_input_tokens": "18.79M",
+    "total_cached_tokens": "18.56M",
+    "cache_hit_rate_pct": 98.8,
+    "total_output_tokens": "70.6K",
+    "miss_breakdown": {
+      "new_content": "166.4K",
+      "compress_repay": "49.4K",
+      "upstream_ttl_or_client_rewrite": "12.8K"
+    },
+    "fold_economics": {
+      "folds": 21,
+      "gross_saved": "9.28M",
+      "repay_cost": "49.4K",
+      "summary_cost": "4124",
+      "net_saved": "9.22M",
+      "paid_back": 17,
+      "not_paid_back_yet": 4
+    },
+    "body_stability": {
+      "settled_pairs": 139,
+      "diverged": 139,
+      "classification": "1 head, 7 mid-history, 131 tail params/notes"
+    },
+    "abort_correlated_missed_samples": 85
+  },
+  "comparisons": {
+    "batch11_per_denomination": {
+      "denominations": 16,
+      "total_tokens": 7472956.94,
+      "output_tokens": 42464.75,
+      "steps": 53.75,
+      "wall_s_amortized": 99.84,
+      "worker_only_total_tokens": 6150750.5,
+      "worker_only_steps": 43.81
+    },
+    "batch12_per_denomination": {
+      "denominations": 4,
+      "total_tokens": 5217747.5,
+      "output_tokens": 40802.75,
+      "steps": 38.0,
+      "wall_s_amortized": 192.86,
+      "reviewer_only_total_tokens": 530339.8,
+      "reviewer_only_steps": 3.25
+    },
+    "ratios_batch12_over_batch11": {
+      "per_denom_total": 0.6982,
+      "per_denom_output": 0.9609,
+      "per_denom_steps": 0.707,
+      "per_denom_wall": 1.9317
+    },
+    "notes": "Batch 11 values are from the prior audit JSON; per-denomination values are equal-allocation estimates because the logs carry no per-denomination token boundary inside the single reviewer session."
+  },
+  "per_denomination": [
+    {
+      "denomination": "DENOM_001",
+      "name": "The Apostolic Church (Early Church)",
+      "allocation": "even_split_estimate",
+      "root_tokens": 4687407.8,
+      "reviewer_tokens": 530339.8,
+      "all_in_total_tokens": 5217747.5,
+      "output_tokens": 40802.75,
+      "steps": 38.0,
+      "root_steps": 34.75,
+      "reviewer_steps": 3.25,
+      "amortized_wall_s": 192.86
+    },
+    {
+      "denomination": "DENOM_002",
+      "name": "Pauline Communities (Gentile Christianity)",
+      "allocation": "even_split_estimate",
+      "root_tokens": 4687407.8,
+      "reviewer_tokens": 530339.8,
+      "all_in_total_tokens": 5217747.5,
+      "output_tokens": 40802.75,
+      "steps": 38.0,
+      "root_steps": 34.75,
+      "reviewer_steps": 3.25,
+      "amortized_wall_s": 192.86
+    },
+    {
+      "denomination": "DENOM_003",
+      "name": "Johannine Community",
+      "allocation": "even_split_estimate",
+      "root_tokens": 4687407.8,
+      "reviewer_tokens": 530339.8,
+      "all_in_total_tokens": 5217747.5,
+      "output_tokens": 40802.75,
+      "steps": 38.0,
+      "root_steps": 34.75,
+      "reviewer_steps": 3.25,
+      "amortized_wall_s": 192.86
+    },
+    {
+      "denomination": "DENOM_004",
+      "name": "Nazarenes",
+      "allocation": "even_split_estimate",
+      "root_tokens": 4687407.8,
+      "reviewer_tokens": 530339.8,
+      "all_in_total_tokens": 5217747.5,
+      "output_tokens": 40802.75,
+      "steps": 38.0,
+      "root_steps": 34.75,
+      "reviewer_steps": 3.25,
+      "amortized_wall_s": 192.86
+    }
+  ],
+  "root_turn2_excluded": {
+    "turn": 2,
+    "reason": "Request to commit and produce this efficiency review; excluded because it is self-referential and still in progress.",
+    "snapshot_steps": 8,
+    "snapshot_totals": {
+      "inputTokens": 15536,
+      "outputTokens": 2142,
+      "cacheReadTokens": 935168,
+      "cacheWriteTokens": 0,
+      "totalTokens": 952846
+    },
+    "snapshot_tool_calls": {
+      "bash": 8,
+      "acp_cache": 1,
+      "acp_status": 1
+    }
+  }
+}
