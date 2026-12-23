@@ -7,6 +7,7 @@ import { Button } from "../../../_components/_Button";
 import { Dialog } from "../../../_components/_Dialog";
 import { forgetModCode } from "../../../../../lib/mod-code";
 import { isCodeRefused } from "../../../../../lib/http";
+import { sourceDisplay } from "../../../../../lib/source-display";
 import { RuleErrors, type RuleFinding } from "../_api";
 import {
   createSourceRef,
@@ -343,53 +344,56 @@ export function SourcesPanel({
 
       {refs.length > 0 && fields === undefined ? (
         <ul className="mt-2 space-y-2">
-          {refs.map((ref) => (
-            <li
-              key={ref.id}
-              className="flex items-start justify-between gap-3 border-b border-rule pb-2 last:border-b-0 last:pb-0"
-            >
-              <div className="min-w-0">
-                <p className="flex flex-wrap items-center gap-2 text-control leading-snug text-ink">
-                  <span>{ref.citation_text}</span>
-                  {strengthBadge(ref)}
-                  {strengthSelect(ref)}
-                </p>
-                {ref.description ? (
-                  <p className="mt-1 text-meta leading-snug text-ink-soft">{ref.description}</p>
-                ) : null}
-                <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-micro text-ink-muted">
-                  {ref.field_name !== null ? <span className="num">{ref.field_name}</span> : null}
-                  {ref.retrieved_at !== null ? (
-                    <time className="num" dateTime={ref.retrieved_at}>
-                      {ref.retrieved_at}
-                    </time>
-                  ) : null}
-                  {ref.url !== null ? (
-                    <a
-                      href={ref.url}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-1 text-accent-deep hover:underline"
-                    >
-                      <ExternalLink aria-hidden="true" className="h-3 w-3" />
-                      Open
-                    </a>
-                  ) : null}
-                </p>
-              </div>
-              <Button
-                variant="ghost"
-                tone="danger"
-                size="sm"
-                icon={Trash2}
-                onClick={() => setPendingDelete(ref)}
-                disabled={deletingId === ref.id}
-                aria-label={`Delete source ${ref.citation_text}`}
+          {refs.map((ref) => {
+            const display = sourceDisplay(ref);
+            return (
+              <li
+                key={ref.id}
+                className="flex items-start justify-between gap-3 border-b border-rule pb-2 last:border-b-0 last:pb-0"
               >
-                Delete
-              </Button>
-            </li>
-          ))}
+                <div className="min-w-0">
+                  <p className="flex flex-wrap items-center gap-2 text-control leading-snug text-ink">
+                    <span>{display.primary}</span>
+                    {strengthBadge(ref)}
+                    {strengthSelect(ref)}
+                  </p>
+                  {display.secondary !== null ? (
+                    <p className="mt-1 text-meta leading-snug text-ink-soft">{display.secondary}</p>
+                  ) : null}
+                  <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-micro text-ink-muted">
+                    {ref.field_name !== null ? <span className="num">{ref.field_name}</span> : null}
+                    {ref.retrieved_at !== null ? (
+                      <time className="num" dateTime={ref.retrieved_at}>
+                        {ref.retrieved_at}
+                      </time>
+                    ) : null}
+                    {ref.url !== null ? (
+                      <a
+                        href={ref.url}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-1 text-accent-deep hover:underline"
+                      >
+                        <ExternalLink aria-hidden="true" className="h-3 w-3" />
+                        Open
+                      </a>
+                    ) : null}
+                  </p>
+                </div>
+                <Button
+                  variant="ghost"
+                  tone="danger"
+                  size="sm"
+                  icon={Trash2}
+                  onClick={() => setPendingDelete(ref)}
+                  disabled={deletingId === ref.id}
+                  aria-label={`Delete source ${ref.citation_text}`}
+                >
+                  Delete
+                </Button>
+              </li>
+            );
+          })}
         </ul>
       ) : null}
 
@@ -406,53 +410,56 @@ export function SourcesPanel({
               <div key={group.value === "" ? "general" : group.value}>
                 <p className="meta">{group.label}</p>
                 <ul className="mt-1 space-y-2">
-                  {groupRefs.map((ref) => (
-                    <li
-                      key={ref.id}
-                      className="flex items-start justify-between gap-3 border-b border-rule pb-2 last:border-b-0 last:pb-0"
-                    >
-                      <div className="min-w-0">
-                        <p className="flex flex-wrap items-center gap-2 text-control leading-snug text-ink">
-                          <span>{ref.citation_text}</span>
-                          {strengthBadge(ref)}
-                          {strengthSelect(ref)}
-                        </p>
-                        {ref.description ? (
-                          <p className="mt-1 text-meta leading-snug text-ink-soft">{ref.description}</p>
-                        ) : null}
-                        <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-micro text-ink-muted">
-                          {ref.retrieved_at !== null ? (
-                            <time className="num" dateTime={ref.retrieved_at}>
-                              {ref.retrieved_at}
-                            </time>
-                          ) : null}
-                          {ref.url !== null ? (
-                            <a
-                              href={ref.url}
-                              target="_blank"
-                              rel="noreferrer"
-                              className="inline-flex items-center gap-1 text-accent-deep hover:underline"
-                            >
-                              <ExternalLink aria-hidden="true" className="h-3 w-3" />
-                              Open
-                            </a>
-                          ) : null}
-                        </p>
-                      </div>
-                      <Button
-                        variant="ghost"
-                        tone="danger"
-                        size="sm"
-                        icon={Trash2}
-                        onClick={() => setPendingDelete(ref)}
-                        disabled={deletingId === ref.id}
-                        data-testid={"admin-source-delete-" + ref.id}
-                        aria-label={`Delete source ${ref.citation_text}`}
+                  {groupRefs.map((ref) => {
+                    const display = sourceDisplay(ref);
+                    return (
+                      <li
+                        key={ref.id}
+                        className="flex items-start justify-between gap-3 border-b border-rule pb-2 last:border-b-0 last:pb-0"
                       >
-                        Delete
-                      </Button>
-                    </li>
-                  ))}
+                        <div className="min-w-0">
+                          <p className="flex flex-wrap items-center gap-2 text-control leading-snug text-ink">
+                            <span>{display.primary}</span>
+                            {strengthBadge(ref)}
+                            {strengthSelect(ref)}
+                          </p>
+                          {display.secondary !== null ? (
+                            <p className="mt-1 text-meta leading-snug text-ink-soft">{display.secondary}</p>
+                          ) : null}
+                          <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-micro text-ink-muted">
+                            {ref.retrieved_at !== null ? (
+                              <time className="num" dateTime={ref.retrieved_at}>
+                                {ref.retrieved_at}
+                              </time>
+                            ) : null}
+                            {ref.url !== null ? (
+                              <a
+                                href={ref.url}
+                                target="_blank"
+                                rel="noreferrer"
+                                className="inline-flex items-center gap-1 text-accent-deep hover:underline"
+                              >
+                                <ExternalLink aria-hidden="true" className="h-3 w-3" />
+                                Open
+                              </a>
+                            ) : null}
+                          </p>
+                        </div>
+                        <Button
+                          variant="ghost"
+                          tone="danger"
+                          size="sm"
+                          icon={Trash2}
+                          onClick={() => setPendingDelete(ref)}
+                          disabled={deletingId === ref.id}
+                          data-testid={"admin-source-delete-" + ref.id}
+                          aria-label={`Delete source ${ref.citation_text}`}
+                        >
+                          Delete
+                        </Button>
+                      </li>
+                    );
+                  })}
                 </ul>
               </div>
             );
