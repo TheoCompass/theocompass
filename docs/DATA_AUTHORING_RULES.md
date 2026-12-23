@@ -435,6 +435,40 @@ denominations. Same scale as the quiz:
 One certainty and one tolerance are stored per (denomination, question); in a
 split they are shared by all the selected options and are not split per option.
 
+**Worked distinction — SAC_02 (baptism): read the claim, not the family.**
+This question is a frequent source of misclassification because several bodies
+use the same vocabulary. Decide from the operative wording of the cited text,
+not from the tradition's name.
+
+- **A01 Baptismal Regeneration** — the rite itself is said to give new birth,
+  wash away sin, forgive sins or bring eternal life. Example: the Bohemian
+  Confession (1575), art. 14: the "washing of regeneration" "brings ... the
+  forgiveness of sins and eternal life."
+- **A02 Modern Reformed Sacramentalism** — baptism pictures new birth and seals
+  the covenant promise, but the sign can stand apart from the grace it shows;
+  the text denies that baptism saves and leaves the giving of grace to the
+  Spirit's own time. A congregational or denominational teaching page that
+  says "does not itself save" while using "sign and seal" language supports
+  this option, not A07.
+- **A06 Ordinance of Remission** — the rite has no power in itself, but God has
+  appointed it as the act in which a repentant believer receives forgiveness.
+  This differs from A01 (efficacy in the washing) and A07 (the Spirit saving
+  the elect through the sign).
+- **A07 Classical Reformed Sacramentalism** — sign and grace belong together;
+  the grace promised is really exhibited and conferred, and the Spirit uses
+  the sign to save the elect. Classic examples: WCF 28.5–28.6; Belgic
+  Confession 34; Heidelberg Catechism 69–74; Second Helvetic Confession 20;
+  Savoy Declaration 29. The Arminian Confession (1621), 23.3, also fits here
+  because it ties the sign to being "purged within by the blood and Spirit of
+  Christ" — the label "Reformed" is not the test.
+- **"Sign and seal" and "washing of regeneration" are shared vocabulary.**
+  Neither phrase alone selects an option. For A02 vs A07 ask whether the sign
+  can stand apart from the grace; for A01 vs A06/A07 ask whether the washing
+  itself produces the effect or whether God/Spirit does so through the sign.
+- **Do not split from family expectation.** A split needs evidence that the
+  same body actually holds or permits both views (see the split rule above),
+  not merely the existence of the other view in its wider tradition.
+
 ### 3.3 Sources, inference, certainty caps
 
 - **Citations belong to the answer.** Every answered row must be cited: attach
