@@ -20,6 +20,11 @@
  *   node scripts/review-batch.mjs check  --ids DENOM_016,DENOM_017 --scope quick --reply /tmp/reply.json [--out report.json]
  *   node scripts/review-batch.mjs apply  --report report.json[,more.json] [--dry-run]
  *   node scripts/review-batch.mjs summary --report report.json[,more.json]
+ *
+ * Scopes: quick, standard, standard-extra, deep, deep-extra, all. An in-scope
+ * question with no stored answer row is rendered as MISSING ANSWER ROW and is
+ * filled by the review's fix (an edit of that absent row; the save adds the
+ * missing row). Absence is incomplete data, never a stance or silence.
  */
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
@@ -88,19 +93,36 @@ export function groupIds(ids, size) {
 
 function inScopeWhere(scope) {
   if (scope === 'quick') return 'q.include_quick = 1';
+  if (scope === 'standard-extra') return 'q.include_standard = 1 AND coalesce(q.include_quick, 0) = 0';
+  if (scope === 'deep-extra') return 'q.include_deep = 1 AND coalesce(q.include_standard, 0) = 0 AND coalesce(q.include_quick, 0) = 0';
+  if (scope === 'standard') return 'q.include_standard = 1';
   if (scope === 'deep') return '1 = 1';
+  if (scope === 'all') return '1 = 1';
   return '(q.include_quick = 1 OR q.include_standard = 1)';
 }
 
 export function scopeQuestions(db, scope) {
   const rows = db
-    .prepare(`select q.id, q.full_text, q.display_order_quick from questions q where ${inScopeWhere(scope)} order by q.display_order_quick, q.id`)
+    .prepare(
+      `select q.id, q.full_text, q.display_order_quick from questions q where ${inScopeWhere(scope)}
+       order by case when q.include_quick = 1 then 0 when coalesce(q.include_standard, 0) = 1 then 1 else 2 end,
+                coalesce(q.display_order_quick, q.display_order_standard, q.display_order_deep, 0), q.id`,
+    )
     .all();
-  return rows.map((q) => ({
-    id: q.id,
-    text: q.full_text,
-    options: db.prepare('select id, answer_text from answer_options where question_id = ? order by id').all(q.id),
-  }));
+  const out = [];
+  const noOptions = [];
+  for (const q of rows) {
+    const options = db.prepare('select id, answer_text from answer_options where question_id = ? order by id').all(q.id);
+    if (options.length === 0) noOptions.push(q.id);
+    out.push({ id: q.id, text: q.full_text, options });
+  }
+  if (noOptions.length > 0) {
+    const shown = noOptions.slice(0, 6).join(', ') + (noOptions.length > 6 ? ', …' : '');
+    throw new Error(
+      `${scope}: ${noOptions.length} in-scope question(s) have no answer options yet (${shown}); author their options before reviewing or editing answers for this scope`,
+    );
+  }
+  return out;
 }
 
 export function isValidDescription(text) {
@@ -224,6 +246,10 @@ const INSTRUCTIONS = [
   'I importance (tolerance) — S Salvation issue, O Opposed, D Discerning, H Charitable, E Extremely Accepting. This is independent of certainty: judge how essential this stance is to the identity and boundaries of this body (S = no other option valid/salvific; O = other options invalid for fellowship; D = a few options valid; H = most options valid; E = all options valid/personal preference).',
   'R source/inference — Is the cited source (or inference) the best evidence case for THIS question and answer? Flag R if another source in this pack is clearly better, a relevant real source should replace an inference (a real primary source available for the question always beats inference), the inference basis is weak/generic/wrong, or a citation does not support the answer.',
   '',
+  '## Absent rows — incomplete legacy data, never silence',
+  '`- QID -> MISSING ANSWER ROW` means no answer record is stored for that in-scope question (the earlier workflow omitted apathetic silence rows instead of storing them). Absence is neither a stance nor a silence. Judge the question on the evidence and EDIT the absent row (fill it with the answer you judge most probable): flags must be "FSZCIR" (nothing applied, so no check passes), "descriptions" must be null, and fix must carry a complete answer: opts (option ids, or [] for a genuine silence), certainty, tolerance, sources and why. Never leave an absent row absent.',
+  'A silence proposed for an absent row must still cite at least one source that explains why the body is silent (e.g. an inference or a written source for the tension/premise rejection).',
+  '',
   '## Source descriptions — required for EVERY source on EVERY row',
   'Each source needs a specific 15–25 word description:',
   '- Written source: state what THIS source says about THIS question/answer (its citation content), not just a title or URL. Never invent a quotation or an unsupported detail.',
@@ -236,7 +262,7 @@ const INSTRUCTIONS = [
   '{"DENOM_016":[["GOD_01","......",["desc for source 1"]],["SCR_02","...C..",["desc for inferred source"]],["CHR_19","....R.",null,{"sources":[["S1","15-25 word description"]]}]]}',
   'Rows are 3 or 4 elements: [QID, flags, descriptions, fix?] in the SAME order as listed, every QID exactly once.',
   '- flags: exactly 6 characters in order F S Z C I R; "." passes, the uppercase letter flags that check (e.g. "...C.." only certainty fails; "..Z..." should be silence).',
-  '- fix (required whenever any flag is not "."): object with ONLY the needed keys: opts (array of option ids, [] means silence), certainty (N|L|P|C), tolerance (S|O|D|H|E), why (<= 18 words rationale for the correction; required when opts or sources change), sources (array of [sid, "15–25 word description"]; sid = a source id in that denomination\'s catalogue, or "inferred"; [] only for silence).',
+  '- fix (required whenever any flag is not "."): object with ONLY the needed keys: opts (array of option ids, [] means silence), certainty (N|L|P|C), tolerance (S|O|D|H|E), why (<= 18 words rationale for the correction; required when opts or sources change), sources (non-empty array of [sid, "15–25 word description"]; sid = a source id in that denomination\'s catalogue, or "inferred" — an explicit silence still needs at least one source explaining it).',
   '- Every non-dot flag needs its correction: F/S/Z => opts; C => certainty; I => tolerance; R => sources. If changing opts makes the current certainty/tolerance illegal, include the corrected certainty/tolerance too.',
   '- A passing row has no fix (omit it or use null). Never add a fix for a row with all six dots.',
 ].join('\n');
@@ -262,7 +288,7 @@ export function buildReviewPrompt(ids, scope, data = loadReviewData(ids, scope))
     parts.push('', '**Rows to review (current applied answer -> certainty/tolerance -> sources -> why):**', '');
     for (const r of d.rows) {
       if (r.missing) {
-        parts.push(`- ${r.qid} -> MISSING ANSWER ROW`);
+        parts.push(`- ${r.qid} -> MISSING ANSWER ROW (absent from data, NOT silence) | edit/fill it: flags "FSZCIR", descriptions null, complete fix (opts, certainty, tolerance, sources, why)`);
         continue;
       }
       const optText = r.opts.length === 0 ? 'SILENCE' : r.opts.join('+');
@@ -283,7 +309,7 @@ export function buildReviewPrompt(ids, scope, data = loadReviewData(ids, scope))
     }
     parts.push('');
   }
-  parts.push('Return the JSON object for all listed denominations now: every QID exactly once, every source described in 15–25 words.');
+  parts.push('Return the JSON object for all listed denominations now: every QID exactly once (MISSING ANSWER ROW entries included and filled by editing), every source described in 15–25 words.');
   return parts.join('\n');
 }
 
@@ -359,8 +385,8 @@ export function validateReviewReply(reply, ids, data) {
         }
       }
       if (flagError) continue;
-      if (current.missing) {
-        errors.push(`${where} ${qid}: no applied answer row exists to review; fix through authoring, not review`);
+      if (current.missing && flags !== 'FSZCIR') {
+        errors.push(`${where} ${qid}: absent answer row (nothing applied) requires flags "FSZCIR" and a complete fix that fills (edits) the absent row`);
         continue;
       }
       const failed = REVIEW_FLAGS.filter((ch) => flagChars[REVIEW_FLAGS.indexOf(ch)] === ch);
@@ -519,6 +545,10 @@ export function validateReviewReply(reply, ids, data) {
       const silent = final.opts.length === 0;
       const real = finalSources.filter((s) => !s.is_inferred);
       if (silent) {
+        if (finalSources.length === 0) {
+          errors.push(`${where} ${qid}: a silence needs at least one source explaining why the body is silent`);
+          continue;
+        }
         const pair = final.certainty + '+' + final.tolerance;
         if (pair !== 'Not Sure+Discerning' && pair !== 'Certain+Opposed') {
           errors.push(`${where} ${qid}: silence requires Not Sure+Discerning (apathetic) or Certain+Opposed (hostile), got ${pair}`);
@@ -581,6 +611,7 @@ export function buildReport(ids, scope, data, parsed, meta = {}) {
     certainty: { before: {}, after: {} },
     tolerance: { before: {}, after: {} },
     contentChanges: 0,
+    filled: 0,
   };
   const out = {};
   for (const id of ids) {
@@ -602,6 +633,7 @@ export function buildReport(ids, scope, data, parsed, meta = {}) {
         summary.tolerance.before[r.current.tolerance] = (summary.tolerance.before[r.current.tolerance] ?? 0) + 1;
         summary.tolerance.after[(r.proposed?.tolerance ?? r.current.tolerance)] = (summary.tolerance.after[r.proposed?.tolerance ?? r.current.tolerance] ?? 0) + 1;
         if (r.proposed) summary.contentChanges++;
+        if (r.current?.missing) summary.filled++;
         return r;
       }),
     };
@@ -626,6 +658,7 @@ export function summarizeReport(report) {
     let descriptions = 0;
     let descriptionsNew = 0;
     let contentChanges = 0;
+    let filled = 0;
     for (const row of rows) {
       const failed = row.failed ?? [];
       if (failed.length > 0) {
@@ -639,14 +672,16 @@ export function summarizeReport(report) {
         if (!d.kept) descriptionsNew++;
       }
       if (row.proposed) contentChanges++;
+      if (row.current?.missing) filled++;
     }
-    return { id, name: report.denominations?.[id]?.name ?? '', rows: rows.length, passAll, flagged, flags, descriptions, descriptionsNew, contentChanges };
+    return { id, name: report.denominations?.[id]?.name ?? '', rows: rows.length, passAll, flagged, filled, flags, descriptions, descriptionsNew, contentChanges };
   });
-  const totals = { denominations: denominations.length, rows: 0, passAll: 0, flagged: 0, flags: Object.fromEntries(REVIEW_FLAGS.map((f) => [f, 0])), descriptions: 0, descriptionsNew: 0, contentChanges: 0 };
+  const totals = { denominations: denominations.length, rows: 0, passAll: 0, flagged: 0, filled: 0, flags: Object.fromEntries(REVIEW_FLAGS.map((f) => [f, 0])), descriptions: 0, descriptionsNew: 0, contentChanges: 0 };
   for (const d of denominations) {
     totals.rows += d.rows;
     totals.passAll += d.passAll;
     totals.flagged += d.flagged;
+    totals.filled += d.filled;
     totals.descriptions += d.descriptions;
     totals.descriptionsNew += d.descriptionsNew;
     totals.contentChanges += d.contentChanges;
@@ -662,9 +697,9 @@ export function formatSummary(reports) {
   for (const report of list) {
     const s = summarizeReport(report);
     const t = s.totals;
-    lines.push(`[${s.scope}] ${t.denominations} denomination(s), ${t.rows} rows: pass ${t.passAll}, flagged ${t.flagged} (${flagText(t.flags)}); descriptions new ${t.descriptionsNew}/${t.descriptions}; fixes ${t.contentChanges}`);
+    lines.push(`[${s.scope}] ${t.denominations} denomination(s), ${t.rows} rows: pass ${t.passAll}, flagged ${t.flagged} (${flagText(t.flags)}); descriptions new ${t.descriptionsNew}/${t.descriptions}; fixes ${t.contentChanges}${t.filled > 0 ? `; filled ${t.filled} absent row(s)` : ''}`);
     for (const d of s.denominations) {
-      lines.push(`  ${d.id} ${d.name}: ${d.rows} rows | pass ${d.passAll} flagged ${d.flagged} (${flagText(d.flags)}) | desc new ${d.descriptionsNew}/${d.descriptions} | fixes ${d.contentChanges}`);
+      lines.push(`  ${d.id} ${d.name}: ${d.rows} rows | pass ${d.passAll} flagged ${d.flagged} (${flagText(d.flags)}) | desc new ${d.descriptionsNew}/${d.descriptions} | fixes ${d.contentChanges}${d.filled > 0 ? `; filled ${d.filled}` : ''}`);
     }
   }
   return lines.join('\n');
@@ -690,6 +725,7 @@ function answerChanged(row) {
   const p = row.proposed;
   const c = row.current;
   if (!p) return false;
+  if (c.missing) return true;
   return !sameOpts(p.opts, c.opts) || p.certainty !== c.certainty || p.tolerance !== c.tolerance;
 }
 

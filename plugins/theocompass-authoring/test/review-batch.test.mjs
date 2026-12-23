@@ -1,11 +1,15 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { DatabaseSync } from 'node:sqlite';
 import {
   buildApplyPlan,
+  buildReviewPrompt,
   formatSummary,
   groupIds,
+  scopeQuestions,
   storedSourcesCompatible,
   summarizeReport,
+  validateReviewReply,
 } from '../scripts/review-batch.mjs';
 
 const DESC_A = 'Clement restricts the afterlife hope to the righteous and warns the wicked of judgement after death.';
@@ -289,4 +293,130 @@ test('storedSourcesCompatible: accepts untouched, applied and interrupted source
   // Any other external edit invalidates the report.
   assert.equal(storedSourcesCompatible(replaced, []), false);
   assert.equal(storedSourcesCompatible(replaced, [source(1, S1), source(2, S2), source(3, S2)]), false);
+});
+
+/* ---------------------------------------------------- absent rows (legacy gaps) */
+
+function reviewData() {
+  const options = [
+    { id: 'Q_01_A01', answer_text: 'Option one' },
+    { id: 'Q_01_A02', answer_text: 'Option two' },
+  ];
+  return {
+    questions: [{ id: 'Q_01', text: 'Question one?', options }],
+    denominations: {
+      DENOM_016: {
+        id: 'DENOM_016',
+        name: 'Test body',
+        family: 'Test family',
+        founded_year: '1900',
+        region_origin: 'Testland',
+        description: 'A test body used only by unit tests.',
+        scope: 'quick',
+        pack: {
+          catalogue: new Map([['S1', { id: 'S1', strength: 'primary', citation: S1.citation_text, authoritativeFor: 'Says things', url: S1.url }]]),
+          ledger: new Map(),
+        },
+        rows: [{ qid: 'Q_01', missing: true, certainty: '', tolerance: '', opts: [], answer_text: '', sources: [], rationale: '', packSources: [], inference: '' }],
+      },
+    },
+  };
+}
+
+test('validateReviewReply: an absent row can be edited (filled) as a stance with a full fix', () => {
+  const data = reviewData();
+  const reply = {
+    DENOM_016: [['Q_01', 'FSZCIR', null, { opts: ['Q_01_A02'], certainty: 'L', tolerance: 'D', why: 'Context and practice imply this stance.', sources: [['inferred', DESC_C]] }]],
+  };
+  const v = validateReviewReply(reply, ['DENOM_016'], data);
+  assert.equal(v.ok, true, JSON.stringify(v.errors));
+  const r = v.parsed.DENOM_016[0];
+  assert.equal(r.current.missing, true);
+  assert.equal(r.proposed.answer_text, 'Option two');
+  assert.equal(r.proposed.certainty, 'Leaning');
+  assert.equal(r.proposed.tolerance, 'Discerning');
+  assert.equal(r.proposed.sources[0].is_inferred, true);
+  assert.equal(r.proposed.sources[0].citation_text, DESC_C);
+  assert.equal(r.descriptions[0].description, DESC_C);
+  assert.equal(r.failed.length, 6);
+
+  const rep = report([r]);
+  const plan = buildApplyPlan(rep, new Map());
+  assert.deepEqual(plan.answerPatches, [
+    { id: 'DENOM_016', answers: [{ question_id: 'Q_01', answer_text: 'Option two', certainty: 'Leaning', tolerance: 'Discerning', option_ids: ['Q_01_A02'] }] },
+  ]);
+  assert.equal(plan.refs.length, 1);
+  assert.equal(plan.refs[0].row_id, 'DENOM_016|Q_01');
+  assert.equal(plan.refs[0].is_inferred, true);
+  assert.equal(plan.refs[0].citation_text, DESC_C);
+  assert.deepEqual(plan.deleteIds, []);
+  assert.equal(plan.summary.answers, 1);
+
+  const text = formatSummary([rep]);
+  assert.match(text, /fixes 1; filled 1 absent row\(s\)/);
+});
+
+test('validateReviewReply: an absent row can be filled as an explicit, sourced silence', () => {
+  const data = reviewData();
+  const reply = {
+    DENOM_016: [['Q_01', 'FSZCIR', null, { opts: [], certainty: 'N', tolerance: 'D', why: 'The question does not apply to this body.', sources: [['inferred', DESC_C]] }]],
+  };
+  const v = validateReviewReply(reply, ['DENOM_016'], data);
+  assert.equal(v.ok, true, JSON.stringify(v.errors));
+  const r = v.parsed.DENOM_016[0];
+  assert.deepEqual(r.proposed.opts, []);
+  assert.equal(r.proposed.answer_text, '');
+  assert.equal(r.proposed.certainty, 'Not Sure');
+  assert.equal(r.proposed.tolerance, 'Discerning');
+  assert.equal(r.proposed.sources.length, 1);
+  assert.equal(r.proposed.sources[0].description, DESC_C);
+
+  const plan = buildApplyPlan(report([r]), new Map());
+  assert.deepEqual(plan.answerPatches, [
+    { id: 'DENOM_016', answers: [{ question_id: 'Q_01', answer_text: '', certainty: 'Not Sure', tolerance: 'Discerning', option_ids: [] }] },
+  ]);
+  assert.equal(plan.refs.length, 1);
+  assert.equal(plan.summary.inserts, 1);
+});
+
+test('validateReviewReply: absent rows need the full edit/fill fix and sourced silence', () => {
+  const data = reviewData();
+  const call = (row) => validateReviewReply({ DENOM_016: [row] }, ['DENOM_016'], data);
+  const noFix = call(['Q_01', '......', null, null]);
+  assert.equal(noFix.ok, false);
+  assert.match(noFix.errors.join('\n'), /requires flags "FSZCIR"/);
+  const noWhy = call(['Q_01', 'FSZCIR', null, { opts: ['Q_01_A01'], certainty: 'L', tolerance: 'D', sources: [['S1', DESC_A]] }]);
+  assert.equal(noWhy.ok, false);
+  assert.match(noWhy.errors.join('\n'), /fix\.why/);
+  const noSources = call(['Q_01', 'FSZCIR', null, { opts: [], certainty: 'N', tolerance: 'D', why: 'Held in tension without a ruling.', sources: [] }]);
+  assert.equal(noSources.ok, false);
+  assert.match(noSources.errors.join('\n'), /silence needs at least one source/);
+  const noDescriptionsNull = call(['Q_01', 'FSZCIR', ['desc'], { opts: ['Q_01_A01'], certainty: 'L', tolerance: 'D', why: 'Implied by practice.', sources: [['inferred', DESC_C]] }]);
+  assert.equal(noDescriptionsNull.ok, false);
+  assert.match(noDescriptionsNull.errors.join('\n'), /descriptions must be null/);
+});
+
+test('buildReviewPrompt: absent rows are marked as legacy gaps to fill by editing, not silence', () => {
+  const text = buildReviewPrompt(['DENOM_016'], 'quick', reviewData());
+  assert.match(text, /MISSING ANSWER ROW \(absent from data, NOT silence\)/);
+  assert.match(text, /Absent rows — incomplete legacy data, never silence/);
+  assert.match(text, /flags must be "FSZCIR"/);
+});
+
+test('scopeQuestions: refuses a scope whose questions have no answer options yet', () => {
+  const db = new DatabaseSync(':memory:');
+  db.exec(`
+    create table questions (id text, full_text text, include_quick integer, include_standard integer, include_deep integer,
+      display_order_quick integer, display_order_standard integer, display_order_deep integer);
+    create table answer_options (id text, question_id text, answer_text text);
+  `);
+  db.exec(`
+    insert into questions values ('Q_01', 'Question one', 1, 1, 1, 1, 1, 1);
+    insert into questions values ('Q_02', 'Question two', 0, 1, 1, null, 2, 2);
+    insert into answer_options values ('Q_01_A01', 'Q_01', 'Option one');
+  `);
+  assert.deepEqual(scopeQuestions(db, 'quick').map((q) => q.id), ['Q_01']);
+  assert.throws(() => scopeQuestions(db, 'standard-extra'), /no answer options yet \(Q_02\); author their options/);
+  assert.throws(() => scopeQuestions(db, 'standard'), /1 in-scope question\(s\) have no answer options yet/);
+  assert.throws(() => scopeQuestions(db, 'deep'), /1 in-scope question\(s\) have no answer options yet/);
 });

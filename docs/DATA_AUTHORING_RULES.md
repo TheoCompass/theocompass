@@ -362,6 +362,13 @@ The answers are what a denomination actually **holds**; what it merely
   selecting it. Every split must carry evidence.
 - **Unanswered / incomplete** — answer blank *and* certainty and tolerance both
   blank means the data has not been completed yet. It is not a silence.
+- **Absent row** — no `denomination_answers` record for an in-scope question is
+  likewise incomplete data, never a stance and never a silence. The earlier
+  workflow stored apathetic silence by omitting the row; those gaps must be
+  fixed, not preserved. Authoring and the post-generation review may fill
+  (edit) an absent row: as a stance with its sources, or as an explicit
+  silence row with its certainty/tolerance pair and the source that explains
+  why.
 - **Silence** — answer blank, certainty and tolerance filled. Follow the
   methodology (Step 1, Cases 1 and 2). Two forms only:
   - **Apathetic silence** ("the question does not apply") — certainty `Not Sure`
@@ -374,6 +381,7 @@ The answers are what a denomination actually **holds**; what it merely
     `answer:<QID>:option_ids`) that documents why the tradition is silent on
     this question. A silence without such a source is an error
     (`authoring_silence_uncited`), just like an uncited answer.
+    A silence is always an explicit row; omitting the row is not a silence.
   - An answered row always carries all three: answer + certainty + tolerance.
   - **Silence is never a neutral default.** It is a positive judgement that the most
     probable stance *is* silence (the question does not apply, or the tradition rejects
