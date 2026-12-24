@@ -2,8 +2,9 @@
 const fs = require('fs');
 const path = require('path');
 const ROOT = path.join(__dirname, '..');
-const DATA_DIR = path.join(ROOT, 'data'); // Look for CSVs here
-const OUT_DIR = path.join(ROOT, 'precomputed'); // Save results here
+const DATA_DIR = process.env.THEOCOMPASS_DATA_DIR || path.join(ROOT, 'data');
+const OUT_DIR = process.env.THEOCOMPASS_OUT_DIR || path.join(ROOT, 'precomputed');
+const EVAL_ONLY = process.env.THEOCOMPASS_EVAL_ONLY === '1';
 const {
   certaintyImportance,
   certaintyScore,
@@ -350,11 +351,29 @@ function main() {
     meta: { dataVersion, generatedAt: new Date().toISOString() }
   };
   fs.writeFileSync(path.join(OUT_DIR, 'denomination_profiles.json'), JSON.stringify(exportData, null, 2));
-  console.log("Writing pairwise JSON in chunks to avoid memory limits...");
-  writePairwiseJson(pairwise, path.join(OUT_DIR, 'pairwise_alignment.json'));
+  if (!EVAL_ONLY) {
+    console.log("Writing pairwise JSON in chunks to avoid memory limits...");
+    writePairwiseJson(pairwise, path.join(OUT_DIR, 'pairwise_alignment.json'));
+  }
   writeSummaryCsv(profiles, path.join(OUT_DIR, 'denomination_mode_summary.csv'), TC.DIMS);
   for (const mode of Object.keys(pairwise)) {
     writeOverallMatrixCsv(pairwise[mode], theoData.denominations, path.join(OUT_DIR, `pairwise_overall_${mode}.csv`));
+  }
+  const evalFiles = [];
+  if (EVAL_ONLY) {
+    const questionMeans = {};
+    for (const [mode, modePairwise] of Object.entries(pairwise)) {
+      questionMeans[mode] = {};
+      for (const [qid, rows] of Object.entries(modePairwise.byQuestion)) {
+        const values = rows.map(row => row.similarity).filter(value => typeof value === 'number');
+        questionMeans[mode][qid] = values.length
+          ? Number((values.reduce((sum, value) => sum + value, 0) / values.length).toFixed(6))
+          : null;
+      }
+    }
+    const questionMeanFile = 'question_mean_similarity.json';
+    fs.writeFileSync(path.join(OUT_DIR, questionMeanFile), JSON.stringify(questionMeans));
+    evalFiles.push(questionMeanFile);
   }
   const manifest = {
     generatedAt: new Date().toISOString(),
@@ -362,7 +381,7 @@ function main() {
     denominations: theoData.denominations.length,
     questions: theoData.questions.length,
     modes: Object.fromEntries(Object.entries(theoData.quizSequences).map(([k, v]) => [k, v.length])),
-    files: ['denomination_profiles.json','pairwise_alignment.json','denomination_mode_summary.csv',...Object.keys(pairwise).map(mode => `pairwise_overall_${mode}.csv`)]
+    files: ['denomination_profiles.json', ...(EVAL_ONLY ? [] : ['pairwise_alignment.json']), 'denomination_mode_summary.csv', ...Object.keys(pairwise).map(mode => `pairwise_overall_${mode}.csv`), ...evalFiles]
   };
   fs.writeFileSync(path.join(OUT_DIR, 'manifest.json'), JSON.stringify(manifest, null, 2));
   console.log('✅ Precomputed files written successfully to:', OUT_DIR);

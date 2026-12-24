@@ -1,0 +1,138 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { createRequire } from 'node:module';
+
+const require = createRequire(import.meta.url);
+const {
+  applyBlankPolicyToTsv, cellCategory, computeRawStats, diffSnapshots,
+  matrixSummary, compareMatrices, compareQuestionMeans, compareProfiles, familyMetrics,
+} = require('./lib/data-eval.js');
+
+const row = (id, q1, q2) => ({
+  Denomination_ID: id,
+  Q1_Answer: q1[0], Q1_Certainty: q1[1], Q1_Tolerance: q1[2],
+  Q2_Answer: q2[0], Q2_Certainty: q2[1], Q2_Tolerance: q2[2],
+});
+const snapshot = (rows) => ({
+  rows,
+  sequences: [
+    { Question_ID: 'Q1', Include_Quick: 'TRUE' },
+    { Question_ID: 'Q2', Include_Quick: 'TRUE' },
+  ],
+  hidden: [
+    { Question_ID: 'Q1', Theol_Cons_Lib: '60', Social_Cons_Lib: '0' },
+    { Question_ID: 'Q2', Theol_Cons_Lib: '0', Social_Cons_Lib: '40' },
+  ],
+  scoring: [
+    { Answer_ID: 'Q1_A1', Question_ID: 'Q1', Answer: 'Yes', Theol_Cons_Lib: '70', Full_Description: 'a', Theological_Label: 'L' },
+    { Answer_ID: 'Q2_A1', Question_ID: 'Q2', Answer: 'No', Theol_Cons_Lib: '30', Full_Description: 'b', Theological_Label: 'M' },
+  ],
+});
+
+test('blank policy converts only cells where answer, certainty and tolerance are all empty', () => {
+  const text = [
+    'Denomination_ID\tQ1_Answer\tQ1_Certainty\tQ1_Tolerance\tQ2_Answer\tQ2_Certainty\tQ2_Tolerance',
+    'D1\t\t\t\tYes\tCertain\tCharitable',
+    'D2\tNo\tPretty Sure\tDiscerning\t\tNot Sure\tDiscerning',
+    'D3\t\tCertain\tOpposed\tMaybe\t\t',
+    '',
+  ].join('\r\n');
+  const result = applyBlankPolicyToTsv(text);
+  assert.equal(result.converted, 1);
+  assert.match(result.text, /D1\t\tNot Sure\tDiscerning\tYes\tCertain\tCharitable\r\n/);
+  assert.match(result.text, /D2\tNo\tPretty Sure\tDiscerning\t\tNot Sure\tDiscerning\r\n/);
+  assert.match(result.text, /D3\t\tCertain\tOpposed\tMaybe\t\t\r\n/);
+});
+
+test('cell categories follow canonical silence pairs', () => {
+  const r = row('D1', ['', '', ''], ['', 'Not Sure', 'Discerning']);
+  assert.equal(cellCategory(r, 'Q1'), 'blank');
+  assert.equal(cellCategory(r, 'Q2'), 'apathetic');
+  assert.equal(cellCategory(row('D2', ['', 'Certain', 'Opposed'], ['', 'Not Sure', '']), 'Q2'), 'invalid');
+  assert.equal(cellCategory(row('D3', ['Yes', '', ''], ['', '', '']), 'Q1'), 'answer');
+});
+
+test('raw stats and snapshot diff count answers, blanks, silences, hidden cells and scoring changes', () => {
+  const oldSnapshot = snapshot([
+    row('D1', ['', '', ''], ['Yes', 'Pretty Sure', 'Discerning']),
+    row('D2', ['', 'Certain', 'Opposed'], ['', 'Not Sure', 'Discerning']),
+  ]);
+  const newSnapshot = snapshot([
+    row('D1', ['Maybe', 'Leaning', 'Charitable'], ['Yes', 'Pretty Sure', 'Discerning']),
+    row('D2', ['', 'Certain', 'Opposed'], ['', 'Not Sure', 'Discerning']),
+  ]);
+  const stats = computeRawStats(oldSnapshot, 'quick');
+  assert.equal(stats.cells, 4);
+  assert.equal(stats.answers, 1);
+  assert.equal(stats.fullBlanks, 1);
+  assert.equal(stats.apatheticSilences, 1);
+  assert.equal(stats.hostileSilences, 1);
+  assert.equal(stats.hidden.nonzeroWeights, 2);
+  assert.equal(stats.hidden.totalWeight, 100);
+  const diff = diffSnapshots(oldSnapshot, newSnapshot, 'quick');
+  assert.equal(diff.diff.cellsCompared, 4);
+  assert.equal(diff.diff.changedCells, 1);
+  assert.equal(diff.diff.changedAnswer, 1);
+  assert.equal(diff.diff.changedCertainty, 1);
+  assert.equal(diff.diff.changedTolerance, 1);
+  assert.equal(diff.diff.transitions['blank->answer'], 1);
+  assert.equal(diff.diff.scoringAddedRows, 0);
+  assert.equal(diff.diff.scoringRemovedRows, 0);
+});
+
+test('scoring diff keys rows by Answer_ID even when answer text changes', () => {
+  const oldSnapshot = snapshot([]);
+  const newSnapshot = snapshot([]);
+  oldSnapshot.scoring = [{ Answer_ID: 'Q1_A1', Question_ID: 'Q1', Answer: 'Yes', Theol_Cons_Lib: '70', Full_Description: 'a', Theological_Label: 'L' }];
+  newSnapshot.scoring = [
+    { Answer_ID: 'Q1_A1', Question_ID: 'Q1', Answer: 'Yes, revised', Theol_Cons_Lib: '75', Full_Description: 'a', Theological_Label: 'L' },
+    { Answer_ID: 'Q2_A1', Question_ID: 'Q2', Answer: 'New', Theol_Cons_Lib: '30', Full_Description: 'b', Theological_Label: 'M' },
+  ];
+  const diff = diffSnapshots(oldSnapshot, newSnapshot, 'quick');
+  assert.equal(diff.diff.scoringCommonRows, 1);
+  assert.equal(diff.diff.scoringAddedRows, 1);
+  assert.equal(diff.diff.scoringRemovedRows, 0);
+  assert.equal(diff.diff.scoringAxisChangedCells, 1);
+  assert.equal(diff.diff.scoringAnswerTextChanged, 1);
+});
+
+test('matrix summaries and comparisons use off-diagonal pairs and align by denomination id', () => {
+  const oldMatrix = { ids: ['A', 'B', 'C'], values: [[100, 80, 60], [80, 100, 70], [60, 70, 100]] };
+  const newMatrix = { ids: ['A', 'B', 'C'], values: [[100, 90, 50], [90, 100, 80], [50, 80, 100]] };
+  const summary = matrixSummary(oldMatrix);
+  assert.equal(summary.n, 3);
+  assert.equal(summary.mean, 70);
+  const comparison = compareMatrices(oldMatrix, newMatrix, 2);
+  assert.equal(comparison.pairCount, 3);
+  assert.equal(comparison.delta.up, 2);
+  assert.equal(comparison.delta.down, 1);
+  assert.equal(comparison.pearson, 0.9608);
+  const b = comparison.byDenom.find(d => d.id === 'B');
+  assert.equal(b.oldMean, 75);
+  assert.equal(b.newMean, 85);
+  assert.equal(b.delta, 10);
+});
+
+test('question and profile comparisons emit aligned deltas', () => {
+  const questions = compareQuestionMeans({ quick: { Q1: 60, Q2: 80 } }, { quick: { Q1: 70, Q2: 75 } }, 'quick');
+  assert.equal(questions.mostIncreased[0].qid, 'Q1');
+  assert.equal(questions.mostDecreased[0].qid, 'Q2');
+  const profiles = (score, answered) => ({ denominations: { D1: { denomination: { id: 'D1', family: 'F' }, perQuestion: { Q1: { answered } }, modes: { quick: { certaintyScore: score, toleranceScore: 50, dimCoords: { dim: score } } } } } });
+  const comparison = compareProfiles(profiles(50, true), profiles(60, false), 'quick', ['Q1']);
+  assert.equal(comparison.dims[0].meanDelta, 10);
+  assert.equal(comparison.certainty.meanDelta, 10);
+  assert.equal(comparison.answered.oldSum, 1);
+  assert.equal(comparison.answered.newSum, 0);
+  assert.equal(comparison.answered.sumDelta, -1);
+});
+
+test('family metrics measure same-family neighbors and within-minus-between gap', () => {
+  const matrix = { ids: ['A', 'B', 'C'], values: [[100, 90, 20], [90, 100, 30], [20, 30, 100]] };
+  const families = { A: 'F1', B: 'F1', C: 'F2' };
+  const metrics = familyMetrics(matrix, families, 2);
+  assert.equal(metrics.labeledDenominations, 3);
+  assert.equal(metrics.top1SameFamilyRate, 2 / 3);
+  assert.equal(metrics.withinFamilyMean, 90);
+  assert.equal(metrics.betweenFamilyMean, 25);
+  assert.equal(metrics.gap, 65);
+});

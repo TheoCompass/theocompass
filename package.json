@@ -11,6 +11,8 @@
     "check:admin-guards": "python3 scripts/check_admin_guards.py",
     "check:axis-source": "python3 scripts/check_axis_single_source.py",
     "data:export-check": "python3 scripts/check_export_roundtrip.py",
+    "data:evaluate": "node scripts/evaluate_data_changes.js",
+    "test:data-eval": "node --test scripts/test-data-eval.test.mjs",
     "masters:export": "python3 scripts/export_masters.py"
   }
 }

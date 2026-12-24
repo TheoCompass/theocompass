@@ -31,6 +31,13 @@ truth. Editing a CSV by hand is overwritten by the next export.
   master sheets and export/overwrite CSVs in `data/`) is retired for this
   reason.
 * **Step 2:** `node scripts/build_precomputed.js` runs heavy mathematical models to format distance arrays, and writes `denomination_profiles.json`.
+  Before merging a data change, compare the candidate worktree with the
+  baseline using `npm run data:evaluate -- --baseline main --candidate worktree --blank-policy both --out output/data-evaluation/latest`.
+  The evaluator builds isolated snapshots, reports raw answer/silence/coverage
+  changes, hidden-dimension and scoring-matrix shifts, alignment deltas,
+  dimension and family-separation diagnostics, and the literal-vs-apathetic
+  blank-policy check. It never touches `data/` or `precomputed/`. Run
+  `npm run test:data-eval` for its unit tests.
 * **Step 3:** `python scripts/generate_sql_seed.py` merges the relational data into a massive `seed.sql` file.
 * **Step 4:** From `theocompass-api`, run the existing
   `npm run data:sync-remote` (or `data:sync-local` for local testing): it
