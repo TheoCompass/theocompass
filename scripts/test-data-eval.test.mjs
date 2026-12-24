@@ -6,6 +6,7 @@ const require = createRequire(import.meta.url);
 const {
   applyBlankPolicyToTsv, cellCategory, computeRawStats, diffSnapshots,
   matrixSummary, compareMatrices, compareQuestionMeans, compareProfiles, familyMetrics,
+  compareAnswerIds, factorCombinations, twoFactorEffects,
 } = require('./lib/data-eval.js');
 
 const row = (id, q1, q2) => ({
@@ -135,4 +136,56 @@ test('family metrics measure same-family neighbors and within-minus-between gap'
   assert.equal(metrics.withinFamilyMean, 90);
   assert.equal(metrics.betweenFamilyMean, 25);
   assert.equal(metrics.gap, 65);
+});
+
+test('Answer_ID comparison separates catalogue changes from selected-option changes', () => {
+  const oldSnapshot = snapshot([
+    row('D1', ['Yes', 'Certain', 'Discerning'], ['Maybe', 'Leaning', 'Discerning']),
+    row('D2', ['No, revised', 'Pretty Sure', 'Opposed'], ['', '', '']),
+  ]);
+  const newSnapshot = snapshot([
+    row('D1', ['Yes, updated', 'Certain', 'Discerning'], ['Maybe', 'Leaning', 'Discerning']),
+    row('D2', ['New option', 'Pretty Sure', 'Opposed'], ['', '', '']),
+  ]);
+  oldSnapshot.scoring = [
+    { Answer_ID: 'Q1_A1', Question_ID: 'Q1', Answer: 'Yes', Theol_Cons_Lib: '70', Full_Description: 'old', Theological_Label: 'L' },
+    { Answer_ID: 'Q1_A2', Question_ID: 'Q1', Answer: 'No, revised', Theol_Cons_Lib: '30', Full_Description: 'same', Theological_Label: 'M' },
+    { Answer_ID: 'Q2_B1', Question_ID: 'Q2', Answer: 'Maybe', Theol_Cons_Lib: '50', Full_Description: 'same', Theological_Label: 'N' },
+  ];
+  newSnapshot.scoring = [
+    { Answer_ID: 'Q1_A1', Question_ID: 'Q1', Answer: 'Yes, updated', Theol_Cons_Lib: '75', Full_Description: 'old', Theological_Label: 'L' },
+    { Answer_ID: 'Q1_A2', Question_ID: 'Q1', Answer: 'No, revised', Theol_Cons_Lib: '30', Full_Description: 'same', Theological_Label: 'M' },
+    { Answer_ID: 'Q1_A3', Question_ID: 'Q1', Answer: 'New option', Theol_Cons_Lib: '10', Full_Description: 'added', Theological_Label: 'N' },
+    { Answer_ID: 'Q2_B1', Question_ID: 'Q2', Answer: 'Maybe', Theol_Cons_Lib: '50', Full_Description: 'same', Theological_Label: 'N' },
+  ];
+  const out = compareAnswerIds(oldSnapshot, newSnapshot, 'quick');
+  assert.deepEqual(out.catalog.addedIds, ['Q1_A3']);
+  assert.deepEqual(out.catalog.removedIds, []);
+  assert.equal(out.catalog.commonRows, 3);
+  assert.equal(out.catalog.changedRows.answerText, 1);
+  assert.equal(out.catalog.axisChangedRows, 1);
+  assert.equal(out.catalog.axisChangedCells, 1);
+  assert.equal(out.selected.cellsCompared, 4);
+  assert.equal(out.selected.same, 3);
+  assert.equal(out.selected.changed, 1);
+  assert.equal(out.selected.idAdditions, 1);
+  assert.equal(out.selected.idRemovals, 1);
+  assert.equal(out.selected.oldEmpty, 1);
+  assert.equal(out.selected.newEmpty, 1);
+  assert.equal(out.selected.unmatchedOld, 0);
+  assert.equal(out.selected.unmatchedNew, 0);
+  assert.equal(out.selected.byQuestion.Q1.changed, 1);
+});
+
+test('two-factor combinations and effect decomposition use baseline-first coding', () => {
+  const groups = [{ label: 'first', keys: ['a', 'b'] }, { label: 'second', keys: ['c'] }];
+  assert.deepEqual(factorCombinations(groups).map(item => item.code), ['00', '10', '01', '11']);
+  const effects = twoFactorEffects({ '00': 60, '10': 66, '01': 62, '11': 70 });
+  assert.equal(effects.firstAlone, 6);
+  assert.equal(effects.secondAlone, 2);
+  assert.equal(effects.bothDelta, 10);
+  assert.equal(effects.interaction, 2);
+  assert.equal(effects.firstMainEffect, 7);
+  assert.equal(effects.secondMainEffect, 3);
+  assert.equal(twoFactorEffects({ '00': 60, '10': 66, '01': 62 }), null);
 });

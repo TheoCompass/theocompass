@@ -35,8 +35,16 @@ truth. Editing a CSV by hand is overwritten by the next export.
   baseline using `npm run data:evaluate -- --baseline main --candidate worktree --blank-policy both --out output/data-evaluation/latest`.
   The evaluator builds isolated snapshots, reports raw answer/silence/coverage
   changes, hidden-dimension and scoring-matrix shifts, alignment deltas,
-  dimension and family-separation diagnostics, and the literal-vs-apathetic
-  blank-policy check. It never touches `data/` or `precomputed/`. Run
+  answer-ID catalogue/selection changes, dimension and family-separation
+  diagnostics, and the literal-vs-apathetic blank-policy check. It never
+  touches `data/` or `precomputed/`. To attribute alignment movement to
+  file groups, pass two `--factor name=key1,key2,...` flags (they must
+  partition all six data keys); for example, compare the denomination bundle
+  against hidden-dimension weights:
+  `npm run data:evaluate -- --baseline main --mode quick --factor denomination=doctrines,scoring,questions,sequences,families --factor hidden=hidden --out output/data-evaluation/factorial`.
+  This runs a 2x2 rebuild (baseline/candidate for each factor) and reports
+  single-factor effects, interaction, question-level effects, and dimension
+  coordinate effects. Run
   `npm run test:data-eval` for its unit tests.
 * **Step 3:** `python scripts/generate_sql_seed.py` merges the relational data into a massive `seed.sql` file.
 * **Step 4:** From `theocompass-api`, run the existing
