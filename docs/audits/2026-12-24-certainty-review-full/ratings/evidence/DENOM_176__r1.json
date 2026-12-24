@@ -1,0 +1,278 @@
+{
+  "role": "evidence",
+  "denomination_id": "DENOM_176",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["single_source"],
+      "rationale": "Wikipedia's ZCC overview is said to outline the church's Trinitarian doctrine of one God; it supports the selected answer directly but is a single tertiary summary with no quoted formulation of three equal persons.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The Harbinger profile depicts the bishop as mediator shaping how Scripture is interpreted. It supports a messenger-led hermeneutic but does not show that his writings are essential or that Scripture remains final authority.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "Wikipedia is cited as supporting a conservative, Spirit-guided view of inspiration, but the answer claims every word is errorless in the originals. The overview does not show verbal plenary inerrancy; that precision is the reviewer's extension.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The Wikipedia overview reportedly describes prophets continuing in ZCC life. That supports ongoing prophecy, but the selected option adds that modern prophecy is direct, authoritative and binding on the church, a stronger claim the summary does not establish.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["single_source"],
+      "rationale": "The Harbinger account, drawing on the bishop's TRC submission, is said to show his divinely chosen role in settling biblical interpretation. This directly supports authoritative messenger interpretation, though it rests on one secondary retelling of self-representation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "indirect",
+      "flags": ["citation_mismatch", "inference_overreach"],
+      "rationale": "Mashabela studies healing as ZCC's defining character, which at best suggests victory over sickness. The answer instead asserts Christ's death was primarily victory over death and evil powers; the atonement theology is an unsupported inferential leap.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated"],
+      "rationale": "The only basis is an inferred claim that Zionist Pentecostal heritage and moral obedience imply grace-enabled cooperation. No written source states the weakened will or divine initiation; both premises and the systematic conclusion are reviewer assertions.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The citation says Wikipedia covers baptism and supports a sacramental account of justification at baptism. That is a theological inference: a general overview of ZCC baptismal practice does not show a legal declaration occurring strictly at the water.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["single_source"],
+      "rationale": "Wikipedia is described as supporting faith, repentance and water baptism as ZCC's stated salvation requirements. That maps onto the selected option, though a tertiary overview provides only a compressed summary of the church's teaching.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach", "inference_unstated"],
+      "rationale": "This is solely a reviewer inference from ZCC's exclusivist self-understanding. Exclusivism about the church does not establish that explicit conscious faith in Christ is the strict condition of salvation, and no source is cited for either premise.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The citation says Wikipedia supports ZCC's self-understanding as a prophet-led restored church. It does not show the stronger claim that the true Church was lost and uniquely restored in the modern era; that remains partly inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The World Religions project recounts ZCC's emergence from ZAFM tensions and its claim to restored authority. That supports a restoration claim, but not directly the denial of an unbroken episcopal line from the apostles; the link is inferential.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "Harbinger, citing the bishop's TRC submission, supports the bishop's mediating role between Christ and members. The answer's fuller claim of a uniquely restored earthly priesthood and rejection of departed-saint prayer is only partly covered.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_19",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The project history documents ZCC's separatist emergence and claim to be God's restored church. That explains the separation contextually, but does not establish the normative claim that leaving a fallen church for the restored one is morally justified.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The citation asserts Wikipedia covers baptismal doctrine supporting new birth and cleansing at baptism. But a general overview is indirect support at best for the strong claim that baptism itself, at the moment water is applied, confers regeneration.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_03",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["single_source"],
+      "rationale": "Wikipedia's overview of ZCC baptism and membership is said to support immersion of professing believers as standard practice. This directly matches the selected answer, with only the usual limitation of a single tertiary summary.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_05",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["single_source"],
+      "rationale": "Mashabela's study identifies tangible healing and prophecy as defining marks of ZCC worship. That directly supports the selected emphasis on seeking supernatural manifestation, though 'flexible' and spontaneous-gift details are less directly covered.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated"],
+      "rationale": "The basis is purely an inference from ZCC's Protestant-Pentecostal and Zionist heritage to rejection of devotional images. No source discusses ZCC's sanctuaries or its actual use of religious imagery; the conclusion is plausible but unsupported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "Mashabela documents healing and other spiritual manifestations as central to ZCC popular faith and worship. That supports gifts being active, but not the specific picture of gifts flowing freely and ecstatically with minimal formal oversight.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach", "inference_unstated"],
+      "rationale": "This is a reviewer's inference that lack of a Marian cult entails Mary had other children and is not prayed to. No cited source addresses ZCC teaching on Mary's virginity, siblings of Jesus, or prayer practice.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated", "partial_coverage"],
+      "rationale": "The inference that ZCC directs prayer to God through bishop and prophets supports prayer to God alone, but not honoring Mary and saints as historical examples. Premises are unsourced and the honor language is not shown.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated", "partial_coverage"],
+      "rationale": "The reviewer infers a pre-tribulation rapture from Pentecostal-derived eschatology while conceding the church has no formally defined timetable. No source supports a literal seven-year tribulation or that believers are removed entirely before it.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated"],
+      "rationale": "The claimed ZCC expectation that deceased believers are immediately and consciously with God is asserted without any cited source. It is a plausible inference from Zionist Christian hope, but the specific immediate-consciousness claim is not evidenced.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated"],
+      "rationale": "The inference from revivalist Protestant heritage and literal Bible reading to eternal conscious punishment is reviewer-supplied with no cited source. Eternal conscious torment versus annihilation is a contested detail that the bare heritage premise cannot settle.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "indirect",
+      "flags": ["citation_mismatch"],
+      "rationale": "De Visser's study reportedly concerns the bishop's role in faith and prayer, shaping discernment. That does not show ZCC treats the Holy Spirit's inward leading as the primary ethical source; the citation points more to mediation than Spirit-led conscience.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated"],
+      "rationale": "The reviewer infers a literal six-day, recent creation from Zionist Pentecostal roots while admitting the church has no detailed scientific teaching. No cited source states six literal days or the 6,000-10,000-year timescale.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated", "inference_overreach"],
+      "rationale": "The inference runs from absence of a pacifist tradition and members serving in police and military to a conscience-based rule allowing refusal. That normative conclusion is not stated in any source and does not follow strictly from the premise.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated", "inference_overreach"],
+      "rationale": "This is a reviewer inference about ZCC's conservative African morality. No source is cited for the specific claim that same-sex attraction itself is culpable sin, or for the call to total transformation and deliverance.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach", "inference_unstated"],
+      "rationale": "The inference from literal Pentecostal-Zionist reading to full scientific and historical inerrancy is unsupported by any citation. The premise concerns narrative historicity and resistance to critical reinterpretation, not the stronger claim that Scripture is scientifically errorless.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "indirect",
+      "flags": ["single_source"],
+      "rationale": "Mashabela's study of ZCC healing presents healing and supernatural manifestations as defining the church's life and popular faith. That is strong indirect support for framing Christian life around experiencing and ministering the Spirit's power, though the wording is the reviewer's synthesis.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "Twelve of thirty items rest solely on reviewer inference with no written source; the eighteen cited items each rely on a single source, mostly Wikipedia overviews and Mashabela's healing study. Explicitly attested practice items are stronger; inferences about eschatology, creation and ethics are weakest."
+}

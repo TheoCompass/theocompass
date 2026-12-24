@@ -1,0 +1,278 @@
+{
+  "role": "evidence",
+  "denomination_id": "DENOM_109",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Two secondary summaries state the Remonstrant Confession and Arminius affirm the one God as Father, Son, and Holy Spirit, directly matching the selected Trinitarian option.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Both secondary sources explicitly describe the Remonstrant Confession and Arminius as treating Scripture as the sufficient, sole authoritative norm of doctrine and life, directly supporting the recorded answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The sources attest a high view of inspired Scripture and grammatical-historical interpretation, but explicitly note the Confession does not define verbal dictation. Every word guided without error is therefore inferred, not stated, leaving the precise formulation only partly supported.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_07",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Confession is described as treating Scripture as completed revelation with no new public revelations, and Arminius as cessationist regarding extraordinary prophetic gifts. Both directly support the selected cessationist stance.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_09",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Arminius's defence of private judgment and Scripture's authority over church traditions, together with the Remonstrants' rejection of binding synodal authority and defence of liberty of conscience, directly support individual interpretive responsibility.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_03",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The citations connect Arminius to a satisfaction view and later Remonstrant moral-government theories, and the Confession to non-penal reconciliation. They support the moral-government direction only indirectly and never state a demonstrative theory upholding moral order.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Two primary editions of the Five Articles, Article 4, describe grace preventing, accompanying, and perfecting human willing and as the beginning and continuance of all good. This directly supports God restoring the will for belief.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_07",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Confession is cited as teaching justification by faith as God's gracious declaration conditional on continuing faith, and Arminius's forensic doctrine is noted as later qualified. This directly supports the conditional declaration through trusting Christ.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_08",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Article 5 primary texts directly support perseverance and possible loss of salvation. Chapter 23 supports baptism as covenant sign and seal, but preaching and communion as means of faith, and 'faith alone', are not covered; support is partial.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The sources support Christ as sole Savior, God's universal gracious will, and rejection of strict particularism. They do not state that grace reaches those who sincerely seek God through conscience, so the inclusivist step is an inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The Confession and Arminius are cited for a visible congregation of believers and professing members. The invisible elect and the visible covenant family including children are not covered, leaving a substantial part of the selected two-sided answer unsupported.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_09",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Confession recognizes faithful Word and sacrament ministry rather than unbroken episcopal succession, and Arminius's presbyterian rejection of necessary succession is noted. Both sources directly support the recorded answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_10",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Both citations explicitly state that Christ is the sole mediator and that believers have direct access to God through him. The selected option is directly and adequately supported.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_19",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "source_contradicts"],
+      "rationale": "The citations stress lamenting divisions, tolerance, Arminius's opposition to schism, and expulsion rather than voluntary separation. They do not support a duty to separate over significant error; some cited material opposes that stance.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["single_source"],
+      "rationale": "A primary Confession chapter explicitly calls baptism a covenant sign and seal confirming that Christ's blood and Spirit purge and grant immortality. This directly supports the answer, though the single cited witness leaves the 'elect' framing implicit.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_03",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Confession is cited as defending infant baptism as the covenant sign for believers' children alongside adult converts, and Arminius as a paedobaptist. Both directly support the recorded answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The sources describe dignified, order-loving worship where Word and prayer guide affections, and Arminius's preference for reverent liturgy and orderly exposition over ecstatic worship. They directly support truth and order leading, with emotions accepted only implicitly.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_06",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The Confession rejects veneration of images while accepting civil decoration, and Arminius allows images for instruction but not devotion. Keeping depictions out of the worship space follows directly enough, though sanctuary plainness is not explicitly stated.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_08",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Confession is cited as treating apostolic miraculous gifts as ceased, Arminius as cessationist regarding tongues and prophecy, and BiblicalTraining as not expecting ecstatic gifts. These support the answer, despite Arminius expecting providential healings.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_20",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The Confession honours Mary as blessed virgin and mother of Christ and rejects invocation, while Arminius treats her as an ordinary believer. Her later children and the title Mother of God are not stated, so the answer is only partly covered.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_21",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Confession honours departed saints as examples while directing prayer to God alone, and Arminius rejects invocation, insisting Christ alone intercedes. Both directly support the recorded answer; the saints' consciousness is not addressed.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_02",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Confession is cited as expecting Christ's bodily return after ongoing tribulation and rejecting pretribulational rapture, and Arminius as amillennial with tribulation continuing through history. Both directly support the recorded answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_06",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Confession hopes for immediate fellowship with Christ at death while awaiting bodily resurrection, and Arminius holds the departed faithful are consciously with Christ. Both directly support immediate conscious presence.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_07",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Confession warns of eternal condemnation and excludes unrepentant sinners without teaching restoration, and Arminius affirms eternal punishment. Together they directly support eternal condemnation, though conscious suffering is mostly implied rather than described.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "Arminius is cited for using reason and natural law alongside Scripture, and the Remonstrants for reason-friendly moral theology. Tradition and lived experience as interpretive lenses are not mentioned, so the full selected formula is only partly supported.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_05",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["no_usable_source"],
+      "rationale": "The only citation is an inferred assertion about modern Remonstrant theology accepting evolution and reading Genesis as theological witness. No written source is provided, and the inference's premises are unsupported in the dossier.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_06",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Confession affirms the magistrate's legitimate use of the sword for justice within just limits, and Arminius is noted for just-war ethics. These support limited legitimate warfare, though the specific strict conditions are not enumerated.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_09",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["no_usable_source"],
+      "rationale": "The only citation is an inferred statement that the modern Remonstrant Brotherhood affirms same-sex marriage and ordination. No written or official source is cited, so the strong affirmation stance rests on unsupported inference.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "MET_03",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["no_usable_source"],
+      "rationale": "The only citation is an inferred assertion that modern Remonstrant theologians accept historical-critical study and human errors in Scripture. No written source supports the premises, leaving the stance resting on an ungrounded inference.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "MET_04",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The sources describe the Christian life as holding sound doctrine and worshipping aright within morally earnest piety, and Arminius as stressing piety, worship, faithful doctrine, and good works. They support the doctrinal focus, though piety and works also feature.",
+      "reviewer_confidence": "high"
+    }
+  ],
+  "overall_notes": "Most answers rest on secondary summaries of the 1621 Confession and Arminius, with primary Remonstrance texts for grace and perseverance. Several items infer positions beyond what cited descriptions state (verbal inspiration, moral government, universal grace, Mary's later children, ethics). Three modern-stance items rely solely on unsourced inference."
+}

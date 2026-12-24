@@ -1,0 +1,278 @@
+{
+  "role": "evidence",
+  "denomination_id": "DENOM_125",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Articles I and V directly confess one God in three Persons of one substance, power and eternity, and affirm the Holy Spirit's deity, covering the selected trinitarian option explicitly.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Article VI makes Scripture sufficient for salvation and forbids requiring anything not read therein or provable thereby, and the 1873 Declaration binds doctrine to Scripture, directly supporting the recorded answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "Article VI supports Scripture's inspired authority generally, but neither primary citation states plenary verbal inspiration or inerrancy; that the REC teaches every word guided without error rests on the reviewer's contextual assertion.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "The Declaration's closure of the rule of faith with Scripture and Creeds supports no new revelation, but it does not state that prophetic gifts ceased while miracles continue; the distinctive cessationist claim is only inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Article XX gives the Church authority in controversies of faith and the Articles serve as a confessional standard, supporting the answer; using historic confessions as the authoritative summary of Scripture is a modest further step.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "Article XXXI calls Christ's death a full, perfect and sufficient sacrifice and satisfaction, which supports substitutionary atonement broadly, but neither legal substitution nor bearing punishment and divine wrath is stated; that penal framing is inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "Article XVII establishes predestination to life and Article X human inability without grace, but neither states that God guarantees the chosen freely believe or gives all healing grace to choose; the hybrid combination is largely inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Articles XI and XVII directly ground justification in faith and teach the elect's perseverance, reasonably covering a permanent declaration through trusting Christ alone, though the precise forensic legal-declaration wording is an interpretive summary.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_08",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "Article XI supports faith alone and Article XXVII supports baptism as sign of regeneration and grace, but preaching and communion as the means through which saving faith is given are not cited, leaving part of the answer unsupported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "Article XVIII supports exclusive salvation by Christ against law or sect, but the stricter claims of explicit conscious faith during this life and no post-mortem chance are not stated, so those elements remain inferential.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Article XIX directly defines the visible Church as a congregation where pure Scripture is preached and the sacraments duly ministered, closely matching the selected option; the second citation adds supporting identity background only.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["other"],
+      "rationale": "The only basis is a bare contextual inference from the REC's retention of the historic episcopate; no cited text states that episcopacy is a helpful sign yet unnecessary for a valid church.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "Article XXII rejects saint invocation and Article XXXI stresses Christ's unique offering, supporting Christ's sole mediation; universal direct access without earthly priests is inferred rather than stated by either citation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_19",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The 1873 Declaration documents separation from the Protestant Episcopal Church over listed ritualistic and sacramental errors, giving direct historical precedent for separating over serious doctrinal error, though it does not state a general rule.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Article XXVII directly calls baptism a sign of regeneration, sealing promises and increasing grace, supporting covenant sign and seal language; that the Spirit specifically saves the elect through it is a Reformed inference only.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_03",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The Prayer Book baptismal office is cited as providing for infants of believing parents, covering one selected category; adult conversion baptism, the other part of the recorded answer, is not mentioned in the citation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_05",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The Prayer Book citation supports ordered, sober liturgy shaped by Scripture and creed; it says nothing positive about emotions being valid and welcome, and the claim that truth must lead is partly supplied by inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The Declaration directly rejects images, icons and statues as aids to devotion, matching the prohibitive half; the positive permission for art as decoration rests only on the reviewer's contextual inference, not on a cited text.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["other"],
+      "rationale": "The sole basis is an assertion that REC's cessationist Calvinistic Anglicanism implies apostolic gifts are not expected; no cited text supports that classification or the balance between no expectation and God's continued freedom to heal.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "WOR_20",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "Article II supports Mary as the Virgin Mother of God and Article XXII supports not invoking saints; the claim that she later had other children comes only from inference, leaving a substantive part of the answer without citation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Article XXII directly condemns invocation of saints as contrary to Scripture, supporting prayer to God alone; the positive honor of saints as historical examples is only lightly stated in the citation note.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["other"],
+      "rationale": "The only basis is a contextual inference from a claimed historic Anglican amillennial or postmillennial hope; no cited confessional or official source states rejection of rapture or ongoing tribulation, so the stance is plausible but unsupported.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "ESC_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The Prayer Book funeral office commends the departed soul to God and looks for resurrection, supporting rest with God and no purgatory; immediate conscious presence is inferred from that language rather than stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Articles XVII and XVIII warn of everlasting damnation, explicitly supporting eternal condemnation; that this is conscious suffering and excludes annihilation or universalism is supplied by the reviewer's inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The 1873 Declaration establishes Scripture and Anglican formularies as the church's rule of faith and morals, directly supporting the biblical moral law guided by historic confessions as ethical source.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_05",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["other"],
+      "rationale": "The only basis is an unverified contextual claim that REC founders and many adherents held literal, young-earth creationism; no cited text states six literal days or a recent creation of six to ten thousand years.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "ETH_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "Article XXXVII directly states Christians may bear arms at the magistrate's command, supporting lawful military service; the stricter just-war conditions of just cause and last resort come only from the reviewer's inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["citation_mismatch", "inference_overreach"],
+      "rationale": "Article XXXII's allowance of married ministers and general marriage language does not address same-sex attraction or acts; the distinction between non-sinful temptation and sinful acts is asserted only through unexplained contextual inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_overreach"],
+      "rationale": "The single inference asserts harmonization by sound exegesis, loosely supporting the first option; the second option, that Scripture is scientifically accurate and modern science flawed, is not supported and sits in tension with harmonizing interpretation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Our Beliefs is cited as covering orthodox doctrine, right worship and making disciples, supporting most of both selected options; the heartfelt personal relationship with Jesus in the second option receives no citation or direct support.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "Most explicit items are well supported by the Thirty-Nine Articles, 1873 Declaration, or Prayer Book. Weaknesses cluster in two patterns: purely inferred positions (eschatology, spiritual gifts, young-earth creation, episcopacy) with no written citation, and multi-part answers where cited texts cover only one element while the rest is supplied by inference."
+}

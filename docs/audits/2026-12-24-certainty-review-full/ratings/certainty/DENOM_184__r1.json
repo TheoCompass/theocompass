@@ -1,0 +1,218 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_184",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Official Basic Doctrinal Principles clearly states the Godhead comprises three distinct divine beings—Father, Son, and Holy Ghost—united in purpose; this is a settled, distinctive LDS teaching with no qualification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Doctrine and Covenants is an LDS standard work, and continuing revelation through living prophets is foundational; official Doctrine and Covenants material records binding new revelation beyond the Bible without qualification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "The official guidebook says scripture is inspired by God yet written in human language, implying thought-inspiration; however, this is an inference, and LDS teaching also affirms strong divine direction, so the exact wording emphasis is only probably held.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Doctrine and Covenants is a standard work alongside the Bible, and LDS doctrine firmly affirms continuing revelation through prophets, so new scripture equal to biblical authority is clearly established in official teaching.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "LDS doctrine firmly holds that a living prophet and the First Presidency authoritatively interpret scripture; the Doctrine and Covenants records revelations through Joseph Smith, and prophetic interpretation remains central to official teaching today.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The official guidebook presents the Atonement as substitution satisfying justice and bearing sin's penalty, which LDS teaching firmly affirms; however, LDS soteriology emphasizes Christ's victory over death and sin more than legal wrath, so the legal-substitute framing is qualified.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Official material says the gospel offers salvation to all who accept it by faith; LDS teaching strongly affirms moral agency and universal enablement, though the precise denial of any prior inward work is an inference from the gospel's universal offer.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Official teaching ties grace to obedience and saving ordinances, and LDS soteriology firmly requires works after grace; the wording 'strict obedience' is somewhat stronger than the usual covenant-keeping language, so the stance is probably but not unqualifiedly held.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Basic Doctrinal Principles officially identifies faith, repentance, and essential temple ordinances as necessary for exaltation; this is settled LDS teaching, firmly and uniformly held without qualification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Doctrine and Covenants teaches the gospel is preached to the dead, and LDS doctrine firmly affirms salvation in Christ alone alongside post-mortem opportunity for those who never heard; this is a settled, distinctive teaching.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "LDS self-understanding as the one true and living church, restored in the modern era, is a firm official claim; the dossier cites a BYU Religious Studies article explaining this identity, with no qualification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Great Apostasy and subsequent restoration of authority through Joseph Smith is foundational official LDS doctrine; the Doctrinal Mastery Core Document presents it directly, and the dossier shows no ambiguity or qualification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Official Basic Doctrinal Principles describes the restored priesthood as the authorized means by which Christ mediates ordinances and covenants; this is settled LDS teaching. The denial of invoking departed saints is consistent church practice, though stated indirectly here.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "LDS identity as the one restored church with exclusive authority is firmly held and grounded in Doctrine and Covenants 1:30; the BYU article links it to separation from fallen churches, and the dossier gives no contrary signal.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Basic Doctrinal Principles officially presents baptism as the ordinance through which a repentant believer receives forgiveness of sins; this is a central, settled LDS teaching held firmly, with the ordinance framework clearly articulated.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Official Basic Doctrinal Principles teaches children become accountable at eight and are baptized only then; rejection of infant baptism and baptism of accountable children and converts is settled, uniform LDS doctrine.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Official material describes LDS worship as reverent music, prayer, and instruction rather than emotional display; the structured-service element is clear, but the 'heartfelt sincerity' emphasis is an interpretive fit rather than a distinct official formulation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Official Basic Doctrinal Principles prohibits making graven images for worship while permitting art and pictures as decoration; this settled LDS teaching firmly matches the recorded answer, including the rejection of images as prayer aids.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Official Basic Doctrinal Principles names spiritual gifts as active in the Church but always exercised with order and authority; LDS doctrine rejects cessationism while regulating gifts, so the recorded stance is firmly held.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Official Basic Doctrinal Principles presents Mary as Jesus' natural mother with brothers and sisters, not as 'Mother of God' or an object of prayer; this matches settled LDS teaching firmly.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Official material directs prayer to Heavenly Father alone while honoring departed saints as examples of faith without invoking them; this is settled LDS teaching, firmly held and clearly stated in the dossier.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Official Doctrinal Topics outlines tribulation before the Second Coming with the Church enduring rather than raptured away, implying the recorded answer; LDS teaching firmly rejects pre-tribulation rapture, though it does not usually use this exact framing.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Official Doctrinal Topics describes the spirit world as a temporary place of learning and service before resurrection; this is a distinctive, settled LDS teaching held firmly, with no qualification in the dossier.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Official Doctrinal Topics describes temporary spirit-prison suffering for the wicked before their lesser degrees of glory; the three-kingdoms framework is settled LDS doctrine, firmly held and uniformly taught.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Official material encourages personal revelation and Holy Ghost guidance for moral decisions, and LDS teaching values personal revelation highly; however, making inward leading the 'primary' source is an interpretive emphasis, since prophets and scripture also bind conscience.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Leaning",
+      "flags": ["mixed_or_contested", "scope_or_qualification", "inference_only"],
+      "rationale": "The dossier calls official teaching compatible with both special creation and guided evolution, and LDS doctrine firmly teaches God as Creator but defines no mechanism; the recorded combined answer is internally mixed and only loosely supported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification", "inference_only"],
+      "rationale": "Doctrine and Covenants 98 limits justified warfare and calls members to defense, which official material presents as supporting just-war conditions; LDS teaching discourages aggressive war, but formal just-war criteria are not a fully defined church doctrine.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Official Basic Doctrinal Principles distinguishes same-sex attraction from homosexual acts and calls only the acts sinful; this matches current, firmly held LDS teaching and practice, with no material qualification in the dossier.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification", "inference_only"],
+      "rationale": "Official material teaches truth comes from both science and God and supports faithful harmonization of scripture with scientific knowledge; LDS teaching generally affirms harmony, though specific interpretive adjustment is a secondary inference, especially where members hold varied views.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Official material presents temple rites and discipleship of Jesus Christ as central to eternal life; LDS teaching firmly holds both sacramental ordinances and personal discipleship, so the combined answer is clearly though not exclusively held.",
+      "reviewer_confidence": "high"
+    }
+  ],
+  "overall_notes": "Single official citations support most items; certainty lowered where the wording uses theological frames the tradition would qualify (legal substitution, strict obedience, primary inward leading, evolution, just war) or where support is one summary excerpt. ETH_05 is the weakest item."
+}

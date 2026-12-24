@@ -1,0 +1,278 @@
+{
+  "role": "evidence",
+  "denomination_id": "DENOM_032",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "CCC 232–234 and 253–256 explicitly confess one God in three distinct, coeternal and coequal persons, Father, Son and Holy Spirit, directly matching the selected Trinitarian option.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "CCC 80–87 and Dei Verbum 9–10 both state that Scripture and Tradition form one sacred deposit whose authentic interpretation belongs to the Church's magisterium, directly supporting the selected answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "CCC 105–108 and Dei Verbum 11 affirm God as author, inspiring human writers who truly wrote what he intended, with Scripture teaching saving truth without error; this directly supports the option's strong inspiration claim.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_07",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "CCC 65–67 and Dei Verbum 4 explicitly state public revelation was completed in Christ and closed with the apostles, while private revelations may still guide devotion without binding faith, covering both parts of the answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_09",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Four primary sources—CCC, Dei Verbum 10, Lumen Gentium 25 and canon law—explicitly locate authentic, binding interpretation in the living magisterium of pope and bishops in succession, directly covering the selected option.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_03",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["single_source", "citation_mismatch"],
+      "rationale": "The single CCC citation is described as covering both satisfaction and victory over death, but its listed range ends at 618 while the description claims through 623; a minor mismatch in otherwise direct support.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "CCC and Trent directly support prevenient grace and free cooperation for the second option. The encyclopedia notes Thomist and Molinist disagreement but does not explicitly establish the first option's universal sufficient grace or ensured belief.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "CCC 1987–1995 and 2010–2011 describe justification as God's grace making sinners inwardly just, expressed through faith working in love, directly matching the selected transformation-and-good-works option.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_08",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "CCC 1257–1260, 1324 and 1392 clearly support baptism's necessity and the Eucharist's centrality, but the recorded description does not state the selected option's faith, active love or repentance requirements, leaving those parts only implied.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "CCC 846–848, Lumen Gentium 16 and Dominus Iesus 20 explicitly affirm Christ as universal Savior while allowing God's grace to reach those who through no fault of their own do not know him, directly supporting both clauses.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "CCC 770–771, 811–816 and 830–831 together with Lumen Gentium 8 explicitly describe the Church as one visible, worldwide sacramental society and Christ's Body, directly supporting the selected option.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_09",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "CCC 77, 815, 861–862 and Lumen Gentium 20–21 explicitly teach apostolic succession transmitted through bishops, supporting the core claim. The recorded descriptions do not explicitly say an unbroken chain is required for a church's validity, a small contextual step.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "CCC 956, 1544–1547 and 2674–2679, plus Lumen Gentium 49, explicitly teach Christ's unique mediation exercised through the ordained priesthood and the intercession of heavenly saints, directly covering the combined option.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_19",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "CCC 817–818 and 2089, canon 751, canon 1364 §1 and Unitatis Redintegratio 3 explicitly treat schism as grave sin and excommunication, and deny separation can be justified as legitimate; this directly supports the answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_02",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "CCC 1213, 1257–1260 and 1262–1265 state baptism conveys new birth, forgiveness of sins and incorporation into Christ and is necessary for salvation, directly supporting the sacramental efficacy claimed in the option.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_03",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "CCC 1246–1252 explicitly provides infant baptism for children of believing parents and adult baptism after conversion, while canons 864 and 867 §1 confirm the recipients and practice, directly supporting the answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "CCC 1156–1158 and 2702–2708 say signs and meditation engage mind and heart while ordering devotion to God; Sacrosanctum Concilium 112 praises sacred music. Neither explicitly states that truth leads or that feelings must not drive worship.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "CCC 1159–1162 and 2129–2132 explicitly teach that images of Christ and the saints are honored and used in veneration while worship belongs to God alone, directly covering both flat images and statues.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_08",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "CCC 799–801 and 1507–1508 plus Lumen Gentium 12 explicitly support charisms, healing and prophecy continuing in the Church. The recorded descriptions do not state that gifts must be exercised with structured order, leaving that part of the option only implied.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "CCC 490–493, 495, 499, 510, 963, 966, 971 and 2674–2679 explicitly teach Mary's Immaculate Conception, divine motherhood, perpetual virginity and invocation in prayer, directly covering every element of the selected option.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_21",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "CCC 946–962 and 2683 plus Lumen Gentium 49 explicitly teach the communion of saints, heavenly intercession for believers on earth and invocation of the saints, directly matching the selected description.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_02",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "CCC 673–677 explicitly says the Church must pass through a final trial and deception before Christ's glorious return, supporting endurance through tribulation. The description does not detail a literal future period or specify rapture timing, a minor gap.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "CCC 1021–1022 and 1030–1032 explicitly teach particular judgment immediately after death, followed by heaven, temporary purification in purgatory or hell, directly covering the selected answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_07",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "CCC 1033–1037 and 1056–1058 explicitly affirm hell's eternity and eternal separation from God, supporting eternal condemnation. The recorded description does not explicitly attest conscious suffering, a small gap in otherwise direct primary support.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "CCC 1776–1778 and 1954–1960 directly support conscience and the natural law, and the other cited paragraphs require following a rightly formed conscience. However the recorded description omits the Church's guiding role, leaving that part of the option undemonstrated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The documents support reading Genesis by literary genre and allow research into bodily evolution, with strong secondary support for compatibility. They do not explicitly assert God guided evolution or that Genesis is not science, so both selected options require an inferential step.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "CCC 2302–2304 and 2309–2311 together with Gaudium et Spes 79–80 explicitly limit legitimate defence to proper authority, last resort, proportionality and just means, directly supporting the conditional permission.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_09",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "CCC 2357–2359 and the 1986 CDF document explicitly distinguish same-sex orientation from acts, calling the orientation disordered but not itself sinful while condemning acts as intrinsically evil, directly matching the selected distinction.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "MET_03",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "CCC 105–110 and Dei Verbum 11–12 explicitly teach Scripture truly teaches saving truth, accommodates human authors' languages and literary forms, and requires attention to ancient genres, directly supporting the selected hermeneutical option.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "MET_04",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "CCC 1127–1131, 1210–1213, 1324 and 1389 explicitly make the Eucharist the source and summit of Christian life and govern sacramental worship, directly supporting the claim that grace comes through the Church's rites.",
+      "reviewer_confidence": "high"
+    }
+  ],
+  "overall_notes": "Most answers enjoy direct primary citations from the Catechism, conciliar documents or canon law. Weaker items concern two-option syntheses, especially SAL_06, ETH_05, WOR_05 and ETH_01, where sources support premises or one clause but not the full recorded stance."
+}

@@ -1,0 +1,278 @@
+{
+  "role": "evidence",
+  "denomination_id": "DENOM_214",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The primary dialogue description affirms the Triune God as three distinct, coexisting divine persons, directly supporting the answer; equality and one essence are only implied, so coverage is slightly incomplete.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "The inferred basis credibly reports Witness Lee's high view of Scripture and rejection of tradition, but 'only completely trustworthy authority' and sola scriptura are the reviewer's stronger conclusion, not stated by any cited source.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "The description that Scripture is God-breathed and fully reliable supports inspiration broadly, but every-word verbal inerrancy is an inferential step without cited textual warrant; no written source is given.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "The inferred claim that meetings welcomed prophecy and tongues while testing them by Scripture matches the answer closely, but it rests entirely on an unsourced reviewer summary with no document or quotation supplied.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "The summary places teaching authority in the local expression of the Body, yet adds 'under the ministry of the Word,' which qualifies and may narrow the local-community answer; no cited document confirms the community itself definitively interprets Scripture.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "The inferred summary that Witness Lee taught substitutionary redemption satisfying divine justice matches penal substitution well, but no primary text or quotation is cited to establish the claim.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "The summary affirms God-initiated grace enabling cooperation, but also says fallen humans cannot choose God, which sits awkwardly with the option's 'weakened but not destroyed' will; the precise synergy is the reviewer's synthesis.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "The inferred account of justification as a once-for-all legal redemption received through faith apart from works closely matches the selected option, yet it is an unsourced reviewer summary rather than cited primary material.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "The summary supports salvation through believing and calling on Christ without baptismal efficacy, but it does not mention inward repentance alone or explain the rituals as post-salvation symbols, leaving part of the option unaddressed.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_overreach"],
+      "rationale": "The summary presents Christ as sole savior demanding explicit faith, supporting exclusivism generally; the option's stronger claim that no post-death opportunity exists is an extension not covered by the cited basis.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The primary source reportedly teaches one church per city on church ground, but that practice does not explicitly state the option's claim that the true Church was lost for centuries then restored; a substantial historical inference is required.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The primary source reportedly locates the church's ground in the city and one Body rather than an unbroken bishop's line, directly supporting the answer; the option's added mark of present faithfulness is not explicitly covered.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "The inferred summary that Christ alone mediates and every believer is a priest with direct access matches the option tightly, but it is an unsourced reviewer assertion rather than a documented citation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_19",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The primary source treats denominations as sectarian error and leaving them for the one church in each city as justified, supporting the second option; the first option's error-toleration criterion is not explicitly addressed.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "The inferred assertion that baptism is public testimony to salvation already received by faith, not a regenerating act, matches the option, but no written source or quotation is cited to substantiate it.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_03",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "The summary that Local Churches baptize personally confessing believers and reject infant baptism matches the answer closely; the option's 'regardless of age' detail is not explicit, and no written source is cited.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_05",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The primary source reportedly directs exercising the spirit, calling on the Lord, and speaking in meetings, supporting vocal worship; physical expressiveness such as dancing or clapping is not covered by the recorded description.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "The inferred summary says meetings avoid visual depictions and stress spiritual worship, supporting images being kept out; the option's allowance for educational images outside the sanctuary is not addressed.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "The inferred summary that ongoing Spirit-given gifts such as prophecy and healing are expected yet practiced in order matches the option closely, but it is an unsourced reviewer claim.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "The inferred summary that Mary is Jesus' earthly mother, bore other children, and is not prayed to matches the selected option well, but no cited text or primary evidence is provided.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "The summary supports praying to God alone rather than Mary or departed saints and conscious fellowship with Christ, but it does not address the option's claims about absence of intercessory power or special reverence.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "citation_mismatch"],
+      "rationale": "The summary says the overcoming man-child is caught up first while the woman-church remains, which partly supports endurance through tribulation; however, that partial catching-up conflicts with the option's claim believers are caught up only at Christ's final return.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "The inferred summary that a saved believer's spirit goes to be with Christ at death supports immediate conscious presence, but the option's details about no purification and awaiting bodily resurrection are not covered.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "The inferred summary that Local Churches follow biblical warnings of eternal punishment supports eternal condemnation versus annihilation, though the option's specifically conscious, unending suffering under divine wrath is not fully spelled out.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "The summary presents Scripture as the sufficient rule for conduct applied by the Spirit, not natural law or confessions, closely supporting the option; however, it is an unsourced inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "The inferred summary that Witness Lee taught a gap between Genesis 1:1 and 1:2 followed by a recent six-day restoration matches the option precisely, yet no primary text is cited.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_overreach"],
+      "rationale": "The summary that believers are citizens of heaven who should not fight earthly wars supports refusing military service, but it does not establish the option's stronger absolute ban on all violence and strict pacifist ethic.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "The inferred summary that same-sex desire and acts are treated as sinful rather than legitimate supports the option broadly, but the culpability-of-desire and transformation language is not explicitly grounded in any cited text.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "The summary that the Bible's historical and scientific statements are accepted as true supports accuracy, but the option's claim that conflicts stem from flawed secular science is not addressed by the cited summary.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "The summary affirms knowing and enjoying Christ and building the church, but the option's defining outward mission to evangelize and make disciples of all nations is not addressed; that missional component is unsupported.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "Most items rest on unsourced inferred summaries, capping them at grade 2; only five have primary citations, and those vary in directness. No cited material is hostile, and only ESC_02 shows tension with the recorded answer."
+}

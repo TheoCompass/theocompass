@@ -1,0 +1,218 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_114",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Westminster Confession, the PCA's constitutional standard, clearly teaches one God in three equal, eternal persons; this Trinitarian answer is firmly and officially held by the denomination.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Westminster Confession, adopted as the PCA's primary confessional standard, explicitly affirms Scripture alone as the final, completely trustworthy authority for all matters of faith and practice.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The PCA constitutionally holds the Westminster Confession, and its widely attested identity stresses biblical inerrancy and plenary verbal inspiration; the denomination firmly rejects errors in the original text.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The Westminster Confession confines saving revelation to Scripture and implies its completion in the apostolic age, but neither the cited excerpt nor official teaching directly addresses all supernatural revelation; some practical qualification remains.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The PCA treats the Westminster Standards as subordinate standards and requires officer subscription, so confessions genuinely guide interpretation; however, the Confession itself makes Scripture the infallible interpreter, so the claim is qualified.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Westminster Confession clearly presents Christ's death as a substitutionary sacrifice satisfying divine justice and bearing the penalty for sin; the PCA firmly and officially holds penal substitution.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Westminster Confession explicitly teaches unconditional election and that God passes by the non-elect, leaving them in their sin; this is official Reformed confessional teaching firmly held by the PCA.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Westminster Confession explicitly defines justification as God's legal declaration based on Christ's righteousness received by faith alone, and teaches perseverance; the PCA holds this officially and firmly.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The PCA firmly affirms salvation by faith alone and that sacraments do not save, yet the combined options also say grace is given through baptism and communion; both appear in the Westminster Standards with different emphases, creating tension.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The PCA firmly affirms salvation only through Christ, but the recorded option adds that conscious faith before death is strictly required; the Westminster Standards make an exception for elect infants and others incapable of outward calling.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Westminster Confession's classic distinction between the visible church as covenant community, which may include hypocrites, and the invisible church as the elect is official PCA teaching, firmly held.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Presbyterian polity rejects an episcopal chain of succession as necessary, defining apostolic continuity through faithful teaching and ordained leaders; the Westminster Standards support this broadly though without explicit article on succession.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Westminster Confession names Christ the only mediator and forbids invoking saints or angels, while affirming grace ordinarily conveyed through preaching and sacraments; the PCA holds this officially.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The PCA was formed by separating from a mainline church over theological error, making this stance strongly attested in practice; however, the dossier's basis is reviewer inference, and the Confession only is cited generally.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The Westminster Confession calls baptism a sign and seal, really conferring grace in right use, while denying that the sign always accompanies grace; the combined options hold both emphases, which coexist in confession with acknowledged tension.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Westminster Confession explicitly directs baptism of infants of believing parents and converts, and the PCA's constitutional standards confirm this; paedobaptism is a firm, distinctive denomination practice.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The PCA's confessional worship regulative principle stresses clear teaching, order and reverent simplicity, with emotion natural but subordinate; this characterization is a fair but somewhat interpretive summary of official teaching.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Westminster Confession and Larger Catechism forbid all images of God in worship and devotion; the PCA's confessional standards officially and firmly maintain this strict Reformed aniconism.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The PCA is predominantly cessationist in practice, but the Westminster Standards do not contain an explicit article on miraculous gifts; the Confession's completed-revelation teaching supports, rather than directly states, this answer.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Leaning",
+      "flags": ["mixed_or_contested", "inference_only"],
+      "rationale": "The combined options contradict each other on calling Mary Mother of God, and the cited confessional material does not directly settle the title or her later children; PCA opinion and practice vary on these particulars.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The Westminster Confession forbids invocation of saints and directs worship and prayer to God alone, while honoring the saints' example; this matches official PCA teaching, though the answer is a general characterization.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Leaning",
+      "flags": ["mixed_or_contested", "inference_only"],
+      "rationale": "The combined options span mutually incompatible eschatologies—ongoing tribulation, a future literal tribulation, and a past fulfillment—though all reject a pre-tribulation rapture; the Confession does not define these details and the basis is inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Westminster Confession explicitly teaches that believers' souls, made perfect in holiness, immediately pass into the presence of the Lord and await resurrection, with no purgatory; PCA holds this officially and firmly.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Westminster Confession explicitly describes the wicked enduring eternal conscious punishment in hell; this is official confessional teaching firmly held by the PCA, without annihilation.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Westminster Confession makes Scripture's moral law the rule of Christian ethics and the PCA's confessional standards guide its interpretation; the denomination officially and firmly holds this answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Leaning",
+      "flags": ["mixed_or_contested", "inference_only"],
+      "rationale": "The PCA confesses God as Creator but permits several readings of Genesis—literal six-day, day-age, and framework—and these combined options are mutually incompatible; the denomination does not uniformly hold all three, and the basis is inference.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The Westminster Confession permits Christians to wage war on just occasion, and PCA teaching reflects just-war conditions; the \"strict conditions\" phrasing is a reasonable but somewhat broader summary than the cited standards explicitly state.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Leaning",
+      "flags": ["mixed_or_contested", "inference_only"],
+      "rationale": "The PCA clearly opposes same-sex acts, but the combined options disagree on whether attraction itself is sinful; PCA teaching has distinguished orientation from behavior, and the dossier's basis is reviewer inference rather than direct citation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification", "inference_only"],
+      "rationale": "The PCA strongly affirms biblical inerrancy, including historical and scientific truth, but \"accurate as written\" and dismissing modern science as flawed goes beyond the Confession's precise wording; the dossier's second basis is inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The PCA profile emphasizes both Reformed orthodoxy and evangelical piety, and its confessional standards and practical ministry affirm doctrine and personal discipleship; the two selected options are complementary rather than competing.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "PCA confessional stances are generally firm; lower ratings occur where packet options conflict internally or record positions the Westminster Standards do not directly define."
+}

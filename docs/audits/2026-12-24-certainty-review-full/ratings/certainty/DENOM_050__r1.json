@@ -1,0 +1,218 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_050",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The 1947 Declaration of Faith and Articles of Religion, an official formulary, confesses the tripersonal Trinity as the church's foundational faith, giving no indication of qualification or doubt within the dossier.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The 1947 Articles officially affirm Scripture as primary, read with Catholic tradition and Anglican formularies, though the excerpt does not explicitly mention reason and experience, leaving the full fourfold method slightly under-attested.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The 1947 Articles treat Scripture as inspired and sufficient for salvation while allowing historical and scientific error, and Anglican formularies support critical reading, though human-chosen wording is less directly attested.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context"],
+      "rationale": "Anglican formularies received by the church close public revelation with the apostolic age while allowing private guidance, but the dossier gives only a single unattributed summary, so the official basis is less firmly documented.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The 1947 Declaration and Articles officially bind biblical interpretation to the early ecumenical creeds, historic Anglican confessions, and the church's teaching ministry, directly supporting both selected options with a clear authoritative formulation.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The 1947 Articles present Christ's death both as victory over sin and death and as a loving sacrifice, refusing to reduce it to one theory, though the exact 'inspires change' moral emphasis is not explicit.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The 1947 Articles explicitly teach prevenient grace restoring human free will so persons can repent and believe, and expressly reject irresistible predestination, a direct official statement of the recorded answer with no qualification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The 1947 Articles clearly affirm justification by faith alone in Christ as a forensic declaration with good works as fruit, but the excerpt does not address the conditionality or possible loss of that standing.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The 1947 Declaration explicitly requires faith, repentance, baptism, and Eucharistic communion for salvation, strongly matching the sacramental core, while active love and ongoing good works are only implied by Anglican and Catholic practice.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The 1947 Articles limit salvation to Christ while affirming God's mercy toward those ignorant of the Gospel without defining their fate, directly supporting the answer's main claim but leaving its application deliberately unspecified.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The 1947 Declaration describes the church as Christ's visible body governed by bishops for mission, and the 1998 ACTS statement presents a liberating community pursuing justice, healing, and renewal, so both selected descriptions have official support.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The Philippine Studies study ties apostolic succession to the 1948 Episcopal concordat and historic episcopate, and Wikipedia traces consecrations and full communion, strongly indicating the church maintains the unbroken episcopal line, though 'required' is less explicit.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The 1947 Declaration affirms Christ's unique mediation exercised sacramentally through the ordained priesthood, and honors Mary and the saints as invoked intercessors, exactly matching both parts of the recorded answer in an official formulary.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "The dossier shows the church's historical protest against friar oppression and its 1998 statement grounding mission in liberating struggle for justice, supporting the systemic-injustice ground, but it offers no evidence on separation over doctrinal error.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The 1947 Articles teach baptism as a sacrament conferring regeneration and remission of sins rather than a mere memorial sign, a direct official statement matching the claim that baptism itself conveys new birth and forgiveness.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The 1947 Articles retain infant baptism for children of believers alongside baptism of adult converts after profession of faith, directly matching both categories in the recorded answer with clear official support.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The Philippine Studies description of solemn ritual, fiestas, and heartfelt communal devotion as ordered yet expressive strongly fits the answer, but it is a descriptive inference from worship practice rather than an official teaching on emotion's role.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Philippine Studies article describes devotional imagery and statues shaping parish piety, and Wikipedia likewise notes Catholic ritual retaining images and statues, indicating a well-established, uniform devotional practice with no stated objection.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context"],
+      "rationale": "The dossier reports no official emphasis on tongues or prophecy while affirming that God's healing activity continues, which fits the answer, but only a single short summary is available with no formal teaching cited.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "The 1947 Declaration honors Mary as Mother of God and ever-virgin, and Aglipayan devotion is attested, but her birth with original sin is only inferred from the absence of an Immaculate Conception definition rather than taught.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The 1947 Declaration honors Mary and the saints as intercessors who pray for believers, a retained Catholic devotion, directly matching the recorded answer in an official formulary without apparent qualification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The 1998 ACTS statement interprets tribulation as the church's ongoing liberating struggle rather than a future rapture escape, which supports the answer, though this is one contextual statement and not a formal eschatological definition.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Leaning",
+      "flags": ["mixed_or_contested", "scope_or_qualification"],
+      "rationale": "The 1947 Articles affirm immediate conscious enjoyment of God for the faithful departed and prayer for the dead, but the combined answer also asserts immediate judgment and temporary purification, which the dossier does not clearly establish and which sit uneasily together.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Pretty Sure",
+      "flags": ["mixed_or_contested", "scope_or_qualification"],
+      "rationale": "The 1947 Articles are said to retain eternal punishment for the impenitent alongside the church's hopeful universalism, so both motifs appear, but the combined answer's remedial temporary hell is not clearly defined and the two claims sit in tension.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification", "inference_only"],
+      "rationale": "The 1998 ACTS statement and 2026 General Assembly statement stress justice, peace, and social transformation, supporting the love-and-justice emphasis, but harm reduction and the Scripture-through-tradition-reason-experience method are not directly attested in the dossier.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier states that Anglican theology and modern scholarship accept evolution as God-guided and that official declarations prescribe no creationist chronology, supporting the answer, but this is a secondary summary without a named official text.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier states that the Anglican just-war tradition and Philippine national experience shape the church's acceptance of military service under justice conditions rather than pacifism, supporting the answer, though no official formulary is cited.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The 1947 Declaration defines marriage as a man-woman union and the formularies retain Catholic moral teaching with no same-sex blessing, strongly implying traditional sexual ethics, though the specific claim that attraction is non-sinful temptation is not explicit.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The 1947 Articles treat Scripture as a sufficient guide to salvation rather than a scientific textbook, allowing critical study of its historical setting, which strongly fits, though the precise accommodation language about ancient ideas is not explicit.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The 1998 ACTS statement defines Christian life as liberating pilgrimage serving justice and national transformation, while the 1947 Declaration presents grace received through sacraments and worship, so both selected options have official or authoritative church support.",
+      "reviewer_confidence": "high"
+    }
+  ],
+  "overall_notes": "The dossier firmly grounds Trinitarian, sacramental, and Marian doctrine in IFI's 1947 Declaration; combined eschatological and ethics answers are less firm because components are inferred or in tension."
+}

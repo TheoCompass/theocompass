@@ -1,0 +1,218 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_009",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Irenaeus, CDAMM, and the Catholic Encyclopedia all report Christ descending on the human Jesus at baptism, strongly supporting the adoptionist stance, though the sources are hostile summaries and the 'adoption' label is interpretive.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "Irenaeus and Eusebius attest Law and prophets observance and Paul's rejection, but Cerinthus also claimed angelic revelations, so 'Scripture alone' is an inference with qualification rather than a clearly held sola scriptura principle.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "Only one inferred excerpt supports this, deriving enhanced human insight from Cerinthus's angelic Law and lesser creator; the dossier contains no direct teaching on inspiration, leaving the stance thinly grounded.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Eusebius and CDAMM report Cerinthus claiming direct angelic revelations, which strongly indicates an ongoing prophetic channel, though applying 'authoritative prophecy continues today' to the sect's practice is an inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "A single inferred excerpt grounds interpretation in Cerinthus's personal revelations and Torah teaching; no source directly addresses how Scripture's meaning was authoritatively decided, so the stance is thinly supported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Leaning",
+      "flags": ["inference_only"],
+      "rationale": "Irenaeus clearly reports Christ leaving Jesus before the Passion, but the further claim that the cross is a symbolic representation of spiritual truth is an inference, not a directly attested Cerinthian teaching.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "One inferred excerpt argues from Law observance and revealed knowledge to semi-Pelagian capacity; the dossier offers no direct Cerinthian teaching on free will or salvation, so the stance is only a probable reconstruction.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Epiphanius and CDAMM both report circumcision and Mosaic Law observance as necessary, strongly supporting obedience completing grace; the framing of justification as grace plus strict obedience is partly interpretive.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Epiphanius and CDAMM attest circumcision and lifelong Mosaic Law observance as essential, strongly indicating perseverance in commanded works after faith, though 'initial faith followed by perseverance' is an interpretive framing of Torah-observant sect practice.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Leaning",
+      "flags": ["inference_only"],
+      "rationale": "Irenaeus and Epiphanius present Christ revealing the unknown Father, but exclusive conscious faith as the only route to salvation is an inference; the dossier lacks direct teaching on other paths or postmortem opportunity.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "Only one inferred excerpt describes an initiated school gathered by circumcision and esoteric revelations; it supports a voluntary community, but the dossier offers no direct Cerinthian teaching on the Church's fundamental nature.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "One inferred excerpt notes an alternative esoteric school grounded in fresh angelic teaching rather than episcopal succession; this suggests succession was irrelevant, yet no source directly addresses the question, leaving the stance thinly supported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Leaning",
+      "flags": ["inference_only"],
+      "rationale": "Irenaeus's descending Christ as revealer of the Father supports direct access without priests, but 'Christ alone mediates' and the denial of earthly priesthood are inferences from a single source, not explicit sect teaching.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "A single inferred excerpt reasons from the sect's separation over circumcision, revelation, and the lower creator to a norm requiring separation for doctrinal error; no source directly states the sect's criteria for separation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Leaning",
+      "flags": ["inference_only"],
+      "rationale": "Irenaeus reports a baptismal initiation into the sect's teaching, but calling baptism meaningful yet unnecessary for salvation is an inference; the sect's actual estimate of the rite's saving necessity is not directly attested.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "One inferred excerpt argues from circumcision and indoctrination that baptism presupposed adult initiates; the dossier contains no direct evidence on Cerinthian baptismal recipients, so the stance rests on a plausible but thin reconstruction.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "A single inferred excerpt reasons from the sect's doctrine and Torah discipline to ordered worship where emotion stays subordinate; no source describes Cerinthian liturgy or emotional expression, so the stance is thinly supported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The single inferred excerpt depends on Epiphanius's contested report of Law observance and then applies the Decalogue's image prohibition; without direct evidence of Cerinthian practice, the strict avoidance stance remains a thin inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "One inferred excerpt moves from Cerinthus's claims of angelic revelation to an expectation of ordered supernatural communication; the dossier gives no direct teaching on tongues, healing, or how gifts were regulated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Irenaeus, CDAMM, and Wikipedia all note the separation of human Jesus from descending Christ, which strongly implies a natural birth; that the virgin birth is non-literal is an inference, not an explicit denial.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Leaning",
+      "flags": ["inference_only"],
+      "rationale": "Irenaeus attests Jewish monotheistic worship of the supreme Father, supporting prayer to God alone; honoring departed saints as examples is an added inference without direct Cerinthian evidence, so the full stance is only probable.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "body_may_not_address_question"],
+      "rationale": "Eusebius and CDAMM attest chiliastic hope for an earthly millennium, indicating the Church remains on earth, but denying a pretribulational rapture and specifying tribulation timing is an inference the sources never address.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The sole inferred excerpt leaps from material chiliasm to unconscious sleep in the grave; the dossier contains no direct Cerinthian teaching on the intermediate state, so the stance is at best a probable reconstruction.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "Eusebius reports a Jewish apocalyptic hope of literal kingdom and final judgment, but eternal conscious suffering is only a likely inference; the dossier does not state Cerinthus's view of the wicked's punishment directly.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Epiphanius and CDAMM report circumcision and Mosaic Law observance as binding, strongly supporting explicit commandments as the ethical norm, though angelic teachings supplement Scripture and 'Bible alone' slightly overstates the basis.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "Irenaeus attests a lesser creator made the world, but recasting Genesis as an inspired theological framework rather than science is an anachronistic inference; the dossier lacks direct Cerinthian reflection on how to read creation accounts.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Not Sure",
+      "flags": ["inference_only", "thin_context", "body_may_not_address_question"],
+      "rationale": "The sole excerpt speculates that millenarianism gives no warrant for pacifism and calls just war merely plausible; the dossier contains no Cerinthian teaching on military service, so the stance is genuinely unclear.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "One inferred excerpt applies the Holiness Code to same-sex desire and acts solely because Epiphanius reports Law observance; the dossier gives no direct Cerinthian teaching on sexuality, making this a thin inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The sole inferred excerpt infers literal ancient cosmology from Law observance and a demiurge, yet the same packet's other evidence calls Genesis a theological framework; the inerrancy stance is not clearly established.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Eusebius reports a doctrine of the supreme God and Mosaic Law, and the inference emphasizes angelic revelation and worship of the Father, strongly suggesting doctrine and ordered worship were central, though 'orthodox' is interpretive for a sect deemed heterodox.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "Cerinthians are known only through hostile heresiologists. Directly attested features (Law observance, descending Christ, demiurge, chiliasm) rate Pretty Sure; most other answers are single-source inferences, so they rate Leaning, with military service genuinely unattested."
+}

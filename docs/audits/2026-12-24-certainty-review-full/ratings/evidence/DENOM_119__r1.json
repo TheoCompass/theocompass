@@ -1,0 +1,278 @@
+{
+  "role": "evidence",
+  "denomination_id": "DENOM_119",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Both sources support a unitarian, subordinate Christology, but neither clearly covers the two selected options' conflicting claims about the Son's pre-existence; A10's merely human Messiah is not directly stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Winchester and Atwood explicitly support Scripture alongside private judgment and reason; tradition and experience are only marginally covered, a minor gap. Atwood is a later secondary witness but still credible.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "The inferred summary directly matches both selected options, but it is an unsourced characterization with no named writer or document; the premises behind its rationalist reading are left unstated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "The inferred statement supports revelation closed in Scripture with no new authoritative prophecy, matching the core denial; it does not address miraculous gifts, and no written source or premise is supplied.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "The inferred statement names reason, conscience and the individual believer explicitly, closely matching both selected options, but it cites no creed, writer, or document establishing the claim.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Two credible secondary sources explicitly report Universalist rejection of substitution and Christ's death as demonstrating God's love and moral influence, closely matching the answer; inspiration toward moral change is slightly less direct.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "The inferred summary states the selected position almost verbatim, tying universal salvation to free will and a healed will, but it supplies no written source or premises for that synthesis.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "The Ballou-based inference supports salvation as unearned gift apart from merit or ritual, but it does not establish the stronger claim that faith and every human response are excluded; it even says repentance follows.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "The inferred summary directly supports salvation by God's love alone with repentance as fruit rather than condition, though no named theologian or document grounds the claim.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "The inferred statement explicitly affirms both selected elements, Christ as sole Savior and universal restoration, and aligns with the profile's universal salvation, but cites no written source.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_overreach"],
+      "rationale": "Voluntary congregations and rejection of centralized authority fit the answer, but the citation says nothing about regenerate membership or baptism as requirements, and 'moral fellowship' may imply a broader body.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "The inference supports rejecting apostolic episcopal succession and congregational ordination, but the option's further claim that present faithfulness alone marks a true church is not addressed.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "The inferred statement directly covers Christ as mediator and direct believer access by rejecting priestly and saintly mediation, though it names no written source or premise.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_19",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "One historical instance of Universalists leaving Baptist and Calvinist churches does not establish the normative principle that separation is justified whenever it aids faithfulness or mission; the inference is largely unexplained.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "The inferred summary explicitly supports baptism retained as community ordinance while rejected as saving or regenerative, matching the selected option, though no written source substantiates it.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_03",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_overreach"],
+      "rationale": "The two options conflict: one reserves baptism strictly to believers, the other includes infants. The inferred claim that congregations inherited both practices asserts rather than shows how both could apply.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_05",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "The inference directly matches the answer by describing rational, orderly worship centered on sermon and Scripture, with emotion permitted but subordinate to moral truth; no written source is cited.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "The inferred basis directly states that images were avoided and art accepted only as decoration, not devotional aid, but it identifies no document or writer supporting the claim.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["other"],
+      "rationale": "The inferred statement asserts a shared cessationist assumption and ordinary providence, directly matching the option, but offers only a vague appeal to wider Protestantism with no source or supporting premise.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "The inference explicitly covers Mary as natural mother, bearing other children, and rejecting invocation, matching all parts of the selected option, though no written source is named.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "The inferred statement directly supports honoring Mary and saints only as examples while rejecting prayer to them as unscriptural, yet it supplies no written source or premise.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_overreach"],
+      "rationale": "The inference offers past persecution or symbolic warning as alternative readings; it does not show that both selected options, past fulfillment and entirely symbolic, are affirmed together. No source is cited.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "The inference supports immediate judgment and remedial purification for the wicked, but says nothing explicit about the righteous entering heaven immediately, and cites no written source.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Winchester's primary declaration of universal restoration implies no endless hell, while Wikipedia explicitly reports rejection of eternal punishment and a remedial view; neither fully spells out temporariness, a minor gap.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "The inference supports applying scriptural principles through reason, conscience and experience, but omits tradition entirely and cites no source for its claim about Universalist ethics.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "The inferred summary directly covers embracing geology and evolution and affirming God's design, matching the selected option, but it names no writer or document as basis.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "The inference directly states that strong pacifist currents never bound individual consciences, supporting service or refusal by conscience, though it provides no written source or premise.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach", "late_or_secondhand"],
+      "rationale": "The basis leans on the later Unitarian Universalist successor's affirmation of same-sex marriage and ordination; historic Universalism's own teaching is not shown, making the inference anachronistic and unsupported.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "MET_03",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "The inferred statement directly supports critical study and treating biblical texts as human records containing errors while retaining moral revelation, but no named source or premise is given.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_overreach"],
+      "rationale": "The inference supports moral progress, philanthropy and social reform as part of Universalist piety, but not the stronger claim that transforming society through systemic justice is the Christian life's primary meaning.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "DENOM_119 relies overwhelmingly on inferred, URL-less reviewer summaries: 26 of 30 items lack any written source. Core Universalist doctrines (universal salvation, Christ's universal efficacy, anti-creedal private judgment) are plausible but undocumented; several items overreach—most clearly the same-sex affirmation borrowed from the later UUA successor and the paired incompatible options on baptism and eschatology."
+}

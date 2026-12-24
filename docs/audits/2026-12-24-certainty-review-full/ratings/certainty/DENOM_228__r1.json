@@ -1,0 +1,218 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_228",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Willow Creek's official Core Beliefs explicitly confess one God eternally existing as three distinct, equal persons—Father, Son, and Holy Spirit—directly matching the recorded Trinitarian answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Willow Creek's Core Beliefs present the Bible as God's inspired, infallible Word and final authority for doctrine and practice, squarely matching Scripture as the only completely trustworthy authority.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Core Beliefs affirm Scripture is inspired, infallible, and inerrant in its original writings, not merely human insight, clearly supporting verbal, error-free guidance through the human authors.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier attests that seeker-sensitive evangelicalism expects supernatural action and subordinates prophetic gifts to Scripture, but calling such gifts rare and outside normal church life is an added, unconfirmed qualification.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Willow Creek's Core Beliefs make Scripture final for each believer with no magisterium or interpretive office; individual interpretation follows by inference rather than explicit official teaching.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Willow Creek's Core Beliefs directly teach that Jesus died as a substitutionary sacrifice for sin, satisfying God's justice, matching the legal substitute who bears punishment.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Evidence stresses human free will and sufficient gospel grace, supporting synergy, but the record combines two options—natural ability and restored will—that the single thin excerpt does not clearly reconcile.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Core Beliefs present salvation as God's gift received by faith alone, secured through Christ's finished work rather than merit, closely matching permanent declaration through trusting Christ alone.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Core Beliefs state salvation comes by faith apart from works, without baptism or communion as saving ordinances, matching personal faith and inward repentance alone.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Willow Creek's Core Beliefs identify Jesus as the only mediator and only way of salvation, with no salvation outside faith in Him, supporting the exclusive answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The Core Beliefs describe the church as Christ's body, a gathered community of believers committed to worship and mission, but do not state the option's restrictive membership details.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier notes Willow Creek's congregational polity and independent evangelical identity recognize no episcopal line of apostolic succession from the apostles, directly supporting the recorded answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Core Beliefs affirm Jesus Christ as sole mediator with believers enjoying direct access to God through Him, clearly matching the recorded answer without intermediary figures.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The Core Beliefs ground church identity in faithful gospel teaching, supporting separation from doctrinal error; a second excerpt allows church planting for mission, though the broad 'whenever' phrasing is only loosely attested.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Core Beliefs treat baptism and communion as ordinances picturing salvation rather than conferring it, matching baptism as public testimony to a salvation already received.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Core Beliefs restrict baptism to believers who consciously profess faith in Christ and practice immersion as a step of obedience, directly supporting the recorded answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Hybels describes seeker-sensitive worship as emotionally engaging and heartfelt while remaining structured, planned, and governed by truth, closely matching heartfelt sincerity within a structured service.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier says seeker-sensitive services remove religious symbols and artwork and do not use them as devotional aids, supporting exclusion from worship; accepting art as decoration is not clearly attested.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The dossier states Willow Creek's practical evangelicalism is cautious about charismatic phenomena, not actively expecting supernatural gifts yet allowing God freedom, closely matching the recorded answer.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The Core Beliefs affirm the virgin birth while treating Mary simply as Jesus' mother without veneration or perpetual virginity; a general evangelical reading adds other children and no prayers, leaving minor inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Core Beliefs affirm believers' conscious eternal life in God's presence, and evangelical worship rejects invoking or specially revering departed saints, supporting the recorded answer though saintly intercession is implicit.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The Core Beliefs teach a future rapture of the church and premillennial return, distinguishing the church's removal from tribulation; the specific seven-year period is a standard but unquoted detail.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Core Beliefs affirm that believers who die in Christ enter immediately into God's presence while awaiting bodily resurrection, directly matching immediate conscious presence with God.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Core Beliefs affirm eternal conscious punishment for the unsaved, explicitly rejecting annihilationism, squarely matching an eternal state of conscious suffering and condemnation rather than annihilation.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The Core Beliefs make Scripture the final authority for doctrine, from which ethical commands and principles are drawn; the strong 'alone' formulation is a reasonable but unstated inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Leaning",
+      "flags": ["mixed_or_contested", "official_vs_practice_ambiguous"],
+      "rationale": "The dossier states there is no official origins statement and that leaders divide between young-earth creation and old-universe special creation, so the packet's combination of contradictory answers is not a firm body stance.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The dossier states seeker-sensitive evangelicalism leaves military service to Christian conscience, honoring just-war and pacifist convictions and rejecting holy war, directly supporting the recorded answer.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Leaning",
+      "flags": ["thin_context", "scope_or_qualification"],
+      "rationale": "The Core Beliefs uphold marriage and sexual intimacy as between a man and a woman, supporting that acts are sinful, but the dossier never addresses whether same-sex attraction itself is a non-sinful temptation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Core Beliefs affirm Scripture's full inspiration, infallibility, and inerrancy in the original writings, including historical and scientific claims, strongly supporting the Bible's accuracy as written.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Core Beliefs describe the Christian life as knowing Christ personally and growing into fully devoted disciples who make disciples of all nations, directly matching the recorded answer.",
+      "reviewer_confidence": "high"
+    }
+  ],
+  "overall_notes": "Mostly official Willow Creek Core Beliefs support firm ratings. Lower ratings occur where the dossier gives only thin descriptive attestation, combines conflicting options (ETH_05, SCR_07, SAL_06), or omits a key qualifier (ETH_09, WOR_06)."
+}

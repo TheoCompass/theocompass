@@ -1,0 +1,278 @@
+{
+  "role": "evidence",
+  "denomination_id": "DENOM_133",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "The entry is a bare inference: retaining Trinitarian vocabulary does not establish belief in three equal eternal persons; no source or premise is cited beyond the movement's general profile. The conclusion outruns the stated basis.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["citation_mismatch"],
+      "rationale": "The article's coverage—eschatology, leadership, property, iconoclasm, violence—makes prophetic leadership plausible, but Scripture's authority and binding new revelation are not shown. The blanket support claim leaves the epistemic claim under-evidenced.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_02",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach", "inference_unstated"],
+      "rationale": "The reviewer's inference that Anabaptist hermeneutics was 'divinely inspired and prophetically read' does not show verbal, error-free inspiration of every original word. One unexplained step runs from a general movement description to a strong scholastic doctrine.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_07",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "indirect",
+      "flags": ["single_source", "partial_coverage"],
+      "rationale": "The article is described as analyzing Münsterite eschatology and leadership, which closely fits authoritative ongoing prophecy through the movement's prophets. It is a summarized secondary source, and the full continuation of all spiritual gifts is not specifically evidenced.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "indirect",
+      "flags": ["single_source", "partial_coverage"],
+      "rationale": "The article explicitly analyzes Münsterite leadership, which closely matches authority residing in a divinely chosen messenger or governing body. The citation is described only in summary, so the precise claim that such leaders gave the only binding interpretation is implied rather than quoted.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "A one-line inference that Christ's death was 'read as atoning within impending apocalyptic judgment' does not establish penal substitution, legal penalty, or divine wrath. The specific satisfaction model is added by the reviewer without stated premises.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated", "partial_coverage"],
+      "rationale": "The stated premise—election paired with repentance, rebaptism and restored agency—partially fits the synergist answer, but the specific claim that God heals everyone's will equally is not shown. The step remains a reviewer's inference without cited premises.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated"],
+      "rationale": "The inference that justification was covenant faithfulness expressed in baptism, transformation and obedience closely matches the answer's transformational emphasis. Grace and lifelong cooperation are not addressed, and the premise is asserted rather than sourced.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["citation_mismatch", "partial_coverage"],
+      "rationale": "The article's recorded coverage is eschatology, leadership, property, iconoclasm and violence; the blanket claim that it supports a faith-repentance-baptism soteriology is not evidenced. Baptismal remission is plausible for Münsterites but rests on an unshown assertion.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_overreach"],
+      "rationale": "The premise that the rebaptized city was the 'sole ark of salvation' supports an exclusivist outlook, but not the full option: conscious faith in Christ before death and no postmortem opportunity are never stated. Major elements are supplied by inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "indirect",
+      "flags": ["citation_mismatch"],
+      "rationale": "The cited article's described scope does not include ecclesiology, and the assertion that it supports a 'restored in the modern era' church claim is unexplained; that framing also looks anachronistic for a 1534 movement. The basis merely gestures at the stance.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_09",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated"],
+      "rationale": "The inference simply restates the answer—rejection of episcopal succession plus restoration of authority—without citing any premise or source for either claim. It is an unexplained conclusion, not evidence.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_10",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_overreach"],
+      "rationale": "The premise that prophets mediated God's will while Christ remained Savior does not cover the selected option's ecclesial mediation through preaching, baptism and Supper, nor the rejection of praying to saints. Part of the answer is unsupported.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_19",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "indirect",
+      "flags": ["citation_mismatch"],
+      "rationale": "The article is described only as covering eschatology, leadership, property, iconoclasm and violence; nothing shows it addresses separation from a fallen church or restoration of authority. The one-line support claim is asserted, not demonstrated.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_02",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "indirect",
+      "flags": ["citation_mismatch", "other"],
+      "rationale": "The article's stated scope omits baptism, and within this packet the movement's own recorded answer holds baptism as the moment forgiveness is granted, not a symbol of salvation already possessed. The citation appears mismatched to the selected option.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_03",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The inference that only confessing adults were baptized aligns with the believers'-baptism answer and a documented Anabaptist distinctive. However, 'adults' is narrower than the option's 'regardless of age', and no premise or source is cited.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_05",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The description 'intense, vocal and apocalyptic' supports vocal expressiveness under siege, but dancing, clapping, weeping, and their expectation as normal worship are unmentioned. The link rests on a broad reviewer's inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["single_source", "late_or_secondhand"],
+      "rationale": "The scholarly article is explicitly described as analyzing Münsterite iconoclasm, which directly bears on rejecting religious images. It remains a summarized secondary witness without quotation, and the universal 'everywhere, including home' scope is not specifically verified.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "citation_mismatch"],
+      "rationale": "The article is described as covering eschatology and leadership, so prophetic activity is plausible; tongues, healing and freely ecstatic practice with minimal oversight are not covered by that description. The blanket support claim leaves major elements unverified.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated"],
+      "rationale": "The inference names a specific Melchiorite Christology—Mary as vessel for Christ's heavenly body—that closely matches the selected option. It is still an unsourced one-line assertion, with no cited Melchiorite or Münsterite text behind it.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "Rejecting saint invocation and relics supports the 'not objects of special reverence' portion. It does not establish that the departed are conscious in God's presence, which could equally fit soul sleep; that half of the answer is unsupported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The premise that tribulation was already ongoing and New Jerusalem present fits the answer's realized-tribulation claim. But the denial of a future seven-year tribulation or secret rapture, modern categories, is not addressed by the stated inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated", "inference_overreach"],
+      "rationale": "This is explicitly a guess ('likely held') about conscious fellowship with Christ awaiting resurrection. No premise, source, or engagement with the period's intermediate-state debate is given, so immediate conscious presence remains asserted rather than supported.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The inference that Münsterite apocalypticism expected eternal judgment on the wicked supports an eternal outcome, but not specifically conscious suffering; annihilation could satisfy the stated premise. The qualifier is supplied by the reviewer.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "indirect",
+      "flags": ["citation_mismatch"],
+      "rationale": "The article's described coverage—eschatology, leadership, property, iconoclasm, violence—does not include moral discernment or the Spirit's inward leading. The bare assertion that it supports this ethics stance shows no reasoning or content.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_05",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach", "inference_unstated"],
+      "rationale": "The reviewer merely says Münsterites 'likely' accepted literal Genesis creation; the specific six literal days and 6,000–10,000-year timeframe are modern young-earth claims not derived from any stated premise or source.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_06",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["single_source", "late_or_secondhand"],
+      "rationale": "The article is described as analyzing Münsterite violence and the militant kingdom, which directly fits an apocalyptic holy war waged at God's command. It is a summarized secondary source; the claim that all Christians must join such wars is inferred from the movement's conduct.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach", "inference_unstated"],
+      "rationale": "A generic claim about Münsterite patriarchy condemning same-sex relations does not show that same-sex attraction itself, not merely acts, was considered culpable sin of the heart. The inference is unsourced and overreaches the stated premise.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "MET_03",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach", "inference_unstated"],
+      "rationale": "Literal reading of Genesis and apocalyptic texts does not establish that the Bible is scientifically and historically accurate as written, nor that secular theories are flawed. The inference adds a modern inerrancy position without supporting premises.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "MET_04",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "indirect",
+      "flags": ["citation_mismatch"],
+      "rationale": "The article's described scope is eschatology, leadership, property, iconoclasm and violence; separation from worldly corruption and strict holiness are not among them. The claim that it supports this discipleship stance is an unsupported assertion.",
+      "reviewer_confidence": "high"
+    }
+  ],
+  "overall_notes": "Four rows (E04, E05, E18, E27) map onto the article's stated analytic scope and reach grade 3; other strong_secondary rows assert support for topics outside that scope. Fourteen inferred rows are unsourced one-line assertions, several anachronistic or 'likely' guesses; twelve partially supported inferences rest on plausible but unproven premises."
+}

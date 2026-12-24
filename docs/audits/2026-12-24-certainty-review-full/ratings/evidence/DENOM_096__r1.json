@@ -1,0 +1,278 @@
+{
+  "role": "evidence",
+  "denomination_id": "DENOM_096",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Large Catechism's Creed exposition explicitly states one God in three equal divine persons, Father, Son, and Holy Spirit, directly matching the selected Trinitarian option. Primary confessional source, no gap identified.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Luther's treatises are described as grounding Christian authority in Scripture alone as God's trustworthy Word. That directly asserts Scripture's sole, trustworthy authority, matching the selected option without material gap, though the summary is brief.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The encyclopedia entry only describes Scripture as God's Word mediated through human authors. It does not establish that every word was guided to convey the original text without error, so the inerrancy claim exceeds the cited secondary summary.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach", "partial_coverage"],
+      "rationale": "The entry is a bare reviewer inference: no written source is cited. Historic Lutheran cessationism about new revelation does not by itself establish that prophecy ceased while miracles continue; the distinction between gifts is asserted without argument.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The St Andrews article on Lutheran ecclesiology explicitly describes confessed faith and the church's teaching ministry interpreting Scripture, directly matching the selected answer. It is a strong secondary reference; the packet gives only this one witness.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_03",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Luther's collected treatises are cited as presenting Christ's death as a saving exchange in which he bears sin and punishment in the sinner's place. That directly states the penal-substitution option in a primary source.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The cited Luther treatises establish only that faith is God's pure gift rather than human achievement. They say nothing in the dossier about individuals retaining power to reject that gift, so the second half of the selected option is unsupported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The citation supports salvation as God's declaration received through trusting Christ, covering the first half of the option. It does not address the claim that justification is conditional, requires ongoing trust, or can be lost through abandoning faith.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Large Catechism teaches that faith alone receives salvation and urges use of baptism and the Lord's Supper, covering the core option. How those means create and seal faith, and preaching's role, are less directly stated but remain a minor gap.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_14",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "A Catholic Encyclopedia summary says salvation rests wholly on faith in Christ alone, supporting the exclusive-faith claim. It does not address the stricter assertion that conscious faith during this life is required with no post-mortem chance, leaving that part inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Large Catechism, together with the Augsburg Confession introduction, presents the church as the assembly where the Gospel and sacraments are rightly administered. That directly matches the selected option from primary confessional sources.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The article describes apostolic succession as a historic sign subordinate to pure Gospel preaching, supporting the first option. It does not clearly support the second option's claim about faithfully handing on teaching through ordained leaders connected to one another.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The Lutheran ecclesiology article describes Christ's mediation exercised through called ministers preaching and administering sacraments, supporting that clause. It does not mention the assertion that departed saints are not prayed to, leaving part of the option uncovered.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_19",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "direct",
+      "flags": ["partial_coverage", "source_contradicts"],
+      "rationale": "Both selected options are mutually exclusive. The citations support conditional separation over Gospel and sacraments and Lutheranism's actual break from Rome, which contradicts the 'never separate' option. Only one of the two recorded answers is supported.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_02",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Large Catechism's Baptism article teaches that water joined to God's Word gives new birth, forgiveness, and life. That directly supports the selected option's claim that baptism conveys grace and forgiveness, a primary confessional source.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_03",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Large Catechism defends baptizing infants as God's will and work and mentions instructed adult converts who believe. This directly supports both infant baptism and unbaptized converts in the selected option, from a primary source.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach", "partial_coverage"],
+      "rationale": "Again the basis is only a stated inference, with no catalogue source cited. Lutheran reverence and order do not clearly support selecting both a strictly anti-emotional option and one welcoming feelings; the claim that this is a balanced answer is unexplained.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "The entry is an uncited inference. Lutheran adiaphora and rejection of iconoclasm may permit images, but they do not show that images should be intentionally placed as helpful tools to focus prayer, nor address the non-veneration qualifier.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "The entry is an uncited inference that gestures at confessional Lutheran caution and cessationism without showing why total cessation of all miraculous gifts follows. Caution is weaker than the selected option's claim that these gifts have completely ceased.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach", "partial_coverage"],
+      "rationale": "An uncited inference from Luther's Christology and rejection of invocation. Those premises do not establish Mary's perpetual virginity or describe her as Mother of God, so the specific selected formulation is only partially and thinly supported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "The uncited inference plausibly supports honoring departed believers while reserving prayer for God. It does not establish the selected option's further claim that saints are conscious in heaven, though the main practical stance follows reasonably from the stated premises.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "The uncited inference from Lutheran amillennial realism reasonably supports denying a secret rapture and viewing tribulation as ongoing. It does not address the option's single simultaneous return and resurrection, but the central claim is plausibly supported, though premised on an unsourced generalization.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "The uncited inference from rejecting purgatory and confidence in Christ's presence does not establish an immediate, conscious intermediate state rather than another Lutheran account such as soul sleep. The key immediacy and consciousness claims are asserted without a supporting witness.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "The entry merely asserts that historic Lutheran dogmatics affirms eternal conscious punishment; it cites no document or theologian. The premise effectively restates the conclusion, so the basis is a thin, largely unexplained inference rather than evidence.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The Large Catechism's Ten Commandments exposition grounds Christian ethics in God's moral law, directly supporting Scripture's moral law as the source. The selected option's confessional guidance is less explicitly addressed, a minor gap in a primary source.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_05",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach", "partial_coverage"],
+      "rationale": "An uncited inference from Luther's literal Genesis exegesis may support six literal days, but it does not establish a young creation only six to ten thousand years old. The packet itself concedes limited certainty, leaving the chronology unsupported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Luther's treatise is described as permitting military service under lawful authority while restricting it to defense and just conditions. That directly supports the selected option's just-war conditions from a primary source, with only minor detail uncovered.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_09",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "The entry is an uncited inference from broad claims about historic Lutheran moral teaching and natural-law exegesis. It does not show that same-sex attraction itself is culpable sin rather than temptation, nor support total transformation or deliverance.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "The uncited inference from verbal inspiration does not show that the Bible is scientifically and historically accurate as written, much less that conflicts arise because modern science is flawed. The link from inspiration doctrine to the full selected claim is asserted, not argued.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The Large Catechism presents Christian life through hearing God's Word and receiving baptism and the Lord's Supper, supporting the sacramental-worship option. It does not directly support the second option's emphasis on upholding orthodox doctrine and confessions, leaving that part only implied.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "Most items rest on primary confessional citations or strong secondary references. The inferred-only items (worship, Mary and saints, eschatology, creation, sexual ethics, Scripture accuracy) rely on uncited generalizations; several overreach the stated premise, and CHR_19 and WOR_05 record mutually inconsistent options."
+}

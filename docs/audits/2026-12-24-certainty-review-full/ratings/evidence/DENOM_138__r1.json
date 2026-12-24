@@ -1,0 +1,278 @@
+{
+  "role": "evidence",
+  "denomination_id": "DENOM_138",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The primary Basis of Our Faith citation explicitly confesses one God as Father, Son, and Holy Spirit in continuity with the creeds, directly covering the single selected Trinitarian option.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The primary Basis of Our Faith citation calls Scripture the authoritative witness to Christ, but it also reads Scripture with the early church and Spirit-guided, so the option's exclusive 'only completely trustworthy' claim is not directly stated.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_overreach", "single_source"],
+      "rationale": "The inferred summary says Scripture is Spirit-inspired witness shaped by creeds 'rather than dictation,' which supports inspiration generally but undercuts the option's every-word guidance and inerrancy claim; no primary text is cited.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated", "single_source"],
+      "rationale": "The inferred summary states ongoing Holy Spirit guidance alongside a closed written witness, which supports both halves of the answer, though the step from closed Scripture to closed public revelation is the reviewer's inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The primary Church Order citation locates scriptural discernment in the congregation and its elders under Christ and tested by shared life, supporting communal interpretation, though elders and the testing qualifier slightly narrow the selected option.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_03",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "single_source"],
+      "rationale": "The inferred summary supports Christ's atoning death and triumph over evil, but it does not state that victory over death and evil powers is the primary meaning of the cross; that priority is the reviewer's inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_overreach", "single_source"],
+      "rationale": "The inferred summary mentions God's calling and a free human response, but it never states that grace restores a disabled will so all can choose; the 'universal choice' disclaimer adds ambiguity rather than support.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "SAL_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_overreach", "single_source"],
+      "rationale": "The inferred summary supports justification as a gracious act in Christ received by faith with fruits, but not the specific conditional legal declaration or that justified standing can be lost; those elements are supplied by inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "single_source"],
+      "rationale": "The inferred summary supports faith, repentance, baptism, membership vows and disciplined community, but it does not state that perseverance to the end is required to remain saved; that condition is the reviewer's addition.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The primary Our Calling citation presents Jesus as the one Savior and Lord summoning all people, supporting exclusivity, but it does not state that conscious faith before death is strictly required or deny postmortem opportunity.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The primary Church Order citation describes the church as gathered believers bound to Christ and one another through believer's baptism and lifelong covenant, directly matching the single selected option.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_overreach", "single_source"],
+      "rationale": "The inferred summary says the Bruderhof traces Hutterian, Anabaptist and early-church continuity rather than episcopal succession, which supports the denial of an unbroken line but not the stronger claim that lines of leaders are irrelevant.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["single_source"],
+      "rationale": "The inferred summary states that Christ alone mediates access to God while elders and community handle only pastoral care and correction, closely matching both halves of the selected answer, though no primary text is cited.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_19",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_overreach", "single_source"],
+      "rationale": "The inferred summary says membership vows are treated as indissoluble and leaving the community is unauthorized, but the option claims separating from any church body is always a grave sin, even amid corruption; that universal claim overreaches.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The primary Baptism page citation states that baptism is public testimony to faith and repentance already received, not the means of new birth, directly covering the selected testimonial option.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_03",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The primary Baptism page citation says the Bruderhof addresses believers who personally confess faith and repentance and does not baptize infants, directly covering both confessor-only baptism and its exclusion of infants.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["single_source"],
+      "rationale": "The inferred summary cites Spirit-led worship, shared order and heartfelt testimony tested by Scripture and communal unanimity, closely matching heartfelt sincerity within a structured service, but no primary text is provided.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "single_source"],
+      "rationale": "The inferred summary says Anabaptist simplicity and plain meetinghouses exclude icons and statues from worship and devotion, supporting the negative half, but it says nothing about art being acceptable as decoration.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "single_source"],
+      "rationale": "The inferred summary notes Spirit leading in church life but no Pentecostal tongues or faith-healing practices, supporting that such gifts are not pursued, yet the qualification that God may still act is not addressed.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "single_source"],
+      "rationale": "The inferred summary honors Mary as virgin mother and denies devotion or mediation, but it does not support her having other children, the 'not Mother of God' claim, or the option's minimizing framing; several clauses remain unsupported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["single_source"],
+      "rationale": "The inferred summary states the Bruderhof counts departed saints as cloud-of-witness examples while prayer is offered to God through Christ alone, tightly matching both halves of the selected option, though it is not a written-source citation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["single_source"],
+      "rationale": "The inferred summary states the Bruderhof has no dispensational rapture timetable and treats tribulation as the church's ongoing experience, closely matching both elements, but it offers no primary source for that characterization.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "single_source"],
+      "rationale": "The inferred summary says believers are united with Christ at death and await resurrection and renewal, supporting immediate presence, but it does not specify conscious existence apart from the body or the denial of purgation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_overreach", "single_source"],
+      "rationale": "The inferred summary affirms final judgment and describes hell as separation from God while explicitly avoiding torment detail; it therefore does not support the option's eternal conscious suffering and wrath language.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The primary Common Work citation presents ethics as following Jesus' teachings practiced together in community and peace witness, supporting the core answer, though collective contextual discernment is only implied by communal practice.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_05",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["single_source"],
+      "rationale": "The inferred summary says the Bruderhof affirms God as Creator and reads Genesis theologically rather than as modern science or literal six-day chronology, closely matching the selected framework option, though no primary citation backs it.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The primary Common Work citation roots Bruderhof pacifism in following Jesus as a constitutive commitment excluding Christian participation in warfare, directly covering the selected refusal of violence and military service.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "single_source"],
+      "rationale": "The inferred summary says marriage is a man-woman covenant and same-sex sexual relations are disciplined, covering the acts, but it does not support the option's additional claim that same-sex attraction itself is culpable sin requiring deliverance.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_overreach", "single_source"],
+      "rationale": "The inferred summary says Scripture is God's witness centered on Christ and that scientific claims are judged by its theological purpose; it does not state that God accommodated his message through ancient pre-scientific ideas, so one step is unsupported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The primary Common Work citation presents Christian life as following Christ together in a peaceable, counter-cultural community of work and worship, directly covering the selected embodying-God's-reign option.",
+      "reviewer_confidence": "high"
+    }
+  ],
+  "overall_notes": "Most items rely on reviewer-written inferred summaries with no URL, so they cap at grade 2; several overreach their stated premise. Primary Bruderhof citations are strong where options track the described page, but some answers add exclusive or stronger clauses the citation does not state."
+}

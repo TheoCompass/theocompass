@@ -1,0 +1,278 @@
+{
+  "role": "evidence",
+  "denomination_id": "DENOM_164",
+  "reviewer_label": "r2",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The official Foursquare confession explicitly identifies one eternal God as Father, Son, and Holy Spirit, three coequal persons, directly matching the selected trinitarian option with no material gaps.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The primary confession directly names Scripture as inspired, infallible, authoritative Word of God and final rule for faith and life, matching the selected final-authority stance; the exclusivity wording is closely implied.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The cited confession states full divine inspiration and trustworthiness but does not state the verbal-plenary mechanism; the citation itself says it implies every word was guided, so the specific wording rests on an interpretive step.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The confession affirms present-day gifts including prophecy while holding Scripture as final and sufficient revelation; the subordination of modern prophecy to Scripture is closely implied, though its fallibility and testing are not stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "The inference rests on a general claim about Foursquare congregational ethos with no cited written source; locating definitive interpretation in the gathered local community is plausible but remains an unexplained inferential step from polity.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The confession presents Christ's death as atoning sacrifice whose blood cleanses and reconciles, supporting a sacrificial atonement; the specifically legal penal-substitution framing of bearing punishment and divine wrath is not stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The citation affirms salvation grounded in grace with genuine human response, but the cited material itself admits the restored-free-will mechanism is inferred from Arminian theology rather than stated in the confession.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The confession supports justification as God's gracious declaration received by faith and cleansing through Christ's blood; the conditional nature, ongoing trust, and possibility of losing salvation are not addressed in the cited summary.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The confession directly states repentance and faith in Christ's blood as the only means of cleansing, without meritorious works; the specific claim that baptism is merely symbolic is not stated but closely coheres.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The confession presents Jesus as sole Savior with personal faith the only way to salvation; the additional claims of strict this-life requirement and no postmortem opportunity are not explicitly addressed but follow closely.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The confession describes the Church as Christ's body and a gathered fellowship of believers worshiping and serving; the stricter details of voluntary covenant, regenerate membership only, and personal baptism are not explicitly stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "The inference denies unbroken episcopal succession and grounds ministry in Spirit-called ministers and apostolic teaching, but cites no written source; the strong claim that present faithfulness alone marks a true church is unsupported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The primary confession directly affirms Christ's sole mediation and believers' direct access to God through faith and the Spirit's baptism, matching the selected option; exclusion of saints and institutions is closely implied.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_19",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "The inference moves from Foursquare's founding history and Pentecostal polity to a general whenever-it-helps justification for separation; founding precedent does not establish this normative principle, making the step an overreach without a source.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The confession describes water baptism as an ordinance testifying to salvation already received through repentance and faith, directly supporting the selected symbol-and-testimony stance and its denial of saving grace.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_03",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The confession directly states believer's baptism administered to those who personally repent and trust Christ, matching the selected option requiring conscious personal profession of faith.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "The inferred summary of Pentecostal worship seeking tangible manifestations, tongues, healing, and expressive praise is plausible but rests on no cited written source; spontaneity and this primary goal are asserted rather than documented.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "The inferred claim that Foursquare permits religious art as decoration while excluding images from devotion and prayer is plausible for Protestant Pentecostal practice but cited to no written source.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The confession affirms baptism with the Holy Spirit, present-day gifts, and tongues as expected evidence; the stronger wording that tongues is the essential initial physical evidence is slightly beyond the cited summary.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "The inferred summary that Foursquare treats Mary as Jesus' natural mother, rejects perpetual virginity, and does not pray to her is plausible; the claim that she had other children is not covered and no source is cited.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "The inference that departed believers are conscious with Christ and honored while invocation is rejected is plausible, but the stronger claim of no active intercessory role and no special reverence is not explicitly supported by any source.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The confession teaches Christ's imminent return and premillennial rapture, but the citation describes pretribulationism as commonly understood and does not state the literal seven-year tribulation; the removed-entirely framing is a hedged inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "The inferred claim of immediate conscious fellowship with Christ at death, rejecting soul sleep, is plausible for evangelical Pentecostal theology, but no written source is cited and the denial of purification is not addressed.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The primary confession explicitly affirms final judgment, resurrection of the lost to condemnation, and eternal conscious punishment rather than annihilation or restoration, directly matching the selected view.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The confession treats Scripture as authoritative and its ethics as drawing on biblical commands and principles; the exclusive alone and sufficiency for every ethical situation are not explicitly stated but are closely implied.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "The inference says Foursquare's literalist reading favors six-day recent creation while the confession allows latitude on scientific details; the strict 24-hour days, 6,000-10,000 years, and appearance-of-age details are not stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "The inferred summary that Foursquare has no binding pacifist rule and leaves military service to conscience is plausible, but it rests on an unlinked assertion with no written source or official statement cited.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "The inferred statement that same-sex attraction is a temptation to resist while acts are sinful is a plausible summary of conservative Foursquare ethics, but it is an unsourced assertion without confessional or official citation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The confession treats all Scripture as fully inspired and true with apparent scientific or historical conflicts yielding to biblical teaching; the additional claim that modern secular theories are flawed is an inference beyond the cited summary.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The confession centers Christian life on the fourfold Gospel of salvation, Spirit baptism, healing, and return, supporting an emphasis on supernatural ministry; the specific experiencing, prophesying, and defeating spiritual darkness wording is modestly broader.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "Official This We Believe citations directly cover most soteriological and ecclesial items. Many WOR, ESC, ETH and CHR_19 rows rely solely on unlinked inferred summaries without written sources, lowering their evidence grades."
+}

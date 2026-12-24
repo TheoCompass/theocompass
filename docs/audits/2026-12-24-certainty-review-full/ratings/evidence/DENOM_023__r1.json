@@ -1,0 +1,278 @@
+{
+  "role": "evidence",
+  "denomination_id": "DENOM_023",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Eusebius reports Paul's low Christology, calling Christ a common man who refused heavenly descent, while Chapman's survey confirms the Logos was treated as an attribute, not a person. Together they directly support adoptionism, though the exact baptism-or-resurrection adoption moment is not stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_01",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach", "no_usable_source"],
+      "rationale": "The lone inferred basis says Paul's party reasoned syllogistically from Scripture and rejected allegory; it does not show they held Scripture alone completely trustworthy. From sole debating authority to sola scriptura is a substantial unstated leap, and no written source is cited.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_02",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach", "no_usable_source"],
+      "rationale": "Only an inferred assertion that the founder treated the text as divinely given in wording is offered. It does not establish verbal inspiration through human authors or inerrancy of every word; the move from exact-words exegesis to plenary inspiration is an unexplained overreach.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "no_usable_source"],
+      "rationale": "The inference that Paulianists expected one future return and used apostolic writings as their rule does not address private guidance remaining today. The second half of the answer is unsupported, and only the reviewer's inference is cited, not a written source.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach", "partial_coverage"],
+      "rationale": "An inferred claim that the party followed its bishop and presbyters is cited, but the wider Church rejected that exegesis. This shows neither an exclusive interpretive office nor historic succession; the inference actually undercuts claims of authoritative succession.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["single_source"],
+      "rationale": "Chapman, a secondary source, explicitly says Paul made Christ's obedient suffering a demonstration of love uniting humanity to God rather than sacrificial atonement. This directly supports the moral-demonstration option, though the inspiring-change emphasis is only implied.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach", "no_usable_source"],
+      "rationale": "The inference moves from Christ's union with the Father by unchangeable will and merited exaltation to human cooperation with grace in salvation. It never states that God initiates salvation or that the will is weakened, so the soteriological conclusion is an overextended Christological inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach", "no_usable_source"],
+      "rationale": "An inferred link from purification, love and Christ's sinless union with the Father does not address justification by grace or the need for lifelong cooperation. The premises are unsourced, and the step to a doctrine of inward transformation is substantial.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "The inferred basis asserts Paulianists baptized converts and demanded a purified life after repentance, which partially fits faith and repentance. It does not establish baptism as the specific moment forgiveness is granted or that all three are required, and no written source is shown.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach", "partial_coverage"],
+      "rationale": "The inference that Paulianists held their Christology to be the true apostolic gospel supports exclusive faith in Christ, but not the strict claim that conscious faith is required only before death with no post-mortem chance. The reviewer's conclusion outruns the stated premise.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_overreach"],
+      "rationale": "An inferred claim that a separate bishop-led party regarded its communion as the true Church only partially supports the answer. Nothing cited establishes a visible global institution or that they identified it as Christ's body; the inference is thin.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach", "partial_coverage"],
+      "rationale": "The inferred basis says they valued episcopal office and continued under their own leaders but claimed no distinct apostolic lineage. This undercuts rather than supports an unbroken line from the apostles, and says nothing about God working outside that pattern.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_overreach"],
+      "rationale": "The inference from retaining baptism and Eucharist under their own bishops supports grace through ordered ministry, but not that Christ mediates alone or that departed saints are not invoked. Half of the selected option is unsupported, and the premise is only the reviewer's assertion.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_19",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "The inferred basis says they repudiated the Antiochene council as erroneous and kept their own bishop-led church. This is a plausible separation-for-doctrine pattern, but whether they required separation when a church officially teaches or tolerates error is the reviewer's step.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "SAC_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "The inferred basis says they baptized converts as an ordinance of forgiveness and Nicaea required rebaptism. This partly supports forgiveness through baptism, but the causal link to Nicaea is questionable, and no power in itself plus the specific moment are unstated.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "SAC_03",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "An inferred claim that they baptized converts who confessed faith and that Nicaea rebaptized Paulianists supports a profession-of-faith practice. It does not show baptism strictly reserved for conscious believers of any age, and the basis is only the reviewer's inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_05",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_overreach"],
+      "rationale": "The inference from orderly bishop-led worship with Scripture and psalms at fixed feasts supports truth and order leading, but not the claim that personal feelings are valid and welcome. Absence of spontaneous emotion does not establish acceptance of emotion.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach", "partial_coverage"],
+      "rationale": "General third-century Antiochene absence of devotional images is extended to Paulianists, then to a strict prohibition of all religious images. This is an argument from silence and a large inference; nothing cited shows Paulianists themselves condemned images.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach", "partial_coverage"],
+      "rationale": "The absence of attested prophecy, tongues or healing among a debating party is taken to mean these gifts were not expected, while God may still act. That is an argument from silence plus an unsupported allowance; the stated basis only gestures at the stance.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "direct",
+      "flags": ["partial_coverage", "single_source"],
+      "rationale": "Chapman explicitly supports Mary bearing only the man Jesus, not being Mother of God, and her virginity being honored. However, the answer's claim that she is honored and invoked in the church's liturgy is not covered by the cited summary.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "The inferred assertion that Paulianists honored Mary and martyrs as examples and prayed to God alone matches the answer, but it rests only on the reviewer's statement. It does not establish that departed saints are conscious in heaven, leaving a key clause unsupported.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "ESC_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "The inference from general early-Church expectation of a single return and the Church's present persecution to denial of a rapture is plausible and covers much of the answer. But it is the reviewer's unsourced inference, not a documented Paulianist statement.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "The inferred claim that third-century believers expected faithful souls to rest blessedly with God while awaiting resurrection supports conscious presence. It does not establish immediacy or the absence of further purification, and no written source is cited.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "The inference that they accepted apostolic warnings of lasting punishment and final condemnation supports eternal condemnation, but not explicitly conscious suffering or endless duration. The conclusion is partly unsupported and rests on the reviewer's inference alone.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "The inferred basis that Paulianist ethics came from Scripture rather than philosophy supports Scripture as the primary source. It does not establish that explicit biblical commands and principles alone are sufficient for every ethical decision; the word alone is overextended.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach", "partial_coverage"],
+      "rationale": "The inference that Paulianists treated Adam and Christ as real history supports a historical reading of Genesis, but not six literal twenty-four-hour days or a recent creation of six to ten thousand years. Most of the selected option is unsupported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "evidence_grade": 0,
+      "support": "none",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach", "no_usable_source"],
+      "rationale": "The citation concedes no Paulianist rule addresses military service; silence cannot support five mutually contradictory options, including serving by conscience, always refusing, just-war service, reluctant service and non-combatant service. The composite answer is incoherent and unsupported by the inference.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "An inferred inheritance of apostolic condemnation of same-sex acts and a demand for purity supports the claim that acts are sinful. It does not support the distinction that same-sex attraction itself is a non-sinful temptation or disordered inclination.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach", "partial_coverage"],
+      "rationale": "The inference that Adam and the Virgin birth were read as straightforward history supports a literal historical reading. It does not show the Bible is scientifically accurate or that modern science is flawed, so the selected inerrancy claim is substantially overextended.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "The inferred claim that Paulianists treated faith as doctrine defended by argument supports a doctrinal emphasis. It does not show the Christian life centered on upholding orthodox doctrine and true worship, and the basis is only the reviewer's inference.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "Only three items (GOD_01, SAL_03, WOR_20) have written citations. Twenty-seven rest solely on reviewer inference without a cited written source; many overreach the premises. ETH_06 selects five mutually contradictory positions, and CHR_09's inferred basis undercuts the answer."
+}

@@ -1,0 +1,278 @@
+{
+  "role": "evidence",
+  "denomination_id": "DENOM_084",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "The cited inference states the Arnoldists shared medieval catholic theism in one triune God; that directly supports Trinitarian belief, though the specific equal-persons formula is an added step.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["citation_mismatch", "inference_overreach"],
+      "rationale": "The citation says the apostolic gospel and example judged church law, and Scripture was read through that lens; this makes Scripture authoritative but subordinated to an apostolic-poverty lens, not clearly the sole trustworthy authority.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_overreach"],
+      "rationale": "The cited inference calls Scripture the inspired Word, but says nothing about God guiding every word through human authors; verbal plenary inspiration is an unsupported doctrinal specification built onto a general inspiration claim.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "The cited inference explicitly says revelation closed with Christ and the apostles, directly matching the recorded cessationist answer; its premise is asserted rather than sourced, warranting a good but not top grade.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_09",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "The cited inference says interpretation belonged to the whole believing community, including laity, judging clergy by apostolic teaching. That supports communal interpretation, though the specifically local congregation, rather than a broader believing body, is not distinguished.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_03",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated", "citation_mismatch"],
+      "rationale": "The citation says medieval satisfaction theology read Christ's death as restoring God's honour, but does not show the Arnoldists adopted that theory; Bernard's hostility concerned clerical poverty, not atonement, so the link is unstated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach", "citation_mismatch"],
+      "rationale": "The citation says grace calls men to renounce property and that salvation is lost through church wealth; it addresses apostolic poverty, not the relationship between divine sovereignty and weakened human cooperation, leaving the free-will position an unsupported extrapolation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_overreach"],
+      "rationale": "The citation says justification is not through sacraments of worldly clergy and that Christ's grace in apostolic life saves. It supports grace and an apostolic lifestyle, but not the inward transformation requiring love and good works, which is an added step.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["source_contradicts", "inference_overreach"],
+      "rationale": "The citation requires following apostolic poverty and receiving gospel truth while rejecting worldly sacraments. Requiring poverty opposes the claim that personal faith and inward repentance alone suffice, and baptism's merely symbolic role is not addressed.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "The citation states Christ alone is Mediator and that no priest can dispense salvation, supporting Christ's exclusivity but not the broader claim that conscious faith during this life is strictly required or that no postmortem chance exists.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_overreach"],
+      "rationale": "The cited inference makes the Church the community of the poor and humble following apostolic life, excluding propertied prelates. That supports a faithful community as the true Church, but the gathered, voluntary, covenant-baptized believer specifics are not stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "The cited inference directly says succession is measured by apostolic life, not episcopal line, and that worldly bishops were usurpers regardless of ordination. That squarely supports rejecting an unbroken episcopal chain as irrelevant.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_10",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["single_source"],
+      "rationale": "The secondary Political Theology Network essay description says Arnold appealed past priestly mediation to Christ alone with lay support. That explicitly supports Christ as sole mediator and direct lay access; no other source corroborates it, so it stays a single secondary witness.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_19",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["citation_mismatch"],
+      "rationale": "The citation grounds separation in clergy abandoning apostolic poverty and worldly prelates, not formally in official doctrinal error. Apostolic poverty is a specific moral-purity criterion; the recorded answer's broader doctrinal-error standard is only indirectly approached.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["inference_overreach", "partial_coverage"],
+      "rationale": "Schaff-Herzog says the Arnoldists rejected sacraments from non-apostolic priests and that rejecting baptism is unsubstantiated. The inference concludes baptism only seals faith already received, but no source states it conveys no saving grace.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_03",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "recorded_class_questionable"],
+      "rationale": "Schaff-Herzog only reports that rejecting baptism remains unsubstantiated; the inference says infant baptism was likely retained. That speculative step supports infants as recipients, but says nothing about unbaptized converts, leaving the specific recipient answer partly unsupported.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "WOR_05",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "The citation says worship was earnest repentance and hearing the gospel, that laypeople valued simple heartfelt devotion, and emotional display tied to priestly pomp was rejected. Heartfelt sincerity is supported; the organized, planned, orderly service is not mentioned.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach", "partial_coverage"],
+      "rationale": "The citation says images and ornament were condemned as worldly alongside clerical property, and Arnoldist meetings were poor and unadorned. That supports rejecting images and ornament, but not the stricter claim that all religious images of the divine must be avoided everywhere.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach", "citation_mismatch"],
+      "rationale": "The citation explicitly notes no claim on tongues, prophecy or healing, and that the Arnoldist mission was lay preaching rather than continuation of sign-gifts. It argues from silence; no source states these gifts ceased with the apostles.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_overreach"],
+      "rationale": "The citation supports Mary being honoured as Christ's mother and no Marian devotion among Arnoldists. It does not state Mother of God, ever-virgin, or rejection of prayer to her specifically, so two of the answer's three components rest on inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "The citation supports Christ alone interceding and Arnoldists repudiating saint mediation and cults. It does not state the dead are conscious in God's presence; the intermediate-state claim comes from elsewhere, leaving half the answer unsupported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "The cited inference explicitly says no pre-tribulation rapture was expected, and that followers awaited Christ's judgement on corrupt prelates within history. That directly supports the ongoing-tribulation answer, though the premise is asserted rather than sourced.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_06",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["source_contradicts", "inference_unstated"],
+      "rationale": "The citation says the righteous await resurrection with Christ and that prayer for the dead was rejected. That suggests an intermediate awaiting, not immediate conscious presence in heaven; the claim is at best unstated, and arguably runs counter.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "ESC_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_overreach"],
+      "rationale": "The citation says the wicked dead face divine judgement and that propertied clergy could not escape condemnation. It supports judgement and condemnation, but does not state eternal conscious suffering, which is an added specification of hell's nature.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "citation_mismatch"],
+      "rationale": "The citation says ethics derived from Christ's law and apostolic poverty, with propertied clergy condemned. It supports Christ's law as the ethical source, but adds apostolic poverty content and never states that the Bible's explicit commands and principles alone are sufficient.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The cited inference says they accepted the biblical creation account literally, with God creating in six days. Six literal days is directly supported, but the recent, young-earth chronology of roughly 6,000 to 10,000 years is not stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_overreach"],
+      "rationale": "The citation says Arnoldists rejected clergy using the sword, yet some followers joined the Roman commune and fought, so they were not strict pacifists. That supports non-pacifism, but not the specific just-war conditions of legitimate authority, just cause, and last resort.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "The citation says sexual ethics rested on Scripture and clerical purity, that concubines were denounced, and marriage honoured, not same-sex unions. It opposes same-sex unions but says nothing about same-sex attraction itself being a culpable sin of the heart.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach", "citation_mismatch"],
+      "rationale": "The citation says the plain biblical text judged the worldly hierarchy where the Gospel clashed with imperial privilege. That concerns church corruption, not scientific or historical accuracy, so the inerrancy answer is a large unsupported leap from context.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "The cited inference says discipleship meant imitating Christ's poverty and humility, leaving property and preaching repentance under persecution. That closely supports a life of separation from worldly corruption and strict holiness, with only minor specification gaps.",
+      "reviewer_confidence": "high"
+    }
+  ],
+  "overall_notes": "Most rows rest on stated reviewer inferences rather than cited primary sources; several extend narrow premises about clerical wealth, sacraments, or discipline to unrelated doctrinal positions such as inspiration, free will, and inerrancy. Only E13, E15, and E16 cite secondary literature, and that literature supports just parts of the answers."
+}

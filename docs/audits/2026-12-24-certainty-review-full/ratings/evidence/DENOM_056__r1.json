@@ -1,0 +1,278 @@
+{
+  "role": "evidence",
+  "denomination_id": "DENOM_056",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["single_source"],
+      "rationale": "The HCCRS overview is said only to contextualize the renewal's fidelity to Trinitarian Catholic faith. It does not state the distinct, equal persons formula; that specific answer rests on inference from Catholic identity.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Malines documents guidance explicitly directs the renewal's submission to Scripture, Tradition and Catholic teaching authority, closely matching the selected answer. Only minor gap is that 'interpreted by' the teaching office is slightly stronger than submission.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "Both citations are generic fidelity claims about Catholic Scripture and inspiration; neither states the two selected views on inerrancy or verbal guidance. The options, which sit in tension, are left to inference from Catholic teaching.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "WWCCR is described as affirming continuing charismatic gifts and Malines as requiring discernment, supporting prophetic continuation. Neither citation addresses the closure of public revelation or private guidance, and submission is to Church discernment rather than Scripture alone.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["single_source"],
+      "rationale": "The Malines guidance requires submission to the magisterium, which supports authoritative Church interpretation. It does not set out an ongoing office in historic succession or exclusive final power, so the specific selected wording requires inference.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_03",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["single_source", "inference_unstated"],
+      "rationale": "The HCCRS overview is said only to situate the renewal's soteriology within Catholic atonement doctrine. It neither mentions satisfaction of divine honor nor victory over death and evil powers; both selected options rest on an unstated inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["single_source"],
+      "rationale": "The overview situates the renewal's teaching on conversion and grace within Catholic doctrine. It does not state that God initiates salvation or that the weakened will cooperates, so the specific synergist answer is an inference from Catholic context.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["single_source", "partial_coverage"],
+      "rationale": "HCCRS is described as reflecting adherence to Catholic teaching on justification and sanctification. That supports the general framework, but neither inward transformation requiring works nor lifelong sharing in God's life is explicitly stated; both selected options need inference.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_08",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["single_source"],
+      "rationale": "The citation says the overview reflects Catholic teaching on faith, love and sacraments. It does not specify baptism and communion as requirements or active love and repentance, so the selected answer is inferred rather than explicitly documented.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_14",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["single_source"],
+      "rationale": "The overview is described as situating evangelism within Catholic teaching on Christ and those outside. This makes the inclusivist answer plausible, but it does not state that grace may reach the ignorant or sincere seeker explicitly.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "Both sources situate the renewal within Catholic ecclesiology, one linking universal Church and local communities. Neither states that the Church is Christ's body, nor that each local church gathers around the Lord's Supper under a bishop in apostolic succession.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["single_source"],
+      "rationale": "The HCCRS overview places the renewal under Catholic bishops and the historic episcopate. That is contextual support only; it does not state that an unbroken chain of bishops is required for a true church or for valid sacraments.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_10",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["single_source", "partial_coverage"],
+      "rationale": "The overview situates charismatic prayer within Catholic sacramental and priestly mediation. It supports a mediated Christian life generally, but does not state that Christ uniquely mediates, nor mention heavenly saints' prayers; those parts of the answer are inferred.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_19",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["inference_overreach"],
+      "rationale": "Malines stresses ecclesial communion and the CHARIS newsletter describes relations as communion rather than separation. Both support valuing unity, but neither states that formal separation is never justified or always gravely sinful; that absolute claim outruns the descriptions.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "HCCRS is described as affirming baptismal regeneration, and WWCCR places the renewal alongside Catholic baptismal teaching. The core claim of new birth and forgiveness through baptism is supported; the precise 'moment the water is applied' formula is not explicit.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_03",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["single_source"],
+      "rationale": "The overview is said to reflect Catholic baptismal discipline for infants and adult converts. Because it is only an overview contextualizing Catholic practice, the specific claim about the proper recipients of baptism is supported indirectly rather than stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_05",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "WWCCR is described as expecting personal, tangible encounter with God, supporting the first option. Renewal Ministries frames the movement's expressive worship, supporting the second, though neither citation explicitly describes shouting, dancing, or other specific physical practices.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["single_source"],
+      "rationale": "The HCCRS overview is said to contextualize continuation of images and statues within Catholic devotion. That points toward the answer but does not explicitly affirm honor or veneration of both flat images and statues; the support therefore remains indirect.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "WWCCR is described as affirming continuing charismatic gifts including prophecy and healing, while Malines insists on discernment, order and obedience. Together they cover both selected options explicitly, though the packet provides only summaries rather than quoted statements.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["single_source", "partial_coverage"],
+      "rationale": "HCCRS situates Marian devotion within Catholic dogmas of Mary's sinlessness and virginity. The answer's Mother of God and perpetual virginity claims are not separately addressed, and invocation is only implied by devotion; coverage of the four-part answer is partial.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_21",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["single_source"],
+      "rationale": "The overview is said to situate Marian and saintly intercession within the Catholic communion of saints. This supports the intercession theme, but the stronger claim that they should be highly honored and asked for prayers like living believers remains implicit.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["single_source", "partial_coverage"],
+      "rationale": "The citation situates the renewal's eschatology within Catholic teaching on the Church's ongoing tribulation. That addresses the answer's tribulation element, but says nothing explicit about a secret seven-year rapture or a single simultaneous return and resurrection.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["single_source"],
+      "rationale": "The citation is described as implying adherence to Catholic teaching on particular judgment and purification. 'Implying' signals indirect support; the packet gives no explicit statement of immediate judgment at death or temporary purification, so inference carries the answer.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["single_source"],
+      "rationale": "The overview is said to situate eschatological hope within Catholic teaching on eternal judgment. It does not explicitly state eternal conscious suffering or the eternal penalty of the wicked, so the specific answer is plausible from context but inferred.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["single_source"],
+      "rationale": "HCCRS is said to situate moral teaching within Catholic natural-law ethics and Church guidance. That broadly matches innate moral order and Church-guided conscience, but the citation does not state the conscience's role or its application to decisions explicitly.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["single_source", "partial_coverage"],
+      "rationale": "The citation situates origins teaching within Catholic acceptance of theistic evolution, supporting the first selected option. It does not mention Genesis as an inspired theological framework rather than a science book, so the second option is left to inference.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["single_source"],
+      "rationale": "The citation says the overview situates military service within the Catholic just-war tradition. That tradition matches the answer's strict conditions, but the packet gives no explicit statement that the renewal holds this position or that Christians may serve only under those conditions.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["single_source", "partial_coverage"],
+      "rationale": "The overview is described as reflecting adherence to Catholic teaching on sexuality and same-sex relationships. It does not state the distinction between non-sinful attraction and sinful acts, or the call to chastity; the specific answer relies on inference.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "MET_03",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["single_source", "partial_coverage"],
+      "rationale": "The citation situates biblical interpretation within Catholic teaching on faith and science. It does not state either selected approach—accommodation to ancient ideas or harmonization with established science—so both specific options are left to inference from a generic overview.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "MET_04",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "WWCCR is described as articulating an experiential, charismatic understanding of the Christian life, supporting the first option. HCCRS situates the renewal within Catholic sacramental and devotional life, supporting the second only contextually; the two together give good but not direct coverage.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "Nearly every item relies on a generic HCCRS overview or a single document described as situating Catholic identity; explicit support is rare. Grades 3 are limited to items where a source description explicitly affirms the stance. No citation was rated 4 because none provides an explicit primary statement covering every option; the packet gives descriptions only, not quoted text."
+}

@@ -1,0 +1,218 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_186",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The plurality of separate divine beings united in purpose is core Latter Day Saint teaching shared by Mormon fundamentalist groups; both dossier sources treat the movement's Latter Day Saint theology as settled.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Continuing prophetic revelation beyond the Bible is foundational to Mormon fundamentalism and directly attested by both sources; the movement's identity rests on accepting living prophetic authority alongside scripture.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier attests humanly worded, divinely inspired scripture and prophetic guidance, but Latter Day Saint teaching more often stresses faithful translation limitations than a developed thought-inspiration doctrine.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Open, continuing scripture equal in authority to the Bible is standard Latter Day Saint teaching and directly attested for the movement; both dossier sources confirm ongoing revelation and new scripture.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Prophetic authority is central to Mormon fundamentalist identity, and both sources identify the living prophet-president as the divinely authorized interpreter of scripture and doctrine for the community.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Leaning",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier only shows generic Latter Day Saint atonement language about satisfying justice and salvation through obedience; whether the movement holds penal substitution as the primary meaning remains unclear.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier attests emphasis on human agency and obedience, making natural human capacity plausible, but Latter Day Saint teaching still ties belief to the Spirit's witness, leaving the sharp no-special-work claim uncertain.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Grace plus strict obedience is central Latter Day Saint soteriology and directly attested for the movement; both sources present justification as requiring obedience alongside divine grace.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Faith, repentance, and essential temple ordinances, including celestial marriage, are foundational to Mormon fundamentalism; both sources directly attest these temple ceremonies as necessary for exaltation.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Postmortem gospel opportunity and baptism for the dead are standard Latter Day Saint doctrine retained by the movement, and both dossier sources attest vicarious ordinances and opportunities for the dead.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Restorationist identity as the one true church is central to the movement's self-understanding; both sources describe it as restored through Joseph Smith and claiming LDS leaders fell by abandoning plural marriage.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Mormon fundamentalists claim their breakaway priesthood authority is true while the LDS church fell; the dossier attests restorationist authority claims, though it describes the break as tied to the 1890 polygamy ban.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Reliance on restored earthly priesthood led by a prophet-president is essential to the movement; both sources attest priesthood authority as the channel of Christ's salvation and no invocation of saints.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The movement literally originated through separation from the LDS church over plural marriage, and both sources present that departure as leaving a fallen church for restored truth.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Both dossier sources present baptism as the essential covenant ordinance through which repentant believers receive remission of sins, matching standard Latter Day Saint teaching shared by the movement.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Believers' baptism of accountable children and adult converts, rejecting infant baptism, is settled Latter Day Saint practice reflected in the Articles of Faith; both sources directly attest it.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Both sources describe sober, strictly ordered worship led by priesthood leaders, supporting the stance; however the emotional-restraint and mind-over-feelings emphasis is imported from broader conservative worship.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Latter Day Saint and fundamentalist meeting places are plain without devotional statues or icons, and the dossier attests rejection of images; no veneration is a strong contextual inference from the tradition's practice.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Continuation of spiritual gifts, including revelation, healing and tongues, is affirmed in the Latter Day Saint Articles of Faith and attested as exercised orderly under prophetic oversight in the movement.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Leaning",
+      "flags": ["body_may_not_address_question", "thin_context"],
+      "rationale": "The dossier supports Mary as mortal mother honored but not prayed to; it does not address whether she had other children, and Latter Day Saint teaching is not uniform on that claim.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The dossier attests continued Latter Day Saint belief in a conscious spirit world with prayer directed only to God, so rejection of saintly intercession and special reverence is well grounded, though the wording is generic.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Both sources present a single future second coming and tribulation expectation without pretribulational rapture, consistent with settled Latter Day Saint eschatology shared by the movement, though the specific format is inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "A temporary spirit world of continued learning and missionary service is settled Latter Day Saint doctrine, and both dossier sources directly attest the movement's belief in it.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Temporary hell followed by graded glory, with eternal perdition reserved for a very few, is settled Latter Day Saint doctrine attested by both sources as the movement's belief.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Leaning",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier shows moral authority grounded in scripture and prophetic teaching, not the Bible alone; the option's exclusivist wording fits the movement only loosely, so significant qualification remains.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "The dossier attests conservative literalist creationism and rejection of evolution, supporting the general stance, but does not establish six literal days or a specific young-earth timeline rather than Latter Day Saint creation theology.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Sources describe law-abiding, non-pacifist communities and civic obedience, supporting permissibility of service, but individual conscience as the governing rule is inferred and may not reflect prophetic control.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Leaning",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier attests rejection of homosexual practice, but not that same-sex attraction itself is culpable sin; Latter Day Saint teaching distinguishes attraction from acts, so the stronger recorded claim is qualified.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Leaning",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier attests literal Genesis and rejection of evolution and biblical criticism, but not full scientific and historical inerrancy as written; Latter Day Saint teaching explicitly allows translation errors in the Bible.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Separation from worldly corruption and compromised religion into strict, isolated holiness communities is central to the movement's identity and directly attested by both dossier sources as its project.",
+      "reviewer_confidence": "high"
+    }
+  ],
+  "overall_notes": "Several dossier entries rely on generic Latter Day Saint summaries and infer positions from silence; certainty tracks the movement's clear LDS inheritance where attested and drops where the recorded option is distinctively Protestant."
+}

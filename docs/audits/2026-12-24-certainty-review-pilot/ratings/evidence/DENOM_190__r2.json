@@ -1,0 +1,278 @@
+{
+  "role": "evidence",
+  "denomination_id": "DENOM_190",
+  "reviewer_label": "r2",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Both official Watch Tower summaries explicitly state the Father alone is God and Jesus is His created, subordinate firstborn Son, directly matching the selected option.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The official FAQ explicitly directs believers to follow the Governing Body as Jehovah's channel for Bible interpretation; BBC independently describes submission to Watch Tower interpretation.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The official FAQ explicitly says Bible writers used their own words for divine thoughts, matching inspired thoughts with human wording; the second Watchtower article supports Spirit guidance but less specifically.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_07",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Official FAQ states the canon closed with the apostles and no new inspired scripture follows; the second article calls apostolic writings final revelation. Miraculous gifts and direct messages are not explicitly addressed.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The official FAQ names the Governing Body as divinely appointed interpreter, and Awake! identifies the faithful slave represented by that body as Christ's appointed teacher, directly matching the option.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_03",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The official FAQ describes Jesus' ransom as a substitutionary payment for condemned humanity, and Wikipedia calls it legal release. Both support substitution, but divine wrath and penal satisfaction are not stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["inference_unstated"],
+      "rationale": "Sources say responsive humans may freely accept the gospel and obey, making free acceptance plausible. They do not state that natural capacity suffices or that no inward divine work is needed; that step is inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Official FAQ lists faith in Christ's ransom together with obedience, dedication, baptism and perseverance; Wikipedia describes justification as God's gift completed through works. Both support grace plus obedient completion, though strictness is inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The official FAQ presents salvation through faith expressed in dedication, baptism and continued faithful obedience; Awake! lists faith, repentance and perseverance to everlasting life. Together they directly support initial faith followed by lifelong perseverance.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_14",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Sources explicitly say those never hearing the gospel may be resurrected and taught during Christ's millennium, supporting post-death opportunity. They do not explicitly establish that explicit faith in Christ remains required for salvation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The official FAQ presents Jehovah's Witnesses as God's one restored organization and only true religion; Britannica describes the claim to restore true Christianity through Russell. Direct support for a modern restored one true Church.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_09",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The official FAQ says true Christian authority was lost in apostasy and restored through the modern Bible Students movement; Britannica notes restoration after centuries of ecclesiastical apostasy. This directly supports rejecting unbroken succession in favor of restored authority.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_10",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "Sources say Christ alone mediates while the organization supplies Bible instruction. They do not describe grace given through baptism and the Lord's Supper, or address departed saints, so the selected option's specifics are only partly covered.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_19",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The official FAQ calls people out of false religion into Jehovah's one restored organization before destruction; Britannica notes refusal of interfaith fellowship and conversionist restoration claim. Together they directly support separating from a fallen church to join the restored body.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_02",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The official FAQ describes baptism as an outward symbol of dedication already made and not a means of salvation; Awake! calls it public testimony. Symbolic, non-saving baptism is supported, but 'salvation already received' slightly overstates the stated basis.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_03",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Official FAQ restricts baptism to those who heard the gospel, repented and personally dedicated their lives; Awake! requires maturity for personal dedication. This directly supports conscious personal profession by believers, without an age criterion.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Official sources describe orderly, sober Bible instruction and reverent worship rather than emotional or charismatic display. They support the option's direction, though they do not explicitly forbid all emotion or require worship to be strictly mind-centered.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The official FAQ expressly forbids religious images, statues and crosses in worship as idolatrous; Britannica notes rejection of images and icons as veneration objects. The stronger claim that all divine images must be avoided everywhere, including home, is not explicit.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The official FAQ teaches miraculous gifts including tongues and prophecy ceased with the apostles and are not for today; Awake! says supernatural gifts passed away, leaving Scripture sufficient. Direct support for cessationism.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_20",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The official FAQ says Mary was Jesus' earthly mother, not God, and is not venerated or prayed to; Britannica notes rejection of Mother of God and perpetual virginity. Her having other children is only implied, not explicitly stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The official FAQ teaches the dead are unconscious until resurrection, so Mary and saints cannot intercede now; Wikipedia explains soul sleep and denies present saintly intercession. Both directly support the selected option.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_02",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The official FAQ says Witnesses will pass through the coming great tribulation, not be raptured beforehand; Britannica rejects secret pre-tribulation rapture. The sources do not explicitly cover being caught up at Christ's final visible return.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The official FAQ says the dead sleep in God's memory, unconscious until resurrection; Britannica notes soul sleep and future resurrection rather than immediate heavenly reward. Both directly support unconscious sleep until bodily resurrection.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_07",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The official FAQ says the wicked face everlasting destruction and annihilation, not eternal conscious torment; Wikipedia describes annihilation and ceasing conscious existence. Both directly support complete destruction and cessation of existence.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Official FAQ calls the Bible God's sole authority for moral decisions, interpreted by the Governing Body; Britannica notes Bible-based moral positions. Scripture alone is supported, though the stated interpretive role of the Governing Body qualifies the option's 'alone'.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The official FAQ says Jehovah created the universe directly in six long creative periods, not by evolution; Britannica notes rejection of evolution and God's direct creative action. This directly supports an ancient universe and direct creation.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_06",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The official FAQ states Witnesses refuse military service and violence because they follow Christ's peaceful teachings; Britannica notes pacifist refusal of military service, flag salutes and war. Both directly support strict nonviolence and refusal.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_09",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The official FAQ explicitly treats homosexual desire and conduct as sinful, restricting sex to marriage between one man and one woman; BBC supports the conduct prohibition. The official source directly covers both attraction and acts.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "MET_03",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["inference_unstated"],
+      "rationale": "Official sources say authentic science agrees with Scripture, which is accurate where it touches nature. They do not state that conflicts are resolved by adjusting biblical interpretation to established science; that harmonization method is the assessor's inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The official FAQ describes Christian life as separation from worldly corruption, moral purity, Kingdom preaching and loyal organization membership; Britannica notes moral strictness and nonconformity to society. Both directly support separation from worldliness for strict holiness.",
+      "reviewer_confidence": "high"
+    }
+  ],
+  "overall_notes": "Ratings rely only on recorded citation descriptions. Stronger precision claims (divine wrath, all images including home, final return, scientific reinterpretation) were downgraded where the dossier only broadly supports the stance."
+}

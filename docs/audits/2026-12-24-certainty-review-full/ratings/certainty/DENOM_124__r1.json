@@ -1,0 +1,218 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_124",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Trinitarian creedal faith is presupposed throughout Tractarian dogma and the Book of Common Prayer; Newman's Apologia grounds doctrine in Catholic antiquity, leaving no real doubt about the movement's Trinitarianism.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Newman's Apologia states the Tractarian appeal to Catholic antiquity and the Church's authority to interpret Scripture, strongly supporting a primary Scripture read through early consensus, though the exact 'bound' formula is inferred.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "Only a generic inference is offered: Tractarians revered inspired Scripture read through creeds and Fathers. The packet's two options combine strict verbal inerrancy with limited infallibility, a tension the dossier does not resolve.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The single contextual inference states that Tractarians held revelation closed with the apostles and the Church guarding the faith once delivered. This is a standard Tractarian principle, though no direct citation is provided.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The contextual inference cites the Tractarian appeal to primitive tradition, the Fathers, councils and early consensus. That consistently identifies the early Church's common agreement as the authoritative interpreter, though the dossier gives no direct citation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The dossier offers only a generic inference from Tractarian sacramental piety and Anglican teaching. The packet combines patristic healing themes with penal substitution, which is more Reformed, so the movement's exact atonement emphasis is unclear.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The inference explicitly cites Tractarian rejection of Calvinist predestination in favour of grace, free will and sacramental cooperation, matching the recorded answer, though without a direct primary quotation or detailed qualification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The inference invokes Tractarian baptismal justification, sacramental penance and sanctifying union rather than forensic imputation, fitting both selected elements. The precise claim that justification is enacted strictly at the water's moment remains inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Tract 11 presents baptism and the Eucharist as necessary means of grace within Christ's visible Church, firmly supporting the sacramental core of the answer; faith and active love are only implied, not stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The single inference stresses the one Church as means of salvation and rejection of religious indifference, but not a strict claim that explicit faith before death is required in every case, so the position is only more likely than not.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Tract 11 teaches the Church as a visible, divinely founded society, Christ's body and channel of grace, and the Apologia confirms the visible Church principle. No qualification appears, so the movement clearly holds this.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Tract 11 stresses the apostolic ministry and episcopal order as belonging to Christ's visible Church, reflecting the Oxford Movement's defining insistence on apostolic succession. The unbroken-chain requirement is therefore firmly held, with no material qualifier.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Leaning",
+      "flags": ["mixed_or_contested", "scope_or_qualification", "thin_context"],
+      "rationale": "The dossier covers only grace through the Church's sacraments and ordained ministry, not prayer to departed saints; the combined options contradict each other on that point, so the movement's full position is unclear.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "Tract 11 defends the Church's unity and condemns schism as grave sin, strongly supporting separation as a last resort. The exact 'only when Gospel, baptism, and communion are fully abandoned' threshold is inferred, not stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Tract 11 presents baptism as the sacrament of regeneration and incorporation into Christ's body, grounding the movement's well-known baptismal theology. The ex opere operato timing is strongly implied and appears firmly held.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Certain",
+      "flags": ["inference_only"],
+      "rationale": "The inference cites Tractarian baptismal theology and the Prayer Book's established practice of baptizing infants of believing parents. Infant baptism was the uniform Anglican practice of the movement, and converts were likewise baptized.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "The inference describes Tractarian worship as objective, reverent liturgy with emotion subordinate to catholic devotion and truth. That supports the recorded emphasis, though 'strictly reverent' and discouraging outward emotion overstate the dossier slightly.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "The single inference supports Tractarian revival of ceremonial and images as aids to devotion, reserving adoration for God. Whether statues were positively honored or merely used as focus tools is not distinguished, and the two selected options differ.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The inference states Tractarian cessationism: apostolic miraculous gifts ended with the apostles while the sacraments convey grace. This grounds the recorded answer directly, though the concession that God may still heal is not separately documented.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The inference states Tractarian Marian devotion: Mother of God, ever-virgin, invoked, while rejecting the Immaculate Conception. That matches the composite answer closely, though no direct citation or qualification on original sin is supplied.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "mixed_or_contested"],
+      "rationale": "The inference supports saintly invocation and communion of saints as helpful but not required. The combined answer also says saints should be highly honored and asked like living believers, so the binding status of the practice remains ambiguous.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The inference attributes to Tractarians historicist and amillennial eschatology that avoided dispensational rapture schemes, which fits the recorded answer. The 'tribulation as ongoing experience' formulation is inferred rather than directly cited.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The inference establishes prayers for the dead and conscious communion with Christ and saints, not an immediate judgment followed by temporary purification. The purgatorial element is an unsettled inference, so the stance is only more likely than not.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The inference states Tractarian retention of traditional eternal punishment and rejection of annihilationism and universalism. That directly supports the recorded answer, though the dossier provides no direct citation or detailed teaching.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The inference lists Scripture, creeds, primitive precedent and conscience as Tractarian moral sources, covering both selected options. 'Historic confessions' is more Reformed terminology, so the combination is probably but not certainly held.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The inference shows only Tractarian respect for Genesis as sacred history and wariness of evolutionary naturalism. An old universe, Day-Age reading and special creation of life forms is a later formulation the dossier does not evidence.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The inference states Tractarian acceptance of lawful authority and just war under the Church's teaching. That directly matches just-war conditions, though no specific criteria or direct citation are given in the dossier.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The inference supports traditional Tractarian sexual ethics—marriage of man and woman, chastity outside it—but the modern distinction between non-sinful attraction and sinful acts is not addressed in the evidence.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The inference shows Tractarian trust in inspired Scripture read through patristic exegesis against rationalist criticism. It supports harmonization broadly, but not the specific method of adjusting biblical interpretation to established scientific facts.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Certain",
+      "flags": ["inference_only"],
+      "rationale": "The inference names grace through sacraments, ordered worship, prayer, fasting and good works as Tractarian spirituality. Receiving grace through the Church's rites and worship is the movement's defining emphasis, so it is firmly held.",
+      "reviewer_confidence": "high"
+    }
+  ],
+  "overall_notes": "Ratings reflect the Oxford Movement's Tractarian core: visible Church, apostolic succession, baptismal regeneration and sacramental spirituality rate Certain or Pretty Sure. Composite answers combining conflicting options, and modern formulations absent from the 19th-century dossier, rate Leaning."
+}

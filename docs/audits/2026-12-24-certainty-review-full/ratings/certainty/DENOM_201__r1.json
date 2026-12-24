@@ -1,0 +1,218 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_201",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Divine Principle, the movement's authoritative scripture, explicitly teaches one God the Father and a created human Jesus while rejecting the Trinity, leaving no material ambiguity in the dossier.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier presents Divine Principle as new truth functioning alongside the Bible, giving Moon's revelations binding authority for faith and practice; this is the movement's official, unambiguous position.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Divine Principle is described as treating Scripture as a human-authored textbook whose inspired thoughts are expressed in human words, clearly indicating the stance though the dossier states it by summary rather than quotation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Divine Principle explicitly claims the Completed Testament Age brings new revelation through the True Parents beyond the Bible, directly matching the answer with no qualification or ambiguity noted in the dossier.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier states Divine Principle presents Moon as divinely appointed interpreter of Scripture for the new age, which is official teaching and clearly matches the selected answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Divine Principle explains the cross as restoring the way to victory over sin, death, and Satan; this is the movement's official teaching, directly matching the recorded answer without material qualification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Divine Principle teaches God's initiative and human responsibility cooperate in restoration, rejecting unconditional predestination, which clearly supports the selected answer within the movement's official doctrine.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Divine Principle grounds justification in accepting Christ while fulfilling human responsibility through faith and obedience, strongly supporting the answer, though the dossier does not spell out strict law-keeping in detail.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Divine Principle requires accepting the Messiah and persevering in faith and responsibility; this is official teaching supporting the answer, though the dossier's brief summary leaves the lifelong-perseverance detail implicit.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Divine Principle teaches universal restoration in which all people ultimately reach salvation through Christ's lordship, an official distinctive of the movement that clearly matches the selected answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Divine Principle describes the Unification Church as God's restored community established through the True Parents in 1954, an official self-identification clearly matching the recorded answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Divine Principle teaches that Christendom lost apostolic authority and that true lineage and church were restored, directly and officially supporting the recorded answer with no material qualification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier says Unification ecclesiology has no separate restored priesthood, but notes Christ mediates through True Parents and church ministry, introducing a qualification regarding the answer's exclusive-mediator wording.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Divine Principle commands leaving fallen Christendom to enter God's restored church under the True Parents, an official teaching that directly matches the recorded answer without qualification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Divine Principle stresses spiritual rebirth through receiving Christ and treats water baptism as preparatory rather than saving; this supports the stance but the 'preparatory' wording slightly qualifies the claim that water baptism is unnecessary.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The dossier states Unification practice centers on the Holy Wine and Blessing rather than water baptism, an uncited summary that nonetheless clearly reflects the movement's established ritual practice.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The dossier describes Unification worship as using joyful singing, clapping, and emotional testimony, making expressive worship characteristic, but this is an uncited secondary summary rather than official teaching.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Divine Principle upholds the Second Commandment's prohibition of divine images, excluding religious images of God, which officially supports the recorded answer within the movement's teaching.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Leaning",
+      "flags": ["thin_context"],
+      "rationale": "The dossier contains only an uncited secondary assertion that Unification worship is continuationist and orderly; with no official teaching cited, the basis for the recorded answer is thin.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Divine Principle affirms Jesus' literal virgin birth, Mary's later children, and her ordinary human status without Marian devotion, an official teaching that clearly supports the recorded answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier says Unificationists honor departed believers and pray for ancestors but do not invoke Mary or saints as intercessors; their consciousness in God's presence is not directly addressed, leaving a modest gap.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The dossier states Unification eschatology spiritualizes rapture and tribulation into restoration-age struggles rather than physical removal, an uncited secondary summary that nonetheless strongly indicates the movement's symbolic reading.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Divine Principle teaches immediate entry into the spirit world for growth and service while awaiting bodily resurrection, official teaching that clearly and directly matches the recorded answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Divine Principle depicts hell as a temporary spirit-world condition of separation ending in universal restoration, an official teaching clearly matching the recorded answer without qualification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier says Unification ethics applies biblical principles through Divine Principle, reason, and experience within church guidance, but substitutes Divine Principle for tradition, a scope qualification that leaves the answer only partly supported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The dossier states Unification rejects unguided evolution and affirms God's direct creation while allowing an old cosmos, an uncited secondary summary strongly indicating the selected answer.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The dossier reports Unification ethics permits military service reluctantly to restrain evil, reflecting Moon's anti-communist and restorationist just-war reasoning; this uncited secondary summary strongly indicates the answer.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The dossier says Divine Principle and Unification family teaching treat homosexual attraction and acts as disorder contrary to creation order, official teaching that strongly supports the recorded answer.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Divine Principle harmonizes Scripture with science by treating Genesis symbolically and miracles as natural restoration processes, an official approach of harmonization clearly matching the recorded answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Divine Principle defines the faith life as believing new truth, true worship, and building God's kingdom; this supports doctrine and worship but 'orthodox doctrine' and the omission of kingdom-building leave a qualification.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "Most items rest directly on Divine Principle and are rated Certain; secondary uncited summaries and qualification gaps in the dossier lower the remaining items."
+}

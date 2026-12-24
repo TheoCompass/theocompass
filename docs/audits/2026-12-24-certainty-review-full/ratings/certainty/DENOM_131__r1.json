@@ -1,0 +1,218 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_131",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Dordrecht and Schleitheim confessions stand within mainstream Trinitarian Christianity, and the dossier reports that the Mennonite survey supports the selected Trinitarian formula without noting any qualifying stream.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Anabaptist confessions treat Scripture as the final rule of faith and practice, and the dossier's McGill source explicitly documents rejection of extra-biblical tradition and adoption of sola scriptura.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Mennonite confessions commonly affirm Scripture as God-inspired and trustworthy, and the dossier supports a high view of inspiration; however, uniform commitment to inerrancy of every original word across modern Mennonite bodies is not clearly documented.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier infers from Menno Simons's lack of new visions that public revelation closed while the Spirit still guides believers; this fits Mennonite reliance on Scripture, though the exact public/private distinction is not formally documented.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Leaning",
+      "flags": ["thin_context", "body_may_not_address_question", "scope_or_qualification"],
+      "rationale": "Mennonites value congregational discernment, but the dossier only supports rejection of tradition and sola scriptura, not the local community as definitive interpreter; authority is shared with Scripture, confessions, and wider church bodies.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Leaning",
+      "flags": ["mixed_or_contested", "thin_context"],
+      "rationale": "Mennonite atonement teaching is historically mixed, combining satisfaction and Christus Victor themes, while modern bodies differ sharply over penal substitution; the dossier's generic survey does not show firm or uniform commitment to the legal-penal formulation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Mennonite confessions generally affirm human free will and God's enabling grace, and the dossier supports this salvation stance; the precise claim that grace restores the will for a final choice is not formally documented and emphases vary.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Mennonites strongly emphasize regeneration, obedient faith, and love as the fruit of justification, which the dossier's survey supports; however, official confessions also use forensic language, so the transformative-conditional formulation is not held uniformly.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Mennonite confessions typically teach that believers must persevere in faith and obedience and can fall away, matching the recorded answer; the dossier's Menno citation supports faith before baptism rather than the perseverance clause, and some bodies teach eternal security.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "Mennonite confessions clearly affirm that salvation is found in no name but Jesus, and the dossier draws an exclusivist inference; the stricter timing clause excluding any postmortem opportunity is not directly documented and may vary.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The gathered, voluntary believers' church is a defining Mennonite commitment, expressed in believer's baptism and covenant membership; the dossier's survey supports this ecclesiology, with no material qualification noted.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Mennonites reject episcopal apostolic succession and define the true church by present faithfulness, believer's baptism, and disciplined community rather than a historical chain of bishops; the dossier's survey supports this rejection.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Mennonite teaching upholds the priesthood of all believers, immediate access to God through Christ, and the rejection of priestly intermediaries, saints' mediation, or obligatory institutional structures; the dossier's survey supports this stance.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Historic Mennonites separated from churches they judged corrupt in doctrine and practice, and the dossier supports this stance; modern Mennonite bodies are more ecumenical and apply the principle of separation inconsistently or more narrowly.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Believer's baptism as a public testimony to prior saving faith, not a means of grace, is a core Anabaptist-Mennonite conviction; the dossier's Menno quotation placing faith before baptism supports this directly.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Mennonites strictly reserve baptism for those who personally repent and profess faith, rejecting infant baptism; the dossier quotes Menno Simons opposing infant baptism and placing faith before baptism.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Mennonite worship typically joins orderly preaching, singing, and prayer with strong emphasis on heartfelt conversion and sincerity; the dossier's historical inference supports that combination, though service styles vary considerably among congregations.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "Historic Anabaptist meetinghouses were plain and rejected images as idolatrous, and the dossier infers this remains the Mennonite stance; modern congregations vary in decoration, so uniform exclusion of visual depictions is not fully established.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "Historic Mennonites sought the Spirit's guidance and healing while remaining cautious or restrictive about prophecy and tongues; the dossier's inference supports this non-charismatic expectation, though renewal-influenced and some global Mennonite bodies differ.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "Mennonites honor Mary as Jesus's virgin mother and reject her veneration, consistent with the recorded answer; the dossier does not document the 'Mother of God' title or her later children, where Protestant and Mennonite formulations can vary.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Certain",
+      "flags": ["inference_only"],
+      "rationale": "Mennonite worship and prayer are directed to God alone, with Mary and departed saints treated as examples rather than mediators; this strong contextual inference is not supported by a formal citation in the dossier.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "Historic Mennonite confessions expect one future resurrection and visible return, and predate dispensationalism; the dossier infers rejection of a pretribulation rapture, though some later evangelical Mennonite groups may allow such schemes.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Certain",
+      "flags": ["inference_only"],
+      "rationale": "Mennonite confessions place believers immediately and consciously with Christ after death while awaiting bodily resurrection, rejecting purgatorial purification; the dossier's historical inference reflects a well-established teaching, though it cites no direct text.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Historic Mennonite confessions affirm final judgment and eternal punishment, supporting the recorded view; the dossier also notes later restorationist influence and modern Mennonite bodies are not uniformly committed to eternal conscious torment.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Mennonite ethics are classically rooted in Jesus's teachings, especially the Sermon on the Mount, and discerned in community; the dossier's general surveys support this, though 'local community' understates wider conference and confessional discernment.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Leaning",
+      "flags": ["scope_or_qualification", "mixed_or_contested"],
+      "rationale": "Young-earth creation is common among conservative Mennonites, but mainline Mennonite bodies permit other readings of Genesis, and the dossier's general survey does not establish uniform commitment to six literal days or a 6,000-10,000-year creation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Nonresistance and refusal of military service are constitutive of the historic Mennonite peace witness, affirmed in confessions and the dossier's survey; no material qualification appears in the dossier's presentation.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Leaning",
+      "flags": ["mixed_or_contested", "scope_or_qualification"],
+      "rationale": "Historic Mennonite confessions reject same-sex acts and uphold male-female marriage, but Mennonite bodies are sharply divided today and some fully affirm same-sex relationships; the dossier's inference also does not document the specific distinction between orientation and acts.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Leaning",
+      "flags": ["scope_or_qualification", "inference_only"],
+      "rationale": "Traditional Mennonites submit apparent scientific or historical conflicts to plain Scripture, as the dossier infers, but mainline Mennonite bodies allow critical readings and do not uniformly teach that the Bible is scientifically and historically accurate as written.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Mennonite identity centers on discipleship in a distinct, peaceful community that embodies God's reign; the dossier's survey of nonresistance, separation, and discipleship strongly supports this framing without noted qualification.",
+      "reviewer_confidence": "high"
+    }
+  ],
+  "overall_notes": "Ratings treat Mennonites as the historic Anabaptist-Mennonite mainstream while noting real diversity: mainline bodies often allow more latitude on creation, inerrancy, sexuality, and atonement than conservative conferences. Evidence labeled as historical inference was flagged even where the inferred stance is strong enough for Certain."
+}

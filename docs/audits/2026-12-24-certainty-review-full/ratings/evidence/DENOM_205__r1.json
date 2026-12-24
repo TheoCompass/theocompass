@@ -1,0 +1,278 @@
+{
+  "role": "evidence",
+  "denomination_id": "DENOM_205",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Two official BCS statements are reported as directly teaching one God revealed in three modes, with Father, Son, and Holy Spirit identified in the Leader; the selected option is explicitly covered.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Both primary citations depict the Leader's spoken teachings as ongoing divine revelation with final authority alongside Scripture. The exact claim that new revelation is equal in authority to the Bible is only closely implied.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The sources affirm Scripture as divinely inspired and subordinate it to the Leader's living revelation, but neither citation as described states verbal plenary inspiration or inerrancy of the original text; the specific option is a reviewer inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Both citations report explicit primary teaching that authoritative divine revelation continues through Olumba, supporting ongoing revelation. The further claim that this new scripture equals the Bible in authority rests on the reviewers' implying gloss rather than stated text.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Both primary citations directly place definitive Scripture interpretation in the divinely chosen Leader and his teaching office, explicitly matching a divinely commissioned messenger as the authoritative interpreter. Coverage is explicit and adequate.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_03",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The first citation explicitly describes Christ's death as substitutionary sacrifice bearing sin and punishment, supporting penal substitution. The baptism tract is tangential to that specific claim, and a distinctly legal-penal framing is not shown in the dossier.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Both citation descriptions directly present God initiating salvation while requiring the believer's active obedience and cooperation with grace. The option's specific premise about a weakened but not destroyed will is not explicitly attested in the cited material.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Both primary citations explicitly state that justification is grounded in grace but completed or made effective through strict obedience to the Leader's commands, directly matching the option's foundational grace plus strict obedience structure.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_08",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The baptism tract is reported as explicitly listing water baptism, faith, active love, and church communion as essential salvation criteria, and the sacraments statement reinforces baptism and eucharistic communion; every element of the selected option is covered.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_14",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The citations support explicit faith and baptism as necessary and the Leader's way as God's exclusive path, but neither as described states that no opportunity exists after death; that element of the option is supplied by inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Both official sources are described as directly claiming the Brotherhood is God's one true Church restored in the modern era under the Leader, explicitly supporting the selected stance. Coverage is adequate.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_09",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Both primary citations explicitly teach that apostolic authority was lost and divinely restored through Olumba, with doctrine framing restoration in the Leader rather than an unbroken episcopal succession; this directly supports the denial and restoration claim.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_10",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The citations explicitly support a restored mediator or Leader and an ordained priestly ministry channeling Christ's grace, but the option's additional assertion that departed saints do not pray for believers is not addressed by either source as described.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_19",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "Both official sources are reported as identifying the Brotherhood as God's one restored true Church and other bodies as fallen, with separation framed as duty. The moral-justification question is answered largely by implication rather than an explicit statement.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Both primary citations explicitly teach baptismal regeneration: the baptism tract says water baptism itself grants new birth and washes away sin, and the sacraments statement confirms conferring forgiveness and new birth through immersion. Full direct coverage.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_03",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["single_source"],
+      "rationale": "The BCS Europe sacraments statement is reported as explicitly practicing immersion baptism for converts and infants of believing families alike. The second citation only implies the infant practice, but one explicit primary source covers the whole option.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_05",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Both primary citations explicitly describe worship as vocal, physical, and charismatic expression, directly matching the energetically expressive option rather than quiet or cerebral worship. Coverage is adequate.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_06",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Both primary citations report explicit rejection of religious images and statues, with imageless, barefoot spiritual worship emphasized instead. This directly supports the strict avoidance position.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_08",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Both citations explicitly affirm that prophecy, tongues, and other gifts continue today, and the UK statement describes lively supernatural manifestations. The option's more specific claim of minimal formal oversight and freely flowing ecstatic practice is only loosely implied.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The citations directly support Mary as an ordinary earthly mother whom BCS does not invoke, and rejection of perpetual virginity implies she had other children. That last detail is an implication rather than an explicit statement in the dossier.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Both citations directly support the stance: Mary and departed saints are not invoked or specially reverenced, and the second describes saints as conscious with God yet not proper objects of prayer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_02",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Both primary citations report explicit symbolic or spiritualized teaching about rapture and tribulation, explicitly rejecting a future pre-tribulation removal. The option's added details about political liberation and good versus evil are not evidenced but are peripheral.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Both primary citations explicitly affirm reincarnation, describing the soul's rebirth into earthly life as part of the salvation journey and path to Christhood. The selected option is directly and fully covered.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_07",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Both primary citations explicitly present hell as temporary remedial purification ending in universal salvation rather than eternal torment, directly matching the selected option. Coverage is full.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The citations describe moral guidance as Spirit-led, but the first locates inward leading as mediated through the Leader's teachings and the second is a broad worship gloss; neither firmly establishes immediate personal revelation as the primary ethical source.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Both citations support literal, historically authoritative Genesis and a six-day creation over evolution, but neither as described states a young earth or a 6,000 to 10,000 year timeframe; that recent-creation element is inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "Neither citation documents an explicit ban on military service or lethal force; the Europe statement's vegetarianism and live-and-let-live ethic and the UK's peaceful discipleship are asked to imply absolute non-resistance, a substantial reviewer inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated", "inference_overreach"],
+      "rationale": "The sole citation is an inferred reviewer assertion linking conservative biblical literalism and Nigerian context to a rejection of same-sex attraction. No written source, explicit teaching, or argument is cited, so the specific culpability-of-desire claim is unexplained.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Both primary citations explicitly treat Scripture as factually accurate in history and science and read Genesis and miracles literally, directly supporting the option's as-written accuracy stance.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "MET_04",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["inference_unstated", "partial_coverage"],
+      "rationale": "The citations show peaceful, embodied discipleship such as vegetarianism and live-and-let-live ethics, but both descriptions themselves say this merely implies a counter-cultural reign of God. The option's specific community-embodying-reign framing is a reviewer inference.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "Most items rest on explicit official BCS teaching and rate strong. Weaker items are those where reviewer glosses (implied authority, ethical or symbolic inferences) carry the specific option, and the single inferred-only item on same-sex ethics lacks any cited text."
+}

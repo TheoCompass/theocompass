@@ -1,0 +1,218 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_203",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier directly reports Shincheonji's books teaching that Jesus is the adopted Son rather than God, a defining doctrinal claim with no qualification or contrary signal.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Shincheonji's official site presents its promised pastor as the one who alone interprets Scripture, making his teaching decisive; the dossier gives no indication of any qualifying or competing authority.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context"],
+      "rationale": "A summary of Shincheonji doctrine reports verbal inspiration of every biblical word, clearly indicating the position, but the dossier offers only this secondary summary without official formulation or detail.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Shincheonji's promised-pastor doctrine assigns Lee Man-hee authoritative ongoing revelation from Jesus for the final age; this distinctive teaching is stated directly and consistently as central to the movement.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The official organization page presents the promised pastor as divinely chosen to interpret Scripture authoritatively and govern the church, a clear, central claim with no qualification in the dossier.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Leaning",
+      "flags": ["thin_context"],
+      "rationale": "The dossier says only that Shincheonji retains Christ's atoning death as a basis of forgiveness; it does not specify penal or legal substitution, leaving the precise atonement model ambiguous.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Leaning",
+      "flags": ["inference_only"],
+      "rationale": "The dossier states salvation involves receiving and obeying the Gospel, from which human response is inferred, but it does not directly address natural human capacity or the need for special inward enablement.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The dossier reports justification tied to Christ's work completed through obedient faith and the promised pastor's mediation, strongly suggesting grace plus strict obedience, though without laying out the exact foundational-grace formulation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier states Shincheonji's gospel requires receiving the word and enduring faithfully to the end rather than a single faith decision, directly matching the recorded answer with no qualification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier clearly says Shincheonji's gospel excludes other paths and requires faith in Christ through the promised pastor, but it does not address whether postmortem opportunity exists, leaving part of the stance unverified.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The official site presents Shincheonji as God's restored true church organized into twelve tribes, a direct self-description matching the answer with no qualification or mixed signal in the dossier.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The official organization page teaches that apostolic authority was lost and restored in Lee Man-hee as promised pastor of the new era, directly supporting the recorded stance without qualification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The dossier describes a lone promised pastor rather than a restored priestly order, with Christ mediating through the church's teaching ministry, supporting the answer though the precise sacramental wording is only implied.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The official site depicts Shincheonji calling people out of fallen churches into its restored twelve-tribe community under the promised pastor, directly matching the recorded separation stance with no qualification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The dossier states Shincheonji treats baptism as public testimony after receiving the word and not as regeneration, closely matching the recorded answer, though the report is brief and secondary.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier directly reports that Shincheonji baptizes converts after their confession and acceptance of its word, restricting the rite to conscious believers, matching the answer without qualification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The dossier says Shincheonji's worship centers on ordered Bible teaching and Revelation interpretation, prizing doctrine over emotional spontaneity; this strongly indicates the stance but does not explicitly address reverence or discouraging displays.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier states Shincheonji avoids icons and religious images in worship spaces, tied to its literal reading of the Second Commandment, a clear and unqualified report matching the selected answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier says Shincheonji treats apostolic miraculous gifts as ended, locating supernatural authority instead in the promised pastor's inspired interpretation, directly matching the recorded position without qualification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier reports Shincheonji treating Mary as Jesus' ordinary mother with other children and rejecting perpetual virginity, divine maternity, and invocation, matching all parts of the recorded answer without qualification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The dossier says Shincheonji expects faithful dead to be conscious with God yet does not invoke Mary or saints as intercessors, supporting the answer, though special reverence is not addressed explicitly.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier states Shincheonji reads Revelation's rapture and tribulation as fulfilled symbolic events centered on the promised pastor and twelve tribes, a core interpretive stance directly matching the answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The dossier directly reports that Shincheonji teaches the dead remain unconscious until the resurrection and denies immediate entry into heaven, matching the answer, though the summary is brief and secondary.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier states Shincheonji warns of eternal conscious punishment for the wicked while reserving salvation for the sealed twelve tribes, directly matching the selected answer with no qualification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier grounds Shincheonji's ethics in biblical commands interpreted by the promised pastor; this supports Scripture's authority but qualifies 'alone', since the messenger's interpretation is also decisive.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier explicitly says Shincheonji reads Genesis creation as an inspired theological framework rather than literal science, with parabolic and fulfillment meaning, matching the recorded answer without qualification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Leaning",
+      "flags": ["scope_or_qualification", "official_vs_practice_ambiguous"],
+      "rationale": "The dossier notes Shincheonji has no binding just-war discipline and merely permits reluctant service under civil authorities, so the precise 'only to restrain greater evil' rationale is not firmly established as official teaching.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The dossier reports Shincheonji's conservative sexual ethics treats same-sex attraction and acts as sinful, directly matching the recorded answer, though the evidence is a brief secondary characterization without official wording.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier says Shincheonji reads difficult biblical accounts as symbolic parables whose hidden meaning the promised pastor reveals rather than literal history, supporting the answer, though 'purely symbolic myths' may overstate scope.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier states Shincheonji emphasizes separating from worldly churches and pursuing strict holiness through obedience to the promised word, directly supporting the recorded answer with no qualification.",
+      "reviewer_confidence": "high"
+    }
+  ],
+  "overall_notes": "Ratings rest on a single dossier excerpt per item. Core distinctive Shincheonji claims, especially official-site material on the promised pastor and restored church, are rated Certain; secondary counter-cult summaries and precisely worded atonement, free-will, worship-emotion, and military-ethics options are moderated."
+}

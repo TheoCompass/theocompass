@@ -1,0 +1,218 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_093",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "A dissertation and an encyclopedia overview both record the movement's denial of the Trinity and Christ's divinity, supporting a created human Messiah; exact Christology wording rests on scholarly reconstruction.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Two scholarly overviews report the heretics' appeal to Scripture over church tradition and rejection of ecclesiastical authority, though the formal sola Scriptura formulation is an inference from that stance.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The only excerpt explicitly concedes no surviving source states any formal inspiration doctrine; verbal inerrancy is inferred solely from literalist law-observance, leaving the specific mechanism of inspiration unattested.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The excerpt says no text directly addresses the question; cessation is inferred only from rejection of church tradition and icons, so the stance is plausible but not documented.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "An encyclopedia overview and an Oxford thesis both describe rejection of ecclesiastical hierarchy and insistence on individual Scripture reading, strongly indicating the believer's personal interpretive responsibility, though the formal 'ultimate interpreter' wording is elaborated.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The only excerpt infers an exemplary view merely from Unitarian rejection of atoning divinity; no source describes the movement's own theology of the cross, so the specific inspiring-love meaning is a weak extrapolation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "Observance of Torah suggests human obedience over monergism, but the dossier nowhere states the stronger claim that salvation rests entirely on unassisted moral effort without any need of grace.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context"],
+      "rationale": "The excerpt directly characterizes law-centered Judaizing piety as treating grace as a foundation completed by strict obedience to the Torah, matching the recorded answer; it is a single interpretive summary rather than a cited text.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context", "scope_or_qualification"],
+      "rationale": "The single excerpt notes the movement's stress on inward repentance but also its law observance, which sits awkwardly with the option's 'faith and repentance alone'; sacramental independence is inferred, and the precise soteriology is not documented.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Not Sure",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The excerpt only speculates that a Messiah-centered Unitarian sect 'would still retain' exclusive faith in Christ; no source attests the movement's view of non-Christians' fate or post-death opportunities.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "Rejection of priestly hierarchy and monasticism only suggests a gathered voluntary community; no excerpt describes congregational structure, covenant membership, or believers' baptism, so the ecclesiology is an inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "An overview and an Oxford thesis both report repudiation of the Orthodox hierarchy and episcopal succession as corruption, which directly supports treating apostolic lineage as irrelevant to a church's validity, though the wording is summarised.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Rejection of priesthood and saint veneration directly implies believers' unmediated access to God; the dossier does not separately state Christ's sole mediation, but the anti-clerical evidence is consistent and widely reported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context"],
+      "rationale": "The excerpt states that anticlerical sectarians regarded the official church as doctrinally corrupt and idolatrous, making separation justified, which matches the recorded answer directly, though it rests on one summary.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "Rejection of icons, priesthood and external sacramental apparatus implies an inward emphasis, but the dossier never directly says water baptism was rejected as unnecessary, so the specific claim rests on inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The excerpt only says denial of water baptism's necessity 'likely' means the group practiced no physical baptism at all; that speculation does not firmly establish actual practice or rejection of any recipient.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The excerpt states that iconoclastic, anti-liturgical sectarianism favors austere worship centered on objective biblical truth rather than images or emotion, closely matching the answer, though the fine detail about duty over feelings is expanded.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "An encyclopedia overview and a Gale encyclopedia entry both record the Judaizers' iconoclastic rejection of religious images and icon veneration, giving strong attestation to strict avoidance of images in worship, though household application is unstated.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The excerpt relies on a general pattern among sectarians denying church tradition; it records no source for this movement's view of prophecy, tongues, or healing, so cessation is plausible but thinly supported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The excerpt only says the movement 'probably' treated Mary as a natural human mother without virginal status; that is speculation from anti-Marian and Antitrinitarian posture, not evidence that the virgin birth was denied as non-literal.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "Rejection of saint veneration and churchly mediation supports the departed having no active role, but the further claim that they are unconscious until resurrection is not stated anywhere in the dossier and appears to be inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The excerpt only says the sect 'likely' read rapture and tribulation symbolism spiritually; no surviving text is cited, so the specific entirely-symbolic disavowal of premillennial events is a tentative inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The excerpt says the sect 'probably held' soul sleep, generalizing from Old Testament orientation; no source specifically attests this movement's teaching on the intermediate state, so the answer is a reasonable but thin inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The excerpt only calls Unitarian literalists 'inclined toward' annihilation rather than eternal torment; that tendency is compatible with the recorded answer but falls short of a settled teaching of this specific body.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context"],
+      "rationale": "The excerpt directly describes law-observant Biblicism as treating Scripture's explicit commands and principles as the sole direct source of moral decisions, matching the option closely, though it is one interpretive summary without cited text.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The excerpt itself notes no surviving cosmological text; young-earth six-day creation is inferred solely from literalist Genesis reading, so the specific literal-days and recent-creation answer is only plausibly held.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Not Sure",
+      "flags": ["thin_context", "body_may_not_address_question"],
+      "rationale": "The excerpt admits no record survives of this movement's military ethics and that evidence is thin; a general Old Testament precept cannot establish the specific conscience-based permissiveness recorded, so the body's stance is unknown.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context", "scope_or_qualification"],
+      "rationale": "Torah-based rigorism may imply condemnation of same-sex acts, but the excerpt says the sources never discuss sexuality; moreover it gives no basis for the distinct claim that same-sex attraction itself is sinful.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The excerpt notes no source records the movement's science hermeneutic; biblical scientific and historical accuracy is extrapolated from literal Torah observance, so the specific inerrancy-in-science answer is an inference from thin evidence.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The excerpt states that rejection of churchly mediation and sacraments points to sectarian separation from worldly corruption for strict holiness, closely matching the answer, though this is an interpretive inference from antisacramental and anti-clerical traits.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "Core anti-Trinitarian and iconoclastic stances are well attested by multiple sources. Most ethical, eschatological, and ecclesiological details rest on single-source inferences hedged with 'likely', 'probably', or 'implies', warranting Leaning or Not Sure; one item is explicitly unattested."
+}

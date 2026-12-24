@@ -1,0 +1,278 @@
+{
+  "role": "evidence",
+  "denomination_id": "DENOM_120",
+  "reviewer_label": "r2",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "indirect",
+      "flags": ["citation_mismatch"],
+      "rationale": "Both citations establish only that UUs are non-creedal and hold diverse views of God; neither states or implies the two specific options about the Trinity or a created Messiah. The dossier supports pluralism, not the recorded stance.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Fifth Principle explicitly affirms conscience and democratic process; the free-search source adds reason and experience. Together they support the stance, though the claim that these are the 'final test' is a modest step beyond the wording.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Both secondary citations describe Scripture as human religious testimony and a witness that may become authoritative in encounter. They cover both selected options, though the claims are generalized about UU diversity rather than official teaching.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The sources indicate evolving, time-shaped Principles and continuing personal insight but never teach that public revelation closed with the apostles. The 'closed public revelation' clause is unsupported and arguably in tension with evolving understanding.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["inference_unstated", "partial_coverage"],
+      "rationale": "The Fifth Principle locates moral authority in conscience and democratic process, and the free-search source excludes creedal control; neither addresses Scripture interpretation directly. The application to interpreting Scripture is a reasonable but unstated inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Both citations explicitly describe UU readings of the cross as moral example or transforming love and as diverse symbolic interpretations. They cover both options, though as common secondary descriptions rather than binding teaching.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["inference_overreach", "partial_coverage"],
+      "rationale": "The sources affirm human moral agency and reject original sin, but they do not support the absolute claim that salvation rests entirely on unassisted effort without divine grace. That strong 'completely natural autonomy' conclusion overreaches the cited diversity and agency language.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "Article II and BFUU support transformation and lifelong character formation, but neither mentions grace or good works as required, nor sharing in God's life. Both selected options are therefore covered only loosely by indirect language.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["inference_unstated"],
+      "rationale": "The cited Principles and Article II establish compassion, love and justice as central commitments, but not that ethical living is what saves or is required for salvation. The soteriological conclusion is an inference the sources do not state.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "Pluralism and diversity support the first option, but the second option's inner spiritual awakening is not addressed. The sources also describe varied views of Jesus rather than a single settled stance, leaving one selected option unsupported.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The Second Principle establishes justice and compassion as communal commitments, and BFUU describes congregations around search and service. Neither supports 'primarily social justice and healing' as the Church's fundamental nature; healing and prophetic framing are absent.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "Both citations argue from silence, noting no episcopal lineage or merger mention, and BFUU documents congregational autonomy. That supports rejecting episcopal necessity loosely, but not the further claim that unbroken succession is irrelevant or faithfulness alone marks a church.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "Direct access to the divine without priestly mediation is supported. The first option's 'Christ alone mediates' clause is not supported and sits uneasily with the second option's no external mediator; coverage is therefore only partial.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_19",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "Conscience, dissent and justice commitments give a reasonable basis for separating from unjust or abusive churches, but the sources never address separation for mission or faithfulness. The first selected option is entirely unsupported, and the second requires inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "BFUU explicitly says rituals like baptism are valued as community practices rather than saving requirements, and WorshipWeb denies any binding saving claim. Both citations support the stance, with only the secondary and general nature of the descriptions as limits.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_03",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "indirect",
+      "flags": ["citation_mismatch"],
+      "rationale": "The sources say baptismal practice is diverse, congregational and sometimes replaced by dedication; they do not support rejecting infant baptism or requiring an age of accountability. The cited material better fits a no-fixed-practice stance, so support is weak.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The sources support engaging heart and feeling alongside mind in worship, but say nothing about sincerity being required or the service remaining structured and orderly. The match to the selected option's two specific elements is only partial.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_06",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "Only an unsourced reviewer inference is offered. Inherited Protestant iconoclasm does not by itself establish that contemporary UUs permit art solely as decoration and forbid devotional images; the premise and application are both unverified.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_08",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "A bare inferred generalization, with no cited source, that UU spirituality is non-charismatic. The qualification that openness to mystery allows divine action is asserted rather than argued, leaving the specific stance thinly grounded.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_20",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "The row relies entirely on an unsourced generalization about UU naturalistic theology. It does not document rejection of Mary's perpetual virginity, her other children, or avoidance of invocation, and treats a non-creedal body as holding one view.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_21",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach", "single_source"],
+      "rationale": "Only an unsourced inference that UUs honor Mary and saints merely as examples and pray to God alone. It offers no document or reasoning for the honored-but-not-invoked distinction, and its 'if at all' wording concedes uncertainty.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_02",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "No source is cited; the rejection of literal rapture and tribulation schemes and the symbolic reading rest only on the reviewer's summary of typical UU interpretation. The inference is plausible but unsupported and unexplained.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "The inferred summary explicitly says UU has no doctrine, with humanists expecting consciousness to end and theists hoping for continuing presence. That supports both options as internal diversity, but not the unqualified dual stance recorded; the inference has no cited source.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["inference_overreach"],
+      "rationale": "BFUU notes views ranging from symbolic to remedial and universalist, so both elements have some support. The second basis is inference only, and neither source shows the body adopting both rather than tolerating diversity.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Primary UUA sources place love, justice and compassion at the center of ethics. They do not mention harm reduction or the priority over biblical rules, so those parts are minor gaps, not direct support.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_05",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["inference_overreach"],
+      "rationale": "BFUU says members may accept evolution as guided by God or as unguided natural process, and the inferred basis adds Genesis as myth. This supports both options only as allowed diversity, not as a combined stance; the second part is unsourced inference.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_06",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Fifth Principle establishes conscience and democratic process, and BFUU explicitly leaves military service to individual conscience, permitting serving or refusing. Support is explicit and consistent, though the primary source is general rather than war-specific.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "Article II supports inclusion and love but does not mention same-sex marriage or ordination; the fuller claim rests on an inferred citation about General Assembly actions. The answer is plausible but only partly supported by the cited material.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "BFUU documents diverse approaches including historical criticism and symbolic readings of Genesis, and the inference supplies human errors and theological metaphor. The sources support both options loosely but not the claim that narratives are purely symbolic, so coverage is partial.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Sixth and Second Principles explicitly center peace, liberty, justice and compassion as defining commitments, grounding social transformation as central to UU life. The specifically Christian framing and 'systemic change' wording are modest extensions beyond the cited principles.",
+      "reviewer_confidence": "high"
+    }
+  ],
+  "overall_notes": "Most direct-answer rows cite UUA principles or secondary UU explainers that support general commitments, not specific doctrinal options. Ten rows rest on unsourced inference; several multi-option answers import internal UU diversity into a single recorded stance. Grades reflect citation fit, not whether the selected position is plausibly UU."
+}

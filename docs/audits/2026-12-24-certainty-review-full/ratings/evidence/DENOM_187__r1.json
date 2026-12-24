@@ -1,0 +1,278 @@
+{
+  "role": "evidence",
+  "denomination_id": "DENOM_187",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Both cited belief statements explicitly affirm one God as Father, Son, and Holy Spirit—three coeternal, equal persons—directly matching the sole selected option without needing inference.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "One summary ascribes an authoritative interpreting role to the Spirit of Prophecy, but the second calls Scripture the sole rule of faith and practice; the claim that a messenger is essential to interpret correctly remains the reviewer's inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_02",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The official statement that prophets wrote in their own words under divine inspiration directly supports human wording, though the dossier frames this as guidance of thought rather than an explicit denial of verbal inspiration.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Fundamental Belief 18 explicitly affirms the continuing prophetic gift within the church and its subordination to Scripture, and both cited summaries state this selected stance directly.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The cited statements support Ellen White's authoritative guidance for doctrine and practice, but the stronger claim of a uniquely binding interpreter—and the governing-body alternative—is not explicitly established by the dossier.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Both official statements describe Christ bearing sin as substitute and sacrifice satisfying divine justice, directly covering the penal-substitution option; no important element is left to inference.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_06",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The sources explicitly describe grace renewing the will and enabling a free response, but the prior claim that people cannot choose God on their own is only implicit in the same statements.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The sources support justification by faith as God's declaration through Christ, but the added conditions—that the standing is conditional and can be lost through abandoning faith—are not shown in the cited statements.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "Both statements present persevering faith and obedience as the fruit and pathway of salvation, but they do not explicitly teach that continued salvation is conditional on persevering to life's end.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "Christ as sole Savior is explicitly supported, and one summary mentions grace toward those ignorant of the gospel; the second citation covers only Christ's mediation and the gospel mission, leaving the second half thinly supported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The sources describe the visible organized church and the spiritual body of the redeemed, but the specific visible/invisible-elect distinction, including hypocrites in the visible church, is not stated in the cited summaries.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["inference_unstated"],
+      "rationale": "The cited statements ground church authority in Scripture and divine calling rather than episcopal succession, but they do not directly address whether an unbroken historical line is required; the denial is inferred from silence and alternatives.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The cited belief statements explicitly present Christ as sole mediator and high priest who gives believers direct access to the Father, covering every element of the selected option.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_19",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "indirect",
+      "flags": ["citation_mismatch", "inference_unstated"],
+      "rationale": "The cited materials concern internal unity, membership discipline, and standards for members; nothing in the dossier shows a formal protocol or duty to separate from a church body over tolerated doctrinal error.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Both summaries present baptism as a public testimony and outward symbol of an inner conversion worked by grace, directly supporting the option; the stronger denial that it conveys any saving grace is implied rather than stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_03",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Both the belief statement and the Church Manual restrict baptism to repentant believers who personally profess faith in Christ, directly matching every element of the selected option.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["inference_unstated"],
+      "rationale": "The sources describe orderly, reverent worship with preaching, music, and prayer, but they do not explicitly teach that emotion is valid yet truth and order must lead; that balance is inferred from liturgical emphasis.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["citation_mismatch", "inference_unstated"],
+      "rationale": "The dossier reports that worship is oriented to God's Word and Christ rather than visual aids, but neither summary clearly states a rule permitting art as decoration while forbidding devotional use; the specific distinction is inferred.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "WOR_08",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Both sources affirm spiritual gifts continuing in every age, including prophecy and healing, under biblical order; the precise limits placed on tongues are less clearly documented.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The sources support Christ's birth through Mary and worship directed to Christ alone, but they do not address her having further children or the rejection of praying to her; two of three elements are inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Fundamental Belief 26 and the official statement explicitly teach unconscious sleep until resurrection and exclude invocation of the dead, directly supporting every element of the selected option.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_02",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "indirect",
+      "flags": ["inference_unstated"],
+      "rationale": "The statements place Christ's visible return after a period of final crisis, which supports endurance through tribulation, but denial of a secret pretribulation rapture is an implication not expressly stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Both cited official statements explicitly teach that the dead remain unconscious in sleep awaiting Christ's return and the bodily resurrection, directly matching the selected option.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_07",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The cited Fundamental Beliefs and official PDF explicitly describe the wicked being completely consumed and destroyed rather than eternally tormented, directly supporting annihilation and cessation of existence.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The sources present Scripture as the infallible standard testing all moral experience, supporting its primacy; the strong claim that explicit commands and principles alone are sufficient for every ethical situation is not fully spelled out.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Both sources affirm creation in six literal days and a recent creation record with a global flood, but the specific 6,000–10,000-year range and the appearance-of-age allowance are not documented in the dossier.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The cited guidance encourages noncombatant service and conscientious objection, which supports the general direction; it does not show that military service is restricted to noncombatant roles only, a stronger claim than encouragement.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The sources support heterosexual marriage as the only setting for sexual intimacy and church discipline for homosexual practice, but they do not explicitly distinguish same-sex attraction as non-sinful from acts as sinful.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Both sources present Scripture as trustworthy in history and treat creation and flood as accurate history, supporting the stance; the stronger claim that all scientific statements are accurate as written is only implied.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The cited belief statements connect saving grace, growth in Christ, and sharing the gospel, supporting both personal relationship and disciple-making; the framing of these as the primary description of Christian life is a mild synthesis.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "Explicit belief statements generally earn 4. Grades drop where citations overstate: separation from churches (E14) and decorative images (E18) look unsupported; several options add conditions (loss of justification, perseverance, noncombatant-only service, attraction/acts distinction) not documented in the dossier."
+}

@@ -1,0 +1,278 @@
+{
+  "role": "evidence",
+  "denomination_id": "DENOM_044",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Léglu–Rist–Taylor sourcebook explicitly reports two opposing principles, a good spirit against evil matter, directly matching the single selected option. No inferential gap appears in the recorded basis.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["inference_unstated", "single_source"],
+      "rationale": "Wikipedia's overview reports rejection of Old Testament and Catholic authority and dualist spiritual interpretation of Scripture. That implies inward illumination guides reading, but it does not establish direct revelation as the ultimate authority over Scripture.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_02",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated", "inference_overreach"],
+      "rationale": "Only a reviewer inference is recorded, acknowledging no formal Cathar inspiration doctrine. Allegorical reading and rejecting the Old Testament do not thereby support the specific two-part claim of inerrancy in salvation and fallibility elsewhere.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "indirect",
+      "flags": ["inference_unstated", "partial_coverage"],
+      "rationale": "The primary inquisitorial accounts describe sacrament rejection and consolamentum, noting merely that Cathars claimed no new public revelation. This absence does not establish that public revelation is closed while private guidance continues; the link is unstated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "source_hostile_or_polemic"],
+      "rationale": "Bernard Gui reports Cathar bishops and Perfects exercising teaching authority over believers. This supports ordained leaders as interpreters, but does not show their interpretation is the only binding one or that they are divinely commissioned.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The sourcebook's texts present a docetic Christ whose death was only apparent, explicitly concluding the cross symbolizes spiritual truth rather than literal sacrifice. The move from docetism to symbolic meaning is a minor, stated interpretive step.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated"],
+      "rationale": "A reviewer inference derives cooperation with grace from consolamentum, asceticism and liberation from matter. Those premises support human cooperation in salvation, but recasting it as a weakened will cooperating with divine grace is an unstated theological inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "Two credible sources tie salvation to consolamentum and strict ascetic obedience, supporting obedience completed in salvation. The option's foundational-grace framing is not directly evidenced; the mapping onto Cathar dualism is partly interpretive.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The master's thesis describes consolamentum as spiritual baptism and inner enlightenment needed for salvation. This supports an inward enlightenment requirement, though the option's divine light present within all people and following it is only partly covered.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "indirect",
+      "flags": ["inference_unstated", "partial_coverage", "single_source"],
+      "rationale": "Wikipedia's dualism and reincarnation overview only implies eventual restoration of spirits. It does not support Christ as sole Savior, a distinctly Christian claim; the universalist conclusion is the reviewer's inference from a general tertiary source.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "source_hostile_or_polemic"],
+      "rationale": "Bernard Gui and Raynaldus describe a separate sect of Perfects and believers claiming to be the true spiritual Church. That supports a distinct community, but not the option's gathered, personally baptized, covenanted voluntary believers.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["inference_unstated", "partial_coverage"],
+      "rationale": "Inquisitorial accounts say Cathar bishops and Perfects handed on dualist teaching, and note no Catholic episcopal succession claim. Positive support for ordained teachers exists; the argument from absence about succession is indirect and does not establish faithful teaching alone counts.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["source_hostile_or_polemic"],
+      "rationale": "Inquisitorial accounts report Cathars rejecting Catholic priesthood and sacraments, holding believers approach God through Christ without priestly mediation. This explicitly matches the stance, though the hostile source does not detail Christ alone as formal doctrine.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_19",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "Bernard Gui reports Cathars condemning the Roman Church as corrupt and demanding believers abandon it for their own sect. This supports separation from a fallen church, though the one restored true church detail is supplied by the option rather than the citation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Both the primary inquisitorial accounts and Kenagy's thesis explicitly report Cathars rejecting material water baptism and administering consolamentum as true spiritual baptism. The single selected option is directly and adequately covered by two credible sources.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_03",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The sourcebook's ritual texts and depositions show rejection of physical water baptism, with consolamentum conferring spiritual rebirth; Kenagy's thesis agrees. This directly and adequately supports the claim that physical water baptism is practiced for no one.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The sourcebook presents austere Cathar worship and consolamentum centered on spiritual truth rather than sensory or emotional display. This supports solemn, non-emotional worship, but objective truth and the duty-versus-feelings framing are only partially reflected.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Sourcebook texts and depositions show Cathars rejecting Catholic images, crosses and material devotional aids. This directly supports avoiding religious images, though the broader claim of all depictions everywhere and the idolatry-commandment rationale are not explicitly evidenced.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated", "inference_overreach"],
+      "rationale": "The basis is a reviewer inference that Cathar emphasis on Perfects and consolamentum means charismatic gifts were not expected but not denied. That argument from silence does not show the stance; no cited text addresses prophecy, tongues or healing.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The sourcebook's texts explicitly present a docetic Christ whose heavenly body came from God, making Mary merely the vessel of his humanity. This directly covers the selected option; the pipe analogy is unstated but not needed for the stance.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_21",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Inquisitorial accounts report Cathars rejecting invocation of saints and departed believers, honoring them only as examples rather than intercessors. This directly supports the stance, though pray only to God is implied rather than explicitly stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "indirect",
+      "flags": ["inference_unstated", "inference_overreach", "citation_mismatch"],
+      "rationale": "Wikipedia's dualist spiritualizing overview only implies a non-literal rapture; it never addresses the rapture or tribulation as a specific doctrine. Applying medieval dualism to modern dispensational categories is an unstated, fragile inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The sourcebook's inquisitorial depositions explicitly report belief in transmigration of souls, with spirits repeatedly reborn in bodies until liberated. This directly and adequately matches reincarnation into a new earthly life; the strong secondary label fits.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["inference_unstated"],
+      "rationale": "Wikipedia's dualism and reincarnation overview only implies hell functions as remedial purification leading to universal salvation. That is the reviewer's inference; the cited summary does not state a doctrine of temporary hell, and the link is inferential.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "indirect",
+      "flags": ["citation_mismatch", "inference_unstated"],
+      "rationale": "The thesis describes strict ascetic commandments and renunciation of marriage, meat and oaths as Cathar morality. It does not show Scripture's explicit commands and principles alone are the ethical source; that sola scriptura framing appears supplied without support.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "evidence_grade": 0,
+      "support": "none",
+      "basis": "none",
+      "flags": ["no_usable_source", "citation_mismatch"],
+      "rationale": "The citation reports two eternal principles, a good God and an evil creator of matter, which actually supplies a substantive origin doctrine rather than explaining silence. No reason for blankness or rejection of the question's premise is offered.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The sourcebook portrays Perfects rejecting violence, oaths and military service as worldly evil. This supports a pacifist stance for Perfects, but the selected option's universal requirement for all Christians is not evidenced and likely overextends the cited material.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "Sourcebook texts and depositions condemn marriage and procreation as material entanglement, requiring sexual abstinence for Perfects and ideal believers. That supports ascetic celibacy for an elite, but falls short of the selected option's universal prohibition for everyone.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The sourcebook describes Cathar allegorical dualist interpretation treating physical history and science as irrelevant to saving spiritual truth. This directly matches the selected option; science is anachronistic language but the recorded source description states the substance.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "Inquisitorial accounts describe Cathar Perfects separating from the material world through strict asceticism, poverty, chastity and worldly renunciation. That directly supports separation for Perfects, but the selected option generalizes the Christian life beyond the cited Perfects.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "Most items rely on the Léglu–Rist–Taylor sourcebook or inquisitorial primary sources and directly support the recorded stances. The weakest are inferred rows on scriptural inspiration, revelation, charismatic gifts, eschatology and ethics, plus the unexplained silence on origins."
+}

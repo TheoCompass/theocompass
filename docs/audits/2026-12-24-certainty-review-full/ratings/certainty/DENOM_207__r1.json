@@ -1,0 +1,218 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_207",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification", "inference_only"],
+      "rationale": "Two independent overviews present COG&SOC as Trinitarian and Christian-aligned, but the packet also stresses a diverse movement, so the Trinitarian stance is well indicated yet not uniformly documented across all bodies.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Masorti Journal and Encyclopedia.com both tie COG&SOC authority to Crowdy's prophetic calling, making final interpretive authority in a divinely appointed messenger strongly indicated, though later leadership variation leaves scope limits.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The dossier only shows reverent, Bible-centered use of both Testaments; no source states plenary verbal inspiration or inerrancy, so verbal guidance is a plausible inference from Biblicism rather than documented teaching.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Crowdy's 1892 calling and Ben Ammi's Gabriel revelation are presented as continuing authoritative prophecy, strongly indicating the stance, though the sources do not define how ongoing prophecy is regulated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Both citations locate binding interpretation in Crowdy's prophetic office and COG&SOC leadership rather than private readers, a clear though indirect signal of interpretive authority vested in a chosen messenger or body.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "Only general Christian roots and New Testament use are cited; neither source mentions penal substitution or divine wrath, so the atonement specifics rest on an inferential chain from generic Christian identity.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The dossier notes covenant obedience and Bible-centeredness, which weakly favors human cooperation, but says nothing about whether natural capacity suffices or inward grace is needed; the specific stance remains fitted mainly by inference.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Torah observance alongside Christian faith is attested, making grace completed by strict obedience strongly indicated, though neither source spells out the exact relationship between foundational grace and meritorious law-keeping.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Both sources depict law-observant, covenant-keeping religion; continued perseverance through obedience is therefore strongly indicated, even without explicit teaching on whether initial faith can be lost.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification", "inference_only"],
+      "rationale": "COG&SOC's Christian alignment is attested, supporting exclusive salvation through conscious faith in Christ, but the movement's breadth and the absence of direct statements on exclusivity leave a scope limitation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Encyclopedia.com calls COG&SOC a restored Israelite church and Masorti ties its founding to Crowdy's calling, strongly implying belief in God's one restored end-times church, though the explicit claim is inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "COG&SOC's origins in prophetic restoration and its rejection of inherited church authority strongly indicate denial of unbroken episcopal succession, though no source directly addresses apostolic succession.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "Christian foundations and direct believer access are inferred from Protestant-leaning sources, but nothing explicitly rejects a mediating priesthood or defines Christ's sole mediation; the dossier offers only indirect support.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Black Hebrew Israelites are described as separatist restorationists leaving fallen churches for a restored Israelite body, strongly indicating the stance, though the sources do not detail a formal separation procedure.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The citations show Christian sacramental practice but never state whether baptism conveys grace or merely symbolizes salvation; testimony-only baptism is an assumed Protestant inference with thin documentation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "Sources note Christian origins and non-Catholic practice but do not discuss infant baptism or a credible profession of faith; believer's baptism is therefore a plausible inference, not an established teaching.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Black Hebrew Israelite worship is described as lively, communal, and African American church-based, making highly vocal and physically expressive worship strongly indicated, although neither source details specific practices.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Leaning",
+      "flags": ["inference_only"],
+      "rationale": "Old Testament orientation and generic Protestant iconoclasm are invoked, but no source states that all religious images are prohibited; strict avoidance rests on an inferred chain rather than documented teaching.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "Spirit-filled worship is mentioned, suggesting gifts remain active, but careful order and evaluation of prophecy are not documented; the specific ordered-practice formulation is largely inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Non-Catholic, Protestant-leaning Christian sources support treating Mary as Jesus' ordinary mother with other children and rejecting prayer to her, though the evidence is indirect and not a formal doctrinal statement.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "Sources only imply a non-Catholic stance rejecting prayers to saints; whether departed believers are conscious with God or actively intercede is not addressed, so the specific middle position remains largely inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Not Sure",
+      "flags": ["thin_context", "inference_only", "body_may_not_address_question"],
+      "rationale": "The dossier offers no teaching on rapture timing; a general reference to heaven and hell and Old Testament orientation cannot indicate whether the Church escapes or endures future tribulation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Not Sure",
+      "flags": ["thin_context", "inference_only", "body_may_not_address_question"],
+      "rationale": "Nothing in the citations addresses the intermediate state; soul sleep is an unusual doctrine unsupported by general descriptions of Bible-obedient worship, so the dossier does not show whether COG&SOC holds it.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "Both excerpts infer final destruction from general Old Testament emphasis and a summary of heaven and hell teaching, which weakly supports annihilationism but does not document an official position.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Strict use of Old and New Testaments grounds moral authority in explicit biblical commands, strongly indicating Bible-only ethics, though no source rules out natural law or additional standards.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Literal Bible-believing, Old Testament-oriented sources strongly imply six literal creation days and a recent earth, though no citation explicitly states a young-earth chronology or 6,000-10,000-year age.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Not Sure",
+      "flags": ["thin_context", "inference_only", "body_may_not_address_question"],
+      "rationale": "The only support is a general description of COG&SOC as peaceful and Bible-obedient; nothing addresses military service or lethal force, and the movement's diversity makes pacifism uncertain.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Strict Torah observance and conservative biblical morality strongly indicate rejection of same-sex attraction and acts as sinful, though no cited source states the specific claim about attraction itself.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Fundamentalist roots and literal Bible-believing descriptions strongly indicate that Scripture is treated as scientifically and historically accurate, though the sources do not explicitly discuss conflicts with science.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Separatist restorationism and a distinct Torah-observant community strongly indicate separation from worldly corruption toward strict holiness, though the sources do not elaborate the ethical details.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "The dossier relies on generic overviews of COG&SOC and the wider Black Hebrew Israelite movement, often inferring specific doctrinal positions from Christian roots or Torah observance. Broad identity markers rate Pretty Sure; technical positions are mostly Leaning or Not Sure."
+}

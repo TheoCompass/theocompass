@@ -1,0 +1,218 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_175",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Hillsong's official What We Believe statement affirms the Trinity as one God in three equal persons, consistent with its Pentecostal-evangelical identity; the dossier records no qualification or internal doubt.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Hillsong's official statement identifies Scripture as the inspired, trustworthy and final authority for faith and practice, a standard Pentecostal-evangelical conviction; no qualification appears in the dossier.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The official statement presents the Bible as inspired by God and fully trustworthy, but the dossier gives only a generic summary, not an explicit verbal-plenary formulation; the body probably holds it without stating the mechanism.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Pentecostal practice and the official statement affirm that spiritual gifts and prophecy continue, while Hillsong consistently submits prophetic words to Scripture; the exact qualification is implied rather than quoted in the dossier.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier infers individual interpretive responsibility from Pentecostal emphasis on personal Bible reading. That emphasis is characteristic, but Hillsong also gives pastors and teachers real authority, so the inference is strong rather than explicit.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Hillsong's official evangelical statement affirms Christ died for sins as substitutionary atonement, but the dossier gives only a generic summary and does not quote penal-substitution language; the body probably holds it with some variety in emphasis.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Leaning",
+      "flags": ["mixed_or_contested"],
+      "rationale": "The recorded answer combines two mutually incompatible accounts: prevenient grace restoring the will and unaided natural capacity to accept the Gospel. The official statement is only summarised, and Pentecostal teaching leans toward synergistic grace, leaving the combined stance uncertain.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Leaning",
+      "flags": ["mixed_or_contested"],
+      "rationale": "The answer combines conditional and permanent justification, which contradict each other: one says saving trust can be lost, the other that it cannot. With only a generic official-page citation, the dossier does not show Hillsong firmly holding both simultaneously.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The recorded answer joins perseverance with sola fide repentance and treats baptism as symbolic. Pentecostal-evangelical teaching supports both emphases, but combining them in one answer and the generic citation leave the precise boundary somewhat unclear.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Hillsong's official statement and Pentecostal-evangelical mission affirm explicit faith in Christ as the only way of salvation; the dossier records no qualification, and the body's evangelistic practice consistently presupposes Christ's exclusivity.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Hillsong's free-church, believers'-church polity fits a gathered community of professing believers, but the dossier only summarises its official statement and does not quote a definition excluding nominal members; the body probably holds this.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Independent Pentecostal governance without apostolic succession strongly implies the answer; Hillsong's congregational network and lack of episcopal hierarchy support it, though the dossier relies on inference rather than an explicit statement about episcopal succession.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The official What We Believe page affirms Christ as sole mediator and direct access to God; Hillsong's Pentecostal practice of personal faith and prayer without priestly mediation corroborates this, and the dossier notes no qualification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "The dossier infers this permissive stance from Hillsong's church-planting emphasis. Church planting shows new churches are welcomed for mission, but 'whenever separation helps' is broader than what planting alone establishes, so the body's full stance remains somewhat unclear.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Hillsong's official statement and Pentecostal believers'-baptism practice treat water baptism as an outward testimony to salvation already received, not a means of grace; the dossier shows no qualification or internal disagreement.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Believers' baptism by conscious profession is a defining Pentecostal conviction and matches Hillsong's official statement and practice; the dossier shows no evidence of infant baptism or qualification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Hillsong is known for expressive contemporary worship, and its Pentecostal heritage expects vocal, physical praise. The official-page summary supports this generally, though it does not quote specific practices like shouting, dancing or weeping.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Leaning",
+      "flags": ["mixed_or_contested", "inference_only"],
+      "rationale": "The answer combines allowing art as decoration with keeping visual depictions out of the worship space, two positions that pull against each other. The dossier only infers Hillsong's practice from generic Pentecostal iconoclasm, so the body's exact stance is unclear.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Pentecostal teaching and Hillsong's official statement affirm that all spiritual gifts remain active today; Hillsong's worship practice expects tongues and healing while regulating them for order, and the dossier records no contrary signal.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Standard Pentecostal teaching rejects Mary's perpetual virginity, prayers to her and her title Mother of God, and holds that she had children; the dossier infers this from Hillsong's Pentecostal identity rather than quoting its own statement.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Hillsong's Pentecostal heritage rejects invoking departed saints and treats Christ as sole mediator, while its official statement affirms believers are consciously with the Lord after death; the dossier infers the combined stance rather than quoting Hillsong directly.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "body_may_not_address_question"],
+      "rationale": "The dossier merely infers a pre-tribulational rapture from 'Pentecostal expectation of Christ's return.' Pentecostals differ on end-times details, and the specific literal seven-year tribulation is not established by that general expectation, so the stance is only plausible.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Hillsong's official statement, cited generically, affirms eternal life with God, and conscious presence with Christ immediately after death is standard Pentecostal-evangelical teaching; no phrase in the dossier specifically rules out an intermediate state or soul sleep.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Hillsong's official statement is cited for final judgment, and Pentecostal-evangelical teaching traditionally affirms eternal conscious punishment; the dossier gives only a generic summary without quoting the body's wording, so some flexibility of emphasis remains possible.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Hillsong's Pentecostal-evangelical statement treats Scripture as the final authority for ethics, but 'explicit commands and principles alone' excludes natural law and reason more strongly than the generic citation shows; the body probably holds it with qualification.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Leaning",
+      "flags": ["mixed_or_contested", "inference_only"],
+      "rationale": "The answer combines six-literal-day young creation with an old universe and day-age creation, positions that cannot both be affirmed literally. The dossier says Hillsong allows both young and old creation, signalling internal latitude rather than a firm combined stance.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier infers a just-war, reluctant-service position from Hillsong's ethical teaching. The two selected options are compatible qualifications of just-war thought, and Pentecostal-evangelical bodies commonly hold this view, though Hillsong's own statement is not quoted.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Leaning",
+      "flags": ["mixed_or_contested"],
+      "rationale": "The answer joins two incompatible accounts of same-sex attraction — inherently sinful versus a non-sinful temptation — while agreeing that acts are sinful. The generic official-page citation confirms disapproval of acts but not which view of attraction Hillsong firmly holds.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Hillsong's official statement is cited generically for Scripture's truthfulness, and Pentecostal-evangelical teaching commonly affirms biblical inerrancy; however, without quoted wording it is unclear whether the body extends inerrancy explicitly to science and history as this option does.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Hillsong's Pentecostal identity and official statement centre the Christian life on the Holy Spirit's empowering presence and gifts; the body's worship, healing ministry and Spirit-led practice strongly attest this without contrary evidence in the dossier.",
+      "reviewer_confidence": "high"
+    }
+  ],
+  "overall_notes": "Official-page citations are generic one-line summaries; inferred rows rely on Pentecostal identity rather than Hillsong-specific statements. Contradictory multi-option answers were rated lower because the body cannot firmly hold both options as written."
+}

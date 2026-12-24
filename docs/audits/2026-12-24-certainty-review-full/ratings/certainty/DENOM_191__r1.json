@@ -1,0 +1,218 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_191",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Birmingham Amended Statement of Faith, the movement's core confession, firmly teaches one God the Father and a created human Messiah; multiple ecclesial statements confirm this uniformly.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The BASF explicitly makes Scripture the sole divinely inspired authority, rejecting human tradition, and congregational statements agree; this is a foundational and uniformly held Christadelphian conviction.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The BASF and the Dawn statement clearly teach plenary, word-by-word inspiration by God's Spirit; this is a standard, firmly held Christadelphian doctrine with no counter-signal in the dossier.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The BASF teaches that miraculous gifts were withdrawn after the apostolic age, leaving Scripture complete, and Dawn Christadelphians concur; cessation of public revelation is firmly and uniformly held.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The BASF commends personal Bible reading and rejects a binding clerical magisterium, but ecclesial oversight and required adherence to the statement of faith qualify individual autonomy in practice.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Not Sure",
+      "flags": ["thin_context", "other"],
+      "rationale": "The dossier only shows BASF language about Christ's sacrifice and resurrection as redemption from sin, not the patristic healing-and-perfection framing of the recorded answer; it is unclear the body holds this stance.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The BASF presents the Gospel as God's free offer which accountable hearers may accept or reject, and the San Francisco ecclesia stresses personal responsibility; the stated non-effectual call position is firmly held.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The BASF ties forgiveness of sins to faith, repentance and immersion, and Dawn Christadelphians link baptism to a new saving standing; justification enacted at water baptism is a hallmark, firmly held doctrine.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Dawn and mainline Christadelphian statements both make faith, repentance and water baptism the divinely appointed response, and baptism is deemed essential; this is uniformly and firmly taught.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The BASF confines salvation to those who believe the Gospel and are baptized into Christ, and the Faith statement says no other name saves; exclusivity is firmly held.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Both the San Francisco ecclesia and CBM describe the Church as a gathered, baptized, voluntary family separated from worldly churches; this congregational self-understanding is firmly and widely attested.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The BASF locates authority solely in apostolic Scripture, and CBM traces the movement to a nineteenth-century restoration rejecting inherited clerical succession; episcopal succession is uniformly deemed irrelevant.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The San Francisco confession affirms direct access to God through Christ alone without priests or saints, and CBM notes rejection of clerical intermediaries; this is a firm, defining Christadelphian conviction.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Christadelphian identity originated in separatist restoration, and CBM plus the Advocate both record separation from churches and teachers tolerating serious doctrinal error; separation on doctrinal grounds is firmly held.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The BASF teaches baptism for the remission of sins, and Dawn ties it to forgiveness as a divinely appointed washing; both make baptism the God-appointed moment of forgiveness, firmly held.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The BASF restricts baptism to those who first believe and repent, and Dawn explicitly excludes unprofessing infants; believer's baptism on personal profession is uniformly and firmly taught.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "San Francisco and CBM both depict sober, orderly, Bible-centred worship without emotional or charismatic display, though the claim that all outward emotion is discouraged is stronger than any official standard.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier shows Christadelphian halls without icons or devotional pictures and rejection of image-based devotion, but does not establish that every religious image is strictly prohibited everywhere as inherently idolatrous.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The BASF teaches miraculous Spirit gifts ended with the apostles, and Dawn concurs; cessationism is a settled, uniformly confessed Christadelphian doctrine with no qualification in the dossier.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The BASF affirms the virgin birth while denying later Marian dogmas and worship, and BBC confirms rejection of Marian devotion; the plain biblical view including her later children is standard and firmly held.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The BASF teaches the dead are unconscious until resurrection, so departed saints cannot intercede, and Dawn holds the dead know nothing; this conditionalist conviction is firmly and uniformly held.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The BASF expects Christ's personal return to establish the Kingdom without a prior rapture, and CBM confirms rejection of pre-tribulational rapture; the stated position is firmly held.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The BASF and Dawn both teach that the dead are unconscious until Christ's return and bodily resurrection; soul-sleep is a central, firmly held and uniformly taught Christadelphian doctrine.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The BASF teaches the wicked are destroyed rather than eternally tormented, and Dawn affirms conditional immortality with final, full cessation; annihilation is firmly and uniformly held.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The BASF treats Scripture as the sole rule of faith and conduct, and CBM describes ethics derived directly from biblical commands rather than tradition; the Bible-alone position is firmly held.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Pretty Sure",
+      "flags": ["mixed_or_contested", "scope_or_qualification"],
+      "rationale": "The BASF affirms God as Creator while permitting differing views on creation's age, and BBC notes member diversity between young-earth and older-earth readings; the combined answer reflects a permitted range, not one firm teaching.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The BASF forbids believers to bear arms or serve in war, requiring strict pacifism, and CBM notes conscientious refusal of military service; this is a defining, firmly held Christadelphian conviction.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "Only the general biblical-morality statement is cited; the claim that same-sex attraction itself is inherently sinful rests on an explicitly inferred literalism, and the dossier shows no specific authoritative teaching on that distinction.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The BASF treats Scripture as scientifically and historically accurate and rejects evolutionary and higher-critical readings, and the Advocate defends literal Genesis; biblical inerrancy is firmly held.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "San Francisco and CBM both describe Christadelphians as separated from worldly corruption, partisan politics and militarism in pursuit of distinctive holiness; strict separation is a well-established, firm communal practice.",
+      "reviewer_confidence": "high"
+    }
+  ],
+  "overall_notes": "Mainstream Christadelphian statements yield high certainty on most items. Exceptions: SAL_03's recapitulation framing is not evidenced, ETH_05 reflects permitted diversity, ETH_09 rests on inference, and SCR_09, WOR_05 and WOR_06 are qualified."
+}

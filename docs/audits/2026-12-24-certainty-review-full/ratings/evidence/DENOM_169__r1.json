@@ -1,0 +1,278 @@
+{
+  "role": "evidence",
+  "denomination_id": "DENOM_169",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "The inferred description of Vineyard's Trinitarian faith implies one God as Father, Son and Spirit, but supplies no written source or explicit claim about three distinct, equal persons.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Two official Vineyard statements explicitly call the Bible God's inspired Word and final authority for faith and practice. That directly supports the stance, though the added phrase 'only completely trustworthy' is not stated.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_overreach"],
+      "rationale": "The inferred summary says only that the Bible is God's inspired Word, written by people moved by the Spirit. It does not show that every word was guided or that the original text was error-free.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "The inferred statement directly ties Vineyard's expectation of present-day prophecy and healing to Scripture as final authority. It fits the selected option well but rests entirely on the reviewer's unsourced synthesis.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "The inference covers Spirit-guided teaching and local discernment while denying a denominational magisterium, which supports the community option. The individual believer's final responsibility is not separately evidenced, leaving one selected option under-supported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "The inferred citation presents both substitutionary atonement and kingdom victory, matching both selected options. However, the synthesis is the reviewer's own and no written Vineyard statement is quoted or documented.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "The inference mentions grace and human responsibility but never says whether God restores the will or whether natural capacity suffices. Both incompatible options are selected without being distinguished or individually supported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "The inference supports justification by grace through faith rather than works, but says nothing about permanence or conditionality. It therefore cannot distinguish the two contradictory options selected, leaving the actual answer unsupported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "The inferred summary covers repentance and faith in Christ and denies conditions beyond them for healing and gifts. It does not establish that baptism is merely symbolic or that repentance and faith alone are required.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "The inferred claim that Christ is unique Savior supports exclusive salvation through faith. It does not address whether conscious faith during this life is strictly required or whether any postmortem chance exists.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "The inferred description of the church as Spirit-empowered and missional does not address the selected option's defining claims: a gathered, voluntary body of only true believers, baptized and in covenant.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "The inferred summary directly says Vineyard's independent polity rejects episcopal apostolic succession and locates authority in Scripture and local leadership. This closely matches the selected stance, though no written source is supplied.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "The inferred statement explicitly names Christ as sole mediator and believers' direct relationship with God through the Spirit. Both halves of the selected option are closely matched, but the basis remains the reviewer's unsourced summary.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_19",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "The inference justifies separation when a congregation denies the gospel or suppresses the Spirit's work, narrower grounds than teaching any significant doctrinal error. It partly supports the stance but does not cover the option's wider criterion.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "The inferred statement describes baptism and the Lord's Supper as visible signs of faith that do not save, with salvation resting on Christ alone. It maps closely onto the selected option but supplies no documented source.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_03",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "The inference explicitly limits water baptism to those who can personally profess faith in Christ, aligning with believer's baptism. It is a coherent but unsourced synthesis, so it supports only by inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_05",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "A primary Vineyard New Zealand values page explicitly prizes worship seeking God's tangible presence with expressive praise and spiritual gifts. The flexibility and spontaneity elements of the option are only implied, a minor gap.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "The inference says Vineyard rejects icons and statues and seeks God through worship rather than images. That supports refusal of images as prayer aids, but it does not allow for art as decoration and may oppose that half.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "A primary Vineyard New Zealand statement explicitly describes spiritual gifts, healing and prophecy as active today and practiced with order. The dissertation and overview corroborate; this is direct, adequate coverage of the full stance.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_20",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "The inference supports rejecting Marian dogma and devotion, covering the rejection of prayer to her. It does not establish that she simply was Jesus' earthly mother or had other children; it even honours her as a model of faith.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "The inference explains direct devotion through Christ and the Spirit rather than mediated by Mary or departed saints. It supports the 'not objects of special reverence' part but never states that the dead are conscious in God's presence.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "The inference notes inaugurated eschatology and downplaying dispensationalism, supporting skepticism about a pretribulation rapture. It does not resolve the two selected options—whether a future tribulation remains and how it relates to present suffering.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "The inferred summary states that believers who die are immediately in Christ's presence, awaiting resurrection. This directly matches the selected option, though it is a reviewer synthesis without a documented written source.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "The inference affirms final judgment and eternal punishment for the wicked and rejects universalism. It does not establish that the punishment is conscious suffering rather than annihilation, so one important element of the option remains unsupported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "Two primary statements make Scripture the final authority for faith and conduct, supporting the 'Bible alone' side only partly, not explicit commands as sufficient for every case. Neither mentions tradition, reason and experience, leaving one option unsupported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_overreach"],
+      "rationale": "The inference supports God as Creator and a non-literal reading of Genesis. It does not state whether God used evolution or special acts, so it cannot support both mutually exclusive options selected.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "The inference says Vineyard generally accepts military service under just-war restraint, supporting one option and ruling out strict pacifism. It does not address the further 'reluctantly to restrain greater evil' option, so coverage is only partial.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "The inference affirms marriage as a man-woman covenant and sexual purity, which addresses sexual acts. It never addresses whether same-sex attraction itself is a culpable sin or a non-sinful temptation, the point distinguishing the two selected options.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "The inference says Scripture is read through kingdom narrative and ancient context rather than literalism, which implies adjusting interpretation. It does not explicitly claim the Bible and science are both true or that conflicts are harmonized with established science.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "The inference supports following Jesus in the Spirit's power and embodying the kingdom today, covering two options. Knowing Jesus personally and making disciples of all nations is only indirectly implied by following Jesus and is not separately evidenced.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "Most items (26 of 30) rely on reviewer-marked inferred summaries rather than written sources; these were graded for coherence and coverage of the full selected option, generally 2 where close and 1 where distinctive claims or mutually exclusive options go unaddressed. E02, E17 and E19 rest on written primary Vineyard sources; E25 also cites primary statements, but they do not cover its selected options."
+}

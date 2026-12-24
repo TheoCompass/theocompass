@@ -1,0 +1,218 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_230",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The UMJC Statement of Faith, an official denominational confession, explicitly affirms one God eternally existing as three distinct persons, with no qualification or contrary signal in the dossier.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The UMJC Statement of Faith officially designates the Scriptures as the divinely inspired, infallible rule of faith and practice, directly matching Scripture as the only completely trustworthy authority.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The UMJC Statement of Faith officially affirms divine inspiration and full trustworthiness of both Testaments, but the excerpt does not spell out verbal, word-by-word inerrancy, leaving the precise formulation somewhat unstated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Leaning",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Messianic Judaism is broadly continuationist and tests prophecy by Scripture, supporting the first option; the dossier is silent on the second option's claim that supernatural gifts are rare, leaving that clause less firmly established.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier indicates Scripture is read in community under Messiah and delegated leadership without an infallible teaching office, supporting both selected options, though it does not directly state the individual believer's ultimate interpretive responsibility.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The UMJC Yeshua statement officially describes Christ's death as an atoning, substitutionary sacrifice that reconciles sinners, strongly indicating substitution, though the excerpt does not explicitly frame it as bearing legal penalty and divine wrath.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Leaning",
+      "flags": ["mixed_or_contested", "scope_or_qualification"],
+      "rationale": "The dossier says Messianic theology typically affirms both human responsibility and divine grace enabling willing faith, supporting A09; A08's claim that no special inward work is needed sits uneasily with that emphasis, giving a mixed signal.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The UMJC Yeshua statement officially grounds salvation in God's gracious forgiveness through faith in Messiah apart from works or merit, supporting justification by faith alone, though the excerpt does not explicitly address its permanent, legal declaration or security.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The UMJC Yeshua statement officially requires personal faith in Yeshua together with repentance and grace rather than temple rituals, strongly supporting the core claim, though the excerpt does not explicitly reduce all rituals including baptism to symbolic obedience.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The UMJC Statement of Yeshua officially declares Yeshua the sole Messiah and Savior and salvation in no other name, firmly supporting exclusivity, though the excerpt stops short of addressing conscious faith before death or any postmortem opportunity.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The UMJC vision describes a called, gathered community of Jewish and Gentile followers of Yeshua bound by covenant and Torah faithfulness, supporting a gathered believer-community, though it does not explicitly limit the visible church to the regenerate.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Messianic Judaism arose outside episcopal succession through independent congregations and rests authority on Scripture and Messiah, making rejection of apostolic succession clear by strong implication, though no official statement explicitly declares such lines irrelevant.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The UMJC Statement on Yeshua officially presents Yeshua as the unique mediator between God and humanity and affirms direct access for all believers, matching the selected option's core claim without qualification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The UMJC vision treats faithfulness to Yeshua and Torah as community boundaries and warrants separation where congregations compromise the gospel, supporting separation for serious error, though its stated ground is narrower than the option's general doctrinal-error criterion.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The UMJC's 'Defining Messianic Judaism' explicitly treats immersion as a public sign of covenant identity and salvation already received, not a washing that confers forgiveness, directly matching the selected option.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier describes the well-established congregational practice of immersing confessing believers, including Gentile converts, as a public step of faith while not baptizing infants, uniformly supporting believer's baptism.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier states that Messianic worship combines ordered Jewish liturgy with lively, vocal praise and physical expressiveness, supporting both selected options, though it gives no detail on the specific expressive practices named in the second option.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The UMJC vision inherits the Jewish prohibition of images of God and excludes statues and icons from worship and devotion, supporting the stance, though the excerpt does not extend the prohibition to every setting or explicitly mention depictions of Jesus.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier calls Messianic congregations broadly continuationist, expecting spiritual gifts today while exercising them with Torah order and congregational oversight, which matches the option, though the word 'broadly' implies some variation in practice.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The UMJC statement affirms Miriam's role as the virgin mother while denying her heavenly intercession, and Messianic reading holds she bore later children, clearly supporting the stance, though 'simply' and 'not Mother of God' are not stated verbatim.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier states Messianic Judaism rejects invocation of Mary and the saints as foreign to Jewish monotheism and prays to God alone, supporting the rejection of special reverence, though it does not explicitly address the departed saints' conscious state.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Leaning",
+      "flags": ["mixed_or_contested"],
+      "rationale": "The dossier states Messianic eschatology is divided between pretribulational hopes and endurance through the tribulation, and the recorded answer selects both mutually exclusive positions, so the body has no unified stance to affirm.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The UMJC Statement of Faith officially promises believers resurrection and conscious life with God after death, strongly supporting conscious presence with God, though the excerpt does not specify immediacy, soul-body separation, or the absence of purification.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The UMJC Statement of Faith officially affirms eternal judgment and separation from God for the wicked, supporting eternal condemnation, though the excerpt stops short of explicitly describing unending conscious suffering.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The UMJC Statement of Faith receives Scripture as God's authoritative instruction and the rule for faith and life, supporting biblical authority in ethics, though it does not explicitly rule out other sources or endorse the option's 'alone' and sufficiency claims.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Pretty Sure",
+      "flags": ["mixed_or_contested", "scope_or_qualification"],
+      "rationale": "The dossier says Messianic Judaism is broadly young-earth creationist while including old-universe believers who accept direct divine creation, so both selected positions are attested, though the movement is internally varied rather than uniformly holding either.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier states Messianic Jewish ethics generally affirm just-war service under strict conditions, matching the option, while noting respect for conscientious refusal, which shows general rather than uniform endorsement.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Leaning",
+      "flags": ["mixed_or_contested", "scope_or_qualification"],
+      "rationale": "The dossier says Messianic interpretation treats same-sex acts as sinful but differs on whether inclination itself is sin, and the recorded answer asserts both views, so the movement's stance on inclination is significantly varied rather than firm.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The UMJC Statement of Faith affirms both Testaments as fully inspired and trustworthy and the complete rule of faith and practice, strongly indicating biblical inerrancy, though it does not explicitly claim scientific and historical accuracy or address modern conflicts.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The UMJC Statement of Faith presents discipleship as knowing Yeshua personally and living out his Great Commission among Jewish and Gentile peoples, directly matching the selected option's description of the Christian life.",
+      "reviewer_confidence": "high"
+    }
+  ],
+  "overall_notes": "This packet draws almost entirely on UMJC statements and general summaries. Official confessional statements produce the highest confidence (Trinity, Scripture, baptism, mediation, Mary, discipleship); single-sentence summaries often leave specific qualifiers unaddressed, so many items are Pretty Sure rather than Certain. Four combined answers involve contradictory or tensioned options, lowering certainty."
+}

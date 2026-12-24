@@ -1,0 +1,325 @@
+{
+  "role": "evidence",
+  "denomination_id": "DENOM_102",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The LCMS Beliefs statement explicitly confesses Father, Son, and Holy Spirit as three distinct divine persons, and the Augsburg Confession independently grounds the same Trinitarian stance. Both directly cover the sole selected option.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Four official confessional and LCMS statements explicitly identify Scripture as the only norm and authority for doctrine and faith. The LCMS Beliefs citation adds inerrancy and sufficiency, directly covering the selected option.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The LCMS Beliefs, Brief Statement, and 1973 Statement explicitly affirm verbal inspiration and inerrancy through human writers. The precise wording about authors' personalities and styles is not described, though the core claim is directly stated.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_07",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [
+        "single_source"
+      ],
+      "rationale": "The CTCR spiritual gifts study explicitly concludes that miraculous gifts may recur today yet are exceptional, not normal church life, and should not be sought. It directly matches the selected option; only a single source is cited.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_09",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [
+        "partial_coverage"
+      ],
+      "rationale": "The Formula of Concord and LCMS Beliefs explicitly present the confessions as correct exposition of Scripture under its supreme authority. The cited descriptions do not clearly address the church's ongoing teaching ministry, leaving that portion only implicit.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Augsburg Confession, Apology, Solid Declaration, and LCMS Beliefs explicitly describe Christ's suffering and obedience as satisfaction and punishment for sin. This directly supports the sole selected option, including bearing divine penalty.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_06",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Solid Declaration explicitly teaches conversion is God's act alone and hearers may resist the Spirit, while the other statements deny natural human cooperation. Together they directly support faith as gift yet genuinely rejectable.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "direct",
+      "flags": [
+        "partial_coverage"
+      ],
+      "rationale": "The cited confessions explicitly support justification as God's declaration through faith alone and imputed righteousness. They do not describe it as conditional, requiring ongoing trust, or able to be lost; that important qualifier rests unsupported in the dossier.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Augsburg Confession and Apology explicitly teach faith alone saves and identify baptism and the Lord's Supper as means through which God gives grace. The LCMS statement confirms faith through preaching and sacraments, directly covering all three.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_14",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [
+        "partial_coverage"
+      ],
+      "rationale": "The Augsburg Confession and LCMS Beliefs explicitly ground salvation exclusively in faith in Christ. The CTCR essay rejects a post-rapture second chance, somewhat supporting the this-life clause, though the citation does not explicitly address every after-death scenario.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Augsburg Confession Article Seven explicitly defines the church as the congregation where the Gospel is rightly preached and sacraments rightly administered. The LCMS Beliefs statement concordantly describes the assembly gathered around Word and Sacrament.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_09",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [
+        "partial_coverage"
+      ],
+      "rationale": "The Augsburg Confession Articles Seven and Twenty-Eight explicitly deny exclusive apostolic succession and locate authority in Gospel preaching, while the Apology describes ordained ministry as preaching. The mutual connection of ordained leaders and handing on teaching is only implied.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [
+        "partial_coverage"
+      ],
+      "rationale": "The Augsburg Confession and Apology explicitly present Christ as sole mediator and the Gospel ministry as word and sacraments rather than priestly mediation. The prayer-to-saints clause is supported only by exclusion of human intermediaries, not stated directly.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_19",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [
+        "partial_coverage"
+      ],
+      "rationale": "The LCMS Beliefs citation explicitly explains confessional Lutherans break fellowship over persistent false doctrine, not adiaphora. That directly supports separation over significant error, though the Augsburg Confession citation gives only background on church marks and toleration.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [
+        "partial_coverage"
+      ],
+      "rationale": "The Augsburg Confession, Apology, Small Catechism, and LCMS Beliefs explicitly teach baptism conveys forgiveness and new birth through water and Word. They do not state that this occurs at the exact moment water is applied, leaving timing unaddressed.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_03",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [
+        "partial_coverage"
+      ],
+      "rationale": "The cited confessions, catechism, and LCMS statement explicitly support baptizing infants of believers as grace-bearing recipients. They teach baptism for all, which includes adult converts, but do not explicitly describe unbaptized adult converts.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_05",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": [
+        "partial_coverage",
+        "inference_unstated"
+      ],
+      "rationale": "The Augsburg Confession and Formula of Concord support ordering worship by the Word and treating ceremonies with reverence. Neither description says emotions are valid or personally welcome, so that half of the selected option rests on inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [
+        "recorded_class_questionable"
+      ],
+      "rationale": "The first citation describes the confessions permitting church images as adiaphora, not devotional aids. That directly supports art acceptable without prayer use. It is an LCMS summary page, while the second basis is only an unsupported inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [
+        "single_source"
+      ],
+      "rationale": "The CTCR study explicitly allows that the Lord may still grant extraordinary gifts while insisting they are not normative or to be sought. This directly supports the selected answer's expectation for prophecy, tongues, and healing.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_20",
+      "evidence_grade": 0,
+      "support": "contradicts",
+      "basis": "direct",
+      "flags": [
+        "source_contradicts",
+        "partial_coverage"
+      ],
+      "rationale": "The Augsburg Confession, Apology, and Formula of Concord support Mary as Mother of God and perpetual virginity. No citation supports her later bearing other children; the Formula's perpetual virginity opposes that selected claim. None addresses prayer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_21",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [
+        "partial_coverage"
+      ],
+      "rationale": "The Augsburg Confession and Apology explicitly reject invocation of saints and treat their memory as examples of faith. The claim that departed saints are conscious in heaven is not stated in the cited descriptions.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [
+        "partial_coverage"
+      ],
+      "rationale": "The CTCR essay explicitly rejects Left Behind's rapture scenario and treats tribulation as the church's ongoing experience. The Augsburg Confession article supplies the general return-to-judge frame, not the end-times details, which are mostly covered.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": [
+        "inference_unstated",
+        "no_usable_source"
+      ],
+      "rationale": "The only citation is an inferred basis pointing generally to LCMS doctrine FAQs, without naming a document or quoting one. It supplies no written support for immediate conscious presence or absence of purification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_07",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [
+        "partial_coverage"
+      ],
+      "rationale": "The Augsburg Confession affirms final judgment and eternal punishment of the wicked; the LCMS Beliefs citation expressly rejects universalism and annihilationism. Both directly support eternal punishment, although conscious suffering is not explicitly worded in the descriptions.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [
+        "partial_coverage"
+      ],
+      "rationale": "The Formula of Concord and Augsburg Confession citations explicitly ground Christian obedience in the Decalogue and Scripture's moral law. They do not describe interpreting that law through historic creeds and confessional standards.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "direct",
+      "flags": [
+        "partial_coverage"
+      ],
+      "rationale": "The 2019 convention resolution, Brief Statement, and LCMS Beliefs explicitly affirm creation in six literal days. None of the cited descriptions supports the added young-universe estimate of six to ten thousand years or creation with apparent age.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "direct",
+      "flags": [
+        "partial_coverage",
+        "single_source"
+      ],
+      "rationale": "The Augsburg Confession Article Sixteen permits Christians serving as soldiers in a just war. It does not state the selected option's strict conditions—legitimate authorization, last resort, just conduct, or moral obligation—so those remain unsupported by the dossier.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The 2023 CTCR study explicitly distinguishes same-sex orientation as temptation from genital acts as sinful, and the LCMS Beliefs citation affirms chastity. Together these directly support the selected distinction, though the word disordered is not quoted.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "MET_03",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Brief Statement, 1973 Statement, and LCMS Beliefs explicitly affirm Scripture's truth regarding history and science and reject historical-critical denial. This directly supports the claim that Scripture is scientifically and historically accurate.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "MET_04",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": [
+        "partial_coverage",
+        "inference_unstated"
+      ],
+      "rationale": "The Augsburg Confession and Formula of Concord citations describe church marks and worship centered on Word and Sacrament; LCMS Beliefs describes receiving God's gifts. None states that the Christian life is primarily believing and upholding orthodox doctrine, so the inference is partial.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "Most core doctrines have direct confessional or LCMS support. Repeated gaps: selected options add conditions or qualifiers absent from cited descriptions (SAL_07, ETH_05, ETH_06). WOR_20 is internally contradictory and opposed by a cited source; ESC_06 rests solely on an unnamed inference."
+}

@@ -1,0 +1,218 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_169",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Vineyard explicitly shares historic orthodox Trinitarian faith, confessing one God as Father, Son and Holy Spirit. The dossier gives no qualification or dissent within the movement, so the stance is firm.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Two official Vineyard statements of faith name the Bible as God's inspired Word and the final authority for faith and practice, so the body's stance is clearly and firmly held.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Official Vineyard statements affirm Scripture as God's inspired Word and final authority, but the dossier does not explicitly attest the stricter claim that every word is errorless in the originals.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Vineyard's charismatic identity expects God to speak today through prophecy and healing, and its statements subject all such revelation to Scripture as final authority. Both parts of the recorded answer are firmly attested.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Vineyard reads Scripture in the local church under Spirit-guided teaching and rejects any denominational magisterium, supporting communal and individual interpretation. The dossier does not spell out the individual believer's role, leaving a minor gap.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Vineyard's evangelical centre affirms Christ's death as substitutionary atonement and reconciliation, while its kingdom theology stresses victory over evil. Both themes are attested, though which is 'primary' remains a scope qualification.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Leaning",
+      "flags": ["mixed_or_contested", "thin_context"],
+      "rationale": "Vineyard stresses God's grace and genuine human responsibility, but the dossier does not resolve the tension between a will healed to believe and unaided natural capacity, and the answer selects both.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Leaning",
+      "flags": ["mixed_or_contested", "thin_context"],
+      "rationale": "Vineyard clearly teaches justification by grace through faith in Christ, but the dossier says nothing about perseverance. The recorded answer affirms both permanent and conditional justification, mutually exclusive positions, so only a lean is warranted.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Vineyard's evangelical core requires repentance and faith in Jesus Christ for salvation, treating spiritual gifts and healing as signs, not conditions; its believer's-baptism practice confirms that rituals do not save.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Vineyard churches confess Jesus as the unique Savior and Lord, so faith in Him is the only way of salvation. The dossier does not explicitly address the further claim about conscious faith before death and no postmortem chance.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context"],
+      "rationale": "Vineyard describes the church as a Spirit-empowered, missional community, consistent with a gathered believers' church. However, the dossier does not directly confirm the specific 'only believers, baptized, covenant' definition, leaving some gap.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Vineyard's independent evangelical-charismatic polity explicitly rejects episcopal apostolic succession and locates authority in Scripture and local leadership, so the stance is clear and firmly held.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Vineyard's evangelical-charismatic faith trusts Jesus Christ as sole mediator and teaches believers relate to God directly through the Holy Spirit, exactly matching the recorded answer. No qualification appears in the dossier.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Vineyard values renewal unity yet holds separation is justified when a congregation denies the gospel or suppresses the Spirit. The recorded answer extends this to significant doctrinal error and presents separation as required, a modest scope difference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Vineyard's practice treats baptism and the Lord's Supper as visible signs of faith, not saving rites, while salvation rests on Christ alone. The dossier clearly and firmly attests the recorded answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Vineyard's believer's-baptism practice limits water baptism to those who can personally profess faith in Christ, following its evangelical-revivalist inheritance. This directly and firmly matches the recorded answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Vineyard New Zealand's official values prize worship seeking God's tangible presence with expressive praise and spiritual gifts. The source attests the stance but speaks of value rather than an explicit primary goal, leaving minor scope.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Vineyard's Protestant evangelicalism rejects icons and statues, seeking God's presence through worship, music, prayer and healing rather than images. That supports the prayer restriction, but the dossier does not address art as permissible decoration.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Multiple sources, including an official Vineyard values statement and a dissertation, attest that spiritual gifts, healing and prophecy are active today and practised with order and caution. The stance is firm and clearly held.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Vineyard honours Mary as virgin mother and model of faith yet rejects Marian dogma and devotion, supporting the rejection of prayer and 'Mother of God'. The dossier does not address her later children, and 'simply' slightly understates the honour.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Vineyard's piety seeks direct intimacy with God through Christ and the Spirit, not mediated by Mary or departed saints. The dossier supports the rejection of saintly mediation, but does not explicitly state the departed are conscious in God's presence.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Pretty Sure",
+      "flags": ["mixed_or_contested", "scope_or_qualification"],
+      "rationale": "Vineyard's inaugurated eschatology downplays dispensational pretribulationism and affirms Christ's return without a rapture timetable, supporting both 'No' answers. However, the two selected options differ over a future tribulation, and the dossier does not resolve that ambiguity.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Vineyard's evangelical-charismatic hope expects believers who die to be immediately in Christ's presence, awaiting resurrection and God's future kingdom. The dossier states this clearly without qualification, matching the recorded answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Vineyard's evangelical statement of faith affirms a final judgment in which the wicked face eternal punishment and explicitly rejects universalism, firmly supporting the recorded answer of eternal condemnation.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Leaning",
+      "flags": ["mixed_or_contested", "thin_context"],
+      "rationale": "Official Vineyard statements submit moral life to Scripture as final authority, supporting the biblicist option. The dossier does not attest the Wesleyan-style appeal to tradition, reason and experience, and the two selected options represent competing frameworks.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Leaning",
+      "flags": ["mixed_or_contested", "scope_or_qualification"],
+      "rationale": "Vineyard commonly welcomes mainstream science and reads Genesis theologically, which favours guided evolution. The recorded answer also selects direct special creation rejecting macro-evolution, an incompatible position the dossier does not support.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Leaning",
+      "flags": ["mixed_or_contested", "scope_or_qualification"],
+      "rationale": "Vineyard lacks a strong pacifist tradition and generally accepts military service under just-war restraint, supporting two selected options. Yet the recorded answer also includes strict pacifism, which the dossier indicates the movement does not hold.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Leaning",
+      "flags": ["mixed_or_contested", "thin_context"],
+      "rationale": "Vineyard affirms marriage as a covenant between a man and a woman and calls for sexual purity while welcoming repentant sinners, supporting traditional sexual ethics. The dossier does not distinguish attraction from acts, and the recorded answer selects both positions on that distinction.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Vineyard treats Scripture as final authority but reads Genesis through kingdom narrative and ancient context, so scientific questions are not settled by literalism. That supports harmonisation, though the dossier does not directly state the 'adjust interpretation to science' method.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Vineyard understands the Christian life as following Jesus in the Spirit's power, doing His works and embodying the kingdom. Those lines support the first two selected options; personal relationship and disciple-making are not directly attested here.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "Several multi-option answers combine mutually exclusive positions, so certainty was lowered where the dossier could not resolve the tension; single-stance items with explicit official statements were rated Certain."
+}

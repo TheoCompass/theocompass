@@ -1,0 +1,278 @@
+{
+  "role": "evidence",
+  "denomination_id": "DENOM_185",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated", "inference_overreach"],
+      "rationale": "The official statement affirms one God revealed in Christ and present in Spirit, but only 'moving toward Trinitarian formulation.' It never states three distinct, equal, eternal persons; that specification is the reviewer's inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The official beliefs statement explicitly presents continuing revelation and an open canon, listing Doctrine and Covenants alongside the Bible. That directly covers Scripture plus ongoing new revelation; the added details of equality and modern prophets are implied rather than stated.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The official statement presents scripture as inspired by God through human writers and not dictated verbatim, which supports thought inspiration. It does not explicitly address the human authors choosing wording or allowing historical details, leaving a minor gap.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_07",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The citation affirms continuing revelation and an open canon, a direct basis for new scripture today. It does not establish that newer scripture is 'equal to the Bible' or comes through modern messengers; that equality is the annotator's inference.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The BYU essay says Community of Christ reads Scripture communally, which supports communal interpretation. It does not show that the local community holds definitive interpretive authority or discerns within its own context; that stronger claim is inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The official beliefs statement centers the cross on God's self-giving love that calls forth repentance and transformed life, explicitly covering a love demonstration that inspires moral change rather than a penal substitute.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated", "inference_overreach"],
+      "rationale": "The citation says salvation is God's grace inviting free human response rather than predestination. It supports genuine freedom but not the stronger claim that people naturally can believe without any prior inward divine work; that step is inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The official statement describes salvation as wholeness and inward renewal through grace, lived out in love and good works. That directly matches inward transformation requiring grace-empowered love and works, not mere legal declaration.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_08",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The official statement describes an initial faith commitment followed by lifelong faithfulness and perseverance, closely matching the selected option. However, it frames this as discipleship rather than explicitly as the condition for salvation or remaining saved.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The official statement affirms Christ as Savior and commends God's grace beyond explicit knowledge, supporting inclusive hope. It does not explicitly state 'Christ alone' or the sincere-seeker condition, so that part is a modest inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The official statement calls the church a community of disciples called to peace, reconciliation, healing, and justice, covering the social justice and healing emphasis. It does not state that this is the church's primary nature or that earthly renewal is the goal.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated", "late_or_secondhand"],
+      "rationale": "Wikipedia's overview reports a restorationist priesthood and decentralized polity rather than episcopal succession, supporting a 'no' on apostolic succession. It does not document total loss of authority, a great falling away, or restoration through new messengers; those are inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The official statement directs believers to Christ alone and every Christian's direct access to God without priestly mediation. This directly covers the selected answer's sole mediatorship and immediate access, with only the refusal of other intermediaries left implicit.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_19",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "One vaguely worded citation says the movement may separate for faithfulness and justice. That gestures toward both options, but does not show that forming new churches is normally healthy, nor that systemic oppression, abuse, or failure to protect the vulnerable are recognized grounds.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The official statement calls baptism a covenant of grace and sign of new birth, not a saving act, directly covering the key stance. Sealing God's promise and the Spirit giving grace at his own time are less directly addressed.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_03",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The official statement explicitly describes baptizing children old enough to account for themselves and adult converts, while rejecting infant baptism. That directly covers every element of the selected option.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["late_or_secondhand"],
+      "rationale": "Wikipedia's overview says worship is ordered and sacramental, with emotion valued but order leading. That explicitly matches the selected stance, though the summary is secondhand and gives no concrete teaching or example.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["late_or_secondhand", "partial_coverage"],
+      "rationale": "Wikipedia's overview notes Protestant restraint toward images, permitting art but not prayer aids. It explicitly matches the decoration-only stance, but remains a general secondhand summary without official wording or detail about crosses and teaching tools.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["late_or_secondhand", "partial_coverage"],
+      "rationale": "Wikipedia's overview notes openness to spiritual gifts and evangelist blessing practiced with order, covering the general stance. It does not confirm that prophecy, tongues, and healing all continue today or that gifts must be evaluated, leaving those specifics unsupported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["late_or_secondhand", "partial_coverage"],
+      "rationale": "Wikipedia's comparison page says Community of Christ does not venerate Mary and treats her as Jesus' natural mother. It does not support her having other children or rejecting the title 'Mother of God', so coverage is partial and the source derivative.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The official statement honors saints as examples within the great cloud of witnesses and directs prayer to God alone, covering the core stance. It does not explicitly affirm the saints' conscious heavenly state or forbid prayer directed to them.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_02",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["late_or_secondhand"],
+      "rationale": "Wikipedia's overview characterizes mainline eschatology in which rapture and tribulation are symbolic rather than literal chronology. That explicitly matches the selected answer, but the source is a general secondhand summary with no official statement or specifics.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The official statement affirms eternal life with God and resurrection hope, but does not say the soul enters conscious fellowship immediately after death or without purification. The immediacy claim is the annotator's inference from general language.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["late_or_secondhand", "partial_coverage"],
+      "rationale": "Wikipedia notes rejection of eternal punishment and openness to remedial or metaphorical views of hell. Openness to both does not establish that the church actually holds both a temporary remedial state and a metaphor for present suffering; coverage is partial.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The official statement commends discernment through Scripture, tradition, reason, and experience together, directly covering the fourfold approach. It does not state that Scripture is the primary source, which the selected option asserts.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_05",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The official statement presents God as Creator and affirms evolutionary science as compatible with faith in a guiding God. That directly supports guided evolution, though it does not explicitly address the figurative reading of Genesis days.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_06",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["late_or_secondhand"],
+      "rationale": "Wikipedia's overview notes the church's peace emphasis and allowances for individual conscience on military service, directly matching service or refusal by conscience. It is a general secondhand summary without detailing the teaching or its limits.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["late_or_secondhand", "partial_coverage"],
+      "rationale": "Wikipedia's overview notes affirmation of same-sex marriage and ordination while some congregations remain traditional. That covers both selected elements, but the caveat about traditional congregations sits uneasily with 'fully affirmed' and 'without restrictions'.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The BYU essay describes Community of Christ's critical, contextual reading of Scripture and acknowledgment of human errors and historical conditioning. That supports the stance, though it does not explicitly mention scientific errors or using modern scholarship to recover a core spiritual message.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "MET_04",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The official statement describes the church's mission as embodying God's peaceful reign through reconciliation, healing, and justice, covering the core communal-embodiment stance. It does not explicitly call this the primary Christian life, counter-cultural, or a distinct community.",
+      "reviewer_confidence": "high"
+    }
+  ],
+  "overall_notes": "Thirty quick-mode items; all single-cited, mostly official Our Beliefs summaries. Strongest support where the official description mirrors the selected option (SAL_03, SAL_07, CHR_10, SAC_03). Weakest where general or Wikipedia summaries are stretched to specific claims (GOD_01, SCR_09, SAL_06, CHR_09, CHR_19, WOR_20, ESC_06, ESC_07). No citations were judged contradicted or unusable."
+}

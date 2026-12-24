@@ -1,0 +1,278 @@
+{
+  "role": "evidence",
+  "denomination_id": "DENOM_192",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Both recorded sources directly support it: Science and Health presents one infinite God, not three persons, and the Sydney tenets affirm one God with the Holy Ghost as divine Science.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The primary text is described as claiming to be the key to Scripture and an authoritative revelation alongside the Bible; Winter Park names the Bible and Science and Health as Pastor. Direct coverage.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Science and Health is said to treat the Bible's spiritual ideas as inspired while its letter contains human errors, and Winter Park reads Scripture's spiritual sense through Eddy's textbook. Human wording is implied, not stated directly.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The citations describe revelation continuing as spiritual understanding and ongoing discovery of Truth; neither states that public revelation closed. The private-guidance half is not addressed, leaving the selected two-part stance only partially supported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Science and Health presents Eddy as divinely chosen to receive and explain the Science of Scripture, and Winter Park acknowledges her leadership and the textbook's role in interpreting the Bible. Both directly cover the selected option.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_03",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Both summaries support Jesus' cross as a demonstration of love and truth against penal substitution. They do not state the selected purpose of softening hearts and inspiring repentance, leaving that element as an unsupported step.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_06",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The sources say divine Mind heals the human will and all finally return to God, and Winter Park rejects arbitrary predestination. The specifically free, willing character of that universal return is not stated, a small inferential gap.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Science and Health describes salvation as lifelong spiritual regeneration and healing of mortal error; Winter Park adds progressive demonstration through understanding and practical healing. Both fit the selected lifelong-healing process, though sharing in God's life is not explicitly stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Science and Health makes spiritual understanding of divine Mind, not sacraments, the way of salvation; Winter Park explicitly says salvation comes by following the light of Truth within. Both directly support the selected inward light.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_14",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Science and Health grounds salvation in awakening to divine Truth rather than exclusive dependence on Jesus' person, and the Sydney tenets call Jesus Wayshower while presenting Christian Science as universal truth. Both support a non-exclusive, inward-awakening reading.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "Science and Health defines the true Church spiritually as the structure of Truth and Love, but does not mention all true believers or invisibility. Winter Park's voluntary branch congregations describe visible organization, which does not establish an unseen spiritual body.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Science and Health rejects material hierarchy and episcopal succession, locating authority in divine Principle, and Winter Park confirms Christian Science has no bishops or apostolic succession. Both directly support the rejection of an unbroken human line.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_10",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Science and Health affirms direct communion with divine Mind and denies priestly or saintly mediation; Winter Park calls prayer direct spiritual communion needing no human mediator. Both explicitly support the selected no-external-mediator stance.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_19",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Science and Health locates true fellowship in shared love and Principle, treating church unity as spiritual; Winter Park stresses spiritual fellowship across congregations rather than merely formal visible division. Both directly support the selected inward-unity answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_02",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Science and Health teaches true baptism as spiritual purification, not a material water ceremony, and Winter Park confirms no water baptism while emphasizing spiritual regeneration. Both directly support the selected answer that true baptism is purely inward.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_03",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Science and Health denies any material baptismal rite and thus leaves no place for infant or adult water baptism; Winter Park confirms Christian Scientists practice no water baptism, so no recipients exist. Both directly support the selected answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Science and Health directs worship to spiritual Truth and Love, valuing reverent understanding above emotional display; Winter Park describes services as quiet, orderly, and structured around Bible and textbook readings. Both directly support the selected reverent, truth-centered worship.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_06",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Science and Health rejects material images and pictures as prayer aids, locating worship in spiritual understanding; Winter Park describes churches as plain, without statues or pictures used for devotion. Both directly support excluding visual depictions from the worship space.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_08",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "Both sources address only healing as a present, orderly Christian ministry; neither mentions prophecy or speaking in tongues. The selected option claims all spiritual gifts continue and should be desired, so coverage is partial.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_20",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Science and Health honors Mary as Jesus' human mother while denying immaculate conception, perpetual virginity, and devotional prayer; Winter Park calls her human mother, not divine intercessor. Other children are implied by denying perpetual virginity but not stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Science and Health affirms continuing conscious existence in God's presence while rejecting saint-worship and prayer to departed spirits; Winter Park says departed believers are honored but prayer is addressed only to God. Both directly support the selected answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_02",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Science and Health spiritualizes the second coming and Apocalypse, denying a literal rapture and tribulation; Winter Park presents eschatology as present spiritual awakening, not future physical events. Both directly support the symbolic reading.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_06",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "silence_basis",
+      "flags": ["single_source"],
+      "rationale": "The single primary citation says Science and Health denies death's reality and treats a material afterlife as mortal error, explicitly rejecting the question's premise. That gives a credible rationale for recorded silence, though only one summary is supplied.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Science and Health defines hell as mortal mind's present suffering—fear, sin, sickness—not a future eternal place; Winter Park interprets hell as present error to be overcome, not eternal punishment. Both directly support the selected metaphorical, this-worldly reading.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Science and Health grounds moral decisions in the inward leading of divine Mind rather than external rules, and Winter Park presents prayerful reliance on divine guidance as the basis for ethical living. Both directly support the selected inward-leading source.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Science and Health reads Genesis as inspired allegory of spiritual creation, not literal history or science, and Winter Park says it is treated spiritually rather than scientifically. The option's additional claim that scientific mechanism remains open is not stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Science and Health rejects carnal warfare as mortal error yet leaves Christian Scientists to follow conscience under law; Winter Park says military service is a matter of individual conscience and lawful authority. The 'may serve' half is only indirectly supported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "silence_basis",
+      "flags": ["partial_coverage", "inference_unstated", "single_source"],
+      "rationale": "The sole citation says Science and Health treats gender and sexuality as mortal beliefs and rejects the question's material premise. That is a stated silence rationale, but the step from metaphysical denial to no applicable ethical stance on same-sex relationships is unexplained.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Science and Health sets aside physical science as mortal knowledge and affirms only spiritual Truth as real; Winter Park says apparent Bible-science conflicts are resolved by purely spiritual interpretation alone. Both directly support the selected dismissal of physical science.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "MET_04",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Science and Health presents the Christian life as realizing spiritual at-one-ment with divine Mind through prayer and healing; Winter Park describes direct, unmediated communion with God through prayer and regeneration. Both directly support the selected unmediated-union answer.",
+      "reviewer_confidence": "high"
+    }
+  ],
+  "overall_notes": "Many items share the same two recurring sources; grades vary with how fully their stated content covers the exact option. Partial coverage is flagged for closed revelation, invisible church, spiritual gifts, and the same-sex-ethics silence; several options add specifics neither source addresses."
+}

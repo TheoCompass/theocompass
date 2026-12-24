@@ -1,0 +1,218 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_069",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Both the Catholic Encyclopedia survey and Wikipedia describe Old Believers as retaining Orthodox Trinitarian doctrine and the ancient faith, so the body firmly and uniformly holds this Trinitarian statement.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Three sources attest adherence to the old rites and books alongside Scripture, but none explicitly defines their relation as one inseparable authority, so the stance is strongly indicated rather than directly stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier presents Old Believers treating pre-Nikon Slavonic books as inspired and uncorrupt while condemning Nikon's corrected texts, which strongly implies verbal divine guidance, though the evidence is a single inferred assertion.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The excerpts show expectation of the last times and preservation of the apostolic faith without new revelation, but they do not directly address whether prophecy or tongues ceased while miracles continue; the stated position is only indirectly inferred.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context"],
+      "rationale": "One excerpt states Old Believers appeal to the corporate mind of the Church and early Fathers against Nikon, denying a living patriarch's authority to define Scripture; this strongly matches, although the evidence is a single summary.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context"],
+      "rationale": "A single survey describes Old Believer piety as centred on the cross's victory over death and the devil, matching the answer, though the dossier gives only a brief summary without further confirmation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context"],
+      "rationale": "The dossier states Old Believers stress commandments, fasts, and rituals as cooperating with grace while rejecting both predestinarian and Pelagian extremes, which directly matches the synergistic answer, though only one summary is supplied.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context"],
+      "rationale": "The Catholic Encyclopedia summary describes Raskolnik salvation as a demanding process of penance and lifelong growth in holiness, closely matching this answer; the single brief citation leaves the precise healing or deification theme unstated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context"],
+      "rationale": "One source describes faith, repentance, baptism, and the Eucharist, with strict penance, as required for salvation, closely matching the multi-part answer; the dossier supplies only that single summary.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The source presents Old Believers as holding the Orthodox faith in the one true Church outside which there is no salvation, strongly implying exclusive salvation, though the specific claim about no post-death opportunity is inferred rather than stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification", "mixed_or_contested"],
+      "rationale": "Two sources describe Old Believer parishes and separated communities gathered around the ancient liturgy and old church order, matching the fellowship answer, but the option's episcopal succession clause is not uniform across priestless communities.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Leaning",
+      "flags": ["mixed_or_contested"],
+      "rationale": "The excerpts state that Popovtsy sought bishops and apostolic succession while Bezpopovtsy were priestless, so the claimed requirement of an unbroken episcopal chain is held by one major branch and contested by another.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification", "mixed_or_contested"],
+      "rationale": "The Catholic Encyclopedia excerpt describes Old Believer reliance on priests and saints as mediators alongside Christ, matching the answer, though the priestless branch limits acceptance of an ordained priesthood.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Three sources describe separation from Nikon's church over doctrinal and liturgical innovation as fidelity to the old faith, matching the stated criterion, though the texts speak of ritual change rather than a formal doctrinal-error rule.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Catholic Encyclopedia excerpt states directly that Old Believers teach baptism gives new birth and remission of sins, a core sacramental doctrine with no qualification or doubt in the dossier.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier states Old Believers baptise infants of old-rite families and adult converts by immersion, with priestless communities allowing lay baptism, a well-established practice matching the answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Three sources describe worship as carefully ordered by the old books, fixed prayers, traditional music, and strictly observed ritual rather than personal expression, strongly matching, though discouragement of outward emotion is inferred.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier directly states Old Believers venerate icons of Christ, the Theotokos, and saints as essential to the old faith while rejecting Western-style statue devotion, with no qualification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context"],
+      "rationale": "One excerpt states Old Believers expect God's miraculous help in healing and daily life yet do not practise Pentecostal tongues or new prophecy, closely matching, though the general expectation of miracles is only briefly summarized.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier states Old Believers venerate Mary as Theotokos and ever-virgin, deny the Immaculate Conception, and invoke her prayers, matching birth with ancestral sin and prayed-to honour.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "One excerpt says Old Believers invoke Mary and departed saints for prayer, keep their icons with fasting, and treat them as honoured members who intercede, directly matching the recorded answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The Catholic Encyclopedia excerpt describes Old Believer conviction that they live amid ongoing tribulation under Antichrist, matching that theme, though denial of a future rapture is implied rather than explicitly stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The excerpt says Old Believers pray for the dead, deny purgatory, and hold the reposed awaiting resurrection and a foretaste of heaven aided by the Church, matching the core answer though the journey motif is unstated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier states Old Believers retain the patristic teaching of eternal fire for the impenitent, rejecting annihilationism and universal restoration, directly and firmly matching the eternal conscious punishment answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Two sources describe Old Believer morality as guided by the Church's ancient law, corporate tradition, ritual discipline, and the conscience of the faithful, strongly matching, though an innate moral order knowable by reason is not explicit.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The Catholic Encyclopedia excerpt presents Old Believers as literal readers of Genesis holding six-day creation of the world and humanity, strongly matching; the young-earth timescale is inferred rather than stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The excerpt says Old Believers accept defensive war in Orthodox just-war terms yet often fled military service under an Antichrist state, matching strict conditions while showing significant historical qualification.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "One excerpt states Old Believers require man-woman marriage blessed in the old rite, treat same-sex desire as disordered passion, and penance sexual sins strictly, closely matching though the precise culpability of attraction is inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The excerpt says Old Believers read Scripture through old Russian patristic and liturgical tradition, treating the sacred books as literal history that science cannot revise, strongly matching, though inerrancy language is inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Four excerpts describe Old Believer life as strict separation from the reformed world, faithful keeping of ancient Orthodox belief, the two-finger sign as orthodox worship, and communal life centred on old rites, matching all three selected options.",
+      "reviewer_confidence": "high"
+    }
+  ],
+  "overall_notes": "Ratings rest solely on packet excerpts. Several single-sentence dossier entries support specific answers only by inference; those are flagged and rated moderately."
+}

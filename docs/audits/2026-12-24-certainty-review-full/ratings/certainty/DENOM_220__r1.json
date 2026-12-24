@@ -1,0 +1,218 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_220",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Two independent overviews describe BEC's official creed as Trinitarian, with the historic confession of one God in three equal persons central to its liturgy and episcopal identity.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The episcopal, creedal and liturgical self-description strongly indicates Scripture read within catholic tradition, but the dossier does not state that neither authority is superior, leaving the precise formulation somewhat qualified.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Two sources attest BEC's retained evangelical confession of Scripture as divinely inspired and trustworthy, strongly supporting verbal inspiration, though the dossier stops short of explicitly affirming every word is error-free.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "BEC's Pentecostal roots and continuing charismatic ministry strongly indicate belief in prophetic gifts, yet subjection of modern prophecy to Scripture is inferred rather than directly stated in the dossier.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The dossier repeatedly grounds BEC's reading of Scripture in the early catholic creeds, episcopal tradition and Syriac-Anglican heritage, strongly indicating the early Church's common agreement as interpretive authority.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The dossier directly identifies BEC's atonement teaching with Christ's victorious defeat of death and evil, and locates its liturgical piety in the Christus Victor tradition, supporting this as its primary emphasis.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Two overviews describe grace-initiated salvation that requires human cooperation, one explicitly naming sacramental synergism; this directly supports the weakened will cooperating with grace, though only summarily documented.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier describes grace renewing believers inwardly, calling them to holiness, and a theosis-centred liturgical spirituality, which strongly matches both selected options though the exact justification formulation is inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier attests BEC's seven sacraments, baptism and Eucharist as integral, alongside evangelical conversion; faith, love and sacramental participation are strongly indicated, though active love and repentance are only implied.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "BEC's founder and mission emphasize conversion and explicit faith in Christ among converts, strongly indicating exclusivist soteriology, but the dossier does not directly address the fate of those who never hear the Gospel.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Two overviews describe BEC's visible episcopal structure and its self-identity as Christ's body, making this ecclesiastical stance strongly attested rather than merely inferred from its polity.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The official founder biography presents his 2003 consecration as establishing an episcopal lineage, and an independent obituary confirms BEC's succession claim, strongly supporting the requirement of unbroken episcopal lineage.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "BEC's sacramental system with an ordained priesthood and devotion to saints is attested, but the selected nuance that Christ uniquely mediates through priesthood and heavenly saints is only implicit in the descriptions.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context", "body_may_not_address_question"],
+      "rationale": "The dossier only portrays BEC as episcopal and non-sectarian; it never addresses conditions for formal separation. Reluctance to separate is plausible from this self-understanding, but the specific Gospel, baptism and communion criterion is unevidenced.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The dossier explicitly says BEC's sacraments include baptism conferring new birth and remission of sins, and describes its hybrid liturgy as retaining baptismal regeneration, strongly supporting this answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The overviews state that BEC administers infant baptism and converts' baptism as standard sacramental practice within its episcopal, Syriac-Anglican rite, clearly supporting both parts of the answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The dossier describes an ordered episcopal liturgy combined with evangelical warmth, heartfelt sincerity and lively evangelistic worship, strongly supporting heartfelt sincerity within a structured service.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Two overviews describe BEC's Eastern devotion as venerating icons or flat images while avoiding statues, strongly and consistently supporting the distinction; no contrary practice is mentioned.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "BEC's Pentecostal roots and continued charismatic ministry strongly indicate that spiritual gifts remain active, while its adoption of ordered episcopal liturgy indicates practice with careful order, though the evaluation requirement is inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "The dossier attests Marian devotion as Theotokos and ever-virgin, with prayer to her, strongly supporting most of the answer; her birth with ancestral sin is not stated and is inferred from Eastern tradition.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The dossier explicitly notes invocation of Mary and the saints as intercessors in BEC's catholic-style Syriac liturgy, directly and consistently supporting their honored intercessory role.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "Neither source directly states BEC's rapture position; the dossier only observes that its general catholic eschatology lacks a pretribulational scheme, an argument from silence supporting a non-dispensational stance only tentatively.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context", "scope_or_qualification"],
+      "rationale": "The dossier suggests prayer for the dead and an intermediate journey toward heavenly foretaste, but says nothing of aerial toll houses or the soul's testing, so the distinctive specified picture is only weakly supported.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Two overviews state that BEC's creedal and Syriac-Anglican eschatology affirms eternal judgment and eternal conscious punishment for the wicked, directly and consistently supporting this description of hell.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier describes a catholic moral theology grounding ethics in church-guided conscience and ecclesiastical teaching, but does not detail an innate moral order knowable by reason, leaving that philosophical basis implicit.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The dossier only links BEC to literalist evangelical and Pentecostal origins and says such groups typically teach recent six-day creation; it cites no BEC statement, so young-earth creationism remains a contextual inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "One overview claims BEC's catholic moral teaching includes just-war conditions, but this is asserted generically without any BEC statement on military service; the stance is probable yet thinly attested.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Two sources attest conservative evangelical ethics and that BEC condemns same-sex attraction and acts, directly supporting the answer; the specific call to repentance and transformation is implied by evangelical ethos rather than stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The dossier states BEC trusts Scripture's historical and scientific accuracy as written and traces its literalist hermeneutics to Pentecostal-evangelical roots, strongly supporting this answer without accommodation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Two overviews describe BEC's Christian life as centred on liturgical rites and sacraments while retaining evangelical mission and disciple-making, strongly supporting both selected options as a combined emphasis.",
+      "reviewer_confidence": "high"
+    }
+  ],
+  "overall_notes": "BEC's explicit hybrid identity (episcopal liturgy plus evangelical mission) is well attested, supporting core creedal, sacramental and Marian items. Distinctive conservative Protestant details such as young-earth creation, toll-house eschatology and separation criteria rely on generic inference rather than BEC-specific statements."
+}

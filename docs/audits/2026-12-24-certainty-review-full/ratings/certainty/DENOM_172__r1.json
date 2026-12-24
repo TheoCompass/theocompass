@@ -1,0 +1,218 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_172",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The denomination's official General Beliefs affirm the Trinity, and RCCG's Pentecostal identity treats one God in three coequal, eternal persons as settled doctrine, with no qualification or opposing practice in the dossier.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Official General Beliefs present Scripture as the final authority, consistent with RCCG's evangelical-Pentecostal conviction that the Bible alone is wholly trustworthy for faith and practice; the dossier shows no rival authority or qualification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "RCCG's official statement that Scripture is inspired and infallible supports the strong verbal inspiration answer; this plenary view is standard in the body, and nothing in the dossier qualifies it.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The official beliefs and Pentecostal practice affirm that spiritual gifts, including prophecy, continue today, while Scripture remains the supreme authority; the subjection of prophecy to Scripture is a standard qualification, though not prominently specified.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "body_may_not_address_question"],
+      "rationale": "The dossier offers only an inference from Pentecostal emphasis on Spirit-led Bible reading. That emphasis does not clearly settle whether RCCG grants the individual believer the definitive interpretive authority, since pastoral teaching and corporate discernment also shape interpretation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "General Beliefs support a substitutionary view of Christ's atonement, and penal substitution is standard across RCCG's evangelical-Pentecostal teaching; the precise legal-penalty framing is not quoted, leaving some room for other atonement emphases.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "RCCG's Arminian-Pentecostal soteriology affirms human responsibility enabled by grace, matching a restored will that chooses to believe. Official beliefs support this generally, but the precise synergist formulation is not spelled out, so the body's hold is probable rather than unambiguous.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Official beliefs support justification by faith alone, and RCCG's Pentecostal-Arminian teaching typically makes final salvation conditional on persevering faith. The precise wording about a legally declared standing that can be lost is not explicit, so the position is strongly but not fully indicated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The General Beliefs page supports this answer about salvation's conditions, and Pentecostal-Arminian teaching commonly requires enduring faith and obedience to the end; RCCG's emphasis on holy living reinforces the conditional-perseverance answer as standard teaching.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "As an evangelistic Pentecostal church, RCCG officially teaches that salvation is found only in conscious faith in Jesus Christ, and its mission practice assumes no postmortem second chance. The dossier records no qualification or internal challenge to this exclusivity.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "RCCG's believers'-church ecclesiology, believer's baptism, and covenanted membership support a gathered community of committed disciples. However, its parish structure and mixed congregations mean the visible church is not strictly only the regenerate, so the exact description is strongly but not exactly held.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "RCCG's independent Pentecostal governance and rejection of episcopal hierarchy strongly imply that apostolic succession is not required for a true church. The dossier relies on this polity inference only, but it is a firm and consistent feature of the tradition.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The official General Beliefs affirm Christ as the sole mediator, and Pentecostal teaching uniformly stresses every believer's direct access to God without priests or saints. This is a settled, central conviction with no material qualification in the dossier.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "body_may_not_address_question"],
+      "rationale": "The dossier infers this from RCCG's church-planting and mission zeal. That practice shows new churches are normal, yet it does not establish that separating from an existing body is morally justified whenever it helps faithfulness or mission; hierarchical pastoral oversight points the other way.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "RCCG officially treats water baptism as an ordinance of obedience and public testimony, not a means of saving grace. This non-sacramental Pentecostal conviction is clear, consistent across the body, and unqualified in the dossier.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "RCCG practices believer's baptism by immersion after a personal profession of faith and dedicates infants rather than baptizing them. This uniform Pentecostal practice clearly reserves baptism for consciously believing recipients, with no material dissent in the dossier.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "RCCG's exuberant Holy Ghost worship, healing services, and expectation of spiritual gifts strongly suggest worship seeks tangible supernatural manifestation. Still, this is inferred from practice and the 'primary goal' wording is sharper than official teaching specifies, leaving some qualification.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Pentecostal worship practice and RCCG's typically plain sanctuaries strongly imply that images, icons, and statues are kept out. The dossier bases this on the body's general avoidance of religious images rather than a specific statement, so it is probable rather than certain.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "RCCG formally affirms the baptism in the Holy Spirit with speaking in tongues as the initial physical evidence, and spiritual gifts remain active. This is a defining official Pentecostal doctrine, fully supported by the General Beliefs with no material qualification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Pentecostal teaching generally rejects Marian veneration and treats Mary as Jesus' ordinary earthly mother, commonly holding that she later bore other children. The dossier infers this from the tradition without an official RCCG statement, so it is strongly indicated but not formally documented.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "RCCG's Pentecostal view of the departed, conscious with God yet without intercessory power or special reverence, supports this answer. The dossier draws it from general saint doctrine rather than a direct statement, but the body's Protestant-Pentecostal consensus makes it probable.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "General Beliefs support the rapture answer, and pre-tribulational premillennialism is widespread in RCCG's Pentecostal milieu. The specific detail of a literal seven-year tribulation is not clearly quoted, so the body's official hold on that exact form is strong but not fully explicit.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "RCCG officially affirms that the righteous enter conscious fellowship with God immediately at death, awaiting bodily resurrection. The General Beliefs support this answer directly, and Pentecostal teaching shows no material qualification or dissent, making the stance firm.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Official General Beliefs support eternal conscious punishment for the unrepentant, and RCCG's evangelical-Pentecostal teaching consistently affirms everlasting condemnation rather than annihilationism. The dossier evidences no internal debate or qualification, so the body firmly holds this.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "RCCG officially treats Scripture as the supreme authority for faith and morals, supporting Bible-based ethics. Still, the claim that explicit commands and principles alone are sufficient for every ethical situation is a strong biblicist formulation the body likely qualifies with Spirit-led discernment and pastoral guidance.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "The dossier infers this from conservative Pentecostal creationism, and young-earth views are common in that tradition. However, RCCG has not clearly made six literal days or a 6,000-10,000-year age an official test, so the specific position is plausible but only thinly established.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Not Sure",
+      "flags": ["body_may_not_address_question", "inference_only"],
+      "rationale": "The only basis given is the absence of an official military-service doctrine. That silence cannot establish that RCCG affirmatively teaches military service or refusal as a matter of individual conscience, so the dossier does not let me tell what the body holds.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "RCCG's official beliefs and strict moral teaching oppose same-sex practice, and the General Beliefs page is cited as supporting this answer. The stronger claim that attraction itself is culpable sin is a specific formulation not clearly documented, so the exact stance is probably held.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "RCCG's official doctrine of Scripture's full inspiration and infallibility supports treating the Bible as accurate in history and science. Conservative Pentecostal teaching commonly attributes apparent conflicts to flawed modern theories, though the 'as written' formulation is stronger than a direct quotation.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "RCCG's identity and General Beliefs center on the Holy Spirit's power, spiritual gifts, and healing, so the Christian life is strongly framed as experiencing and ministering supernatural power. The dossier cites official support, though the 'primarily' claim synthesizes emphasis rather than a verbatim confession.",
+      "reviewer_confidence": "high"
+    }
+  ],
+  "overall_notes": "Many rows rest on a generic Official General Beliefs citation; core doctrines are rated Certain, practice-based inferences mostly Pretty Sure or Leaning, and ETH_06 is Not Sure because it rests on absence of doctrine."
+}

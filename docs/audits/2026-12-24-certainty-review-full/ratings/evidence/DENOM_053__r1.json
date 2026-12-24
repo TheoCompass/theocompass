@@ -1,0 +1,278 @@
+{
+  "role": "evidence",
+  "denomination_id": "DENOM_053",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The SSPX declaration explicitly confesses one God in three distinct, equal divine persons, and CMRI affirms the Triune God. Together they directly cover the full selected Trinitarian answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The sources establish traditionalist reliance on magisterial tradition and opposition to Vatican II, but do not explicitly state that Scripture and Tradition are jointly interpreted by the Church's teaching office.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_02",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The citations broadly uphold traditional Catholic doctrine and oppose modernist revisions of Scripture, but say nothing explicit about verbal inspiration, human authors, or biblical inerrancy. The selected answer is an unexplained inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "Both sources generally defend traditional Catholic teaching on revelation against Vatican II, but neither description states that public revelation closed with the apostles or that private guidance continues. The answer's two key claims are inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Pivarunas and CMRI explicitly affirm continuing papal and episcopal magisterial authority, and Wikipedia notes the true teaching office's continuation. They support an authoritative office, though final scriptural interpretation and historic succession are only implied.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The sources affirm Christ's redemptive sacrifice and satisfaction for sin, but neither description states that the cross restores God's offended honor or explains the honor-restoration mechanism. The selected framing is inferred from sacrificial language.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The SSPX declaration explicitly affirms grace and human cooperation against Lutheranism, supporting the core synergist answer. CMRI adds general support, though the specific claim that the will is weakened but not destroyed is only implied.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The SSPX declaration expressly confesses justification by grace and good works, and CMRI affirms traditional soteriology. Together they support the core answer, though inward transformation versus merely legal declaration is not stated explicitly.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The SSPX and CMRI sources explicitly list faith, grace, baptism, and the sacraments as necessary for salvation. Active love and communion specifically are less directly named, so a minor gap remains.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "indirect",
+      "flags": ["single_source", "partial_coverage", "inference_unstated"],
+      "rationale": "A single SSPX description stresses the Church's necessity for salvation but does not state that explicit conscious faith before death is strictly required or exclude postmortem opportunity. The answer's exclusivist claim is largely unsupported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The sources defend the visible Catholic Church's exclusive truth claim and traditional rites. They do not explicitly describe the Church as Christ's body or as a single worldwide society founded by Christ, leaving part of the answer unsupported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "CMRI affirms the necessity of validly ordained bishops, and Wikipedia mentions episcopal succession disputes. Neither citation explicitly states that an unbroken chain from the apostles is required for valid baptism, Eucharist, and leadership.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The sources support ordained priests and sacraments as necessary channels of grace, but do not state Christ's unique mediation or the role of heavenly saints. Only part of this two-part answer is covered.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_19",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Primary sources explicitly describe sedevacantist separation from the post-conciliar hierarchy over doctrinal error and a duty to separate from modernism. The additional criteria of official teaching or toleration and shared-truth unity are only implied.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "CMRI explicitly affirms baptismal regeneration, directly supporting new birth and remission through baptism itself. Ottaviani addresses sacramental doctrine mainly around the Mass, and the exact moment-of-application detail is unstated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_03",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "CMRI explicitly describes traditional sacramental practice including baptism of infants and converts, matching both elements of the selected answer. SSPV adds general support for traditional Catholic baptismal discipline and practice.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The sources strongly support reverence and the traditional Latin liturgy, but do not state that emotional displays are discouraged or that objective truth and duty displace feelings. The anti-emotional element is inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "CMRI and SSPV affirm sacred images and traditional devotional practices, but neither description specifies both flat images and three-dimensional statues as actively used focal points. That distinction is supplied by inference rather than stated coverage.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The sources reject charismatic and Pentecostal innovations and uphold traditional Catholic worship. They do not state that prophecy and tongues are not expected while God may still heal or act, which is a substantial inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "CMRI explicitly covers Mary's divine motherhood, perpetual virginity, and devotion; Pivarunas places Marian devotion in traditional faith. Neither description mentions the Immaculate Conception or explicitly states that Mary is actively invoked in prayer.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "CMRI explicitly upholds traditional Catholic teaching on Mary, the saints, and their intercessory prayer for the faithful; Pivarunas likewise situates Marian and saintly devotion within traditional Catholic faith. The selected answer is directly covered.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The sources broadly affirm traditional Catholic eschatology and present trials while rejecting modern errors. Neither description explicitly denies a secret rapture or seven-year tribulation or describes tribulation as the Church's ongoing historical experience. The alternative is inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "SSPV explicitly lists particular judgment, heaven, purgatory, and hell; CMRI also affirms traditional Catholic doctrine on death and judgment. Together they directly cover immediate judgment followed by heaven or temporary purification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_07",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "CMRI explicitly affirms eternal conscious punishment for unrepentant sinners, directly supporting the selected answer. SSPV adds support from traditional Catholic teaching on judgment and eternal consequences for the wicked.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The sources support Catholic natural law and Church-guided moral theology against relativism and private judgment. They do not explicitly describe conscience as the faculty applying an innate moral order, leaving that component to inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated", "other"],
+      "rationale": "The sources affirm creation against evolutionism but mention neither a recent six-day creation nor an old universe with day-age creation. The two selected options are mutually incompatible, so one citation set cannot support both.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The sources endorse traditional Catholic moral teaching on justice, civic duty, and the common good, and CMRI rejects pacifism and holy war. They do not state the strict just-war conditions in the selected option.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The sources uphold traditional Catholic sexual morality, marriage, and chastity against modern errors. They do not distinguish same-sex attraction as a non-sinful temptation while condemning acts, which is the answer's key qualification.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The sources broadly affirm traditional teaching on Scripture and reject modernist biblical criticism and evolutionist science. Neither describes harmonizing Scripture by adjusting interpretation to established scientific facts; SSPV's anti-evolution stance may even cut against that approach.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "CMRI explicitly presents the Christian life as sacramental participation in the Church's worship and grace. SSPV likewise describes Catholic life through sacraments, prayer, and discipline, directly supporting the selected primacy of holy rites.",
+      "reviewer_confidence": "high"
+    }
+  ],
+  "overall_notes": "Direct primary support is strongest where citations name doctrines explicitly; several traditionalist-general sources leave specific claims inferred or partially covered, and ETH_05's two selected options conflict."
+}

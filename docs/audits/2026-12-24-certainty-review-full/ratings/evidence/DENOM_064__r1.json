@@ -1,0 +1,278 @@
+{
+  "role": "evidence",
+  "denomination_id": "DENOM_064",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Both official Coptic diocesan and church faith statements explicitly confess one God in three distinct, equal persons, directly matching the selected option with no interpretive gap.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The primary Austrian statement puts Scripture and Tradition together with the first three councils as authority; the two secondary sources reinforce living Tradition, but 'neither superior' and a single divine source are only implied.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_02",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "citation_mismatch"],
+      "rationale": "The cited statements call Scripture divinely inspired and read through Tradition, but never address verbal inerrancy or human wording; the two selected options also conflict with each other, leaving both mechanisms unsupported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The Austrian statement presents public revelation as complete with the apostles, supporting the closure half directly; it says nothing about private guidance or messages to individuals, so the second half is unsupported.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_09",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Both primary Coptic sources explicitly locate interpretive authority in the early Church's councils, Fathers and Nicene Creed, matching the common agreement of the early Church without relying on private judgment.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_03",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The primary Austrian statement explicitly presents Christ's death as both victory over death and healing of human nature; the Belgian secondary confirms triumph over sin and death and restoration, covering both selected options.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "single_source"],
+      "rationale": "Only a reviewer's inferred summary is offered, naming grace as primary and human freedom as cooperating; the specific claim that the will is weakened but not destroyed is not given any cited premise.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The primary Austrian statement places justification in sacramental Tradition as healing and sharing divine life; the secondary essay explicitly describes lifelong growth into Christ's divine life rather than a legal verdict.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_08",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["single_source"],
+      "rationale": "A single secondary essay explicitly names faith, baptism, communion and active love as the path of union with Christ, directly matching all selected elements; its secondary status leaves no primary confirmation.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_14",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The primary diocesan statement confesses Christ as unique Saviour and commends divine mercy toward the unevangelized; the secondary essay likewise grounds salvation in Christ while leaving the ignorant to mercy.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The primary diocesan page calls the Church a visible worldwide communion; the secondary presents a visible communion of local churches. Both selected options are covered, though the Lord's Supper and Christ's body are not stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "Two primary sources trace the Coptic Church's apostolic foundation and unbroken succession of Alexandrian bishops; this shows the church relies on succession but does not explicitly state that every true church requires it.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The primary Austrian statement and secondary encyclopedia entry well support priestly mediation of grace and absolution. Neither citation mentions departed saints or their intercession, leaving that half of the selected option unsupported.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_19",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "A single primary summary defines the Church's boundaries by Scripture, Tradition and councils, and the citation gloss itself infers separation is warranted only for abandoning that faith; baptism and communion are not mentioned.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The primary diocesan statement explicitly teaches one baptism for remission of sins, baptismal regeneration and new birth through water and Spirit, directly supporting the selected option that baptism itself conveys grace.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_03",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The primary Austrian faith summary explicitly treats infant baptism and converts' baptism as the ordinary entrance into the Church's sacramental life, directly matching both groups named in the selected option.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The primary statement supports an ordered, reverent Eucharist centered on Christ. It does not address whether outward emotion is discouraged or heartfelt warmth required, so both contrasting selected options lack direct coverage.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "The only basis is a reviewer's inferred statement that Coptic churches venerate flat icons and avoid statues; it matches the option closely but provides no cited written source or concrete premise.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "The sole basis is an inferred summary that Coptic spirituality centres on sacraments, monasticism and liturgy while tongues and prophecy remain marginal; it reasonably supports the stance but cites no written source.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The primary Austrian statement explicitly supports Theotokos, ever-virginity, honor and invocation of Mary. It says nothing about her birth with ancestral sin or original sin, leaving one element of the option uncovered.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_21",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The primary Austrian faith summary affirms the communion of saints and the practice of asking Mary and the departed saints for their intercession, directly matching the selected option without requiring inference.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_02",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["single_source"],
+      "rationale": "The secondary Belgian beliefs page explicitly presents an amillennial hope without a pretribulational rapture, with tribulation as the Church's ongoing lot, directly matching the selected option; no primary citation is offered.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "The inferred summary that the Church prays for the departed on the third, seventh and fortieth days and trusts souls to rest with Christ does not establish immediate conscious presence or the denial of further purification.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "The sole inferred summary says Coptic theology holds hell as eternal separation from God while stressing mercy. That supports eternal condemnation, but conscious suffering and eternal penalty under God's wrath are not stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The primary Austrian statement grounds moral decisions in Scripture and Tradition interpreted by councils and Fathers, supporting Church guidance. It never mentions an innate moral order, reason or conscience, leaving that core element unsupported.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_05",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The primary diocesan statement confesses God as Creator and is described as merely compatible with an old universe and special creation. It does not explicitly teach age, Day-Age reading, or rejection of common descent.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach", "partial_coverage"],
+      "rationale": "The inferred summary says only that military service is not doctrinally forbidden and that soldier-martyrs are honored; it does not state just-cause, legitimate-authority, last-resort or proportionality conditions, so the strict justice conditions are unsupported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "The inferred summary supports rejecting homosexual practice as contrary to Scripture and chastity for the unmarried, but says nothing about same-sex attraction being non-sinful temptation or a disordered inclination, leaving half the option uncovered.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "indirect",
+      "flags": [],
+      "rationale": "Both primary sources present Scripture as read through Tradition, Fathers and Creed, not as a science textbook, and treat apparent scientific conflicts as ancient idiom; this implies harmonization but does not spell out adjusting interpretation to established science.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The primary Austrian statement presents the Christian life as sacramental communion through baptism, Eucharist, priesthood and liturgy; the secondary essay confirms growth into divine life through the mysteries, jointly matching the selected option.",
+      "reviewer_confidence": "high"
+    }
+  ],
+  "overall_notes": "Most items are directly supported by official Coptic faith statements. Weaker items rely only on generic or inferred bases and often cover just part of the selected option."
+}

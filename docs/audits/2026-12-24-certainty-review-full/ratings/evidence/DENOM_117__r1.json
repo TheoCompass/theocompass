@@ -1,0 +1,278 @@
+{
+  "role": "evidence",
+  "denomination_id": "DENOM_117",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Savoy Declaration's second chapter explicitly confesses one God existing as three equal, eternal persons—Father, Son, and Spirit—directly matching the selected Trinitarian option with no inferential gap.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Savoy chapter 1 explicitly makes Scripture the only sufficient, certain, and infallible rule of saving knowledge, faith, and obedience, directly grounding the selected answer that Scripture alone is completely trustworthy.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Savoy chapter 1 calls the Hebrew and Greek texts immediately inspired by God and grounds their authority wholly in him, directly supporting verbal inspiration; the human-authorship nuance and inerrancy are only implied, leaving a minor gap.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "Savoy chapter 1 commits revelation wholly to writing for preservation, which implies the apostolic deposit closed Scripture, but it does not explicitly teach that all supernatural revelation, including prophecy, ended with the apostles. An important step remains inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The Cambridge Platform gives each gathered congregation power to judge controversies, and Savoy 1.9–1.10 makes Scripture and the Spirit the supreme judge. Together they support local communal discernment, though Savoy itself locates final authority in Scripture rather than the community.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Savoy's mediation article states Christ by perfect obedience and sacrifice fully satisfied the Father's justice and purchased reconciliation for the elect, directly supporting penal satisfaction; bearing divine wrath and legal penalty are slightly stronger formulations than the cited wording, a minor gap.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Savoy chapter 3 explicitly teaches God's eternal election of some and passing by of others to dishonor and wrath for their sin, directly matching the selected answer that God elects some while leaving the rest in their fallen condition.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_07",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Savoy chapter 11 explicitly defines justification as God's pardoning and accounting persons righteous for Christ's sake alone, received by faith, directly supporting the legal declaration through Christ alone; the permanence and changed-life clauses are not addressed by the cited text.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_08",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Savoy chapter 29 supports baptism as a covenant sign and seal with grace really conferred, covering only the baptism clause; the citation omits preaching, communion, faith alone, and the claim that God creates saving faith through these means.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_14",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Savoy's effectual-calling chapter restricts salvation to those called in Christ and denies saving knowledge through natural light or another religion, directly supporting explicit faith in Christ; the denial of any postmortem opportunity is not stated in the cited material, a minor gap.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Savoy's church chapter defines particular churches as companies of professing believers gathered according to Gospel order, and the Cambridge Platform defines the visible church as a company of professors gathered together. Both primary sources directly support the gathered, voluntary community.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_09",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The Cambridge Platform denies any church's subjection to another and locates ordination in the gathered congregation rather than episcopal succession, directly supporting rejection of a necessary bishoply line; the alternative marks of a true church are not specified in the citation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Savoy chapter 8 names Christ the only mediator, and its worship article restricts religious worship to God alone in Christ's name, excluding angels or saints. Together these directly ground Christ's sole mediation and believers' direct access without earthly intermediaries.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_19",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "The sole citation is an inferred reviewer statement that Congregationalists separated over unscriptural worship and ceremonies but only for significant corruption. It asserts the selected stance without naming any written source, and the morality clause lacks explicit grounding. Plausible but unsupported beyond inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Savoy chapter 29 calls baptism a covenant sign and seal and says grace is really exhibited and conferred on the party baptized, directly supporting sacramental efficacy; the tighter claim that the Spirit saves the elect through baptism is a slight dogmatic specification beyond that wording.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_03",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Savoy's baptism article expressly directs baptizing infants of one or both believing parents together with professing believers, directly covering both infant baptism and unbaptized converts in the recorded answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "Savoy's worship article requires worship by divine institution with understanding, faith, reverence, humility, and fervency, supporting order and sincere feeling; it does not address whether emotions are valid or should be subordinated to truth, so the selected synthesis is partly inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Savoy's worship article forbids worship by human devices or under any visible representation, directly excluding images from worship; the selected answer extends the ban to all religious images everywhere, including the home and depictions of Jesus, which exceeds the cited wording.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_08",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "Savoy's Scripture article confines saving revelation to completed Scripture, a premise supporting cessation, but the citation itself concedes it does not define the cessation of apostolic gifts. The specific answer that prophecy, tongues, and healing ended requires an unstated inferential step.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_20",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_overreach"],
+      "rationale": "Savoy affirms Christ's birth of the virgin Mary and forbids invoking saints, supporting 'Mother of God' and 'not prayed to' only in part. The later children claim rests solely on an inferred Reformed exegesis of Gospel references, and conscious honor of Mary is not addressed.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Savoy's worship article restricts religious worship to God alone and expressly excludes invocation of angels, saints, or any other creature, directly supporting praying only to God; honoring saints as historical examples is consistent but not explicitly stated in the citation.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "The only basis is a reviewer inference that Reformed confessionalists read tribulation as the church's ongoing trial and reject a two-stage rapture. It states the conclusion plausibly but cites no confessional text or premise showing the inference, leaving the answer under-supported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Savoy's article on the state of people after death receives believers' souls into heaven awaiting bodily resurrection, directly supporting conscious presence with God; immediacy and the exclusion of purgatorial purification are only implied by the absence of any intermediate purifying state.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Savoy's last-judgment article consigns the wicked to eternal torments and everlasting destruction from the Lord's presence, explicitly supporting an eternal state of conscious suffering and condemnation with no inferential gap.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Savoy chapter 19 binds believers to the Decalogue as God's moral law and rule of life, directly supporting Scripture's moral law as the primary ethical source; interpreting it through historic creeds and confessions is not stated in the citation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "Savoy's creation article states God made the world in six days but, as the citation concedes, does not define the earth's chronology; the recent six-to-ten-thousand-year reading rests only on an inferred claim about Historic Independents. Literal twenty-four-hour days are likewise unstated.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_06",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Savoy's civil-magistrate article permits Christians to wage war on just and necessary occasion, directly supporting limited just-war service under legitimate authority; the detailed conditions of just cause, last resort, and just conduct are not spelled out in the citation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_overreach"],
+      "rationale": "Savoy's marriage article confines marriage to one man and one woman, supporting condemnation of same-sex acts; the claim that same-sex attraction itself is inherently sinful rests on a reviewer inference about disordered desire, not explicit confessional wording. The stricter option is thus partly inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_overreach"],
+      "rationale": "Savoy's Scripture and creation articles treat Scripture as infallible truth and creation as true history harmonized with natural knowledge, supporting general concord; the specific method of adjusting biblical interpretation to established scientific facts is not shown and may reverse the cited direction.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach", "partial_coverage"],
+      "rationale": "The only basis is a reviewer inference that Savoy Calvinism framed the Christian life as repentance, faith, obedience, and holiness, then labels this doctrine and true worship. The conclusion emphasizes orthodoxy more than those premises warrant, so the support is weak.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "Congregationalist confessional sources (Savoy Declaration, Cambridge Platform) give strong direct support on doctrinal items; weakest evidence concerns cessationist gifts, the rapture, young-earth chronology, and several inferred ethical or experiential syntheses."
+}

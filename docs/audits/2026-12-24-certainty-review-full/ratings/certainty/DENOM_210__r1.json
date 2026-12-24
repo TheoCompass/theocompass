@@ -1,0 +1,218 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_210",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Broad Trinitarian language is retained across the movement, so a three-person confession is plausible as its center; however, it is a loose, non-confessional network and the dossier offers only a broad characterization.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context"],
+      "rationale": "McLaren and kindred emergents commonly read Scripture through tradition, reason, and community, but the movement resists a firm sola Scriptura hierarchy; the dossier rests on one interview and broad characterization.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Emerging writers often treat Scripture as a human witness through which God speaks in encounter rather than as a rigid text; still, this Barthian formulation is inferred from one McLaren interview rather than clearly taught movement-wide.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "scope_or_qualification", "thin_context"],
+      "rationale": "Openness to spiritual experience and prophetic imagination suggests continuationist sympathies, but the movement ranges from cessationist evangelicals to charismatics, and submission of prophecy to Scripture is not clearly attested.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context"],
+      "rationale": "Emerging church ethos strongly favors communal, contextual discernment over centralized institutional interpretation, supported by McLaren's critique of church authority; the specific 'local community of believers' formula is still somewhat inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Rejection of penal substitution and recovery of Christus Victor and moral-influence themes are widespread in emergent theology, though atonement views remain contested and the dossier's support is a general inference rather than a defined teaching.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "Emergent theology favors inclusive, non-deterministic grace, but the specific 'restored will' synergist formula is a technical category the movement rarely addresses; the dossier offers only a single inferential summary, so this is tentative.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Suspicion of forensic, legal-transaction accounts of salvation and a holistic emphasis on transformation are common emergent themes, making a lifelong healing and theosis reading plausible; the specific 'sharing in God's life' wording is inferred rather than taught.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Leaning",
+      "flags": ["mixed_or_contested", "thin_context"],
+      "rationale": "The dossier ties the movement to justice and inward authenticity, matching an ethical life plus personal repentance, but the two selected options sit in tension ('alone' inward faith versus moral living), and the support is thin.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Leaning",
+      "flags": ["mixed_or_contested", "inference_only"],
+      "rationale": "Hopeful universalism and Christ-centred missional concern are widely associated with the emerging conversation, but the combined answer mixes inclusivism and universalism, and the movement contains both universalist hope and more cautious inclusivists; support is inferential.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Justice, mission, and healing as the church's work in the world are repeatedly highlighted in profiles of McLaren and the Emergent Conversation, making this a well-attested movement hallmark, though it is an emphasis rather than a formal definition.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Emerging congregations are broadly low-church, anti-clerical, and suspicious of institutional hierarchy, so episcopal succession is generally treated as irrelevant; some ancient-future communities do value bishops, so the stance is not absolute.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Emergent spirituality is strongly Christ-centred and anti-clerical, stressing every believer's direct access to God; this Protestant instinct is well attested across the movement, though the dossier's support is a general inference rather than an explicit teaching.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context"],
+      "rationale": "Emergent church planting, fresh expressions, and critique of oppressive institutions are widespread, making separation for mission or systemic injustice plausible; the movement lacks a formal ecclesial rule on when separation is morally justified.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "Emergent suspicion of sacramentalism and emphasis on community practice, rather than baptismal necessity, are common Protestant features of the movement, making 'meaningful but not necessary' likely, though the dossier states this only as an implication.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Leaning",
+      "flags": ["mixed_or_contested", "scope_or_qualification"],
+      "rationale": "The movement spans Baptist, Restorationist, and liturgical ancient-future congregations, so both believer baptism and infant baptism appear, but few would treat both as proper recipients at once; the combined answer is an ecumenical inference.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Leaning",
+      "flags": ["scope_or_qualification", "thin_context"],
+      "rationale": "Emergent worship values emotional authenticity, storytelling, and experimentation, but structure varies widely from liturgical ancient-future services to informal gatherings; the specific 'heartfelt sincerity within a structured service' pairing is only loosely inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Leaning",
+      "flags": ["scope_or_qualification", "inference_only"],
+      "rationale": "Ancient-future and alt-worship strands retrieve icons, art, and contemplative prayer as aids to focus, yet many emerging communities remain icon-suspicious low-church Protestants; the dossier's single inferential line cannot settle how firmly the movement holds this.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Leaning",
+      "flags": ["scope_or_qualification", "inference_only"],
+      "rationale": "Openness to spiritual gifts alongside suspicion of charismatic excess is a plausible emergent posture, but the movement includes cessationist, charismatic, and sacramental congregations; the specific 'active today with careful order' answer is an inference from a general attitude.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "Emergent openness to Mary as Theotokos is inferred from high-church strands, but the movement is broadly Protestant and does not commonly confess her as Mother of God, nor hold a settled view on Jesus' siblings; this composite answer is weakly supported.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Emergent devotion is generally Protestant, honouring Mary and the saints as examples while reserving prayer for God; this is a widely shared instinct, though some ancient-future communities practice saintly devotion, so the dossier's generalization carries mild qualification.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Anti-rapture, anti-escape eschatology and symbolic readings of apocalyptic language are strong emergent hallmarks, especially in McLaren's work; however, the combined answer blends two distinct interpretations, and the movement has no formal eschatological confession.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Leaning",
+      "flags": ["thin_context", "body_may_not_address_question"],
+      "rationale": "The dossier itself notes emergent suspicion of literalist after-death schemas, while the broad Christian hope of conscious presence with God is common; the movement has no settled teaching on the intermediate state, so the specific formula is only tentatively held.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Leaning",
+      "flags": ["mixed_or_contested", "scope_or_qualification"],
+      "rationale": "Hopeful universalism and suspicion of eternal punishment are well-attested emergent themes, but the combined answer joins a literal remedial hell with a purely metaphorical one; the movement holds both strands variously, so firm certainty about this composite is unwarranted.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context"],
+      "rationale": "Emergent ethics centre on Jesus' kingdom teaching, love, justice, and communal contextual discernment, as the McLaren profile and interview indicate; the combined answer accurately captures two recurring emphases, though the dossier summarizes rather than quotes formal positions.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Acceptance of modern science and nonliteral Genesis is mainstream across progressive Christianity and the emerging conversation, as the dossier states; the movement's decentralised nature means local congregations vary, but the guided-evolution reading is probably its dominant position.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Leaning",
+      "flags": ["scope_or_qualification", "inference_only"],
+      "rationale": "Emergent ethics are consistently peace-oriented and anti-imperial, but a strict absolute refusal of all military service is a stronger Anabaptist position than the movement generally requires; the dossier only infers it from a broad peace emphasis, and many emergents are not absolutist pacifists.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Full affirmation of same-sex marriage and ordination is widespread in progressive emerging congregations, consistent with the movement's justice-driven inclusive posture, though the conversation is broad and some member churches remain more cautious, so the stance is strongly indicated rather than uniform.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context"],
+      "rationale": "Emergent approaches to Scripture commonly combine critical study, acknowledgment of human error, and trust in its salvation message using ancient categories; the McLaren interview supports this, though the composite answer is inferred from one leader and the dossier is thin.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "McLaren's profile and interview present the kingdom of God as a peaceful, countercultural reign Christians embody through justice and systemic change; both selected emphases recur as central emergent themes, though the movement's decentralised, non-confessional nature prevents calling this uniform.",
+      "reviewer_confidence": "high"
+    }
+  ],
+  "overall_notes": "DENOM_210 is a loose, non-confessional conversation rather than a church with binding teaching. Most stances are inferred from shared progressive and emergent emphases, so certainty is rarely high; composite answers joining distinct or tensioned options are rated lower."
+}

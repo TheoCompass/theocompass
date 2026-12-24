@@ -1,0 +1,218 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_143",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Old School Baptist confession explicitly affirms one God in three distinct, equal persons, and no contrary signal appears; this is standard Primitive Baptist teaching.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Two independent Primitive Baptist statements treat Scripture as the sole, completely trustworthy rule of faith and practice, subordinating creeds; the body holds this firmly today.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Old School Baptist confession teaches plenary verbal inspiration, every word God-breathed, and the Primitive Baptist Distinctives affirm Scripture's inspiration; wording matches the selected option squarely.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier states plainly that Primitive Baptists are strict cessationists, with apostolic revelation ending at the completed New Testament canon; no qualification or contrary practice is reported.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Primitive Baptist congregational polity gives each local church authority to interpret Scripture without synods or binding creeds, matching the local-community option; the citation is clear though brief.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Old School Baptist confession presents Christ's death as penal substitution and a particular atonement for the elect, directly supporting the legal-substitute option with no contrary signal.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The confession affirms unconditional election and a sovereign decree determining who is saved, but the dossier does not expressly state that God actively decrees damnation, leaving the double-predestination wording only strongly implied.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier states that faith evidences but never causes or completes salvation, and that justification is by God's sovereign grace alone through Christ; this directly matches the pure-gift option.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier says regeneration is God's unconditional act apart from means, with gospel hearing and obedience evidencing rather than producing the new birth; this squarely supports salvation as exclusively God's independent action.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Leaning",
+      "flags": ["thin_context", "scope_or_qualification"],
+      "rationale": "The dossier affirms Christ as the only name of salvation and saving efficacy confined to the elect, but it does not address those who never hear of Christ or any conscience-seeking path; the selected inclusivist wording is only partly supported.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier describes the Primitive Baptist church as the gathered congregation of the regenerate, ordered by the New Testament and governed congregationally under Christ, matching the voluntary-believers option directly.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier states expressly that Primitive Baptists reject episcopal succession, identifying true churches by faithful New Testament order and teaching rather than a bishop's chain; this directly supports the selected option.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Primitive Baptist practice gives direct access to God through Christ alone; elders shepherd the flock but do not mediate grace. This clearly supports the sole-mediator option.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier records Old School Baptists separating over mission boards, Sunday schools and instruments as human innovations, and withdrawing over doctrinal error and worship additions; this matches the separation-over-error option, though the emphasis includes worship practice.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier states baptism is an ordinance of obedience for already-regenerated believers that neither regenerates nor conveys grace, since salvation is wholly God's work, directly matching the public-testimony option.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Primitive Baptist Distinctives restrict baptism to believers who have been born again, administered by an ordained minister; the dossier clearly supports conscious-profession believers as the proper recipients.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The dossier describes simple, reverent worship with a cappella singing, prayer and preaching, where emotion is heartfelt but never a test; it supports the truth-and-order option though the exact wording is inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier states Primitive Baptists follow the regulative principle, rejecting images, icons and statues as uncommanded aids and keeping plain meetinghouses; this squarely supports keeping visual depictions out of worship.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier states apostolic sign gifts ceased with the early church and that Primitive Baptists expect no modern prophecy, tongues or healing, relying on Scripture; this directly matches the ended-with-the-apostles option.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier affirms Mary honored as virgin chosen to bear Jesus, while rejecting veneration, sinlessness and mediatory role; it does not mention her other children, though that is standard Baptist teaching.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The dossier states that neither Mary nor departed saints hear prayer or intercede, and believers approach God only through Christ, supporting the no-special-reverence option; the conscious intermediate state is affirmed elsewhere in the packet.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier says Primitive Baptists typically reject the pretribulational rapture as a recent invention, expecting Christ's single visible return and general resurrection; the word 'typically' leaves slight room for variation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier states the redeemed pass immediately into God's presence at death and await bodily resurrection, with confessions affirming conscious blessedness for the believing dead; no contrary signal appears.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification", "mixed_or_contested"],
+      "rationale": "The dossier says the wicked face eternal conscious punishment and Primitive Baptists usually affirm endless punishment, but notes some allow conditionalist readings; the 'usually' and internal variation prevent a Certain rating.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The Old School Baptist confession makes Scripture the rule for ethics, applying biblical commands and principles to Christian conduct; this supports the option clearly, though the citation does not stress 'alone'.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier says Primitive Baptists trust Genesis, affirm direct creation and generally reject evolutionary theories, but it does not specify six literal twenty-four-hour days or a young-earth age; the precise option is strongly implied only.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Not Sure",
+      "flags": ["dossier_conflict", "scope_or_qualification"],
+      "rationale": "The dossier states Primitive Baptists historically abstain from military service, stressing separation from worldly government, which conflicts with the recorded conscience-liberty answer; it gives no support that serving or refusing is left to individual conviction.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Leaning",
+      "flags": ["thin_context"],
+      "rationale": "The dossier condemns sexual immorality, affirms male-female marriage and stresses personal purity, but never distinguishes same-sex attraction from acts or calls attraction itself culpable; the recorded stronger claim is not directly addressed.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The dossier states Scripture is read as reliable history, with modern scientific or historical challenges yielding to the Bible's plain teaching, which the body treats as perspicuous; this strongly supports the biblical accuracy option.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier describes the Christian life as humble obedience, church fellowship and reliance on sovereign grace, with a pilgrim church detached from worldly institutions; separation and strict holiness are strongly implied but the precise emphasis is not stated.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "Primitive Baptist core doctrines (Scripture, election, salvation by grace, gathered church, worship simplicity, cessationism) are firmly attested. Ratings are lower where the dossier's summary leaves the exact option unstated (double predestination, young-earth details, military service, attraction-as-sin) or notes internal variation (hell)."
+}

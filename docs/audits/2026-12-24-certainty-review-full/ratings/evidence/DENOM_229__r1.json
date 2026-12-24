@@ -1,0 +1,278 @@
+{
+  "role": "evidence",
+  "denomination_id": "DENOM_229",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "Neither citation states the non-Trinitarian formula; the Eight Points lack a Trinitarian creed and the hell article says creeds are not required. The selected modalist reading follows only by inference from silence.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The denomination's own 'By Whose Authority' explicitly makes personal experience, reason, and conscience the practical final court for interpreting Scripture, directly matching the selected final-test stance; the narrowing to Scripture interpretation is minor.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The original Eight Points explicitly describe the Bible as a human book recording people's encounters with God rather than God's inerrant Word, directly supporting the human-record-of-experience option.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_07",
+      "evidence_grade": 0,
+      "support": "contradicts",
+      "basis": "inferred_only",
+      "flags": ["source_contradicts"],
+      "rationale": "The cited inference states Progressive Christianity treats revelation as ongoing, so the recorded cessationist answer is described only as a 'low-certainty inference' contrary to the movement. The dossier's stated basis opposes rather than supports the answer.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "'By Whose Authority' explicitly locates interpretive authority in the individual's reason, conscience, and experience rather than church office, directly supporting the selected option. The citation is the denomination's own primary resource.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_03",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The Eight Points reject appeasement of an angry God and present the cross as a loving, symbolic witness, covering both selected options; the transformative 'inspires change' or repentance emphasis is only implicit.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_06",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The salvation article presents universal healing and wholeness with God's love drawing all people freely, supporting the universalist thrust. It does not explicitly state that God fully heals the will or that all finally choose Him.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The cited article supports the lifelong healing-and-sharing option explicitly. It says nothing supporting the second selected option, a status earned through moral behavior and human effort; that half is unsupported and arguably at odds with grace language.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_08",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The denomination's own salvation article defines salvation as living an ethical, compassionate life of love, justice, and care for creation, directly matching the selected option.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_14",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The Eight Points state the way to God's realm is not exclusively through Jesus Christ and affirm other religious paths; 'equally valid' is a stronger claim than the citation explicitly makes.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The Eight Points orient the church toward peace, justice, and healing of creation rather than hierarchy, supporting the justice-community answer; they do not explicitly say the church is 'primarily' organized for social justice.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "The cited inference reasons from Progressive Christians' valuing personal conscience and rejecting unchanging episcopal authority to the irrelevance of episcopal succession. The conclusion is plausible but rests on the reviewer's stated inference, with no primary text or source named.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The denomination's own 'By Whose Authority' emphasizes direct personal spiritual experience over external religious mediation, including priestly institutions, directly supporting direct access without external mediators.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_19",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The Eight Points call the church to leave complicity in injustice behind and work for peace, justice, and inclusion, supporting separation from systemic injustice. They do not address separation for greater faithfulness or mission, leaving the first selected option uncovered.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "The basis is a stated inference: progressive Christians treat baptism as a meaningful community ritual without saving efficacy because salvation is redefined as ethical and spiritual healing. No primary progressive text is cited, and the conclusion is asserted rather than documented.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_03",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "The inference asserts that mainline progressive churches include both paedobaptist and believer-baptist congregations, so both infant baptism and adult profession are permitted within the movement. This is an unexplained generalization with no cited primary text; both selected options rest only on the inference.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "WOR_05",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "The stated inference describes progressive worship as valuing heartfelt authenticity and inclusive sincerity inside a structured liturgy, contrasting this with doctrinal precision and ecstatic display. That supports the structured-but-sincere option, though no primary liturgy source is cited.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "The stated inference says progressive Christians use religious art as an inclusive symbolic medium but treat images as decoration rather than objects of veneration. This supports decoration, but 'not as an aid for prayer' is a stronger prohibition than the inference states.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "The inference holds that progressives are skeptical of miraculous prophecy and tongues, treating spiritual experience as interior and moral. That supports the 'not actively expected' half, but it does not support 'God may still act' and cites no primary text.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["single_source"],
+      "rationale": "The secondary comparative source explicitly says progressive Christians commonly treat the virgin birth as symbolic and Mary as an ordinary human mother, directly matching the selected option. It is a single secondary website rather than a primary progressive text.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "The only basis is a stated inference that progressive Christians honor Mary and saints as examples while praying only to God. No written source, premises, or explanation are given; the sentence essentially restates the selected option.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_02",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "The only basis is an unexplained stated inference that progressive Christianity reads rapture and tribulation language as symbolic imagery rather than a literal removed church and seven-year crisis. The conclusion matches the answer but is asserted without any cited primary or secondary source.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "The stated inference says progressive Christians commonly deny conscious survival after death, describing death as the end of personal consciousness while God remembers the dead. It matches the core answer but is unsupported by any cited source, and 'earthly legacy' is only implicit.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The denomination's own 'What the hell?' rejects eternal punishment and reads hell as present metaphor while hoping God ultimately restores all people. This covers both selected options; the 'temporary, remedial' framing is present only as hope of universal restoration.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The Eight Points make love of God and neighbor, compassion, and justice the test of Christian conduct rather than biblical legal codes, supporting love and justice. 'Harm reduction' is not stated and is supplied by the option.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "The basis is an inference that progressives widely accept evolution, with some holding God-guided evolution and others unguided natural selection alongside a metaphorical Genesis. Both selected options are thereby asserted, but no primary source or evidence is cited.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "ETH_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "The stated inference says progressive Christianity treats military service as individual conscience, while noting the justice emphasis often favors peacemaking and conscientious refusal. It supports the conscience option, though it is an unsourced generalization with a noted tension.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["source_hostile_or_polemic", "recorded_class_questionable"],
+      "rationale": "A hostile Church of God critique and a secondary comparison site both explicitly document progressive affirmation of same-sex marriage and LGBTQ ordination, covering the full answer. The primary-class label on the Church of God paper is questionable because it is an opposing denominational critique.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The Eight Points reject inerrancy and call for critical interpretation, directly supporting the human-errors option. The hell article's symbolic reading of judgment imagery supports only part of the claim that all accounts are purely symbolic metaphors.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "MET_04",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Eight Points define discipleship chiefly as working for justice, peace, and healing of creation through compassionate action, closely matching the definition of the Christian life as transforming society through justice.",
+      "reviewer_confidence": "high"
+    }
+  ],
+  "overall_notes": "Twelve of thirty items rely solely on unsourced reviewer inferences, especially in worship, last things, and sacraments; several merely restate the answer without premises. Some multi-option answers have only one half supported (SAL_07, CHR_19). The SCR_07 cessationist answer is actually contradicted by its own inference. Primary-source items are generally well matched."
+}

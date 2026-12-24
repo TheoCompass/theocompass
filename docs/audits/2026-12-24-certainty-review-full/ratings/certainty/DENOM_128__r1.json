@@ -1,0 +1,218 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_128",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Articles of Religion and Book of Common Prayer explicitly confess one God in three equal persons, the Trinity being a core and uncontested formulary of Episcopal teaching.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The 1982 General Convention and official What We Believe both affirm Scripture as God's Word read through tradition, reason and experience, a well-established Anglican method.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "The Catechism says God inspired human authors and TEC permits critical views of wording, but the church never defines a specific verbal-inspiration theory, so this precise option is inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Official texts affirm the Spirit guides the church and add no new articles of faith to the apostolic deposit; the sharp public/private revelation distinction is not formally defined, though consistent with Anglican teaching.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Leaning",
+      "flags": ["scope_or_qualification", "inference_only"],
+      "rationale": "Reason and conscience weigh heavily in TEC's broad-church practice and it has no binding magisterium, but official statements locate interpretation within the community alongside tradition and Scripture, creating significant qualification.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The 1982 General Convention centers the atonement on God's reconciling love, and TEC's liberal catholic consensus commonly reads the cross as moral demonstration rather than penal payment, though no single theory is required.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "TEC's Arminian broad-church consensus holds prevenient grace restores human freedom to trust Christ and rejects double predestination; the 1982 statement emphasizes divine initiative paired with human response.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Pretty Sure",
+      "flags": ["official_vs_practice_ambiguous", "scope_or_qualification"],
+      "rationale": "TEC rarely defines justification, and its broad theology favors spiritual formation and participation in God's life; its Articles retain justification-by-faith language but treat it as historical rather than binding.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The Catechism requires repentance, faith and charity of communicants and connects salvation with baptism and Eucharist; TEC's formularies also retain justification by faith and efficacious sacraments, so this composite fits held teaching.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The 1982 General Convention and official What We Believe affirm Jesus Christ as Lord and Savior while cautioning against limiting God's saving grace, a clearly stated but deliberately balanced Episcopal position.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The Catechism calls the Church Christ's Body, and the 1982 statement describes a visible community ordered by Word, sacraments and ministry; TEC's episcopal polity corroborates the combined local and global answer.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "TEC's Core Beliefs and 1982 General Convention affirm the historic episcopate as the sign of continuity with the apostles; that God may still work outside the line is an inference from Anglican breadth, not explicit formulary teaching.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The 1979 Catechism and Articles of Religion explicitly name Christ the sole mediator, with the Church's ministry mediating his grace and invocation of saints rejected by the Articles.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Leaning",
+      "flags": ["mixed_or_contested", "scope_or_qualification"],
+      "rationale": "TEC officially resists formal schism, and while its prophetic wing justifies leaving oppressive churches and tolerates protest, the broader claim that separation is normal for mission is not established.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The Articles call baptism an effectual sign of regeneration and the Catechism says it incorporates us into Christ's Body, though TEC usually phrases the grace sacramentally rather than as an exact moment of washing.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The 1979 Catechism and Prayer Book practice infant baptism, and the Articles retain the historic Anglican practice of baptizing infants as members of Christ's Church, a well-established practice.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The 1979 Prayer Book supplies an ordered liturgy in which heartfelt worship, Scripture and sacraments shape common life, while What We Believe allows local expression; structure and sincerity are both officially valued.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Pretty Sure",
+      "flags": ["mixed_or_contested", "scope_or_qualification"],
+      "rationale": "The Articles reject adoration of images and the Prayer Book treats them as aids to devotion, but many parishes pray before icons, so the 'not venerated' clause shows variation within the broad church.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Pretty Sure",
+      "flags": ["mixed_or_contested"],
+      "rationale": "Official theology is cautious about charismatic claims and emphasizes Scripture, sacraments and reason; many parishes are cessationist while some embrace renewal, so the stance is attested but internally varied.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Leaning",
+      "flags": ["scope_or_qualification", "mixed_or_contested"],
+      "rationale": "The Prayer Book honors Mary as Mother of God without defining her later life, and TEC rejects invocation while accepting her virginal conception; perpetual virginity is not clearly required by official teaching.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Pretty Sure",
+      "flags": ["official_vs_practice_ambiguous", "scope_or_qualification"],
+      "rationale": "TEC emphasizes the communion of saints but does not prescribe invocation, leaving it to individual and parish conscience; official texts address God through Christ alone, so the permissive option fits actual breadth.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "What We Believe and the 1982 Convention speak of Christ's return and renewal of all creation, not a pretribulational rapture or future seven-year tribulation, which TEC's non-dispensationalist theology generally avoids.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The Prayer Book entrusts the faithful departed to Christ's mercy and What We Believe affirms them resting in God's presence awaiting resurrection, though it does not clearly exclude purification or specify consciousness.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "mixed_or_contested", "scope_or_qualification"],
+      "rationale": "TEC formularies retain judgment and eternal-life language while leaving the impenitent's fate undefined; universal reconciliation is a growing hope, not settled official teaching, so this option overstates the body's position.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The 1982 General Convention and What We Believe ground moral discernment in Scripture read through tradition, reason, experience and conscience within community—a characteristic and clearly stated Anglican method.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Core Beliefs accept modern science, including evolution, as compatible with Genesis creation, and the 1982 Convention denies conflict between Scripture and science; the precise 'guided' mechanism is not defined.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The Prayer Book's ethical tradition recognizes state authority and constrains military service by justice, while Core Beliefs and TEC's just-war heritage restrict Christian participation in warfare.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Pretty Sure",
+      "flags": ["official_vs_practice_ambiguous", "scope_or_qualification"],
+      "rationale": "What We Believe and General Convention actions fully welcome LGBTQ+ persons and authorize same-sex marriage and open ordination; some diocesan and pastoral variation remains, but official TEC teaching clearly affirms this.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The 1982 Convention affirms historical-critical study while insisting the Bible is God's Word, and What We Believe calls Scripture a library of ancient writings read critically; the explicit 'errors' wording is a fair inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The Catechism frames the Christian life as gratefully receiving God's grace through the sacraments and worshipping in community, and What We Believe presents worship as the primary context for discipleship.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "TEC's official formularies (BCP, Articles, General Convention resolutions) ground the doctrine items firmly; the lower-certainty items are moral, eschatological, or Marian options where TEC's broad-church latitude leaves practice varied rather than formally defined."
+}

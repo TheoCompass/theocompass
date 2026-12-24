@@ -1,0 +1,218 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_014",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The Apocryphon of John clearly sets the transcendent Father and Pleroma against Yaldabaoth, the ignorant creator of the material cosmos, though Yaldabaoth is an ignorant creator rather than an evil material principle.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Leaning",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier shows secret revelation from Christ and Seth as the key to Scripture's meaning, but Sethians subordinate or bypass the Bible rather than treating it as final authority, so the recorded framing only partly fits.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Leaning",
+      "flags": ["thin_context", "body_may_not_address_question"],
+      "rationale": "The excerpts describe scriptural language veiling spiritual truths disclosed through gnosis, and contrast inspired interpretation with the archons' human wording, but they do not state a doctrine that God inspired thoughts while humans chose wording.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The Apocryphon of John and Trimorphic Protennoia both present continuing heavenly revelation from Christ or celestial voices to the illumined seed, strongly indicating ongoing revelation, though 'authoritative prophecy today' extends the ancient texts' framing.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The Apocryphon of John shows Christ the revealer granting individual gnostics direct saving knowledge to interpret Scripture rightly, supporting individual interpretation, though it does not explicitly discuss Spirit-guided personal responsibility.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Both the Apocryphon of John and Irenaeus's report present Sethians treating Christ's passion as apparent and the cross as symbolizing spiritual truths, not atoning sacrifice, though the report comes through a hostile heresiologist.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The Apocryphon of John divides humanity into spiritual, psychic, and material races and says the spiritual seed is elected by nature, but the recorded option's Reformed framing of God passing over the rest is not directly stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Leaning",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The Apocryphon of John describes salvation as awakening from ignorance to the Father's imperishable light rather than legal acquittal, which partly fits, but it does not clearly teach a lifelong process of healing and sharing God's life.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The Apocryphon of John and Trimorphic Protennoia present illumination and awakening to the Father's light as saving knowledge for the elect, though the option's inner light present within all people is broader than the Sethian spiritual seed.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "The single dossier statement says Sethian salvation is awakening to the Father's knowledge through Christ and only suggests the same spark could awaken outside explicit Christian faith, so non-exclusivity is inference rather than clear teaching.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Both the Apocryphon of John and Irenaeus describe the true church as the spiritual fellowship of the illumined seed or elect, distinguished by gnosis from the visible institution and ordinary Christians, clearly supporting the invisible fellowship.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Irenaeus reports Sethian authority resting on secret revelation from Seth and Christ, and Hippolytus traces it to secret tradition and texts rather than bishops, so episcopal succession is clearly irrelevant, though the excerpts do not state the principle directly.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The Apocryphon of John shows Christ the revealer directly mediating the Father's knowledge to illumined believers without priestly mediation, supporting direct access, though it does not explicitly formulate 'Christ alone' as a doctrine of mediation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Irenaeus and Epiphanius both report Sethians withdrawing from catholic congregations over worship of the Creator and rejection of secret gnosis, which matches separation over significant doctrinal error, though the excerpts do not state a formal rule.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Leaning",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Both sources tie Sethian baptism to saving gnosis and seals, not to water itself conveying new birth and forgiveness at the moment of application, so the recorded sacramental claim only partly fits the evidence.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The Gospel of the Egyptians restricts five-seal baptism to initiates who consciously receive Sethian gnosis, and the Apocryphon of John addresses illumined adults with no infant baptism provision, supporting conscious adult initiation, though 'profession of faith in Christ' is not explicit.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The Three Steles of Seth models heartfelt contemplative praise within ordered Sethian worship, and Trimorphic Protennoia shows ordered heavenly praise shaping mindful worship rather than ecstatic display, supporting sincere worship within structure.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context"],
+      "rationale": "A single dossier summary states Sethian contemplative ascent addresses the invisible Father through words and hymns, not material images, and opposes archontic images, supporting avoidance, though it does not explicitly formulate strict prohibition of all religious images.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context"],
+      "rationale": "A single dossier summary says Trimorphic Protennoia centers heavenly voice and illumination rather than prophecy, tongues, or healing, which remain marginal and not actively expected in Sethian practice, supporting the stance with limited corroboration.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The Apocryphon of John presents Christ entering the world through Mary as a docetic revealer rather than honoring her as Mother of God, supporting the view that Jesus' body was not supplied by her, though the excerpts only briefly state this.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The Three Steles of Seth honors departed gnostics as models joined to the aeons while directing prayer only to the Father, fairly directly supporting honoring saints as examples while reserving prayer for God.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The Apocalypse of Adam and Trimorphic Protennoia present eschatological illumination and ascent beyond archontic powers with no physical rapture or tribulation scenario, denying a literal rapture, though 'entirely symbolic' is an inference from their absence.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The Apocryphon of John and Gospel of the Egyptians both depict the illumined or baptized soul ascending past archons to conscious rest in the Father's imperishable light, supporting immediate conscious presence with God after death.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The Apocryphon of John consigns material and wicked souls to destruction and ceasing, unable to inherit the imperishable realm, fairly directly supporting complete destruction and cessation of existence for the wicked.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The Apocryphon of John grounds ethics in the illumined spirit's direct guidance from the Father rather than the Creator's law, and Hypostasis of the Archons contrasts true knowledge with human legalism, supporting inward spiritual guidance.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The Apocryphon of John retells Genesis as Sophia's fall and Yaldabaoth's ignorant fabrication rather than literal scientific history, clearly supporting a non-literal reading, though 'inspired theological framework' is a modern formulation not stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "A single dossier statement infers from Sethian world-rejection and archons ruling nations and wars that gnostics 'likely' refuse military violence; this is an inference, and the absolute 'must always' refusal for all Christians is not attested.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Irenaeus reports Sethian ascetic rejection of marriage and procreation as entanglement in the archontic material world, and the Apocryphon of John supports ascetic renunciation, but the dossier does not show the prohibition applied mandatorily to every member.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The Apocryphon of John reads Genesis as symbolic myth of Sophia, Yaldabaoth, and the archons, and Hypostasis of the Archons reinterprets it symbolically, clearly supporting purely symbolic rather than literal-history reading.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The Apocryphon of John presents Christian life as awakening to gnosis and ascent to the Father's light, and the Three Steles of Seth models mystical ascent and direct union with the Father, strongly supporting direct unmediated union.",
+      "reviewer_confidence": "high"
+    }
+  ],
+  "overall_notes": "Sethian texts are strongly attested in the dossier for gnostic dualism, docetic Christology, secret revelation, ascetic world-rejection, and symbolic exegesis; several recorded answers use later Protestant or Reformed formulations that fit only partially."
+}

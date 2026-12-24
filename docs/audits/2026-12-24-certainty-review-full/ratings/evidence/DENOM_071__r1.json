@@ -1,0 +1,278 @@
+{
+  "role": "evidence",
+  "denomination_id": "DENOM_071",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "indirect",
+      "flags": ["single_source"],
+      "rationale": "OrthodoxWiki's overview explicitly says Old Calendarists retain the full Nicene faith, from which the Trinity follows; the inferred row adds a tight but unstated creedal link. Minor gap only.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "indirect",
+      "flags": ["single_source"],
+      "rationale": "The overview says Old Calendarists accept the church's received Scripture-and-Tradition authority, supporting both; the inseparability and equal weight come only from the reviewer's inference. Minor gap.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_overreach"],
+      "rationale": "The overview only calls Old Calendarists divinely inspired Scripture traditionalists; the strong verbal inerrancy and every-word claim rests entirely on the reviewer's unsupported inference. Partial coverage.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_overreach"],
+      "rationale": "The overview merely identifies Old Calendarists as traditionalists; the claim that they hold public revelation closed while private guidance continues is the reviewer's unshown inference, not stated in the cited material.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "single_source"],
+      "rationale": "The overview notes appeal to patristic consensus and the early Church; locating definitive interpretive authority there, above hierarchy, is the reviewer's inference. Plausible but not directly demonstrated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["single_source"],
+      "rationale": "The overview and inference attribute victory over death and deification to Orthodoxy generally; both selected options are named, but the link to Old Calendarists is an identity inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["single_source"],
+      "rationale": "The overview characterizes Old Calendarists as sharing Orthodox synergism between grace and free cooperation; the specific claim that grace initiates and heals a weakened will comes only from the inferred row. Minor gap.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_overreach"],
+      "rationale": "The overview mentions a grace-centered, sacramental understanding of justification but neither selected option; lifelong healing/deification and inward transformation requiring love and works come solely from the reviewer's inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The overview confirms retention of baptism and eucharistic communion as saving mysteries; the added requirements of faith and active love rest only on the reviewer's inference. Partial coverage of the selected option.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_overreach"],
+      "rationale": "The overview supports exclusive Christology and hope in God's mercy generally; the specific claim that grace may reach the ignorant is the reviewer's inference without cited basis. Partial coverage.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The Romanitas review supports True Orthodox claiming the visible Orthodox church; the second option, local eucharistic churches with bishops, is only the reviewer's inference. First option is well covered.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["single_source"],
+      "rationale": "The succession study traces Romanian Old Calendarist episcopal claims to an unbroken apostolic ordination line, directly supporting the answer; the requirement that a true church needs such a line is an implicit step.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_10",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The overview confirms retention of the ordained priesthood and veneration of saints; Christ's unique mediation and the precise mediatorial role are supplied only by the inferred row. Partial coverage.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_19",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Both secondary sources explicitly document Old Calendarist separation justified by ecumenism and confessed doctrinal error, directly supporting the selected option; the blog adds only corroborating detail.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["single_source"],
+      "rationale": "The overview attributes saving sacraments, including baptismal regeneration, to Old Calendarists; the added precision that new birth occurs at the moment water is applied comes only from the inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_03",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["single_source"],
+      "rationale": "The overview explicitly describes Old Calendarists practicing customary infant and convert baptism, covering both selected recipients; the inferred row adds only corroboration. No significant gap.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_05",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_overreach"],
+      "rationale": "The overview only implies a structured, reverent Orthodox liturgy; the claims that emotion is discouraged and objective truth or duty emphasized over feelings come entirely from the reviewer's inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_overreach"],
+      "rationale": "The overview supports veneration of flat icons but says nothing about avoiding statues; the prohibition is asserted only in the inferred row without cited warrant. Partial coverage.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_08",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_overreach"],
+      "rationale": "The overview presents a traditional rather than Pentecostal body; the specific expectation that prophecy and tongues are exceptional, while God may still act, rests solely on the reviewer's inference.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "WOR_20",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The overview confirms Marian veneration and Theotokos doctrine broadly; perpetual virginity, ancestral sin rather than immaculate conception, and praying to Mary are supported only by the reviewer's inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["single_source"],
+      "rationale": "The overview explicitly says Old Calendarists retain invocation of the saints and Theotokos; their active intercession follows closely in the inferred row. Direct support with only a minor step.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The overview places the group in Eastern Orthodoxy, which rejects pretribulational rapture, supporting the denial; the alternative claim that tribulation is the Church's ongoing experience rests on the inference. Partial coverage.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_overreach"],
+      "rationale": "The overview supports prayers for the departed; particular judgment, a foretaste of heaven, and the highlighted toll-house journey are supplied only by the reviewer's inference. Partial coverage of the answer.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_overreach", "single_source"],
+      "rationale": "Only a general claim about Orthodox tradition affirming eternal punishment is offered; the asserted Old Calendarist commitment to eternal conscious condemnation, over against annihilation or universalism, is unexplained inference. Weak.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_overreach"],
+      "rationale": "The overview supports guidance by Orthodox moral tradition generally; the universal moral order knowable by reason and conscience applying it are the reviewer's inference, with no cited basis. Partial coverage.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "indirect",
+      "flags": ["inference_overreach", "partial_coverage"],
+      "rationale": "The overview states only that Orthodoxy lacks a dogmatic young-earth chronology; reading Genesis as inspired theological framework leaving mechanism open is the reviewer's unsupported inference. The negative premise does not establish the stance.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The overview supports Orthodoxy's qualified acceptance of arms generally; the specific Old Calendarist view permitting reluctant service to restrain greater evil rests only on the reviewer's inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_overreach"],
+      "rationale": "The overview supports condemnation of homosexual acts as grave sin; the distinction that same-sex attraction itself is non-sinful temptation is asserted only in the inferred row, with no cited basis. Partial coverage.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_overreach"],
+      "rationale": "Patristic allegory and lack of scientific inerrancy do not establish that Scripture accommodates ancient ideas; the selected option's accommodation claim is the reviewer's inference, at best gestured at. Weak.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The Romanitas review portrays sacramental worship joined to confessing resistance, supporting the first two options only generally; strict moral separation from worldly corruption rests solely on the reviewer's inference. Partial coverage.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "Most answers rest on a general OrthodoxWiki overview plus an inferred identity step; only E12, E14, E16 and E21 have direct support. Several specific doctrinal options (hell, Genesis, spiritual gifts, same-sex attraction) are asserted without cited warrant."
+}

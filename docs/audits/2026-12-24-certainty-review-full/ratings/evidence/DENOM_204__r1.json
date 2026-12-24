@@ -1,0 +1,278 @@
+{
+  "role": "evidence",
+  "denomination_id": "DENOM_204",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The official Introduction directly presents God the Father and God the Mother as two distinct divine persons, which explicitly matches the selected answer and leaves no material gap.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The official site explicitly makes Ahnsahnghong's restored teaching authoritative over Scripture, supporting the founder's role; however, it does not explicitly make his writings a second rule alongside the Bible.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "The entry merely asserts that biblicist restorationism treats every scriptural word as divinely guided; it supplies no source or argument for the leap from biblical restorationism to plenary verbal inspiration.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_07",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_overreach"],
+      "rationale": "The inference supports only subjecting restored teaching to Scripture's final authority; it gives no basis for saying prophetic gifts continue today or remain fallible, so the answer's first half is unsupported.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_09",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The official history presents Ahnsahnghong as the divinely sent interpreter who restored salvation truth, directly supporting commissioned authority; it does not explicitly claim his interpretation is the only binding one.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_03",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The stated Passover-lamb typology makes a substitutionary reading of Christ's death plausible, but no source is cited and the specific legal satisfaction and divine-wrath elements of the answer are not established.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach", "partial_coverage"],
+      "rationale": "The claim that grace enables human choice does not establish that people naturally accept the Gospel or that no special inward work is needed; both stronger assertions are supplied by the reviewer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_07",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The official Truth page explicitly makes knowing God's name and keeping the new covenant conditions for salvation, completing grace through obedience; this directly supports foundational grace plus required obedience.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_08",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The official site directly requires faith, baptism, and Passover communion, matching the answer's core; it does not mention active love, ongoing repentance, or good works, leaving part of the selected option unsupported.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_14",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The official site restricts salvation to those knowing God the Mother and keeping the new covenant, supporting conscious, this-life necessity; it does not establish explicit faith in Jesus alone or exclude post-death opportunity.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The official history expressly claims Ahnsahnghong restored Zion and the true church as God's one restored community, directly matching the selected answer about modern restoration.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_09",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The official history expressly says true authority and the Passover were lost during apostasy and restored through Ahnsahnghong, directly supporting denial of an unbroken episcopal line and the need for restoration.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_10",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The entry asserts Christ mediates through Ahnsahnghong's church and leaders, but it does not substantiate the claim that Christ mediates alone, the preaching-baptism-communion ministry, or the rejection of praying to saints.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_19",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The official site explicitly calls people out of fallen churches into Zion, the restored community founded by Ahnsahnghong, directly supporting separation from a fallen church to join the one restored body.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_02",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The official introduction explicitly teaches that water baptism gives new birth and remits sins under the restored covenant, directly matching the selected baptismal-regeneration stance without relying on inference.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_03",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated"],
+      "rationale": "This is a bare reviewer assertion that WMSCOG restricts baptism to accountable children and converts; no source or reasoning supports the claimed age-of-accountability threshold or rejection of infant baptism.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated", "partial_coverage"],
+      "rationale": "The reviewer asserts that structured liturgy, joyful song, and doctrinal order make emotion subordinate to truth, but no source documents that worship pattern or that personal feelings are welcomed yet non-directive.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The official source explicitly rejects the cross and religious images as idolatrous and bans depictions in worship; it does not state that all such images must be avoided everywhere, including the home.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_08",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "Non-practice of tongues or ecstatic prophecy does not establish that the gifts ceased with the apostles; the entry offers no source for either the practice claim or the theological cessationist conclusion.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_20",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated"],
+      "rationale": "The citation only repeats the conclusion that WMSCOG views Mary as an ordinary mother with other children and rejects her veneration; it cites no source or reasoning for those specific claims.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_21",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The reviewer asserts departed saints are conscious and not prayed to, but supplies no source and does not show why they have no active intercessory role or power, which the selected option also requires.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated"],
+      "rationale": "The entry asserts that WMSCOG expects the church to remain through the tribulation, protected by Passover, but gives no source or argument linking Passover practice to a denial of pre-tribulation removal.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated", "inference_overreach"],
+      "rationale": "Adventist roots and general resurrection emphasis make soul sleep plausible, but no source establishes either premise, and resurrection emphasis alone does not entail total unconsciousness until Christ returns.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated"],
+      "rationale": "The reviewer simply asserts that WMSCOG teaches eternal conscious punishment for those rejecting Passover; no source or reasoning supports that specific eschatological stance or the contrast with the sealed.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_01",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated"],
+      "rationale": "The entry states that WMSCOG grounds ethics in Scripture as restored by Ahnsahnghong, but supplies no source or argument for excluding autonomous reason, tradition, or local discernment.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_05",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated"],
+      "rationale": "The assertion that WMSCOG reads Genesis as recent six-day creation, rejects evolution, and treats the account as literal history has no cited source or stated derivation from its theology.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_06",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The unsourced claim that WMSCOG permits service under just authority supports a broad just-war posture, but it does not establish the stricter last-resort, just-cause, and just-conduct conditions in the answer.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach", "partial_coverage"],
+      "rationale": "The reviewer asserts conservative sexual ethics treats both attraction and acts as inherently sinful, but supplies no source; the cited rationale about creation design more readily addresses acts than culpable attraction.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated"],
+      "rationale": "The entry asserts that WMSCOG reads Genesis and biblical history as scientifically accurate in plain sense and harmonizes science with literal Scripture, without citing any source or explaining that hermeneutic.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "MET_04",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The reviewer asserts separation from worldly corruption through Sabbath, Passover, veils, and covenant obedience, but gives no source and does not establish separation from secular culture or compromised religion.",
+      "reviewer_confidence": "high"
+    }
+  ],
+  "overall_notes": "Official citations generally state the core stance explicitly, with minor gaps in E02, E05, E09, E10, and E18. Inferred-only entries mostly restate conclusions without written support; E06 and E23 offer partly plausible but unsupported inferences."
+}

@@ -1,0 +1,218 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_017",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Pretty Sure",
+      "flags": ["mixed_or_contested"],
+      "rationale": "Tertullian's On Fasting defends the New Prophecy as affirming one God and undivided Christ, and his own Trinitarian theology is clear; yet Monarchian tendencies existed alongside Trinitarian wings, so the movement's uniformity is qualified.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Eusebius documents Montanus, Priscilla and Maximilla delivering new prophecies, while Tertullian defends the New Prophecy as the Paraclete's continuing authoritative instruction. Both sources firmly attest authoritative ongoing revelation alongside Scripture.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Leaning",
+      "flags": ["thin_context", "inference_only"],
+      "rationale": "The dossier only says Montanists receive the Gospels and apostolic writings as the Spirit's inspired word, clarified by the Paraclete. It does not address verbal guidance or inerrancy, so the strict every-word claim is plausible but not established.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Eusebius reports Montanus and the prophetesses issuing authoritative oracles in ecstasy, and Tertullian presents the Paraclete's New Prophecy as continuing authoritative teaching for the Church. The movement is organized around authoritative prophecy.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Both sources attribute to the prophets the Paraclete's utterances, by which disputed moral and scriptural questions were judged; Tertullian invests these messages with interpretive authority. Yet Montanists did not claim exclusive interpretive authority beyond the bishops.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context"],
+      "rationale": "The dossier directly states that, with the second-century Church, Montanists read Christ's death as victory over death and the devil, making ransom and victory the nearest reading. This is clearly attested, though supported by a single summary.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context"],
+      "rationale": "A single dossier excerpt states that Tertullian pairs divine grace with a genuinely free human will, so the weakened will cooperates in salvation. The stance is directly attributed, though stated only in summary with no detailed supporting discussion.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context", "scope_or_qualification"],
+      "rationale": "Montanist discipline demanding strict fasting, monogamy and works of repentance as the fruit of justifying faith supports a works-requiring, transformative account; but the inward-transformation-through-grace emphasis is not directly stated in the dossier.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context"],
+      "rationale": "The dossier states that Montanist discipline required converts to persevere in strict fasting, one marriage and fearless confession to the end. This directly attests perseverance as required, though only a single summary is on file.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Eusebius reports Montanist prophets and martyrs demanding fearless confession of Christ and treating other faiths as outside salvation; Tertullian's New Prophecy keeps Christ alone as the way. The strict no-post-death-chance clause is not directly addressed.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Montanists define the Church as the spiritual fellowship gathered around the New Prophecy, distinct from the unspiritual majority. That directly supports a gathered community of true believers, though they remained within episcopal churches rather than forming a purely voluntary body.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context"],
+      "rationale": "The dossier says Montanists remained within episcopal churches while claiming the Paraclete's authority beyond bishops, treating succession as helpful but not decisive. This directly supports the recorded answer, although the formulation comes from a single summary excerpt.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context"],
+      "rationale": "The excerpt states Montanists honoured bishops and sacraments while expecting the Paraclete to speak through prophets, keeping Christ as sole mediator. This matches the selected option closely, though it is a single summary with no supporting detail.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier states Montanists tolerated parish fellowship but held the New Prophecy essential to purity, justifying withdrawal where churches rejected the Paraclete. This supports separation for faithfulness, though the broader mission-oriented rationale is not addressed.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The dossier only says Montanists retained the Church's baptism without dispute and added stricter disciplines rather than a rival baptismal theology. Whether they held baptismal regeneration is left to inference from wider Church practice, so certainty is limited.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Tertullian's urging to delay baptism until adulthood and maturity matches a conscious personal profession of faith. This is directly stated, but Tertullian's position was a delay rather than outright denial of infant baptism, which slightly qualifies the strict wording.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Eusebius reports Montanist prophecy in ecstatic trances and spontaneous Spirit-inspired speech, and Wikipedia describes the movement's ecstatic prophecy and female prophets. Spontaneous supernatural manifestation is firmly central, though tangible healing and tongues are not specifically attested.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier says Montanist worship centred on Spirit-inspired prophecy and biblical reading, and that Tertullian's rigorism admits no images or statues. This supports rejection of images, but the claim rests on Tertullian rather than a stated movement-wide rule.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Eusebius reports Montanus, Priscilla and Maximilla prophesying in ecstatic trances, and Tertullian defends the continuing Paraclete prophecy as an active gift among disciplined believers. Free, ecstatic spiritual gifts are strongly and repeatedly attested.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context"],
+      "rationale": "The dossier states Tertullian denies Mary's perpetual virginity and that Montanists do not pray to her, while affirming her as Theotokos. All three elements of the answer are attested, though the evidence centres on Tertullian.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context"],
+      "rationale": "The dossier directly states that Montanists honour martyrs and prophets as Spirit-filled examples while prayer is offered to God alone. This closely matches the recorded answer, though it is a single summary excerpt without additional corroboration on file.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The dossier only says Montanist prophets announced coming wars and the end, inferring that the Church endures tribulation rather than escaping it. The rapture question itself is not addressed, so the stance is an inference from apocalyptic expectation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier teaches that Paradise opened for martyrs and that the Spirit-filled witness passes at once into God's presence. Immediate conscious presence is attested, but the scope seems focused on martyrs, leaving the universal no-purification claim somewhat qualified.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The dossier states Tertullian's apocalyptic rigor expects eternal conscious punishment for the wicked impenitent, not universal restoration or annihilation. This directly matches the recorded answer, though it rests on Tertullian as the movement's rigorist spokesman.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Tertullian's On Fasting and On Monogamy show the New Prophecy imposing stricter fasts, food rules and single marriage beyond Scripture's letter, guided by the Paraclete. The Spirit's leading is clearly central, though mediated through prophetic teaching rather than purely inward personal guidance.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The dossier argues Montanists awaited a literal New Jerusalem and read apocalyptic prophecy literally, adding that six-day creation fits that hermeneutic. This is an inference from general literalism; a recent young creation of six literal days is not directly attested.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier states Tertullian's Montanist-era rigor rejects the soldier's oath and crown as idolatrous, demanding refusal of military service. This directly supports the recorded refusal, though it is attributed to Tertullian's rigor rather than an explicit movement-wide pronouncement.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context"],
+      "rationale": "The dossier states Montanist rigorism treats disordered desire itself as sinful and condemns same-sex acts along with all sex outside proscribed marriage. The strict position is directly attributed, though only one summary excerpt supports it.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The dossier states Montanists appeal to Scripture literally for prophecy and discipline, so they would defend its historical and cosmological statements. That is an inference from literalism; the strong no-error-in-history-or-science claim is not directly attested.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Eusebius places prophecy, ecstatic utterance and the New Jerusalem at the movement's centre; Tertullian presents the Spirit's New Prophecy as empowering the Christian life; Epiphanius describes prophetesses and women clergy. Supernatural Spirit-experience is firmly and multiply attested.",
+      "reviewer_confidence": "high"
+    }
+  ],
+  "overall_notes": "Montanist core distinctives (continuing authoritative prophecy, ecstatic gifts, rigorist discipline) are firmly attested; derivative positions are often single-summary or inferred."
+}

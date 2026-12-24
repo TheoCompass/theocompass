@@ -1,0 +1,218 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_151",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Two sources place Westboro within Trinitarian Primitive Baptist and hyper-Calvinist tradition affirming the classic doctrine of God. No direct Westboro confession appears in the dossier, so the stance is strongly inferred rather than expressly documented.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The denomination's literal Bible interpretation and Scripture-grounded authority are reported directly by BBC and matched by the Gospel Coalition's description of its tradition. Both sources agree without qualification, supporting firm commitment to Scripture alone.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "The dossier explicitly says Westboro's KJV-only literalist teaching implies verbal inspiration and inerrancy, while noting no official confession is cited. The inference is strong but remains tradition-based and untested by a direct statement.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "BBC describes the completed Bible as Westboro's final authority without new revelation, and the dossier adds that Baptist theology closes the canon. The cessationist stance is strongly indicated but lacks a direct Westboro statement about ongoing revelation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Leaning",
+      "flags": ["scope_or_qualification", "official_vs_practice_ambiguous"],
+      "rationale": "The evidence says the local congregation claims binding interpretive authority, yet it also says members submit to Phelps's personal literal reading and profiles a cult of personality. The recorded communal discernment is therefore only partly matched, with pastoral control qualifying it.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier infers penal substitution from Westboro's hyper-Calvinist classification and its particular atonement, rather than citing a direct statement. The inference is theologically strong for a Reformed Baptist body, though it remains classification-based.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The dossier describes Westboro's extreme predestinarian teaching about who is saved and damned, and classifies it as hyper-Calvinist. The specific double-decree stance is directly indicated, though the supporting statements are profile summaries rather than an official confession.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "One excerpt presents justification as legal declaration by faith alone, and Wikipedia's hyper-Calvinist classification implies the same once-for-all standing. The stance is strongly indicated but rests on implied tradition-level reasoning rather than direct Westboro teaching.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier records Westboro calling sinners to repentance and faith in Christ, with ADL pickets implying the same requirement. Repentance and faith are clearly attested, though the 'alone' and baptism-as-symbolic details rest on Baptist practice rather than explicit statement.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "An explicit excerpt states Westboro's exclusive remnant theology holds only believers in Christ are saved and others face judgment, corroborated by ADL's description of warnings to outsiders. The stance is firm, though the no-postmortem-chance detail is not separately specified.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier attests a small gathered sect claiming to be Christ's one true church, but characterizes it as a family-based cult of personality. The gathered-believers element is clear; the voluntary, personally-believed character is partly qualified by family dominance.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The dossier states Westboro claims no episcopal apostolic line and was founded independently under Fred Phelps, with the Gospel Coalition confirming its independent Old School Primitive Baptist origin. The rejection of episcopal succession is clearly implied, though not expressly framed as indifference.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context"],
+      "rationale": "A single excerpt states Westboro rejects priestly and saintly mediation and holds direct access through Christ. The stance is directly asserted, but the dossier offers no corroborating source or official statement, leaving minor uncertainty.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "One excerpt says Westboro treats all other churches as fallen and itself as God's restored remnant, justifying separation; Wikipedia confirms its separatist identity. The stance is strongly attested, though 'restored true church' is the dossier's framing rather than a quoted claim.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "One excerpt states that, as Baptists, Westboro treats baptism as an ordinance testifying to salvation already received; Wikipedia places it in the believers'-baptism tradition. The stance is directly attested and consistent, though the wording is general rather than a quoted church statement.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier states directly that Westboro practices believers' baptism, admitting only those making a conscious profession before the congregation, and Wikipedia confirms its credobaptist tradition. This is a uniform, well-established practice with no qualification in the evidence.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The dossier says Westboro's plain services center on expository preaching, hymns and strict submission, not emotional or sacramental experience; Wikipedia reinforces the austere, sermon-centered pattern. The stance is strongly attested, though the 'objective truth' framing is the dossier's interpretive language.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context"],
+      "rationale": "A single excerpt states Westboro's plain meeting house and verbal picket signs reject religious images, statues and icons as idolatrous devotional aids. The rejection is directly asserted, but no corroborating source or official teaching is provided, and the everywhere-applicable scope is unstated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The dossier directly attributes cessationism to Westboro, holding prophecy, tongues and miraculous healing ended with the apostles; Wikipedia's Primitive Baptist classification implies the same. The stance is clearly attested, though the second basis is inference from tradition.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context"],
+      "rationale": "A single excerpt says Westboro honors Mary simply as Jesus' earthly mother and rejects perpetual virginity, immaculate conception, assumption and invocation. The stance is directly asserted, but the detail that she had other children and the absence of any corroborating source leave minor uncertainty.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context"],
+      "rationale": "One excerpt states Westboro holds departed saints are conscious with God while rejecting their invocation or special reverence. This directly matches the recorded answer, though it rests on a single uncorroborated excerpt and does not separately address Mary's role.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The dossier says Westboro expects Christ's single return amid present national judgments rather than a premillennial or pretribulational rapture, with the Snyder case recording present-judgment language. The stance is directly indicated, though the exact ongoing-tribulation framing is the dossier's summary.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The dossier states directly that Westboro teaches believers go consciously to heaven at death, awaiting bodily resurrection and final glory; the New Yorker confirms its expectation of afterlife reward. The stance is clearly attested, though no official statement is quoted.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The dossier directly states Westboro proclaims eternal conscious punishment for the wicked and reprobate, corroborated by the New Yorker's description of divine-judgment rhetoric. The stance is clearly attested, though it draws on profile-level summaries rather than a quoted church statement.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "One excerpt states Westboro derives ethics directly from literal biblical commands, and BBC reports its literal Bible interpretation as the source of ethical teaching. The stance is strongly attested, though 'explicit commands and principles alone' overstates the dossier's more general literalist description.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier explicitly states Westboro holds young-earth creationism: six literal days, a recent universe and rejection of evolutionary science, and BBC links its literal reading to rejecting modern scientific claims. Two sources agree without qualification, indicating a firm stance.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier says Westboro condemns military service and pickets soldiers' funerals as judgment on national idolatry, with the Snyder case documenting such picketing. The anti-military stance is clear, but a blanket pacifist refusal of all violence is not separately spelled out.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Four independent sources document Westboro's anti-gay teaching, including picketing, rhetoric blaming AIDS as divine judgment, and literal Bible opposition. The stance is its most notorious and uniformly attested position, with no contrary signal in the dossier.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "BBC reports Westboro's literal reading of Scripture against modern science and mainstream scholarship, and the dossier says its KJV-only hermeneutic treats the Bible as accurate in science, geography and history. The stance is clearly indicated, though directly quoting Westboro would strengthen it.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier says Westboro's sectarian identity centers on separation from a corrupt world, strict covenant obedience and prophetic witness, and SPLC describes strict separatism from outsiders. Two sources directly attest this as core identity, with no qualification or contrary signal.",
+      "reviewer_confidence": "high"
+    }
+  ],
+  "overall_notes": "Most stances are directly attested in profile-level summaries of Westboro's teaching and practice. Certainty is high for distinctive positions with multiple corroborating sources; lower where the dossier infers doctrine from Primitive Baptist or hyper-Calvinist classification, or where congregational authority language sits uneasily with Phelps's pastor-led control."
+}

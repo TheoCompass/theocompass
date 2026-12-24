@@ -1,0 +1,278 @@
+{
+  "role": "evidence",
+  "denomination_id": "DENOM_095",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["late_or_secondhand"],
+      "rationale": "Britannica's biography and a scholarly review both place Savonarola within Catholic reform and explicitly report Trinitarian orthodoxy; the support is explicit but rests on secondary, partly late descriptions.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The thesis and Britannica show biblical preaching and loyalty to the Catholic Church, but neither states that he held Scripture and Tradition as a package interpreted authoritatively by the teaching office.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "single_source"],
+      "rationale": "The thesis supports a high view of Scripture as divine word guiding his preaching, but it does not address verbal plenary inspiration or inerrancy of every word, leaving a substantial inferential gap.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["single_source"],
+      "rationale": "The sermon summary explicitly presents Savonarola's prophetic warnings as Spirit-given prophecy tested by Scripture, matching the selected option; it is a single popular summary rather than a scholarly source.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "single_source"],
+      "rationale": "Britannica shows Savonarola submitting to papal and episcopal structures while urging reform, which supports submission to hierarchy but not the claim that an ongoing office holds exclusive final interpretive authority.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "single_source"],
+      "rationale": "The sermon summary mentions repentance before divine judgment and Christ's Passion, but says nothing about Christ's death restoring God's offended honor; the satisfaction motif is unsupported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "Both sources link Savonarolism to grace, repentance and moral cooperation, supporting cooperative renewal; neither explicitly states that God initiates salvation or that the will is weakened yet able to respond.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["single_source"],
+      "rationale": "The thesis explicitly describes inward conversion producing charity and good works as justifying fruit, closely matching the option; the cooperation and lifelong framing is only implicit.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "single_source"],
+      "rationale": "Britannica documents his advocacy of confession, communion and baptism, supporting the sacramental elements; faith and active love as required for salvation are not addressed, so coverage is partial.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "single_source"],
+      "rationale": "Britannica states that Savonarola preached salvation through faith in Christ within the church, supporting the core claim only; exclusivity and the denial of any post-death chance are not addressed.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "single_source"],
+      "rationale": "The review situates Savonarolism within the visible institutional Catholic Church, supporting the visible-institution element; it does not state that the Church is Christ's body or describe its worldwide scope.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "single_source"],
+      "rationale": "The thesis depicts reform carried out through the existing sacramental and episcopal order, which supports respect for bishops but does not state the necessity of an unbroken apostolic succession.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "single_source"],
+      "rationale": "Wikipedia places him within Catholic sacramental mediation and priesthood, supporting the priestly element; Christ's unique mediation and the intercession of heavenly saints are not explicitly covered.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_19",
+      "evidence_grade": 0,
+      "support": "contradicts",
+      "basis": "none",
+      "flags": ["source_contradicts"],
+      "rationale": "Both sources stress that Savonarola remained in Catholic communion and did not formally break, which cuts against the claim that serious official error justifies separation; the cited material opposes the recorded answer.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["single_source", "late_or_secondhand"],
+      "rationale": "Britannica explicitly records his traditional Catholic sacramental doctrine, including baptismal regeneration and infant baptism, directly matching the option; it is a single secondary, somewhat dated witness.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_03",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["single_source"],
+      "rationale": "Britannica explicitly confirms continuation of Catholic infant baptism and reception of adult converts, supporting both selected recipients; the citation is a single secondary account but matches the option directly.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_05",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["single_source"],
+      "rationale": "The thesis describes structured Catholic liturgy animated by heartfelt repentance, supporting both the structured form and inward warmth; it does not use the option's sincerity vocabulary but the elements align.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "single_source"],
+      "rationale": "Britannica says churches in his Florence retained images and statues, which at most implies acceptance; it does not state that both were honored and used devotionally, and the profile notes his burning of art.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "single_source"],
+      "rationale": "The summary presents Savonarola as Spirit-gifted with prophecies tested by Scripture, supporting prophecy's continuation and testing; it does not address tongues, healing or ordered practice of all gifts.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "single_source"],
+      "rationale": "Britannica's biography assumes he shared contemporary high Mariology, covering Theotokos and virgin birth; it does not address her birth with original sin or prayers to her, and the citation itself says this is assumed.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "single_source"],
+      "rationale": "Wikipedia situates him in Catholic piety where Mary and saints intercede, supporting the intercession element; his own teaching and the honor due them are only implied, and the source is a general overview.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "single_source"],
+      "rationale": "The church-history article describes tribulation as present crisis rather than future rapture removal, supporting the answer's thrust; it does not document Savonarola explicitly denying a rapture, and is a single popular source.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "single_source"],
+      "rationale": "Britannica's description of Catholic eschatology reflects particular judgment and purgatorial purification, but it reports general Catholic belief rather than Savonarola's own teaching; the link to him is inferential.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "single_source"],
+      "rationale": "The sermon-themes page reports Savonarola warning of eternal divine judgment on unrepentant sinners, supporting eternal condemnation; it does not state that this is conscious suffering rather than another form of eternal penalty.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "direct",
+      "flags": ["partial_coverage", "single_source"],
+      "rationale": "Wikipedia states that Savonarola grounded moral reform in conscience and church law, supporting those elements; an innate universal moral order knowable by reason is not mentioned, and the overview is thin.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "No cited source records Savonarola's creation chronology; the inference moves from generic medieval literalism to six literal days and a young earth, an overreach on an admitted absence of evidence.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "The basis is an unsourced inference: a stated endorsement of defensive war and general Catholic just-war doctrine do not establish that Savonarola held the detailed conditional position described in the option.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_overreach", "single_source"],
+      "rationale": "The page reports denunciation of clerical and sexual corruption generally, not same-sex attraction or acts; inferring that both attraction and acts are inherently sinful from calls to repentance is a substantial unsupported leap.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "The inference admits no source addresses scientific accuracy, and moves from preaching biblical narratives as literal history to full scientific and historical inerrancy; the gap is large and the premise only asserted.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["single_source"],
+      "rationale": "The thesis explicitly presents his program as separating Florence from worldly corruption through strict moral reform, closely matching the option; the individual-purity emphasis is only implicit in the corporate reform program.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "Most explicit support comes from secondary overviews rather than contemporary sources; several civic-reform citations carry only indirect doctrinal import, and three items rest solely on unsourced inferences."
+}

@@ -1,0 +1,218 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_086",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier states the Taborites inherited the Hussite Catholic doctrine of the Trinity and never denied it, even amid radical reforms, so the body firmly holds this trinitarian stance.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "BiblicalTraining and the dossier describe Scripture as the Taborites' sole rule of faith and practice, evidenced by their rejection of purgatory, images and fasts; the stance is clearly documented.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "No direct Taborite statement on verbal inspiration appears; the dossier infers a plenary view from their scriptural literalism and literalist reading of every precept, a reasonable but inferential basis.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Their sola scriptura biblicism left no room for new public revelation, supporting cessation; however, saying prophecy was measured by Scripture alone suggests prophecy still operated, creating a scope qualification.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier infers local communal interpretive authority from the theocratic brotherhood at Tábor settling doctrine corporately; no direct statement about interpretation is cited, but the corporate practice strongly indicates the stance.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Not Sure",
+      "flags": ["dossier_conflict"],
+      "rationale": "The only excerpt says medieval satisfaction theology, not later forensic penal substitution, most likely shaped Taborite preaching. That directly undercuts the recorded legal-penal substitute answer, leaving the body's actual stance genuinely unclear.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier traces Wycliffite predestination among Taborite radicals and infers that strong predestinarian emphasis implies God elects some while passing over others; the teaching is strongly indicated though inferentially framed.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The excerpt directly says Taborite reform retained a transformative view of grace, with justification meaning inward renewal producing love and good works, closely matching the selected answer without qualification.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier notes the fight for the lay chalice as necessary to salvation and infers that sacraments, faith and love were required; the necessity of baptism is not directly documented, leaving a modest inferential gap.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier states Taborite apocalyptic exclusivism allowed no alternative saviors and that conscious faith in Christ alone was preached as necessary, directly supporting the recorded exclusivist answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier infers a gathered, voluntary body of the elect from the disciplined communal settlement at Tábor and separation from the corrupt church, alongside a theocratic brotherhood; the gathered-community stance is strongly but inferentially supported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The excerpt explicitly says the Taborites rejected episcopal hierarchy and celibacy, treated apostolic succession as irrelevant, and relied on Scripture and Spirit; married clergy and priesthood of believers corroborate this firm stance.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier cites the Taborite priesthood of believers and open confession as expressing direct access without priestly mediation, inferring that Christ alone mediates; the practice strongly indicates the stance though no formal statement is quoted.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Leaning",
+      "flags": ["inference_only"],
+      "rationale": "The single excerpt infers from their labeling the papal church Babylon that Taborites justified separation for both fatal gospel abandonment and tolerated official error. That supports the combined answer, but only inferentially and with tension in the two options.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "Their rejection of purgatory and images while retaining infant baptism is cited, but the only appraisal says sacramental practice sits closer to sign-and-seal than baptismal regeneration, a comparative and thin basis for the recorded non-regenerationist answer.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier infers from inherited Hussite parish practice that infants of believers were baptized alongside adult converts without believers-only restriction, reasonably supporting the recorded paedobaptist answer, though the wording remains inferential.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The excerpt directly characterizes Taborite worship as austere and Word-centred, rejecting images and elaborate ritual rather than spontaneous ecstatic emotion; this strongly supports the reverent, truth-centred answer.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Both cited overviews state the Taborites rejected religious images; one stresses iconoclasm and the other says images were rejected under Scripture's sole rule, giving firm, corroborated support.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Not Sure",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The only basis is that no record of ongoing tongues or healing gifts survives. That absence does not establish a Taborite cessationist teaching; the dossier gives no statement that the gifts ended with the apostles.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The excerpt directly says the Taborites rejected invocation and veneration of Mary while retaining her title Mother of God and perpetual virginity as inherited belief, matching the answer firmly.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier states Taborites denied invocation of saints yet believed the blessed are conscious with God, so departed saints receive no special reverence; the stance is directly attested, including Mary by implication.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier cites chiliastic expectation of a purging tribulation and infers there was no secret rapture, so the Church endures to the end. The inference is reasonable, but the specific no-rapture answer is not directly stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The excerpt says that rejecting purgatory and masses for the dead, Taborites expected departed believers to enter God's immediate conscious presence, directly supporting the recorded answer though based on a single summary.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier infers eternal conscious condemnation from Taborite apocalyptic dualism and rejection of purgatory. The inference is plausible, but eternal conscious suffering is not directly attested and alternative views such as annihilation are not ruled out.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier derives the sole authority of explicit biblical commands from Taborite scriptural literalism and radical sola scriptura rejecting human traditions; the derivation is strong but explicitly inferential rather than a quoted statement.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier infers six literal creation days and a young earth from the Taborites' premodern literalist reading of Genesis and biblical chronology. No direct Taborite statement is cited, so the specific young-creation answer rests on inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Britannica identifies the Taborites as a militant Hussite party, and the dossier states their chiliast militancy treated the coming war against Antichrist as God's command requiring believers to join the fight.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification", "inference_only"],
+      "rationale": "The dossier only says inherited medieval Catholic teaching condemned same-sex acts and Taborite radicals added no revision. The selected option's further claim that same-sex attraction itself is culpable sin is not directly addressed, leaving a scope gap.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "The dossier infers from Taborite scriptural literalism that they accepted biblical narratives as accurate history and did not treat them as error-laden literature, strongly suggesting the answer though scientific accuracy is not separately addressed.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier infers from the Taborites' withdrawal into a disciplined communal society, and their apocalyptic separation of elect from damned, that the Christian life meant separation from worldly corruption; this is strongly implied but not directly stated.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "Most stances are well supported; key gaps concern verbal inspiration, cessationism, penal substitution, and sacramental specifics."
+}

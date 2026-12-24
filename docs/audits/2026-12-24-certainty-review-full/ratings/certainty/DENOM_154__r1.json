@@ -1,0 +1,218 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_154",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The official AME Our Beliefs page publishes the Apostles' Creed and Twenty-Five Articles, which explicitly confess the Trinity; no qualification or dissent appears in the dossier.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "AME officially affirms Scripture as primary rule of faith and practice; its Wesleyan heritage applies the quadrilateral of tradition, reason and experience. The quadrilateral is strongly attested but stated as heritage rather than in the Articles themselves.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "The dossier only infers AME's view from the Articles' silence on technical inerrancy; no statement addresses history or science. Combining strict verbal inerrancy with fallibility on history and science is internally tense, so the composite stance is weakly attested.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The Articles affirm Scripture's sufficiency for salvation, which strongly implies no new canonical revelation. The private-guidance half is a Wesleyan inference not directly stated in the dossier, leaving a modest gap.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "AME officially publishes the Apostles' Creed and Twenty-Five Articles as doctrinal standards and exercises episcopal teaching authority. The specific claim that these confessions definitively interpret Scripture is strongly implied rather than formally codified.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Leaning",
+      "flags": ["mixed_or_contested", "scope_or_qualification"],
+      "rationale": "The Articles clearly affirm Christ's death as a sacrifice for sins, supporting penal substitution. The added moral-government option explicitly denies direct payment for sin, creating tension; the dossier gives no AME statement on that theory.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Prevenient grace restoring the will is a defining Wesleyan-Arminian conviction, and the dossier states AME heritage affirms it. The official Articles only assume grace-enabled response rather than spelling out prevenient grace, so the basis is strong but indirect.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The Articles teach justification by faith alone through Christ's merits, and Wesleyan teaching holds that justifying faith must continue and can be lost. Both halves are well attested, though the phrasing of a conditional legal declaration is a systematic synthesis.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "AME Articles teach salvation by faith with repentance and holy living as its fruit, and its Wesleyan heritage stresses sanctified living. Perseverance to the end is standard Wesleyan teaching, though the dossier does not cite a direct statement on losing salvation.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Leaning",
+      "flags": ["mixed_or_contested", "inference_only"],
+      "rationale": "The dossier supports Christ as sole Savior and universal gospel proclamation, but not the specific hope for those who never hear, nor strict conscious-faith exclusivism. The two selected options stand in tension, and neither precise claim is officially stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Twenty-Five Articles explicitly define the visible Church as the congregation where the pure Word is preached and the sacraments rightly administered. This is standard Wesleyan doctrine in AME's official standards, with no qualification in the dossier.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "AME retains episcopal order but grounds its authority in doctrinal continuity and Wesleyan discipline rather than a physical chain from the apostles. The dossier states this directly, though the Articles do not address apostolic succession explicitly.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Apostles' Creed and Twenty-Five Articles, officially published by AME, affirm Christ as sole mediator. AME has no priestly absolution or Marian intercession, so direct access through Christ alone is firmly held without qualification in the dossier.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "AME's founding after Richard Allen's withdrawal over racial discrimination provides a strong historical precedent for separating from systemic injustice. The dossier infers a general moral principle from that founding act rather than citing formal teaching on separation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The Articles call baptism a sign of regeneration and new birth, received by faith rather than automatically. AME and Wesleyan standards do not use the stronger wording that baptism does not save, so the precise formulation is slightly more Reformed than the official text.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Twenty-Five Articles retain infant baptism, and AME practice clearly includes covenant infants alongside adult converts. Both sources confirm this as settled Wesleyan practice, with no qualification or dissent shown in the dossier.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "AME worship combines ordered liturgy, hymnody and revivalist preaching with valued heartfelt devotion. The dossier treats this combination as established practice rather than citing a formal worship standard, so the stance is strongly attested but not codified.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The Articles reject adoration of images and relics, and AME churches favor plain pulpits and tables. That firmly supports not using images as prayer aids; allowing art as decoration is a reasonable practice inference rather than explicit official teaching.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Methodist standards are cautious about extraordinary gifts and do not expect tongues or prophecy as normative, while allowing that God may still heal. The dossier relies on classical Methodist discipline and Allen Chapel's simplified Articles rather than a direct AME statement.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "AME's Creed affirms Christ born of the Virgin Mary, and Methodist heritage honors her as Theotokos while rejecting invocation and later Roman dogmas. The specific belief that she later had other children is attested through Methodist heritage rather than AME's official standards.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The Articles reject invocation of saints and direct prayer to God through Christ alone, which is firmly held. Honoring saints as conscious examples of faith is consistent Wesleyan practice, though stated more in the dossier's summary than in the confessional text.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "AME's Articles expect Christ's single return and final judgment, and Methodist heritage is generally amillennial or postmillennial rather than dispensational. The dossier infers rejection of a secret rapture from that heritage rather than citing an explicit AME statement.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Methodist Articles and AME funeral practice affirm that believers' souls are immediately received into Christ's heavenly bliss. The dossier does not cite a direct AME doctrinal statement on the intermediate state, so the basis is strongly attested practice and heritage.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "AME's official Articles affirm final judgment and eternal punishment for the impenitent, following Wesleyan teaching. The dossier notes that AME preaching emphasizes eternal exclusion from God's presence more than literal fire, which qualifies the sensory wording.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "AME grounds moral teaching in Scripture, its standards and Wesleyan tradition, and its heritage applies tradition, reason and experience. The dossier supports the quadrilateral pattern without citing an explicit AME ethical-method statement, so some inference remains.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "AME leadership largely accepts evolutionary science and reads Genesis theologically, as the dossier states, but a conservative minority dissents and no official doctrinal statement is cited. The stance is probably held, with real internal variation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The Twenty-Five Articles, transmitted in AME's official standards and 1884 Discipline, permit obedience to lawful government and defensive war under authority. Just-war conditions and reluctance are implied by that Wesleyan teaching rather than spelled out in the dossier.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "AME's traditional Wesleyan ethics reject homosexual practice while distinguishing orientation from acts and urging compassion, as the dossier states. The cited 1884 Discipline predates the orientation distinction, so the precise composite phrasing rests on a summary rather than official text.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "AME's Articles affirm Scripture's sufficiency for salvation, and Wesleyan confidence in reason lets readers treat Genesis theologically and harmonize with science. The dossier presents this as an inference from heritage rather than an official statement on science.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "AME's founding Discipline embodies social uplift and justice, while its Wesleyan heritage includes evangelistic mission and personal devotion. Both emphases are central to AME identity, but the dossier infers the balance between them rather than citing a formal statement.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "AME's official Articles and Creed anchor the Trinitarian, ecclesial, sacramental and mediator items as Certain. Most ethical, eschatological and worship items are strongly Wesleyan but inferred from heritage or practice, yielding Pretty Sure; composite or internally tense answers are rated Leaning."
+}

@@ -1,0 +1,218 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_120",
+  "reviewer_label": "r2",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Not Sure",
+      "flags": ["mixed_or_contested", "body_may_not_address_question"],
+      "rationale": "UU is explicitly non-creedal; the dossier states beliefs about God vary widely and no doctrine is required. The combined unitarian and Father-only claims are one option among many, so the body's own stance is unclear.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The UUA's Fifth Principle and the free-search principle place conscience, reason and experience above imposed doctrine. The dossier shows this as a defining, widely shared commitment rather than one view among many.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification", "mixed_or_contested"],
+      "rationale": "UU members commonly read Scripture as human religious testimony and a witness that may become authoritative in encounter. The dossier indicates this is common rather than creedal, so some variation in views of inspiration remains.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Leaning",
+      "flags": ["scope_or_qualification", "body_may_not_address_question"],
+      "rationale": "UU generally rejects new authoritative scripture and affirms evolving, personal insight, which loosely fits continuing guidance. Yet closed apostolic revelation is not a UU category, and the dossier describes evolving covenant rather than a closed public revelation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Fifth Principle locates final interpretive authority in individual conscience, and the dossier says UU worship rejects clergy or creed controlling interpretation. Human reason and conscience are core, consistently attested commitments.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Pretty Sure",
+      "flags": ["mixed_or_contested", "scope_or_qualification"],
+      "rationale": "The dossier says UUs commonly read the cross as moral example rather than penal sacrifice, often as transforming love, while symbolic readings are permitted. That strong pattern is not creedally required, so variation persists.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "UU generally rejects original sin and stresses natural human moral agency and capacity to choose the good, supporting this stance. The absolute wording about entirely unassisted effort is a stronger philosophical claim than the dossier explicitly confirms.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Article II frames UU faith as a lifelong journey of love, liberation and transformation, and the dossier says salvation is commonly understood as character formation and wholeness, not a forensic verdict. Grace language fits theists more than humanists.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "UU's Second Principle and Article II center justice, equity and compassion, and the dossier presents loving ethical living as more important than ritual or correct doctrine. This ethical emphasis is a defining, consistently attested commitment.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification", "mixed_or_contested"],
+      "rationale": "UU's pluralist and inclusive commitments clearly reject exclusive salvation through Jesus. The dossier confirms acceptance of multiple paths, but the added inner-awakening option reflects one strand rather than a uniform UU teaching.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "UU's Second Principle commits congregations to justice, equity and compassion, and the dossier describes communities sharing values organized around spiritual search and service. Social justice is central but not the sole purpose, and UU is not specifically Jesus-followers.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "UU is a non-creedal, congregational association of autonomous congregations with no episcopal succession or bishop-led order. The dossier makes clear no apostolic lineage is claimed, so rejection of that requirement is uniform.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Pretty Sure",
+      "flags": ["mixed_or_contested", "scope_or_qualification"],
+      "rationale": "The dossier shows UUs strongly affirm direct access to the divine without priests, saints or institutional mediation. The combined claim that Christ alone mediates is specifically Christian, while many UUs would ground access in direct inner experience instead.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The Fifth Principle's right of conscience and democratic process grounds congregational dissent, while justice commitments imply leaving abusive churches. The dossier supports separation for conscience and mission, though UU has no formal doctrine governing separation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "UU's non-creedal, free-search ethos treats rituals as chosen for meaning, not as saving requirements. The dossier says baptism is valued as a community practice but no binding claim that water baptism saves.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Leaning",
+      "flags": ["mixed_or_contested", "body_may_not_address_question"],
+      "rationale": "The dossier says UU baptismal practice is left to individual congregations, offering baptism or dedication without a doctrinal test. Older-child and adult baptism is common, but infant dedication and varied practice mean the specific rejection of infant baptism is not uniformly held.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier presents UU worship as engaging both heart and mind and valuing direct experience of mystery and wonder. Emotional sincerity fits that pattern, though UU worship styles vary and the dossier says little about required structure.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Pretty Sure",
+      "flags": ["mixed_or_contested", "scope_or_qualification"],
+      "rationale": "The dossier says UU inherits Protestant iconoclasm, displaying art but not using images or statues for devotion. That reflects mainstream UU practice, though non-creedal pluralism means some congregations and pagan or Buddhist UUs may use images in devotion.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier states UU spirituality is generally non-charismatic, with miraculous gifts not expected, while openness to mystery leaves room for divine action. That matches the recorded answer, though the generalization is not a formal teaching.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier says UU naturalistic, non-creedal theology views Mary as an ordinary human mother and rejects perpetual virginity, sinlessness and invocation. The recorded answer fits that broad pattern, though some UU Christians may still affirm a literal virgin birth.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier says UU honors Mary and departed saints only as historical examples or ancestors, directing prayers to God alone if at all. The option's claim that saints are conscious in heaven is less clearly UU, given humanist members.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier says UU typically rejects literal rapture and tribulation schemes, reading apocalyptic texts symbolically as spiritual or ethical warning. Literal dispensational rapture is essentially absent from UU teaching and no counter-evidence appears.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Not Sure",
+      "flags": ["mixed_or_contested", "body_may_not_address_question"],
+      "rationale": "The recorded answer combines immediate conscious presence with God and permanent end of consciousness, which are opposite claims. The dossier says UU has no doctrine of the afterlife, with humanists and theists holding different hopes, so the body holds neither uniformly.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Pretty Sure",
+      "flags": ["mixed_or_contested", "scope_or_qualification"],
+      "rationale": "The dossier says UU inherits Universalist universalism and liberal symbolism, typically reading hell as remedial or as metaphor for suffering, never eternal torment. The recorded answer combines both typical readings, with internal variation across congregations and members.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "UU's Second Principle and Article II ground ethics in love, justice and compassion rather than scriptural commands or creedal authority. Harm reduction fits UU policy and ethical reasoning but is a specific modern application not stated in the dossier.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Pretty Sure",
+      "flags": ["mixed_or_contested", "scope_or_qualification"],
+      "rationale": "The dossier says UU accepts modern science and permits both theistic and unguided readings of evolution, with Genesis read as myth rather than literal history. The recorded answer deliberately combines both permitted readings rather than a single required teaching.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Fifth Principle's right of conscience and democratic process, and the non-creedal UU ethos, leave military service to individual conscience. The dossier shows UUs may serve or refuse for moral reasons, making this a consistent, well-established position.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "UU justice commitments and General Assembly actions led to full affirmation of same-sex marriage and ordination, and Article II centers love and inclusion. The dossier shows official, well-established denominational affirmation with no counter-signal.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification", "mixed_or_contested"],
+      "rationale": "The dossier says UU non-creedal congregations accept diverse approaches to Scripture, including historical criticism and symbolic readings of Genesis. Critical study and reading accounts as metaphor are common, though no single approach is mandated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier says the Sixth and Second Principles ground socially transforming action as central to UU life and a defining expression of faith. World community, justice and systemic change are central, though some UUs emphasize personal spiritual search alongside social action.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "UU's non-creedal polity makes certainty low for doctrinal particulars (GOD_01, ESC_06, SCR_07, SAC_03), while its Principles, congregational structure and justice commitments make official or uniformly attested positions (SCR_01, SCR_09, SAL_08, CHR_09, ESC_02, ETH_06, ETH_09) firm. Where a recorded answer combines two internally diverse UU positions, ratings reflect that breadth rather than a single teaching."
+}

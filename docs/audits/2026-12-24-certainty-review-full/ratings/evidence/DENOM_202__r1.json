@@ -1,0 +1,278 @@
+{
+  "role": "evidence",
+  "denomination_id": "DENOM_202",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The official principles affirm one God, and Wikipedia explicitly describes the church's non-Trinitarian Christology; together they cover the answer, though the modalist wording about Father, Son, and Spirit describing God's nature is only implied.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The official history grounds the Apostle's divinely appointed authority, and Wikipedia states that the Apostle directs interpretation of the Bible. Together these directly support the answer, though the official text does not explicitly make Scripture the final authority.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The official site only calls the Bible the church's authority and mentions inspired Scripture; Wikipedia notes a strict, literal approach. Neither citation states that every word was guided through human authors or explicitly affirms inerrancy, so verbal inspiration is inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The official history presents the living Apostle as God's continuing spokesman, and Wikipedia reports ongoing divine guidance through him. This directly supports authoritative contemporary prophecy, though continued spiritual gifts and prophecy as a gift are not explicitly described.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The official history locates decisive teaching authority in God's chosen Apostle, and Wikipedia explicitly identifies the Apostle as the church's authoritative interpreter of Scripture. Both sources directly and adequately support the selected answer without a material gap.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_03",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated", "no_usable_source"],
+      "rationale": "The only citation is an inferred assertion about Pentecostal restorationist soteriology; no written source is cited, no premises are supplied, and the legal-penalty formulation goes beyond the bare substitutionary claim.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The official principles affirm human free will and a free response to salvation, but they do not state that people cannot choose God unaided or that God restores the will. That specific premise rests on the reviewer's inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The official principles list baptism as foundational and the BBC confirms mass baptisms, but neither source states that justification is a legal declaration enacted strictly at the moment of water baptism; that timing and forensic mechanism are inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The official principles emphasize water and Spirit baptism with Christ, and the BBC confirms mass baptisms. Baptism is well supported, but faith and repentance as required conditions are not explicitly stated in the citation descriptions.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "Both official sources assert the church's exclusive restorationist claim, implying salvation only through its message. However, neither explicitly requires conscious faith in Christ during this life nor excludes postmortem opportunity, so those specific elements are inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The official history dates the 1926 restoration and presents it as renewal of primitive Christianity through apostolic authority; Wikipedia calls it the restored primitive church led by its Apostle. This directly supports the answer, with uniqueness only implied.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The official history presents the 1926 restoration of apostolic authority and God's chosen Apostle as successor to the early apostles, while Wikipedia confirms lost apostolic authority was restored. Together they directly support rejecting an unbroken chain, though complete discontinuity is only implied.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The citations describe apostolic leadership and mediated ministry under the Apostle and ordained leaders, but do not state that Christ mediates alone, that grace comes only through preaching, baptism, and the Lord's Supper, or that saints are not invoked. Several steps are inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_19",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The sources show the church claims to be the restored true church apart from fallen churches, implying believers must join it. Neither explicitly addresses when formal separation is morally justified or required, so the answer's normative step is inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The official principles list water and Spirit baptism and the BBC documents mass baptisms, but neither states that forgiveness is actually received at the moment of baptism. The sources support baptism's importance more than its precise salvific function.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_03",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The BBC confirms baptisms among adult converts but says nothing about a moral-accountability threshold for children or explicit rejection of infant baptism. Those specifics rest on the reviewer's inference from Pentecostal practice rather than on cited evidence.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_05",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The BBC describes the church's emotional, expressive worship style and Wikipedia its lively Pentecostal congregational practice. Together they support the vocal and expressive stance, though specific practices such as shouting, weeping, dancing, and clapping are not itemized in the descriptions.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "direct",
+      "flags": ["single_source"],
+      "rationale": "Only Wikipedia is cited, and it explicitly notes the church's rejection of religious images and aniconic worship. This directly supports the answer, but the basis is a single tertiary source without a primary official statement or independent corroboration.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The official principles mention Spirit baptism and the inferred citation asserts Pentecostal emphasis on tongues as the expected sign. Neither cited description states that all spiritual gifts remain active or that tongues is the essential initial evidence, so key elements are inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The official principles affirm the virgin birth and Mary as Jesus' mother, but say nothing about her having other children, her ordinary status, or refusal to pray to her. Those defining elements rest on the reviewer's inference and literal-reading premise.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated", "no_usable_source"],
+      "rationale": "The sole citation is an unsupported inference about the church's practice toward departed saints. No written source, premise, or reasoning is supplied for conscious presence with God, rejection of prayers, or Christ as sole mediator.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_02",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated", "no_usable_source"],
+      "rationale": "The only citation is an inferred assertion that Pentecostal eschatology expects the faithful caught up before tribulation. No written source or premise is provided, and the full pre-tribulational scheme including a seven-year period is not stated.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_06",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated", "no_usable_source"],
+      "rationale": "The sole basis is a reviewer's inference about conscious fellowship with God after death. No written source or supporting premise is cited, and the immediacy, joy, and absence of further purification in the selected option are not addressed.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_07",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated", "no_usable_source"],
+      "rationale": "The only support is an inferred claim that the church teaches eternal conscious punishment based on literal Scripture. No written citation or premise is supplied, so an unsupported inference is the entire basis for the answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The official principles ground moral and civil conduct in the Bible's commands, and Wikipedia reflects a literal biblicist approach to morality. This supports Scripture as authority, though the exclusive claim that Scripture alone is the source is not explicitly stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated", "no_usable_source", "partial_coverage"],
+      "rationale": "The official citation merely says the church includes science among its commitments; it does not state six literal days or a young earth. The entire specific stance rests on an unexplained inference from a strict literal reading of Genesis.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated", "no_usable_source"],
+      "rationale": "The sole citation is an inference from an asserted absence of binding denominational discipline on military service. No written source or evidence for that absence is cited, leaving personal conscience as an unsupported inference.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_09",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated", "no_usable_source"],
+      "rationale": "The only basis is a reviewer's inference that conservative sexual ethics implies condemnation of both same-sex attraction and acts. No written source, official statement, or premise is cited for the specific claim about attraction being inherently sinful.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "MET_03",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The official principles mention science and Bible teaching and Wikipedia notes literal reading against critical reinterpretation. Neither citation explicitly affirms biblical inerrancy in science and history; the stance is inferred from the church's general biblicism and literal approach.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The official principles support strict obedience and holiness as central to the church's ethical code, and the inferred citation adds separation from worldly corruption. Holiness is grounded, but the specific characterization of the Christian life as separation from corruption rests on inference.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "Many items pair an archived official-site summary with Wikipedia, which usually supports the stance only at a general level. Specific mechanisms, timing, and ethical applications often rest on reviewer inference; seven items rely solely on inferred rows with no written source."
+}

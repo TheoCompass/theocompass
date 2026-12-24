@@ -1,0 +1,218 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_095",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Britannica presents Savonarola as a Dominican friar orthodox on the Trinity, and Dall'Aglio situates Savonarolism within late medieval Catholic reform without doctrinal innovation. The body clearly held standard Trinitarian teaching.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Britannica describes Savonarola preaching scriptural reform while remaining a loyal son of the Catholic Church; the thesis examines his biblical preaching within Catholic tradition. This strongly indicates the combined Scripture, Tradition and teaching-office stance, with his reform emphasis a minor qualification.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Leaning",
+      "flags": ["thin_context", "inference_only"],
+      "rationale": "The thesis presents Scripture as the divine word guiding Savonarola's reform preaching within Catholic tradition, but it does not address verbal, word-by-word guidance or inerrancy. The specific strict formulation is an inference from medieval Catholic assumptions, making the stance only likely.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The dossier presents Savonarola's prophetic warnings as Spirit-given prophecy tested by Scripture. As a self-styled prophet within Catholic tradition, the body strongly held that prophetic gifts continue yet remain subject to Scripture's authority.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context"],
+      "rationale": "Britannica shows Savonarola remaining subject to Catholic episcopal and papal structures even while appealing for reform. That indicates a Catholic understanding of authoritative interpretation, though the dossier does not state his view of the teaching office or its finality explicitly.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Leaning",
+      "flags": ["thin_context", "inference_only"],
+      "rationale": "The only evidence notes Savonarola's preaching of repentance before divine judgment grounded in Christ's Passion. It does not mention satisfaction or restoration of God's offended honor, so the specific Anselmian framing is at most a likely inference from medieval Catholic theology.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Dall'Aglio presents Savonarolism as a Catholic reform movement renewing moral life through grace and repentance, and Britannica shows Savonarola demanding repentance as cooperation with divine grace. This supports the stated synergist view strongly, though both are brief secondary overviews.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The thesis stresses inward conversion producing charity and good works as justifying fruit, matching the stated transformative view. Combined with Savonarola's Catholic setting, this strongly indicates the body held grace-driven inner renewal requiring love and good works.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context"],
+      "rationale": "Britannica records Savonarola urging the faithful toward confession, communion and baptism within Catholic sacramental practice. That strongly indicates the body required faith, active love and sacramental participation, though the dossier does not explicitly enumerate each element of the recorded answer.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Britannica notes Savonarola preached salvation through faith in Christ within the church, which strongly supports exclusivist faith in Christ. It does not address the strict clause denying any post-death opportunity, so scope remains somewhat limited.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Dall'Aglio's review discusses Savonarolism as an internal reform movement within the visible institutional Catholic Church. That firmly situates the body within Catholic ecclesiology of a visible, worldwide church as Christ's body, though the excerpt does not state the doctrine.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The thesis depicts Savonarola's reform as renewing Florence through the church's existing sacramental and episcopal order, indicating acceptance of Catholic episcopal succession. As a Dominican within that hierarchy, the body probably held the requirement, though the dossier offers only indirect support.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context"],
+      "rationale": "Wikipedia presents Savonarola as a Dominican friar operating within Catholic sacramental mediation rather than bypassing the priesthood. This strongly implies the Catholic position that Christ mediates through ordained priests and heavenly saints, though the excerpt does not directly discuss mediation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Not Sure",
+      "flags": ["mixed_or_contested"],
+      "rationale": "The dossier instead recounts Savonarola's excommunication over reformist preaching and treats Savonarolism as Catholic internal renewal, not a formal break. The body's actual practice of remaining in communion leaves it genuinely unclear whether it held that doctrinal error mandates separation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Britannica records Savonarola's traditional Catholic sacramental doctrine, including both baptismal regeneration and infant baptism. This directly and firmly supports the stance that baptism conveys new birth and forgiveness when applied, with no material doubt in the dossier.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Britannica's account confirms continuation of Catholic infant baptism and reception of adult converts. This directly supports the recorded answer on proper recipients, though the excerpt is a brief biographical summary rather than a detailed doctrinal statement on baptismal practice.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The thesis describes Savonarola's liturgy as structured Catholic worship animated by heartfelt repentance. That directly supports sincere inward devotion within an ordered service, though the evidence offers a single brief characterization rather than detailed teaching on emotion.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Not Sure",
+      "flags": ["mixed_or_contested", "dossier_conflict"],
+      "rationale": "Britannica says Florence retained Catholic churches adorned with images and statues, yet the profile says the Piagnoni burned art and cosmetics as vanities. These signals conflict, leaving it genuinely unclear whether the body warmly embraced both images and statues in devotion.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context"],
+      "rationale": "The dossier presents Savonarola as a Spirit-gifted reformer whose prophecies were tested by Scripture, supporting continuation of spiritual gifts. It does not address tongues or healing or ordered practice explicitly, so the recorded stance is strongly indicated rather than fully documented.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Leaning",
+      "flags": ["thin_context"],
+      "rationale": "Britannica assumes Savonarola shared his age's high Mariology, including virgin birth and Theotokos. The specific claim that Mary was born with original sin, a controverted medieval point, is not addressed, though as a Dominican he likely held it.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context"],
+      "rationale": "Wikipedia places Savonarola within Catholic piety, where Mary and the saints intercede rather than directly grant favors. This supports the recorded answer that they are honored intercessors, though the single general overview does not elaborate the body's specific teaching.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The church-history article presents Savonarola's apocalyptic preaching as describing tribulation as present church crisis rather than a future rapture removal. This directly supports the stance that tribulation is the ongoing church experience, though one secondary article supplies it.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Britannica's biography reflects Catholic eschatology of immediate particular judgment followed by heaven or temporary purgatorial purification. As the body remained fully Catholic, this strongly indicates the recorded stance, though the excerpt reports the surrounding tradition rather than explicit teaching by Savonarola.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The sermon-themes page shows Savonarola warning of eternal divine judgment upon unrepentant sinners and corrupt clergy. That directly supports the eternal conscious-punishment stance, although the dossier relies on one brief popular summary rather than an official text.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Wikipedia notes Savonarola grounded moral reform in innate conscience and church law, not Scripture alone. This directly supports the recorded combination of innate moral order, conscience and Church guidance, though the overview is brief and does not elaborate the philosophical grounding.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The dossier explicitly says no source records his creation chronology; a literal medieval Genesis reading only inferentially supports six-day creation. The young-earth dating of roughly 6,000-10,000 years is unsupported speculation, so the specific stance is merely likely.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The dossier states Savonarola endorsed defensive war for Florence and that Catholic just-war doctrine permits service only under strict justice conditions. This explicitly supports the recorded conditional permissibility, though the single-line summary does not detail his own just-war teaching.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Leaning",
+      "flags": ["thin_context", "scope_or_qualification"],
+      "rationale": "The sermon-themes page shows Savonarola denouncing clerical and sexual corruption and demanding repentance from moral sins. That supports condemnation of same-sex acts but not the stricter claim that attraction itself is a culpable sin, which goes beyond the dossier and standard Catholic teaching.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The dossier says his preaching treated biblical narratives as literal history but that no source addresses scientific accuracy explicitly. The broader inerrancy claim, including science, is an inference, so the recorded stance is only somewhat likely to be the body's.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The thesis presents Savonarola's program as separating Florence from worldly corruption through strict moral reform, matching the call to distinct holiness. The body remained within the Catholic Church, so separation from compromised religion is only implicit, but the stance is strongly indicated.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "The dossier is thin, mostly one or two secondary sources per item that describe Savonarola as a Catholic reformer. Most Catholic-consensus answers are strongly indicated. Fine-grained claims (verbal inerrancy, honor atonement, creation chronology, same-sex attraction itself sinful) are inference-only; separation and sacred images show tension with the body's actual practice."
+}

@@ -1,0 +1,278 @@
+{
+  "role": "evidence",
+  "denomination_id": "DENOM_058",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The packet's Statutes citation explicitly confesses one God in three equal divine persons—Father, Son and Holy Spirit—matching the sole selected option directly, with no inferential gap or missing element.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Statutes citation states the Way submits to Scripture, Tradition and the Church's Magisterium as authority for faith, directly covering the selected teaching-office option. Coverage is explicit and adequate.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The citation affirms divine inspiration and Scripture's truth for salvation, which supports the first selected option. It does not address the second option's claim that every word is guaranteed without error; that important component remains unsupported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The citation explicitly states public revelation is closed and prophetic charisms continue under Church authority. The private-guidance detail and the second option's testing-by-Scripture qualifier are not stated, so both options are only partially covered.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Statutes citation says the Church's Magisterium definitively interprets Scripture, directly supporting an ongoing authoritative teaching office. It does not spell out historic succession or exclusivity, but the core claim is explicit.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_03",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The citation names both atoning sacrifice and satisfaction for sin, and victory over death and evil. Both selected options are explicitly stated; no important element is left to inference.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_06",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The citation explicitly says grace initiates salvation and human freedom cooperates with God's gift. The added nuance that the will is weakened but not destroyed is not stated, a minor gap only.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_07",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The citation states grace inwardly renews the sinner and produces love and good works, directly matching the selected inward-transformation option. The contrast with merely legal declaration is implicit but the stance itself is explicit.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_08",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The citation says the Statutes require a baptismal and Eucharistic life of faith, love and sacramental communion for salvation, explicitly covering faith, active love, baptism and communion in the selected option.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_14",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The citation explicitly affirms Christ as sole Savior while entrusting the unevangelized to God's mercy, directly covering both halves of the selected answer: Christ alone saves and grace may reach the ignorant.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "Two citations place the Way in parishes, universal communion and small-community Sunday Eucharist, supporting both selected options indirectly. Neither states the Church as Christ's body nor the local-church bishop in apostolic succession, so coverage is partial.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Statutes citation states the Way is bound to Catholic apostolic structure and bishops in historic succession from the apostles, explicitly supporting the selected requirement of an unbroken episcopal chain.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_10",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The citation says the Statutes and sacramental practice affirm Christ's mediation through ordained priesthood and the saints' intercession, directly covering both selected elements of the answer. The unique-mediator framing is implicit.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_19",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The citation says the Statutes express full communion with the Catholic Church and reject schism as a grave sin, which directly supports the selected option's absolute rejection of formal separation.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_02",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The citation describes baptism as the sacrament of new birth and forgiveness administered according to Catholic rites, supporting the selected answer. The precise claim that grace takes effect at the moment of washing is not stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_03",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The citation says the Statutes direct baptism of children within the Way's families and of unbaptized converts entering the catechumenate, explicitly covering both selected recipients: infants of believers and adult converts.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["single_source"],
+      "rationale": "Only an inferred basis is given, describing joyful participatory meetings and testimonies combined with a structured Eucharistic celebration. It plausibly fits the selected option, but no written source is cited to show the claim.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Statutes citation states the Way follows Catholic practice on sacred images and statues in liturgical and devotional life. This directly matches the selected option embracing both flat images and three-dimensional statues.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_08",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["single_source", "partial_coverage"],
+      "rationale": "Only a reviewer's inferred statement is supplied: charisms and healings are welcomed and ordered within community. It does not mention tongues or testing against Scripture, and no written source underpins the inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The two citations affirm Mary as Mother of God, ever-virgin and invoked in intercession. Her preservation from original sin at conception is not mentioned in either description, leaving one important element of the selected option unsupported.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_21",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The citations affirm communion with Mary and the saints and Mary's intercession. Honoring departed saints and asking for their prayers is only implied; the second citation addresses Mary alone, so coverage is somewhat partial.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The citation frames the Way's pilgrimage as sharing Christ's trials and the Church's ongoing tribulation. It supports that premise but never mentions rapture, a seven-year tribulation, or their denial; the selected stance requires inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The citation states Catholic faith that death brings particular judgment, followed by heaven or purification before resurrection. This explicitly matches the selected option of immediate judgment with heaven or temporary purification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_07",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The citation affirms eternal condemnation of the impenitent with no universal restoration, supporting eternal condemnation. The specific conscious-suffering description is not stated, but the selected option's core eternal penalty is explicitly covered.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The citation says the Statutes form consciences through Catholic moral teaching rooted in natural law and conscience, explicitly covering the selected option's innate moral order and conscience guided by the Church.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_05",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The citation only says Catholic faith affirms God as Creator and leaves scientific origins open to legitimate Catholic views. That supports the framework option, but not guided evolution or special creation; two of three selected options lack support.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The citation explicitly states Catholic teaching that military service is permissible only under strict just-war conditions, directly matching the selected option of service under strict conditions of justice.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_09",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The citation states same-sex acts are intrinsically disordered while persons are called to chastity, covering the act-versus-person distinction. It does not explicitly say attraction itself is non-sinful, an important qualifying element only implied.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The citation says Catholic interpretation teaches truth for salvation through ancient literary forms, explicitly supporting the first selected option. The second option, harmonizing Scripture with established science, is not stated and is only loosely implied.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Three citations describe the Statutes centering life on sacramental grace and liturgical worship, Francis stressing Word, Liturgy and Community, and Benedict commending the Sunday Eucharist. Taken together they explicitly support receiving grace through the Church's rites and worship.",
+      "reviewer_confidence": "high"
+    }
+  ],
+  "overall_notes": "The dossier consists almost entirely of one-line summaries of the Definitive Statutes, not quoted text; grades rest on those descriptions. Most items map cleanly to Catholic or Way-specific teaching. Inferred WOR items and multi-option items with partially covered options receive lower grades."
+}

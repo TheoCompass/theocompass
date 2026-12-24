@@ -1,0 +1,141 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_094",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "SCR_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Both the Grokipedia overview and Encyclopedia.com entry attest the Free Spirit's claim to direct inspiration and inner illumination apart from church teaching, squarely supporting Scripture interpreted by inward revelation.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Two overviews report continuing prophetic inspiration and new ongoing revelations through the Spirit, superseding church authority; the present-tense 'today' wording for a medieval movement is a minor scope stretch.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Certain",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Both sources say illuminated believers claimed the Spirit's direct teaching and served as authoritative interpreters; the qualification is that this applies to perfected, Spirit-taught souls rather than every nominal believer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Leaning",
+      "flags": ["inference_only"],
+      "rationale": "Only one generic line about mystical pantheism tending to allegorize Christ's death is on file; it is an inference by tendency, not a direct attestation that the Free Spirit held this symbolist view.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "A single inference states that an ongoing transformative union better fits their mystical soteriology than legal justification; this supports the recorded answer, though the dossier never directly describes their view of justification.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Certain",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Both overviews state that perfected believers lived by the inner divine light and indwelling Spirit, rendering external law and sacraments unnecessary, which directly matches following the inner divine light as the required path.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Two overviews attest inward union with God available apart from the institutional church and that perfected souls possess salvation already; that supports inner awakening but not explicitly that Jesus is not the only way.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Both the overview and encyclopedia entry say the movement rejected the institutional church and defined true religion as an inward, invisible spiritual fellowship, directly supporting the recorded answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Both sources record the Free Spirit's anti-clerical rejection of hierarchy, ordained authority and episcopal mediation, claiming direct divine authority without bishops; this strongly supports treating apostolic succession as irrelevant, though it is not stated verbatim.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Both overviews state the Free Spirit sought direct, unmediated communion with God, with the divine dwelling immediately within perfected souls and needing no external mediator or churchly mediation of grace.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Two overviews record indifference to formal church divisions and a spiritualized view of the Church in which external schisms are irrelevant, since true unity lies in inward union with God.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Certain",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Both overviews report that the Free Spirit dismissed water baptism as unnecessary for perfected believers and that inward union rendered external sacraments superfluous, directly matching a purely inward, spiritual baptism.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The sources say the movement dismissed water baptism for its spiritual elite and abandoned external rites, so physical baptism was not maintained; the universal claim 'for anyone' extends beyond the explicitly attested perfected believers.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context"],
+      "rationale": "A single overview states their reliance on spontaneous inner promptings of the Spirit rather than prescribed liturgical order; it supports the recorded answer, but the strong claim of completely abandoning plans and leaders is not detailed.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The only excerpt is a hedged inference that their spiritualizing, anti-premillennial mysticism 'likely' reads rapture and tribulation language symbolically as inward states, so the stance is plausible but thinly supported and not directly attested.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context"],
+      "rationale": "One excerpt asserts the Free Spirit spiritualized future judgment, treating hell as present spiritual alienation rather than eternal torment, which closely matches a metaphor for present suffering, though the dossier offers no second attestation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Certain",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Both overviews describe the Free Spirit's antinomian claim that the Spirit-led, illuminated soul is above moral law and freed from external commandments, directly supporting the direct inward leading of the Holy Spirit in ethics.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "A single generic line about mystical spiritualism valuing inner illumination over literal or scientific accuracy is an indirect basis; the stronger claim that the physical world is flawed or science irrelevant is extrapolated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Both overviews identify direct, unmediated union with God and the soul's deification or absorption into God as the movement's central goal, squarely matching the recorded answer.",
+      "reviewer_confidence": "high"
+    }
+  ],
+  "overall_notes": "The packet describes a diffuse medieval mystical heresy attested mainly by encyclopedic overviews. Core mystical claims (inner revelation, anti-clericalism, inner union, sacramental rejection) are consistently attested; symbolic readings of Christ's death, rapture, science and some scope limits are thinly or inferentially supported."
+}

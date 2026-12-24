@@ -1,0 +1,211 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_024",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Catholic Encyclopedia presents two coeternal principles, good Light against evil material Darkness, as the core of Manichaean teaching. This is a central, official doctrine with no qualification in the dossier.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Mani claimed the Paraclete's final revelation and wrote scriptures interpreting and superseding earlier texts; Faustus likewise relied on Mani's revelation to interpret Scripture. The dossier firmly supports a divinely appointed messenger as authoritative interpreter.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Mani claimed older scriptures were corrupted and Faustus held Jewish writers inserted laws, making received texts unreliable. This is a contextual fit for a fallible human record, but the dossier never states inspiration directly.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Leaning",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Mani sealed revelation with his own canonical scriptures as the final Paraclete, so new authoritative scripture appeared once, not continuing today. The dossier supports a closed canon rather than ongoing revelation, leaving the option's present-tense claim only partly fitting.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Mani, the divinely commissioned Paraclete, authoritatively interpreted earlier scriptures and disclosed their hidden meaning; the Elect then transmitted his interpretation. The dossier clearly assigns binding interpretive authority to this chosen messenger.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Faustus treats Christ's crucifixion as appearance and symbol, a cosmic drama of imprisoned Light rather than literal atoning sacrifice. Only one source is offered, but it directly describes the Manichaean symbolic reading of the Passion.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Manichaean salvation requires awakened knowledge and ascetic effort to release light; grace comes through the Elect's teaching, not irresistible predestination. Cooperation is clearly required, though the dossier's framing differs from the option's weakened-will language.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Leaning",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier describes justification as gnosis freeing the soul from evil matter and ascetic purification making it holy, not legal imputation. Inward moral transformation clearly fits, but grace, faith expressed in love and good works are not stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The Catholic Encyclopedia describes salvation as knowledge of the light within, fully attained by Elect ascetics who also help Hearers. This supports inward enlightenment, though the option's wording of obeying inner light and righteous action is only partly echoed.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Mani preached a final world religion; saving knowledge of the light's origin came through his revelation, and other traditions were corrected rather than independently valid. The dossier supports non-exclusive inward awakening, though it stresses Mani's mediation more than an inner light alone.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The survey describes a visible Manichaean hierarchy of Elect, Hearers and a third grade under Mani and his successors. This supports a visible institution, though its identity as Christ's body is not stated in the dossier.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Mani claimed direct commission from the Paraclete rather than episcopal succession; leadership passed through his Elect, who handed on his teaching. The dossier squarely supports teaching transmission through chosen leaders, not an unbroken bishop list.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The Elect received veneration and mediated light through prayers, blessings and ritual hands, which the dossier explicitly reads as supporting restored sacerdotal mediation. Christ as ultimate mediator is not stated, but the priestly mediation claim is well indicated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The survey presents Mani restoring a pure church against mixed religions, with his true communion standing apart from mainstream churches and their corrupt worship. The dossier supports separation to join a restored body, though complete apostasy language is absent.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Catholic Encyclopedia records Manichaeans rejecting water baptism in favor of inward spiritual baptism, the light-soul's awakening through knowledge. The denial of water baptism and the inward substitute are both directly attested.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The survey reports no water baptism for any grade; Manichaean initiation was spiritual enlightenment and the Elect's ritual blessing, not washing with water. The dossier directly and uniformly attests that physical water baptism was not practiced.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The survey describes ordered daily prayers, hymns and Elect-led rituals; Manichaean worship was disciplined and reverent rather than emotionally expressive. This supports solemn, controlled worship, though the option's emphasis on objective biblical truth is not directly evidenced.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Certain",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Manichaeans rejected images and material worship as entanglement in evil matter, honoring the Light symbolically in hymns without icons or statues. The dossier firmly attests image rejection, though it does not mention allowing images for education outside worship.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Manichaean authority rests on Mani's completed apostolate and scriptures; they expected no new prophecy or tongues, though the Elect blessed Hearers and released light through healings. The dossier supports the stance with a small qualification about continued divine action.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Faustus teaches Christ's body came from heaven and only seemed born; Mary was a vessel, not the Mother of God or a real mother. The dossier directly attests the heavenly-body, vessel understanding of Mary.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Mani and the Elect are honored saints, with Mani celebrated annually; departed saints serve as examples while prayer is directed to the Light through the Elect. Honoring saints fits well, though reserving prayer to God alone is qualified by mediation through the Elect.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Apocalyptic conflict between Light and Darkness is ongoing; Manichaeans expected final judgment when the last light particles are freed, not a pretribulational rapture. The dossier supports ongoing tribulation and a single final judgment, with no secret removal of the Church.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Leaning",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier says the soul's fate depends on knowledge and merits, with postmortem purification and possible rebirth, and explicitly denies immediate heavenly presence. Immediate judgment followed by heaven or temporary purification is therefore only partly matched by the evidence.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The survey records eternal hell for sinners and unredeemed darkness; evil matter and demons are finally punished and imprisoned forever after judgment. This directly supports an eternal state of condemnation for the wicked.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The survey notes Mani's scriptures, not Old Testament law or historic church confessions, supplied explicit ascetic commands governing Manichaean moral decisions. This supports scripture as the ethical guide, though the source is Mani's canon rather than the Bible alone.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Manichaeans condemned killing and violence as imprisoning light; followers should refuse war and coercion, while the Elect strictly abstained from all bloodshed. The dossier supports a firm nonviolence stance, though the absolute prohibition is clearest for the Elect.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Manichaean dualism treated sexual desire itself as entanglement in evil matter and condemned same-sex acts, so both attraction and acts were reckoned sinful. The dossier states this directly, though briefly and without distinguishing culpability for desire.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Mani rejected the Old Testament, claimed a corrected dualist revelation superseding earlier scriptures, and Faustus rejected its law and history literally. The dossier supports human error and criticism of biblical texts, though modern critical scholarship is not explicitly mentioned.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The Elect's life was ascetic withdrawal from the world, strict diet and disciplined contemplation of the light, while Hearers supported them within ordinary society. Separation and strict holiness are firmly attested for the Elect, but not as the ordinary Hearer's calling.",
+      "reviewer_confidence": "high"
+    }
+  ],
+  "overall_notes": "Manichaean doctrine is firmly attested on cosmology, Mani's revelation, baptism, and Mary; several Christian-phrased options fit only partially or apply chiefly to the Elect."
+}

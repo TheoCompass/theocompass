@@ -1,0 +1,218 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_001",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Triadic baptismal and benediction formulas, with 1 Corinthians 8:6, show the earliest church worshiped Father, Son, and Spirit together; the precise equal-persons ontology was defined only in the fourth century, limiting the formula's scope.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Apostolic tradition and Scripture are both received as authoritative in 2 Thessalonians, 1 Corinthians, 2 Timothy, and Irenaeus, but the formal claim that they form one inseparable, non-superior authority is a later synthesis.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Leaning",
+      "flags": ["scope_or_qualification", "inference_only"],
+      "rationale": "The cited texts teach divine inspiration of Scripture through human authors, but verbal plenary inerrancy of the original autographs is a modern formulation the earliest church never stated; the dossier only indirectly supports this precise stance.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "1 Corinthians 14 and 1 Thessalonians 5 show prophets active and their messages weighed, and the Bereans test teaching by Scripture. Prophecy continuing under testing is well attested, though a closed Bible canon as final authority came later.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Acts 15 shows apostles and elders issuing a binding decree, with Matthew 16, Luke 10, and 1 Timothy 3 supporting commissioned authoritative office; however, the claim that only one body or messenger may definitively interpret Scripture is sharper than the earliest evidence.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Leaning",
+      "flags": ["mixed_or_contested"],
+      "rationale": "Colossians, Hebrews, and 1 John attest a victory motif, but the earliest apostolic kerygma in 1 Corinthians 15:3 says Christ died for our sins; the dossier does not establish victory as the primary meaning over atonement.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Philippians 2 and 1 Corinthians 15:10 hold divine grace and human striving together, and Irenaeus describes cooperative growth; the technical claim of a weakened but undestroyed will is later patristic phrasing, so the stance is strongly but not precisely attested.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Titus 3 grounds salvation in regeneration by grace, Galatians 5:6 names faith working through love, and Titus 3:8 urges good works; the earliest church clearly held transformation expressed in love and deeds, though later justification debates did not exist.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Acts 2:38, Titus 3:5, and 1 Peter 3:21 uniformly join repentance, faith, and water baptism to forgiveness and new birth, reflecting the earliest church's regular baptismal practice; the exact claim that forgiveness occurs at that precise moment is somewhat sharper.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification", "inference_only"],
+      "rationale": "John 14:6 and Acts 4:12 clearly assert salvation in Christ alone, which the earliest church firmly held; however, the specific clause that no postmortem chance exists is not addressed by these excerpts, so the full formulation is inferred beyond the texts.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Leaning",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Acts 2 and 1 Corinthians 10 attest shared meals and worship, but the monarchical bishop standing in unbroken apostolic succession is second-century Irenaean ecclesiology, not the earliest church's practice; the composite description therefore fits only partly.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Acts 14:23 and 2 Timothy 2:2 show elders appointed and apostolic teaching entrusted to faithful successors, so continuity through ordained teaching is early practice; the explicit denial of a physical episcopal chain is a later anti-succession argument not posed in the first century.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "1 Timothy 2:5 and Hebrews 4:16 state Christ is the one mediator and believers approach God boldly through him; the earliest church clearly held this, though the added clauses rejecting intervening priests and institutional structures reflect later Reformation controversies more than first-century debates.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Titus 3:10, 2 John 9–11, Romans 16:17, and the discipline passages command avoidance of false teachers and unrepentant sinners; separation for significant doctrinal error is strongly indicated, though formal separation from an established church body is a later institutional frame.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "John 3:5, Acts 2:38, Titus 3:5, 1 Peter 3:21, and Justin Martyr all tie washing in water to new birth and forgiveness, indicating a uniform early practice; the dossier contains no material counter-signal to baptismal regeneration.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Acts 2:41, 8:12, and 16:31–34 consistently show baptism following personal faith and Didache 7 instructs candidates first, so believer baptism is the best-attested early practice; household baptisms leave room for children, making the strict exclusion less certain.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "1 Corinthians 14 mandates orderly, edifying worship while 14:15 joins spirit and mind, and Ignatius urges harmonious worship around bishop and presbyters; truth and order leading while genuine feeling remains welcome is well supported by the earliest church's practice.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Leaning",
+      "flags": ["thin_context", "scope_or_qualification"],
+      "rationale": "Only Exodus 20:4 is offered, with no patristic or liturgical evidence; the earliest church's Jewish aniconic inheritance makes avoidance likely, but the absolute claim about every depiction of God or Jesus, including at home, outruns the thin dossier and ignores emerging Christian art.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "1 Corinthians 12:7–11 lists prophecy, healing, tongues, and interpretation as Spirit-given for the common good, and 14:39–40 tells believers to desire prophecy and regulate tongues; the earliest church clearly practiced and ordered these gifts.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Not Sure",
+      "flags": ["dossier_conflict", "mixed_or_contested", "scope_or_qualification"],
+      "rationale": "The recorded answer selects A04 (later children) and A03 (ever-virgin), which directly contradict each other; Mark 6:3 leaves both open, and the Theotokos title received formal definition centuries later. The dossier cannot show the early church firmly holding this composite.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Hebrews 12:1 presents the witnesses as examples of faith, Acts 4:24–30 records prayer addressed directly to God, and 1 Timothy 2:5 names Christ sole mediator; the earliest church clearly did not invoke Mary or departed saints as intercessors.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "1 Thessalonians 4:15–17 places the meeting with Christ at his coming, Revelation 20 places the first resurrection after the beast's defeat, and Irenaeus expects the righteous to reign after Antichrist; a pretribulational removal is absent, though the precise tribulation schema is later.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Philippians 1:23, 2 Corinthians 5:8, and Luke 23:43 all present departed believers or the penitent thief as immediately with Christ, so conscious presence is well attested; the added clause about requiring no further purification reflects later purgatory debates and is less directly addressed.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Matthew 25:46 pairs eternal punishment with eternal life, Revelation 14:11 says the tormented have no rest forever, and 2 Thessalonians 1:9 adds eternal destruction; this consistently attests the early church's firm expectation of unending conscious condemnation.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Matthew 5:21–48 grounds ethics in Jesus' authoritative teaching and Acts 15 shows the gathered church discerning requirements for Gentiles, though that council involved apostles and elders at Jerusalem rather than simply a local congregation; the local-community emphasis is a partly supported extension.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Leaning",
+      "flags": ["scope_or_qualification", "thin_context"],
+      "rationale": "Genesis 1 and Exodus 20:11 support creation in six days, but the dossier offers no early-church witness for a 6,000–10,000-year chronology or creation with apparent age; the young-earth date range is a modern estimate only weakly inferred from the texts.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Matthew 5:39–44 forbids retaliation and commands enemy-love, and Justin Martyr says Christians refuse war and die confessing Christ, indicating a strong early pacifist stream; however, the absolute claim that all military service is always refused is more uniform than the earliest record.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Romans 1:26–27 and 1 Corinthians 6:9–10 condemn same-sex acts, and Matthew 5:27–28 extends culpability to inward lust, so the early church clearly rejected both conduct and desire; the modern orientation category and total-transformational wording are later frames.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Leaning",
+      "flags": ["scope_or_qualification", "inference_only"],
+      "rationale": "The cited verses affirm Scripture's divine inspiration and prophetic origin but say nothing about scientific or historical accuracy, and the earliest church used allegorical interpretation where literalism was problematic; the modern inerrancy formulation is only weakly inferred from this dossier.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Matthew 5:14–16 calls disciples the world's light, Romans 14:17 defines the kingdom as righteousness, peace, and joy, and 1 Peter 2:11–12 urges honorable exile living; a distinct community embodying God's reign is strongly attested, though peaceful counterculture is a modern summary.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "The packet is almost entirely scriptural prooftexts and second-century patristic excerpts; several recorded answers use later conciliar or modern formulations, which capped certainty where the earliest church did not state the stance with that precision. WOR_20's contradictory selected options prevented a certainty rating."
+}

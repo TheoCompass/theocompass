@@ -1,0 +1,278 @@
+{
+  "role": "evidence",
+  "denomination_id": "DENOM_075",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "Both sources only place the iconoclast emperors within the wider Trinitarian Byzantine church; the letter presupposes that faith and the survey situates them in it. Neither explicitly states the selected three-person confession.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The citations show iconoclasts appealing to Scripture and the Fathers together, and both parties arguing from both. They do not establish the stronger claim that the two form one inseparable authority with neither superior.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The letter and encyclopedia show scriptural wording treated as divine oracles and literal commands binding on worship. That supports a high view of Scripture, but not the specific verbal-inspiration and inerrancy claim selected.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The letter's appeal to settled apostolic tradition instead of novel revelation, and the survey's restoration theme, support closure of public revelation. Neither citation addresses the second half of the option, continuing private guidance or messages.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The survey shows the council of Hieria resolving disputes by appeal to early church teaching and councils, and the essay has it claiming to represent unanimous early tradition. This directly supports early consensus as interpretive authority, though both are secondary summaries.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The SAET essay explicitly states that iconoclasts understood Christ's cross and resurrection as victory over death and demonic deception. The encyclopedia citation only defends Christ's divinity and saving work generally, adding little specific support.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Krausmüller's strong secondary study directly reports Constantine V stressing human cooperation with divine grace; the survey situates iconoclast theology in the Byzantine grace-and-cooperation framework. The precise claim that the will is weakened yet not destroyed is not stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The essay describes liturgical participation as progressively healing believers and sharing God's life, and the encyclopedia links iconoclast sacramental realism to divinizing grace. Neither frames this as justification before God, so the answer's central 'justified' claim is inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The citations show iconoclasts retaining baptism, Eucharist and the mysteries as means of salvation while condemning images. Faith, active love, repentance and good works, the other elements of the selected answer, are not covered by either source.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Both surveys are said to report the Byzantine conviction that Christ alone saves while God's grace can mysteriously reach those outside explicit faith. The support is explicit though secondary and somewhat glossed, with universal prayer as the concrete basis.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The survey shows local eucharistic congregations under bishops, and the essay emphasizes the Eucharist as the true image of Christ and centre of the iconoclast congregation. The fuller claim that each local church is fully the Church is not addressed.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The sources show iconoclast bishops and councils maintaining episcopal succession and preserving the apostolic episcopate. They do not state that an unbroken chain of bishops is required for a church to be true or its sacraments valid; that normative claim is inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The imperial letter appeals to priestly mediation and saints' intercession as the means Christ mediates grace, and the encyclopedia reports iconoclasts retaining priests and invocation of saints. Christ's unique mediation is presupposed rather than argued, a minor gap.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_19",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The cited letter and survey show iconoclasts treating image veneration as forsaking the Gospel and grounds for separation. They do not establish the selected rule that separation is justified only when a church abandons Gospel, baptism and communion together.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The survey reports iconoclast continuity with Byzantine rites in which baptism gives new birth and washes away sin; the encyclopedia notes retained baptismal regeneration and sacramental realism. The exact claim about the moment the water is applied is not explicitly stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_03",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The survey reports continuing Byzantine infant baptism for believers' children and converts, and the essay places infants' reception by baptism in the church's liturgical life. Adults converting is covered only under the survey's mention, and the evidence is secondary.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_05",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The imperial letter requires worship ordered by divine command and the Fathers rather than aesthetic emotion, and the encyclopedia portrays austere, scripturally ordered iconoclast worship avoiding sensory and emotional stimuli. Both halves of the reverent, anti-emotional stance are well covered.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The letter condemns making and venerating images as unlawful and demands removal; the encyclopedia shows the biblical idolatry prohibition applied to images of Christ, Mary and saints. The extension to every image everywhere, including home, is not explicitly documented.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The sources connect iconoclasts to God's sovereign action and trust in divine freedom, but the claim that prophecy, tongues and healing were not expected is drawn from general Byzantine context rather than explicit treatment. The survey's scope is church history, not spiritual gifts.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "WOR_20",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The survey and encyclopedia support Mary as ever-virgin Mother of God honoured within retained Byzantine devotion. They do not address her birth with ancestral sin or the practice of praying to her; the selected option is only partly covered.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "source_contradicts"],
+      "rationale": "Krausmüller reports Constantine V's iconoclasm attacking invocation of saints, which cuts against asking for their prayers; the essay says saints are honoured and pray for believers. Support for active intercession is mixed and partially contradicted.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "Both citations only situate iconoclasts within a general Byzantine expectation of ongoing tribulation. They do not explicitly address a pretribulational rapture or a future seven-year tribulation; the selected answer is inferred from broad context.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "ESC_06",
+      "evidence_grade": 0,
+      "support": "contradicts",
+      "basis": "direct",
+      "flags": ["source_contradicts"],
+      "rationale": "The strongest citation, Krausmüller, reports that leading iconoclast Constantine V taught the soul sleeps after death awaiting resurrection, explicitly against immediate judgement. The other only says soul-sleep was contested, which cannot establish the recorded answer of immediate judgement and purification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "Both sources only place iconoclasts within Byzantine orthodoxy and eschatology; the survey is said to imply eternal conscious punishment for the impenitent. There is no direct citation on hell's nature or the wicked's destiny, so the support is contextual and indirect.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "ETH_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The imperial letter appeals to divine law written in creation and conscience alongside Scripture and the Fathers, and the survey places the church within Byzantine teaching on moral order. Both natural law and ecclesial guidance are covered, with reason's universality only implied.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The sources reportedly place iconoclasts within Byzantine literal cosmology, treating Genesis as straight history and reading six creation days literally. The precise young-earth chronology of six to ten thousand years is not attested, and both are general surveys.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "ETH_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The survey notes Byzantine acceptance of imperial warfare under just cause and lawful authority, and the letter presupposes the emperor's God-given duty to defend church and society. Last resort and just conduct, the stricter conditions of the option, are not addressed.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The survey shows iconoclasts continuing Byzantine ethics condemning same-sex acts as gravely disordered, and the encyclopedia places them within Byzantine morality. The stronger claim that same-sex attraction itself is culpable sin of the heart, requiring deliverance, is not explicitly supported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The encyclopedia and letter show iconoclasts reading biblical texts and apostolic narratives as literal history and binding divine commands. They do not state that Scripture is accurate in all science and history or that conflicts arise from flawed modern science; that is inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The essay describes the Eucharist as the only true image and centre of the Christian life, and the survey shows the iconoclast church maintaining its liturgical cycle and reception of the mysteries. Both directly support a sacramental, liturgical understanding of the Christian life.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "Many items rely on general iconoclasm surveys to support specific doctrinal positions; the descriptions often infer the stance from Byzantine context rather than document explicit teaching. ESC_06 is contradicted by its own cited study of Constantine V's soul-sleep doctrine."
+}

@@ -1,0 +1,218 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_107",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Articles Declaratory use Trinitarian language and bind office-bearers to the Church's doctrine of God, giving an authoritative and uniform basis for the recorded Trinitarian answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Church of Scotland's Westminster Confession, a subordinate standard, declares Scripture the only rule of faith and obedience and supreme judge of controversies, directly and firmly supporting the recorded answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification", "thin_context"],
+      "rationale": "Macdonald's study says the Church holds Westminster with liberty on its precise doctrine of Scripture, so the particular fallibility stance is probably held but qualified and not clearly defined.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context"],
+      "rationale": "Westminster chapter 1 states that God's former ways of revealing His will have ceased and Scripture is complete, supporting cessation; the claim that miracles continue is not addressed in the dossier.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The Book of Confessions makes Westminster a subordinate standard which the teaching ministry expounds; this supports confessional interpretation, though the subordinate status qualifies how authoritatively confessions summarize Scripture.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Westminster Confession 8.5, a subordinate standard of the Church, teaches that Christ fully satisfied divine justice and purchased reconciliation by His sacrifice, closely matching the penal-substitution answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Westminster Confession chapter 3 teaches God's eternal decree, ordaining some to everlasting life and passing by others, which directly states the recorded election stance of the Church's confessional standard.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Westminster Confession chapter 11, the Church's subordinate standard, teaches justification as God's declarative act of pardoning and accepting sinners through Christ's imputed righteousness, firmly grounding the recorded answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context"],
+      "rationale": "Westminster chapter 28 supports baptism as sign and seal conferring grace, but the dossier does not address preaching, communion or faith alone as the means through which faith is given.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier only reports that the Church's modern Declaratory emphasis on universal love and mission supports hope that grace reaches the unevangelized; this is an inference rather than settled official teaching.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Westminster Confession 25, held by the Church as a subordinate standard, distinguishes the visible covenant community from the invisible church of the elect, directly matching the recorded answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Articles Declaratory establish presbyterial government and office-bearers without requiring episcopal succession from the apostles, firmly grounding the Church's rejection of an unbroken bishop's line.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Westminster presents Christ as the only Mediator and the Church's ministry and sacraments as ordinary means of grace, firmly supporting the recorded answer that Christ mediates alone through earthly ministry.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Westminster 25.5 teaches that churches may degenerate until they cease to be churches, warranting separation when Gospel and sacraments are lost, closely matching the recorded last-resort stance.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Westminster chapter 28 calls baptism a sign and seal of ingrafting, regeneration and forgiveness, with grace really exhibited and conferred in its right use, firmly supporting the recorded sacramental stance.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Church's confessional standards direct baptism of the infant children of believing parents and converts of any age, clearly and uniformly supporting the recorded answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Westminster 21 requires worship ordered by God's Word, avoiding superstition while valuing reverent and sincere affection, supporting the answer that truth and order lead while emotion is welcome.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Westminster forbids image-worship in worship while allowing furnishings and art as indifferent things; the precise boundary that art may decorate but not aid prayer is supported but not explicitly stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Pretty Sure",
+      "flags": ["mixed_or_contested"],
+      "rationale": "The dossier states the Church's Reformed confessions and recent charismatic renewal leave it expecting no ongoing prophetic revelation while open to God's acts, indicating the stance with a mixed charismatic signal.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification", "thin_context"],
+      "rationale": "Westminster affirms Christ born of the Virgin Mary and rejects praying to saints, but leaves later Marian details undefined, so the claim that she later had other children is not clearly grounded.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Westminster 21.3 forbids praying to saints and angels, reserving religious worship for God alone, while honoring saints as examples, which firmly supports the recorded answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier describes the Church's broad amillennial and postmillennial theology as reading tribulation as the Church's continuing worldly experience rather than a future rapture, supporting the answer as a broad rather than confessional position.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Westminster Confession 32.1 teaches that after death the righteous are received into heaven and the wicked cast into hell, directly supporting the recorded answer of immediate conscious presence with God.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Westminster 33 teaches eternal punishment for the wicked, but the dossier notes modern Church of Scotland holds this with liberty, so the confessional stance is qualified by significant current variation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier describes the Church's broad Reformed moral tradition as applying Scripture through confessions, reason and pastoral experience rather than bare commands, supporting the answer as a general tradition rather than formal teaching.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification", "mixed_or_contested"],
+      "rationale": "The dossier says broad Reformed theology accepts evolutionary science and reads Genesis theologically, yet young-earth and theistic-evolution views are both tolerated, so the specific stance is held with variation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context"],
+      "rationale": "Westminster 23 permits Christians in lawful magistracy to wage just war and requires obedience to lawful authority; the fuller strict conditions of just cause and last resort are not detailed in the dossier.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Leaning",
+      "flags": ["mixed_or_contested", "scope_or_qualification"],
+      "rationale": "The General Assembly permitting ministers to conduct same-sex marriages is an official but contested affirmation; the dossier does not support that marriage and ordination are fully affirmed without restrictions or tiers.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier describes mainstream Church of Scotland biblical scholarship reading Scripture's ancient imagery as true teaching on faith and salvation without literal cosmology, supporting the answer as the prevailing scholarly position.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context", "inference_only"],
+      "rationale": "The Book of Confessions web page presents the Church's new and historic confessions as ongoing resources for doctrine and worship, only indirectly supporting the claim that the Christian life is primarily doctrinal fidelity.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "Westminster Confession and the Articles Declaratory ground most doctrinal items firmly. Items on Scripture's precise nature, charismatic gifts, hell, same-sex affirmation and the Christian life rest on broad or qualified summaries rather than binding standards, lowering certainty."
+}

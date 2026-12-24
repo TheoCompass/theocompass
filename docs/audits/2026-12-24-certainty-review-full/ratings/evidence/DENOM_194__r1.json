@@ -1,0 +1,278 @@
+{
+  "role": "evidence",
+  "denomination_id": "DENOM_194",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Doctrine of the Lord nn. 65–72 explicitly teaches one God in whom Father, Son, and Holy Spirit are three essentials of one person, and Heaven and Hell presupposes the Lord as sole God.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Both described sources present Swedenborg's teaching as Lord-given and commissioned to unlock Scripture's spiritual sense, directly supporting a divinely appointed interpreter; the exact nn. 65–72 range only broadly fits.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Sources affirm every word of Scripture is divinely inspired with a spiritual sense, supporting plenary inspiration, but neither description addresses the option's claim of perfect inerrancy or God working through human personalities.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The sources describe Swedenborg's new revelation completing Scripture's spiritual understanding, which supports ongoing revelation, but they do not state that new scripture ranks equal in authority to the Bible or continues today.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Doctrine of the Lord and Heaven and Hell present Swedenborg's exposition of Scripture's internal sense as authoritative for the New Church, directly supporting a divinely chosen messenger's interpretive authority.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Victory over hell and evil powers is explicit in both descriptions; the glorification of the Lord's human nature and opening of heaven only indirectly support the second option's healing and perfection of human nature.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Both sources state the Lord gives faith and leads everyone while the human will must cooperate against evil and with grace, covering the answer's cooperation clause; the claim that the will is weakened but not destroyed is not addressed.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The citations make regeneration an inward transformation through faith and charity rather than a legal verdict, directly matching inward transformation requiring love and good works; the role of grace is left implicit.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Heaven and Hell is said to make salvation depend on ethical, charitable life rather than mere belief, and Doctrine of the Lord joins faith to compassionate action; this directly covers the selected option.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Heaven and Hell says those outside explicit Christianity who live in charity can be saved by the Lord, while Doctrine of the Lord insists the Lord alone saves; both halves are covered, though grace is the reviewer's framing.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Heaven and Hell defines the true church spiritually as those in charity and faith rather than a visible institution, closely matching the invisible fellowship of true believers; known only to God is not stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The sources support the church's authority being restored through Swedenborg's new revelation and a renewed spiritual church, but they do not show rejection of episcopal succession or that the historic chain was completely broken.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Doctrine of the Lord makes Christ the sole mediator without saints or priests, and Heaven and Hell describes approach to God directly through the Lord; the universal believer access is implied, not explicitly asserted.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_19",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "Locating the church in inner charity and across external groups implies outward divisions are secondary, but the sources do not say formal separation is justified or that institutions are merely human-made structures.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "direct",
+      "flags": ["partial_coverage", "citation_mismatch"],
+      "rationale": "The descriptions support baptism not saving without inward regeneration and being a sign rather than a saving ritual; the covenant seal and promise to believers is not addressed, and Doctrine of the Lord nn. 65–72 is an implausible locus for baptism.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_03",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "citation_mismatch"],
+      "rationale": "Heaven and Hell on children belonging to the Lord's kingdom does not establish infant baptism, and the claim that Doctrine of the Lord's covenant theology underlies the practice is asserted without content; unbaptized adult converts are not covered.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_05",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "citation_mismatch"],
+      "rationale": "Descriptions of heartfelt love expressed in orderly life and sincere faith within the ordered church address interior worship, but neither source is shown to discuss emotional expression in gathered services or a structured liturgy.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Heaven and Hell is described as treating images and external art as merely decorative and never vehicles of divine worship, and the second citation locating the Lord in spiritual truth supports the no-devotion-use half.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "direct",
+      "flags": ["partial_coverage", "citation_mismatch"],
+      "rationale": "The descriptions support prophecy and tongues not being expected and a shift from apostolic miracles to charity, but God may still act in healing is not shown and the Doctrine of the Lord citation is a doubtful locus.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "One citation identifies Mary only as the Lord's earthly mother and not an intercessor; the other states Jesus' birth from Mary and denies immaculate conception and perpetual virginity, supporting other children by implication.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Heaven and Hell honors faithful departed as examples while directing prayer to the Lord alone, and Doctrine of the Lord encourages imitation while forbidding invocation, covering both honor and prayer-only-to-God clauses.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "Heaven and Hell's spiritual, already-accomplished last judgment and Doctrine of the Lord's spiritual reading of apocalyptic prophecy support denying a literal rapture, though entirely symbolic and tribulation are only indirectly covered.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Heaven and Hell teaches that after death each person enters the spirit world for instruction and preparation, directly supporting a temporary spirit world; the missionary service to those who did not hear is not stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The sources affirm hell as an eternal conscious state chosen by those confirmed in selfish love, supporting eternal conscious suffering; the option's framing of eternal penalty under God's wrath is not supported and sits uneasily with self-chosen torment.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "citation_mismatch"],
+      "rationale": "Use of Scripture's internal sense, reason, and charity beyond literal rules partially matches the option's reason and experience lenses, but tradition is never mentioned and both citations are glosses on the same narrow passages.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Heaven and Hell reads Genesis as spiritual correspondence about the church's regeneration rather than geology, and Doctrine of the Lord treats it as inspired framework teaching spiritual creation, directly matching the theological-framework option.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The descriptions allow defensive force under lawful authority against evil, supporting limited permission, but just-war criteria such as last resort, just cause, and just conduct are not stated; strict conditions are largely inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach", "partial_coverage"],
+      "rationale": "The only written citation concerns the Lord's male-female conjugial marriage ideal, not same-sex attraction itself; the second entry is an explicit reviewer inference that historic doctrine treats same-sex desire as disordered, leaving the answer's inherent-sin claim unsupported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The sources present biblical narrative as correspondence with a spiritual sense beyond flat history, partially supporting a symbolic reading, but they do not say the accounts are purely symbolic or not literal history at all.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The citations locate the Christian life in loving the Lord and neighbour and treat doctrine as lived charity and faith with charity, which only partly matches an answer centred on believing and upholding orthodox doctrine and true worship.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "Most items rely on two recurring works, often citing Doctrine of the Lord nn. 65–72 for topics far beyond its stated subject. Coverage is strongest on God, Scripture, and soteriology; weakest on baptism, worship practice, just war, and same-sex ethics, where reviewer inference carries the stance."
+}

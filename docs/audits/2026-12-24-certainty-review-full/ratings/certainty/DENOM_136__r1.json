@@ -1,0 +1,218 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_136",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "BIC's Anabaptist-Wesleyan confessions explicitly affirm one triune God, and the dossier presents no qualification; the recorded trinitarian answer clearly and directly matches the body's official teaching.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "BIC's confessions make Scripture the final authority for faith and practice while treating the Manual and confessions as subordinate, so the recorded answer is strongly and consistently attested.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "BIC confessions affirm divine inspiration and full trustworthiness for faith and practice, but the dossier only infers Spirit-guided words and does not document an explicit verbal-inerrancy teaching.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "BIC holds revelation completed in Scripture while affirming the Spirit's ongoing guidance; this supports the recorded answer but rests on an inferred synthesis rather than an explicit statement.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "BIC's believers-church polity reads Scripture in the congregation under Christ and rejects an infallible teaching office, though denominational guidance also exists, suggesting some qualification in the local community's definitive role.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "BIC's Anabaptist-Wesleyan soteriology combines Christ's atoning sacrifice with his victory over death and evil powers; the dossier confirms both selected motifs are held together without qualification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Wesleyan prevenient grace is central to BIC holiness teaching: God restores the sinner's will so a person can freely cooperate with saving initiative. The dossier states this directly.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "BIC's Wesleyan view makes justification conditional on persevering faith in Christ alone rather than a permanent decree, matching the recorded answer; the dossier states the position clearly.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "BIC's Arminian discipleship stresses initial faith, repentance and continuing obedience, with perseverance rather than a one-time profession; this clearly and directly supports the recorded answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "BIC's evangelical conviction affirms Christ as sole Savior and mediator, requiring personal faith; exclusivity of conscious faith in this life is a reasonable inference but not explicitly detailed.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Earliest Brethren in Christ confessions describe the church as a gathered brotherhood of believers bound to Christ and mutual discipline, directly supporting the recorded answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "BIC's Anabaptist believers-church polity rejects episcopal succession, grounding the true church in Scripture, baptism and discipline. This official stance clearly and strongly matches the recorded denial.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "BIC's Protestant-Anabaptist teaching affirms Christ as sole mediator and every believer's direct access to God; the dossier reports this teaching firmly, clearly and without qualification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "BIC Anabaptist discipline permits separation after correction for serious error or where it serves faithfulness, but the broad 'whenever it helps mission' option exceeds the correction-first discipline described.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "BIC and related River Brethren sources present believer's baptism as public testimony to conversion already received, though the dossier relies on River Brethren rather than current BIC teaching.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "BIC's Anabaptist believers-baptism practice restricts baptism to those who personally repent and confess faith in Christ; the dossier and denomination profile confirm this distinctive clearly.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "BIC's Pietist holiness heritage values heartfelt conversion and testimony while Anabaptist order keeps worship structured; the dossier's synthesis supports the recorded answer but is an inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "BIC's Anabaptist simplicity and Reformed-Methodist iconoclasm keep visual depictions out of worship space while not banning all art; the dossier infers this position from heritage rather than an explicit rule.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "BIC holiness teaching expects the Spirit's gifts for edification while testing prophecy and tongues against Scripture's order; the dossier supports the answer but frames it as an inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "BIC honors Mary as virgin mother of Christ and rejects veneration or invocation, matching the prayer and honor elements; the dossier does not address her later children or the 'simply' framing.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "BIC remembers Mary and the saints as examples of faith while directing prayer and mediation to Christ alone, directly supporting the recorded answer; no qualification appears in the dossier.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Pretty Sure",
+      "flags": ["mixed_or_contested"],
+      "rationale": "BIC's Manual leaves rapture timetables open, while historic Anabaptist hope reads tribulation as the church's present experience; this mixed signal supports the answer but without firm official closure.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "BIC's evangelical-Anabaptist hope places believers consciously with Christ at death while awaiting bodily resurrection; the dossier supports this clearly though as a briefly summarized teaching.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "BIC's historic evangelical teaching affirms conscious eternal judgment for the wicked, stressing God's justice and mercy rather than speculation; the dossier records this without material qualification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "BIC Anabaptist ethics follows Jesus' teaching as discerned by the gathered congregation rather than individualistic or abstract principles, directly and clearly matching the recorded answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Leaning",
+      "flags": ["mixed_or_contested", "scope_or_qualification"],
+      "rationale": "BIC evangelical Brethren accept God as creator while differing over age, evolution and Genesis chronology; young-earth six-day creation is only one allowed view, so the body does not firmly hold it.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Historic River Brethren and BIC peace testimony records refusal of military service and nonresistance as a defining distinctive, directly and firmly supporting the recorded pacifist answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "BIC holiness and Anabaptist ethics norm marriage as a male-female covenant and treat same-sex acts as sinful; the distinction that attraction is non-sinful temptation is inferred rather than explicitly stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "BIC evangelical Brethren hold Scripture and true science agree, preferring cautious harmonization over treating Genesis as mere symbol; the dossier states this position but as an inferred synthesis.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "BIC discipleship combines knowing Jesus and making disciples with embodying God's peaceful, countercultural reign in obedient community; the dossier confirms both selected elements together without qualification.",
+      "reviewer_confidence": "high"
+    }
+  ],
+  "overall_notes": "Most BIC items track clear Anabaptist-Wesleyan convictions. Lower certainty where the dossier infers doctrine from heritage or notes internal variation, especially Genesis chronology, rapture timetables, and baptism sources from related River Brethren."
+}

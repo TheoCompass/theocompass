@@ -1,0 +1,278 @@
+{
+  "role": "evidence",
+  "denomination_id": "DENOM_118",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Channing's primary sermon directly supports the pre-existent, created, subordinate Son option; Britannica secondarily covers the human-Jesus strand. The two selected options conflict on pre-existence, and the human-Jesus support is less direct.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Channing's primary sermon explicitly makes reason the judge of Scripture and doctrine, and the citation attributes conscience a practical role. Personal experience as an equal final test is not stated, leaving a minor coverage gap.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The primary sermon supports human authorship and rejects verbal infallibility, implying a fallible human book. But 'record of religious experience' and historical conditioning are the assessor's extension rather than Channing's stated wording, so coverage is partial.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_overreach"],
+      "rationale": "The unsourced inference says revelation closed with the Bible, not that all apostolic gifts and direct messages ceased with the apostles. It never addresses miraculous gifts or the sole sufficiency of Scripture, so the selected cessationist option is only gestured at.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Channing's primary sermon explicitly makes reason judge of revelation and Scripture and rejects church or creed as definitive interpreter. Conscience is named only in the citation summary, leaving a minor gap relative to the selected wording.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_03",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Channing's primary sermon explicitly presents Christ's death as demonstrating God's love and reconciling through moral transformation rather than appeasing wrath. That closely matches the selected demonstration-of-love option, with adequate direct support.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_overreach"],
+      "rationale": "EBSCO's secondary account supports rejecting predestination and affirming human freedom and moral agency. It does not show that salvation is left entirely to unassisted effort or that grace is wholly unnecessary; the stronger option is inferential.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "The unsourced inference asserts that Channing's Unitarians made justification a status earned through character and effort. That matches the selected option's core, but it supplies no cited basis for the additional claim that supernatural grace is unnecessary.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "The inference directly asserts that Unitarian salvation rests on ethical character and compassionate living rather than sacraments or creeds. That matches the selected option, but it remains an unsourced reviewer assertion without documentary support.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_overreach"],
+      "rationale": "The inference claims moral character allowed sincere seekers outside explicit Christian profession. The selected option goes further, asserting many equally valid, independent paths to God, which the stated premise does not establish.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "The inference supports a voluntary society for worship and fellowship rather than a hierarchy. It does not establish the stronger selected claim that the church consists only of personally believing, baptized members joined by covenant.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "The inference supports rejection of episcopal succession and congregational grounding of ministerial authority. It does not establish the option's claim that the true church is marked only by present faithfulness to Christ and the Spirit.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "The inferred summary directly states that Unitarians rejected priestly and saintly mediation and held that each person approaches God directly through reason, prayer and conscience. It matches the selected option but supplies no primary or secondary source.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_19",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The Lindsey sources document one resignation over imposed Anglican creedal subscription, supporting conscientious separation from imposed tests. They do not establish the general rule that separation is required whenever a church officially teaches or tolerates significant error.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "The inference directly says Unitarians retained baptism as a meaningful community rite while rejecting baptismal regeneration and any saving necessity. That matches the selected option, though the basis is unsourced and documentary support is absent.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_03",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "The inferred statement says infants and adult converts were both baptized, covering both selected practices. It does not resolve their logical tension, since one option reserves baptism strictly for professing believers, and no source substantiates the claim.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_05",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "The inference supports heartfelt devotion within an orderly, truth-oriented service, matching the structured sincerity option. It does not support the separate option that outward emotion is discouraged and duty and mind eclipse feelings; it may cut against it.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "The unsourced inference directly distinguishes art permitted as decoration from icons rejected as aids to prayer. That closely matches the selected option, but the reviewer provides no written source to substantiate this aesthetic claim.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "The inference attributes to historic Unitarians a rational Reformation cessationism in which apostolic signs and gifts are absent. It matches the selected cessationist answer, but the assertion is unsourced and gives no supporting witness.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "The inference directly calls Mary an ordinary faithful Jewish mother and says Unitarians denied the literal virgin birth. That matches the selected option's core, though the natural-human-father detail is not stated and no source is cited.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "The inference supports honoring Mary and the saints as historical moral examples while rejecting prayer to them. It does not mention the selected option's premise that departed saints are conscious in heaven, and the basis remains unsourced.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "The inference says Unitarians spiritualized apocalyptic texts, denied a literal bodily rapture and read tribulation as symbolic moral warning. That closely supports the selected symbolic answer, though the stronger 'entirely symbolic' wording is asserted without a source.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "The inference affirms soul immortality, continuing post-death moral progress and rejection of purgatory and eternal torment. It does not state immediate conscious presence with God, and continuing progress may qualify that claim; no source is cited.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_overreach"],
+      "rationale": "The inference rejects endless torment and describes hell as remedial discipline and moral warning. It does not clearly support a temporary state leading to universal salvation, and it does not support hell as a metaphor for present earthly or psychological suffering.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_overreach"],
+      "rationale": "The inference supports conscience and reason as ethical authorities and Jesus's teaching as a pattern. It does not establish love, justice and harm reduction as overarching principles that subordinate biblical rules, nor the selected claim about ancient rules.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "The inference says Unitarians accepted evolution and poetic Genesis, with some affirming guided evolution and others unguided process. It covers both selected strands broadly, but the unguided option's claim that Genesis is devoid of divine inspiration goes beyond the stated basis.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "The inference describes a Dissenting peace witness, growing condemnation of war, and conscientious service by many. It supports conscience-governed participation only partially, since it does not clearly affirm a church rule permitting either service or refusal.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "The inference directly states that modern Unitarian and Unitarian Universalist bodies affirm same-sex relationships, marriage equality and gay and lesbian ordination. It matches the selected option, though 'fully affirmed' without restrictions or tiers is stronger, and no source is cited.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "The inference says Channing urged free inquiry, treated biblical texts as humanly mediated and reinterpreted them when they conflict with reason and science. That supports critical study and implies human error, but does not explicitly state the Bible contains errors.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_overreach"],
+      "rationale": "The inference describes Christian life as moral and spiritual development toward holiness and Christlike character, embodied in social reform and justice. It does not establish societal transformation through systemic change as the primary meaning, so the selected emphasis is an overreach.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "Twenty-three items rest solely on unsourced inferred summaries; seven draw on written sources, chiefly Channing's primary sermon. Inferred rows often match the general direction while omitting stronger clauses; the primary Channing items provide the strongest support."
+}

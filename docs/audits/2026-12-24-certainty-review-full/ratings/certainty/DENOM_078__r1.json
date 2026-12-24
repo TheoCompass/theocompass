@@ -1,0 +1,190 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_078",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier clearly attests non-Trinitarian monotheism and rejection of the Trinity, but the specific claim that Jesus was a created human Messiah is inferred and fits mainly the Christian wing.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Both sources show Scripture governing Sabbath observance and ritual practice independently of church tradition or hierarchy, giving strong though not formally stated support for Scripture as the sole trustworthy authority.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The dossier shows literal, conservative use of Scripture and ritual observance, but says nothing direct about verbal inspiration or inerrancy; its claim of consciously guided authorship is an inference from practice.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The evidence supports a closed scriptural canon and rejection of later church revelation, but does not directly show belief that all supernatural revelation and miraculous gifts ceased with the apostles.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The sources document rejection of ecclesiastical hierarchy and apostolic succession and lay leadership with independent Scripture reading, strongly implying that individual believers, not an authoritative teaching office, interpret Scripture.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Leaning",
+      "flags": ["inference_only"],
+      "rationale": "The dossier attests free moral response, law-keeping piety and rejection of predestination, but does not address whether natural human ability suffices to accept the Gospel without inward divine work.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Two sources directly describe an obedience-centered piety in which strict commandments complete grace, though they document law observance more clearly than a formal doctrine of justification.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Not Sure",
+      "flags": ["thin_context", "scope_or_qualification"],
+      "rationale": "The dossier documents strict law-centered piety and ritual commandments, not a salvation achieved through compassionate ethics apart from ritual or doctrine; its evidence does not support the option's dismissal of ritual observance.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Both sources present Subbotniks as gathered, voluntary communities of converts separating from Orthodox parishes, strongly and clearly supporting the description of a believers-only gathered church.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Multiple studies attest Subbotnik rejection of ecclesiastical hierarchy and apostolic succession, treating an unbroken historical chain of bishops as entirely irrelevant to a church's validity.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Studies consistently report rejection of priestly hierarchy, icons and episcopal mediation, affirming direct lay access to God, though the Judaizing wing's Christology complicates the specifically Christian wording.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Both sources show Subbotniks separating from Orthodox worship over icons and hierarchy, treating those as serious doctrinal errors; this strongly supports separation for significant doctrinal error.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Archival and scholarly studies describe ordered prayer, Scripture reading and solemn Sabbath observance, with austere gatherings and little emotional display, clearly supporting strictly reverent, truth-centered worship.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Two independent studies document strict prohibition and destruction of icons and religious images in worship and devotion, making image avoidance a defining, firmly held Subbotnik practice.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The dossier shows settled Bible reading and prayer without ecstatic gifts, but absence from worship and summaries is weak evidence that Subbotniks taught gifts ceased with the apostles.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Sources portray Subbotniks as rejecting Trinity and incarnation and treating Jesus as an ordinary, non-virgin-born human, although Christian elements in some communities may qualify this uniformly.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The evidence firmly shows rejection of Marian and saintly invocation, but soul sleep is inferred from dead awaiting resurrection without present intercession; unconsciousness itself is not directly attested.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Not Sure",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The sources report no rapture expectation and a this-worldly Old Testament focus, but their claim that tribulation language is symbolic is explicitly conjectural, leaving the recorded stance unclear.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The dossier supplies only negative and indirect evidence: rejection of Christian afterlife doctrines and no observed conscious-afterlife expectation. Its support for unconscious sleep until bodily resurrection is suggestive but speculative.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The sources suggest an Old Testament judgment framework and make eternal punishment more likely than universal restoration, but do not establish conscious eternal suffering; compatibility is too weak for confidence.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Both sources show explicit biblical commandments directly governing diet, dress, Sabbath and moral conduct without later tradition, strongly supporting Scripture's explicit commands as the primary ethical source.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The dossier supports literal observance of Sabbath rest modeled on creation, but does not address six twenty-four-hour days or a six-to-ten-thousand-year age; young creationism is inferred from literalism.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Not Sure",
+      "flags": ["thin_context"],
+      "rationale": "Both studies record peasant civic obedience and accommodation with little pacifist teaching; the dossier provides no affirmative evidence that Subbotniks required absolute refusal of military service or violence.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The sources consistently describe strict Old Testament sexual ethics, with one explicitly treating same-sex desire and acts as sinful, supporting the recorded teaching though without detailed doctrinal specification.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Sources show literal biblical interpretation and Genesis creation treated as straightforward history, but they do not directly establish a formal claim of complete scientific and historical inerrancy.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Both sources present separation from Orthodox corruption and worldliness for strict biblical holiness as central to Subbotnik identity, strongly supporting the described separatist Christian life.",
+      "reviewer_confidence": "high"
+    }
+  ],
+  "overall_notes": "Subbotniks' defining Old Testament practices and anti-Orthodox stance are firmly attested. Certainty drops where the dossier infers finer doctrinal positions from law-centered practice or absence, especially eschatology, cessationism, creation chronology and pacifism."
+}

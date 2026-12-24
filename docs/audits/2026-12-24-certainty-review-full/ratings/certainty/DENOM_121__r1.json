@@ -1,0 +1,218 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_121",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Thirty-Nine Articles and the Church's creeds formally confess one God in three coequal persons; the packet cites Articles I and V with no qualification or internal dissent.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Articles VI and A5 firmly subordinate tradition to Scripture, but the explicit partnership of reason and experience is a widely used Anglican method rather than a formulary definition.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "Article VI confines what is necessary to salvation to Scripture and leaves room for critical scholarship; verbal guidance is not defined, and Anglican evangelicals and liberals differ, so the composite is broadly held but qualified.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "mixed_or_contested", "scope_or_qualification"],
+      "rationale": "The formularies do not define spiritual gifts; the dossier rests on a single contextual inference, and the combined cessationist and continuationist options reflect a genuinely contested Anglican breadth.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "Anglican formularies, bishops and synods exercise a real teaching office, and the Articles weigh ancient councils and Fathers heavily while subordinating them to Scripture; the dossier supplies only inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Article XXXI clearly affirms Christ's death as a full, perfect and sufficient sacrifice and satisfaction; the victory motif is liturgical and widely attested, though neither is defined as the exclusive primary meaning.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "mixed_or_contested", "scope_or_qualification"],
+      "rationale": "Article XVII officially teaches predestination while the Church's wider formularies and practice keep free will and universal grace; the dossier's single inference supports the composite, but the balancing is contested and not formally defined.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "Article XI clearly teaches forensic justification by faith alone, but the claim that this standing is conditional and can be lost rests on inference and sits in tension with Article XVII's perseverance of the elect.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Certain",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The Book of Common Prayer catechism calls baptism and Eucharist generally necessary to salvation, and Article XXVII ties grace to the rightly received sacraments; faith and good works are standard formularies.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "Article XVIII firmly insists on Christ alone as the name by which we are saved; hope that God's mercy reaches the sincerely ignorant is widely attested Anglican teaching but is not formally defined.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "Article XIX defines the visible Church as a congregation of faithful people, and Reformed Anglican teaching holds the elect within it; the covenant-family emphasis, including children, comes from contextual inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "The Church of England retains episcopacy as its historic order while officially recognizing non-episcopal churches as true churches; the dossier's single inference supports both halves, though their relative weight remains contested.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Articles XXII, XXIV and XXXI clearly reserve invocation and worship to Christ alone while the Church's ordained ministry mediates grace ordinarily; the dossier gives no material counter-signal.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "mixed_or_contested", "scope_or_qualification"],
+      "rationale": "The formularies define neither when separation is justified; the packet offers only an inference from the Reformation and Anglican rejection of schism, and the two selected options set different thresholds.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "Article XXVII makes baptism a sign of regeneration and an instrument of grace, and the Prayer Book baptismal office is strongly sacramental; the claim of automatic efficacy at the moment of washing overstates the rightly-receiving qualification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Article XXVII explicitly commands retaining the baptism of young children as agreeable to Christ's institution, and the Church's practice of baptizing both infants and adult converts is uniform and established.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "mixed_or_contested", "scope_or_qualification"],
+      "rationale": "Ordered, word-centred Prayer Book and Common Worship services are clearly official, but seeking tangible supernatural manifestation belongs to the Church's charismatic renewal rather than its formal teaching; the combined answer straddles both.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "Article XXII condemns adoration of images while the Church's historic churches use art as devotional aids; the dossier contains only the prohibition, so the positive tool-use claim rests on contextual inference and practice.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "mixed_or_contested", "scope_or_qualification"],
+      "rationale": "The formularies are silent on spiritual gifts; Anglican mainstream historic practice is cautious while charismatic renewal is real, and the single contextual inference cannot establish how firmly the composite stance is held.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "Article II calls Mary the blessed Virgin and Article XXII rejects invoking saints; that she bore other children is not formally defined but reflects mainstream Anglican belief, though some Anglicans affirm her perpetual virginity.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Certain",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Article XXII declares invocation of saints a fond thing contrary to Scripture, and Anglican worship reserves prayer for God while honoring the saints as examples of faith; the dossier shows no counter-signal.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "Historic Anglican eschatology and Article XVII's hope reject dispensational pre-tribulationism, and the Church has no formal rapture doctrine; the packet's single contextual inference supports the stance, though it is not defined in the formularies.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Articles III and XXII reject purgatory and its pardons, and the Prayer Book funeral liturgy commends the departed soul directly into God's hands while awaiting bodily resurrection, a clear and consistent official pattern.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "mixed_or_contested", "scope_or_qualification"],
+      "rationale": "Article XVII explicitly mentions the everlasting damnation of the reprobate, so official teaching supports eternal punishment; however, contemporary Anglican teaching is contested by annihilationist and universalist currents, and the positive description relies partly on inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Anglican moral theology is widely taught as Scripture read through tradition, reason and experience, and the Prayer Book reflects it; the method is embedded in practice rather than formally defined in the Articles.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "The Church of England broadly accepts evolution and mainstream Anglican reading of Genesis is non-literal; the position is widely attested but not formally defined, and some Anglican evangelicals dissent.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Article XXXVII declares it lawful for Christian men to bear arms at the magistrate's command; that service is limited to strict justice conditions comes from the just war tradition rather than the Article itself.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "mixed_or_contested", "scope_or_qualification"],
+      "rationale": "The Church's marriage doctrine reserves marriage to male-female couples, and the 2023 Prayers of Love and Faith permit blessing same-sex couples; the stance is contested and the option's conscience clause exceeds official teaching, so the match is only approximate.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "Anglican mainstream accepts both science and critical biblical scholarship, resolving apparent conflicts through figurative reading and ancient-world accommodation; the packet's single inference supports this breadth, though harmonizing and accommodationist models differ in emphasis.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "The Church of England's Five Marks of Mission and its catholic, evangelical and liberal strands all affirm worship, personal discipleship and social justice; the packet offers only inference, and no single strand is defined as primary.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "The Church of England's formularies yield clear ratings on creedal, sacramental and anti-invocation items; many ethical, charismatic and eschatological answers rest on single contextual inferences and reflect the Church's broad internal breadth, warranting Pretty Sure or Leaning."
+}

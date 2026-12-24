@@ -1,0 +1,278 @@
+{
+  "role": "evidence",
+  "denomination_id": "DENOM_004",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "source_contradicts", "inference_overreach"],
+      "rationale": "Epiphanius and Jerome attest one God and his Son, giving indirect support only for A03; they never mention the Spirit's status. A01's co-equal Trinity and A10's created human Messiah are unsupported or contradicted by the virgin-birth and Son language.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["inference_overreach"],
+      "rationale": "Epiphanius and Jerome attest acceptance of both Testaments, Hebrew Matthew, and Torah observance, not a doctrine of Scripture as sole authority. The step to 'only completely trustworthy authority' is plausible contextual inference but not stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_02",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "The citations admit Epiphanius does not detail Nazarene inspiration theory; they show only reverence for Hebrew Law and Gospel. 'Every word guided without error' is the reviewer's inference, with no stated premise connecting reverence to verbal inerrancy.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_07",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "Both sources are explicitly silent about continuing prophecy or gifts. The reviewer infers that an early community probably allowed rare supernatural gifts, but nothing in the dossier links Nazarene practice to the specific rarity claim.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["inference_overreach"],
+      "rationale": "Epiphanius describes Hebrew Scripture reading and Torah-observant assemblies, supporting communal rather than hierarchical interpretation indirectly. The option's emphasis on the Spirit's collective guidance and the exclusion of all hierarchy go beyond the cited evidence.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "evidence_grade": 0,
+      "support": "none",
+      "basis": "none",
+      "flags": ["no_usable_source", "inference_overreach"],
+      "rationale": "The primary witnesses explicitly do not record Nazarene atonement theory. The reviewer concedes all three mechanisms remain possible, so selecting penal substitution, victory, and honor restoration rests on unresolved speculation rather than cited evidence.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["inference_overreach"],
+      "rationale": "Law observance gives indirect support for human cooperation with grace, but the specific claim that the will is weakened and must cooperate is not stated. The inference from Torah keeping to synergism skips a theological step.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["inference_overreach"],
+      "rationale": "Epiphanius attests circumcision and Law-keeping as necessary, supporting the obedience component. That they regarded these as completing foundational grace rather than earning justification is the reviewer's inference; the sources do not state their justification theology.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "evidence_grade": 0,
+      "support": "none",
+      "basis": "none",
+      "flags": ["no_usable_source", "inference_overreach"],
+      "rationale": "Epiphanius does not itemize salvation conditions and Jerome reaches only Law observance. The reviewer concedes A01, A02, and A04 all remain possible, so the three conflicting selected options have no differentiated citation support.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_14",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["inference_overreach", "partial_coverage"],
+      "rationale": "Their confession of Jesus as Son and Messiah supports faith in Christ indirectly, but the strict claim that conscious faith is the only path, with no post-death chance, is nowhere stated. Exclusivity is the reviewer's extension.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_overreach"],
+      "rationale": "Epiphanius and Jerome support a visible, Torah-bound community distinct from other Christians. The invisible-elect half of the option, and the distinction between true believers and hypocrites, is a later theological construct not attested in the dossier.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["inference_overreach"],
+      "rationale": "The sources locate Nazarene identity in Torah and Hebrew Gospel and report no episcopal succession claim. Concluding that unbroken human succession is irrelevant goes beyond the dossier's argument from silence, though the direction of inference is plausible.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["inference_overreach", "partial_coverage"],
+      "rationale": "Jewish monotheism and lack of saint cult support worship directed to God and no intermediary patrons. The positive claim that every believer accesses God directly through Christ as sole mediator is inferred, not stated by Epiphanius or Jerome.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_19",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["inference_overreach"],
+      "rationale": "The sources attest Nazarenes as a distinct sect separated over Law observance and Hebrew Gospel, giving indirect support for separation over doctrine. Their own stated rationale, that the other church's error was significant enough to warrant leaving, is inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "Epiphanius does not describe Nazarene baptismal theology. The link from Jewish purification and proselyte immersion to baptism conferring forgiveness is an unexplained inference; the sources support only that the sect kept the Law.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_03",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["inference_overreach", "partial_coverage"],
+      "rationale": "Circumcision and Law observance, alongside Jewish proselyte immersion practice, make believer baptism plausible. However, the sources never forbid infant baptism or state the sect's baptismal recipients, so the exclusive requirement remains inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_05",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["inference_overreach", "partial_coverage"],
+      "rationale": "Epiphanius attests Sabbath, festival, synagogue-style prayer and Scripture reading, supporting structured worship. The claim that emotion is valid while truth and order lead is a reasonable inference, but the sources say nothing about emotional expression.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["inference_overreach"],
+      "rationale": "Torah observance and the Decalogue's image ban make aniconism a strong indirect inference. The sweeping claim that every depiction of the divine must be avoided everywhere, including at home, is not directly attested by the cited reports.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "Both primary sources are explicitly silent about prophecy, tongues, and healing among the Nazarenes. Inferring continuation and careful ordering from their apostolic-era setting tells us nothing about this sect's actual practice or expectation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_overreach"],
+      "rationale": "Jerome supports virginal conception and the sources support rejecting Marian devotion. The two selected options contradict each other on Mary's perpetual virginity versus later children, and the dossier admits the brothers' status is unstated, leaving both unsupported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["inference_overreach", "partial_coverage"],
+      "rationale": "Jewish monotheistic prayer practice supports reserving prayer for God alone, and absence of saint invocation is attested. Honoring Mary and departed saints as historical examples, and their conscious heavenly state, are the reviewer's inferences beyond the sources.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "The sources explicitly say nothing about a rapture. Reading present Roman-era tribulation as the sect's eschatology, and denying a distinct future tribulation and rapture, is an inference from silence with no stated doctrinal premise.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "Jerome and Epiphanius do not address conscious existence after death. The reviewer infers soul sleep from a Jewish resurrection hope and lack of ascent mysticism, but the sources do not state the sect's intermediate-state view or rule out alternatives.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["inference_overreach"],
+      "rationale": "The Hebrew Gospel of Matthew they revere contains eternal-fire warnings, which indirectly supports belief in everlasting judgment. Neither source records Nazarene hell doctrine, and conscious unending suffering is an inference from Gospel text rather than stated teaching.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["inference_overreach"],
+      "rationale": "Strict Torah observance supports explicit biblical commandments as central to Nazarene ethics. The exclusive claim that Scripture's commands and principles alone are sufficient, excluding natural law or other authorities, is not stated and remains an inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "Epiphanius explicitly does not record their creation chronology. Six literal days and a 6,000–10,000 year creation are inferred from literal Jewish reading and Sabbath rhythm, a large leap to a specific timeline the cited witnesses never mention.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "Both sources are explicitly silent on military service. The inference from Jewish war ethics and the Pella flight to a strict just-war position is unsupported by the dossier, which reports neither Nazarene teaching on force nor a direct connection.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach", "partial_coverage"],
+      "rationale": "Neither source discusses same-sex relationships. The inference from Torah observance to Levitical prohibitions could support condemning acts, but the stronger claim that attraction itself is culpable sin requiring deliverance is wholly the reviewer's addition.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "Epiphanius and Jerome do not mention science or historical criticism. Literal Hebrew Scripture reading is a thin premise for claiming total scientific and historical inerrancy and attributing conflicts to flawed modern theories; the modern framing is the reviewer's.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["inference_overreach"],
+      "rationale": "Epiphanius directly portrays a distinct, strict Torah-keeping group separated from other Christians, supporting disciplined holiness. That this separation constitutes the whole Christian life as withdrawal from worldly corruption and secular culture is an inferred emphasis.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "Across the packet, Epiphanius and Jerome (fourth-century hostile heresiologists, not contemporary witnesses) attest only Torah observance, Hebrew Matthew, and belief in Jesus as virgin-born Son. Most recorded answers select speculative later doctrine or mutually incompatible options that the sources explicitly say they do not report. Labels of these witnesses as 'primary' should be questioned."
+}

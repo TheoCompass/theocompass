@@ -1,0 +1,278 @@
+{
+  "role": "evidence",
+  "denomination_id": "DENOM_121",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Articles I and V explicitly confess one God in three distinct persons and the deity of the Holy Spirit, directly matching the sole selected option on the Trinity.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Canons A5 and Article VI explicitly subordinate tradition to Scripture as primary authority; neither citation addresses reason or experience as tools, leaving part of the selected option unsupported.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_overreach", "recorded_class_questionable"],
+      "rationale": "Article VI's sufficiency for salvation indirectly supports fallibility outside faith and salvation; plenary verbal guidance in the first option rests on an inference the Articles do not show.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated", "partial_coverage"],
+      "rationale": "Only a reviewer's inference is offered, citing Anglican cessationism alongside charismatic currents; it does not show why public revelation is closed or how prophetic gifts continue under Scripture, and the two options coexist uneasily.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["single_source"],
+      "rationale": "Only a stated contextual inference is given, from episcopal teaching, formularies and appeal to the Fathers; it plausibly suggests both historic confessions and early-church agreement, but no written source is cited to establish either.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Article XXXI's sacrificial satisfaction directly supports the substitutionary option; nothing in the citation addresses victory over death and evil powers, so the second selected option lacks support.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_06",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated", "partial_coverage"],
+      "rationale": "Only an inference from Article XVII's predestination and Anglican strands is given; it does not explain how both effective grace for the elect and a restored will enabling free choice are held together, so support is thin.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "Article XI directly supports justification by faith alone and a forensic framing; the conditional element—that saving standing depends on ongoing trust and can be forfeited—rests on an inference the cited Articles do not establish.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "Articles XXVII and XXV explicitly make baptism and the sacraments instruments of grace; the claim that they are required for salvation and the role of active love rely on the inferred catechism reference rather than a cited text.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach", "partial_coverage"],
+      "rationale": "Only a contextual inference is cited; Article XVIII supports salvation in Christ alone, but the claim that grace may reach those ignorant of Christ rests on asserted Anglican hope with no written source, so support is weak.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Article XIX directly defines the visible Church, matching the visible-institution option; the invisible elect and visible/invisible distinction rest only on the stated inference, leaving the second selected option without written support.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated", "other"],
+      "rationale": "Only an inference from retaining episcopacy and recognising non-episcopal churches is given; it does not show how the 'normal pattern' and 'not strictly necessary' answers cohere, and no written source is cited.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Article XXII explicitly rejects invoking saints, and Articles XXIV and XXXI tie worship and ministry to Christ; the claim that grace ordinarily comes through the Church's preaching and sacraments is a modest inference from its ordained ministry.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_19",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated", "other"],
+      "rationale": "Only a contextual inference from the English Reformation and Anglican rejection of schism is offered; it does not establish either the 'only when the church fully abandons the Gospel' threshold or the 'significant error' threshold, and the two answers coexist awkwardly.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "Article XXVII makes baptism a sign of regeneration and an instrument of grace for those who receive it rightly; the stronger claim that water itself confers new birth at the moment of application is only an inference from the Prayer Book office.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_03",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Article XXVII explicitly commands retaining the baptism of young children as agreeable to Christ's institution, directly supporting infant baptism; adult converts are not mentioned but follow from the same article's premise, a minor gap.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated", "partial_coverage"],
+      "rationale": "The Prayer Book's ordered worship plausibly supports the priority of truth and order, but the inference from 'charismatic renewal' does not establish that worship should seek tangible supernatural manifestations; no written source is cited.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "Article XXII condemns adoring images, which coheres with the option's denial of veneration, but it says nothing positive about images as aids to prayer; the distinctive claim of the answer is unsupported by the citation.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_08",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated", "other"],
+      "rationale": "Only a stated inference from a cessationist mainstream and charismatic renewal is given; it gestures at both sides of the question without showing why either the non-expectation or the ordered practice of gifts follows, and no written source is cited.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "Article II affirms the Virgin birth and Article XXII rejects invoking saints, covering 'Mother of God' and 'not prayed to'; the claim that Mary later had other children rests solely on a vague inference about mainstream belief.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Article XXII explicitly condemns invoking saints as unscriptural, directly supporting the 'pray only to God' element; honoring the departed as examples of faith is not addressed by the citation but is a minor contextual extension.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated"],
+      "rationale": "Only a contextual inference from Anglican eschatology and rejection of dispensationalism is offered; the stance is plausible from that tradition, but no written source shows the denial of a rapture or the continuing-tribulation reading, so support is indirect.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "Articles III and XXII affirm Christ's descent and reject purgatory, excluding purification after death, while the claim of immediate conscious presence with God depends on the inferred funeral liturgy; the written Articles do not directly state that believers are immediately in heaven.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Article XVII explicitly attests everlasting damnation of the reprobate, supporting eternal condemnation; the added detail of conscious suffering is not stated in the Articles and rests on the cited supporting inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["single_source"],
+      "rationale": "Only a contextual inference from the Anglican fourfold method and Prayer Book is offered; that method makes the selected integration of Scripture, tradition, reason and experience plausible, but no written source is cited to ground it.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated", "partial_coverage"],
+      "rationale": "Only a contextual inference from the Church of England's acceptance of evolution and Creator doctrine is given; the stance is plausible, but no written source supports it and the figurative reading of Genesis is not addressed.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "Article XXXVII states it is lawful for Christians, at the magistrate's command, to bear arms; it supports permissible service under authority but not the listed just-war conditions of just cause, last resort and just conduct.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated", "partial_coverage"],
+      "rationale": "Only a contextual inference from the Articles, the 2023 Prayers of Love and Faith and marriage doctrine is offered; the blessing of civil unions is plausible, but no written source is cited and 'leave ethics to conscience' is unsupported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated", "partial_coverage"],
+      "rationale": "Only a broad contextual inference from Anglican breadth and non-literalist Genesis reading is given; it does not show why either harmonization with science or accommodation to ancient ideas follows, and no written source is cited.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["single_source"],
+      "rationale": "Only a contextual inference from the three Anglican strands—sacramental worship, evangelical conversion, liberal social action—is given; it plausibly maps onto all three selected options, but no written source substantiates any strand.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "One trinitarian item has direct primary support. Most other items rely on Articles that cover only part of multi-part answers; fourteen items rest solely on one-line contextual inferences, several combining mutually opposed options with no written citation."
+}

@@ -1,0 +1,218 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_125",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The denomination's own Thirty-Nine Articles, cited here as Articles I and V, explicitly confess one God in three distinct persons and the deity of the Holy Spirit, so the recorded Trinitarian answer is clearly official teaching.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Article VI and the 1873 Declaration bind doctrine to Holy Scripture, strongly supporting Scripture's final authority; the Creeds are also named as the rule of faith, a qualification to the 'only' formulation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "Article VI affirms Scripture's inspired authority, but the dossier does not show the denomination explicitly teaching plenary verbal inerrancy; that every word is errorless rests solely on contextual inference about the REC's tradition.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Leaning",
+      "flags": ["inference_only"],
+      "rationale": "The Declaration confines the rule of faith to Scripture and Creeds and excludes new revelations; cessation of prophetic gifts and continuation of miracles is only a contextual inference, not stated teaching, leaving the exact position thin.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Article XX gives the Church authority in controversies of faith, and the Articles serve as the REC's confessional standard. That historic confessions authoritatively summarize Scripture's meaning is strongly indicated, though partly interpretive.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Article XXXI calls Christ's death a full, perfect and sufficient sacrifice, oblation and satisfaction for the whole world, strongly supporting penal substitution; it does not expressly use the legal-penalty formulation, so some scope qualification remains.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Articles XVII and X teach predestination to life and total inability without grace, broadly supporting the combined answer; the dossier does not clearly state universal sufficient grace or the restored will's final choice, so the precise synthesis is strongly indicated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The denomination's Articles XI and XVII expressly teach justification by faith alone and the perseverance of the elect, directly supporting a permanent legal declaration through trusting Christ alone. The dossier shows no qualification or competing teaching.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Article XI grounds justification in faith alone and Article XXVII calls Baptism a sign of regeneration and means of grace, supporting faith given through sacraments; preaching and communion as faith-giving channels are not stated, so the full answer is strongly indicated only.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Article XVIII pronounces accursed those claiming salvation by law or sect, strongly supporting exclusive salvation through explicit faith in Christ; it does not directly address invincible ignorance or any post-death opportunity, so the strict formulation has some scope uncertainty.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Article XIX directly defines the visible Church as a congregation where pure Scripture is preached and the sacraments duly ministered, matching the recorded answer almost verbatim. The regional 'Our Beliefs' page confirms the same identity.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The dossier offers only a contextual inference from the REC's retained historic episcopate, read as helpful catholic order rather than necessary to the Gospel; it cites no official statement denying apostolic succession's necessity. The stance is plausible but thinly supported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Article XXII rejects invocation of saints and Article XXXI affirms Christ's sole offering, supporting Christ alone as mediator; direct access for every believer without earthly priests is a contextual inference, though a strong one within Reformed Anglican teaching.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The 1873 Declaration documents the Reformed Episcopalians formally separating over ritualistic and sacramental errors, giving a concrete precedent for the recorded stance; it does not state a general rule about tolerating significant doctrinal error, so the principle is strongly indicated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Article XXVII calls Baptism a sign of Regeneration and New Birth, an instrument of grafting into the Church that confirms faith and increases grace; that the Spirit uses it to save the elect synthesizes this with Reformed doctrine rather than stating it directly.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The denomination's Book of Common Prayer provides a baptismal office for infants of believing parents, making paedobaptism clear and established official practice; baptism of unbaptized converts is standard and implicit in the same rite.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The Book of Common Prayer orders worship by Scripture, creed and sober ceremonial, strongly indicating that truth and order lead while emotion is subordinate. The dossier's second basis is explicitly contextual inference, so the positive welcome of emotion is less directly attested.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The 1873 Declaration of Principles explicitly rejects images, icons and statues as aids to devotion, and Article XXII supports this. Accepting art as decoration while denying it as a prayer focus is therefore clearly held, not merely inferred.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Leaning",
+      "flags": ["inference_only"],
+      "rationale": "Only a contextual inference from the REC's cessationist Calvinistic Anglicanism is offered: apostolic gifts are not expected, though God remains free to heal. No official statement or practice is cited, so the stance is probable but thin.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "Article II affirms Christ was born of the Virgin Mary and Article XXII rejects invocation of saints. The claim that Mary later had other children rests only on contextual inference, and the dossier gives no official teaching on her perpetual virginity.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Article XXII explicitly rejects invocation of saints as contrary to Scripture and a vain invention, clearly supporting prayer to God alone; honoring departed saints as examples of faith is consistent with the Articles but not directly stated in the dossier.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Leaning",
+      "flags": ["inference_only"],
+      "rationale": "The dossier provides only a contextual inference from a historic Anglican amillennial or postmillennial hope; no official REC statement rejecting pretribulationism or a seven-year tribulation is cited. The stance is plausible but not firmly documented.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The Prayer Book funeral office commends the departed soul to God and looks for bodily resurrection, indicating no purgatory; immediate conscious presence with God is a contextual inference rather than an express formulation, so the stance is strongly indicated but not explicit.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Articles XVII and XVIII warn of everlasting damnation, strongly supporting eternal final judgment; that this involves conscious suffering rather than annihilation or conditional life is supplied only by contextual inference, so the specific formulation is not directly official teaching.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The 1873 Declaration of Principles establishes Scripture and Anglican formularies as the church's rule of faith and morals, directly supporting ethical guidance by biblical moral law interpreted through historic confessions. The answer closely matches the denomination's stated standard.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The dossier offers only a contextual inference that the REC's founders and many adherents held literal six-day young-earth creationism; no official confession or binding teaching is cited, so the stance is likely but thinly and ambiguously documented.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "Article XXXVII declares it lawful for Christian men, at the magistrate's command, to bear arms and serve in wars, supporting participation. The strict justice conditions in the recorded option come from Anglican just-war heritage inferred in the dossier rather than from the Article itself.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The cited Article XXXII addresses only the lawfulness of ministers' marriage. The specific same-sex ethics answer rests entirely on a contextual inference about conservative Anglican teaching, with no synodical statement or official document quoted, so it is plausible but thin.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "Only a contextual inference from Reformed Anglicanism is offered. It supports Scripture's full truth harmonized with science by sound exegesis, but does not clearly support the paired option denying errors in history or science or treating secular theories as flawed.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The regional 'Our Beliefs' page presents the Christian life as upholding orthodox doctrine, worshipping rightly and making disciples of all nations, supporting both selected options. The specifically personal, heartfelt relationship with Jesus is less directly expressed, so the combined answer is strongly indicated.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "Most items rest on the REC's Thirty-Nine Articles, Declaration of Principles, and Book of Common Prayer, which are cited explicitly. Items on creationism, spiritual gifts, eschatology, and same-sex ethics rely on contextual inferences and receive lower certainty."
+}

@@ -1,0 +1,218 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_061",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Dossier states folk Catholics remain formally Roman Catholic, making the Nicene Trinitarian faith of one God in three persons their baseline, with no contrary teaching indicated.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "As Roman Catholics, folk Catholics receive Scripture and Tradition together as one deposit handed on in the Church, exactly matching the selected answer with no qualification in the dossier.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Leaning",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Catholic teaching permits both salvation inerrancy and conservative verbal inspiration, but the dossier never shows folk Catholics holding this particular combination; the composite stance remains ambiguous and qualified.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Dossier states Roman Catholic doctrine closes public revelation with the apostles while allowing private guidance, and folk Catholics share that baseline; the single assertion is clear but not formally elaborated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Dossier states Catholic ecclesiology locates definitive interpretation in the magisterium of bishops in apostolic succession and that folk Catholics accept this; the point rests on one summary assertion.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Dossier says Roman Catholic atonement centers on Christ's satisfaction restoring God's honor, a language folk Catholics inherit alongside local devotions; no alternative atonement emphasis is documented for them.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Dossier states Catholic soteriology teaches grace initiates salvation and the weakened will must freely cooperate, a pattern folk Catholics assume; the basis is one general assertion rather than documented teaching.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Dossier describes folk Catholic devotion presuming grace transforms believers inwardly and continues through sacramental and charitable practice, matching both selected options; Catholic justification combines transformation and lifelong growth.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Dossier says Roman Catholic teaching requires faith, love and sacramental participation, which folk Catholics practice through Mass, baptism and devotional life; strong convergence between stated teaching and observed practice.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Dossier presents folk Catholics as rooted in Catholic faith, not pluralism, and Catholic teaching affirms Christ alone saves while grace may reach the ignorant; this nuance is asserted rather than widely documented in popular devotion.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Dossier states folk Catholics belong to the visible Roman Catholic institution understood as Christ's body, even when devotions are local; parishes, sacraments and popular devotions all sit within that visible Church.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Dossier says Roman Catholic ecclesiology requires bishops in unbroken apostolic succession and folk Catholic movements remain within that episcopal church; single summary statement, with no contrary evidence.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Dossier documents folk Catholic devotion to saints and priests alongside Christ and states Catholic faith holds Christ as unique mediator while saints intercede and priests mediate sacramentally; practice and teaching align.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Dossier states Roman Catholic teaching treats formal separation as grave sin and folk Catholics share that ecclesiology; the overview frames folk Catholicism as local devotion within the one Church rather than approving schism.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Folk Catholic life centers on baptism, Mass and sacramentals as grace channels, and Caparros documents Filipino practice blending Catholic sacraments and beliefs about baptism; strong practical attestation, though blended customs add variation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Dossier reports folk Catholic communities baptizing infants and converts within Catholic parish life, and Caparros describes infant baptism integrated with local customs; the practice is attested across general and Filipino contexts.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Dossier shows structured parish liturgy combined with heartfelt popular processions and feasts, plus emotionally intense Brazilian penitential worship; both selected options fit, though emotional fervor and ordered service vary by region.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Dossier records veneration of images, statues, shrines and folk saints as central to popular Catholic devotion, and states folk Catholics intensify the Catholic practice of honoring both flat images and statues.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Dossier documents healing and enthusiastic worship in Brazilian folk millenarianism and says Catholic charismatic gifts are accepted but governed by liturgical order; folk practice may be more spontaneous than the ordered framing suggests.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Dossier describes intense folk Catholic devotion to Mary through apparitions and feasts, with Filipino Marian devotion woven into Catholic dogma; the specific dogmas of sinless conception and perpetual virginity are implied rather than directly stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Dossier says Catholic teaching honors saints as intercessors rather than direct grantors and folk Catholics formally retain that framework, yet devotion to folk saints as patrons and wonder-workers adds some practical ambiguity.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Dossier states Catholic eschatology rejects a pre-tribulation rapture and reads tribulation as the Church's ongoing trial, which folk Catholics share; the single assertion is clear but not separately documented.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Dossier cites Catholic teaching on particular judgment followed by heaven or purgation, and Colombian folk Catholic devotion to souls presumes purification after death; both teaching and devotional practice converge.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Dossier says Catholic dogma affirms eternal conscious punishment for the impenitent, which folk Catholics formally accept as traditional teaching; popular preaching on judgment and hell reinforces the stance.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Dossier states Roman Catholic ethics grounds moral judgment in conscience and natural law guided by Church teaching, and folk Catholic norms are formed by Catholic conscience and parish teaching; the fit is clear.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Dossier says Catholic teaching accepts theistic evolution as a legitimate reading of Genesis and folk Catholics have no separate creationist doctrine; acceptance as legitimate and absence of alternatives support but do not firmly establish this view.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Dossier states Catholic just-war doctrine permits military service under strict justice conditions while honoring conscientious refusal, and folk Catholics inherit that framework; the position is inherited rather than independently documented.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Dossier states Catholic moral teaching calls same-sex activity sinful while distinguishing attraction from acts, and folk Catholics formally hold this; the formal stance is clearly reported without material qualification in the packet.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Dossier says Catholic biblical teaching reads Scripture as saving truth in ancient idioms rather than a science textbook, and popular religion supplements rather than replaces Catholic doctrinal teaching; the stance follows the Catholic baseline.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Dossier shows the Devotional Revolution shifting folk Catholicism toward institutional sacraments and parish devotions, and situates popular devotions within ordinary Catholic sacramental worship and parish life; practice strongly supports grace through rites.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "Folk Catholicism is consistently presented as formally Roman Catholic with local devotional additions. Core creedal and sacramental stances drawn from the Catholic baseline are rated firmest; composite, nuanced, or largely inherited positions are rated less firmly where the dossier only asserts continuity."
+}

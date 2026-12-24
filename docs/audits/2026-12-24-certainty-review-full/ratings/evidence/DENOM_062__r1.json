@@ -1,0 +1,278 @@
+{
+  "role": "evidence",
+  "denomination_id": "DENOM_062",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Official doctrine page explicitly confesses one God in three equal persons, Father, Son, and Holy Spirit. This directly and fully states the selected Trinitarian option without inferential steps.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The official doctrine citation affirms Scripture and apostolic Tradition together as the basis of faith, and the secondary survey shows Tradition functioning alongside Scripture. The 'one inseparable authority, neither superior' nuance is only implied.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "Only a reviewer inference, with no written source, asserts East Syriac theology allows thought-inspiration. It states the premises vaguely and does not show that human writers chose wording, so the selected option remains largely unsupported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["single_source"],
+      "rationale": "The sole basis is an uncited reviewer inference that doctrine closes public revelation with the apostles while mystical tradition allows private guidance. It addresses both halves specifically, but no written source or premise substantiates the claim.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The official page grounds the patriarch's office in apostolic and episcopal continuity, supporting an ongoing succession office. It does not state that this office holds exclusive, final authority to interpret Scripture, so that key claim is inferred.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_03",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The official doctrine presents Christ's saving work as victory over death and restoration of the original image, while the Khudra survey explicitly finds both victory over death and healing of human nature. Both selected options are directly covered.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_06",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Official doctrine shows grace initiating salvation and requiring human cooperation, and the Rāzā study describes divine gift received through free human response. Both halves are explicit, though the specific claim that the will is weakened but not destroyed is unaddressed.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_07",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The Rāzā study explicitly presents Christian life as lifelong healing and growing participation in divine life through the sacraments. The contrast with a legal declaration appears only in the inferred row. Direct support exists, though from a secondary source.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_08",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The sacraments sources establish baptism and Eucharist as grace-bearing means of salvation. They do not cover the other components of the selected option, namely faith cooperating with grace, active love, repentance, and good works, leaving a substantial part unsupported.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_14",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["single_source"],
+      "rationale": "The only basis is an uncited inference that Assyrian tradition affirms Christ as sole Savior while entrusting the unevangelized to divine mercy. It states both halves but provides no written witness or premise, so support is inferred rather than documented.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The official self-description shows a worldwide communion of local churches united in faith and sacraments, and the survey centers ecclesiology on the Eucharistic assembly. Both selected options are supported, though the 'visible institution' and 'Christ's body' wording is only implied.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The official church page asserts apostolic origins and unbroken episcopal continuity as essential to the Church's identity. That closely supports the requirement of an unbroken episcopal chain, though the page does not explicitly apply the criterion to every true church.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Both official sources show Christ's unique mediation conveyed through the ordained priesthood and sacraments. Neither mentions the heavenly saints or their intercession, so the second channel in the selected answer is unsupported.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_19",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["inference_overreach", "recorded_class_questionable"],
+      "rationale": "The official page emphasizes apostolic continuity, which the packet itself says only 'implies' separation is warranted for loss of Gospel and sacraments; the inferred row adds boundaries. Neither states the precise separation condition, so the core claim rests on inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The official sacraments page teaches baptism confers rebirth and remission of sins, and the strong secondary study explains that baptism actually accomplishes what it signifies. This directly supports effective new birth and washing of sin at baptism.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_03",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The official sacraments page records baptism administered to infants of believers and adult converts, and the strong secondary study describes the same practice in East Syriac baptismal liturgy. Both parts of the selected option are directly and explicitly covered.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The Khudra survey shows formal, doctrinally centered worship within the fixed liturgical cycle, supporting objective truth and reverence. It does not establish that outward emotional displays are discouraged, which appears only in the inferred row; tolerance of other styles also complicates the stance.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_06",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The Khudra survey describes East Syriac liturgy as aniconic, focused on cross and sanctuary rather than images, and the inferred row confirms images are avoided in worship space. The selected stance is directly supported, though the educational-use allowance is unaddressed.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["single_source"],
+      "rationale": "The only evidence is an uncited inference that Assyrian order expects no new prophecy or tongues while acknowledging God still performs miracles. It matches both halves of the option but supplies no written source or supporting premise.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Official doctrine and the Khudra survey present Mary as Mother of the incarnate Christ, not Mother of God, and honored in liturgy. They do not address her perpetual virginity, so one component of the selected answer lacks citation support.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Khudra survey explicitly identifies saints and Mary as honored intercessors in the Church's liturgical communion, and official doctrine affirms the communion of saints. The intercession claim rests mainly on the secondary source, but is directly stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["single_source"],
+      "rationale": "The sole basis is an uncited inference that Assyrian eschatology is amillennial, expects no pre-tribulation rapture, and sees tribulation as ongoing. It states the stance clearly but offers no written citation or premise beyond the assertion.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The Khudra survey says departed believers rejoice in God's presence while awaiting bodily resurrection, implying immediate conscious presence; the inferred row states this explicitly from funeral prayers. The secondary citation supports the core claim with a small step on immediacy.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The Khudra survey reports hymns warning of eternal judgment and fire for the wicked, supporting eternal punishment; the inferred row adds conscious endurance. The selected formulation of conscious eternal suffering is only partly explicit in the secondary source.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["single_source"],
+      "rationale": "The only basis is an uncited inference that Assyrian moral theology forms conscience through Scripture, canon law and Church teaching, reflecting an innate moral sense. Both elements appear in the assertion, but no written source or premise documents them.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "The sole evidence is an uncited inference that Assyrian patristic commentary treats Genesis theologically rather than specifying scientific chronology. It supports a theological reading but does not document inspiration or the ancient-worldview accommodation in the selected option.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "single_source"],
+      "rationale": "The only evidence is an uncited inference that Assyrian legal and pastoral tradition permits defensive service under justice constraints while honoring conscientious refusal. It supports conditional service generally but does not document the just-cause, last-resort, and just-conduct criteria.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["single_source"],
+      "rationale": "The only basis is an uncited inference that official teaching follows traditional sexual ethics, distinguishing disordered attraction from sinful acts. It matches the selected option closely but rests entirely on the reviewer's assertion with no written source.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The Khudra survey shows Scripture read through apostolic Tradition and typological, non-literalist exegesis, and the inferred row adds Ephrem's symbolic reading. A salvation-focused account is supported, but divine accommodation to ancient pre-scientific ideas is a further step.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The strong secondary sacraments study presents the seven rāzē as grace-bearing mysteries central to East Syriac life and worship, and the Rāzā study describes life lived through liturgical mystery and grace. The selected option is explicitly supported, though by secondary sources.",
+      "reviewer_confidence": "high"
+    }
+  ],
+  "overall_notes": "Direct official citations carry the Trinitarian, Christological, and sacramental items well. Several rows rest solely on uncited reviewer inferences, especially SCR_02, and multi-component options are often only partly covered."
+}

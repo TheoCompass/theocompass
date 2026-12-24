@@ -1,0 +1,278 @@
+{
+  "role": "evidence",
+  "denomination_id": "DENOM_132",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Riedemann's Hutterite Confession is the body's own primary doctrinal statement; the dossier attributes explicit Trinitarian teaching to it, directly matching the selected option's three equal, eternal persons.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "A credible secondary history overview is cited for Scripture's authority, but a broad overview is a limited witness for the strong claim that Scripture alone is completely trustworthy; explicit support with a minor gap.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_02",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Riedemann's primary confession supports a high view of Scripture, but the dossier does not show it explicitly teaching verbal, error-free inspiration of every original word; the modern formulation is a minor gap.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["no_usable_source"],
+      "rationale": "The row rests solely on an unsourced historical inference; no written source or documented premise shows Hutterites held that all supernatural revelation and miraculous gifts ceased with the apostles.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The history overview covers Schleitheim, Gelassenheit and community of goods, which may imply congregational discernment, but it is not shown stating that the local community definitively interprets Scripture; an important step is inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Riedemann's primary confession is cited as supporting the atonement stance, but the dossier gives no wording on penal substitution or satisfying divine wrath; the explicit support is general and the forensic formulation a contextual step.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Riedemann's primary confession is the body's own doctrinal standard and is recorded as supporting its salvation stance; the precise claim that the weakened will must cooperate with grace is not quoted but is a small contextual step.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Riedemann's primary confession directly supports the recorded justification stance, including inward renewal and obedient works; the dossier provides no quotation, but the source is the body's own confessional statement.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Riedemann's primary confession supports the need for persevering faith and obedience, matching the selected option; the dossier does not quote the specific claim that one must persevere to remain saved, a minor gap.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Riedemann's primary confession supports salvation being found in Christ alone, but the dossier does not show it explicitly addressing conscious faith during this life or denying post-death opportunity; those clauses are minor gaps.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The strong secondary article examines Hutterite communal origins and community of goods, supporting a shared covenant life but not directly the claim that the church is only gathered, baptized true believers; indirect and partial.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["no_usable_source"],
+      "rationale": "A bare historical inference asserts that Hutterites rejected apostolic succession and episcopal office; no primary or secondary citation is supplied, and the appeal to documented belief and practice is itself unexplained.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_10",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["no_usable_source"],
+      "rationale": "The claim that Hutterites reject priests and saints as mediators rests only on an unsourced historical inference; no written source supports the selected direct-access stance, and the asserted premise is not documented in the dossier.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_19",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["no_usable_source", "inference_overreach"],
+      "rationale": "The inference says Hutterites separated over gospel, baptism and disciplined communion, but the option restricts separation to cases of complete abandonment; that restrictive 'only' and the three listed marks are not established by the bare assertion.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_02",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The hutterites.org history overview is a credible secondary source on Hutterite origins and Schleitheim, and is recorded as supporting the baptism stance; the precise claim that baptism conveys no saving grace remains only implicit.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_03",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Riedemann's primary Hutterite confession is the body's own statement of doctrine and is recorded as explicitly supporting believers' baptism; the selected option's conscious personal profession matches the Anabaptist position directly.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "A history overview of Hutterite origins and community of goods is at most indirect support for a worship style of strict reverence and suppressed emotion; it is not shown to address emotional expression in gathered worship.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["no_usable_source", "partial_coverage"],
+      "rationale": "The bare historical inference about plain meetinghouses and rejected images gestures at the stance, but no source is cited and it does not cover the option's allowance of images for education outside the sanctuary.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_08",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "indirect",
+      "flags": ["citation_mismatch", "partial_coverage"],
+      "rationale": "The hutterites.org overview is described as covering history, Schleitheim, Gelassenheit and community of goods, not spiritual gifts; no cited material is shown to support the nuanced cessationist stance.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["no_usable_source", "partial_coverage"],
+      "rationale": "The inference covers only rejecting veneration and invocation of Mary; the selected option also claims she had other children and is not the Mother of God, and no source supports those claims.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_21",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["no_usable_source", "partial_coverage"],
+      "rationale": "A bare historical inference states Hutterites remember Mary and saints as examples and pray only to God; it cites no source and does not address the claim that departed saints are conscious in heaven.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_02",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["no_usable_source"],
+      "rationale": "The unsourced inference asserts that Hutterites reject dispensational rapture schemes and read tribulation as present discipline; no written source establishes this specific eschatology, and the premise is merely asserted.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_06",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["no_usable_source"],
+      "rationale": "The historical inference restates the selected immediate-presence stance but cites no written source; the premise that Hutterites hold this belief is asserted as fitting documented practice without showing any documentation.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_07",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["no_usable_source", "partial_coverage"],
+      "rationale": "The inference asserts that Hutterite confessions affirm eternal punishment but names no confession and cites no text; it also does not explicitly establish conscious suffering, so the basis is thin.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The history overview covers Schleitheim, Gelassenheit and community of goods, which plausibly implies Jesus-centered ethics and communal discernment, but it is not shown to state that the local community is the primary ethical interpreter.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["no_usable_source", "partial_coverage"],
+      "rationale": "The bare inference supports literal Genesis and rejection of evolution, but the option's young-earth chronology of roughly six to ten thousand years is not covered; no source is cited, and the specific age is unsupported.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_06",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Riedemann's primary Hutterite confession explicitly treats Christian nonresistance and refusal of military service, directly matching the selected option; as the body's own doctrinal statement it is adequate support.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_09",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["no_usable_source", "partial_coverage", "inference_overreach"],
+      "rationale": "The inference only says Hutterite teaching rejects same-sex relations as contrary to created order, which at most addresses acts; it does not support the option's stronger claim that same-sex attraction itself is culpable sin.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "MET_03",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["no_usable_source", "partial_coverage"],
+      "rationale": "The vague inference about resolving conflicts by plain Scripture and Anabaptist confession does not state that Scripture is scientifically and historically accurate or that modern science is flawed; it gestures at a stance without showing why the option follows.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "MET_04",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The hutterites.org overview covers Schleitheim, Gelassenheit and community of goods, which directly supports a counter-cultural, peaceful communal discipleship; as a credible secondary overview it is good though not a primary confession.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "Most primary Riedemann citations look adequate, though no wording is quoted, so specific formulations remain contextual steps. Secondary hutterites.org rows vary with topical fit. Every inferred row lacks a cited written source; several also overreach the selected option."
+}

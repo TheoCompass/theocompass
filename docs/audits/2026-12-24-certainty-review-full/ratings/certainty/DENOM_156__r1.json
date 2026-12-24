@@ -1,0 +1,218 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_156",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The 1823 Confession opens by affirming one God in three distinct, equal persons: Father, Son and Holy Spirit. This is the body's official confessional standard, so the recorded answer is firmly held.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Confession treats Scripture as the supreme rule of faith and practice, subordinate only to God. This official teaching directly supports Scripture alone as the completely trustworthy authority.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Confession's official doctrine of verbal inspiration and plenary authority treats every Scripture word as God-given. This directly supports the recorded view that God guided every word through human authors.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier infers from Calvinistic Methodist revival priorities that extraordinary prophetic gifts were not expected while miracles continue. This is contextual inference rather than direct confessional statement, leaving some uncertainty.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The Confession and its catechism serve as the church's doctrinal standard, guiding how members interpret Scripture. That supports confessional and teaching authority, though the excerpt does not spell out definitive interpretation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Confession presents Christ's death as a substitutionary sacrifice satisfying divine justice and bearing sin's punishment. This is official confessional teaching matching the recorded legal-substitute answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The Confession teaches God's eternal, unconditional election of some to salvation apart from foreseen merit. The corollary of passing over the rest is not stated explicitly in the excerpt.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The Confession describes justification as a forensic act of free grace received by faith alone in Christ. The excerpt does not explicitly address the permanence of that standing or its loss.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Confession requires faith alone for salvation and treats baptism and the Lord's Supper as signs confirming God's promises rather than as saving. This official teaching directly supports the recorded answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Confession restricts saving benefit to those who believe the Gospel and makes Christ's death efficient only for the elect. This strongly supports explicit, conscious faith in Christ as the sole required path.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The Confession describes a visible, ordered church of professing believers and their children under presbyters. It does not explicitly articulate the invisible elect, which the composite answer also includes.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The official history traces Presbyterian continuity through the 1823 Confession and presbyterian polity rather than episcopal succession. This directly supports faithful teaching handed down through ordained leaders.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Confession rejects priestly mediation and invocation of saints, teaching believers have direct access to God through Christ alone. Official confessional teaching exactly matches the recorded answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier notes Welsh Presbyterian separation from the established church and confessional principles permitting separation from unfaithful teaching. That supports the principle but does not explicitly address tolerating significant doctrinal error.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Confession describes baptism as a sign and seal of the covenant, not as effecting regeneration or salvation. This official teaching directly supports the recorded answer that baptism does not save.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Confession is a paedobaptist standard requiring baptism of believers' infants and unbaptized converts. This official confessional teaching directly matches the recorded answer, with no ambiguity in the dossier.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Sources describe Calvinistic Methodism as combining heartfelt, emotional, vocal and physically expressive revival worship. The structured-service qualifier is less explicit, but the composite is well attested historically.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Confession rejects images as aids to worship while permitting art as decoration, in line with Reformed practice. This official teaching strongly supports keeping visual depictions out of the worship space.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier says Calvinistic Methodists focused on revival preaching and conversion rather than manifest spiritual gifts, not actively expecting supernatural signs. This is contextual inference about practice, leaving some uncertainty.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Westminster confessional norms honour Mary as Mother of God while denying perpetual virginity and invocation, which entails her later children and no prayer to her. The excerpt invokes shared confessional norms rather than this body's own confession directly.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Confession rejects invocation of saints and teaches the redeemed are conscious with Christ, without special religious reverence. Official confessional teaching directly supports the recorded answer about departed saints' role.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier cites Reformed confessions generally, reading tribulation as the Church's ordinary pilgrimage with no required seven-year scheme, rapture or restored Jewish state. This supports the answer but is not specific to this denomination's confession.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Confession teaches that believers' souls pass immediately after death into the presence of Christ, awaiting bodily resurrection. This official teaching directly supports immediate, conscious presence with God in heaven.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Confession teaches eternal punishment and damnation of the wicked in hell, excluding annihilationism and universal restoration. This official teaching directly supports the recorded answer of endless conscious suffering and condemnation.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The Confession grounds the moral law in Scripture and the Ten Commandments, summarised by Christ's two great commandments. This supports the recorded answer, though the explicit guidance role of historic confessions is only implicit.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The dossier states the Confession lacks young-earth chronology and Welsh Calvinistic Methodists generally accepted geology and evolution as compatible with Genesis. This is general historical practice supporting a composite answer, so qualification remains.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier cites Reformed confessional ethics generally, permitting Christian military service only under strict justice conditions and rejecting pacifism and crusade. This supports the answer, but it is family-level rather than this denomination's own standard.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context", "inference_only"],
+      "rationale": "The dossier describes Calvinistic Methodism treating same-sex acts as sinful while distinguishing non-sinful attraction and not blessing civil unions. This contextual practice supports the recorded answer, though the evidence is general rather than an official church statement.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The Confession treats Scripture as the true word of God in faith and salvation without claiming modern scientific precision. This official teaching supports the recorded answer, though the language of accommodation is partly inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier describes Welsh Calvinistic Methodists as sermon-centred, stressing new birth, heart religion and evangelism. That practice supports personal knowledge of Jesus and mission, though global disciple-making is not stated explicitly.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "Many items rest directly on the 1823 Confession and warrant Certain; items relying on general Reformed, historical or contextual inference are capped at Pretty Sure with explicit flags."
+}

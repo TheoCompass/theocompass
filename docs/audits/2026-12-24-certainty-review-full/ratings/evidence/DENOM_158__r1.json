@@ -1,0 +1,278 @@
+{
+  "role": "evidence",
+  "denomination_id": "DENOM_158",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Article I explicitly affirms one God revealed as Father, Son, and Holy Spirit. The summary does not spell out three distinct, equal persons, so the Trinitarian equality is a modest step beyond the quoted wording.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The cited Articles summary states Scripture is primary authority and that Nazarenes interpret it through reason, experience, and the Wesleyan tradition. That directly matches the selected answer without needing an extra inferential step.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Article IV explicitly supports plenary inspiration and inerrancy regarding salvation. The additional claim that Scripture may err on history or science follows only by implication from the limited scope of that inerrancy, leaving one selected option partly covered.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The Manual citation says Scripture is completed revelation and the Spirit still guides believers. That supports both public revelation closed and ongoing private guidance, though the distinction between public and private revelation is not stated explicitly.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The official page describes the Articles and Manual as the doctrinal standard for interpreting Scripture. It supports confession-guided reading but does not state that Scripture interprets itself or that the teaching ministry's summary is authoritative in the recorded sense.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The Articles affirm Christ's substitutionary sacrifice, and the NNU page describes the atonement as both substitutionary and morally demonstrative. Coverage of the penal, justice-satisfying element in the first option is thinner than its explicit wording.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Articles summary explicitly says God's Spirit enables sinners, restores the will, and enables repentance and belief. This directly matches the selected answer, with grace preceding human choice exactly as stated.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "Article V supports God's declarative justification of the sinner trusting Christ alone. The selected option's further claim that this standing is conditional and can be lost through abandoning faith is not covered by the cited summary.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "Article V says salvation is by faith alone but true faith works by love and purifies the heart. Perseverance to the end as a condition for remaining saved is only an inference from that description, not stated in the citation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The citation says salvation is offered to all who repent and believe, noting no wider hope is specified. The strong claim of no post-death opportunity rests on silence rather than an explicit exclusive statement about this life or conscious faith.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The Articles describe the Church as a gathered community of believers where the Word is preached and disciples nurtured. The option's voluntary, convert-only membership and covenant language goes beyond the cited description, leaving important elements unsupported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The official summary says Nazarene polity is connexional through superintendents and makes no claim of episcopal succession from the apostles. That supports the denial of an unbroken bishop-line; ordained transmission of faithful teaching is only implied.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Articles explicitly affirm Christ's unique mediation and the priesthood of every believer, with direct access to God through him. This directly covers the recorded answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_19",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The Manual's historical account says Nazarenes separated from compromised bodies over Wesleyan doctrine and holiness. It reports a precedent rather than stating when formal separation is morally justified, and tolerance of error is not addressed.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The Articles describe baptism as a sign of the new covenant and new birth, not a saving ordinance. That covers non-salvific picturing; the sealing of God's promise and the sign-grace distinction receive only limited support.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_03",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "direct",
+      "flags": ["partial_coverage", "source_contradicts"],
+      "rationale": "The citation supports baptising infants of believing parents and believers who profess faith. However, the second selected option says baptism is strictly reserved for those who personally repented, which conflicts with infant baptism, so the combination is only partly coherent.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_05",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The official description explicitly says Nazarene worship values heartfelt praise and testimony within an orderly liturgy shaped by Scripture and sacrament. This directly matches heartfelt sincerity within a structured service.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_06",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The official page states visual art is used as decoration and teaching aid, never as an object of worship or prayer. That directly supports the recorded position, with only a small distinction between worship and prayer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_08",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "Article X reportedly teaches the Spirit's present work and that Nazarenes do not emphasize tongues. It does not address prophecy, healing, or the specific claim that supernatural gifts are not expected or pursued today, leaving the option partly unsupported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The citation supports no Marian devotion and creedal affirmation of the virgin birth. It says nothing about Mary having other children and, by following the creeds, may not deny her title Mother of God; those parts of the answer are unsupported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The official page says the faithful are honoured as examples while prayer is directed to God alone, rejecting invocation of saints. Mary is not named specifically, so her inclusion is a minor extension of the stated practice.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "Article XVI affirms Christ's return, resurrection, and judgment without prescribing a rapture or tribulation timetable. That absence supports rejecting a defined rapture scheme only indirectly; the positive claim that tribulation is the Church's ongoing experience is not stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Articles explicitly teach that at death the righteous enter immediately into God's presence and fellowship. This directly supports immediate, conscious presence with God, though the word conscious is not itself quoted.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_07",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The Articles state the wicked are condemned to eternal punishment and separation from God. Eternal condemnation is explicit, but the specific wording of conscious suffering is not in the cited summary, leaving a minor gap.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The official statement grounds moral conduct in Scripture read through the Wesleyan tradition of reason and experience. This directly matches scriptural principles applied through tradition, reason, and experience.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_05",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The Manual explicitly declines to define the earth's age or the mode of creation. It therefore does not support the option's old universe, special direct creation acts, Day-Age reading, or rejection of macro-evolution; the citation undercuts rather than establishes these specifics.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Manual treats war as a matter of individual conscience under God while encouraging peaceful remedies and reconciliation. That directly supports Christians serving or refusing according to conscience.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_09",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The citation states homosexual behaviour is contrary to Scripture while pastoral ministry is offered to those experiencing same-sex attraction. It supports the act-versus-attraction distinction and prohibition of acts, but does not explicitly call the attraction itself a non-sinful temptation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "Article IV affirms Scripture's saving truth, and Nazarene statements reportedly affirm harmony between science and Scripture. The more specific method of revising biblical interpretation to fit established science is not in the citation and requires an inferential step.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The official Core Values describe the mission as knowing Christ and making Christlike disciples in the nations. This directly matches the recorded emphasis on personal knowledge of Jesus and global disciple-making.",
+      "reviewer_confidence": "high"
+    }
+  ],
+  "overall_notes": "Mostly direct official citations. The main weaknesses are multi-part options where only the headline claim is quoted, and several arguments from silence (rapture, exclusivity) or specific creation views that the Manual explicitly declines to define."
+}

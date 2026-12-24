@@ -1,0 +1,218 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_209",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Certain",
+      "flags": ["inference_only"],
+      "rationale": "The Way's defining Unitarian teaching rejects the Trinity and presents Jesus as a created human Messiah; the dossier directly grounds this identity, making the stance firm despite inference-only excerpting.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The Bible-only stance is central and explicit in the dossier, but The Way's founder-led interpretation practice qualifies how Scripture alone functions in practice; Pretty Sure rather than Certain.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Verbal inspiration follows strongly from The Way's Bible-only confidence and its claim to restore accurate Aramaic texts, though the dossier infers rather than quotes an explicit official statement.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "Continuation of charismatic gifts is well attested in practice, but the claim that modern prophecy is fallible and tested against Scripture is inferred; the dossier is ambiguous about how prophetic revelation is actually governed.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The Cornell study explicitly notes founder-led reinterpretation within The Way, supporting a divinely chosen messenger or governing body as definitive interpreter; the official claim that Scripture interprets itself creates some tension.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The Way clearly teaches Christ bore human sin, but presenting this as a legal substitutionary penalty and the cross's primary meaning is inferred from its evangelical-style theology; the dossier is thin on specifics.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The Way's strong free-will emphasis and explicit rejection of predestination support this view; the specific claim that no inward divine work is needed is inferred but consistent with the dossier.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "Faith in Christ alone is well attested, but the permanent, immutable legal declaration and eternal security are inferred; the dossier does not show The Way explicitly teaches this standing cannot be lost.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The Way explicitly rejects water baptism and stresses inward faith and confession of Christ; the stances are strongly indicated, though the exact phrase inward repentance alone is inferred from general teaching.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Exclusivity of restored biblical truth and the emphasis on personal confession imply conscious faith in Christ is required, though the specific denial of any postmortem opportunity is inferred rather than stated in the dossier.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The Concordia thesis explicitly examines Wierwille's great mystery theology, which supports the invisible spiritual fellowship of all true believers; the dossier is a secondary characterization but indicates a firm doctrinal position.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The Way's claim that Wierwille restored apostolic teaching directly implies authority was lost and restored through new messengers; this is a defining restorationist distinctive, so the stance is strongly indicated despite inference-only phrasing.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Anti-sacramental, Bible-only piety and rejection of priestly structures strongly imply Christ alone mediates direct access to God; the dossier infers but reflects a clear Protestant-like stance.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The Way's separatist readiness to break from doctrinally corrupt churches is attested, but the precise criterion of official teaching or tolerated significant error is inferred; the dossier gives only a general posture.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Certain",
+      "flags": ["inference_only"],
+      "rationale": "The Way emphatically rejects water baptism and teaches holy spirit baptism as the inward reality; the dossier directly states this practice, making the stance firm and uniform.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Certain",
+      "flags": ["inference_only"],
+      "rationale": "No water baptism is ever administered, a defining The Way distinctive; the dossier's inference from rejection of physical water baptism as church ordinance is strong, so the stance is firm.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Orderly charismatic gatherings centered on teaching support this description; the balance of truth and order over emotion is inferred but consistent with the dossier, though no explicit statement rules out emotional expression.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Iconoclastic, Word-centered worship strongly suggests visual depictions are excluded from the sanctuary, but the specific allowance of images for education elsewhere is inferred and not documented in the dossier.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Speaking in tongues as the essential initial evidence of holy spirit baptism is a central, defining practice of The Way; the dossier directly ties this emphasis to the nine manifestations.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Anti-creedal, literal Bible reading supports Mary as ordinary earthly mother with other children and no prayer directed to her; the specifics are inferred but align with The Way's consistent anti-Mariological posture.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Soul-sleep teaching is a well-known The Way distinctive; the dossier infers unconsciousness until resurrection and consequent inability to hear prayers, a strong inference though the excerpt is brief.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Dispensational reading of the gathering together supports a pre-tribulation removal of the Church, though the exact seven-year gap detail is inferred; the body's literal dispensationalism makes the broad stance fairly firm.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Conditionalist anthropology is a clear The Way distinctive; the dossier directly infers unconsciousness after death until bodily resurrection, and this coheres with the body's known soul-sleep teaching.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Conditionalist eschatology is a consistent The Way teaching, and the dossier directly infers complete destruction rather than eternal torment; the annihilationist stance is firm though the excerpt is inferential.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The Bible-only stance grounds ethics in Scripture alone, and the Cornell study documents this clearly; whether only explicit commands and principles are used is inferred but consistent.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Gap-theory reading of Genesis strongly implies a recent six-day restoration after an ancient universe, but the dossier provides only an inferred summary without stating The Way's actual teaching explicitly.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "Non-political, otherworldly posture suggests military service is left to individual conscience, but this is a weak inference; The Way may instead teach a definite stance on war, so the dossier is genuinely ambiguous.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "Conservative literalist morality indicates disapproval of same-sex acts, but the stronger claim that same-sex attraction itself is a culpable sin of the heart is inferred and may exceed the body's explicit teaching.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Literalist Bible-only teaching implies scientific and historical accuracy as written, but that strong inerrancy-in-science claim is inferred; the dossier does not show how The Way addresses apparent scientific conflicts specifically.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Power for Abundant Living and the nine manifestations show the Christian life centered on experiencing and ministering the Spirit's supernatural power; the dossier directly grounds this emphasis and it is a core distinctive.",
+      "reviewer_confidence": "high"
+    }
+  ],
+  "overall_notes": "Many excerpts are inference-only summaries from a single secondary or contextual source; certainty ratings reflect whether the inferred stance is a recognizable The Way distinctive, not evidence strength. Defining Unitarian, anti-water-baptism, and tongues emphases rated Certain; derivative ethical and atonement specifics rated lower."
+}

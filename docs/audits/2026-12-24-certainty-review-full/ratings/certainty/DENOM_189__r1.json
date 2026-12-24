@@ -1,0 +1,218 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_189",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Two independent denominational statements, including the official Statement of Faith, describe the Father as supreme God and Jesus as his created, subordinate Son; the profile confirms this non-Trinitarian teaching. Firm and explicit.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Both the official Statement of Faith and the Conroe doctrinal summary make Scripture the sole infallible authority for faith and doctrine, matching the recorded answer directly and without qualification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The official Statement of Faith and the Conroe beliefs both teach verbal, plenary inspiration, stating every word was divinely given through human writers and that Scripture is fully trustworthy. The recorded answer tracks this directly.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Both sources state that prophetic gifts and binding revelation ceased with the apostolic age while God continues to heal and act providentially today. The recorded cessationist position is explicitly and consistently taught.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The sources affirm congregational autonomy and Spirit-led local leadership rather than centralized interpretation, strongly implying the local community's interpretive authority. However, they do not expressly state that the local congregation is the definitive interpreter of Scripture.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The official Statement of Faith and the Conroe beliefs both present Christ's death as a substitutionary sacrifice bearing sin's penalty, matching the penal-substitution answer directly. The teaching is explicit in both sources with no qualification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Both sources teach grace restores the human will, enabling sinners to choose repentance and faith, and the Conroe beliefs reject predestination. This directly supports the recorded synergist answer as firm official teaching.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Both sources describe justification as God's declaration granted through faith in Christ, and the Conroe beliefs call it conditional on faith and repentance. Losing justification through abandoning faith is implied by conditionality rather than expressly stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Both the official Statement of Faith and the Conroe beliefs present salvation as faith in Christ followed by continuing obedience and perseverance. The recorded answer matches this teaching directly and without qualification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Both sources clearly affirm Christ as the only Savior and the necessity of conscious faith, supporting the exclusivist claim. However, neither excerpt expressly addresses the possibility of a postmortem opportunity, so that element rests on implication.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Both denominational sources describe the church as a voluntary community of believers gathered by the gospel, and believer's baptism is affirmed elsewhere. This clearly matches the recorded gathered-church answer with no material qualification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The official Statement of Faith grounds church authority in Scripture and faithful teaching rather than episcopal lineage, and the web summary calls apostolic succession irrelevant. The rejection of an unbroken episcopal line is firmly attested.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Both the official Statement of Faith and the Conroe beliefs present Jesus as sole mediator and teach believers to approach God directly through him, rejecting priestly mediation. The recorded answer is explicit and consistently held.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Statement of Faith warns against false teaching and supports separation from bodies tolerating serious doctrinal error; the church's restorationist identity reflects such separation. The recorded answer is clearly supported, though phrased as support rather than strict requirement.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Both sources describe baptism as an outward testimony to faith already received, not a saving ordinance, with the Conroe beliefs specifying immersion as public confession of grace. The recorded answer is directly and firmly taught.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Both the official Statement of Faith and the Conroe beliefs restrict baptism to believers who repent and personally profess faith, explicitly rejecting infant and proxy baptism. The recorded answer is explicitly and firmly held.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Both sources value heartfelt worship expressed in orderly preaching, hymns, and prayer, supporting sincere emotion within a structured service. The specific claim that heartfelt sincerity is required is inferred from their liturgical descriptions rather than directly stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Statement of Faith forbids images as devotional aids and the Conroe beliefs reject religious imagery in worship spaces as potential idolatry. Keeping visual depictions out of worship is clearly and consistently taught.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Both sources state the apostolic gifts of tongues and prophecy are not expected today while allowing God to act providentially in answer to prayer. The recorded answer matches this directly with no material qualification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The official Statement of Faith presents Mary as Jesus' natural mother and rejects her invocation, perpetual virginity, and sinlessness; the Conroe beliefs deny special reverence. The recorded answer follows directly, with her other children implied by rejecting perpetual virginity.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Both sources teach that the dead sleep unconsciously until the resurrection and cannot presently intercede or receive prayer. The recorded answer is explicitly and consistently taught across the official and secondary statements.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Both the official Statement of Faith and the Conroe beliefs place Christ's visible return after a future great tribulation and reject a pretribulation rapture. The recorded answer is explicitly and firmly held.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Both sources affirm soul sleep, denying conscious existence between death and the last-day resurrection. The recorded answer is explicitly taught in the official statement and the Conroe beliefs without qualification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Both sources describe final punishment as complete destruction and annihilation rather than eternal conscious torment. The recorded answer is explicitly and consistently taught, firmly held by the denomination.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Statement of Faith makes Scripture the explicit standard for moral discernment, ruling out independent natural reason, and the Conroe beliefs ground ethics in biblical commands alone. The recorded answer is directly and firmly taught.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Certain",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Both sources affirm creation in six literal days and a recent Adam, with the Conroe beliefs rejecting evolution and dating creation to ordinary days. The specific young-earth age range is not stated but the stance is firmly held.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Certain",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The official Statement of Faith permits military service only in noncombatant roles, and the Conroe beliefs counsel noncombatant service and conscientious objection rather than bearing arms. The recorded answer is clearly supported, though the secondary statement frames it as counsel.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Both sources treat same-sex inclination and behavior as sinful, with the Conroe beliefs condemning homosexual desire and practice while upholding chastity. The recorded answer is explicit and consistently taught in both denominational statements.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Statement of Faith affirms Scripture's scientific and historical accuracy against modern critical and evolutionary theories, and the Conroe beliefs read Genesis creation and flood as straightforward history. The recorded answer is firmly and explicitly held.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Both sources characterize Christian identity through believing and obeying true doctrine and scriptural worship, strongly pointing to the recorded answer. Yet \u201cprimarily\u201d is a comparative priority neither excerpt addresses against other dimensions of Christian life.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "Nearly all items rest on two aligned denominational statements (official Statement of Faith; Conroe Doctrinal Beliefs), warranting Certain. Pretty Sure is reserved for answers adding elements only implied by the dossier: local interpretive authority, loss of justification, no postmortem chance, heartfelt worship, and doctrine as the primary Christian-life frame."
+}

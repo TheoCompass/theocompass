@@ -1,0 +1,278 @@
+{
+  "role": "evidence",
+  "denomination_id": "DENOM_155",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The official Articles of Religion, ¶101, explicitly confess one God in three distinct, equal persons, matching the selected option word for word; both cited Free Methodist sources are primary and contemporary.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The sources explicitly affirm Scripture as God's inspired, authoritative Word, but neither description mentions tradition, reason, or experience aiding interpretation; that half of the selected option is an unshown Wesleyan inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The citation explicitly supports inerrancy 'in faith and salvation', matching the second selected option. It does not show verbal plenary guidance or that every word is error-free, and the two selected labels are themselves in tension.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_overreach"],
+      "rationale": "The primary citation supports Scripture's finality and closure of public revelation only by implication; the private-guidance half is asserted in an inferred note that actually speaks of illumination, not new private messages.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The Discipline sets General Conference, bishops and Articles as governing standards, and the Articles place interpretation within Wesleyan tradition. Neither description clearly makes historic confessions the definitive interpreter or states that Scripture interprets itself.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "source_contradicts"],
+      "rationale": "The official sources support atoning sacrifice and forgiveness, partly backing the penal-substitution option. The second selected option, which denies that Christ's death was payment for sin, is not supported and sits awkwardly with the cited sacrificial language.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Both primary citations explicitly invoke prevenient grace, divine sovereignty, human responsibility, and Wesleyan-Arminian teaching on grace and the will, closely matching the stance; only the specific 'heals the will' mechanism is not stated verbatim.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The citations directly affirm justification by faith in Christ, not works, supporting the first clause. They do not show that justification is conditional, requires ongoing trust, or can be lost, so the distinctive second half remains inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The sources affirm salvation by grace through faith, new birth, growth in holiness, and entire sanctification. They do not state that perseverance is required to remain saved or that salvation can be forfeited, leaving that key condition unsupported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The official citation clearly presents Christ as the only Savior with salvation in no other name, supporting exclusivity. It does not establish that conscious faith before death is strictly required or that no postmortem opportunity exists; those rest on inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The citations describe the church as a community called by God's Word and Spirit and as Christ's body of believers. They do not establish the 'gathered, voluntary' structure restricted to personally believing, baptized covenant members that the option specifies.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The primary source supports only the negative: episcopal governance without an unbroken apostolic chain. The positive alternative of faithfully handing on apostolic teaching through ordained leaders appears only in an inferred note, not in the cited official text.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The official Articles explicitly affirm Christ as the one mediator of the new covenant between God and humanity, which directly entails the selected stance; the Canadian citation likewise makes Christ the sole ground of reconciliation.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_19",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "citation_mismatch"],
+      "rationale": "The 'historic separation over compromise' phrase gestures at the stance but does not identify doctrinal error as the criterion; the 2023 citation concerns discipline of members, not separation from a church body. The link is largely unexplained.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Both official sources describe baptism as a covenant sign of regeneration and ingrafting into Christ, received by faith, and expressly not automatic salvation. Covenant sign and means of grace directly support the 'sign and seal' framing of the selected answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_03",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The 2023 Discipline explicitly names both infants and believing adults as proper baptismal recipients, and the 1995 edition records both infant baptism and believer's baptism by immersion, covering both selected options directly.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Discipline stresses heartfelt worship and testimony alongside Wesleyan order and rational intelligibility, substantially supporting both the sincerity and structure elements. The inference note adds the ordering of emotion, but it is secondary to the primary support.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The sources reject adoration of images, relics, and saint invocation, supporting the prohibition on images as prayer aids. They do not state that visual art or crosses are acceptable as decoration or teaching tools; that allowance is left to inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The sources affirm the Spirit's work while noting extraordinary gifts are not forbidden but uncommon, supporting the 'not actively expected' option. They do not support the competing option that all gifts continue and should be desired; the two selections pull apart.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The citations support honoring Mary as Christ's mother without Roman doctrines, and the inferred note rejects immaculate conception and perpetual virginity. Neither establishes that she had other children, is not 'Mother of God', or that prayer to her is rejected in practice.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The official sources directly reject invocation of saints and direct prayer to God through Christ alone, covering the 'pray only to God' clause. The claim that departed saints are conscious and honored as examples of faith is not shown by the cited descriptions.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The citation reports that the Discipline contains no dispensational rapture teaching, which supports the denial only by absence. It does not affirm ongoing tribulation for the church or a single simultaneous return and resurrection; those elements are inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The official citation affirms that the righteous enter Christ's presence at death, directly supporting immediate presence and implying consciousness. It does not address purification or bodily resurrection, which the inferred note supplies; those are small but real gaps.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The official citations affirm final judgment and eternal punishment for the impenitent, supporting eternal condemnation. They do not specify that the suffering is conscious and unending rather than annihilation; that key qualifier rests on the reviewer's inferred note about preaching.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The sources show Scripture governing moral decisions and church standards under Scripture, supporting the primacy of Scripture. They do not articulate tradition, reason, and experience as the lenses for applying ethical principles; that threefold method is inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "source_contradicts"],
+      "rationale": "The Discipline leaves chronology open and the inferred note says most Free Methodists accept evolution, which supports guided evolution. It contradicts the selected special-creation option that rejects macro-evolution; the two selected answers are themselves incompatible and only partly covered.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The official citation permits defensive war under lawful authority, a narrower claim than the full just-war conditions selected. The inferred note supports conscientious objection as a matter of conscience, but the 'strict conditions of justice' wording is not shown.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The Discipline defines marriage and upholds chastity, supporting the prohibition of same-sex acts. The claim that attraction itself is a non-sinful temptation appears only in the inferred note, so a central distinction in the answer lacks a written source.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The citations say Scripture is inspired for faith and practice, not a science textbook, and the inference note distinguishes theological intent from chronology. They do not show that science and faith must be harmonized or that biblical interpretation is adjusted to established science.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The Discipline stresses full salvation, holy living, and a mission of evangelism and discipleship, directly resonating with both selected options. The stricter 'separation from worldly corruption' and 'personal knowledge of Jesus' phrasing is only partially captured by those summaries.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "Ratings use only the packet's citation descriptions. Strongest support appears where official standards state the precise doctrine (Trinity, baptismal recipients, Christ's mediation). Elsewhere the primary citations usually affirm a general theme while a distinctive element—conditionality, charismatic gifts, origins, or method—rests on inferred notes; several selected compound options are internally in tension."
+}

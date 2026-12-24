@@ -1,0 +1,218 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_045",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Primitive Rule embeds the order's Mass, prayer and confession in Catholic worship, and the Glasgow study confirms Trinitarian devotion. The dossier shows no rival formula or qualification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Papal privileges, exemptions and oversight show the order's firm submission to the Holy See, which implies acceptance of the Church's teaching office. The dossier never states that authority directly.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The Glasgow study shows Scripture received as God's inspired Word in Templar devotion, and one excerpt attributes full verbal inspiration to medieval Catholicism. No Templar statement on inerrancy appears in the dossier.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier states Catholic teaching closed public revelation with the apostles while private guidance continues. Templar devotional evidence shows openness to God's guidance but no claim to new public revelation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The order's documented submission to papal privileges and oversight implies acceptance of the hierarchy's teaching authority, but neither excerpt directly addresses who interprets Scripture definitively.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier places the order within medieval Catholic satisfaction theology shaped by Anselm, and Bernard links its vocation to Christ's redemptive death. It does not show the Templars formally adopting that atonement theory.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Medieval Catholic teaching on prevenient grace and cooperation is clearly reported, and Bernard's sermon presupposes grace enabling human response. The dossier applies this standard Catholic framework to the order without a direct Templar statement.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The Primitive Rule's confession and Mass embody a sacramental, transformative view of grace, and the dossier identifies Catholic justification as inward transformation rather than legal imputation. Love and good works are not directly documented in Templar sources.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The Primitive Rule orders Mass, prayers, confession and sacraments, and the Glasgow study says this sacramental life formed the order's understanding of salvation. Active love is less directly evidenced in the dossier.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Medieval Catholicism required explicit faith in Christ and the dossier ties Templar crusade piety to salvation through Christ, but it also notes debate about the invincibly ignorant, qualifying the strict exclusion claimed.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The Primitive Rule binds the knights to Catholic worship and obedience, while papal privileges place them within the universal visible Church. The dossier supports a visible institution but does not explicitly discuss Christ's body.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "One excerpt states the medieval Catholic order accepted bishops as apostles' successors and required an unbroken episcopal line for valid orders; papal oversight is consistent. The Templars' own explicit teaching is not quoted.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The Primitive Rule provides priests, Mass and confession, and the Glasgow study documents Templar priesthood, sacraments and saint devotion as mediating Christ to believers. Christ's unique mediation is assumed rather than separately defined.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier states directly that the Templars remained obedient to pope and Church even under suppression and treated formal schism as always gravely sinful; Forey confirms they largely accepted the canonical suppression.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier explicitly says Catholic baptismal doctrine, shared by the Templars, holds that water baptism itself confers new birth and remits sin; Templar sacramental practice presupposes objective sacramental efficacy.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier states the Templars followed medieval Catholic practice in baptizing infants of believers and adult converts while rejecting rebaptism and believer-only baptism; Templar liturgy reflects this standard sacramental order.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The Primitive Rule prescribes ordered prayers, Mass and chapter discipline, and the Glasgow study describes sober worship centered on liturgy rather than emotional display. The stronger claim that outward emotion is strictly discouraged is inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The Glasgow study documents images, relics and devotional art in Templar chapels and liturgy. The dossier does not specifically evidence statues or the strong claim that both images and statues were warmly embraced and actively used as focal points.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier reports medieval Catholicism expected miracles and healings but did not treat prophecy or tongues as normative ongoing gifts, and Templar devotion centered on sacraments and relics rather than Pentecostal manifestations.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier ties the 1129 order to Bernard of Clairvaux, who rejected the Immaculate Conception, and reports medieval Catholics venerated Mary while holding she was born with original sin. Her ever-virginity and divine motherhood are assumed.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Templar devotional evidence explicitly documents veneration of the Virgin Mary and saints whose intercession was sought in the order's chapels, and the dossier states the Templars asked their prayers as members of Christ's body.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier attributes to the order Catholic eschatology rejecting a pre-tribulation rapture and treating tribulation as ongoing, and the Primitive Rule's penitential piety supports this. The specific modern rapture denial is applied by inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The Primitive Rule's suffrages for deceased brethren presuppose purification before the beatific vision, and the dossier reports medieval Catholic teaching on particular judgment followed by heaven or temporary purifying punishment. Direct Templar formulation is absent.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier states directly that medieval Catholic doctrine held hell to be eternal conscious punishment and that the Templars shared this dogma as obedient members; Templar religious life was oriented toward eternal salvation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Bernardine ethics ground the Templars' moral code in the Church's objective moral order, and the dossier describes Catholic natural-law conscience guided by Church teaching. The exact natural-law framing is inferred from Bernardine and Catholic sources.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Leaning",
+      "flags": ["thin_context", "inference_only"],
+      "rationale": "Only one generic excerpt says medieval exegesis commonly read six days literally and held a recent chronology. It neither cites Templar teaching nor supports the specific six-to-ten-thousand-year claim, and the dossier notes no qualification.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The Bernardine study says armed service was justified under the Church's conditions of just warfare, and the Primitive Rule places Templar arms under obedience and discipline rather than unconditional holy war. Full just-war criteria are not spelled out.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The Primitive Rule binds Templars to chastity and religious discipline, and the dossier states medieval Catholic moral theology treated same-sex desire and acts as gravely sinful, shared through Templar Catholic formation. No Templar-specific treatment of attraction is quoted.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier reports medieval Catholic exegesis treating Scripture and natural science as two books of truth to be harmonized, and Templar sources read Scripture within Catholic tradition. Adjusting biblical interpretation to established scientific facts is inferred rather than directly documented.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Primitive Rule organizes Templar life around prayers, Mass, confession and chapter, and the Glasgow study identifies liturgy, sacraments and worship as the order's spiritual core. The dossier presents sacramental worship as central, with no qualification.",
+      "reviewer_confidence": "high"
+    }
+  ],
+  "overall_notes": "Ratings assess the order's firmness of stance from packet evidence only. Several ratings rest on contextual attribution to medieval Catholicism because direct Templar formulations are absent; these are marked inference_only rather than treated as evidence-quality judgments."
+}

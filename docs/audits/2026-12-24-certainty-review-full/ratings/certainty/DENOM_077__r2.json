@@ -1,0 +1,218 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_077",
+  "reviewer_label": "r2",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Two independent sources, including the Molokans' own 1805 petition to the Tsar, explicitly confess one God as Father, Son, and Holy Spirit. The Trinitarian confession is clear, official, and unqualified in the dossier.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Clay identifies Scripture as the Molokans' supreme authority for faith and life, and their 1805 petition explicitly places obedience to Scripture above Orthodox traditions and rituals. This is a core, consistently attested identity mark.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Leaning",
+      "flags": ["thin_context"],
+      "rationale": "The dossier clearly attests divine inspiration and full trust in Scripture, but it never states verbal inerrancy or that every word is error-free. The stricter recorded formulation is plausible but only thinly supported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Clay documents continuing prophetic and apocalyptic discourse among Molokan-Jumpers and notes that biblicism subjects prophecy to Scripture; Livanov describes inspired teaching under strict biblical norms. The continuation is attested, though the dossier rests heavily on the Jumper wing.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Clay describes self-governing congregations where local elders guide biblical interpretation, and Livanov shows the gathered community reading and applying Scripture together. The local-community locus is well supported, though leadership appears concentrated in elders rather than the whole assembly.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context"],
+      "rationale": "The 1805 petition confesses Christ's death as decisive victory over sin and death, and the church-history summary stresses inward faith in his redemptive work. The specific note of triumph over evil powers is implied rather than stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The Greek and Eastern Churches stresses free inward faith responding to God's offer, and Livanov reports that God gives the Gospel to all who may freely accept or reject it. The emphasis on natural capacity is implied, not directly stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Both sources present salvation as inward renewal and faith expressed in love and good deeds, explicitly contrasting this with forensic imputation. Livanov's account of strict conduct corroborates a transformed life, though lifelong cooperation is not spelled out.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The 1805 petition and the church-history summary both ground salvation in personal faith and inward repentance apart from Orthodox sacramental mediation. However, the option's added claim that baptism is a symbolic act after salvation clashes with Molokan rejection of water baptism.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Both the petition and the church-history summary confess Christ as the only Savior and faith as the inward means of salvation. The specific denial of any post-mortem opportunity is not directly attested, leaving a scope gap.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Clay describes gathered congregations of believers rejecting Orthodox hierarchy and buildings, and the World Religions entry confirms autonomous local congregations. The option's reference to members having been baptized sits uneasily with Molokan rejection of water baptism, a qualification.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The 1805 petition rejects Orthodox episcopal hierarchy and succession, professing Scripture as sole guide. Clay confirms Molokans discarded Orthodox priesthood and bishops, with local pastoral leadership arising without any succession claims. The denial is clear and consistent.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The petition affirms direct access to God through Christ alone without Orthodox priests or saints as mediators, and the church-history summary depicts immediate inward faith needing no visible priestly mediation. Both sources state the stance plainly.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Clay records Molokans withdrawing from the Orthodox Church because they judged its worship and teaching corrupted, and the World Religions entry situates this separation in rejection of icon veneration and sacraments. The principle is inferred from their historical act of separation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The 1805 petition confesses Spirit baptism while rejecting water baptism as an outward ritual, and Clay confirms Molokans rejected Orthodox sacraments including water baptism in favor of inward spiritual rebirth. The stance is explicitly and consistently attested.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Molokan petition states they do not baptize with water, having received spiritual baptism through faith and repentance, and Clay confirms no water baptismal rite exists among them. The recorded practice is explicit and corroborated.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Breyfogle depicts heartfelt, vocal, structured worship; Livanov describes orderly meetings with loud psalm singing and earnest prayer. Both sincerity and vocal expressiveness are attested, though the option's dancing and clapping exceed what the dossier explicitly reports.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Clay identifies icon rejection as central to Molokan origins, and the Iran and Caucasus article documents rejection of icons and the cross in both worship and private devotion. The dossier presents strict avoidance as a settled, defining stance.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Leaning",
+      "flags": ["thin_context"],
+      "rationale": "Clay treats ecstatic jumping as a minority offshoot and mainline worship as orderly; Livanov describes disciplined worship with inspired utterance tested communally. Order is clear, but the dossier does not show mainline Molokans actively practicing tongues, healing, or all the gifts.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context"],
+      "rationale": "The church-history summary acknowledges Jesus born of Mary while rejecting her veneration or mediation, and Livanov shows no Marian cult. The specific claims that she had other children and is not Mother of God are not directly attested.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Breyfogle shows worship directed solely to God with no invocation of saints or angels, and Livanov notes rejection of saint veneration and relics, honoring biblical figures only as moral examples. The consciousness of departed saints in heaven is not addressed.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "Clay locates tribulation in present suffering among Molokan-Jumpers, and Livanov records their sense of living amid trials while awaiting deliverance. Neither source addresses a rapture or seven-year tribulation, so the denial is inferred rather than stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The church-history summary affirms the soul's conscious hope in God after death, and Livanov reports funeral and memorial practice presupposing the departed are already conscious with God. Immediacy and absence of purification are implied rather than taught explicitly, leaving some scope limitation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The church-history summary says the Molokan confession retains final judgment and the eternal destiny of the wicked, and Livanov reports preaching on future judgment and eternal punishment for unrepentant sinners. Eternal conscious suffering is a reasonable specification, though not stated verbatim.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Clay identifies Scripture as the Molokans' supreme authority for faith and life, and the 1805 petition makes the Bible the rule for faith and conduct above Orthodox traditions. Sufficiency for every ethical situation is not expressly stated but follows closely.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The World Religions overview describes Molokans interpreting Scripture spiritually without young-earth literalism, and the dossier draws the conclusion that Genesis functions as inspired theological narrative. This is a contextual inference without a direct Molokan statement, so the level remains Pretty Sure.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Clay documents pacifism and refusal of military service among Molokan-Jumpers, and Livanov notes Molokan refusal of oaths and military service as incompatible with Christ's teaching. The sources support the stance, though the first is limited to the Jumper wing.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Leaning",
+      "flags": ["thin_context"],
+      "rationale": "Only one unattributed assertion supports this item: Molokan biblical morality condemns same-sex conduct and treats disordered desire itself as sinful. No primary or named source is given, so the strict inclusion of attraction is thinly evidenced, though consistent with their purity ethic.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Leaning",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Clay and the church-history summary show Molokans reading Scripture spiritually and not literalistically, but neither says the narratives are purely symbolic metaphors or not history at all. The dossier supports spiritual interpretation, not this stronger absolute formulation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Clay describes communities separated from Orthodox worldliness and pursuing sober holiness and mutual discipline, and Livanov details abstention from tobacco, alcohol, oath-taking, and worldly amusements. Both sources strongly attest a strict separatism, matching the recorded option.",
+      "reviewer_confidence": "high"
+    }
+  ],
+  "overall_notes": "Several items (SAL_08, CHR_01) embed baptismal assumptions conflicting with Molokan rejection of water baptism. Verbal inerrancy, Genesis framework, and rapture denial rest on inference; ETH_09, ESC_02, and WOR_08 have thin dossiers."
+}

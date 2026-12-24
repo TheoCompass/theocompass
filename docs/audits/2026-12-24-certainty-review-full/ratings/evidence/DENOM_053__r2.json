@@ -1,0 +1,278 @@
+{
+  "role": "evidence",
+  "denomination_id": "DENOM_053",
+  "reviewer_label": "r2",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The SSPX declaration explicitly confesses one God in three distinct, equal divine persons, exactly matching the selected option, and CMRI's primary theological position independently affirms Triune faith. Both are traditionalist Catholic bodies, not sede vacante-specific, but the doctrine is identical.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The sources establish traditionalist deference to magisterial tradition over Vatican II, but none states that Scripture and Tradition are jointly interpreted by the teaching office; that specific two-source formulation is inferred from general authority claims.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "CMRI and SSPV are described as defending traditional doctrine on Scripture against modernism, but no citation mentions verbal inspiration or inerrancy; the selected wording is inferred from a general anti-modernist stance.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "Citations only say the sources present traditional Catholic teaching on revelation; neither closed public revelation nor continuing private guidance is mentioned, so the specific twofold answer is asserted without a demonstrated link.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Pivarunas explains papal and episcopal authority and infallibility, CMRI asserts the Church's traditional magisterial authority, and Wikipedia notes the true teaching office continues; historic succession and exclusivity are only implied.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "Citations mention redemptive satisfaction and sacrifice, and the Ottaviani critique concerns the Mass, not atonement; none states that the Cross restores God's offended honour, so the Anselmian honour framing is supplied by the assessor.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "SSPX explicitly affirms grace and human cooperation against Lutheranism, matching the core answer, and CMRI adds traditional soteriology; the qualifying phrase 'weakened will' is not stated but follows closely from the cooperation claim.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "SSPX is described as teaching justification through grace and good works, but the option's defining claim of inward transformation rather than legal declaration is not stated; only the cooperation and works half is explicitly covered.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "SSPX and CMRI explicitly list faith, grace, baptism and sacraments as necessary for salvation; active love and ongoing repentance are not mentioned, a minor gap in an otherwise direct match.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_14",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "indirect",
+      "flags": ["single_source", "partial_coverage", "inference_overreach"],
+      "rationale": "The lone SSPX declaration stresses the Church's necessity for salvation and mission; it does not say explicit conscious faith before death is strictly required or exclude post-death chances, so the exclusive claim overreaches.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "Pivarunas and CMRI support a visible Catholic Church claiming exclusive truth and authority; 'Christ's body' is nowhere mentioned, and the global-institution description is only implied from the word 'Catholic'.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "CMRI is said to defend validly ordained bishops and the sacramental order, and Wikipedia covers episcopal succession and valid bishops; support is strong for succession's necessity, but 'unbroken from the apostles' is only implied.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "CMRI and SSPV support ordained priests as necessary channels of grace, but neither mentions Christ's unique mediation or the intercession of heavenly saints, leaving two parts of the selected option unsupported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_19",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Pivarunas and SSPV explicitly ground separation from the post-conciliar hierarchy in its doctrinal errors and describe a duty to separate from modernism; the general criterion about officially teaching or tolerating significant error is a close restatement.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "CMRI explicitly affirms baptismal regeneration, supporting new birth and forgiveness, though the immediacy of grace 'the moment water is applied' is not spelled out; the Ottaviani citation concerns the Mass, not baptism, adding little.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_03",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "CMRI's primary statement explicitly includes baptism of infants and converts, matching both parts of the selected option, and SSPV's traditionalist sacramental discipline corroborates; no material gap appears in the dossier.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "Ottaviani and CMRI support reverence and the sacrificial character of traditional worship, but the claim that emotion and personal experience are discouraged in favour of objective truth is not stated; it is inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "CMRI and SSPV explicitly defend sacred images and devotional practices against iconoclasm, endorsing their use; the distinction between flat images and statues is not detailed, though both fall under sacred images.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Sources explicitly reject charismatic and Pentecostal novelties, supporting the expectation that prophecy and tongues are not pursued; the qualifier that God may still act or heal is not addressed by either citation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "CMRI explicitly covers Mary's divine motherhood, perpetual virginity and devotion; the Immaculate Conception ('born without sin') is not mentioned in the description, and Pivarunas adds only general Marian devotion.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "CMRI explicitly affirms Mary and the saints as honored and interceding for the faithful, and Pivarunas places Marian and saintly devotion within traditional Catholic practice, covering the selected option directly.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The citations only gesture at traditional eschatology and the Church's present trials; neither mentions a rapture, a seven-year tribulation, or a single return and resurrection, so the denial is inferred from a general label.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "SSPV is described as upholding particular judgment, heaven and purgatory, matching immediate judgment and temporary purification, and CMRI adds general judgment doctrine; immediacy and temporariness are implied rather than stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "CMRI's primary theological position explicitly affirms eternal conscious punishment for unrepentant sinners, matching the selected option, and SSPV corroborates eternal consequences for the wicked; the support is direct and adequately covers the stance.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "SSPV's natural-law language supports an innate moral order, and CMRI's rejection of private judgment supports Church guidance; conscience and reason applying that order are not mentioned, so the full option is inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "other"],
+      "rationale": "Sources only oppose evolutionist and modernist errors; neither mentions six literal days, a young earth, or an old universe with special creation. The two selected options are mutually incompatible, and the citations support neither age claim.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "CMRI is said not to adopt pacifism or holy war and SSPV invokes justice and civic duty, implying a just-war stance; the strict conditions of legitimate authority, just cause, last resort and just conduct are not stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "Both citations affirm traditional Catholic sexual morality and chastity against modern permissiveness, supporting the condemnation of acts; the distinction that same-sex attraction itself is non-sinful temptation is nowhere stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "Sources are described as affirming traditional Catholic teaching on Scripture and science and opposing modernist criticism, but they do not state that biblical interpretation should be adjusted to harmonize with established science; that method is inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "CMRI explicitly presents the Christian life as sacramental participation in the Church's traditional worship and grace, directly matching the selected option, and SSPV corroborates describing Catholic life through sacraments, prayer and traditional discipline.",
+      "reviewer_confidence": "high"
+    }
+  ],
+  "overall_notes": "Most items rely on two generic traditionalist sources (CMRI, SSPV) whose descriptions name the doctrinal locus rather than state the option. Grades 4 are reserved for explicit matches; specific qualifiers (inerrancy, private revelation, immediacy, age of creation) usually go unsupported. ETH_05 selects two incompatible options."
+}

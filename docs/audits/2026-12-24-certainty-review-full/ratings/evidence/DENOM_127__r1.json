@@ -1,0 +1,278 @@
+{
+  "role": "evidence",
+  "denomination_id": "DENOM_127",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Jerusalem Declaration's Trinitarian confession of one God as Father, Son and Holy Spirit directly states the selected option. The citation adequately supports the stance without needing further inference.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The cited Jerusalem Declaration receives Scripture as God's Word written, interpreted within the creeds and early Church consensus. That directly matches the selected answer's subordination of Scripture to confessional consensus, with only minor wording differences.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage", "single_source"],
+      "rationale": "The declaration's phrase 'Spirit speaking through the words of human authors' supports divine guidance through human authors. It does not explicitly state that every word is inerrant or that authors' personalities and styles are preserved, leaving that part of the option inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "single_source", "inference_unstated"],
+      "rationale": "The Jerusalem Declaration says God's people are led by the Spirit through Scripture rather than new prophecies, which supports subjection to Scripture. It does not clearly affirm that prophetic gifts continue today; that half rests only on the reviewer's unsourced inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage", "single_source"],
+      "rationale": "The declaration treats historic creeds and confessions as the Church's authoritative reading of Scripture, supporting confessional guidance. The option's additional claim that Scripture interprets itself is not addressed by the cited passage.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "single_source", "inference_unstated"],
+      "rationale": "The Nairobi Communique centers the Gospel on Christ's atoning death and resurrection, which supports a general atonement theology. It does not state the specific penal-substitution claim that Christ bore legal punishment and divine wrath, so that important step is inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The cited sources affirm sovereign grace, election and conversion as the fruit of grace. They do not detail either option's specific model of restored will, universal sufficient grace or guaranteed effective grace for the elect, leaving the precise answer inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "direct",
+      "flags": ["partial_coverage", "single_source"],
+      "rationale": "The declaration directly affirms justification by grace through faith in Christ alone, supporting the shared core. It says nothing about whether that declaration is permanent or conditional, and the two selected options contradict each other on that point.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage", "single_source"],
+      "rationale": "The declaration makes saving faith in Christ alone central and says faith is received through word and sacrament, supporting both selected emphases. It does not explicitly say baptism and communion fail to save or merely confirm promises, leaving that nuance partly inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage", "single_source"],
+      "rationale": "The declaration's claim that Christ is the only name by which we must be saved directly supports Christian exclusivity. It does not explicitly address conscious faith before death or the absence of post-death opportunity, which are extensions of the cited formula.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Jerusalem Declaration defines the Church by faithful preaching of God's Word and right administration of the sacraments, directly matching the selected option's Gospel-and-sacrament criteria, with true discipleship as slight additional language.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "single_source"],
+      "rationale": "The declaration upholds the historic threefold ministry of bishops, priests and deacons as proper ordering, which supports episcopal order. It does not address an unbroken line from the apostles or the caveat that God may work outside it, so those parts remain inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage", "single_source"],
+      "rationale": "The declaration teaches Christ alone as mediator who ministers grace through the Church's ordained ministry and sacraments, directly covering the main clause. The added claim that departed saints are not prayed to is not covered by this citation.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_19",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "single_source"],
+      "rationale": "The declaration cites realignment from the Episcopal Church over failure to uphold biblical truth and Anglican order, a concrete precedent for separation over significant error. The general criterion of formal teaching or tolerated error is a modest generalization from that example.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The declaration, citing the Articles, treats baptism as a sign and seal of the Gospel rather than the cause of salvation. That directly supports the recorded stance that baptism does not save but seals God's promise, with the new-birth imagery implied.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_03",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage", "single_source"],
+      "rationale": "The declaration retains infant baptism as apostolic practice and upholds the 1662 Prayer Book and Articles, directly supporting infant baptism. It says nothing explicit about baptizing unbaptized converts, though that is implied by the same baptismal practice.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "source_contradicts"],
+      "rationale": "The sources support heartfelt sincerity within structured, Prayer Book worship and reject emotional or liturgical excess. They do not support the selected option favouring highly vocal, physically expressive worship; that half conflicts with the cited restraint and rests on no real evidence.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The declaration's appeal to the Articles and Prayer Book restrains images to signs rather than devotional aids, which supports rejecting images as aids to prayer. Permission for art as decoration is only implied and reinforced by an inferred claim, so coverage is partial.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The declaration commends the Holy Spirit's continuing ministry while requiring claims be tested by Scripture and church order, supporting ordered continuation. It does not name prophetic, tongue or healing gifts as active today; that specification depends on an unsourced claim about renewalist provinces.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The declaration honors Mary as Virgin Mother of God and refuses her invocation, supporting two elements. The claim that she later had other children appears only in the reviewer's inferred note, not in the cited primary text, so that part lacks direct support.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Jerusalem Declaration rejects invocation of saints, reserves prayer for God alone and honors the saints as examples, directly matching every element of the selected answer. This is explicit primary support.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The declaration's expectation of Christ's return rather than a separate rapture or future tribulation scheme supports the negative claim. The positive description of tribulation as the Church's ongoing experience comes only from an inferred note, not from the cited text.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The declaration confesses Christ's resurrection and the life of the world to come for those who die in him, supporting future resurrection hope. Immediate conscious presence with God is supplied only by the inferred reference to Anglican funeral theology, not by the cited text.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The declaration upholds the Prayer Book and Articles retaining Christ's judgment and eternal punishment for the impenitent, directly supporting eternal condemnation. Conscious suffering is a traditional specification supplied mainly by the inferred note rather than explicitly by the cited passage.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The declaration grounds Christian ethics in Holy Scripture and the moral commandments summarized in the creeds and Prayer Book, directly matching the answer's biblical moral law guided by historic confessions.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_05",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The declaration's confession of God as Creator is compatible with the two selected creation models but does not distinguish them. The claim that GAFCON permits both guided evolution and special creation rests on an inferred, unsourced assertion, so support is only indirect.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The declaration states that Anglican tradition permits Christians to serve in lawful wars only for just causes and under strict restraint, directly matching the selected position on conditional participation in warfare.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The declaration restricts marriage to one man and one woman and excludes same-sex unions, supporting condemnation of homosexual acts. It does not resolve whether attraction is itself sinful; the answer selects both contradictory options on that point, so coverage is partial.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The declaration's statement that Scripture is God's true Word, sufficient for salvation and read with the creeds barely addresses science. The claim that GAFCON evangelicals practice both harmonization and contextual reading is only an inferred generalization, and the two selected options conflict methodologically.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The declaration calls Anglicans to gospel faithfulness and disciple-making, supporting the mission half of the answer. Contending for the faith once delivered supports orthodox doctrine, but knowing Jesus personally and true worship are less directly covered, leaving minor gaps.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "Assessments rest on the dossier descriptions only. Primary Jerusalem Declaration citations directly support Trinitarian, scriptural, church-order, worship-regulation, moral and just-war stances. Grade 2 items typically rely on an inferred note to supply a specific mechanism or caveat not stated in the primary source; several multi-option answers select mutually contradictory options that no citation reconciles."
+}

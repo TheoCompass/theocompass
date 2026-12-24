@@ -1,0 +1,278 @@
+{
+  "role": "evidence",
+  "denomination_id": "DENOM_186",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "Britannica mentions a Latter Day Saint plurality of gods, which only loosely implies three distinct beings; it never states perfect unity of purpose. The MRM entry description is too general to cover the answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "MRM explicitly reports continuing prophetic revelation through living leaders and new scriptures; the Wikipedia overview likewise cites continuing revelation and an open, restorationist canon. Both cover the stance; the Bible's continued authority is only implicit.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Springer history explicitly describes humanly worded, divinely inspired scripture, matching the answer. Wikipedia's phrase about prophetic guidance rather than strict verbal dictation supports the same point more loosely. Both are secondary but consistent.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_07",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "MRM reports continuing prophetic revelation and new scripture added beyond the Bible; Wikipedia confirms an open scriptural canon. Continuing new scripture is explicit, though its equality in authority with the Bible is only implied.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_09",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "MRM identifies the prophet-president as the divinely chosen authoritative interpreter of scripture and doctrine; Britannica describes governance under a prophetic leader claiming divine authority to interpret doctrine. Both directly support the prophetic interpreter, though neither mentions a governing body.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_03",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The sources say Christ's atonement satisfies divine justice and mention salvation through obedience; neither states the stronger penal-substitution claim that He bore punishment as a legal substitute. The quoted Latter Day Saint material is also generic rather than movement-specific.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "Both sources support human agency and obedience to gospel covenants, which fits the answer's emphasis on human capacity. Neither states that people naturally can believe without a special inward work of God; that key clause is the reviewer's inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Wikipedia's Articles of Faith entry states salvation by grace after all one can do through obedience; its Mormon fundamentalism overview says justification requires grace plus strict gospel obedience. Both explicitly cover the answer's grace-plus-obedience structure.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_08",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "MRM's FLDS profile explicitly lists faith, repentance, baptism, temple ordinances, and plural marriage as required for exaltation. The Springer history confirms temple ceremonies and celestial marriage as essential. Together they directly cover the selected answer, though both are secondary.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_14",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Both sources explicitly describe baptism for the dead and postmortem gospel opportunities, covering the answer's distinctive exception. The prior claim that explicit faith in Christ is required is implied by the salvation scheme rather than stated; a minor gap.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "MRM identifies the movement as the restored true church, claiming LDS leaders fell by abandoning plural marriage; Britannica likewise describes a restorationist sect claiming to be the true church restored through Joseph Smith. Both directly support the selected answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_09",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Both citations state that true priesthood authority was lost and had to be restored. MRM frames the loss narrowly as occurring through the 1890 polygamy ban rather than the historic episcopate, yet the answer's core denial and restoration claim is explicit.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "MRM describes reliance on a restored earthly priesthood led by a prophetic president; Wikipedia describes priesthood authority and ordinances as channels of Christ's mediation. The restored-priesthood mediation is explicit, but the denial of departed saints' intercession is not stated in either citation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_19",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "MRM explains the fundamentalists' separation from the LDS Church over its 1890 rejection of plural marriage; Britannica presents the founding as departure from a fallen church to restore true Mormon practice. Both directly support separation to join a restored body.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_02",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Wikipedia describes baptism as the covenant ordinance through which repentant believers receive remission of sins; Springer calls it an essential ordinance conveying forgiveness and covenant membership. Both directly support the answer, though the claim that baptism has no inherent power is not stated.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_03",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Wikipedia records baptizing accountable children and adult converts after repentance; Springer notes baptism of accountable persons and rejection of infant baptism. Both explicitly support the selected answer's recipient criteria, though neither specifies how accountability is determined.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "direct",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "Britannica describes sober services of sermons and hymns, and MRM depicts highly controlled, strictly reverent worship under male priesthood leaders. Those support the reverent style, but neither states that emotion is discouraged or that objective truth is the worship focus.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Britannica explicitly notes the movement's rejection of religious images and statues in worship spaces. Wikipedia's citation reasons from the absence of image veneration, which is weaker. The core stance is explicitly supported, though the allowance for educational images outside church is not mentioned.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Wikipedia's Articles of Faith summary explicitly affirms continuation of spiritual gifts, including revelation, healing, and tongues, in orderly worship; its Mormon fundamentalism overview describes charismatic gifts under prophetic oversight and orderly worship. Both elements of the answer are directly covered.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Both sources support Mary as Jesus' mortal mother who is not prayed to or worshipped. Neither mentions that she later had other children normally, and the Wikipedia citation reasons partly from silence; that additional clause remains unsupported.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_21",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The citations describe a spirit world without prayer to saints, which supports the denial of special reverence. They do not state that the dead are conscious in God's presence or lack intercessory power; that first clause exceeds the cited spirit-world concept.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Wikipedia presents Christ's second coming as a single future event without a pretribulational rapture; Springer notes expectation of gathering and tribulation before Christ's millennial coming. Both directly support enduring tribulation rather than being removed before it.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_06",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Wikipedia's Articles of Faith summary describes a spirit world where the dead await resurrection and continue gospel learning; its Mormon fundamentalism overview calls it a temporary realm of learning and missionary service. Both elements of the selected answer are explicitly supported by secondary sources.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_07",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Wikipedia distinguishes temporary hell and spirit-prison suffering from eternal outer darkness; its Mormon fundamentalism overview describes temporary punishment followed by graded glory in the resurrection. Both directly support the selected answer's temporary suffering and lesser glory.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "Both sources ground morality in biblical commands plus prophetic teaching, which supports scriptural authority but adds ongoing prophetic guidance beyond Scripture. The recorded answer's exclusivity, the Bible's explicit commands and principles alone, is therefore not supported and is partly undercut.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "MRM describes literal Latter Day Saint creationism and rejection of evolutionary human origins; Springer documents conservative literalist creationism and suspicion of secular science. Neither states six literal twenty-four-hour days or a six-to-ten-thousand-year timeline; those specifics are inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "Springer situates civic obedience in Latter Day Saint respect for government and conscience; Wikipedia notes isolationist, law-abiding, non-pacifist communities. Those support willingness to serve but do not state that military service is optional and refusal permitted as individual conscience; that liberty is inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "Both sources describe rejection of homosexual relations, practice, and unions, supporting condemnation of the acts. Neither states that same-sex attraction itself is a culpable sin of the heart requiring deliverance; that extension from acts to desires is the reviewer's inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "MRM notes a literal reading of Genesis and rejection of evolutionary science for scriptural creation; Springer documents literalist creationism and resistance to modern biblical criticism and secular science. Both directly support the literalist stance, though full historical inerrancy is only implied.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "MET_04",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "MRM describes isolated, high-control communities organized around strict holiness and separation from broader society; Springer analyzes separatist communal life pursuing purity and celestial marriage. Both explicitly support separation from worldly corruption as the movement's understanding of Christian life.",
+      "reviewer_confidence": "high"
+    }
+  ],
+  "overall_notes": "All thirty items rest on secondary descriptions (Wikipedia, Britannica, MRM, Springer), so explicit coverage supports grade 3 but not 4. Several answers bundle movement-specific claims—penal substitution, emotion norms, Mary's later children, same-sex attraction as sin, six-day young creation, conscience-based military refusal—that the cited summaries do not state. Generic Latter Day Saint citations weaken movement-specific items."
+}

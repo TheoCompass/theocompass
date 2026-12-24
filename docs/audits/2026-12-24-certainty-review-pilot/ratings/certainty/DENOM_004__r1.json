@@ -1,0 +1,218 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_004",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Leaning",
+      "flags": ["mixed_or_contested", "inference_only"],
+      "rationale": "Epiphanius and Jerome attest one God and his Son, supporting binitarian subordinationism, but the packet selects three conflicting options, Trinitarian, binitarian, and unitarian, and explicitly leaves the Spirit's status open.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Leaning",
+      "flags": ["inference_only"],
+      "rationale": "Epiphanius attests acceptance of both Testaments and Hebrew Law and Gospel, yet the conclusion that Scripture alone is completely trustworthy rests on a contextual inference about a sect lacking bishops or a creedal tradition.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "Epiphanius does not detail the Nazarenes' theory of inspiration and Jerome is silent; plenary verbal guidance is inferred from reverence for the Hebrew Law and Gospel, so the specific inerrancy description is thinly supported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Not Sure",
+      "flags": ["thin_context", "inference_only"],
+      "rationale": "Both ancient witnesses are silent about continuing prophecy or rare supernatural gifts among the Nazarenes; absence of reports is weak grounds for the specific claim that gifts were rare and cautiously treated.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Leaning",
+      "flags": ["inference_only"],
+      "rationale": "Epiphanius describes Torah-observant synagogues reading Hebrew Scripture, which situates interpretation locally, but the explicit claim that the local community definitively interprets Scripture is an inference not directly attested.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Not Sure",
+      "flags": ["mixed_or_contested", "thin_context", "inference_only"],
+      "rationale": "The packet expressly says the sources attest Christ's death and resurrection but no atonement mechanism, leaving penal substitution, victory and honor restoration all possible; selecting all three yields no firm recorded stance.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Leaning",
+      "flags": ["inference_only"],
+      "rationale": "Law observance alongside faith in Christ suggests synergy rather than monergism, but the precise claim that a weakened will must cooperate with grace is inferred from Torah piety, not from any stated teaching on predestination and free will.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Epiphanius reports that Nazarenes treated circumcision and Law-keeping as necessary, which reasonably supports grace completed by obedience, though the specific justification formula is the packet's inference from that practice.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Not Sure",
+      "flags": ["mixed_or_contested", "thin_context", "inference_only"],
+      "rationale": "Epiphanius and Jerome do not itemize conditions for salvation, and the recorded answer combines three competing options, baptismal, faith working through love, and faith alone; the packet says all remain possible, so certainty is genuinely unclear.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Leaning",
+      "flags": ["inference_only"],
+      "rationale": "The sources attest Jesus as Virgin-born Son and Messiah, which implies he was central to salvation, but the exclusive claim that conscious faith in him is strictly required is inferred and the dossier notes Law-tied hope.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "Torah-observant Nazarenes evidently formed a visible covenant community, yet the further claim that the Church is both visible community and invisible elect is the packet's contextual fit, with the invisible-elect element unattested in the sources.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Nothing in Epiphanius or Jerome records Nazarenes claiming apostolic episcopal succession; their identity rested on Torah and Hebrew Gospel, so independence from such a line is strongly implied, though the wording irrelevant is an inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Jewish monotheism and synagogue prayer without any priestly or saintly patrons strongly suggest direct access to God, though the specifically Christian formula Christ alone mediates, every believer has direct access is inferred rather than stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Leaning",
+      "flags": ["inference_only"],
+      "rationale": "The Nazarenes plainly separated from law-free churches over Torah observance, but that they regarded the other churches as teaching significant doctrinal error, and therefore justified separation on that criterion, is the packet's inference about motive.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "Epiphanius does not describe Nazarene baptismal theology; the claim that baptism is the appointed moment of forgiveness is a contextual inference from Jewish purification, proselyte immersion and Gospel teaching, which the packet itself calls probable.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Infants in this Torah-observant community received circumcision, while baptism was the immersion of Gentile converts and repentant believers; that baptism was reserved for a conscious personal profession is therefore strongly implied, though not directly attested.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Epiphanius portrays structured synagogue-style Sabbath prayer and Hebrew Scripture reading, strongly implying that truth and order led worship, though the specific judgment that emotions are valid and welcome is inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Strict Torah observance included the Decalogue's ban on carved images, and Jewish aniconism shaped Nazarene worship, strongly suggesting avoidance of divine images; extending that to all images of Jesus is the packet's contextual inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Not Sure",
+      "flags": ["thin_context", "inference_only"],
+      "rationale": "Both ancient witnesses are silent about prophecy, tongues and healing among the Nazarenes; the expectation of ordered spiritual gifts is inferred merely from their acceptance of both Testaments, so the dossier cannot establish the stance.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Leaning",
+      "flags": ["mixed_or_contested", "inference_only"],
+      "rationale": "Jerome attests birth from the Virgin Mary and Torah-observant monotheism excludes prayer to her, but the recorded answer combines both later-children and ever-virgin options, and the packet says the brothers' status is unstated, leaving both possible.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Nazarene worship retained Jewish prayer to one God, with no evidence of invoking Mary or saints, strongly implying that Mary and the saints were honored as examples only and prayer was reserved for God.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "Epiphanius and Jerome say nothing about a rapture; the claim that tribulation is the Church's ongoing experience is inferred from the flight to Pella and Roman-era pressures, a plausible but thin contextual basis.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "Both sources are silent on the intermediate state; unconscious sleep until bodily resurrection is inferred from a Second Temple Jewish framework and resurrection hope, a plausible but thin basis for the specific claim.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "Epiphanius and Jerome record no teaching on hell's duration; eternal conscious punishment is inferred from Matthew's warnings and Jewish retribution beliefs, which the packet treats as shaping Nazarene expectations, a thin but plausible basis.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Epiphanius presents Nazarenes as strict Torah observers basing ethics on Hebrew Mosaic commandments, which strongly supports Scripture's explicit commands as their moral standard, though the exclusive alone is the packet's inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "Epiphanius does not record their view of creation's chronology; six literal days is a contextual inference from literal Genesis reading, and the recent young-earth timeframe is especially unaddressed, so the stance is only moderately indicated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Not Sure",
+      "flags": ["thin_context", "inference_only"],
+      "rationale": "Neither ancient witness says anything about military service or warfare; the just-war position is inferred from Jewish heritage and the non-pacifist flight to Pella, which does not establish the specific strict-justice conditions.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Torah observance included Levitical prohibitions of same-sex intercourse, and ancient Jewish anthropology treated such desires as disordered, strongly supporting condemnation of both acts and desires, though the precise formulation is inferred from that framework.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Leaning",
+      "flags": ["inference_only"],
+      "rationale": "Nazarenes read Hebrew Scripture literally and received it as God's reliable instruction, which suggests trust in its history and cosmology, but Epiphanius and Jerome never address modern science, so the accuracy-as-written claim is inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Epiphanius portrays strict Law-keepers whose circumcision, Sabbath and feast observance separated them from Gentile churches, strongly indicating a disciplined pursuit of covenant holiness, though the separation-from-worldly-corruption framing is the packet's contextual inference.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "The dossier rests on Epiphanius and Jerome plus contextual inferences about a Torah-observant Jewish Christian sect. Many recorded answers are highly specific or combine conflicting options, so certainty is often Leaning; several items are Not Sure because the witnesses are silent."
+}

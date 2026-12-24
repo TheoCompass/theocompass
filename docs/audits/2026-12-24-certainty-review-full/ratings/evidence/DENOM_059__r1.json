@@ -1,0 +1,278 @@
+{
+  "role": "evidence",
+  "denomination_id": "DENOM_059",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "evidence_grade": 0,
+      "support": "contradicts",
+      "basis": "direct",
+      "flags": ["source_contradicts", "citation_mismatch"],
+      "rationale": "The cited sources describe the Army of Mary's distinctive Quaternity teaching as opposed to Catholic Trinitarianism; none states that the group holds the recorded answer. Ouellet explicitly denounces that teaching, so the basis contradicts the recorded stance.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The World Religions profiles explicitly report new revelations supplementing Scripture and tradition and the founder's continuing apparitions, while Wikipedia notes revelations beyond Scripture. This directly supports ongoing revelation, though equal authority with Scripture and modern prophets are not stated explicitly.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["inference_unstated", "inference_overreach"],
+      "rationale": "Both World Religions pieces describe only the movement's Catholic heritage and conservative framing; one description itself says this is 'implying' a traditional view. Neither states biblical inerrancy or the every-word guidance mechanism, so the link to the recorded answer is an unsupported reviewer inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The Giguère profile documents her mystical teachings and Amsterdam apparitions as authoritative channels of new revelation, and Wikipedia notes the movement's claimed revelations. This supports continuing authoritative prophecy, though the broader claim that all spiritual gifts continue is not covered.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated", "source_hostile_or_polemic"],
+      "rationale": "Ouellet's hostile pastoral critique says adherents follow the founder's private revelations over Church teaching, and the profile points to her apparitions as an interpretive source. This supports a divinely chosen messenger's authority indirectly, but neither text explicitly makes her the definitive interpreter of Scripture.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "indirect",
+      "flags": ["single_source", "citation_mismatch", "source_hostile_or_polemic"],
+      "rationale": "The only citation is a hostile pastoral message said generally to set out Catholic teaching on redemption against the group's errors. Its description never mentions honor, satisfaction, or penal restoration, and it says nothing about what the Army of Mary actually teaches.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["citation_mismatch", "source_hostile_or_polemic", "partial_coverage"],
+      "rationale": "Ouellet's message explicitly defends Catholic teaching on grace and human cooperation, which matches the answer's substance, but frames it against the group's deviations. The World Religions survey supplies only general sacramental and moral context. The dossier does not show the group itself endorses this answer.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["source_hostile_or_polemic", "inference_unstated"],
+      "rationale": "Ouellet's message sets the movement's doctrines against Catholic justification teaching, so it may mark disagreement rather than support. The survey only situates the group within Catholic sacramental practice. Neither states inward transformation, love, or good works as the group's doctrine.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The sources support a Catholic sacramental life and faith working through love: Wikipedia mentions Mass and rosary devotion, and Ouellet insists on Catholic practice. They do not explicitly present baptism and communion as requirements for salvation, so the soteriological claim is partly inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_overreach", "source_hostile_or_polemic"],
+      "rationale": "The sources say Ouellet reaffirms salvation in Christ and Wikipedia calls the group traditionally Catholic on salvation. Neither supports the strong selected claim that conscious faith in this life is strictly required with no postmortem opportunity; that exclusivist detail is an important unsupported inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["inference_unstated", "partial_coverage"],
+      "rationale": "Both sources show the group identifying as a Marian movement within the Catholic Church rather than a restored church. That supports a visible churchly identity, but neither cites the group describing the Church as Christ's global body, so the ecclesiological details are inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["inference_unstated", "partial_coverage"],
+      "rationale": "The survey's silence about lost-and-restored apostolic authority and Wikipedia's context about acceptance of Catholic ordained ministry support continuity with Catholic orders. Neither states the selected nuance that episcopal succession is the normal pattern yet God may work outside it; the reviewer supplies that qualification.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "CHR_10",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "source_hostile_or_polemic"],
+      "rationale": "Ouellet critiques the founder's claimed unique mediation against Catholic understanding, and the profile documents apparitions treated as Mary's continuing mediation. These support concern with mediation and Marian devotion, but neither addresses the selected answer's ordained priesthood or prayers of departed saints.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_19",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["inference_unstated", "partial_coverage"],
+      "rationale": "The CCCB release, Arkansas Catholic explainer, and Wikipedia overview establish the 2007 doctrinal condemnation and schism. They document the leaders separating from Rome, but do not state the group's own normative criterion for when separation is required. The selected rule is therefore only indirectly supported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach", "partial_coverage"],
+      "rationale": "The only item is an unsourced reviewer inference that retaining Catholic baptism implies baptismal regeneration. It gives no written source, and it does not establish the stronger recorded claim that new birth and washing away sin occur at the exact moment water is applied.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_03",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["single_source", "other"],
+      "rationale": "The sole basis is a reviewer's inference, not a cited text, but it specifically asserts baptism is administered to children and converts in Catholic practice. That covers both groups in the answer, though the added Marian consecration is irrelevant and the inference is unsupported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_05",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "Both World Religions profiles support heartfelt, message-centred Marian devotion and structured devotional practice, including a sacred timeline. They do not explicitly describe the worship as organized, planned, and orderly, nor assert that heartfelt sincerity is required; the selected balance of emotion with structure is inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "The sole basis is a reviewer's inference that Marian statues and medals are central and venerated as vehicles of the Lady's messages. That covers three-dimensional statues, but flat images, icons, and paintings receive no support, leaving part of the selected option unsupported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The profile describes mystical teachings and apparitions as a prophetic, charismatic pattern, and Wikipedia notes prophetic character. This supports continuing prophecy, but not that tongues and healing are active, nor the careful structured order specified in the selected option; those elements are unstated reviewer additions.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "source_hostile_or_polemic"],
+      "rationale": "Ouellet reaffirms Catholic Marian doctrine against the group's reincarnation claim, while the two profiles show Mary at the movement's centre. The sources support Mary's centrality and Catholic Marian devotion, but do not explicitly enumerate the recorded sinless birth, divine motherhood, perpetual virginity, and invocation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "Ouellet contrasts authentic Catholic devotion to Mary and saints with the group's founder claims, and the survey places Mary and saints in an honoured role. Honouring is supported, but their active intercession is only inferred from general Catholic devotion, not explicitly stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach", "partial_coverage"],
+      "rationale": "The single inferred basis says the movement awaits the Lady's reign and avoids pre-tribulation rapture doctrine, but absence of that doctrine does not establish the positive selected answer. Ongoing tribulation, denial of a future seven-year period, and a single simultaneous return are not supported.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_06",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach", "partial_coverage"],
+      "rationale": "Invoking departed members and treating the founder as Mary returned supposedly implies a conscious intermediate state and purification, but that leap is unexplained. Immediate judgment, heaven, and temporary purgation are not stated; the inference supports at most some belief about the departed.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_07",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach", "partial_coverage"],
+      "rationale": "The sole item is an unsourced reviewer inference that the movement retains Catholic warnings about final judgment and eternal hell. That broadly matches, but no written source or stated evidence shows it teaches eternal conscious suffering, so the basis is a thin, undeveloped inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "indirect",
+      "flags": ["citation_mismatch", "source_hostile_or_polemic", "partial_coverage"],
+      "rationale": "Ouellet denounces the group as opposing Church moral authority, and the profile says the founder's teachings direct obedience and moral discernment. Neither states an innate moral order knowable by reason or conscience guided by the Church; the cited material may even cut against the answer.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "indirect",
+      "flags": ["citation_mismatch", "inference_overreach"],
+      "rationale": "Both citations say the sources offer no indication of a distinctive creationist or evolutionary doctrine and no developed account beyond Catholic background. They document silence, not the claim that God guided evolution or Genesis days are figurative; that stance is inferred from general context.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach", "citation_mismatch"],
+      "rationale": "The inferred basis argues from the absence of an anti-killing teaching and a focus on Marian prayer and founder obedience to acceptance of just-war conditions. That is a large, unexplained leap: neither just-war criteria nor willingness to serve in war appears in the stated basis.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_09",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach", "single_source"],
+      "rationale": "The sole basis is a hedged reviewer inference that the group 'likely retains' Catholic sexual ethics because its identity centres on Mariology. No written source shows the movement teaches this precise distinction, so the link from Marian identity to the selected answer is unsupported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "indirect",
+      "flags": ["citation_mismatch", "inference_overreach"],
+      "rationale": "The sources note no emphasis on critical biblical scholarship or science and no distinctive doctrine beyond conservative Catholic background. From that silence, the selected harmonization method and willingness to adjust biblical interpretation to established science do not follow; the stance is reviewer-inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The survey presents a Marian programme of prayer and consecration as central practice, and the Giguère profile describes sacramental Marian spirituality. These support liturgical devotion, but do not state that receiving grace through holy rites is the primary Christian life; that emphasis is partly inferred.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "Several items grade the Ouellet pastoral message as a hostile Catholic corrective rather than evidence of the group's own stance; inferred items generally lack written sources."
+}

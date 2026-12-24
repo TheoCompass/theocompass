@@ -1,0 +1,218 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_088",
+  "reviewer_label": "r2",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The dossier only infers inherited Trinitarianism from the absence of any recorded denial; no affirmative Picard teaching appears. That default is plausible but thinly supported, so the stance is more likely than not rather than firm.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Two excerpts indicate the sect prized immediate divine illumination over ecclesiastical teaching, and Cambridge scholarship places its chiliasm in this milieu. The stance is strongly indicated, though the claim that revelation may supersede Scripture is partly inferred.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "A single excerpt calls it likely that Free Spirit spiritualism viewed Scripture as human insight enhanced by the Spirit. That is an inference from the sect's broader spiritualism, with no direct Picard statement, so certainty is limited.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Leaders' direct inspiration and new prophetic utterance are attested within the chiliast milieu, and the Cambridge study supports ecstatic prophecy. Ongoing authoritative prophecy is strongly implied, though no formal Picard rule is quoted.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The dossier infers local communal interpretive authority solely from the sect's enclosed Spirit-filled brotherhood at Luznice. No direct evidence describes who interpreted Scripture, so the stance is more likely than not but weakly attested.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The dossier offers only a scholarly inference that the Picards probably treated the cross as spiritual symbol. Their spiritualizing and rejection of mediation make this plausible, but no direct Picard statement on atonement survives.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Their Edenic perfectionism and pursuit of restored innocence strongly imply salvation through human moral attainment rather than grace. The dossier's inference is coherent, though it does not quote a Picard rejection of divine grace.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "A single excerpt suggests justification was a transformative lifelong process, based on the Edenic restoration program. That is a plausible theological inference but not direct evidence, leaving the body's actual justification teaching ambiguous.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The excerpt states the Picards rejected church authority and sacraments and held salvation by following inner divine light rather than external rites. This is clearly attributed to them, though the dossier remains brief.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The dossier infers universalism and salvation as awakening not exclusive to Jesus from Free Spirit tendencies. No Picard text directly denies Jesus' exclusivity, so this is a plausible but limited inference from the sect's spiritualism.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Their gathered, semi-secluded perfected brotherhood at Luznice strongly implies a voluntary community of true believers. The practice is attested, though the specific covenantal definition is an inference rather than direct Picard teaching.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Rejection of ecclesiastical hierarchy and sacraments is attested, making an unbroken episcopal line seem irrelevant. The dossier expresses this as inference, so the stance is strongly indicated but not directly stated by a Picard source.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Mystical perfectionism seeking direct, unmediated communion with God is attested, strongly implying no external mediator or earthly priesthood. The final inference about mediators is not separately sourced, so some qualification remains.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "A single excerpt asserts inward union makes external divisions irrelevant and concludes formal separation does not matter. That is an inference from the sect's spiritualism rather than documented teaching, so the dossier supports only moderate certainty.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The Cyclopedia entry reports Picard rejecting sacramental rites in favor of primeval innocence, and the dossier infers external baptism was rejected. That is strong contextual support for inward-only baptism, though it remains an inference.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The same rejection of external sacraments implies physical water baptism was not practiced and no proper recipient existed. This follows closely from the attested anti-sacramental stance, though it is phrased as inference.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The dossier relies on hostile reports of ecstatic nudist gatherings, which most probably included vocal and physical expressiveness. The claims are contested and inferential, so the stance is more likely than not but not firmly established.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Radical Hussite iconoclasm shared by the Adamites implies all religious images were strictly avoided. The practice is well-attested in the wider movement, though the exact scope of Adamite rejection is inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Cambridge scholarship places ecstatic prophecy within the early Taborite milieu, and the sect's inner illumination supports freely exercised spiritual gifts. The stance is strongly indicated, though formal Picard endorsement of all listed gifts is not quoted.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The excerpt directly reports antinomian radicals rejected Marian invocation and perpetual virginity, treating Mary as Jesus' ordinary mother with other children. That is a clear, specific attribution, though the dossier is brief.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Rejection of saintly invocation is attested, supporting rejection of special reverence. But the claim that the blessed are conscious in God's presence is only a probable inference, so certainty in the combined answer is moderate.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The dossier infers from realized eschatology that rapture and tribulation were probably treated as spiritual symbols. Only one scholarly inference is offered, so the stance is plausible but not firmly established.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The dossier admits little evidence survives about Adamite afterlife belief and only probably infers immediate conscious presence with God from spiritualizing tendencies. This is a speculative inference, though more likely than not.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "Their spiritualizing of traditional eschatology implies hell was a metaphor for present suffering. That is a single inferential reading rather than recorded Picard teaching, so the dossier supports only limited certainty.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The excerpt attributes to the Picards reliance on direct inward leading of the Holy Spirit for ethics after rejecting church law and external sacraments. This fits their attested spiritualism, though it remains an inference from broad practice.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "The dossier infers recent creation from the Edenic restoration program, literal Genesis, and medieval chronology. Six literal twenty-four-hour days are not specifically attested, so the stance is plausible but qualified rather than firmly established.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The Picards withdrew quietly and were massacred without resistance, strongly implying a pacifist refusal of violence and military service. The stance is well-supported by reported conduct, though explicit teaching on military service is inferred.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context", "scope_or_qualification"],
+      "rationale": "No source records Adamite same-sex ethics, and the dossier only probably assumes retention of medieval condemnation. Medieval teaching condemned acts rather than culpable attraction, so the full selected wording is not well established.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "Literal Edenic restoration and medieval biblicism imply the Bible was accepted as historically and scientifically accurate, but that modern formulation is inferred from the sect's general approach. The dossier provides no direct Picard statement on scriptural accuracy.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Two excerpts, including a Cambridge study, locate the Adamites' pursuit of direct, unmediated union with God alongside mystical perfectionism and inner illumination. The core stance is strongly attested, with only minor inferential framing.",
+      "reviewer_confidence": "high"
+    }
+  ],
+  "overall_notes": "The dossier for this obscure medieval sect rests largely on contextual inference. Directly attested practices such as rejecting sacraments, invocation of saints, iconoclasm, and non-resistance support Pretty Sure ratings; single probable or inferred claims are rated Leaning."
+}

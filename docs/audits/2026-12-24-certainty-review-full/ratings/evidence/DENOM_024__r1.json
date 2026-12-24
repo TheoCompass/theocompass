@@ -1,0 +1,340 @@
+{
+  "role": "evidence",
+  "denomination_id": "DENOM_024",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Catholic Encyclopedia entry explicitly states Manichaeism's two coeternal principles, a good spiritual Light opposed to evil material Darkness from which matter derives, matching the selected option directly.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [
+        "partial_coverage"
+      ],
+      "rationale": "Both citations show Mani as a divinely commissioned messenger whose revelation interprets and supersedes earlier Scripture, and Faustus's reliance on it; the 'Bible final authority' nuance is only partly matched.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [
+        "inference_overreach",
+        "partial_coverage"
+      ],
+      "rationale": "The inference moves from Mani's claim that older scriptures were corrupted and Faustus's charge of inserted laws to a human record of religious experience; the 'witness to truth' and experience elements are asserted, not shown.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": [
+        "partial_coverage",
+        "citation_mismatch"
+      ],
+      "rationale": "The survey shows Mani issuing new scriptures as final revelation after Jesus, supporting post-apostolic new scripture, but it does not support revelation continuing today; 'final revelation' arguably cuts against that continuation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [
+        "inference_unstated"
+      ],
+      "rationale": "The stated inference that Mani, the Paraclete, authoritatively interpreted earlier scriptures matches the option's divinely chosen messenger, but the premise is offered without any cited written source, leaving it a bare reviewer inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Augustine's report of Faustus explicitly presents Christ's crucifixion as appearance and symbol, a cosmic drama of imprisoned Light rather than literal atonement, matching the symbolic view; though transmitted by an opponent, it quotes the Manichaean position.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [
+        "inference_unstated",
+        "partial_coverage"
+      ],
+      "rationale": "The inference describes salvation as awakened knowledge, ascetic effort and the Elect's blessing rather than irresistible predestination; it only loosely supports 'God initiates' and 'weakened will cooperates,' and cites no written source.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [
+        "inference_unstated",
+        "partial_coverage"
+      ],
+      "rationale": "The premise of gnosis freeing the soul from matter and ascetic purification supports inward moral transformation, but it omits the option's grace and love/good-works elements and rests on an uncited reviewer inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [
+        "partial_coverage"
+      ],
+      "rationale": "The survey explicitly describes Manichaean salvation as knowledge of the light within, attained by Elect ascetics who help Hearers; the option's claim that this light is present within all people and produces righteous action is only partly covered.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [
+        "inference_unstated",
+        "inference_overreach"
+      ],
+      "rationale": "The inference that Mani's final world religion brought saving knowledge of the light does support an inner awakening beyond Jesus, but the conclusion that other traditions are not independently valid is not the option's claim and is unsourced.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": [
+        "partial_coverage"
+      ],
+      "rationale": "The survey attests a visible, hierarchical Manichaean church under Mani and successors, but says nothing of its being Christ's body, founded by Christ, or truly global; those elements of the option are unsupported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [
+        "inference_unstated"
+      ],
+      "rationale": "The inference that Mani claimed direct Paraclete commission rather than episcopal succession, with teaching handed on through his Elect, closely matches the option, yet it is an uncited reviewer inference rather than a sourced statement.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": [
+        "partial_coverage"
+      ],
+      "rationale": "The survey describes the Elect mediating light through prayers, blessings and ritual hands, supporting sacerdotal mediation, but it does not show Christ as ultimate mediator or the priesthood as uniquely restored today.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_19",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [
+        "partial_coverage"
+      ],
+      "rationale": "The survey presents Mani restoring a pure church that stood apart from corrupt mainstream churches, directly supporting separation to a restored body; the specific claim of one fallen historic church is only implied.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The survey explicitly records that Manichaeans rejected water baptism in favor of inward spiritual baptism, the light-soul's awakening through knowledge, matching the option's rejection of water baptism as unnecessary.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_03",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The survey explicitly reports no water baptism for any grade in Manichaeism, with initiation consisting of spiritual enlightenment and the Elect's blessing rather than washing, directly matching the selected option.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": [
+        "partial_coverage"
+      ],
+      "rationale": "The survey's ordered prayers, hymns and Elect-led rituals support disciplined, reverent worship without emotional display, but they do not establish the option's emphasis on objective biblical truth or duty over feeling.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [
+        "inference_unstated",
+        "partial_coverage"
+      ],
+      "rationale": "The uncited inference that Manichaeans rejected images and material worship as entanglement in evil supports avoiding icons, but the option's allowance of images for education outside the sanctuary is not addressed.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [
+        "inference_unstated",
+        "partial_coverage"
+      ],
+      "rationale": "The inference from Mani's completed apostolate and closed scriptures to no expected prophecy or tongues fits, but the qualifying claim that God may still heal and act rests on a brief mention of Elect blessings.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Augustine's report of Faustus explicitly teaches that Christ's body came from heaven, only seemed born, and that Mary was merely a vessel, directly matching the option.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_21",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [
+        "inference_unstated",
+        "partial_coverage"
+      ],
+      "rationale": "The inference supports honoring Mani and Elect saints as examples and prayer to the Light, but prayer offered through the Elect does not establish the option's 'pray only to God and never to saints' claim.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [
+        "inference_unstated",
+        "partial_coverage"
+      ],
+      "rationale": "The inference that ongoing Light-Darkness conflict and final judgment imply no pretribulational rapture is reasonable but unsourced; the option's claim of a single simultaneous return and resurrection is not addressed.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": [
+        "inference_overreach",
+        "source_contradicts"
+      ],
+      "rationale": "The inference itself states postmortem purification and possible rebirth but denies immediate conscious rest or heavenly presence, which clashes with the option's 'immediate judgment, followed by heaven'; only purification is loosely supported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [
+        "partial_coverage"
+      ],
+      "rationale": "The survey records eternal hell for sinners and unredeemed darkness, with evil matter and demons punished and imprisoned forever after judgment, explicitly supporting eternal condemnation; conscious suffering is implied rather than stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": [
+        "partial_coverage"
+      ],
+      "rationale": "The survey attributes explicit ascetic moral commands to Mani's own scriptures rather than Old Testament law or church confessions, supporting scripture-based ethics but not the claim that the Bible's commands alone suffice.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "silence_basis",
+      "flags": [],
+      "rationale": "Augustine's report of Faustus states the material universe derives from Darkness, not a good God, and the packet explains no offered option captures this dualist cosmogony, giving a credible, source-backed reason for the recorded silence.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [
+        "inference_unstated",
+        "partial_coverage"
+      ],
+      "rationale": "The uncited inference that Manichaeans condemned killing and violence supports refusal of war, but absolute abstention is attributed mainly to the Elect, leaving the option's universal 'always refuse' for all Christians only partly supported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [
+        "inference_unstated",
+        "partial_coverage"
+      ],
+      "rationale": "The inference from dualism treating sexual desire as entanglement in matter to condemnation of same-sex attraction and acts is coherent but uncited; the option's call to repentance and total transformation is not addressed.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": [
+        "partial_coverage",
+        "citation_mismatch"
+      ],
+      "rationale": "Both sources show Mani and Faustus rejecting Old Testament law and history as corrupted or superseded by revelation, supporting human error, but they do not show reliance on modern critical scholarship to discern a core spiritual message.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [
+        "inference_unstated",
+        "partial_coverage"
+      ],
+      "rationale": "The uncited inference describes only the Elect's ascetic withdrawal while Hearers remained in ordinary society, so it supports separation for an elite, not the option's claim that the Christian life as such is separation from worldly corruption.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "Mostly explicit secondary and primary citations for Manichaean stances; inferred items are frequent and often tight but lack written sources, and several options are only partly covered, especially world-affirming or 'continues today' elements."
+}

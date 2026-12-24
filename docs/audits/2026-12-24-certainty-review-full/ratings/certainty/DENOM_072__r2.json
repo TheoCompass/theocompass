@@ -1,0 +1,218 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_072",
+  "reviewer_label": "r2",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Celtic churches belonged to the Nicene Western catholic mainstream; shared creeds and baptismal faith affirmed one God in three distinct, equal persons. The dossier gives no qualification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Celtic churchmen received Scripture within patristic and synodal tradition, as the dossier states, but the precise 'neither superior' formulation is a later controversial framing rather than a formally defined Celtic teaching.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Celtic monastic theology treated Scripture as divinely inspired through human authors, following patristic teaching, but the dossier does not show a formally defined verbal inerrancy doctrine; the precise modern wording is extrapolated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Historic Celtic piety took apostolic revelation as closed while expecting God's guidance and miracles in saints' lives; the public/private distinction is later theological vocabulary, so the recorded wording is a reasonable but not formally defined fit.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context"],
+      "rationale": "Celtic churches received Scripture within the shared consensus of the early Church transmitted by bishops and abbots, matching the patristic appeal to catholic agreement; direct evidence of Celtic teaching on final interpretive authority is limited.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Celtic soteriology inherited patristic themes of Christ's victory over death and the restoration of human nature, and its cross piety reflected them; these were widespread teaching rather than formally defined atonement doctrine, so the fit is strong but not exact.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Celtic ascetic rules and penitential discipline presuppose grace-enabled human cooperation, and the dossier attests this as a stressed theme; the precise 'weakened will' formulation is later Western theological vocabulary.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Celtic penitentials and monastic rules assume grace transforms believers and requires disciplined love and works, matching the transformative thrust of both options; the term 'justification' carries later Reformation debates, so the exact combined formulation is somewhat anachronistic.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Baptism and Eucharist were central, uniformly practiced sacraments in Celtic churches, joined to faith, love and repentance in their penitential and monastic teaching; this is well-established practice, not a contested point.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Historic Celtic mission and patristic theology affirmed Christ as sole Savior while commending the unevangelized to God's mercy; the explicit 'sincere seeker' conscience formulation is modern, and Celtic sources do not define this question.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Celtic churches formed an episcopal network of local congregations and monastic federations visibly bound around altar and bishop, so both descriptions largely fit; the monastic-centered structure makes the 'global institution' wording a partial rather than exact match.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Celtic bishops traced consecration through the western episcopate and valued unbroken succession, as the dossier attests; however, abbots shared authority and Celtic sources do not frame episcopal succession as a formal test of whether a church is true.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Celtic Christians sought grace through ordained priests and the intercession of monastic saints as standard catholic practice, while Christ remained the unique mediator; the dossier shows uniform, well-established devotion rather than a contested or isolated custom.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Historic Celts remained in one catholic communion with Rome and yielded over Easter and tonsure rather than dividing, showing separation was reserved for grave matters; the precise 'only wholesale abandonment' criterion is inferred, not formally stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Celtic theology and practice assumed the church's standard Western doctrine that baptism conveys new birth and forgiveness, following Roman and patristic sacramental teaching; the dossier presents this as uniform belief without qualification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Celtic churches followed the wider Western church in baptizing infants of believers alongside adult converts, a well-attested standard practice reflected in monastic and theological sources; the dossier reports no variation or qualification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Celtic liturgy was structured around psalms, prayer and sacraments within disciplined monastic services, and the dossier attests heartfelt devotion as valued; the 'sincerity versus raw emotion' contrast is a modern analytic description rather than a Celtic formulation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Leaning",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Celtic churches used images and illuminated gospels in devotion, supporting the instructional use described; however, the option's denial of physical veneration fits later Protestant framing better than historic catholic practice, so the body likely only partly held this wording.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Celtic saints' lives and monastic sources expect divine healing and miracles while showing no regular pursuit of prophecy or tongues, so the substantive stance is attested; the formal cessationist-style wording is a modern category applied to historic practice.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Celtic Christians confessed Mary as Theotokos and ever-virgin and invoked her prayers, standard Western doctrine; the claim she was born in original sin reflects common pre-Immaculate-Conception Western theology rather than a formally defined Celtic formula.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Celtic liturgy and monastic sources presume the veneration of Mary and saints and seek their intercession as members of Christ's church, a uniform and well-established devotion with no material qualification in the dossier.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Pretty Sure",
+      "flags": ["body_may_not_address_question"],
+      "rationale": "Historic Celtic eschatology expected present tribulation and a single return, with no pretribulational rapture; the body never addressed the modern rapture question directly, so the denial is inferred from the absence of such teaching and its general eschatology.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Celtic Christians expected particular judgment after death and prayed for the faithful departed, implying intermediate purification; the formal doctrine of purgatory was defined later, so the 'temporary purification' clause is an inference from established practice.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Celtic theology inherited the established Western church's teaching of final judgment and eternal conscious punishment for the impenitent; the dossier presents this as standard inherited eschatology without qualification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Celtic penitentials applied Scripture and patristic tradition through pastoral and monastic counsel, so scripture, tradition and practical reason were all operative; the modern 'experience' category and the precise three-lens formulation are later framing.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Seventh-century Irish computists treated the creation week literally and dated the world in thousands of years, matching the option's core; the exact 6,000–10,000-year range and appearance-of-age clause are modern young-earth formulations, not Celtic teaching.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Celtic Christians served in Irish and British royal armies, and the dossier attests Augustine's just-war conditions shaping acceptance; the formal three-part criteria are later codified, so the Celtic stance is well indicated but not precisely defined.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Celtic penitentials penalized same-sex acts as grave sin while classical moral theology treated temptations as non-culpable, supporting the acts/temptation distinction; the modern 'disordered inclination' vocabulary and the exact attraction formulation are later, so the historic body held this only in substance.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Leaning",
+      "flags": ["body_may_not_address_question", "scope_or_qualification"],
+      "rationale": "Precritical Celtic exegesis accepted Scripture's historical accuracy as written, but the body predates modern science and did not address scientific error or secular theories; the modern inerrancy formulation is therefore only loosely inferable from its exegetical practice.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Celtic Christianity joined austere monastic penance and separation to eucharistic and sacramental worship as twin emphases; the separation ideal was especially monastic, while ordinary believers remained embedded in society, so the combined description fits the body's dominant ideal more than uniform practice.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "Celtic Christianity is a historic body sharing Nicene Western catholic consensus, so core Trinitarian, sacramental and Marian items rate firmly. Many items use modern taxonomy (inerrancy, rapture, young-earth wording, attraction/acts, experiential quadrilateral); those are marked Pretty Sure or Leaning for scope or inference, not for evidence quality."
+}

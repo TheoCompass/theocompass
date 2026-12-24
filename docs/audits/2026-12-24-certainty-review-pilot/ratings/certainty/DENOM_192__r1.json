@@ -1,0 +1,222 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_192",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Science and Health explicitly presents God as one infinite Mind, Spirit, Life, Truth, and Love, not three persons; the Sydney tenets independently affirm one God. Both official and branch sources agree, with no qualification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Both excerpts name the Bible and Science and Health as authoritative: Eddy's textbook is presented as the key to Scripture and, with the Bible, as Pastor. This is the church's well-established official position.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Pretty Sure",
+      "flags": [
+        "scope_or_qualification"
+      ],
+      "rationale": "Science and Health teaches that Scripture's spiritual ideas are inspired while its letter carries human errors, and Winter Park reads Scripture through Eddy's inspired key. The 'wording chosen by humans' phrasing is slightly more specific than the excerpts.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Leaning",
+      "flags": [
+        "dossier_conflict"
+      ],
+      "rationale": "The dossier presents revelation as continuing spiritual understanding and ongoing discovery of Truth guided by Eddy, which conflicts with the claim that public revelation is closed. The closed-versus-private-revelation distinction is not directly attested.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Science and Health presents Eddy as chosen to receive and explain the divine Science of Scripture, and Winter Park acknowledges her leadership and the textbook's role in interpreting the Bible. The stance is clearly and consistently attested.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Science and Health denies penal substitution and presents the crucifixion as Love's demonstration; Winter Park likewise says the cross shows love and truth, not vicarious punishment. The official textbook and a branch church agree firmly.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Pretty Sure",
+      "flags": [
+        "scope_or_qualification"
+      ],
+      "rationale": "The textbook affirms that divine Mind heals the human will and that all finally return to God, and Winter Park rejects arbitrary predestination. The 'freely choose' framing is a slight elaboration beyond the stated excerpts.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Science and Health calls salvation lifelong spiritual regeneration that heals mortal error through divine Mind, and Winter Park describes progressive demonstration through spiritual understanding and practical healing. Both sources firmly match the recorded answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The textbook makes spiritual understanding of divine Mind, not sacraments, the way of salvation, and Winter Park explicitly says salvation comes by following the light of Truth within. The match is direct and firm.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Science and Health grounds salvation in spiritual awakening to divine Truth rather than exclusive dependence on Jesus' person, and the Sydney tenets present Jesus as Wayshower and Christian Science as universal truth. Both support the stance.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Pretty Sure",
+      "flags": [
+        "scope_or_qualification"
+      ],
+      "rationale": "Science and Health defines the true Church spiritually as the structure of Truth and Love, but the dossier also notes visible branch congregations; the 'not a visible organization' clause is therefore qualified.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Science and Health rejects material hierarchy and episcopal succession, locating authority in divine Principle; Winter Park confirms Christian Science has no bishops or apostolic succession. The denial is explicit and consistent across both sources.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Both sources affirm direct spiritual communion with God: the textbook denies priestly or saintly mediation, and Winter Park says prayer needs no external human mediator. The recorded position is clearly and consistently taught.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Pretty Sure",
+      "flags": [
+        "scope_or_qualification"
+      ],
+      "rationale": "The excerpts say church unity is spiritual and fellowship crosses congregations, but they do not directly address when formal separation is justified; the claim that formal divisions do not matter is an extension.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Science and Health teaches that true baptism is spiritual purification rather than a material water ceremony, and Winter Park confirms Christian Science does not practice water baptism but stresses spiritual regeneration. Both sources firmly agree.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The textbook denies any material baptismal rite, leaving no place for infant or adult water baptism, and Winter Park confirms Christian Scientists practice no water baptism. The answer is stated without qualification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Science and Health directs worship to spiritual Truth and Love and values reverent understanding over emotional display, while Winter Park describes quiet, orderly services structured around Bible and textbook readings. Both firmly support the description.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Science and Health rejects material images as aids to prayer and locates worship in spiritual understanding; Winter Park describes plain churches without statues or pictures used for devotion. Both sources state the position clearly.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Pretty Sure",
+      "flags": [
+        "scope_or_qualification"
+      ],
+      "rationale": "The dossier firmly attests present-day healing practised with spiritual order, but it says nothing about prophecy or speaking in tongues; the claim that all spiritual gifts continue is therefore broader than the evidence.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Pretty Sure",
+      "flags": [
+        "scope_or_qualification"
+      ],
+      "rationale": "Both sources affirm Mary as Jesus' human mother, deny her immaculate conception and devotional prayer, and Winter Park calls her no divine intercessor. The detail that she had other children is only implied by denying perpetual virginity.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Science and Health affirms continuing conscious existence in God's presence while rejecting saint-worship and prayer to departed spirits; Winter Park says prayer is addressed directly only to God. Both support the recorded stance firmly.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Science and Health spiritualizes Christ's second coming and the Apocalypse, denying a literal rapture and tribulation, and Winter Park presents eschatology as present spiritual awakening rather than future physical events. Both sources firmly support the answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Science and Health defines hell as mortal mind's present suffering—fear, sin, sickness—not a future eternal place, and Winter Park interprets hell as present error to be overcome rather than eternal punishment. Both agree clearly.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Pretty Sure",
+      "flags": [
+        "scope_or_qualification"
+      ],
+      "rationale": "Both sources ground ethics in inward divine guidance—divine Mind and prayerful reliance—rather than external rules, but the recorded answer's 'Holy Spirit' and immediate personal revelation phrasing is not the dossier's exact vocabulary.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Science and Health reads Genesis as inspired allegory of spiritual creation, not literal history or science, and Winter Park says Christian Science treats the Genesis record spiritually rather than as a scientific account. Both sources firmly agree.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Pretty Sure",
+      "flags": [
+        "scope_or_qualification"
+      ],
+      "rationale": "The sources reject carnal warfare as error and leave military service to individual conscience, but they also add 'under law' and 'lawful authority.' The dossier supports liberty of conscience with that qualification.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Science and Health sets aside physical science as mortal knowledge and affirms only spiritual Truth as real, while Winter Park resolves Bible-science conflicts through purely spiritual interpretation. Both excerpts firmly support the stated stance.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Science and Health presents the Christian life as realizing spiritual at-one-ment with divine Mind through prayer and healing, and Winter Park describes direct, unmediated communion with God through prayer and regeneration. Both firmly support the core stance.",
+      "reviewer_confidence": "high"
+    }
+  ],
+  "overall_notes": "Most items are directly supported by the official textbook and a branch church introduction, so certainty is high. Lower ratings reflect scope limits where excerpts address only part of a compound answer."
+}

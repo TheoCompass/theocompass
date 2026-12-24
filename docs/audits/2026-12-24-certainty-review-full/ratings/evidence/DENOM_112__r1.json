@@ -1,0 +1,278 @@
+{
+  "role": "evidence",
+  "denomination_id": "DENOM_112",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Belgic Confession's trinitarian articles explicitly confess one God in three coequal, eternal persons, exactly matching the selected option; the landscape study only adds contextual confirmation of orthodox trinitarianism.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Article 7 directly submits the church to Holy Scripture as the sufficient and supreme rule of faith and practice, supporting the selected stance that Scripture alone is finally trustworthy; the secondary source adds only contextual confirmation.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The confession's articles on inspiration and full authority support biblical inspiration, and the landscape study explicitly reports commitment to verbal inspiration, but the precise claim of error-free transmission through human personalities is only loosely covered.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "Article 7 presents Scripture as completed and sufficient, which implies but does not state cessation of supernatural revelation or miraculous gifts; the cessationist conclusion rests on an explicit but unsourced reviewer inference about the Reformed tradition.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The Belgic Confession and URCNA material present confessions and church teaching as subordinate guides for interpreting Scripture, supporting the stance reasonably, though the stronger claim that confessions authoritatively summarise its essential meaning is not shown.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Articles 20–21 explicitly present Christ's death as a satisfactory sacrifice that appeases divine justice for sinners, directly matching penal substitution; the landscape study's reference to penal substitutionary preaching provides secondary confirmation.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_06",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Article 16 directly teaches God's eternal election, choosing some to salvation and leaving others in their sin, which matches the selected option closely; the landscape study adds only general confirmation of sovereign election.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_07",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Articles 22–23 explicitly support justification by faith alone through imputed righteousness, the core of the option; the claims that this standing cannot be lost and necessarily changes life are not directly covered by either citation.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_08",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "direct",
+      "flags": ["partial_coverage", "single_source"],
+      "rationale": "The sole citation, article 34, directly supports baptism as a covenant sign and seal and washing by God's Spirit, but neither preaching nor communion, nor the stronger claim that the Spirit uses baptism to save the elect, is covered.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_14",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "Articles 20–26 confine salvation to Christ as sole mediator and Saviour, supporting exclusivity in general; they do not address conscious faith during this life or the denial of any post-mortem opportunity, which are central to the option.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The Belgic Confession describes the church as the saved, visibly gathered under Word and sacraments, but does not clearly articulate the invisible elect or hypocrites within the visible body; Sinia supports only the visible covenant community including children.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Articles 30–31 state that ministers are lawfully called through church government and ordination rather than unbroken episcopal succession, directly supporting the selected option; URCNA material on office and church courts corroborates the Dutch Reformed practice.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_10",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Article 26 directly presents Christ as the one mediator and advocate, excluding invocation of other intercessors, while the URCNA material supports the church's ministry as an ordinary means of grace; both parts of the option are adequately covered.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_19",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "Articles 28–29 direct believers to discern and join the true church by Gospel marks, which grounds separation in principle but does not state the selected criterion of official teaching or tolerating serious error; the landscape study only notes a separatist milieu.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Article 34 directly calls baptism a sign and seal of the covenant and a washing by the Spirit, supporting the selected stance; the further specification that the Spirit uses it to save the elect is a slight extension beyond the recorded summary.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_03",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Article 34 explicitly defends baptising the infants of believers and converted adults on covenant grounds, directly matching the option; Sinia's dissertation provides secondary confirmation about Dutch Reformed practice concerning children of believers.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "indirect",
+      "flags": ["single_source"],
+      "rationale": "The landscape study describes NRC worship as sober, experiential, and bound to ordered Reformed forms, supporting both heartfelt experience and structure; the reviewer inference restates this, so the connection is somewhat interpretive but credible.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The landscape study and reviewer inference support avoiding images in church worship, but the option's universal claim covering homes everywhere and its assertion that images inherently violate idolatry are not directly supported by either citation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The Belgic Confession's completed-revelation argument does not directly address prophecy, tongues, or healing; the cessationist position comes from an explicit reviewer inference appealing to Reformed tradition rather than a cited source stating it.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "Articles 18–19 support Mary as Jesus' earthly mother without veneration, but the claim that she later had other children rests only on the reviewer's inference; the primary citation does not address the option's rejection of her perpetual virginity.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "Article 26 supports prayer to God through Christ and no invocation of departed saints, but belief that the departed are conscious in God's presence is supported only by an explicit reviewer inference; the written citation does not state that element.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "Article 37 presents Christ's return without mentioning a secret rapture, from which the denial is inferred, and the ongoing-tribulation and amillennial reading rests on an explicit reviewer inference; the direct negative claim is not stated by a cited source.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["citation_mismatch", "single_source"],
+      "rationale": "The Belgic Confession citation explicitly admits article 37 does not detail the soul's state between death and resurrection; the only support is an unsourced reviewer inference about Reformed orthodoxy, so the immediate conscious presence is thinly grounded.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Article 37 teaches the wicked are condemned to eternal fire and the faithful received eternally, directly supporting eternal condemnation; the option's emphasis on conscious suffering is implied but not explicitly stated, and the landscape study adds general confirmation.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The URCNA citation says the Three Forms guide church life and ethics, supporting the confessional component, but the Belgic Confession articles on good works only broadly invoke Scripture, so the primary claim of the biblical moral law remains indirect.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The Belgic Confession citation explicitly says the length of creation's days is not specified; only the landscape study's general claim about young-earth predominance and the reviewer's stated inference support six literal days and a recent creation, with the 6,000–10,000-year figure unsupported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "Article 36 authorises magistrates to bear the sword and the landscape study notes SGP approval of defensive service, supporting legitimate military force in broad terms; the option's specific strict conditions of justice and last resort are not stated by either source.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The Belgic Confession and landscape study support general traditional sexual ethics but do not address same-sex attraction itself; the claim that attraction is inherently sinful and culpable rests on an explicit reviewer inference, and ongoing transformation is unsupported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "Neither the Belgic Confession's sufficiency article nor the URCNA discussion directly asserts historical or scientific inerrancy; the rejection of flawed secular theories and the strong inerrancy claim come mainly from the reviewer's inference about the denomination.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The sources describe the true church's marks, sound doctrine, and experiential worship as central to church life, but do not directly state that individual Christian life is primarily believing and upholding orthodoxy; the conclusion requires an interpretive step.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "Confessional citations generally support broad Reformed doctrine directly, but several items add reviewer inferences for specifics the Belgic Confession does not address (cessationism, images in homes, intermediate state, young-earth details, inerrancy in science). Strongest support is for trinitarian, authority-of-Scripture, atonement, election, and sacramental items."
+}

@@ -1,0 +1,211 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_044",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier's Cathar sourcebook collects inquisitorial and polemical texts describing two opposing principles, good spirit against evil matter, making this dualist stance the movement's clearly attested core teaching.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Wikipedia's overview reports Cathars rejecting Old Testament and Catholic authority and reading Scripture through their own dualist spiritual illumination, strongly indicating inward revelation as primary interpretive authority, though the summary gives only a general account.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Leaning",
+      "flags": ["inference_only"],
+      "rationale": "The dossier itself calls this an inference: Cathars lacked a formal inspiration doctrine, and rejecting the Old Testament while reading the New Testament allegorically only suggests scriptural truth confined to saving revelation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Leaning",
+      "flags": ["thin_context"],
+      "rationale": "Inquisitorial accounts show Cathars rejecting Catholic sacraments and relying on consolamentum, without claiming new public revelation beyond their spiritual gospel; the further idea that private guidance remains is only weakly implied.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Bernard Gui's inquisitorial account describes Cathar bishops and Perfects exercising teaching authority over believers as the sect's ordained leaders, strongly indicating authoritative interpretation, though the dossier does not say they definitively settle Scripture's meaning.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The sourcebook's texts present a docetic Christ whose bodily death was only apparent, so the cross symbolizes spiritual truth rather than literal sacrifice; the dossier's link to symbolic representation rests on this contextual inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification", "body_may_not_address_question"],
+      "rationale": "The dossier states Cathar dualism treats salvation as God's rescue of fallen spirits requiring human cooperation through consolamentum, asceticism and liberation from matter, but it does not address the option's claim that the will is weakened yet intact.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Both the sourcebook's rituals and depositions and the thesis on Perfect morality tie salvation to consolamentum and strict ascetic obedience, not merely a legal declaration, strongly supporting grace completed by obedience.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The thesis describes consolamentum as spiritual baptism and Perfect asceticism, with believers needing this inner enlightenment for salvation, but it frames that enlightenment through the sect's ritual and Perfects rather than purely individual inward light.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "Wikipedia's Catharism overview mentions dualism and reincarnation, implying eventual restoration of spirits rather than eternal exclusion, but it says nothing about Christ as sole Savior, so the recorded answer is only partly supported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Bernard Gui and Raynaldus describe Cathars as a separate sect of Perfects and believers claiming to be the true spiritual Church, which strongly indicates a gathered community of adherents distinct from the Catholic body.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Inquisitorial accounts describe Cathar bishops and Perfects as ordained teachers handing on dualist teaching, with no Catholic episcopal succession claim, so absence of succession is strongly indicated but only inferentially.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Inquisitorial accounts report Cathars rejecting Catholic priesthood and sacraments and holding believers approach God through Christ without priestly mediation, though their reliance on Perfects for consolamentum somewhat qualifies direct access.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Bernard Gui describes Cathars condemning the Roman Church as corrupt and demanding believers abandon it for their own spiritual sect, strongly supporting separation from a fallen church, though the dossier does not detail a concept of one restored true church.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Inquisitorial accounts report Cathars rejecting Catholic water baptism as material and administering consolamentum as true spiritual baptism, and Kenagy's thesis examines the same rejection, making the stance clearly attested across two sources.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Cathar sourcebook's ritual texts and depositions show rejection of physical water baptism with consolamentum alone conferring spiritual rebirth, and Kenagy's thesis describes the same rejection, firmly evidencing that physical baptism is not practiced.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The sourcebook presents austere Cathar worship and the consolamentum ritual centered on spiritual truth rather than sensory or emotional display, which reasonably supports the stated reverent, truth-focused stance, though direct teaching on emotion is not quoted.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The Léglu–Rist–Taylor sourcebook's texts and depositions show Cathars rejecting Catholic images, crosses and material devotional aids, strongly supporting strict avoidance, though the dossier does not address every image in private devotion.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context"],
+      "rationale": "The dossier states Cathar sources emphasize Perfects' authority and consolamentum rather than charismatic gifts, neither expecting tongues nor denying God's occasional action; this supports the stance, but the summary is brief and does not discuss prophecy or healing.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Cathar sourcebook's texts present a docetic Christ whose heavenly body came from God, making Mary merely the vessel of his humanity, which strongly supports the recorded answer about Jesus bringing his body from heaven.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Inquisitorial accounts report Cathars rejecting invocation of saints and departed believers and honoring them only as examples rather than intercessors, which directly supports reserving prayer for God while treating saints as historical examples.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "body_may_not_address_question"],
+      "rationale": "Wikipedia's overview notes Cathar spiritualizing of material and eschatological realities and reincarnation rather than a literal rapture; this only inferentially yields the stronger claim that rapture and tribulation are entirely symbolic.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Cathar sourcebook's inquisitorial depositions report belief in transmigration of souls, with spirits repeatedly reborn in bodies until liberated, directly and firmly evidencing reincarnation into new earthly lives.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Leaning",
+      "flags": ["inference_only"],
+      "rationale": "Wikipedia's Catharism overview describes dualism and reincarnation, implying hell serves as remedial purification leading eventually to salvation rather than eternal torment, but this is an inference the dossier does not confirm with direct teaching.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Not Sure",
+      "flags": ["thin_context", "body_may_not_address_question"],
+      "rationale": "The thesis describes strict ascetic commandments, renouncing marriage, meat and oaths, as the sect's moral code, but it does not say Scripture alone is the source of ethical decisions, so the dossier cannot settle this stance.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Leaning",
+      "flags": ["scope_or_qualification", "official_vs_practice_ambiguous"],
+      "rationale": "The sourcebook portrays Perfects rejecting violence, oaths and military service as worldly evil incompatible with spiritual purity, but it limits the stance to Perfects and does not show it required of every ordinary believer.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Leaning",
+      "flags": ["scope_or_qualification", "official_vs_practice_ambiguous"],
+      "rationale": "The sourcebook condemns marriage and procreation as evil material entanglement and requires abstinence for Perfects and ideal believers, but the packet's two-tier structure does not support absolute celibacy mandated for everyone regardless of orientation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context"],
+      "rationale": "The Cathar sourcebook's texts interpret Scripture allegorically through dualism, treating physical history and science as irrelevant to the saving spiritual truth, which strongly supports the recorded answer though the summary is brief.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Inquisitorial accounts describe Cathar Perfects separating from the material world through strict asceticism, poverty, chastity and renunciation of worldly ties, supporting separation from corruption, though the dossier applies this mainly to Perfects rather than all believers.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "The dossier firmly attests core dualist, docetic, anticlerical and ascetic stances; several modern systematic options are inferred or scope-limited to Perfects and ideal believers."
+}

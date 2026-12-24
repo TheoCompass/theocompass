@@ -1,0 +1,350 @@
+{
+  "role": "evidence",
+  "denomination_id": "DENOM_027",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Alexander's encyclical quotes Arius teaching the Son is a creature made from nothing and unlike the Father; Socrates and the Catholic Encyclopedia confirm this subordination. The Son's existence before the world is implied rather than stated.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": [
+        "partial_coverage"
+      ],
+      "rationale": "Arius's appeal to Scripture and earlier bishops, plus dialectical argument at Nicaea, supports Scripture's primacy with tradition and reason. Experience as a tool is not addressed, leaving one selected element uncovered.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_02",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": [
+        "inference_overreach"
+      ],
+      "rationale": "This is an unsourced reviewer inference: verbal authority and absence of historical criticism do not establish that every word was divinely guided through human authors without error, which is a stronger dictation claim.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": [
+        "partial_coverage",
+        "inference_overreach"
+      ],
+      "rationale": "The inference asserts no new Scripture and closed public revelation from creeds interpreting the apostles. It provides no basis for private guidance remaining, so one half of the selected option is unsupported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": [
+        "partial_coverage"
+      ],
+      "rationale": "Socrates reproduces Arian-sympathizing synodal creeds issued by bishops, and the Catholic Encyclopedia confirms bishops defining doctrine. Neither citation shows an ongoing office in historic succession holding exclusive, final interpretive authority.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": [
+        "partial_coverage",
+        "inference_overreach"
+      ],
+      "rationale": "The unsourced inference asserts a ransom and victory over death, which loosely fits the option. It gives no grounding for victory over evil powers and is a bare reviewer claim rather than a cited source.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": [
+        "inference_overreach"
+      ],
+      "rationale": "This unsourced inference says election depends on foreseen faithfulness instead of effectual grace. That does not show humans naturally can understand and believe the Gospel without any special inward work of God.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": [
+        "partial_coverage",
+        "inference_overreach"
+      ],
+      "rationale": "The bare inference asserts baptism and grace produce real inward righteousness and new obedience. It does not explicitly establish the option's requirement of lifelong cooperation, love, and good works, and no written source is cited.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": [
+        "partial_coverage",
+        "inference_overreach"
+      ],
+      "rationale": "The inference lists faith, baptism, imitation and endurance, but not active love or communion as required elements. Its bare assertion leaves important parts of the selected option unsupported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": [
+        "inference_overreach"
+      ],
+      "rationale": "The inference says Arius's party called the Son universal judge and only Savior and anathematized outsiders. That falls short of showing conscious faith before death is strictly required and that no post-death chance exists.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": [
+        "partial_coverage",
+        "single_source"
+      ],
+      "rationale": "The Catholic Encyclopedia survey shows Arians organized as a visible episcopal church with bishops, synods and creeds. It does not establish the stronger claims that this is Christ's own body worldwide or founded by Him.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": [
+        "inference_overreach"
+      ],
+      "rationale": "The unsourced inference says Arian bishops claimed apostolic office by episcopal consecration and consecrated successors in their line. It does not show that an unbroken chain from the apostles is required for valid ministry.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": [
+        "partial_coverage",
+        "source_contradicts"
+      ],
+      "rationale": "The inference supports Christ's unique mediation and subordinate priesthood and sacraments, but expressly says saints intercede without being prayed to as mediators. The selected option requires prayer to departed saints, so part is unsupported and partly contradicted.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_19",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [
+        "partial_coverage",
+        "inference_overreach"
+      ],
+      "rationale": "The inference says Arians treated homoousios as unscriptural error and separated from Nicene churches. That supports separation over doctrinal error, though it does not show formal separation is required whenever a church teaches or tolerates serious error.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [
+        "partial_coverage"
+      ],
+      "rationale": "The unsourced inference states baptism conveyed new birth and forgiveness, which closely fits the option. It does not establish ex opere operato timing—that baptism itself conveys grace the moment water is applied.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_03",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "The inference directly asserts Arians baptized both converts and infants, supporting both categories. It remains an uncited reviewer assertion, so the practice is plausible but not evidenced by a written source.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_05",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [
+        "partial_coverage",
+        "inference_overreach"
+      ],
+      "rationale": "The inference says Arian liturgy was orderly and their rationalist theology favored solemn order over emotional extravagance. It does not show worship was centered on objective truth or that outward emotional displays were discouraged.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": [
+        "inference_overreach"
+      ],
+      "rationale": "The inference asserts aniconic practice and absence of attested image veneration, which is an argument from silence. It does not show visual depictions were deliberately kept out of worship spaces, nor the allowance for educational images.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": [
+        "partial_coverage",
+        "inference_overreach"
+      ],
+      "rationale": "The inference says no new prophecy or tongues occurred and healings belonged to the past. That does not support the option's claim that God may still act through healing today; it sits uneasily with it.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": [
+        "partial_coverage",
+        "source_hostile_or_polemic",
+        "single_source"
+      ],
+      "rationale": "Athanasius, a hostile Nicene opponent, indirectly attests Arian denial of Theotokos and acceptance of the virgin birth. Mary's perpetual virginity and alleged liturgical honor and invocation are not covered, and the sole witness is polemical.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": [
+        "partial_coverage",
+        "inference_overreach"
+      ],
+      "rationale": "The unsourced inference mentions honor for martyrs and confessors as intercessors within Gothic Arianism. It does not mention Mary, nor establish that saints are asked for their prayers as the selected option states.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [
+        "partial_coverage",
+        "inference_overreach"
+      ],
+      "rationale": "The bare inference says Arians rejected millenarian readings and had no rapture scheme. It does not firmly establish the positive claim that tribulation is the Church's ongoing experience across history without a future rapture.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [
+        "partial_coverage",
+        "inference_overreach"
+      ],
+      "rationale": "The inference reads funeral prayers for rest with Christ as implying immediate conscious presence after death. It does not address the option's claim that no further purification is required, and the liturgical step is inferential.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "The unsourced inference directly asserts unrepentant sinners face eternal conscious punishment and that Arians rejected universal salvation and annihilation. It closely matches the option, but remains an uncited reviewer assertion.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [
+        "partial_coverage"
+      ],
+      "rationale": "The inference grounds ethics in Scripture and the natural order with pragmatic application. Tradition and lived experience as lenses are not covered, and no written source supports the claimed method.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": [
+        "partial_coverage",
+        "inference_overreach"
+      ],
+      "rationale": "The inference says Arians read Genesis as true history, which at most supports literal views. It explicitly concedes A02–A04 are not excluded; merely not excluding three alternative options does not support all four selected answers.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": [
+        "inference_overreach"
+      ],
+      "rationale": "The inference says Arians served in Roman armies and did not teach pacifism. That does not show their service was only reluctant and aimed at restraining greater evil—the just-war qualification in the selected option.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [
+        "partial_coverage"
+      ],
+      "rationale": "The inference says Arians condemned same-sex acts and adultery while upholding marriage. It does not address the option's distinguishing claim that same-sex attraction itself is a non-sinful temptation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": [
+        "inference_overreach"
+      ],
+      "rationale": "The inference says Arians treated Scripture as fully true and used verses directly. It does not establish that Scripture is scientifically and historically accurate as written, or that conflicts stem from flawed modern science.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": [
+        "partial_coverage",
+        "source_hostile_or_polemic",
+        "late_or_secondhand",
+        "single_source"
+      ],
+      "rationale": "The Catholic Encyclopedia, a hostile later survey, frames Arianism as a doctrinal movement confessing the unbegotten Father. It does not establish that Arians made doctrine and true worship the primary substance of the Christian life.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "Most items depend on uncited reviewer inferences; only a few cite primary or secondary sources. Inferred rationales often assert a partially related premise and overreach the selected option."
+}

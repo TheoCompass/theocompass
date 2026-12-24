@@ -1,0 +1,278 @@
+{
+  "role": "evidence",
+  "denomination_id": "DENOM_057",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Catechism citation explicitly confesses one God existing in three coequal divine persons—Father, Son, and Holy Spirit—directly matching the single recorded answer without any inferential gap.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Catechism summary states Scripture and Tradition form one sacred deposit entrusted to the Church's Magisterium, directly supporting the recorded answer's teaching-office interpretation. No significant inferential step is needed.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The Catechism summary supports all Scripture being inspired and truth without error for salvation, but it neither states that errors occur in history or science nor clearly supports the stronger every-word option. That requires inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Catechism citation explicitly distinguishes public revelation, closed with the apostles, from ongoing private revelation and spiritual gifts, directly covering every element of the recorded answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_09",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Catechism summary locates definitive interpretation of Scripture in the ongoing Magisterium of the Pope and bishops in communion, directly supporting the recorded answer. Historic succession is implied rather than spelled out, but the fit is strong.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Catechism citation presents Christ's death as atoning sacrifice, satisfaction for sin, and victory over death and evil, directly covering both selected options—restoration of offended honor and triumph over evil powers.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_06",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Catechism summary explicitly teaches that preventing grace initiates salvation and the wounded human will freely cooperates with grace, directly matching the recorded two-part answer about divine initiative and human cooperation.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_07",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Catechism citation explicitly defines justification as inward renewal by grace that makes a person just and fruitful in love and good works, directly supporting the recorded answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_08",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Catechism summary explicitly requires faith working through love, Baptism, and the Eucharist for salvation, directly covering the recorded answer's faith, active love, baptism, and communion.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_14",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Catechism summary explicitly teaches that Christ alone saves while those ignorant of the Gospel may still reach God by grace, directly supporting both parts of the recorded answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The Catechism citation explicitly describes the Church as visible, universal, and Christ's Body, realized in Eucharistic assemblies. This covers the visible-institution option and the Lord's Supper option, though the bishop's apostolic line is unmentioned.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_09",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Catechism summary explicitly teaches that bishops succeed the apostles in an unbroken sacramental line guarding the Church's apostolicity, directly supporting the recorded affirmative answer that such succession is required.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_10",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Catechism citation explicitly affirms Christ's unique mediation exercised through the ordained priesthood and the communion of saints' intercession, directly covering both the unique mediator and the mediating channels in the recorded answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_19",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The Catechism citation explicitly calls schism a grave sin against the unity Christ wills, supporting the core answer. It does not directly address the absolute 'never' or the claim that even deep corruption never justifies separation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Catechism summary explicitly states that baptism gives new birth and remits sin, directly supporting the recorded answer. The precise timing 'the moment the water is applied' is not stated but follows closely from sacramental efficacy.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_03",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Catechism citation explicitly directs baptism of infants of believers and of unbaptized converts of every age, directly matching both groups named in the recorded answer without any inferential gap.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "The sole basis is an inferred rationale about Opus Dei's sober spirituality and liturgical reverence. Those premises are unsupported by cited sources, and the step to discouraging outward emotion and privileging duty over feelings overreaches.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Catechism citation explicitly approves veneration of images and statues, directing honor to the depicted and rejecting idolatry, directly supporting the recorded answer that both flat images and statues are honored in devotion.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_08",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "The sole basis is an inferred rationale about Opus Dei's sacramental and work-centered emphasis. The premises lack cited documentation, and the move to prophecy and tongues not being expected or pursued as regular ministries is an overreach.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Catechism citation explicitly confesses Mary's Immaculate Conception, divine motherhood, perpetual virginity, and invocation in prayer, directly covering every element of the single recorded answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_21",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Catechism citation explicitly teaches that saints in glory intercede for the Church and are invoked in prayer, directly supporting the recorded answer. Mary and departed saints are both naturally included within the saints in glory.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The Catechism citation rejects a pre-tribulation rapture and describes tribulation as the Church's ongoing experience, supporting the recorded answer. It does not explicitly establish the option's additional claims about a seven-year period or a single simultaneous return and resurrection.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_06",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Catechism citation explicitly teaches particular judgment at death followed by heaven or temporary purification before the resurrection, directly covering both elements of the recorded answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_07",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Catechism citation explicitly teaches that hell is an eternal state of conscious suffering and separation from God for the impenitent, directly matching the recorded answer without inferential gap.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Catechism summary explicitly grounds moral decisions in the natural law known through conscience and guided by Church teaching, directly supporting both the innate moral order and ecclesial guidance in the recorded answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_05",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The Catechism summary explicitly treats Genesis as theological teaching on creation and permits Catholic reflection on evolution and science. This covers the framework option well, but divine guidance of evolution is only implied by permission for reflection.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Catechism summary explicitly permits military service only under strict just-war conditions, also noting conscientious objection, directly supporting the recorded answer about Christians serving only under conditions of justice.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The Catechism citation explicitly calls same-sex acts intrinsically disordered and calls persons to chastity and compassion, but it never states that the attraction or temptation itself is non-sinful, a key part of the recorded answer.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Catechism summary explicitly states that faith and science cannot truly conflict and that Scripture uses ancient forms to teach salvation, directly supporting both selected options in the recorded answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "MET_04",
+      "evidence_grade": 0,
+      "support": "none",
+      "basis": "none",
+      "flags": ["citation_mismatch", "no_usable_source"],
+      "rationale": "The official Opus Dei sources cited emphasize holiness through ordinary work and daily life; they say nothing about receiving grace primarily through rites and worship. They indicate another emphasis and offer no support for the recorded answer.",
+      "reviewer_confidence": "high"
+    }
+  ],
+  "overall_notes": "Most items cite the Catechism explicitly and grade strongly. SCR_02, CHR_01, CHR_19, ESC_02, ETH_05 are partially covered; WOR_05 and WOR_08 rest on unsupported reviewer inferences; ETH_09 lacks the attraction/temptation premise; MET_04 citations address ordinary work rather than rites."
+}

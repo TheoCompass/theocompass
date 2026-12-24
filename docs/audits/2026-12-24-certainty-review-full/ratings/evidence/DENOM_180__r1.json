@@ -1,0 +1,278 @@
+{
+  "role": "evidence",
+  "denomination_id": "DENOM_180",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Bulletin affirms one eternal God existing as Father, Son and Holy Spirit, but not explicitly three distinct, equal persons; its anti-creedal caveat leaves that Trinitarian wording inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Declaration and Address explicitly makes Scripture alone the all-sufficient rule of faith and practice, a direct primary match, though the 1809 text is slightly broader than the option's completely trustworthy authority.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated", "citation_mismatch"],
+      "rationale": "Citations establish Scripture's trustworthiness and sufficiency, not verbal plenary inspiration or inerrancy of every word; the specific doctrine is an unstated inference from Restorationist biblicism.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "indirect",
+      "flags": [],
+      "rationale": "Bulletin says the New Testament pattern is final and later prophetic claims are superfluous to completed Scripture, which supports cessation of revelation, though it does not explicitly say all supernatural revelation ended with the apostles.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "indirect",
+      "flags": [],
+      "rationale": "Bulletin describes each believer's direct responsibility under Scripture and rejection of any official interpreter or central magisterium; individual authority to interpret follows closely, though 'definitively' is not stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "ACU account mentions Christ's atoning sacrifice for sin only generically; it does not state legal substitution, punishment, or satisfaction of justice, so penal substitution is inferred from the broader tradition.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "Inference from free moral agency and anti-Calvinism is theologically plausible, but it has no written source and the specific claim that no special inward work is needed is not stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Gospel Broadcasting Network tract explicitly links repentance and baptism to remission of sins and treats baptism as the believer's justification, directly matching the answer. It is a secondary, confessional tract.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_08",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Tract presents repentance and water baptism as essential responses to the Gospel for forgiveness and salvation; faith is covered only implicitly by 'responses to the Gospel,' a minor gap.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "Bulletin's claim that the movement restores the one true Gospel supports exclusivity broadly, but it does not state that conscious faith before death is strictly required or exclude postmortem opportunity.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Bulletin describes the church as a gathered community of the saved with autonomous congregations under Christ, supporting the core claim; 'voluntary' and covenant membership are close implications rather than explicit wording.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "ACU history traces rejection of inherited episcopal authority in favor of New Testament patterns; that supports dispensing with apostolic succession, but 'irrelevant' and present faithfulness as the only mark go beyond it.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Bulletin places every believer in direct covenant relation to Christ with no sacerdotal priesthood or required human mediator, directly matching Christ's sole mediation and direct access.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_19",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "Bulletin recounts separations over New Testament baptism and Lord's Supper treated as Gospel essentials, but does not establish that full abandonment of Gospel, baptism, and communion is the only justified ground.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Gospel Broadcasting Network tract explicitly teaches that baptism is the point at which a repentant believer receives forgiveness of sins, directly matching the recorded answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_03",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Tract addresses repentant believers who confess Christ and supports baptism only after conscious personal faith, directly matching the answer; independence from age is not discussed but is not essential.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Bulletin says Churches of Christ order worship by apostolic precedent and rational teaching, valuing sincerity while rejecting emotional excess or unstructured spontaneity, which closely matches truth and order leading.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Bulletin says plain meetinghouses keep visual images out of the gathered worship space, directly supporting the sanctuary claim; its allowance for images in education is not addressed.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Bulletin explicitly states that Churches of Christ hold miraculous spiritual gifts belonged to the apostolic age and ceased once the New Testament was completed, exactly matching the selected option.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_20",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Bulletin honors Mary as Jesus' ordinary mother and rejects prayers to her and perpetual virginity, supporting most of the option; 'had other children' follows only by implication.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_21",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Bulletin rejects saint veneration and prayers to the departed while treating the faithful dead as conscious with the Lord, directly covering both halves of the selected option.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "Unsourced inference asserts no uniform end-times scheme and that 'many' hold both ongoing tribulation and a past great tribulation; it names both options but gives no written evidence for the combination.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Bulletin states Restorationist hope looks for immediate conscious fellowship with Christ after death, rejecting soul sleep and purgatorial purification, directly supporting all elements of the answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_07",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Bulletin explicitly teaches final judgment and eternal conscious punishment for the impenitent wicked, following New Testament warnings; this directly matches the selected option's eternal suffering and condemnation.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Declaration and Address makes Scripture alone the divine rule for faith, doctrine and moral practice; a direct primary match, though the 1809 movement text is broader than 'explicit commands and principles alone.'",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "Inferred row asserts both recent six-day creation and old-earth special creation are represented because the denomination has no binding statement; it addresses both options directly but rests on an unsourced claim.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Bulletin states military service is treated as individual conscience, with members both serving and refusing on pacifist grounds, directly matching the answer's liberty of conscience.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "Inferred row asserts acts are sinful while attraction is a non-sinful, unchosen inclination; no written source is cited, and that distinction is a contested modern formulation rather than established teaching.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_overreach"],
+      "rationale": "Inference from conservative Genesis reading as reliable history and resistance to critical scholarship; the stronger claim of full scientific accuracy and flawed modern science is not stated and is an overreach.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Bulletin defines Christian life by fidelity to New Testament doctrine and worship, supporting doctrine and worship; the option's 'clear confessions of faith' language is not supported and sits awkwardly with anti-creedal Restorationism.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "Most items rest on a single 2016 Church of Christ preaching bulletin or a confessional GBN tract, both secondary; four rows are bare inferences with no URL. Direct explicit support earns 3, while generic, partial, or inferred bases are rated 2. Only three citations are labeled primary, all from 1809/1804 Restoration texts."
+}

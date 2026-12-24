@@ -1,0 +1,218 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_117",
+  "reviewer_label": "r2",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Savoy Declaration's second chapter directly confesses one God in three distinct, equal and eternal persons, the denomination's own confessional standard, leaving no material doubt about this Trinitarian answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Savoy's first chapter explicitly makes Scripture the only sufficient, certain and infallible rule of saving knowledge, faith and obedience, so the confession's own standard firmly holds this stance.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The Savoy declares Scripture wholly and immediately inspired by God, which clearly implies verbal inspiration and inerrancy, though its precise wording on human authors and error is not spelled out in the excerpt.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The Savoy commits saving revelation wholly to completed Scripture, strongly implying the apostolic age closed revelation; historic Congregationalists were broadly cessationist, though the confession does not explicitly define cessation of miraculous gifts.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Savoy 1.9–10 makes Scripture its own infallible interpreter and the Spirit the supreme judge, while the Cambridge Platform grants each gathered congregation power to judge controversies under Christ's law; together they substantially support local communal discernment with qualification.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Savoy's mediation article states that Christ's perfect obedience and sacrifice fully satisfied the Father's justice and purchased reconciliation for the elect, directly expressing penal substitutionary atonement as the cross's central meaning.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Savoy chapter 3 explicitly teaches God's eternal election of some and his passing by of others to dishonor and wrath for sin, directly matching the recorded answer with no material qualification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Savoy chapter 11 defines justification as God's free act pardoning and accounting sinners righteous for Christ's sake alone, received by faith, and its perseverance teaching makes the standing permanent; the recorded answer follows directly.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The Savoy clearly teaches salvation by faith alone and, in chapter 29, that baptism's grace is really exhibited and conferred, supporting this means-of-grace wording, though the excerpt does not spell out faith given through all three means.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Savoy chapter 10 restricts effectual calling to those who come to Christ through the Gospel and explicitly denies salvation by natural light or any other religion, directly supporting exclusive conscious faith in Christ.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Savoy and Cambridge both define the visible church as a gathered company of professing believers in covenant, matching the answer's core, though the wording about only personally believing members sits uneasily with their paedobaptist inclusion of covenant children.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The Cambridge Platform denies subjection to other churches and rejects episcopal succession, placing ordination in the gathered church, so the stance is strongly indicated; the added claim that present faithfulness alone marks a true church overstates the confessional position.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Savoy chapter 8 explicitly names Christ the only mediator between God and man, and its worship article reserves worship for God alone, directly supporting Christ's sole mediation and believers' immediate access without priests or saints.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Congregationalists historically separated over corrupted worship, ceremonies and doctrine, and this witness says separation is justified when doctrine or worship is significantly corrupted, supporting the stance with a qualification about 'required' versus 'justified'.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Savoy chapter 29 calls baptism a sign and seal of the covenant and says grace is really exhibited and conferred by the Spirit on the elect, strongly supporting this answer, though 'through which the Spirit saves' presses the sacramental language slightly further.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Savoy's baptism article expressly requires baptizing the infants of one or both believing parents together with professing believers, directly and unambiguously matching both parts of the recorded answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Savoy's worship article orders worship by divine institution and requires understanding, faith, reverence, humility and fervency, which supports truth and order leading while welcoming feeling, though it never directly says emotions must not drive worship.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Savoy's worship article forbids worship under any visible representation or human device, clearly indicating Reformed iconoclasm in worship, but the dossier does not establish its extension to every image kept at home.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Savoy confines saving revelation to completed Scripture, and historic Congregationalists were broadly cessationist, so the stance is strongly indicated; however, the confession itself does not explicitly define the cessation of apostolic miraculous gifts.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "The Savoy affirms Christ's virgin birth from Mary and forbids invocation of saints, while Reformed exegesis treats Jesus's brothers as Mary's later children, so the answer is strongly indicated though 'Mother of God' and her later children are not formally defined.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Savoy reserves religious worship for God alone and excludes invoking saints or angels, while its teaching that believers' souls are received into heaven supports conscious communion; honoring saints as examples is a reasonable but less formally stated element.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Reformed confessionalists read tribulation as the church's ongoing trial and reject a two-stage pretribulation rapture, a stance strongly implied by historic Congregational eschatology, though the seventeenth-century Savoy itself does not address the modern rapture question.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Savoy's article on the state after death says believers' souls neither die nor sleep but immediately return to God and are received into heaven, directly and clearly matching conscious, immediate presence without purification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Savoy's last-judgment article consigns the wicked to eternal torments and everlasting destruction from the Lord's presence, directly expressing eternal conscious punishment with no material qualification in the dossier.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Savoy chapter 19 binds believers to the Decalogue as God's moral law and the denomination's confessional identity supplies the historic standards, though the confession grounds ethics in Scripture rather than formally making confessions a lens.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Leaning",
+      "flags": ["scope_or_qualification", "inference_only"],
+      "rationale": "The Savoy says God made the world in six days but deliberately leaves chronology undefined, and the witness only notes historic Independents commonly read the days recently; the specific six-to-ten-thousand-year, appearance-of-age claim is not established as the body's firm teaching.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The Savoy's civil-magistrate article permits Christians to wage war on just and necessary occasion, supporting limited just-war service, though the answer's detailed conditions of last resort and justly fought war are not spelled out in the excerpt.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "The Savoy confines marriage to one man and one woman and its doctrine of indwelling sin treats disordered desire as culpable, so the stricter answer is strongly indicated by historic teaching, though the exact claim about orientation and deliverance is an inferred application.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Leaning",
+      "flags": ["inference_only"],
+      "rationale": "The Savoy treats Scripture as infallible and creation as true history, and the witness says Independents harmonized apparent conflicts, but the specific method of adjusting biblical interpretation to established scientific facts is loosely inferred rather than a clear confessional teaching.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "The witness describes Savoy Calvinism as framing the Christian life around repentance, faith, obedience and holiness expressed through orthodox doctrine and true worship, so the answer is supported as an expression of that life, though its 'primarily' emphasis on doctrine is an interpretive narrowing.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "Historic confessional Congregationalism is clearly documented in the Savoy and Cambridge Platform; higher certainty follows direct confession matches, while answers extending beyond those standards (young earth, detailed cessation, same-sex attraction, science harmonization) are rated lower."
+}

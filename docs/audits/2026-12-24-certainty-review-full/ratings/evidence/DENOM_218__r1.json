@@ -1,0 +1,278 @@
+{
+  "role": "evidence",
+  "denomination_id": "DENOM_218",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Two scholarly secondary works explicitly present Wang Mingdao and Nee as affirming Trinitarian faith, giving credible direct support; coverage of the wider decentralized movement rests on these representative leaders and short descriptive summaries.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Both citations explicitly describe Bible-centred evangelical leaders treating Scripture as final authority, directly supporting the stance; the inference from Nee and Sung to the whole movement is a minor though reasonable generalisation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_02",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Two secondary studies explicitly attribute strict verbal inspiration and God-guided biblical words to Nee, Sung and grassroots believers, directly supporting the recorded view with only a minor generalisation to the whole movement.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Toronto dissertation supports closed revelation with private guidance, while the Brill volume documents continuing prophecy under Scripture; together they cover both options, though each rests on summary descriptions of selected communities.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "Citations show leaders using confessional standards and local congregations interpreting together, but do not establish that historic confessions hold authoritative interpretive status; the first option rests on a loose paraphrase, leaving partial support.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Both secondary works explicitly report Wang, Nee and house-church preaching interpreting the cross as Christ's substitutionary, punishment-bearing death; the legal-penalty framing is stated but elaborated only through summary descriptions.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "Citations affirm grace enabling free belief and holding divine initiative with human responsibility, but neither mention effectual grace guaranteeing the chosen nor restoration of the will; both selected options remain the reviewer's construction.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "Sources explicitly support forensic justification by faith alone through Christ, yet neither addresses permanence versus conditionality; selecting both contradictory options leaves the distinguishing claim unsupported, so support is only partial.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Both citations directly report personal faith and inward repentance as the required response, supporting the selected option; the corollary that rituals are merely symbolic is not explicitly addressed but follows closely.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Both secondary sources explicitly attest exclusivist faith in Christ alone as the sole means of salvation; the further claim ruling out post-mortem opportunity is not stated, a minor gap.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Both citations explicitly describe rejection of nominal membership and voluntary gatherings of professing believers as the true church, directly supporting the answer with only a small generalisation from described cases.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Manchester thesis and JSTOR volume both explicitly describe independents rejecting episcopal succession and grounding ministry in Scripture and calling, directly supporting the denial of an unbroken episcopal line.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Both secondary studies explicitly present immediate access to God through Christ without priestly mediation and believers reading Scripture before God directly, adequately supporting the single selected option.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_19",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "Citations document separation over theological compromise and tolerated error, supporting the first option; neither supports separation for general faithfulness or mission, so the second selected option is unsupported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Both citations explicitly state baptism as testimony to salvation already received by faith, administered after profession; the claimed absence of saving grace is implied rather than separately stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_03",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The sources explicitly report rejection of infant baptism and baptism only after personal profession of faith, directly supporting the recorded option; breadth beyond the named leaders and urban cases is assumed.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_05",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Brill describes expressive worship combining orderly structure with loud devotion, and the urban study documents vocal, physical singing and prayer, covering both selected options; coverage of non-charismatic house churches is thinner.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Sources report conservative Protestant rejection of religious images and bare rented worship spaces avoiding visual depictions; this supports the stance, though the precise rule keeping all visual depictions from the sanctuary is inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "Brill supports active charismatic gifts practised with order; Toronto mentions gifts expected in some churches but not doctrinally emphasised. Together they partly support both options, but the combination and the careful-order qualification remain inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Citations present Mary as Jesus' natural, ordinary mother and not an object of devotion, directly supporting two elements; her later children are not mentioned, leaving that component of the selected option unsupported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Both secondary works describe conscious fellowship with Christ after death and the absence of prayers to departed saints, directly supporting both halves of the recorded answer.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "Nee's dispensationalism supports a pretribulational rapture and the Manchester thesis reports independents holding posttribulational endurance, but presenting both contradictory options as this movement's answer lacks a stated basis.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Both citations explicitly report the expectation of immediate, conscious presence with Christ after death; the option's denial of any purification is not addressed, but that is a minor omission.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Both sources explicitly present eternal conscious condemnation for the unbelieving in the teaching of Wang, Nee and house-church preaching, directly supporting the single selected option.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Citations state that moral instruction is grounded directly in Scripture and that ethical reasoning appeals to biblical commands rather than natural law, directly supporting scriptural authority although 'alone' is only implied.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Both citations explicitly report literal six-day creation and a recent earth, with independents reading early Genesis against evolutionary accounts, supporting the selected young-earth option through summary descriptions.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Toronto dissertation explicitly says individual conscience governs military service decisions; JSTOR supports conscience in political obedience more generally. Combined, they cover the toleration-without-fixed-rule stance, though the second citation is less direct.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["inference_unstated"],
+      "rationale": "Sources attribute to Wang and Nee a conservative condemnation of same-sex attraction and acts alike, but the precise claim that attraction itself is culpable sin is a contemporary distinction asserted without quoted evidence, so inference is needed.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "MET_03",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Both secondary works report defence of Scripture's direct accuracy against modern scientific and historical challenges and literal reading of disputed passages, directly supporting the stance through summarised descriptions.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "First citation supports personal conversion, discipleship and evangelism; the Manchester thesis supports strict holiness through separation from worldliness and compromised churches. Together they cover both options, though the movement's diversity is not addressed.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "Most citations are short secondary summaries that state the recorded stance explicitly; grades of 3 reflect credible but derivative support, generally resting on Wang Mingdao and Watchman Nee as proxies for a decentralised movement. Items selecting two options fare worse where sources cover only one or where the pair is logically contradictory (SAL_06, SAL_07, CHR_19, WOR_08, ESC_02)."
+}

@@ -1,0 +1,278 @@
+{
+  "role": "evidence",
+  "denomination_id": "DENOM_002",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "Pauline texts explicitly attest Father, Son, and Spirit as distinct divine agents, especially 1 Corinthians 8:6, 12:3, and 2 Corinthians 13:13. They never state equal, eternal persons in one being; that Trinitarian formulation is a theological synthesis.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_overreach"],
+      "rationale": "The cited texts establish Scripture as God-breathed and sufficient for equipping, and show Paul defending his gospel. They never exclude other authorities or say Scripture alone is completely trustworthy; that exclusivity is the reviewer's inference.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "2 Timothy 3:16 calls Scripture God-breathed and profitable; 1 Corinthians 15:3-4 concerns gospel tradition. Neither mentions every word guided through human authors, verbal inerrancy, or perfect transmission of the original; the detailed doctrine is read into them.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["inference_unstated", "partial_coverage"],
+      "rationale": "The citations show first-century prophecy, tongues, and other gifts in church practice, with commands to desire prophecy and test it. None states authoritative prophecy continues today or that modern prophecy binds the Church; continuation across history is an unstated inference.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach", "partial_coverage"],
+      "rationale": "The texts show Paul's apostolic authority, Acts 15 settling a dispute, and prophetic words being weighed. They do not establish a divinely chosen leader or central body as the only binding interpreter, or a continuing office; that conclusion is the reviewer's inference.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_03",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Colossians 2:13-15 and 1 Corinthians 15:54-57 explicitly depict triumph over powers and death. Several other citations emphasize propitiation and reconciliation, so calling victory the primary meaning is a synthesis not directly established.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["inference_unstated", "partial_coverage"],
+      "rationale": "The cited texts affirm predestination, grace, and God working in believers alongside human working out of salvation. They never state faith is purely a gift with no human decision, or that resistance is possible; the warning about fallen branches is paraphrased rather than cited.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_07",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "Romans 4:1-5 and 3:28 support justification by faith, which both options share. Neither addresses whether that standing is permanent or conditional; the packet even notes the citations do not resolve perseverance. The second selected option is unsupported and conflicts with the first.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The cited passages support faith, repentance, baptism, and washing of rebirth as elements of Paul's soteriology. They cannot establish both selected options, which differ on faith alone, baptismal regeneration, and sacramental roles; Acts 2:38 is admitted to fit either reading.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_14",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "Romans 10:9-17 supports salvation through hearing and confessing Christ; Acts 17:30-31 supports universal repentance and judgment. No citation states explicit faith before death is the only possibility or excludes post-death opportunity; Romans 2:12-16 may support broader judgment.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The texts show believers gathered as one body, meeting in homes, devoted to teaching and fellowship. They never establish that the visible Church consists only of true believers, excludes nominal members, or is voluntary and covenant-based; Corinthian divisions indicate mixed congregations.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The citations support transmitting apostolic teaching through faithful people and appointed elders, and valuing leaders with bishop qualifications. They never explicitly reject an unbroken episcopal succession or address it; the recorded negative answer is an inference from the positive pattern.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "1 Timothy 2:5 explicitly states one mediator, Christ Jesus. Romans 5:1-2, 8:15, 8:26, 10:12-13, and Galatians 3:26-29 affirm direct access and equal standing for all believers through Christ and the Spirit.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_19",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "Galatians 1:6-9, Romans 16:17-18, Titus 3:10, and 2 Thessalonians 3:6, 14-15 explicitly command avoiding false teachers and disorderly members. The criterion of official teaching or tolerating significant doctrinal error, and formal church separation, are contextual applications.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "Romans 6:1-11, Galatians 3:26-29, and Colossians 2:11-13 connect baptism with dying, being raised, forgiveness, and new life; Titus 3:4-7 links washing of rebirth to salvation. They support baptismal regeneration, though exact timing and instrumental causality are less explicit.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_03",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_overreach"],
+      "rationale": "Acts 2:38-41, 16:31-34, and 1 Corinthians 1:14-16 show converts believing and then being baptized. They never state baptism is strictly reserved for those making a personal profession or exclude infant baptism; household baptisms leave that question open.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "1 Corinthians 14 repeatedly values intelligible teaching and edification, regulates tongues and prophecy, and requires orderly worship, supporting truth and order leading. Personal emotion is not directly discussed; welcome for feelings is inferred from praying and singing with spirit and mind.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach", "partial_coverage"],
+      "rationale": "The citations condemn idolatry and human tradition, supporting avoidance of false worship. They never address visual depictions of God or Jesus, images in homes, or aniconism as such. Strict avoidance of all religious images rests on argument from Paul's silence.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["inference_unstated", "partial_coverage"],
+      "rationale": "The passages show first-century spiritual gifts, commands to desire prophecy, and regulations for orderly practice. They strongly support careful order and valuing gifts, but never state prophecy, tongues, and healing continue today; continuation beyond the apostolic churches is an unstated inference.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_20",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach", "partial_coverage"],
+      "rationale": "Galatians 4:4 supports Jesus born of a woman, and 1 Timothy 2:5 supports Christ as sole mediator, consistent with not praying to Mary. The citations never establish later natural children or explicitly call her Mother of God; these rest on unstated inference.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_21",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "Romans 8:27, 8:34, and 1 Timothy 2:5 identify the Spirit and Christ as intercessors and Christ as sole mediator; 1 Thessalonians 5:17 commends prayer to God. Departed saints' consciousness, honoring them as examples, and non-invocation are not addressed; silence is argued.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "2 Thessalonians 2:1-8 places Christ's coming after the man of lawlessness; 1 Thessalonians 4:13-17 and 1 Corinthians 15:51-52 locate the gathering at his descent and last trumpet. This supports enduring tribulation, though a literal future period and final visible return are interpretive.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "Philippians 1:21-23 and 2 Corinthians 5:6-8 explicitly express departure to be with Christ and being absent from the body yet present with the Lord, supporting immediate conscious presence. Soul-body separation, absence of purification, and awaiting resurrection are less directly stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "2 Thessalonians 1:9 states eternal destruction away from the Lord, and 1 Corinthians 6:9-11 says the unrighteous will not inherit God's kingdom. These support eternal condemnation and exclusion, but conscious, unending suffering is not explicit; eternal destruction can be read differently.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "Romans 8:14 and Galatians 5:16-25 make the Spirit's leading central to ethics, and Romans 2:14-15 supports conscience. But 2 Timothy 3:14-17 makes Scripture authoritative for righteousness, and the citations never establish direct inward leading as the primary source.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach", "partial_coverage"],
+      "rationale": "The citations support a historical Adam whose sin brought death and Christ as second Adam. They never address six 24-hour creation days, a 6,000-10,000 year timescale, or appearance of age; the young-earth conclusion is a large inference from Paul's Adam typology.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach", "partial_coverage"],
+      "rationale": "Romans 13:1-7 supports governing authorities as God's servants bearing the sword against wrongdoing. It never states Christians may serve only under strict just-war conditions such as just cause, last resort, and proportionality; those criteria are supplied by the reviewer's inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_overreach"],
+      "rationale": "Romans 1:26-27 and 1 Corinthians 6:9-11 condemn same-sex acts and list practitioners among the unrighteous. They never address same-sex attraction or orientation as itself a culpable sin of the heart, nor call for transformation or deliverance; that extension is inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "2 Timothy 3:14-17 supports Scripture's God-breathed value for teaching, and Romans 4, 5 and 1 Corinthians 15 show Paul treating Abraham, Adam, and Christ's resurrection as history. They never claim the Bible is scientifically errorless or modern science flawed; inerrancy is inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "1 Corinthians 15:1-11, 2 Corinthians 5:14-20, Romans 12:1-2, and Galatians 2:19-20 support Christ-centered living and a ministry of reconciliation and evangelism. The phrase making disciples of all nations is not cited; treating that as primary is a synthesis.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "Pauline letters support core themes, but many answers extend them by synthesis or silence. Strongest direct support: Christ's sole mediation. Weakest: dual justification options, young-earth chronology, aniconism, and detailed Marian or just-war claims."
+}

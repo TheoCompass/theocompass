@@ -1,0 +1,218 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_059",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Leaning",
+      "flags": ["mixed_or_contested"],
+      "rationale": "The dossier reports a Marian Trinity and Quaternity teaching that Cardinal Ouellet denounced as contrary to Catholic doctrine on God, so the group's trinitarian stance is contested rather than clearly the recorded one.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Sources document the founder's mystical teachings and Amsterdam apparitions as new authoritative revelation supplementing Scripture, and ongoing revelation is central to the movement's identity and practice.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "No excerpt states the group's doctrine of biblical inspiration; the dossier only implies a traditional Catholic view from its conservative heritage and added revelations, leaving the selected position plausible but unattested.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Two sources document Giguere's mystical teachings and Amsterdam apparitions as new authoritative revelation for the movement, so continuing authoritative prophecy is clearly held and practiced within the group.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier shows the founder's private revelations functioning as the movement's interpretive authority over Church teaching, though the excerpts do not state this ecclesiology directly.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context", "body_may_not_address_question"],
+      "rationale": "Only a pastoral message presenting Catholic teaching on Christ's redemptive work is on file; nothing directly states the movement's atonement theology, so satisfaction theory is inferred from Catholic background.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The movement's Catholic sacramental and moral theology and the pastoral message defending Catholic teaching on grace and cooperation make synergism probable, though no excerpt directly quotes its soteriology.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier situates the movement within Catholic sacramental practice and the pastoral message sets its doctrines against Catholic teaching on justification, grace and works; a Catholic transformational view is probable but not directly stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The dossier attests the movement's Catholic sacramental life, Mass and rosary devotion and insistence on faith working through love, though sacramental necessity is inferred from Catholic practice rather than stated directly.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The movement is described as retaining traditional Catholic claims about salvation through Christ and the Church; exclusivity of conscious faith in Christ is probable from that heritage but not expressly documented.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The movement understood itself as a Catholic Marian movement awaiting the Lady's reign rather than a restored church; this implies the recorded visible-institution ecclesiology, though the excerpts do not state it directly.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Sources note its acceptance of Catholic ordained ministry and no claim that apostolic authority was lost or restored, making the recorded qualified apostolic-succession position probable though not expressly stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The movement retains Catholic priesthood and Marian and saintly devotion, yet it exalts its founder as mediator of Mary's messages, so the recorded pattern is probably held with that qualification.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The dossier documents the leaders' excommunication for rejecting Rome's doctrinal condemnation, which may imply a separation principle, but it never states the movement's own criteria for justified separation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The sole excerpt says the group retains Catholic baptism as initiation, implying baptismal regeneration; the evidence is an inference from one summary rather than a direct statement of its teaching.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier directly reports that baptism is administered to children and converts as in Catholic practice, a uniform and clearly attested practice throughout the movement.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Sources describe heartfelt Marian devotion shaped by the apparitions within a Catholic devotional programme, making structured and sincere worship probable, though the gathered liturgy is not described directly.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier states that Marian statues and medals are central to the group's piety and are venerated as vehicles of the Lady's messages, clearly attesting the recorded use of images.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The movement is described as prophetic and charismatic through Giguere's mystical teachings, but the dossier notes no emphasis on Pentecostal gifts, so full continuation is probable with qualification.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Mary is central to the movement's devotion and teachings, with its founder claimed as Mary returned; the recorded Catholic Marian doctrines and invocation are clearly retained in the dossier.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier presents Mary and the saints as holding an honoured role in the movement's prayers and devotion, which strongly suggests their intercession though it is not stated explicitly.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier explicitly states the movement is Marian apocalyptic, awaiting the Lady's reign and warning of chastisements, but holds no pre-tribulation rapture doctrine at all.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The only support is an implication drawn from invoking departed members and treating the founder as Mary returned; no excerpt states the movement's teaching on judgment or purification after death.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier reports that the movement retains Catholic warnings on final judgment and eternal hell, which points to the recorded view though the excerpt summarizes rather than quoting its teaching.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The excerpts mention the movement's doctrines against Church moral authority and the founder directing obedience, but nothing directly addresses natural law or conscience; Catholic background supplies only a weak inference.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Not Sure",
+      "flags": ["thin_context", "body_may_not_address_question"],
+      "rationale": "The sources explicitly report no distinctive creationist or evolutionary doctrine and no developed account beyond Catholic background, so the dossier cannot tell whether the movement holds the recorded evolution position.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The sole excerpt infers acceptance of just-war conditions from the absence of any developed teaching against killing and an ethics focused on Marian prayer and founder obedience; this is a weak inference.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier states the movement likely retains Catholic moral teaching that same-sex acts are sinful while attraction is not, an inference from its Catholic identity rather than a direct statement.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "Sources describe a conservative Catholic outlook with no distinctive doctrine on science and Scripture; harmonization is plausible from Catholic background, but the dossier provides no direct evidence.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The dossier attests a central Marian programme of prayer and consecration and a sacramental, Marian spirituality, strongly indicating that grace through the Church's rites and worship defines the Christian life.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "The dossier consists mostly of secondary summaries and inferred Catholic background. Distinctive Marian and revelation claims are well attested; ordinary Catholic doctrines are frequently only implied, so several ratings rest on contextual inference rather than direct statements."
+}

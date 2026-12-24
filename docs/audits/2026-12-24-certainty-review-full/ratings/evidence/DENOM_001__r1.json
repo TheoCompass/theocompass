@@ -1,0 +1,278 @@
+{
+  "role": "evidence",
+  "denomination_id": "DENOM_001",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The three passages supply triadic formulas and one God/one Lord language, but none states three distinct, equal, eternal persons; equality and the one-being formula are the reviewer's later doctrinal synthesis.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The verses commend oral tradition and Irenaeus ties apostolic tradition to Scripture, but neither source states that Scripture and Tradition form one inseparable, equal authority; that parity is an inferred synthesis.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "2 Timothy calls all Scripture God-breathed and 2 Peter says speakers were carried by the Spirit, supporting divine guidance; the stronger claim of every word without error, through human personalities, is not stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "1 Corinthians 14 and 1 Thessalonians 5 explicitly command testing prophecy rather than quenching it, and Acts 17 commends testing teaching against Scripture; the formal rule that Scripture is the final norm is a small inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Acts 15 shows the Jerusalem council issuing a binding decision, Matthew 16 gives Peter binding and loosing authority, and 1 Timothy 3:15 exalts the church as truth's pillar; 'only' authoritative interpretation is somewhat stronger than stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Colossians 2:15, Hebrews 2:14 and 1 John 3:8 explicitly portray triumph over powers, death and the devil; 1 Corinthians 15:3 instead states the sin-bearing kerygma, leaving 'primary' meaning and the option's full emphasis slightly under-covered.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Philippians 2:12-13 and 1 Corinthians 15:10 join divine enabling with human striving, and Irenaeus IV.37 explicitly describes obedience cooperating with grace; the claim that the will is weakened but not destroyed is not directly stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Titus 3:5-7 and Galatians 5:6 explicitly ground salvation in grace, rebirth and renewal while joining faith to love, and Titus 3:8 urges good works; the contrast with mere legal declaration is inference rather than citation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "Acts 2:38 and 1 Peter 3:21 connect repentance and baptism with forgiveness and salvation, and Titus 3:5 adds rebirth; faith is not named in the cited verses, and the precise moment of forgiveness is inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "direct",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "John 14:6 and Acts 4:12 explicitly restrict salvation to Christ, but neither addresses conscious faith before death or excludes post-mortem opportunity; those clauses of the selected option rest on unstated inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "Acts 2 and 1 Corinthians 10 support fellowship, breaking bread and shared cup, and Irenaeus roots churches in apostolic foundation; the specific bishop in unbroken line and each local church being fully the Church are not stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "Acts 14:23 and 2 Timothy 2:2 support appointing elders and entrusting teaching to faithful leaders, but they do not address episcopal succession or argue that a physical chain is unnecessary; the answer's negative claim is inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "1 Timothy 2:5 states there is one mediator, Christ Jesus, and Hebrews 4:16 invites believers to approach God's throne boldly; the exclusion of intermediary priests, structures and departed saints is implied rather than directly stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_19",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "Titus 3:10, 2 John 9-11 and Romans 16:17 command avoiding teachers of error, with Matthew 18 and 1 Corinthians 5 on discipline; the qualification that the church officially teaches or tolerates error is a step beyond these texts.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "John 3:5, Acts 2:38, Titus 3:5, 1 Peter 3:21 and Justin Martyr First Apology 61 explicitly tie water baptism to new birth, forgiveness and illumination; Justin's primary description of regeneration in water directly states the stance.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_03",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "Acts 2:41, 8:12 and 16:31-34 consistently show baptism following belief, and Didache 7 requires instructing candidates first; the strict reservation to conscious personal profession and the status of households are inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_05",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "1 Corinthians 14 mandates edifying, orderly worship and praying with spirit and mind, while Ignatius urges harmonious order; the priority of truth and order over feelings is supported, though the exact balance is inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["single_source", "partial_coverage"],
+      "rationale": "Exodus 20:4 explicitly forbids carved images, giving real support for avoiding religious images; however, a single Decalogue verse does not show that every depiction of God or Jesus, in church and home, is inherently idolatrous.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "1 Corinthians 12 lists the Spirit's gifts including healing, prophecy and tongues, and 14:39-40 commands desiring prophecy, not forbidding tongues, and doing all things in order; continuing use today is a modest inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "other"],
+      "rationale": "The answer selects contradictory options, A03 ever-virgin and A04 later children; Mark 6:3 is described as leaving that question open, Luke 1:43 and 1 Timothy 2:5 support only the shared Mother of God and not-prayed-to claims.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_21",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "Hebrews 12:1 supports honor as example, and Acts 4:24-30 and 1 Timothy 2:5 support prayer to God alone through Christ; the claim that departed saints are conscious in heaven is not established by these citations.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "1 Thessalonians 4:15-17 places the meeting with Christ at his coming, and Revelation 20 plus Irenaeus place resurrection after the beast or Antichrist; denial of a pre-tribulation removal is an argument from silence and sequence.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Philippians 1:23, 2 Corinthians 5:8 and Luke 23:43 all assert being with Christ immediately at death, supporting conscious presence with God; the clause excluding any further purification is an inference not addressed by these passages.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Matthew 25:46 pairs eternal punishment with eternal life, Revelation 14:11 depicts torment rising forever with no rest, and 2 Thessalonians 1:9 adds eternal destruction; the witnesses directly state an unending, conscious penalty.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "Matthew 5:21-48 grounds ethics in Jesus' authoritative teaching and Acts 15 shows a council discerning requirements; that the discernment is by the local community for its own context, rather than apostles and elders, is inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "Exodus 20:11 and Genesis 1 explicitly present creation in six days, supporting that element; the literal twenty-four-hour reading, a recent creation roughly 6,000-10,000 years ago, and created appearance of age are not stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Matthew 5:39-44 commands non-retaliation and love of enemies, and Justin Martyr First Apology 39 reports Christians refusing to make war; the absolute prohibition of all military service is somewhat stronger than the cited wording.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "Romans 1:26-27 and 1 Corinthians 6:9-10 condemn same-sex acts; Matthew 5:27-28 extends adultery to lustful looking, from which the further claim that same-sex attraction itself is culpable sin is an unstated inferential step.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "2 Timothy 3:16-17 and 2 Peter 1:21 attest divine inspiration of Scripture but say nothing about scientific or historical accuracy, and do not address conflicts with modern science; the specific inerrancy stance is largely an unexplained inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "Matthew 5:14-16 calls disciples visible light through good works, Romans 14:17 defines the kingdom as peace and righteousness, and 1 Peter 2:11-12 urges counter-cultural conduct; the collective, embodying-reign framing is a synthesis of these.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "Most stances rest on scriptural proof-texts plus occasional patristic witnesses; grades are moderate where systematic formulations (Trinity, inerrancy, young earth, pre-trib denial) exceed what cited texts state. E20's contradictory options and E29's inspiration-to-inerrancy leap are weakest."
+}

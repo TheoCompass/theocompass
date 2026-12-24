@@ -1,0 +1,278 @@
+{
+  "role": "evidence",
+  "denomination_id": "DENOM_086",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "The sole citation is a bare inference that Taborites inherited the Trinity and never denied it; no written source or premise is given, so the trinitarian stance is asserted rather than evidenced.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["single_source"],
+      "rationale": "BiblicalTraining, a secondary overview, explicitly credits the Taborites with making Scripture their sole rule and rejecting purgatory and images; the inferred step adds little. Only source class keeps this from top grade.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["inference_overreach", "recorded_class_questionable"],
+      "rationale": "Grokipedia notes literalism and iconoclasm, which at most reflects a high view of Scripture; verbal plenary inspiration of every original word is the reviewer's inference. The Grokipedia class is also questionable.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "Sola scriptura biblicism plausibly leaves little room for new public revelation. Yet the claim that all supernatural revelation ceased, and that prophecy was measured by Scripture alone, goes beyond the asserted inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "The only basis is an inference that theocratic Tabor settled doctrine corporately; no cited source documents that practice or shows local congregations, rather than leaders, held interpretive authority.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_03",
+      "evidence_grade": 0,
+      "support": "contradicts",
+      "basis": "inferred_only",
+      "flags": ["source_contradicts"],
+      "rationale": "The cited basis itself says medieval satisfaction theology, not later forensic penal substitution, shaped Taborite preaching. That directly opposes the selected legal-substitute answer, so no support exists.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_overreach"],
+      "rationale": "PDXScholar traces Taborite reception of Wycliffite predestination, which supports election broadly. The inference that God passes over the rest in sin, the second half of the option, is not established by the citation.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_07",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "A single unsupported inference asserts that Taborite reform retained a transformative view of grace producing love and good works. No cited source, premise, or historical basis is provided for the justification answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_08",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_overreach"],
+      "rationale": "Encyclopedia.com covers communion in both kinds and theocratic brotherhood, supporting sacrament and chalice. Baptism, active love, and cooperation with grace are only asserted by the reviewer's inference, so coverage is partial.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_14",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "The item relies wholly on an unexplained inference that apocalyptic exclusivism required conscious faith in Christ alone. No written source or premise about Taborite teaching on salvation is cited.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_overreach"],
+      "rationale": "Encyclopedia.com describes a theocratic brotherhood, a gathered community. The further claims that it was voluntary and comprised only personally believing, baptized members are the reviewer's inference, not stated in the source.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_overreach"],
+      "rationale": "StudyGuides notes married clergy and priesthood of believers, practices that undermine hierarchical succession. The stronger claim that apostolic succession was irrelevant and Scripture and Spirit replaced it is inferred, not directly stated.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_10",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["single_source"],
+      "rationale": "StudyGuides explicitly highlights Taborite priesthood of all believers and open confession, expressing direct access without priestly mediation. This strongly supports the stance, though only one secondary overview is cited.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_19",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_overreach"],
+      "rationale": "Brill supports apocalyptic separation of elect from damned. The inference that this justified separation both for fatal gospel abandonment and for tolerated official error covers two distinct options without showing support for either precise threshold.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_02",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "The sole inference notes retention of infant baptism yet concludes sign-and-seal rather than regeneration. Infant baptism points the other way, and no source or premise supports the non-saving, sealing reading.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_03",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "The item asserts inherited Hussite parish practice and infers baptism of infants and converts. No source, historical testimony, or documented practice is cited, leaving the answer unsupported beyond an unexplained inference.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_overreach"],
+      "rationale": "Rejection of images and elaborate ritual supports austere, Word-centred worship. The further claim that emotional expression is discouraged and reverence centres on duty and mind is the reviewer's inference, not shown.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "BiblicalTraining explicitly says the Taborites rejected religious images, and Grokipedia stresses iconoclasm. Both support strict avoidance of images in worship, though the home setting in the option is not specifically addressed.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_08",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "The inference argues from silence: no record of tongues or healing is said to mean the gifts ceased. Absence of evidence does not establish cessation, and no source documents Taborite cessationism.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_20",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "A single inference asserts rejection of Marian invocation while retaining Mother of God and perpetual virginity. No written source or premise is given, so both the retained titles and the rejection are unsupported.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_21",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "One bare inference claims saints are conscious with God yet not reverenced. It gives no source for Taborite views on the intermediate state, and denial of invocation does not itself establish conscious presence.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_overreach"],
+      "rationale": "Cambridge Core documents Free Spirit chiliasm and expectation of end-time tribulation. Chiliastic expectation does not address a pre-tribulational rapture and does not clearly show the whole Church enduring to the end.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "Rejection of purgatory and masses for the dead supports no further purification. Immediate conscious presence still requires an additional step not supplied; the sources do not establish how Taborites viewed the intermediate state.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "Apocalyptic dualism and rejection of purgatory do not establish eternal conscious suffering rather than annihilation or conditional judgment. The conclusion is an unexplained inference without a cited source on Taborite eschatology.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "recorded_class_questionable"],
+      "rationale": "Grokipedia stresses scriptural literalism, supporting Scripture as moral authority. The stronger claim that explicit commands alone suffice for every ethical situation and exclude human traditions is the reviewer's inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_overreach", "recorded_class_questionable"],
+      "rationale": "Grokipedia's literalism supports a literal reading of Genesis. A recent creation dated roughly 6,000 to 10,000 years ago is a modern young-earth claim not shown in the source, and the inference is overextended.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_overreach"],
+      "rationale": "Britannica identifies the Taborites as a militant Hussite party, showing willingness to fight. The claim that God commanded aggressive holy war and Christians must join it is inferred from chiliast militancy, not stated.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_09",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_overreach"],
+      "rationale": "The inference says medieval Catholic teaching condemned same-sex acts and Taborites added no revision. That only addresses acts, not the selected claim that same-sex attraction itself is culpable sin, which remains unsupported.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "MET_03",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_overreach", "recorded_class_questionable"],
+      "rationale": "Grokipedia documents scriptural literalism, which supports accepting biblical narratives as history. The absolute claim of scientific accuracy with no errors, and that modern science is at fault, goes beyond the citation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_overreach"],
+      "rationale": "Brill supports apocalyptic separation of elect from damned and a disciplined communal withdrawal. Making separation from worldly corruption and strict holiness the primary sense broadens that specific sectarian separation.",
+      "reviewer_confidence": "high"
+    }
+  ],
+  "overall_notes": "Many items rest on single inferred bases; grades reflect that, not the denomination's certainty. Several inferences overreach, especially where modern formulations are read back into a premodern movement."
+}

@@ -1,0 +1,218 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_190",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Two official Watch Tower sources, the JW.org FAQ and Awake!, uniformly teach that Jehovah alone is God and Jesus is his created, subordinate Son. No qualification or internal variation appears in the dossier.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Watch Tower's official FAQ explicitly directs believers to follow the Governing Body's Bible-based interpretation as Jehovah's faithful channel, and the BBC overview confirms this submission. The teaching is firm and consistently presented.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The official Watch Tower FAQ states the Bible is God-inspired but its writers used their own words to express divine thoughts. A second Watchtower article agrees that men wrote under God's spirit. This is settled and consistently taught.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The official FAQ teaches the Bible canon closed with the apostles and no new inspired scripture follows, echoed by Watchtower's article on early Christian beliefs. The body firmly rejects subsequent revelation, with no material qualification in the dossier.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The official FAQ names the Governing Body as the divinely appointed channel for interpreting Scripture, and Awake! calls it Christ's appointed teacher. Two official sources treat this as settled teaching, with no stated qualification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Both sources present Christ's ransom as a substitutionary, legal payment for sin, but the option's wrath-bearing, justice-satisfying penal framing goes beyond Watch Tower's preferred ransom language, leaving some scope doubt despite official support.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The official FAQ and a Wikipedia summary say God's kingdom supplies the gospel that responsive humans may freely accept, which strongly supports the stance. However, the option's denial of any inward divine work is not directly addressed, leaving scope qualification.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The official FAQ explicitly lists faith in Christ's ransom together with obedience, dedication, baptism and perseverance, and the Wikipedia summary matches this. The body consistently teaches grace completed by required obedience, with no contrary signal.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Both the official FAQ and Awake! present salvation as faith in Christ expressed through dedication, baptism and continued faithful obedience to the end. The dossier shows this as settled, consistently repeated teaching with no qualification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Certain",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The official FAQ says those who never heard the gospel may be resurrected and taught during Christ's millennial kingdom, and Wikipedia confirms this post-mortem opportunity. Though phrased as teaching after resurrection rather than immediately after death, the substance is firmly held.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Two official Watch Tower sources present the Witnesses as God's one restored organization and the only true religion, and Britannica confirms the restoration claim through Russell. The body firmly holds this exclusive self-understanding.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The official FAQ states true Christian authority was lost through apostasy and restored through the modern Bible Students movement; Britannica relays the same restoration claim. The body clearly and firmly rejects an unbroken episcopal succession.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The official FAQ and Awake! teach that Christ alone mediates while the faithful slave organization supplies spiritual food and Bible direction. The stance is firm, though the option's sacramental ministry wording extends beyond the dossier's emphasis on preaching and instruction.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The official FAQ calls people out of false religion into Jehovah's one restored organization before destruction, and Britannica notes their refusal of interfaith fellowship. Separation from fallen churches is thus official, firmly held teaching.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The official FAQ describes water baptism as an outward symbol of a dedication already made, not a means of salvation, and Awake! says it testifies to prior dedication in faith. Both official sources agree firmly.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The official FAQ restricts baptism to those who have heard the gospel, repented and personally dedicated their lives to God, and Awake! requires maturity for personal dedication. This is clear, firmly applied policy.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The official FAQ and Awake! describe congregation meetings as orderly, sober Bible instruction centered on God's will rather than emotional or charismatic display. The body consistently practices and teaches this reverent focus.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The official FAQ forbids religious images, statues and crosses as idolatrous, and Britannica confirms rejection of icons and the cross as objects of veneration. The stance is firm, though the option extends avoidance from worship to home.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The official FAQ teaches miraculous gifts including tongues and prophecy ceased with the apostles, and Awake! says those supernatural gifts passed away. Both official sources present cessationism as settled, with no qualification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The official FAQ says Mary was Jesus' earthly mother, not God, and is not to be venerated or prayed to; Britannica notes rejection of her veneration and perpetual virginity. The firmly held stance covers the recorded answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The official FAQ teaches the dead are unconscious until resurrection, so Mary and saints cannot intercede now, and Wikipedia confirms soul sleep and denial of present saintly intercession. This is firmly held teaching.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The official FAQ says Witnesses will pass through the coming great tribulation rather than be raptured beforehand, and Britannica confirms rejection of a secret pre-tribulation rapture. This is clear official teaching.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The official FAQ teaches the dead sleep in God's memory, unconscious until resurrection, and Britannica notes soul sleep rather than immediate heavenly reward. This is a defining, firmly held Witness doctrine.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The official FAQ says the wicked face everlasting destruction and annihilation rather than eternal conscious torment, and Wikipedia confirms ceasing conscious existence after judgment. The body holds this firmly with no qualification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Certain",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The official FAQ presents the Bible as God's sole authority for moral decisions, interpreted by the Governing Body, and Britannica notes Bible-based moral positions. The stance is clear, though the interpretive role of the organization qualifies alone.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The official FAQ says Jehovah created the universe directly in six long creative periods, not by evolution, and Britannica confirms rejection of evolution and direct creative action. The stance and day-age reading are firmly held.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The official FAQ states Witnesses refuse military service and violence because they follow Christ's peaceful teachings, and Britannica confirms pacifist refusal of war and flag salutes. This is unambiguous, firmly held official policy.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The official FAQ treats homosexual desire and conduct as sinful and restricts sex to heterosexual marriage, while BBC notes homosexual practice is sinful. Attraction's culpability is less clearly distinguished, and the option's total-transformation wording is not explicitly supported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The official FAQ says authentic science agrees with the Bible and is scientifically accurate where it touches nature, rejecting evolution and criticism. How conflicts are resolved is ambiguous; Witnesses more often adjust science than reinterpret Scripture, so this is strongly but not fully indicated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The official FAQ describes Christian life as separation from worldly corruption, moral purity, Kingdom preaching and loyal organization membership, and Britannica emphasizes strict nonconformity to society. The stance is clear and firmly held.",
+      "reviewer_confidence": "high"
+    }
+  ],
+  "overall_notes": "Twenty-four items rest on explicit official Watch Tower teaching confirmed by a second source. Six show a scope gap between the option wording and the dossier and are rated Pretty Sure."
+}

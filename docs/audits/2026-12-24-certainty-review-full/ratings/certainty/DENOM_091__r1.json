@@ -1,0 +1,286 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_091",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier explicitly states that the Catholic Trinity and Godhead were confessed, matching the recorded answer; Eckhart's speculative language does not indicate any denial of the three equal divine persons.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Pretty Sure",
+      "flags": [
+        "scope_or_qualification"
+      ],
+      "rationale": "Both strands appear: Scripture and Catholic tradition shaped devotion, while inner illumination by the Spirit carried final mystical authority. The dossier does not show the Church's teaching office exercising final interpretive authority, leaving a qualification within the combined answer.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Leaning",
+      "flags": [
+        "inference_only",
+        "thin_context"
+      ],
+      "rationale": "The dossier affirms Scripture as inspired and allegorically preached, but says nothing about verbal, error-free guidance of every word. The specific plenary inerrancy claim is inferred from the Catholic setting rather than directly attested.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Pretty Sure",
+      "flags": [
+        "inference_only"
+      ],
+      "rationale": "The dossier strongly attests ongoing interior revelation and prophetic figures, supporting continuing private guidance. Closure of public revelation is not stated directly but follows from the Catholic framework; together the stance is well supported with inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Leaning",
+      "flags": [
+        "mixed_or_contested",
+        "dossier_conflict"
+      ],
+      "rationale": "The dossier says interior illumination opened Scripture's deeper sense beyond scholastic exegesis or episcopal definition, which conflicts with exclusive final hierarchical interpretation. Catholic affiliation may imply formal acceptance, but the evidence shows a qualified, contested stance.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Leaning",
+      "flags": [
+        "inference_only",
+        "thin_context"
+      ],
+      "rationale": "The dossier shows Christ's passion central and union with the suffering Christ as the path to salvation, but never mentions restoring God's offended honor. The specific satisfaction framing is an inference from medieval Catholic theology, not attested teaching.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Pretty Sure",
+      "flags": [
+        "inference_only"
+      ],
+      "rationale": "The dossier assumes Catholic grace and free will, describing union as God's transforming gift while the soul cooperates by detachment. This closely matches the recorded answer, though the cooperation is framed as mystical practice rather than explicit doctrine.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Pretty Sure",
+      "flags": [
+        "scope_or_qualification"
+      ],
+      "rationale": "The dossier describes justification as inner renewal, divine birth in the soul, and loving union with God within Catholic theology. That directly matches inward transformation and lifelong sharing in God's life; the explicit good-works and required-love wording is only implicit.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Pretty Sure",
+      "flags": [
+        "scope_or_qualification"
+      ],
+      "rationale": "The dossier confirms interior conversion, humility, detachment, penitence, and love, not merely ritual. That supports following the inner divine light and active love, but sacramental participation in baptism and communion is only implied by the phrase not merely ritual.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Leaning",
+      "flags": [
+        "inference_only",
+        "scope_or_qualification"
+      ],
+      "rationale": "The dossier says the movement was Catholic and held Christ as sole mediator, but it does not state that explicit conscious faith is strictly required or exclude postmortem opportunity. The stronger exclusivist wording of the selected option is inferred, not directly evidenced.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Pretty Sure",
+      "flags": [
+        "scope_or_qualification"
+      ],
+      "rationale": "The dossier places the network within the one Catholic Church while describing its fellowship of true believers as spiritual, not separate. Both elements are attested, but the invisible-fellowship claim is qualified by their continued visible Catholic membership.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Leaning",
+      "flags": [
+        "dossier_conflict",
+        "inference_only"
+      ],
+      "rationale": "The dossier explicitly notes no bishops' succession claim, while expecting docility to Church authority. That cuts against the recorded requirement of an unbroken episcopal chain; Catholic affiliation leaves some possibility, but the evidence signals a gap rather than firm possession.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Pretty Sure",
+      "flags": [
+        "scope_or_qualification",
+        "mixed_or_contested"
+      ],
+      "rationale": "The dossier attests both that Tauler, Suso, and experienced directors mediated guidance and that direct interior union with God beyond intermediaries was the goal. Ordained priests and heavenly saints are not mentioned, so the combined answer is supported with qualification.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Pretty Sure",
+      "flags": [
+        "scope_or_qualification"
+      ],
+      "rationale": "The dossier reports the movement remained inside the visible Church despite its Babylonian captivity critique, and that separation was not sought. This well supports the anti-separation stance through consistent practice, though the absolute always-a-grave-sin formulation is not explicitly stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Pretty Sure",
+      "flags": [
+        "scope_or_qualification"
+      ],
+      "rationale": "The dossier values the sacraments as Catholic means of grace, supporting baptismal efficacy, but it emphasizes interior conversion and union above sacramental routine. The specific claim that baptism confers new birth the moment water is applied is therefore held with qualification.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Pretty Sure",
+      "flags": [
+        "scope_or_qualification"
+      ],
+      "rationale": "The dossier states Catholic paedobaptism was presupposed and the movement was not credobaptist, while they also preached spiritual baptism beyond the rite. Infant baptism and converts are clearly supported, though the emphasis on spiritual baptism adds a minor qualification.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier calls mystical experience and affective devotion central, with sermons kindling love and inward response alongside Catholic liturgy. That directly matches heartfelt sincerity within a structured, orderly service, with no contrary signal in the packet.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Pretty Sure",
+      "flags": [
+        "scope_or_qualification",
+        "inference_only"
+      ],
+      "rationale": "The dossier says Suso and Tauler used images and affective imagery in devotion and showed no iconoclast tendency, remaining Catholic in practice. This supports images generally; explicit endorsement of both flat images and three-dimensional statues is not stated, only implied by Catholic practice.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Leaning",
+      "flags": [
+        "mixed_or_contested",
+        "scope_or_qualification"
+      ],
+      "rationale": "The dossier values prophetic revelations, as with the Friend from the Oberland, yet warns against seeking visions or consolations. That sits uneasily with not actively expected for prophecy; tongues and healing are not mentioned, so the answer is only mixedly supported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Pretty Sure",
+      "flags": [
+        "inference_only",
+        "scope_or_qualification"
+      ],
+      "rationale": "The dossier honors Mary within Catholic devotion but says Marian devotion was not the movement's distinctive focus and that sources emphasize Christ and the soul. The specific Marian doctrines in the answer follow from Catholic teaching, not from direct attestation here.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Pretty Sure",
+      "flags": [
+        "inference_only"
+      ],
+      "rationale": "The dossier assumes the Catholic communion of saints and says Suso's Marian devotion and Tauler's obedience imply saintly intercession was retained. This supports honored saints interceding for believers, though the basis is stated as an assumption and implication.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Pretty Sure",
+      "flags": [
+        "scope_or_qualification"
+      ],
+      "rationale": "The dossier states there was no rapture doctrine and that Catholic eschatology expected Christ's final judgment with the Church's tribulation within history. This directly supports the recorded answer; the single simultaneous return and resurrection detail is not explicit.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Pretty Sure",
+      "flags": [
+        "inference_only",
+        "scope_or_qualification"
+      ],
+      "rationale": "The dossier assumes Catholic particular judgment and describes death as return to God with the soul's progress toward union and purified vision. That matches immediate judgment followed by heaven or purification, though the temporary character of purification is not spelled out.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Pretty Sure",
+      "flags": [
+        "scope_or_qualification"
+      ],
+      "rationale": "The dossier affirms Catholic hell doctrinally, supporting eternal condemnation, but notes the mystics stressed purgation and transformation and warned less about eternal torment than sin's alienation. The recorded answer is therefore doctrinally held but with a marked emphasis qualification.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Pretty Sure",
+      "flags": [
+        "scope_or_qualification"
+      ],
+      "rationale": "The dossier describes guidance through interior obedience to God, spiritual direction, Scripture, and Catholic sacraments, with Gelassenheit and love shaping ethics. Both the church-guided conscience and inward leading are broadly supported, though the innate moral order language is not explicit.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Not Sure",
+      "flags": [
+        "body_may_not_address_question",
+        "thin_context"
+      ],
+      "rationale": "The dossier says only that medieval Catholic creation and the fall were accepted, with no cosmogony dispute recorded because the circle focused on mystical union and reform. It never addresses six literal days or a recent creation roughly six to ten thousand years old.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Leaning",
+      "flags": [
+        "inference_only",
+        "body_may_not_address_question"
+      ],
+      "rationale": "The dossier records no pacifist or militarist teaching and assumes a Catholic moral framework while mystics stressed suffering and patience amid warfare's evils. A just-war stance is plausible by Catholic inference, but the packet provides no direct indication of teaching on military service.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Leaning",
+      "flags": [
+        "inference_only",
+        "scope_or_qualification"
+      ],
+      "rationale": "The dossier only assumes Catholic sexual morality and notes Suso's ascetic celibacy did not reject church marriage teaching. It does not address the stronger claim that same-sex attraction itself is culpable sin, which exceeds the general Catholic framework indicated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Leaning",
+      "flags": [
+        "inference_only",
+        "body_may_not_address_question"
+      ],
+      "rationale": "The dossier describes medieval allegorical exegesis and spiritual reading without modern historical or scientific apologetic concerns. That is broadly compatible with trusting Scripture for faith and salvation, but the specific accommodation-to-ancient-worldview framing is a modern inference not directly attested.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier states the Christian life was primarily growth into conscious union with God through self-detachment, divine birth, and imitation of Christ's suffering. That directly matches seeking direct, experiential union with God; no contrary evidence or qualification appears in the packet.",
+      "reviewer_confidence": "high"
+    }
+  ],
+  "overall_notes": "A loose Catholic mystical network: Trinity, affective devotion, and union with God are firmly attested; finer doctrinal options often rest on Catholic presupposition or thin inference."
+}

@@ -1,0 +1,218 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_190",
+  "reviewer_label": "r2",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Two official Watch Tower publications state the Father alone is God and Jesus is His created, subordinate Son, giving the recorded answer clear, uniform doctrinal support.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The official FAQ directs believers to the Governing Body as Jehovah's channel for Bible interpretation, with BBC corroborating this submission; the stance is clearly and consistently taught.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The official FAQ and Watchtower Online Library say God inspired the thoughts while writers chose their own words, directly matching the recorded answer with no qualification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Watch Tower's official FAQ and Online Library both teach that the canon closed with the apostles and no new inspired scripture follows, firmly supporting the recorded answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The official FAQ and Awake! both identify the Governing Body, as the faithful slave, as Christ's divinely appointed channel for authoritative Bible interpretation today. Clearly taught.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Official FAQ and Wikipedia describe Christ's death as substitutionary ransom providing legal release, but the wording about bearing divine wrath goes beyond what the dossier explicitly states.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The official FAQ and Wikipedia both describe responsive humans freely hearing, accepting, and obeying the gospel, with no prior inward enabling grace mentioned, matching the recorded answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The official FAQ and Wikipedia present salvation as God's gift requiring faith together with obedience, dedication, baptism, and faithful perseverance, clearly supporting the recorded answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The official FAQ and Awake! both list initial faith, repentance, dedication, baptism, and continued faithful perseverance to the very end, firmly supporting the recorded answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The official FAQ and Wikipedia describe resurrection and teaching during Christ's millennial kingdom for those who never heard the gospel, clearly matching the recorded answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The official FAQ and Britannica present Jehovah's Witnesses themselves as God's one restored organization and the only true religion today, firmly supporting the recorded answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The official FAQ and Britannica both state that true Christian authority was lost through apostasy and restored in the modern era, directly matching the recorded answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Official sources clearly affirm Christ as sole mediator and the organization as provider of Bible instruction, though the option's framing of sacramental ministry through preaching, baptism, and Lord's Supper is not directly supported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The official FAQ and Britannica show Witnesses calling people out of false religion into God's restored organization and refusing interfaith fellowship, firmly supporting the recorded answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Official Watch Tower sources call baptism an outward symbol of prior dedication and not a means of salvation, clearly supporting the recorded answer that it publicly testifies to salvation.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The official FAQ and Awake! restrict baptism to people who heard the gospel, repented, and personally dedicated themselves to Jehovah, firmly supporting a conscious believer's profession.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The official FAQ and Awake! both stress orderly Bible instruction, sober theocratic meetings, and the absence of emotional or charismatic display, clearly supporting the recorded answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Watch Tower's official FAQ and Britannica both document the rejection of all religious images, statues, icons, and crosses as idolatrous, firmly supporting the recorded answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The official FAQ and Awake! both teach that miraculous gifts including tongues and prophecy ceased with the apostles and are not for today, directly matching the recorded answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The official FAQ and Britannica both rule out Mary's veneration, the Mother of God title, and perpetual virginity, strongly supporting the answer that she is simply Jesus' earthly mother.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The official FAQ and Wikipedia both teach soul sleep and deny that Mary or departed saints presently intercede for the living, firmly supporting the recorded answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The official FAQ and Britannica both reject a secret pre-tribulation rapture and teach that believers pass through the coming great tribulation, clearly supporting the recorded answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Watch Tower's official FAQ and Britannica both teach that the dead are unconscious until the future resurrection rather than immediately rewarded, firmly supporting the recorded answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The official FAQ and Wikipedia describe the wicked as completely annihilated or destroyed forever rather than suffering eternal conscious torment, clearly supporting the recorded answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The official FAQ and Britannica present the Bible alone as God's sole explicit moral authority, interpreted by the Governing Body, firmly supporting the recorded answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The official FAQ and Britannica describe six long creative periods and direct divine creation while rejecting evolution, clearly supporting an ancient universe and special creation.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The official FAQ and Britannica both document the Witness refusal of all military service, violence, and war participation, firmly and consistently supporting the recorded answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The official FAQ and BBC both treat homosexual desire and conduct as inherently sinful, restricting sex only to heterosexual marriage, clearly supporting the recorded answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The official FAQ and Watchtower Online Library present the Bible as compatible with true science while rejecting evolution and higher criticism, firmly supporting harmonization of the two.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The official FAQ and Britannica describe the Christian life as separation from worldly corruption, moral purity, and organized evangelism, firmly and clearly supporting the recorded answer.",
+      "reviewer_confidence": "high"
+    }
+  ],
+  "overall_notes": "All 30 items have explicit official Watch Tower support. Two are Pretty Sure because option wording extends beyond the dossier: SAL_03 adds divine wrath, and CHR_10 adds sacramental ministry."
+}

@@ -1,0 +1,278 @@
+{
+  "role": "evidence",
+  "denomination_id": "DENOM_079",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Both cited histories explicitly say Renovationist leaders retained Orthodox Trinitarian dogma and inherited Trinitarian faith. Two independent strong secondary sources directly cover the sole selected option; support is explicit though no primary confessional document is cited.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Both histories state Renovationists retained Orthodox Scripture and Tradition, with CyberLeninka describing Scripture read through Tradition. They explicitly establish retention, but the stronger claim that the two form one inseparable, coequal authority is only implied by the descriptions.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_02",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Both citations explicitly report Renovationist teaching that Scripture is divinely inspired but historically conditioned, with wording shaped by human authors. Two strong secondary sources directly cover the single selected option; only a primary confessional text is absent.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "Both sources support only that Renovationist changes stayed within received Orthodox revelation and introduced no new public revelation. Neither citation addresses the second half of the answer, that private guidance or messages to individuals remain. Coverage is therefore partial.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_09",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Both histories explicitly present Renovationist appeals to early church consensus and councils, grounding interpretation in early unanimity against later hierarchy. They directly support the selected option, though appeal to a norm is not the same as formally locating interpretive authority there.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Both citations explicitly attest Christ's victory over death and the devil, covering the first option. Neither mentions healing or perfection of human nature, the second selected option; that half is unsupported by the dossier.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_06",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Both histories describe Renovationist synergy: grace enabling human cooperation, with CyberLeninka explicitly contrasting this against pure divine determinism. The citations directly support the sole selected option, though the precise 'weakened but not destroyed will' formulation is not quoted.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_07",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Pospielovsky's description covers lifelong transformation through grace and good works, and CyberLeninka's covers healing of nature and divine-human cooperation. Together they explicitly support both selected options of this two-part answer from strong secondary sources.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The citations explicitly present retained Orthodox sacramental piety: faith, love, baptism and Eucharist as saving means. CyberLeninka only 'assumes' sacramental participation, but Pospielovsky directly covers all elements of the single selected option.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_14",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Both histories explicitly say Renovationists held Christ as sole savior while retaining Orthodox hope that grace may reach those beyond explicit knowledge. That directly covers the single selected option, though the precise conditions of sincerity and conscience are not quoted.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Pospielovsky places local Eucharistic communities within one visible church, and CyberLeninka confirms the church remained Eucharistic and local, not merely invisible. Both cover the first option; 'Christ's body' and global institution are only implied by retained Orthodox ecclesiology.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "Pospielovsky explicitly says the schism disputed administration, not apostolic succession itself; Encyclopedia.com confirms apostolic office was retained rather than abolished. Both support succession's retention, though the claim that an unbroken chain is required for a true church is inferred from that retention.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The sources attest retained Orthodox priesthood and priestly sacramental mediation, covering that clause. Neither citation addresses Christ's unique mediation or the intercession of heavenly saints, two other components of the answer; those remain unsupported by the dossier.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_19",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Both histories report Renovationists justified separation by accusing the Orthodox hierarchy of doctrinal and moral error. That supports the core rationale of the selected option, though the general normative principle about tolerated error, and its 'required' force, are not explicitly stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Both citations explicitly state retained Orthodox baptismal theology: regeneration and forgiveness of sins through baptism. They cover the selected option directly, although the precise claim that grace is conveyed at the moment water is applied is not quoted.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_03",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Both histories explicitly support retained Orthodox practice of baptizing infants and receiving adult converts. They cover both elements of the single selected option, though the narrower phrase 'infants of believers' and the exact discipline for converts are not detailed.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_05",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "Pospielovsky and Titlinov support solemn, structured revised liturgy with heartfelt clerical-led worship, covering the second option. They do not support the first option's insistence on objective truth and discouraging outward emotional displays; the sources' encouragement of heartfelt worship sits awkwardly with it.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "Both sources confirm Renovationists retained Orthodox icons and liturgical imagery, supporting veneration of flat images. Neither mentions statues or their avoidance, so that half of the selected option rests on an unstated premise rather than the cited evidence.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_08",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "CyberLeninka explicitly states supernatural gifts are not expected though God may act; Pospielovsky adds that Renovationists did not promote charismatic prophecy or tongues. Two strong secondary sources directly support the single selected option, though the first conclusion partly rests on absence of promotion.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Pospielovsky explicitly covers Theotokos, perpetual virginity and invocation of Mary; CyberLeninka reports original sin, perpetual virginity and prayer. Together they cover all four elements of the single selected option from strong secondary sources.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_21",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Pospielovsky attests retained invocation of saints and Orthodox commemoration of the departed; CyberLeninka directly reports saints' intercession and commemoration in renovated church life. Both cover honored saints interceding, though Mary's inclusion is only implicit in the general practice.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Both citations explicitly locate Renovationists within Orthodox eschatology, viewing tribulation as the church's present historical experience and reporting no rapture speculation. They directly cover the single selected option, though explicit denial of a future seven-year tribulation is only implied.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_06",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_unstated", "no_usable_source"],
+      "rationale": "The only citation is an undocumented inferred basis, not a written source. It mentions particular judgment and foretaste of heaven or hell, omitting the selected option's temporary purification; that element is unsupported, and the inference is thin.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_07",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Both histories explicitly state Renovationists retained Orthodox teaching on eternal hell and condemnation for impenitent sinners, rejecting universal restoration. They directly cover the single selected option, though the qualifier 'conscious' suffering is not specifically quoted.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Both citations report Renovationist moral theology grounded in conscience and guided by church teaching, explicitly against autonomous rationalism or secular ethics. They directly support the single selected option, though the innate universal moral order knowable by reason is only implied.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Both histories explicitly report Renovationist openness to evolution, with divine guidance and Orthodox creation faith retained. They directly cover the core of the single selected option, though the figurative reading of Genesis days is not specifically attested.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Both citations explicitly present Renovationist support for lawful military service under just-war or justice conditions, with CyberLeninka noting opposition to absolute pacifism. They directly cover the single selected option, though the full conditions listed in the option text are only summarized.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Both histories explicitly state Renovationists retained Orthodox condemnation treating same-sex attraction and same-sex acts as sinful. They directly cover both elements of the single selected option, though the stronger 'inherently sinful, culpable heart sin' formulation is not quoted.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Both citations explicitly report Renovationist biblical criticism accepting Scripture's saving truth while treating ancient cosmology and cultural thought as conditioned, not literal. They directly cover the single selected option, though the exact formula 'faith and salvation' is a slight paraphrase.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "Both sources support communal social transformation and social justice as central to Renovationist activism. Pospielovsky only mentions sacramental church life alongside that activism, not as the primary Christian life; neither citation establishes either selected option as primary.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "Support rests largely on general strong secondary histories of Renovationism rather than primary confessional documents; explicit retention claims were graded 3. Several items have only partial coverage of multi-part answers, and E23 relies solely on an undocumented inference omitting temporary purification."
+}

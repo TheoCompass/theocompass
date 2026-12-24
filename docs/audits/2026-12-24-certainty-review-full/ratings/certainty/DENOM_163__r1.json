@@ -1,0 +1,218 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_163",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The denomination's official Core Doctrines explicitly affirm one eternal God as Father, Son, and Holy Spirit, three distinct and coequal persons, leaving no material doubt about this Trinitarian stance.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The church's official Core Doctrines directly identify the Bible as the inspired, infallible Word of God and sole authoritative rule, so the recorded stance is clearly and firmly taught.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Official Core Doctrines affirm divine inspiration and full trustworthiness and state that God guided the human authors' wording, a firm if brief articulation of verbal inspiration with no contrary signal.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Core Doctrines officially affirm continuing Pentecostal gifts, including prophecy, while holding the Bible as final authority; the fallibility and testing of prophecy are implied rather than spelled out explicitly.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Official doctrines make Scripture the final authority and leave interpretation to Spirit-led believers rather than an infallible office, though the individual believer's final interpretive authority is inferred rather than stated directly.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Core Doctrines clearly teach Christ's substitutionary sacrifice and atonement through His shed blood, but the specific legal-penalty and divine-wrath framing is inferred from that official language rather than explicitly stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Core Doctrines ground salvation in divine grace while emphasizing human freedom to repent and believe; the specific restored-will account is only described as consistent with that teaching, not explicitly affirmed.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Official Core Doctrines clearly present justification as God's gracious declaration received through faith in Christ, not merit; the conditional, losable nature of that standing is inferred from the church's holiness teaching.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The church's official Core Doctrines call for initial faith, repentance, and continued obedience, expecting believers to persevere in grace, which firmly supports the recorded answer of initial faith followed by perseverance.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Core Doctrines declare Jesus Christ the only Savior and personal faith in Him necessary for salvation, though the strict exclusion of any postmortem opportunity is implied rather than explicitly addressed.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The church's official Core Doctrines describe it as a gathered Pentecostal fellowship of converted believers joined in worship, witness, and holy living, clearly institutionalizing the believers'-church stance.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The dossier states plainly that Apostolic Faith rejects any requirement of unbroken bishop succession and rests polity on Spirit-called leadership, though this summary carries no direct official citation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Official Core Doctrines teach that Christ alone is mediator, giving every believer direct access to God through His atoning work and Spirit, clearly and firmly excluding any human or saintly mediation.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The sole evidence is a heritage lesson urging uncompromising maintenance of the restored apostolic faith, from which separation from fallen churches and exclusive claim to be God's one restored body are only inferred, not explicitly stated.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Official Core Doctrines present water baptism as an ordinance testifying to salvation already wrought, not as the means of regeneration, clearly and firmly supporting the recorded stance.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Official Core Doctrines and stated practice restrict water baptism to those who have personally repented and professed faith in Christ; the practice is clear and consistent, leaving no material doubt.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Pentecostal worship is described as historically seeking visible supernatural manifestations of the Spirit, including tongues and healing, which supports the stance, though the claim that this is the primary goal is inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "A single generic statement about Protestant Pentecostal heritage permits artwork as decoration while rejecting icons and statues as devotional aids; the specific boundaries are inferred rather than documented from this church's own teaching.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Official Core Doctrines affirm present-day spiritual gifts and emphasize speaking in tongues as the initial evidence of Holy Spirit baptism, an explicit and firm Pentecostal distinctive.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "A generic summary of Pentecostal Protestant heritage views Mary as Jesus' ordinary mother, denies perpetual virginity, and rejects prayers to her; no church-specific official statement is cited, so the stance is probable but inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "A generic summary states the church treats departed saints as conscious with Christ and honored examples, not intercessors or objects of special devotion; the stance is probably held but rests on an unattributed generalization.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The denomination's Doctrinal Position expects Christ's imminent premillennial return for His church before the great tribulation, which strongly indicates pretribulationism though the summary labels it merely consistent with that system.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "A generic statement about Pentecostal evangelical hope places the saved immediately in conscious fellowship with Christ at death, not soul sleep; the position is probable but not tied to an official church document.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Official Core Doctrines affirm eternal punishment for the unsaved alongside eternal life for the saved, explicitly rejecting annihilation and universal restoration, so the eternal conscious suffering stance is firmly held.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Official Core Doctrines make Scripture the final rule of faith and practice and ground moral decisions in its explicit commands and principles, clearly and firmly supporting the recorded answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier says strict biblical literalism and Pentecostal creationism favor six literal days and a recent creation; the wording 'favor' and absence of a direct official statement make this probable rather than certain.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The Wesleyan holiness heritage is said to permit defensive military service under strict just-war limits while disapproving aggressive warfare; the specific stance is inferred from heritage rather than documented in an official church statement.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier states the church's conservative holiness ethic treats both same-sex attraction and acts as contrary to God's created order and rejects affirming them, which clearly supports the stance but is a generalized summary.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Official Core Doctrines assert Scripture's full truthfulness and direct members to reconcile scientific and historical claims with the literal biblical record, firmly supporting the as-written accuracy stance.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Official Core Doctrines emphasize Holy Spirit baptism, spiritual gifts, divine healing, and evangelism, making supernatural Spirit ministry central to Christian life; the experiential framing is a synthesis of that official emphasis.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "Official Core Doctrines (apostolicfaith.org/our-faith) anchor about half the items firmly; several ethical, eschatological, and Marian stances rest on generic heritage summaries or unattributed inferences, rated Pretty Sure or Leaning accordingly. No item was genuinely unclear."
+}

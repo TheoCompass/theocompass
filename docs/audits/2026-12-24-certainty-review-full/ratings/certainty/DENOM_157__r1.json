@@ -1,0 +1,218 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_157",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Handbook of Doctrine explicitly affirms one God eternally existing in three equal persons, which is the Army's standard official teaching with no qualification in the dossier.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Doctrine One of the Handbook declares Scripture the only divine rule of Christian faith and practice, a formal, unambiguous official position held without qualification in the dossier.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The Handbook firmly affirms divine inspiration of Scripture, but does not define a dictation or precise verbal theory, so the specific every-word formulation is strongly implied rather than formally stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The dossier only infers cessationism from the Handbook's silence on prophetic gifts and its emphasis on the Spirit's present work in conversion and holiness; the specific position is plausible but not explicitly taught.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The Army's Handbook functions as an authoritative summary guiding how Scripture is interpreted, supporting a teaching-ministry role, but the dossier does not show reliance on historic confessions specifically, leaving a scope qualification.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Handbook presents Christ's death as substitutionary sacrifice bearing sinners' penalty, and Salvation Story explicitly combines penal substitution with a moral demonstration upholding God's law, giving firm official warrant.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Handbook directly teaches that God's grace restores human free will, enabling every person to choose faith, matching the recorded answer; this is standard official Salvation Army doctrine.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The Handbook explicitly defines justification as God's declaration of righteousness for the sinner trusting Christ alone, but the excerpt does not address the conditional, revocable aspect of the recorded answer.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Handbook clearly insists faith alone receives salvation yet genuine faith must prove itself through ongoing holy living, firmly matching the recorded requirement of persevering faith.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The Handbook presents Christ as the only Saviour and ties salvation to repentance and faith, firmly supporting exclusivity, though the dossier does not address any post-death opportunity, leaving that detail qualified.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The Handbook firmly describes the Church as the gathered community of believers, but the option's reference to baptism sits uneasily with the Army's non-sacramental practice, requiring an inward-baptism reading.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The 1878 Foundation Deed established the Army without episcopal succession or formal clergy while claiming divine calling, an explicit constitutional rejection of the recorded requirement.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Handbook explicitly rejects priestly mediation and teaches that every believer has direct access to God through Christ alone, an unambiguous, firmly held official position.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The single excerpt records the Army's historical separation from established churches for evangelistic mission, not a normative rule about doctrinal error, so the stated criterion is only loosely inferred and weakly attested.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Handbook of Doctrine explains that the Army has declined the sacraments and prizes the inward baptism of the Holy Spirit, firmly grounding the recorded answer in official teaching.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Handbook explicitly states that the Army does not practise water baptism, holding instead to inward spiritual baptism, so the recorded 'no recipient' answer is firmly held official practice.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The Handbook presents worship as joyful, heartfelt adoration expressed through singing and testimony, supporting both sincerity and expressiveness, though it does not address liturgical order or physically demonstrative practices explicitly.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The BBC profile notes Salvation Army worship is plain and unadorned, with no religious images, and the Army's uniform practice of bare halls corroborates this well-established stance.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The Handbook values the Holy Spirit's present empowering and guidance without expecting or requiring the sign gifts, a clear stance but framed as absence of expectation rather than a formal cessationist doctrine.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The Handbook affirms the virgin birth and Christ's full humanity but says nothing about Mary's later children or invocation; the recorded composite answer is largely inferred from broader Protestant conviction, not explicit teaching.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Handbook rejects invocation of the saints while affirming that the redeemed rest in God's presence, directly matching the recorded answer and showing a firm official position.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The Handbook places eschatological hope in Christ's return without detailing any rapture or tribulation timetable, so the specific denial of a future seven-year tribulation and secret rapture is inferred from silence.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Handbook explicitly teaches that believers pass immediately into the presence and fellowship of Christ at death, matching the recorded answer and firmly establishing the Army's position.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Handbook of Doctrine affirms eternal punishment and exclusion from God's presence for those who finally reject him, firmly supporting the recorded eternal conscious condemnation.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The Handbook grounds moral judgment in Scripture interpreted through the Army's doctrines and the Spirit's guidance, supporting a mediated approach, though reason, experience and tradition are not explicitly named in the dossier.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Leaning",
+      "flags": ["mixed_or_contested", "scope_or_qualification"],
+      "rationale": "The Handbook has no formal doctrine of creation's age and Salvationists hold varied views on evolution and Genesis; the two selected options conflict with each other, so the composite stance is only loosely held.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The Handbook recognises the state's authority while permitting Salvationists to refuse military service on conscience grounds, supporting a liberty-of-conscience position, though the excerpt does not explicitly affirm serving as equally permitted.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The BBC profile attests the Army's teaching that intercourse belongs within heterosexual marriage, firmly supporting the prohibition of same-sex acts, but the non-sinful-temptation distinction is not stated in the dossier.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The Handbook presents Scripture as divinely inspired and true, and Salvationists commonly see no final conflict with genuine science, supporting harmonization, though the specific interpretive method is not formally prescribed.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Handbook describes the Christian life as personal knowledge of Christ expressed in love and active witness to others, firmly matching the recorded personal-relationship and disciple-making emphasis.",
+      "reviewer_confidence": "high"
+    }
+  ],
+  "overall_notes": "Salvation Army doctrine is codified in the Handbook; most items reflect firm official teaching. Lower-certainty items concern matters the dossier only implies or where the Army leaves breadth (origins, Mary, eschatology, separation)."
+}

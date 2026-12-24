@@ -1,0 +1,218 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_053",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Both the SSPX declaration and CMRI's theological position explicitly confess the traditional Catholic Trinity: one God in three distinct, equal divine persons. This is uniform, firmly held teaching with no contrary signal.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "CMRI grounds its position in traditional Catholic authority and rejects Vatican II; the academic study notes sedevacantist insistence on magisterial tradition. Scripture, Tradition and the teaching office are clearly implied though not quoted verbatim.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context"],
+      "rationale": "CMRI and SSPV both uphold traditional Catholic doctrine of Scripture against modernist revisions. Verbal inspiration and inerrancy are standard traditional teaching, but the dossier only summarizes this commitment without stating the specific formulation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context"],
+      "rationale": "Both citations affirm traditional Catholic teaching on revelation against modernist innovations. The closure of public revelation while private guidance continues is standard Catholic doctrine, but the dossier states this only in general summary terms.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "CMRI defends the Church's traditional magisterial authority and a continuing true teaching office, and the overview notes sedevacantists claim that office continues. This clearly supports an ongoing authoritative interpreting hierarchy.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context"],
+      "rationale": "The Ottaviani Intervention defends Christ's redemptive satisfaction, and the SSPX declaration stresses the redemptive sacrifice of the Cross. Satisfaction for sin is strongly indicated, though 'restoration of honor' as primary meaning is not stated explicitly.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The SSPX declaration expressly affirms grace and human cooperation against Lutheranism, and CMRI defends traditional Catholic soteriology against modern errors. God's initiative and the will's cooperation are therefore strongly attested.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The SSPX declaration confesses justification by traditional Catholic teaching on grace and good works, and CMRI defends the same soteriology. Inward transformation requiring love and good works is clearly indicated, though not quoted at length.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "CMRI explicitly upholds the necessity of faith, baptism and the sacraments for salvation, and SSPX describes faith, grace and sacraments within the Church. Active love and communion are less explicitly mentioned but strongly consistent.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Leaning",
+      "flags": ["thin_context", "scope_or_qualification"],
+      "rationale": "Only one general SSPX summary supports the Church's necessity for salvation; it does not state that explicit conscious faith is strictly required or exclude every postmortem or implicit path. Traditional Catholicism often allows baptism of desire or invincible ignorance.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "CMRI presents the visible Catholic Church's claim to exclusive truth and authority and maintains the visible Church against Vatican II changes. The visible, worldwide, body-of-Christ understanding is strongly indicated.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context"],
+      "rationale": "CMRI defends validly ordained bishops and the traditional sacramental order; the overview notes sedevacantist debates about succession and valid bishops. All sides presume an unbroken episcopal line is required, though the dossier does not state that requirement explicitly.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "CMRI stresses the Church's sacramental mediation and traditional priesthood as necessary channels of grace, and SSPV upholds the priestly hierarchy and sacraments. The mediating role of saints is separately attested; the combined answer is strongly supported.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Separation from a hierarchy teaching serious doctrinal error is the defining sedevacantist stance. Pivarunas, SSPV and the academic overview all attest that sedevacantists break communion with post-conciliar popes and bishops precisely over doctrine.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "CMRI explicitly affirms traditional Catholic sacraments and rites, including baptismal regeneration. The exact claim that grace is conveyed at the moment the water is applied is standard Catholic teaching, though the dossier states it only in summary form.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "CMRI's position upholds sacramental practice including baptism of infants and converts, and SSPV affirms traditional discipline on sacraments, family life and baptism. Both infants of believers and converting adults are explicitly covered.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The Ottaviani Intervention criticizes the revised Mass for diminishing reverence and sacrificial character, while CMRI defends the traditional Latin liturgy as more reverent. Strict, objective, truth-centered worship is strongly indicated; discouraging emotion is not explicit.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "CMRI explicitly defends traditional Catholic images and devotional practices against modernists and iconoclasts, and SSPV upholds sacred images and sacramentals. Honor and devotional use of both flat images and statues follow clearly.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "CMRI rejects charismatic novelties while affirming traditional doctrines on grace, prayer and private revelations; SSPV opposes Pentecostal and charismatic innovations. Non-expectation of prophecy and tongues is clear, while God's continued action in healing is only implied.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "CMRI explicitly defends Mary's divine motherhood and perpetual virginity against modernism, and both sources place Marian devotion within traditional Catholicism. Her Immaculate Conception and active invocation are less directly stated but standard traditional teaching.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "CMRI explicitly upholds traditional Catholic teaching that Mary and the saints intercede for the faithful, and Pivarunas situates Marian and saintly devotion within Catholic communion. Honoring and invoking them as intercessors is clearly attested.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context"],
+      "rationale": "CMRI presents traditional Catholic eschatology while rejecting modern errors about the Church's future, and SSPV upholds teaching on the Church's present trials and final things. Rejection of a secret rapture is implied, though not stated in explicit terms.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "CMRI affirms traditional Catholic doctrine on death and judgment, and SSPV explicitly upholds particular judgment, heaven, purgatory and hell. Immediate judgment followed by heaven or temporary purification is therefore strongly and specifically attested.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "CMRI explicitly affirms the traditional Catholic doctrine of eternal conscious punishment for unrepentant sinners, and SSPV upholds eternal consequences for the wicked. The stance is stated directly and consistently across both sources.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "CMRI grounds moral theology in traditional Catholic teaching rather than private judgment or relativism, and SSPV upholds natural law against modern errors. An innate moral order and conscience guided by the Church is strongly indicated.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Not Sure",
+      "flags": ["other", "thin_context"],
+      "rationale": "The recorded answer combines two incompatible creation views: six literal young-earth days and an old universe read as long eras. The dossier only attests rejection of evolution and modernist compromises, so which view the body holds is unclear.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context"],
+      "rationale": "CMRI applies traditional Catholic moral doctrine without adopting either pacifism or holy war, and SSPV upholds traditional moral teaching on justice and civic duty. The just-war conditions are strongly implied but not enumerated in the dossier.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context"],
+      "rationale": "CMRI defends traditional Catholic moral teaching on sexuality, and SSPV upholds traditional morality on marriage, chastity and sexual ethics. The distinction between non-sinful disordered attraction and prohibited acts is standard Catholic doctrine, though not stated explicitly.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Leaning",
+      "flags": ["thin_context", "scope_or_qualification"],
+      "rationale": "The dossier says CMRI and SSPV defend traditional Catholic teaching on Scripture and science against modernist and historical-critical errors. It does not state the harmonization method, and adjusting Scripture to established science could itself be considered modernist, leaving the specific stance unclear.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "CMRI presents the Christian life as sacramental participation in the Church's traditional worship and grace, and SSPV describes it through sacraments, prayer and traditional discipline. Receiving grace through holy rites is strongly supported, though other framing elements are also mentioned.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "The packet is composed mostly of short, summary-level dossier descriptions from CMRI, SSPV, SSPX and one Wikipedia or academic overview. Standard traditional Catholic doctrines are firmly and consistently attested. Ratings are lower where the recorded answer adds a specific claim the summaries do not state, or where the selected options conflict."
+}

@@ -1,0 +1,218 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_200",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The official Statement of Faith explicitly confesses one God in three equal persons, Father, Son, and Holy Spirit; nothing in the dossier suggests qualification or internal dispute.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The official Statement of Faith and archival doctrine affirm Scripture plus continuing prophetic revelation; the recorded stance matches the body's own confessed authority structure without qualification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The Statement presents Scripture as inspired with every part divinely guided, but the dossier does not explicitly state total inerrancy, leaving the recorded wording's strongest claims somewhat beyond the attested summary.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The official Statement affirms God still speaks through prophecy and spiritual gifts today; this is a core charismatic conviction of the body, firmly and consistently attested.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Leaning",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The scholarly history notes individual interpretation and personal revelation but explicitly places it under prophet leadership; that qualification leaves the individual-believer framing materially ambiguous for this body.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The Statement presents Christ's death as substitutionary sacrifice paying sin's penalty and reconciling believers; the specifically legal, wrath-bearing framing is not stated, leaving some scope gap.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The scholarly history describes Arminian revivalism and free human acceptance of the gospel, but does not establish the stronger claim that no prevenient inward work of God is needed.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The Statement grounds salvation in trusting Christ alone as God's gift, yet says nothing about a permanent legal declaration or assurance of final perseverance, so the full option is only partly attested.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The official Statement explicitly teaches salvation through personal faith and repentance without requiring baptism or communion for pardon, directly matching the recorded answer with no qualification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The scholarly history reports the Family's exclusivist faith in Christ alongside belief that the unevangelized get an opportunity after death, closely matching the combined answer; the sole source is a secondary overview.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The Statement describes the church as a gathered community of disciples committed to Christ's mission rather than an institution, though the specific baptism and covenant details in the option are not stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The scholarly history shows the Family rejecting episcopal succession and historic hierarchies in favour of charismatic, decentralized leadership; rejection of apostolic lines is consistently attested though from a secondary overview.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The official Statement affirms direct access to God through Christ alone, with no priestly mediation between believer and Saviour, squarely and clearly matching the recorded answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The scholarly history documents repeated separations from churches to pursue the Family's radical missionary vision, supporting the stance as practiced pattern, though the option's broad normative wording goes somewhat beyond the evidence.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The official Statement treats water baptism as an outward testimony to salvation already received through personal faith in Christ, directly matching the recorded answer with no qualification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The official Statement restricts baptism to believers who consciously profess faith and rejects infant baptism, clearly and directly matching the recorded answer with no visible exception.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The charismatic Statement expects worship to seek and experience tangible manifestations of the Holy Spirit, matching the recorded answer; flexibility for spontaneous gifts is strongly implied though not spelled out.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Protestant Statement allows artistic decoration while restricting religious images from serving as devotional aids, directly supporting the distinction the recorded answer draws, with only minor paraphrase available.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Statement expects spiritual gifts, including tongues and prophecy, to operate freely and emotionally today, closely matching the recorded answer; minimal formal oversight is implied rather than explicitly stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Statement treats Mary as Jesus' human mother, not a devotional mediator, and affirms later siblings, matching all three elements of the recorded answer without qualification.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The Statement rejects invoking Mary or saints as patrons and honours Christ as sole mediator, but the dossier does not attest the positive claim that departed believers are conscious in God's presence.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Statement expects believers to endure the great tribulation before Christ's return rather than escape beforehand, directly and firmly matching the recorded answer without qualification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The scholarly history reports the Family's belief that departed spirits enter a temporary realm where they can learn of Christ, matching the core of the option though missionary service is not mentioned.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The scholarly history describes the Family's hope that punishment is temporary and leads to lesser heavenly glory, matching the main claim; the detail that only very few suffer eternal perdition is not attested.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The Statement makes love the overarching ethical principle, interpreting commands through love and neighbour-harm avoidance, but justice and modern harm-reduction framing are not explicitly attested.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The official Statement affirms a recent, literal six-day creation and rejects evolutionary accounts of human origins, directly and firmly matching the recorded answer without qualification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Statement commits members to nonviolence and refusal of military service as followers of the peacemaking Jesus, firmly and directly matching the recorded answer without qualification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context"],
+      "rationale": "The scholarly history reports the Family's conservative condemnation of homosexual attraction and acts as sinful, matching the recorded answer; the source is a secondary overview, and the body's other sexual innovations add context.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The official Statement treats Scripture as divinely inspired and fully factually reliable in history and science as written, directly matching the recorded answer without qualification.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Statement defines the Christian life as knowing Jesus personally and winning disciples of all nations, directly and firmly matching the recorded answer without qualification.",
+      "reviewer_confidence": "high"
+    }
+  ],
+  "overall_notes": "Most items rest on the movement's official Statement of Faith, so many rate Certain despite single-source paraphrase dossiers. Items drawn only from the GVSU scholarly overview or adding specifics beyond that summary are lower, especially individual interpretation under prophet leadership and legal-wrath or permanence details."
+}

@@ -1,0 +1,218 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_058",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Definitive Statutes explicitly confess one God in three equal divine persons, Father, Son and Holy Spirit, which directly matches the recorded answer with no qualification in the dossier.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Statutes expressly and firmly submit the Way to Scripture, Tradition and the Catholic Church's Magisterium as the authority for faith, directly matching the recorded answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The Statutes require full adherence to Catholic doctrine on inspiration and truth for salvation, but say nothing explicit about fallibility in history or science or every-word guidance; the joined options are only generally supported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The Statutes clearly state that public revelation is closed and prophetic charisms continue under Church authority, but do not explicitly say modern prophecy is fallible or tested against Scripture, leaving the second option qualified.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Statutes require the Way's catechesis to remain under the Catholic Church's Magisterium, which definitively interprets Scripture, directly matching an ongoing authoritative teaching office in historic succession.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Statutes bind the Way to Catholic faith in Christ's atoning sacrifice and satisfaction for sin, and in his victory over death and evil, covering both selected options explicitly.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Statutes ground the Way in Catholic teaching that grace initiates salvation and human freedom cooperates with God's gift, directly supporting the recorded answer though the weakening of the will is not spelled out.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Statutes profess Catholic justification doctrine that grace inwardly renews the sinner and produces love and good works, directly matching the recorded answer of transformation requiring love and good works.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Statutes require the baptismal and Eucharistic life of faith, love and sacramental communion for salvation, closely matching the recorded answer's faith, active love, baptism and communion.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Statutes and Catholic profession affirm Christ as sole Savior while entrusting the unevangelized to God's mercy, directly matching the recorded answer that Christ alone saves yet grace may reach the ignorant.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The Statutes present the Way within parish and universal Catholic communion, and Benedict XVI discusses small-community Sunday Eucharist within the Church. Both marks appear contextually, though neither source states the combined ecclesiology explicitly.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Statutes bind the Way to the Catholic Church's apostolic structure and bishops in historic succession from the apostles, directly supporting the recorded answer that an unbroken episcopal chain is required.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Statutes and the Way's sacramental practice clearly affirm Christ's mediation through the ordained priesthood and the saints' intercession, closely matching both halves of the recorded answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Statutes express full communion with the Catholic Church and reject schism as a grave sin, directly matching the recorded answer that dividing Christ's church is always gravely sinful.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Statutes celebrate baptism as the sacrament of new birth and forgiveness administered according to Catholic rites, strongly supporting the recorded answer that baptism itself conveys new birth and washes away sin.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Statutes direct baptism of children within the Way's families as well as unbaptized converts entering the catechumenate, directly matching infants of believers and unbaptized converts.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context"],
+      "rationale": "The Way's joyful, participatory liturgies and personal testimonies are said to integrate heartfelt emotion within a structured Eucharistic celebration, supporting the stance, though the dossier summary is thin and does not use the word 'require'.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context"],
+      "rationale": "The Statutes follow Catholic practice regarding sacred images and statues in the Way's liturgical and devotional life; this generally supports honoring and using both, though the dossier does not describe actual devotional use in detail.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The Way welcomes prophetic charisms and healings within community and orders them toward conversion under the Church's structure, supporting the stance; the dossier does not explicitly cover tongues or every spiritual gift.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The Statutes honour Mary as Mother of God and ever-virgin, and Pope Francis invokes her intercession; the dossier never explicitly affirms her preservation from all sin from conception, so that element rests on Catholic profession.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The Statutes affirm communion with Mary and the saints, and Pope Francis speaks of Mary interceding for the community; the dossier does not explicitly state that departed saints generally intercede or are asked for prayers.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The Statutes frame the Way's pilgrimage as sharing Christ's trials and the Church's ongoing tribulation before glory, implying no secret rapture, but the dossier never explicitly denies a future seven-year tribulation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Statutes profess Catholic faith that death brings particular judgment followed by heaven or purification before resurrection, directly matching the recorded answer of immediate judgment and heaven or temporary purification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Statutes require Catholic faith in the eternal condemnation of the impenitent with no universal restoration, supporting eternal condemnation; conscious suffering is not explicitly stated but follows standard Catholic teaching.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Statutes form consciences through Catholic moral teaching rooted in natural law and conscience, directly matching an innate moral order and conscience guided by the Church.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Leaning",
+      "flags": ["mixed_or_contested", "scope_or_qualification"],
+      "rationale": "The recorded answer joins mutually incompatible mechanisms, guided evolution and direct special creation rejecting macro-evolution, while the Statutes only leave scientific origins open to legitimate Catholic views. The combined stance is therefore only weakly indicated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Statutes embrace Catholic teaching that military service is permissible only under strict just-war conditions, directly matching the recorded answer that Christians may serve only under strict conditions of justice.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The Statutes hold that same-sex acts are intrinsically disordered and that persons are called to chastity, supporting the act-centred element; they do not explicitly address whether attraction itself is a non-sinful temptation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The Statutes require Catholic interpretation of Scripture as teaching truth for salvation through ancient literary forms, supporting the first option; the dossier does not address harmonizing Scripture with established science, leaving the second only loosely supported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Statutes centre the Way's Christian life on sacramental grace and liturgical worship, while Pope Francis stresses Word, Liturgy and Community and Benedict XVI commends Eucharistic encounters, directly supporting grace received through the Church's rites and worship.",
+      "reviewer_confidence": "high"
+    }
+  ],
+  "overall_notes": "Most items map directly onto the Definitive Statutes, which repeatedly bind the Way to Catholic doctrine and practice, supporting high certainty. Lower ratings cluster where the recorded answer combines multiple options, where an element is only implicit, or where dossier summaries are thin; the ETH_05 combination is internally conflicting."
+}

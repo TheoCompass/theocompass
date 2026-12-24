@@ -1,0 +1,286 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_010",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Leaning",
+      "flags": [
+        "inference_only",
+        "thin_context"
+      ],
+      "rationale": "Revelation charges the sect only with Balaam's idol-food and immorality, not false gods, so it likely stood within early Christian monotheism; Trinitarian distinct persons are later articulation, so certainty is limited.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Leaning",
+      "flags": [
+        "inference_only"
+      ],
+      "rationale": "The inference that John's scriptural judgment implies the Nicolaitans' own submission to Scripture is plausible but indirect; no Nicolaitan writings state their doctrine of authority, so only a lean is warranted.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Leaning",
+      "flags": [
+        "inference_only",
+        "thin_context"
+      ],
+      "rationale": "The dossier assumes this first-century church party shared the wider Christian esteem for Scripture as divinely guided; no Nicolaitan statement on verbal inspiration survives, so the specific position remains inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Leaning",
+      "flags": [
+        "inference_only",
+        "thin_context"
+      ],
+      "rationale": "Revelation's prophetic character and the active prophecy in Asian churches make acceptance of continuing prophecy plausible for this sect, but the subordination to apostolic teaching is an inference without direct evidence.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Leaning",
+      "flags": [
+        "inference_only"
+      ],
+      "rationale": "Their lack of apostolic appointment and private teaching about liberty suggest individual interpretation, yet the claim that each believer is ultimately authoritative is a step beyond what the dossier establishes.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Leaning",
+      "flags": [
+        "inference_only"
+      ],
+      "rationale": "Revelation's slain Lamb conquering evil and its ethical indictment favour a victory outlook, but the sect left no atonement teaching, so the specific Christus Victor emphasis is only probable.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Leaning",
+      "flags": [
+        "inference_only",
+        "thin_context"
+      ],
+      "rationale": "The basis is the general early-church belief in grace-enabled free will rather than any Nicolaitan statement; the inference that they shared it is reasonable but thin and indirect.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Leaning",
+      "flags": [
+        "inference_only",
+        "thin_context"
+      ],
+      "rationale": "Irenaeus's charge that they treated adultery and idol-feasts as indifferent permits, but does not establish, a theology of permanent legal justification through trust in Christ alone.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Leaning",
+      "flags": [
+        "inference_only",
+        "thin_context"
+      ],
+      "rationale": "Faith-alone assurance is inferred from patristic charges of moral indifference; the claim that baptism and communion only confirm salvation is not attested for the sect and remains a plausible reconstruction.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Leaning",
+      "flags": [
+        "inference_only"
+      ],
+      "rationale": "Revelation treats them as a party inside Christian churches rather than promoters of other saviours, so an exclusive faith in Christ is likely assumed; explicit teaching on those who never hear is absent.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Leaning",
+      "flags": [
+        "inference_only",
+        "scope_or_qualification"
+      ],
+      "rationale": "House-church gatherings for teaching and the Lord's Supper plausibly fit their setting, but the option's bishop in unbroken apostolic succession is not evidenced for this first-century sect.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Leaning",
+      "flags": [
+        "inference_only"
+      ],
+      "rationale": "Condemnation for moral teaching rather than irregular orders is a negative inference; it makes rejection of episcopal succession more likely than not, but the sect never addresses the question directly.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Leaning",
+      "flags": [
+        "inference_only"
+      ],
+      "rationale": "As a first-century lay party without priests or patron saints, the Nicolaitans probably practised direct access to God through Christ; the dossier gives no explicit statement on mediation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Not Sure",
+      "flags": [
+        "body_may_not_address_question",
+        "thin_context"
+      ],
+      "rationale": "Toleration within Asian churches does not show that the Nicolaitans regarded formal divisions as indifferent or unity as purely spiritual; no teaching of theirs on separation is recorded, so this is unclear.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Leaning",
+      "flags": [
+        "inference_only",
+        "thin_context"
+      ],
+      "rationale": "The argument from silence, that Revelation rebukes idol-feasts and immorality but not baptism, only weakly suggests they retained baptism as a symbol of salvation already received.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Leaning",
+      "flags": [
+        "inference_only"
+      ],
+      "rationale": "First-century mission practice of baptizing converts after personal confession, plus their emphasis on liberty and absence of infant-baptism evidence, makes believer baptism likely, though nothing directly records Nicolaitan practice.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Leaning",
+      "flags": [
+        "inference_only",
+        "body_may_not_address_question"
+      ],
+      "rationale": "Their identity as a teaching party within established congregations makes adherence to ordinary Scripture, prayer and Supper patterns plausible; the specific subordination of emotion to truth and order is inferred, not attested.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Leaning",
+      "flags": [
+        "inference_only"
+      ],
+      "rationale": "Early Christianity's inherited Jewish aniconism and the absence of any image controversy in Revelation make rejection of religious images likely for this sect, though no Nicolaitan statement on the question survives.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Leaning",
+      "flags": [
+        "inference_only",
+        "thin_context"
+      ],
+      "rationale": "Continuation of prophecy and healing in the apostolic-era Asian churches makes acceptance of spiritual gifts probable, but their orderly practice is an assumption rather than a recorded Nicolaitan teaching.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Leaning",
+      "flags": [
+        "inference_only",
+        "body_may_not_address_question"
+      ],
+      "rationale": "First-century Christians did not yet hold later Marian titles or devotion, and Revelation and Irenaeus are silent about Mary; the sect's specific views on her other children remain unrecorded.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Leaning",
+      "flags": [
+        "inference_only",
+        "body_may_not_address_question"
+      ],
+      "rationale": "Early Christian invocation of God through Christ and honouring of faithful examples makes this stance likely, but no Nicolaitan text addresses prayer to Mary or the saints, so the details are inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Pretty Sure",
+      "flags": [
+        "inference_only"
+      ],
+      "rationale": "Revelation's first-century churches expected tribulation before Christ's return and no pretribulation removal; the Nicolaitans left no separate teaching, so the wider church's expectation is the strong default.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Pretty Sure",
+      "flags": [
+        "inference_only"
+      ],
+      "rationale": "Operating within apostolic churches that expected departed believers to be consciously with Christ, with no distinctive intermediate-state teaching reported, makes this the strong default for the sect.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Pretty Sure",
+      "flags": [
+        "inference_only"
+      ],
+      "rationale": "Revelation threatens the Nicolaitans with judgment and death, and the earliest churches commonly expected eternal conscious condemnation; no alternative Nicolaitan teaching is recorded, so this is strongly indicated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Leaning",
+      "flags": [
+        "inference_only",
+        "thin_context"
+      ],
+      "rationale": "Irenaeus's report that they judged adultery and idol-sacrifices indifferent is most intelligible on a criterion of inward liberty, but a direct-leading-of-the-Spirit ethic is an inference that could be wrong.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Not Sure",
+      "flags": [
+        "body_may_not_address_question",
+        "thin_context"
+      ],
+      "rationale": "No Nicolaitan cosmology is recorded, and the early church's literal reading of Genesis does not establish the specific six-thousand-to-ten-thousand-year young-earth chronology, a much later construction.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Pretty Sure",
+      "flags": [
+        "inference_only"
+      ],
+      "rationale": "Early Christian congregations commonly refused military service and violence, and Revelation records no Nicolaitan accommodation to Roman arms; this widely attested practice supports a pacifist stance, though direct evidence is lacking.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Not Sure",
+      "flags": [
+        "inference_only",
+        "body_may_not_address_question"
+      ],
+      "rationale": "The dossier itself notes the sect's disputes concerned ethics, not cosmology; the claim that spiritualized liberty led them to read Genesis as salvation teaching rather than science is speculative.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Leaning",
+      "flags": [
+        "inference_only",
+        "scope_or_qualification"
+      ],
+      "rationale": "Revelation attacks their moral liberty rather than devotion to Christ, which plausibly implies personal allegiance; the global disciple-making mission in the option is not evidenced for the sect.",
+      "reviewer_confidence": "low"
+    }
+  ],
+  "overall_notes": "Nicolaitans survive only through hostile testimony and no writings, so nearly every item rests on contextual default or argument from silence; ratings lean accordingly. The strongest defaults concern eschatology and military refusal, where first-century church practice is widely attested."
+}

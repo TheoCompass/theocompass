@@ -1,0 +1,278 @@
+{
+  "role": "evidence",
+  "denomination_id": "DENOM_103",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The WELS confessional essay explicitly confesses one God in three equal persons, and the primary WELS Scripture statement presupposes the triune God, directly supporting the selected Trinitarian answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The primary WELS Scripture statement defends the Bible's supreme authority over faith, doctrine, and life, while the ReformedWiki profile confirms strict adherence to biblical authority, directly supporting Scripture as the sole trustworthy authority.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The primary WELS Scripture statement affirms every word is verbally inspired and inerrant, and ReformedWiki confirms the synod's insistence on verbal inerrancy over against liberalism, directly supporting the selected view of inspiration.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "Both sources attest WELS cessationism regarding apostolic charismatic gifts and resistance to charismatic renewal, but neither states that miracles continue today, leaving that half of the selected answer unsupported by the cited material.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The WELS essay presents the Book of Concord as the church's binding, normative exposition of Scripture, and ReformedWiki confirms confessional standards govern interpretation and teaching, directly supporting the answer about historic confessions and the teaching ministry.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_03",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The WELS confessional essay states the Book of Concord teaches Christ's death as substitutionary satisfaction for sin, and the primary Scripture statement grounds his bearing sin's punishment; together they directly support a penal substitutionary answer.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The WELS essay directly supports faith as God's pure monergistic gift, but the claim that humans can reject grace rests only on ReformedWiki's vague mention of human responsibility, leaving that important step inferred rather than stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The sources support justification by faith alone through Christ's imputed righteousness, but neither states that justification is conditional, requires ongoing trust, or can be lost, so a key part of the selected answer lacks citation support.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The WELS essay directly supports faith as God's gift through the means of grace, and ReformedWiki notes sacramental means of grace, though the specific enumeration of preaching, baptism, and communion is only implied rather than stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach", "partial_coverage"],
+      "rationale": "The inferred note admits WELS leaves God's freedom in unevangelized cases undefined, undercutting the answer's absolute claim of no chance after death; the ReformedWiki citation supports only Christ's unique saving work.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The WELS essay explicitly ties the church to the Augsburg Confession's assembly where the Gospel is rightly preached, and EBSCO adds pure Gospel and sacraments, covering baptism and communion only by implication.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "ReformedWiki directly notes rejection of apostolic succession and episcopal hierarchy in favor of Word-based ministry, and EBSCO confirms rejection of ecclesiastical hierarchy, supporting the negative answer though succession through ordained leaders is only implied.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "ReformedWiki describes Christ's direct mediation through Word and sacrament rather than priestly intermediaries, and EBSCO notes rejection of hierarchical mediation, supporting the core answer; the specific claim about departed saints is unaddressed.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_19",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "Both sources describe WELS's strict fellowship discipline and separation from erroring churches, with EBSCO citing the 1961 break with Missouri over unionism, though the general principle about official doctrinal error is inferred from practice.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The WELS essay explicitly preserves the Augsburg Confession's baptismal teaching of new birth through water and Word, and ReformedWiki confirms sacramental realism, together directly supporting the answer that baptism itself conveys grace and new birth.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_03",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The WELS essay explicitly affirms infant baptism as the confessional practice for believing households, and ReformedWiki confirms infant baptism and rejection of rebaptism, but neither citation covers baptism of unbaptized adult converts.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "ReformedWiki notes liturgy-minded worship resistant to contemporary styles and emotionalism, and the inferred note describes priority of objective proclamation over emotional expression, supporting the answer though strictly reverent objective-truth focus is partly reviewer inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["single_source"],
+      "rationale": "Only a bare inferred statement supports the answer; it asserts WELS adiaphora teaching permits art but rejects images as devotional aids, yet no written source or concrete evidence substantiates that claim.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "ReformedWiki explicitly states WELS's cessationist doctrine that miraculous apostolic gifts ended with the apostles, and EBSCO situates that cessationism within resistance to Pentecostal revival, directly supporting the selected answer from two credible secondary sources.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_20",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The citations support only that WELS rejects Marian devotion and invocation; neither mentions Mary as Mother of God or her later children with Joseph, so substantial parts of this multi-claim answer are unsupported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The WELS confessional essay explicitly preserves the Book of Concord's rejection of invoking saints while honoring their example, and ReformedWiki confirms prayer to God alone rather than saints or angels, directly supporting the selected answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_02",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "ReformedWiki explicitly notes amillennial eschatology rejecting dispensational pretribulationism and rapture doctrine, and EBSCO confirms opposition to rapture speculation, supporting the denial; the ongoing-tribulation alternative is implied rather than stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The WELS essay affirms the Lutheran hope of immediate fellowship with Christ after death, and EBSCO confirms traditional Lutheran eschatology without soul sleep or purgatory, directly supporting immediate conscious presence with God.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_07",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The WELS essay retains the Lutheran teaching of eternal conscious punishment for unbelievers, and ReformedWiki confirms the synod's strict doctrine of final judgment and eternal condemnation, directly supporting the selected answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The WELS essay presents the Book of Concord's moral law as the guide for Christian ethics, and ReformedWiki confirms conservative application of biblical moral law, directly supporting the answer's combination of biblical law and historic confessions.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_05",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The primary WELS Scripture statement grounds its insistence on a literal six-day creation, and ReformedWiki confirms defense of six-day creation and rejection of evolution, but neither mentions the young-earth age estimate in the answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_06",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The WELS essay preserves Augsburg Confession XVI's allowance of military service in a just cause, and the inferred note cites the two-kingdoms framework, but the answer's additional conditions of last resort and just conduct are not covered.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["single_source", "partial_coverage"],
+      "rationale": "The key claim that same-sex attraction itself is culpable rests on a bare inferred statement about WELS law-centered ethics; ReformedWiki mentions only a general conservative stance on sexuality and marriage, leaving the specific answer thinly substantiated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The primary WELS Scripture statement affirms verbal inerrancy and the Bible's full truthfulness in history and science, and ReformedWiki confirms strict inerrancy against higher criticism and evolution, directly supporting the selected answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "MET_04",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The WELS essay presents Lutheran Christianity as believing and upholding pure doctrine and right worship, and ReformedWiki confirms doctrinally centered confessional piety, directly supporting the answer's emphasis on orthodox doctrine and true worship.",
+      "reviewer_confidence": "high"
+    }
+  ],
+  "overall_notes": "Most items rest on explicit WELS confessional essay or Scripture citations. Weakest are multi-part answers whose citations cover only the main clause (SCR_07, SAL_06, SAL_07, SAL_14, WOR_20) and bare inferred bases without written support (WOR_06, ETH_09)."
+}

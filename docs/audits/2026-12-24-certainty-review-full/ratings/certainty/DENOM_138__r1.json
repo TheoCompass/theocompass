@@ -1,0 +1,218 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_138",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Basis of Our Faith explicitly confesses one God as Father, Son, and Holy Spirit in continuity with the classic creeds, giving clear and authoritative warrant for the Trinitarian answer without any qualification in the dossier.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The Basis of Our Faith receives Scripture as the authoritative witness to Christ, but describes it as read with the early church and guided by the Spirit, a qualification that slightly softens the bare 'only completely trustworthy authority' wording.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Leaning",
+      "flags": ["scope_or_qualification", "thin_context"],
+      "rationale": "Bruderhof calls Scripture Spirit-inspired witness to the living Word rather than dictation, which does not clearly affirm that every original word is error-free; the dossier therefore gives only a qualified, ambiguous signal for this verbal-inspiration option.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Bruderhof expects the Holy Spirit's ongoing guidance in daily life and church order while treating the written witness of Scripture as closed, which supports the closed-revelation stance but leaves the private-guidance aspect only loosely implied.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The Church Order locates discernment of Scripture in the congregation and its elders, under Christ and tested by shared life; this affirms communal interpretation but qualifies it with elders and Christ, so the local-community option is strongly though not unqualifiedly indicated.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The dossier says Bruderhof centers the gospel on Jesus' atoning death and triumph over evil, so victory over death and evil powers is strongly attested, though atonement language suggests the victory may not be the sole emphasis.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Bruderhof stresses God's calling and the Spirit's guidance toward a free human response, supporting restored free choice; however, the dossier notes universal choice is not its teaching, creating tension with the option's claim that God gives grace to everyone.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Bruderhof holds justification as God's gracious act in Christ received by faith, bearing fruit in repentance, baptism, and communal obedience. The faith-and-fruit emphasis fits, but the specifically legal declaration and its conditionality are only implied, not stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Bruderhof requires faith in Jesus and repentance, sealed in believer's baptism and membership vows and lived in disciplined community; this strongly implies enduring obedience, though the dossier does not explicitly state perseverance to the end as a condition.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The Our Calling page presents Jesus Christ as the one Savior and Lord summoning all people, which strongly supports exclusive salvation through Christ, though it does not explicitly address the fate of those without conscious faith.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Church Order describes the church as gathered believers bound to Christ and one another by believer's baptism and lifelong covenant, clearly matching the gathered, voluntary community of professing believers; nothing in the dossier qualifies this description.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Bruderhof claims continuity with the Hutterian and Anabaptist tradition and early church example rather than an unbroken episcopal chain, clearly indicating that apostolic succession through bishops is not required for a true church.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier states Bruderhof holds that Christ alone mediates access to God, with elders and community mediating pastoral care and correction rather than salvation; this clearly affirms direct access through Christ despite communal oversight.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Leaning",
+      "flags": ["body_may_not_address_question", "scope_or_qualification"],
+      "rationale": "The dossier only says membership vows are treated as indissoluble and leaving the church community is not authorized. That addresses leaving Bruderhof itself, not the general claim that formal separation from any church is always a grave sin.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Baptism page treats baptism as the public testimony of a faith and repentance already received, not as the means of new birth, directly and clearly matching the selected option with no qualification in the dossier.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Baptism page addresses believers who personally confess faith and repentance and states that infants are not baptized, clearly and directly supporting the restriction of baptism to believers making a conscious personal profession.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Bruderhof worship is shaped by the Holy Spirit's leading, shared order, and heartfelt testimony, with emotion tested by Scripture and communal unanimity. This supports heartfelt sincerity within an orderly service, though the 'structured' aspect is only lightly attested.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context"],
+      "rationale": "Anabaptist simplicity and the Bruderhof's plain meetinghouses exclude icons and statues from worship and devotion, matching the rejection of images as prayer aids; the dossier says nothing about accepting art as decoration.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Bruderhof expects the Holy Spirit's leading in calling and church life but has not embraced Pentecostal tongues or faith-healing practices, strongly supporting the stance that such gifts are not actively expected while God may still act.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context", "scope_or_qualification"],
+      "rationale": "The dossier honors Mary as the virgin mother of Jesus and an example of faith, not a mediator or object of devotion, supporting the rejection of prayer to her. It says nothing about her other children or the 'Mother of God' title.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Bruderhof counts departed saints among the cloud of witnesses and honors their example, while prayer is offered to God through Christ alone; this clearly and fully matches honoring saints as examples while reserving prayer for God.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Bruderhof expects Christ's return and coming kingdom as present discipleship without a dispensational rapture timetable, and holds tribulation to be the church's ongoing experience, directly supporting the rejection of a pre-tribulation rapture.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Bruderhof trusts that believers are united with Christ at death and await the resurrection and renewal of all things, supporting immediate presence with the Lord, though conscious joy and the denial of any purification are not explicit.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Leaning",
+      "flags": ["thin_context", "scope_or_qualification"],
+      "rationale": "The dossier affirms God's final judgment and speaks of hell as separation from God while stressing Christ's victory over evil rather than torment detail. That leaves the specific claim of eternal conscious suffering weakly and ambiguously supported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The Common Work page presents ethics as following Jesus' teachings practiced together in community and peace witness, strongly supporting Jesus' teachings discerned and lived by the gathered community, though the discernment process is not detailed.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Bruderhof affirms God as Creator in the creeds and reads Genesis theologically, not as modern science or a literal six-day chronology, clearly and directly matching the inspired theological framework option without qualification in the dossier.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Common Work page roots Bruderhof's pacifist witness in following Jesus and calls it a constitutive commitment excluding Christian participation in warfare, clearly and firmly supporting the rejection of all violence and military service.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification", "thin_context"],
+      "rationale": "The dossier says marriage is a covenant between man and woman and that same-sex sexual relations are disciplined with grace offered. It clearly addresses the acts but does not state that same-sex attraction itself is culpable sin.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context", "scope_or_qualification"],
+      "rationale": "The dossier says Bruderhof reads the Bible as God's witness centered on Christ and judges modern scientific claims by Scripture's theological purpose, supporting a soteriological reading, but it does not mention accommodation or ancient pre-scientific ideas.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Common Work page presents Christian life as following Christ together in a peaceable, counter-cultural community of work and worship, clearly and directly matching the option's emphasis on embodying God's peaceful, counter-cultural reign.",
+      "reviewer_confidence": "high"
+    }
+  ],
+  "overall_notes": "Dossier is one short excerpt per item, making many specific qualifiers (inerrancy, legal justification, conscious torment, attraction as sin) only partially addressed. Core Anabaptist distinctives (believer's baptism, nonviolence, communal church, Trinitarian creed) are clearly attested; finer systematic distinctions are typically Pretty Sure or Leaning."
+}

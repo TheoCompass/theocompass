@@ -1,0 +1,218 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_118",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Pretty Sure",
+      "flags": ["mixed_or_contested"],
+      "rationale": "Unitarians firmly hold one supreme Father, but the dossier shows two Christologies—Channing's pre-existent created Son and Priestley's human Messiah—so the recorded combined answer mixes contested strands.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Channing's Baltimore Sermon makes reason, conscience, and experience the practical test of Scripture and doctrine, a defining conviction Unitarians have held consistently since the rational Dissenting tradition.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Channing treats the Bible as a humanly written, fallible book whose meaning reason must judge, though Unitarians generally still honored Scripture as a religious witness, so the selection fits with slight qualification.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Rational Dissenters held that revelation closed with the Bible and that reason must interpret it, a standard Unitarian position, though the dossier's support is a general historical summary rather than an official statement.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Channing makes reason and conscience the judge of revelation and Scripture and rejects church or creed as definitive interpreter, a core and consistently taught Unitarian conviction.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Channing's Baltimore Sermon presents Christ's death as demonstrating God's love and moving people to moral change rather than appeasing wrath, the classic Unitarian moral-influence reading, though the dossier rests on one sermon.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Leaning",
+      "flags": ["scope_or_qualification", "thin_context"],
+      "rationale": "The dossier attests Unitarian rejection of predestination and affirmation of human moral agency, but it does not establish the stronger claim that salvation rests entirely on unassisted effort without any divine aid.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier describes Channing's Unitarians replacing forensic justification with moral transformation, making justification a status earned through character and effort, a characteristic Unitarian emphasis, though stated as a historical generalization.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The dossier states that Unitarian salvation rests on ethical character and compassionate living rather than sacraments, creeds, or imputed righteousness, a central and widely attested Unitarian conviction.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Leaning",
+      "flags": ["scope_or_qualification", "inference_only"],
+      "rationale": "The dossier only says historic Unitarianism grounded salvation in moral character and allowed sincere seekers outside Christian profession; it does not show official affirmation that all religions are equally valid paths.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier firmly shows Unitarians treating the church as a voluntary society rather than a divinely instituted hierarchy, but inherited parish churches and infant baptism qualify the stricter gathered-believers description.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier states Unitarianism rejected episcopal succession and grounded ministerial authority in the congregation's call and the minister's moral fitness, a clear and consistently held Unitarian position.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier reports that historic Unitarians rejected priestly and saintly mediation and taught direct access to God through reason, prayer, and conscience, a central and consistently held Unitarian conviction.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "body_may_not_address_question"],
+      "rationale": "The dossier cites Lindsey's resignation over Anglican creedal subscription, an individual conscience case about imposed tests, not an official Unitarian rule that separation is required when a church teaches doctrinal error.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The dossier states that Unitarians treated baptism as a symbolic community practice, rejecting baptismal regeneration while retaining it as meaningful but non-saving, a clear and characteristic Unitarian position.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The dossier indicates that Unitarians, inheriting paedobaptist churches, continued baptizing infants symbolically while also baptizing adult converts on profession of faith, though practice varied across congregations.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The dossier describes Unitarian worship as rational preaching, Scripture reading, and hymnody, valuing heartfelt devotion within an orderly, truth-oriented service, matching both selected options closely.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The dossier states that Unitarian Protestant aesthetics rejected icons and images as aids to prayer while permitting art as decoration or historical illustration, a clear position with no contrary signal in the file.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The dossier reports that historic Unitarians accepted rational Reformation cessationism, expecting no apostolic signs and gifts, a firm position though modern Unitarian charismatics are not addressed.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The dossier says Unitarians treated Mary as an ordinary faithful Jewish mother, denying the virgin birth and her veneration in devotion, a clearly attested and characteristic Unitarian position.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The dossier states that Unitarians rejected prayers to Mary and the saints as unscriptural superstition, honoring them only as historical moral examples, a clear and characteristic Unitarian stance.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The dossier reports that Unitarians spiritualized apocalyptic passages, denying a literal bodily rapture and reading tribulation language as symbolic moral warning, which directly matches the recorded answer.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier affirms Unitarian belief in the soul's immortality and continuing moral progress after death, but does not clearly establish immediate conscious presence with God requiring no further purification.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier clearly reports Unitarians denying endless torment and treating hell as remedial discipline and moral warning, though the added metaphor-for-present-suffering option is only loosely supported by that wording.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier says Unitarian ethics appealed to conscience and reason and took Jesus's moral teaching as a pattern, which broadly supports love and justice but does not specifically attest harm-reduction language.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Pretty Sure",
+      "flags": ["mixed_or_contested"],
+      "rationale": "The dossier explicitly reports both Unitarian strands, some seeing God guiding evolution and others accepting unguided natural process, so the two-option answer accurately reflects internal diversity rather than a single uniform stance.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier reports a rational Dissenting peace witness increasingly condemning war while many Unitarians still served according to conscience, supporting liberty of conscience though with a visible peace-ethic tension.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier states that modern Unitarian and Unitarian Universalist bodies affirm same-sex relationships, marriage equality, and ordination of gay and lesbian clergy, an established contemporary official position.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The dossier reports Channing insisting on free inquiry, treating biblical texts as humanly mediated, and reinterpreting them wherever they conflict with reason and science, a firmly attested Unitarian critical stance.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier ties Unitarian piety to moral and spiritual development toward holiness and Christlike character, embodied in social reform and justice, so the primacy of societal transformation is indicated but somewhat overstated.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "Rated from the profile and packet only. Several recorded answers combine two options or map historical evidence loosely, which lowers certainty on those items; evidence quality itself was not scored."
+}

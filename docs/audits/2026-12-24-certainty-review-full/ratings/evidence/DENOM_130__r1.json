@@ -1,0 +1,278 @@
+{
+  "role": "evidence",
+  "denomination_id": "DENOM_130",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "Only an inferred statement is offered: inherited trinitarian Reformation faith. It never specifies three distinct, equal, eternal persons, so the selected option's precise Trinitarian content is partly supplied by the reviewer.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Wikipedia and Moffitt's St Andrews study both state that Anabaptists held Scripture alone as final authority; Moffitt is a strong secondary. The superlative 'only completely trustworthy' is a minor extension beyond their wording.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_overreach"],
+      "rationale": "Wikipedia describes the Swiss Brethren reading Scripture as God's inspired, literally understood Word; that supports inspiration but not verbal inerrancy. 'Every word... without any error' is an additional step the citations never establish.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "The inferred statement says the apostolic deposit was complete and no new prophets were sought, which supports cessation of prophecy. It says nothing about ongoing miracles, so the selected option's second half is unsupported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "Schleitheim lets each congregation choose its own pastor, who teaches and rules under Scripture. That supports local congregational governance, but it does not explicitly make the local community the definitive interpreter of Scripture's meaning.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "The inference says Christ's death was atonement for sin; it never mentions legal substitution, punishment, wrath, or satisfaction of justice. Penal substitution is one theory among several that the citation cannot distinguish.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "The inference claims the Brethren stressed free human response and distrusted predestination. That does not show God first restores the will; prevenient grace healing the will is an added theological premise absent from the citation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "The inference describes justification as forgiveness and rebirth evidenced by new obedience, which fits inward transformation and good works. 'Requiring' lifelong cooperation as constitutive is stronger than the stated evidence shows.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "indirect",
+      "flags": [],
+      "rationale": "Schleitheim's baptism article binds believers to a covenant of new life; the inference adds faith, repentance and persevering discipleship. Together they support perseverance, though the primary text does not explicitly address final salvation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "The inference reasons from a missionary call to repent that only conscious faith saves. It neither addresses those who never hear nor states that no post-death chance exists, so the strong exclusivist option is overdrawn.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Schleitheim defines the congregation as the gathered, separated body of believers; the OhioLINK thesis confirms 1525 adult baptisms formed voluntary confessing congregations. Both directly support a gathered, voluntary church.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_09",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "indirect",
+      "flags": [],
+      "rationale": "Schleitheim's fifth article grounds ministry in the congregation's call and Scriptural teaching, with no appeal to episcopal succession. That strongly implies episcopal lineage is unnecessary, though it does not directly call such lines irrelevant.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "Only an inferred sentence asserts rejection of saints' invocation and priesthood and direct access through Christ. It matches the option closely, but no written source substantiates the premise or the claim about departed saints.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_19",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Schleitheim's fourth article explicitly commands separation from false teachers and churches teaching contrary to Scripture. That directly supports separation over significant doctrinal error, with 'tolerates' only a modest extension.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_02",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Schleitheim calls baptism the sign of the covenant for those already believing and dead to the world; Christwiki confirms confession preceded baptism. Both support testimony to prior salvation, though 'conveys no grace' is implicit.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_03",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Schleitheim restricts baptism to those taught repentance, believing the Gospel and requesting baptism; Christian History's translation and the OhioLINK thesis corroborate this. All three directly support believers' profession as the proper recipient.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "The inference notes worship centred on Scripture, prayer, singing and Supper, adding that emotion was not tested. Structured order is only implied; heartfelt sincerity is weakly shown since the citation itself concedes emotion was not examined.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "The inferred sentence states images, icons and statues were rejected as idolatrous and removed from worship and homes. It aligns with the option but is an unsupported assertion without any source naming the Brethren's practice.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "The inference says the Swiss Brethren did not practise tongues or centre apostolic sign gifts, which supports not expecting them. Its mention of healing and prayer only weakly sustains the 'God may still act' clause.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "The inference supports honouring Mary while rejecting veneration and feast days, which implies not praying to her. It says nothing about her having other children or not being Mother of God, leaving part of the option unsupported.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_21",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "The inference says invocation of Mary and departed saints was rejected and prayer offered to God only. That supports praying only to God, but the option's claims that saints are honoured as examples and conscious in heaven remain unsupported.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "An inferred statement says the Brethren read Revelation historically, saw tribulation as present and awaited no dispensational rapture. It matches the option, but no written source shows their eschatology and the wording is anachronistic.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "The inference says believers enter Christ's presence or rest awaiting resurrection. 'Or rest' leaves the immediate, conscious presence of the option ambiguous, and no source confirms the stronger reading.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "The inference affirms eternal judgment for the impenitent, but never states that this involves conscious suffering rather than annihilation. The specific option therefore rests on an unevidenced inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "Moffitt, a strong secondary, ties Anabaptist ethics to Scripture with Jesus' teaching shaping communal moral discernment; the inference adds their reading of love and nonresistance. Support is real but indirect on Jesus' teaching as primary source.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach", "partial_coverage"],
+      "rationale": "The inference only says the Brethren read Genesis as real history with direct creation and a real fall. It never mentions six literal days or a 6,000-10,000-year timescale, so the young-earth option is largely unsupported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Schleitheim's sixth article forbids Christians the sword, magistracy and war; the Christian History archive and Christwiki corroborate the nonresistance stance. This directly supports refusing violence and military service.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_overreach"],
+      "rationale": "The inference says marriage was a man-woman covenant and same-sex relations were rejected, supporting condemnation of the acts. It does not state that same-sex attraction itself is culpable sin, which is a significant unsupported extension.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "The inference says apparent Bible-science conflicts were resolved by submitting to plain text and rejecting human learning against it. This suggests biblical priority, but 'scientifically and historically accurate as written' is not explicitly asserted.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "The inference describes discipleship as separation, literal obedience, love and nonresistance. That reasonably matches a counter-cultural peaceful community, though 'reign of God on earth' is an interpretive framing not stated in the citation.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "Most items rest on reviewer inference without written sources; the strongest are those anchored in Schleitheim and corroborating secondary literature. Several inferred items overreach the stated premise, especially penal substitution, young-earth creation, and same-sex attraction."
+}

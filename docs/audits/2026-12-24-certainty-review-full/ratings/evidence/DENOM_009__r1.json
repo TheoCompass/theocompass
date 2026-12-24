@@ -1,0 +1,354 @@
+{
+  "role": "evidence",
+  "denomination_id": "DENOM_009",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Irenaeus reports Christ descending on the human Jesus at baptism, and CDAMM calls the Christology adoptionist/dynamic; the 'adopted as Son' wording is a minor step from the reported descent, so support is strong.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": [
+        "inference_overreach"
+      ],
+      "rationale": "Irenaeus and Eusebius show Cerinthus demanding Mosaic Law observance, but neither states Scripture was his sole trustworthy authority; the jump from Law-observance and rejecting Paul to 'Scripture alone' is the reviewer's inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_02",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": [
+        "inference_overreach",
+        "single_source"
+      ],
+      "rationale": "The sole basis is an inference from Cerinthus tracing the Law to angels and a lower creator; no cited source states his view of inspiration, and the leap to 'human insight enhanced by spiritual influence' is speculative.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": [
+        "inference_overreach"
+      ],
+      "rationale": "Eusebius and CDAMM report Cerinthus claiming direct angelic revelation, which supports ongoing revelation in his sect; extending this to all gifts continuing and binding modern Church prophecy is the reviewer's inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": [
+        "inference_overreach",
+        "single_source"
+      ],
+      "rationale": "Only an inference is offered: Cerinthus's sect, angelic revelations and Torah teaching are said to make his personal revelation the authoritative interpreter of Scripture; no cited source addresses who interpreted Scripture for the group.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": [
+        "inference_overreach"
+      ],
+      "rationale": "Irenaeus reports Christ leaving Jesus before the crucifixion, which supports the premise; calling the cross merely a symbol of spiritual truth rather than atonement is the reviewer's step, not stated in the sources.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": [
+        "inference_overreach",
+        "single_source"
+      ],
+      "rationale": "The only basis is an inference from Law observance and revealed knowledge to semi-Pelagian human capacity; no cited source addresses free will or how people accept the Gospel, so the step is speculative.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": [
+        "partial_coverage"
+      ],
+      "rationale": "Epiphanius and CDAMM support required circumcision and Torah observance for salvation, but the 'foundational grace' half is unsupported — CDAMM even contrasts this with free grace — so the option is only partly covered.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": [
+        "partial_coverage"
+      ],
+      "rationale": "Epiphanius and CDAMM support lifelong Law observance as necessary for salvation, matching perseverance; the 'initial faith' component is not addressed by the cited material, leaving a partial fit.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": [
+        "inference_overreach"
+      ],
+      "rationale": "Irenaeus and Epiphanius report Christ revealing the Father, but the selected option's strict exclusivity — no other path and no postmortem chance — is not stated and is an overextended inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": [
+        "inference_overreach",
+        "single_source"
+      ],
+      "rationale": "The single inferred basis moves from circumcision and esoteric revelations to a 'voluntary community of true believers'; no source describes the sect's ecclesiology or voluntary membership, so the conclusion is speculative.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": [
+        "inference_overreach",
+        "single_source"
+      ],
+      "rationale": "The only basis is an inference that an esoteric school with angelic revelations grounded authority in charismatic teaching rather than episcopal succession; no source addresses apostolic succession, so support is thin.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": [
+        "inference_overreach"
+      ],
+      "rationale": "Irenaeus reports the descending Christ as revealer of the unknown Father, but 'Christ alone mediates' and universal direct access without priests are the reviewer's inference; the text does not state a mediation doctrine.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_19",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": [
+        "inference_overreach",
+        "single_source"
+      ],
+      "rationale": "The packet offers only an inference that the sect separated from mainstream churches over doctrinal error; sources actually present Cerinthus as the one censured, and no citation states his separation rationale.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": [
+        "inference_overreach"
+      ],
+      "rationale": "Irenaeus reports baptismal initiation into the sect's teaching with salvation resting on revealed knowledge, which modestly implies baptism was not saving; the 'meaningful community practice' framing is the reviewer's inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_03",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": [
+        "inference_overreach",
+        "single_source"
+      ],
+      "rationale": "The sole inference moves from circumcision and indoctrination of adult initiates to baptism requiring conscious profession; no cited source describes Cerinthian baptismal recipients, so the connection is speculative.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_05",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": [
+        "inference_overreach",
+        "single_source"
+      ],
+      "rationale": "An inference from doctrinal and Torah discipline to worship prioritizing teaching and order over emotion; no cited source describes the sect's gathered worship or its treatment of emotion, so support is thin.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [
+        "inference_overreach"
+      ],
+      "rationale": "The single inference from Epiphanius's report of Mosaic Law observance to strict avoidance of all religious images is plausible via the Decalogue, but 'strictly avoided everywhere' goes beyond what the citation states.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": [
+        "inference_overreach",
+        "single_source"
+      ],
+      "rationale": "The only basis is an inference from claimed angelic revelations to continuing spiritual gifts exercised with order; no source mentions tongues, healing, or ordered worship practice, so support is thin.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": [
+        "inference_overreach"
+      ],
+      "rationale": "Irenaeus and CDAMM report the separation of human Jesus from the descending Christ, and Wikipedia draws the natural-birth implication; the denial of a literal virgin birth is inferred rather than directly stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": [
+        "partial_coverage",
+        "inference_overreach"
+      ],
+      "rationale": "Irenaeus supports monotheistic prayer to the supreme Father alone, but honoring Mary and saints as historical examples is not stated in any cited source, leaving that half of the option unsupported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": [
+        "inference_overreach"
+      ],
+      "rationale": "Eusebius and CDAMM support an earthly millennial hope, but the specific denial of a pre-tribulational rapture and the Church enduring the entire tribulation are drawn from silence, not stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": [
+        "inference_overreach",
+        "single_source"
+      ],
+      "rationale": "The only basis infers unconscious sleep in the grave from material chiliasm and resurrected bodies; chiliasm does not entail soul sleep, and no cited source addresses the intermediate state.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": [
+        "inference_overreach",
+        "single_source"
+      ],
+      "rationale": "Eusebius reports a literal kingdom and final judgment, but eternal conscious suffering is presented only as likely; final judgment does not by itself establish everlasting conscious punishment over annihilation, so support is thin.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": [
+        "inference_overreach",
+        "partial_coverage"
+      ],
+      "rationale": "Epiphanius and CDAMM support Torah-observant ethics grounded in Mosaic commandments, but the option's 'alone' is undercut by the reviewer's own note that angelic teachings supplemented the Law.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": [
+        "inference_overreach",
+        "single_source"
+      ],
+      "rationale": "Irenaeus reports a lesser power making the world, which does not establish that Genesis is an inspired theological framework leaving scientific mechanism open; the conclusion is an overextended inference from demiurgic cosmogony.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": [
+        "inference_overreach",
+        "single_source"
+      ],
+      "rationale": "The single inference argues from millenarian hope and the absence of pacifism to plausible just-war limits; no cited source addresses military service or conditions for war, so support is thin.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": [
+        "inference_overreach",
+        "single_source"
+      ],
+      "rationale": "The only basis infers from Mosaic Law observance that the sect condemned both same-sex desire and acts; the Holiness Code application and the claim that attraction itself is culpable go beyond the citation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": [
+        "inference_overreach",
+        "single_source",
+        "source_contradicts"
+      ],
+      "rationale": "The single inference moves from the demiurge and binding Mosaic history to literal ancient cosmology, which does not show the Bible is scientifically and historically accurate as written; the premise partly cuts against the answer.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": [
+        "inference_overreach"
+      ],
+      "rationale": "Eusebius reports Cerinthus's doctrine of the supreme God and Mosaic Law, supporting doctrine-centered piety, but calling it 'orthodox' and making belief and true worship the Christian life's core are the reviewer's inferences.",
+      "reviewer_confidence": "low"
+    }
+  ],
+  "overall_notes": "Many rows rest on reviewer inference extending hostile heresiological reports: Christology and Law observance are best evidenced, while worship, ecclesiology, and eschatological detail are largely speculative."
+}

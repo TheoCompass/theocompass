@@ -1,0 +1,278 @@
+{
+  "role": "evidence",
+  "denomination_id": "DENOM_083",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The inference affirms monotheism and catholic continuity but never mentions three distinct, equal persons; the Trinitarian content of the selected option is supplied by the reviewer, not the cited basis.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The inference says the gospel read literally is authority and Peter judged customs by the New Testament, supporting scriptural primacy, but 'only completely trustworthy' and its sufficiency are not itself sourced.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated"],
+      "rationale": "The inference directly states Scripture was treated as verbally inspired, matching the selected option, but it is an unsourced reviewer assertion with no written witness; the step rests on an unstated historical premise.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated"],
+      "rationale": "The inference explicitly states that revelation ceased with the apostles and that later rites were innovations, directly matching the answer; however, no written source or premise supports the assertion.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The inference says preachers claimed the right to expound the gospel without clerical licence and that Peter set Scripture above councils. That supports anti-clerical interpretation but only loosely reaches every individual believer as definitive interpreter.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_overreach"],
+      "rationale": "The inference supports Christ's once-for-all sacrifice and rejection of repeated Masses, but says nothing about God's offended honour or a satisfaction theory; the specific atonement meaning selected is supplied entirely by the reviewer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The inference says each person must believe and be baptised so grace does not save in place of faith; it supports human cooperation but not a weakened will nor God's initiating grace, both central to the option.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The inference supports justification by personal faith in Christ alone, but not a permanent legal declaration that cannot be lost; permanence and the formal legal framing are unsupported inferences.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "late_or_secondhand"],
+      "rationale": "Wikipedia reports rejection of infant baptism and the Mass, from which the reviewer infers faith and repentance alone save. That indirect support does not establish that repentance is inward alone or that baptism is merely post-salvation symbolism.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The inference states Christ alone is Mediator and Saviour and other religions, works or saints cannot save, supporting exclusivity. It does not state that conscious faith during this life is strictly required or deny postmortem opportunity.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "late_or_secondhand"],
+      "rationale": "Wikipedia reports only rejection of church buildings because faith dwells in the person. The gathered, voluntary, covenant community of true believers is an ecclesiological inference the cited material does not state.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated"],
+      "rationale": "The inference states apostolic succession is measured by apostolic faith and life rather than episcopal pedigree, directly matching the selected option; but it is an unsourced reviewer assertion without a written witness.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated"],
+      "rationale": "The inference explicitly states every believer has direct access to God through Christ and that priestly, saintly and Mass mediation was rejected as human invention, matching the answer; the defect is that it is unsourced.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_19",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The inference says separation is justified when a church tolerates unruly priests, ritual corruption and dead traditions, supporting separation for tolerated corruption, but the option's 'officially teaches significant doctrinal error' is not addressed.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "late_or_secondhand"],
+      "rationale": "Wikipedia reports rejection of infant baptism and rebaptism of believers, which the reviewer reads as baptism testifying to prior faith. The stronger claim that baptism conveys no saving grace and is purely symbolic remains an inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_03",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["source_hostile_or_polemic", "late_or_secondhand"],
+      "rationale": "Wikipedia recounts Peter the Venerable's hostile charge that Peter of Bruys rejected infant baptism and demanded personal profession. This supports believer baptism, but the source is polemical and secondhand, and infant exclusion requires an inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_05",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The inference cites heartfelt contrition and plain gospel preaching while subordinating singing and emotion to the Word. It supports sincerity and plain order, but subordinates emotion, which sits awkwardly with the option's claim that emotional sincerity is highly valued.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_overreach", "late_or_secondhand"],
+      "rationale": "Wikipedia reports cross-burning and rejection of veneration, and the inference adds images and altars condemned as idolatrous. Neither supports the option's sweeping claim that every depiction of God or Jesus must be avoided everywhere, including at home.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach", "inference_unstated"],
+      "rationale": "The inference says prophetic, healing and tongue gifts were not claimed and were not continuing gifts. Absence from the movement's practice does not establish the doctrinal claim that these gifts ended with the apostles.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The inference supports honouring Mary as the Lord's mother and not invoking her, but says nothing of 'Mother of God' or perpetual virginity; those doctrinal specifics of the selected option are inferred by the reviewer.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The inference says saints cannot mediate and prayers for the dead avail nothing, supporting rejection of saint cult and intercession, but it never states that the departed are conscious in God's presence, leaving half the answer unsupported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The inference says Christ returns in glory for judgement and no secret rapture doctrine existed then. Absence of such doctrine supports the negative, but the positive claim that tribulation is the Church's ongoing experience is not stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The inference says prayers for the dead were rejected and the righteous rest in God's conscious keeping awaiting resurrection. It supports conscious rest, but immediate entry into heaven and absence of purification are not stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The inference says the wicked face God's judgement and eternal punishment and that prayers for the dead are useless, supporting eternal condemnation, but the option's 'conscious suffering' and 'under God's wrath' are not stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The inference cites Christ's commands and apostolic example, the Sermon on the Mount and New Testament love norms as ethical standards. It supports New Testament ethical authority but does not state that Scripture alone is sufficient for every ethical situation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The inference says the creation account was accepted literally in six days, supporting the six-day clause. It says nothing about a recent creation roughly 6,000–10,000 years ago, which the option also requires.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_overreach"],
+      "rationale": "The inference denies that early reformers made pacifism a plank and notes acceptance of lay rulers' military office. It supports non-pacifism, but just-war conditions such as legitimate authority, just cause and last resort are never stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach", "inference_unstated"],
+      "rationale": "The inference cites marriage between man and woman as the norm and denunciation of unchastity. That supports a traditional sexual ethic, but it does not state that same-sex attraction itself is inherently sinful and culpable.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "MET_03",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach", "inference_unstated"],
+      "rationale": "The inference says plain literal Scripture won over church tradition and custom. That supports scriptural authority against tradition, not the specific claim that the Bible is free of scientific and historical errors.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "MET_04",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach", "inference_unstated"],
+      "rationale": "The inference describes gospel obedience, repentance, personal faith, believer's baptism and itinerant preaching. It never states separation from worldly corruption or strict holiness, which are the core of the selected option.",
+      "reviewer_confidence": "high"
+    }
+  ],
+  "overall_notes": "All 30 rows rely on reviewer inference; five also cite Wikipedia. Inferred rows restate the answer without supplying a written witness, so even direct-sounding items are capped at grade 2."
+}

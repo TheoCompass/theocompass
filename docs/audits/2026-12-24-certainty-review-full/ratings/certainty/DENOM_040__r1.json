@@ -1,0 +1,218 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_040",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier cites the Catechism's official teaching on one God in three distinct, coequal, eternal persons, which directly matches the recorded answer with no qualification noted.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Dei Verbum 10 and the Catechism directly assign authoritative interpretation of Scripture and Tradition to the Church's living Magisterium, the exact stance recorded; no qualification appears in the dossier.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Dei Verbum 11-12 clearly teaches full inspiration through human authors, strongly supporting the answer; however, it grounds inerrancy specifically in the truth God willed for salvation, a scope qualification on the option's absolute wording.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Dei Verbum 4-6 and the Catechism clearly teach that public revelation in Christ is complete, while distinguishing private revelations that do not belong to the deposit of faith, matching the answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Dei Verbum 10 assigns authentic interpretation to the living teaching office, and Lumen Gentium 20-21 describes bishops succeeding the apostles in that office, directly supporting the selected answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The cited Catechism presents Christ's death as both sacrificial satisfaction restoring what sin destroyed and victory over death, directly matching both selected options; the dossier records no qualification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Catechism's official teaching that grace precedes and enables human cooperation, healing the weakened will, directly matches the selected option, with no qualification or contrary signal in the dossier.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Catechism describes justification as grace transforming the sinner, with faith working through love and good works, directly matching the recorded answer; the dossier shows no qualification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Catechism presents faith, baptismal new birth and Eucharistic communion as necessary for salvation, directly supporting the recorded answer; the dossier reports no qualification or tension.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Dominus Iesus 20 and the Catechism affirm Christ as unique Savior while allowing that grace may reach those ignorant of the Gospel, directly matching both parts of the selected answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Lumen Gentium and the Catechism clearly describe the Church as Christ's body and a visible institution gathered around the Eucharist, directly matching the recorded answer without qualification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Lumen Gentium 20 and the Catechism present apostolic succession as the unbroken transmission of the apostles' office and teaching through bishops, directly matching the answer; no qualification is recorded.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Catechism and Lumen Gentium teach that Christ alone mediates while saints intercede and ordained priests serve His mediation, directly matching the selected option with no qualification recorded.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "The Catechism clearly calls schism a grave sin against Christ's will and unity, strongly indicating the answer; however, its condemnation does not explicitly address the option's absolute 'never' even amid deep corruption.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Catechism explicitly teaches that baptism actually bestows new birth and remits sins at the moment the sacrament is administered, directly matching the selected option with no qualification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Catechism and the Code of Canon Law provide for infant baptism and reflect the Church's universal practice, directly supporting the recorded answer of infants and converting adults without qualification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "The OCSO Constitutions and Catechism support a disciplined, reverent liturgy, but the specific claim that emotional displays are discouraged and feelings excluded is an inference the dossier never states directly.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Catechism teaches that sacred images are honored and venerated as aids to faith without being adored as God, directly matching the selected answer; the dossier records no qualification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "The Catechism's teaching that charisms serve the Church's common good and upbuilding supports gifts continuing today, but it does not directly address prophecy, tongues, healing, or the option's careful-order claim.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Catechism explicitly teaches Mary's immaculate conception, divine motherhood, perpetual virginity and honor in the Church's prayer, directly matching all parts of the selected answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Catechism and Lumen Gentium teach that the saints in heaven intercede for the pilgrim Church and may be invoked, directly matching the recorded answer; the dossier notes no qualification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The Catechism states the Church must pass through the final trial before glory, supporting the answer; however, it does not specify the option's literal future tribulation period or rapture timeline.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Catechism explicitly teaches particular judgment immediately after death, followed by heaven or purification before eternal glory, directly matching the recorded answer with no qualification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Catechism teaches hell as eternal separation from God consciously suffered by the damned after death, directly supporting the recorded answer of eternal conscious condemnation without noted qualification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Catechism and Gaudium et Spes teach that conscience applies the innate moral law and is formed by Church teaching, directly matching the selected answer with no recorded qualification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Humani Generis 36 permits evolutionary research while requiring each human soul be created by God, and the Catechism reads Genesis theologically; the dossier supports both options with a creation-of-souls qualification.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Catechism and Gaudium et Spes allow military service only under strict just-war conditions restraining evil and protecting peace, directly matching the recorded answer with no qualification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The 1986 CDF letter and the Catechism directly distinguish same-sex orientation as not sinful from acts judged impermissible, matching the recorded answer; the dossier reports no qualification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Dei Verbum 11-12 and the Catechism teach that Scripture is true for the salvation God willed while its human authors used ancient literary forms and modes of speech, directly matching the answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Catechism presents the liturgy as the source of grace and the Church's central worship, directly supporting the primacy of receiving grace through holy rites; the OCSO Constitutions show no contrary signal.",
+      "reviewer_confidence": "high"
+    }
+  ],
+  "overall_notes": "Ratings rest on official Catholic and OCSO sources in the packet. Most items are Certain; qualifications center on absolute phrasing or specific claims the cited texts do not directly address."
+}

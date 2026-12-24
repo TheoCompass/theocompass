@@ -1,0 +1,278 @@
+{
+  "role": "evidence",
+  "denomination_id": "DENOM_153",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Three primary doctrinal standards—the Discipline, Articles of Religion, and EUB Confession—explicitly confess one God in three equal persons, matching the selected option directly and without material gaps.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Discipline, Wesleyan Quadrilateral glossary and Theological Guidelines all directly identify Scripture as primary, with tradition, reason and experience as subordinate interpretive guides, matching the selected option explicitly.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "Citations affirm Scripture as inspired and sufficient for salvation and deny it is a science text, but none states it errs on history or science; the fallibility clause is the reviewer's inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "Charismatic guidelines explicitly support continued prophetic gifts subject to Scripture, covering option A05. Option A03's closed public revelation and private guidance rest only on sufficiency language and an inferred, undocumented claim.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "Citations describe doctrinal standards, conference teaching and the church's interpretive tradition as guides, which only indirectly supports confessions summarising Scripture authoritatively; the specific authority of historic confessions is not stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The standards call Christ's death a sufficient sacrifice and satisfaction for the world, but none states a legal substitute bearing punishment or divine wrath; the penal-substitution framing is the reviewer's systematizing step.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Discipline's Wesleyan theological task explicitly describes prevenient grace restoring the will so all may respond, directly matching the selected option; the Articles and EUB Confession corroborate grace-enabled human response.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_07",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Articles and EUB Confession directly teach justification by faith through Christ's merits, and Ask The UMC states salvation can be lost through faithlessness, covering both the trusting-Christ and conditional elements.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_08",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "All three sources directly support initial faith plus perseverance: Articles and EUB Confession join faith with continuing obedience, and Ask The UMC explicitly says believers must continue and can lose salvation.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_14",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The EUB Confession states Christ is sole Savior while commending the unevangelized to God's mercy, and the other standards affirm Christ alone; the sincere-seeking qualification is left to an inferred generalisation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Article XIII of the Articles of Religion defines the visible Church by faithful congregation, pure preaching and duly administered sacraments, closely matching the selected option; Discipline and Confession corroborate the Church's gospel calling.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_09",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Sources directly deny an unbroken episcopal line, describing bishops as superintendents and the episcopacy as constitutional. The alternative claim about faithful teaching handed through ordained leaders is not addressed.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Articles of Religion affirm Christ as sole mediator and reject invocation of saints; the EUB Confession likewise grounds believers' access in Christ alone without priestly mediation. Both clauses are explicitly covered.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_19",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "source_contradicts"],
+      "rationale": "The cited standards stress connectional unity and treat schism as a grave last resort, indirectly supporting separation for persistent error. Option A04's permissive, mission-driven separation finds no support and sits in tension with that emphasis.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Articles XVII calls baptism a sign of regeneration, the EUB Confession a sign and seal received by faith, and By Water and the Spirit a means of grace; together they support non-automatic salvation and the sign/seal language.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_03",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Discipline and By Water and the Spirit explicitly name infants and believing adults as proper recipients, while the Confession grounds infant baptism in the covenant; both parts of the selected option are covered.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The EUB Confession and Articles commend ordered, reverent worship; the Discipline commends heartfelt joy shaped by liturgy, and the Book of Worship supplies a structured pattern. Both structure and warmth are covered, though 'requires' is strong.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Article XIV and the Discipline reject adoration of images and relics, and the stained-glass article supports art as decoration. Extending this to forbid every devotional use or prayer aid goes beyond the text, as the inferred citation concedes.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The charismatic guidelines, umc.org articles on tongues and healing, and the gifts guide directly affirm ongoing gifts exercised decently and in order; the Articles citation adds edification and order. All elements of the option are covered.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_20",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Ask The UMC states Mary is honored as Mother of God and not prayed to, and the standards reject invocation. Her later children rest only on an inferred reading of Mark 6:3 and Matthew 13:55, not on UMC teaching.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Article XIV rejects invocation of saints, Ask The UMC says United Methodists honor Mary and the saints as examples while praying to God alone through Christ, and the EUB Confession makes Christ sole mediator. Directly covered.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The standards' affirmations of Christ's one return in glory indirectly support rejecting a pre-tribulation rapture. Option A04's 'entirely symbolic' reading of rapture and tribulation has no cited support at all.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Ask The UMC directly states believers enter Christ's presence immediately at death and rest consciously awaiting bodily resurrection; the EUB Confession adds life everlasting. The 'no further purification' detail is only implicit.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_07",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The EUB Confession directly affirms everlasting punishment for the impenitent wicked, supporting the eternal-condemnation clause. The Ask The UMC citation concerns losing salvation and says nothing about hell's nature or conscious suffering.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Discipline, Wesleyan Quadrilateral glossary and Theological Guidelines explicitly ground ethical and doctrinal judgment in Scripture as primary, informed by tradition, reason and experience, matching the option's four elements.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_05",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "Ask The UMC says the church has no official position on evolution and permits varied readings; the other citations only deny a literal six-day chronology. A positive stance that God guided evolution is inferred compatibility, not taught.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_06",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The social principles explicitly allow just-war service and conscientious objection, and the standards accept lawful government and military service. The citations support both serving and refusing, though not a pure individual-liberty framing.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["inference_overreach"],
+      "rationale": "UMC.org reports the 2024 General Conference removed prohibitions on same-sex marriage and ordination. That supports permissibility by pastoral discretion, not the option's stronger claim of full affirmation without restrictions, which rests on inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The citations support Scripture as trustworthy for salvation, not a science text, and open to critical study. The specific claim that God accommodated ancient pre-scientific ideas is an inferred corollary, not stated in the sources.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["single_source", "partial_coverage"],
+      "rationale": "The Discipline's mission and discipleship sections directly support making disciples and following Christ. Personal knowing of Jesus is less directly stated, and only one source is cited for both elements.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "Most doctrinal items are directly supported by primary UMC standards. Weaknesses concentrate in options extending beyond the standards (E03, E06, E26, E28, E29) and multi-option answers whose second option lacks citation support (E04, E14, E22)."
+}

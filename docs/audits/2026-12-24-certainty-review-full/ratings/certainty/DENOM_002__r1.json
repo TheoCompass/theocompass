@@ -1,0 +1,285 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_002",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Pretty Sure",
+      "flags": [
+        "inference_only"
+      ],
+      "rationale": "Paul's letters use triadic language (1 Corinthians 8:6; 12:3; 2 Corinthians 13:13) and describe the Spirit as God's Spirit, but never explicitly formulate three equal, eternal persons; the Nicene wording is inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Pretty Sure",
+      "flags": [
+        "scope_or_qualification"
+      ],
+      "rationale": "Paul calls Scripture God-breathed and sufficient (2 Timothy 3:14-17) and defends his revealed gospel (Galatians 1:6-9), yet also weighs prophecy and invokes apostolic tradition, so 'only completely trustworthy' is slightly stronger than shown.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Leaning",
+      "flags": [
+        "thin_context",
+        "inference_only"
+      ],
+      "rationale": "Only 2 Timothy 3:16 calls Scripture inspired and 1 Corinthians 15:3-4 cites received tradition; no excerpt addresses verbal guidance of human authors or inerrancy of the original text. The specific doctrine is thin and inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Pretty Sure",
+      "flags": [
+        "scope_or_qualification"
+      ],
+      "rationale": "1 Corinthians 14 repeatedly commands desiring prophecy, weighing prophets and doing all in order; Ephesians 4:11-13 gives prophets until maturity. Continuation is strongly indicated, though modern prophecy's authoritative follow-me status is qualified by testing.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Leaning",
+      "flags": [
+        "inference_only"
+      ],
+      "rationale": "Paul claims apostolic authority over the gospel (Galatians 1:6-9) and Acts 15 shows apostles settling a dispute, but no excerpt says one messenger or body gives the only binding interpretation of Scripture. The institutional claim is inferred.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Leaning",
+      "flags": [
+        "mixed_or_contested"
+      ],
+      "rationale": "The dossier shows both propitiation and reconciliation (Romans 3:24-26; 5:8-10; 2 Corinthians 5:14-21) and triumph over powers and death (Colossians 2:13-15; 1 Corinthians 15). Victory is real but not clearly primary.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Leaning",
+      "flags": [
+        "scope_or_qualification",
+        "inference_only"
+      ],
+      "rationale": "Predestination and grace are clear (Romans 8:29-30; 1 Corinthians 15:10), yet Philippians 2:12-13 commands working out salvation because God works in them; the claim of grace without any cooperation and rejectability rests on an inference.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Leaning",
+      "flags": [
+        "dossier_conflict"
+      ],
+      "rationale": "Romans 3:28 and 4:1-5 support justification by faith alone, which both options share, but the packet itself says they do not show whether perseverance is unconditional. The two selected options, permanent and losable standing, directly conflict.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Leaning",
+      "flags": [
+        "mixed_or_contested"
+      ],
+      "rationale": "Romans 3:28 and 5:1 ground salvation in faith, while Acts 2:38 and Titus 3:4-7 link repentance, baptism and washing of rebirth. The packet notes Acts 2:38 fits either or both selected options, so the combination is genuinely mixed.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Pretty Sure",
+      "flags": [
+        "scope_or_qualification"
+      ],
+      "rationale": "Romans 10:9-17 and Acts 17:30-31 make conscious faith in Christ and repentance central, but Romans 2:12-16 has those without the Law judged by conscience, and nothing addresses a postmortem chance. Exclusivity is qualified.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Pretty Sure",
+      "flags": [
+        "scope_or_qualification"
+      ],
+      "rationale": "Paul addresses gathered house churches of baptized believers (Romans 16:5; 1 Corinthians 12:12-13; Acts 2:42-47), supporting a gathered community, though 'only true believers' and covenant membership are not stated and the Corinthian letters show mixed assemblies.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Pretty Sure",
+      "flags": [
+        "inference_only"
+      ],
+      "rationale": "Paul hands on received tradition, tells Timothy to entrust it to faithful teachers (1 Corinthians 15:1-3; 2 Timothy 2:2), and appoints elders (Acts 14:23). The letter never discusses an unbroken bishop's chain, so the denial is inferred from absence.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "1 Timothy 2:5 explicitly states there is one mediator between God and humans, the man Christ Jesus, and Romans 5:1-2 says justified believers have access to God through him. The sole-mediator, direct-access stance is clearly held.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Pretty Sure",
+      "flags": [
+        "inference_only",
+        "scope_or_qualification"
+      ],
+      "rationale": "Paul pronounces anathema on another gospel, marks and avoids divisive teachers, and rejects a faction-maker (Galatians 1:6-9; Romans 16:17-18; Titus 3:10). Separation for serious doctrinal error is strongly indicated, though formal church-body procedure is not shown.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Pretty Sure",
+      "flags": [
+        "scope_or_qualification"
+      ],
+      "rationale": "Titus 3:4-7 ties salvation to the washing of rebirth, Colossians 2:11-13 to burial and resurrection in baptism, and Romans 6 to new life. Baptismal efficacy is well attested, though Paul's participatory language is not a mechanical 'moment water is applied'.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Pretty Sure",
+      "flags": [
+        "scope_or_qualification"
+      ],
+      "rationale": "Acts 2:38-41 and 16:31-34 tie baptism to repentance and belief, and Paul baptizes Crispus and Stephanus' household (1 Corinthians 1:14-16). Believers' baptism is strongly indicated, though household texts leave the scope of 'conscious profession' slightly open.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Pretty Sure",
+      "flags": [
+        "scope_or_qualification"
+      ],
+      "rationale": "1 Corinthians 14 stresses intelligible teaching, edification, and orderly exercise of tongues and prophecy, while still urging believers to desire spiritual gifts. Order and truth clearly lead, though the dossier does not directly discuss welcome of emotions.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Leaning",
+      "flags": [
+        "inference_only",
+        "thin_context"
+      ],
+      "rationale": "Paul condemns idolatry, idolaters and empty philosophy (1 Corinthians 10:14-22; 6:9; Colossians 2:8), but no excerpt addresses depictions of God or Jesus in worship or homes. Strict aniconism is an inference from silence.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Pretty Sure",
+      "flags": [
+        "scope_or_qualification"
+      ],
+      "rationale": "1 Corinthians 12 and 14, Romans 12:6-8, 1 Thessalonians 5:19-21 and Ephesians 4:11-13 show spiritual gifts active and desired in the churches, with evaluation and ordered practice. Continuation today is the implication of that pattern.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Leaning",
+      "flags": [
+        "inference_only",
+        "thin_context"
+      ],
+      "rationale": "Galatians 4:4 says Jesus was born of a woman and 1 Corinthians 15:3-8 names the Lord's brothers, while 1 Timothy 2:5 points to Christ as sole mediator. Mother of God, other children and no prayer to her are largely inferred.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Pretty Sure",
+      "flags": [
+        "inference_only"
+      ],
+      "rationale": "Paul prays constantly to God, invokes no departed saint, and names Christ and the Spirit as intercessors (1 Thessalonians 5:17; Romans 8:27,34; 1 Timothy 2:5). Prayer reserved for God fits the dossier, but honoring saints as examples is generic.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Pretty Sure",
+      "flags": [
+        "inference_only"
+      ],
+      "rationale": "2 Thessalonians 2:1-8 says the Lord's coming will not happen until the man of lawlessness is revealed, and 1 Thessalonians 4:13-17 places the catching up at his descent. Endurance through tribulation is strongly indicated, though the literal period scheme is inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Philippians 1:21-23 says departing means being with Christ, and 2 Corinthians 5:6-8 says being away from the body is being at home with the Lord. Immediate conscious presence is clearly implied, though 'soul separates' and absence of purification are not stated.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Leaning",
+      "flags": [
+        "inference_only",
+        "thin_context"
+      ],
+      "rationale": "2 Thessalonians 1:9 speaks of eternal destruction away from the Lord, and 1 Corinthians 6:9-11 says the unrighteous will not inherit God's kingdom. Final condemnation is indicated, but neither text clearly describes eternal conscious suffering.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Leaning",
+      "flags": [
+        "mixed_or_contested",
+        "scope_or_qualification"
+      ],
+      "rationale": "Romans 8:14 and Galatians 5:16-25 make the Spirit's leading central, and Romans 2:14-15 commends conscience, yet the packet notes Scripture complements inner guidance. 'Primary' and 'immediate personal revelation' are stronger than the excerpts.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Leaning",
+      "flags": [
+        "inference_only",
+        "thin_context"
+      ],
+      "rationale": "Romans 5:12-19 and 1 Corinthians 15:21-22,45-49 treat Adam as a historical man whose sin brought death. That supports a literal Adam, but not six 24-hour days, a recent 6,000-10,000 year creation, or Paul's Pharisaic literalism.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Leaning",
+      "flags": [
+        "inference_only",
+        "thin_context"
+      ],
+      "rationale": "Romans 13:1-7 says governing authorities are God's servants who bear the sword against wrongdoing, so Paul is not clearly pacifist. However, just-war conditions such as last resort, just cause and just conduct are not stated and are inferred.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Leaning",
+      "flags": [
+        "scope_or_qualification",
+        "thin_context"
+      ],
+      "rationale": "Romans 1:26-27 condemns women and men exchanging natural relations, and 1 Corinthians 6:9-11 lists practicing homosexuals among the unrighteous. Both address acts; that same-sex attraction itself is culpable sin of the heart goes beyond these two excerpts.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Leaning",
+      "flags": [
+        "inference_only",
+        "thin_context"
+      ],
+      "rationale": "Paul treats Scripture as God-breathed and Adam and the resurrection as historical (2 Timothy 3:14-17; Romans 4:1-5; 1 Corinthians 15:3-4), but nothing states scientific inerrancy or that modern theories are flawed. That extension is inferred.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Pretty Sure",
+      "flags": [
+        "scope_or_qualification"
+      ],
+      "rationale": "Galatians 2:19-20 describes Christ living in Paul, 2 Corinthians 5:14-20 says Christ's love compels reconciliation ministry, and Romans 12:1-2 calls for transformed lives. Personal union with Christ and mission are well attested, though the wording is modern.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "Pauline core doctrines are well attested; later creedal, sacramental, eschatological and ethical specifics are mostly inferred from verses addressing adjacent concerns. Many items carry scope or inference flags, and two compound answers select mutually incompatible options."
+}

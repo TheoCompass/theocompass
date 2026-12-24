@@ -1,0 +1,218 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_021",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Hippolytus, Tertullian, and the Catholic Encyclopedia all attest the modalist core: one God appearing as Father, Son, and Spirit. This is the group's defining teaching, with no material doubt in the dossier.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context"],
+      "rationale": "Tertullian records modalists using Isaiah and John as decisive proof-texts, showing Scripture's authority. The excerpt supports decisive scriptural authority but does not directly establish that Scripture alone is completely trustworthy, leaving a modest scope gap.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context"],
+      "rationale": "The dossier states modalists treated Scripture's very words as directly divine testimony and rested arguments on literal wording. That strongly indicates verbal guidance, though the claim of complete inerrancy is not separately addressed.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "Only one excerpt, which reasons from the absence of prophets and silence about private revelations that revelation ended with the apostles. This is an argument from silence rather than attested teaching, so the stance is plausible but thinly supported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context", "scope_or_qualification"],
+      "rationale": "The excerpt states Sabellian teachers such as Noetus, Cleomenes, and Sabellius supplied the authoritative reading of Scripture. That supports authoritative interpretation by teachers, though whether they were divinely commissioned or formed a governing body is not established.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context"],
+      "rationale": "The dossier asserts that by his death God conquers death and saves humanity. This clearly indicates a victory motif, but a single summary excerpt does not show whether victory was the primary meaning of the cross for modalists.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context"],
+      "rationale": "The dossier says modalists stressed God's sole initiative while calling disciples to repent and obey, making cooperation necessary. That supports the stance, though the specific claim that the will is weakened but not destroyed is not argued.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The excerpt asserts that modalists knew nothing of forensic declaration and expected God's saving action to transform believers into holiness and obedience. This supports transformative justification, but the argument from silence about forensic categories and lifelong love's necessity remains thin.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context", "scope_or_qualification"],
+      "rationale": "The dossier explicitly says Sabellians required faith and repentance expressed in water baptism into the one God, like other third-century Christians. The practice is well attested, though the exact claim that forgiveness is granted at the moment of immersion is not specified.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context", "scope_or_qualification"],
+      "rationale": "The excerpt states modalists held the one God revealed uniquely in Christ and their monarchian faith was the only saving confession. That supports exclusivity, but the further claim that no postmortem opportunity exists is not addressed in the dossier.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Leaning",
+      "flags": ["thin_context", "inference_only", "scope_or_qualification"],
+      "rationale": "The single excerpt says modalist congregations gathered around teachers confessing one God in three manifestations, defining true fellowship by that confession. That centers the church on christological teaching, but does not address Gospel preaching and rightly administered baptism and communion.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The excerpt says Noetus and Sabellius led schools and modalists rooted authority in teachers rather than episcopal succession. That indicates indifference to succession, though the strong claim that an unbroken line is wholly irrelevant is only inferred, and they remained within catholic churches.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Leaning",
+      "flags": ["dossier_conflict", "thin_context"],
+      "rationale": "The dossier conflicts with itself: the cited line says access to God is direct through Christ, not through a priestly hierarchy, while its description says Christ mediated through ordinary church ministry. The general Christ-centered mediation is clear; the qualification about churchly mediation is uncertain.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The excerpt says modalists kept their group as the doctrinally faithful remnant when teachers introduced distinct persons, implying they separated over serious doctrinal error. This supports the stance, though it is a single summary inference without detail on their formal criteria for separation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context", "scope_or_qualification"],
+      "rationale": "The dossier states modalist congregations practised water baptism as the washing of regeneration, sharing ordinary third-century rites. That directly supports baptismal regeneration, though the precise claim that new birth and forgiveness occur the moment water is applied is not separately articulated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context"],
+      "rationale": "The excerpt says Sabellian families in Rome and Libya brought their children to baptism like other third-century churches. That directly attests infant baptism alongside converts, though as a single generalized statement it leaves the practice's exact scope unspecified.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context", "inference_only"],
+      "rationale": "The excerpt describes Sabellian gatherings as teaching circles centered on Scripture and praise, with teachers expounding the Bible. That supports truth leading worship, but says nothing about emotion's validity or the role of order, leaving the stance only partially attested.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The excerpt states third-century Roman and Libyan Christians used symbolic funerary art but had no devotional icons, a practice modalists inherited. That supports decorative art without prayer use, though the inheritance is an inference from broader regional practice.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The excerpt notes modalists produced no prophets of their own and prophecy came via Montanist converts. That supports prophecy not being actively expected, but the claim that other gifts are not pursued and that God may still act is inferred from silence.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Leaning",
+      "flags": ["thin_context", "scope_or_qualification"],
+      "rationale": "The excerpt only shows that modalists said the Father was born of the Virgin and suffered, making Mary truly Mother of God. It does not address her perpetual virginity or the refusal to pray to her, so the full recorded answer is thinly supported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context"],
+      "rationale": "The excerpt says strict monotheism concentrated worship on the one God manifested in Christ, leaving Mary and departed saints without mediating role, yet departed saints remained conscious in God's presence. That directly supports the recorded answer, though from a single summary excerpt.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The excerpt says modalists awaited final judgment through Christ without a millennial kingdom or pre-tribulation removal, from which present tribulation is inferred. Denying a pre-tribulation rapture fits their eschatology, but the ongoing-tribulation framing is the excerpt's own inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context", "scope_or_qualification"],
+      "rationale": "The excerpt says Sabellian Christians shared third-century hopes that the righteous enter God's presence at death and await bodily resurrection, with no distinctive intermediate state. That directly supports immediate conscious presence, though the denial of purification is not specifically addressed.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context"],
+      "rationale": "The excerpt states that modalists expected the unrepentant condemned eternally, without universal restoration, grounding this in the one God as final Judge. That directly supports eternal condemnation, though conscious suffering is inferred from the summary language rather than described.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context", "scope_or_qualification"],
+      "rationale": "The excerpt says modalists placed Scripture's plain commands first in ethics and reasoned from biblical texts rather than speculative systems. That strongly indicates biblical primacy, though 'first' is weaker than the recorded claim that Scripture alone is the source.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The excerpt itself calls a plain six-day reading probable from literal proof-texting and third-century practice, while admitting their Maker doctrine does not settle chronology. Young-earth chronology and six 24-hour days are therefore inferential, making the stance likely but substantially underdetermined.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Pretty Sure",
+      "flags": ["mixed_or_contested", "scope_or_qualification"],
+      "rationale": "The excerpt says modalist Christians served or abstained as conscience allowed, with no rule demanding pacifism or holy war, and that other positions remain permitted. That supports the bundled answer's permissive spirit, but the options contradict each other, making the body's stance mixed.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context"],
+      "rationale": "The excerpt says modalists upheld scriptural chastity, condemning same-sex acts while treating unchosen attraction as a temptation to resist, not yet personal sin. That closely matches the recorded distinction, though it rests on a single brief summary statement.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The excerpt says modalists read Genesis and the Gospels as straightforward divine history and that the one God truly created and was born of Mary. That supports literal historicity, though the broader claim of scientific accuracy and complete inerrancy is inferred rather than stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context"],
+      "rationale": "The excerpt says the Christian life centered on glorifying the one God in Christ, a confessional loyalty expressed in doxologies and teaching. That supports doctrine and worship as central, though 'orthodox' and the exclusion of other dimensions are the excerpt's framing.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "The defining modalist doctrine is firmly attested. Most secondary sacramental, ethical, and eschatological stances rest on single summary excerpts, often inferred from third-century practice or silence, and are rated Pretty Sure or Leaning."
+}

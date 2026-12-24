@@ -1,0 +1,278 @@
+{
+  "role": "evidence",
+  "denomination_id": "DENOM_126",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Affirmation of St. Louis explicitly confesses one God as Father, Son, and Holy Spirit, three distinct and equal persons, matching the single selected option directly.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The Affirmation is cited as making Scripture primary and read within creeds and early Church consensus; the option's stronger claim that councils are binding is not explicitly stated, a minor gap.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The Affirmation calls Scripture the only infallible rule of faith and practice, and St. Matthew's calls it inspired for salvation; neither states every word is guided nor that historical or scientific error is possible.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated"],
+      "rationale": "The only basis is an inferred summary of Prayer Book piety asserting ceased prophecy, closed public revelation, and continuing miracles. It matches both options but cites no document or reasoning showing why those conclusions hold.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The Affirmation receives the seven Ecumenical Councils and creeds as the authoritative reading of Scripture, directly supporting early-church consensus; the appeal to the fathers' enduring tradition is only implicit.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_03",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Affirmation and Prayer Book describe Christ's death as full, perfect satisfaction for sin, supporting the honor-restoration option; the 1928 Catechism and liturgy proclaim victory over sin and death, covering the second option explicitly.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated"],
+      "rationale": "Only an inference is offered: Anglican Articles are said to teach inability and prevenient grace requiring cooperation. It supports the option's direction, but no cited text shows the will is weakened yet able to respond.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The Affirmation and Articles support justification by faith with good works as fruit, and the Catechism supports transforming sacramental grace. Neither citation clearly supports the conditional legal declaration that can be lost, leaving the mixed answer only partly covered.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The Affirmation and Articles tie salvation to faith received through the sacraments, and the Catechism requires repentance, faith, and charity, supporting the first option. The second option's faith-alone emphasis is only loosely compatible with these sources.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated", "inference_overreach", "partial_coverage"],
+      "rationale": "The inference claims creedal exclusivity and missionary mandate privilege Christ alone while leaving the unevangelized to God's mercy, but supplies no cited text. Selecting both strict conscious-faith exclusivity and possible mercy for the ignorant stretches the basis.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The Affirmation describes the Church as Christ's body, a visible communion ordered by bishops, sacraments and Gospel; St. Matthew's echoes this. The second option's fellowship of local churches gathered around the Supper is only implied.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Both the Affirmation and St. Matthew's explicitly require bishops in unbroken apostolic succession as essential to the Church, directly covering the single selected option without material gap.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_10",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "direct",
+      "flags": ["partial_coverage", "source_contradicts"],
+      "rationale": "St. Matthew's and the inferred Prayer Book practice support Christ as sole mediator working through priests and saints, covering the first option. They directly contradict the second option's denial that departed saints are prayed to.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_19",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The Affirmation records the Continuing Anglican separation after the Episcopal Church's acknowledged abandonment of apostolic faith and order, illustrating one justified case, but it does not state the restrictive 'only when' criterion for separation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Affirmation and 1928 Prayer Book are cited as teaching baptismal regeneration, washing away sin and granting new birth; the Catechism adds membership in Christ and the kingdom, directly covering the single selected option.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_03",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The Affirmation and 1928 Prayer Book are cited for practicing infant baptism of believers' children, and the Catechism assumes it. Adult converts are not mentioned, so the convert half of the selected option is only implicit.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The Affirmation and 1928 Prayer Book are cited for ordered, reverent liturgy centered on revealed truth over spontaneous emotion, supporting the first option. The second option's welcome of personal feelings is not supported by these sources.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "St. Matthew's is summarized broadly as high-church devotion where images assist prayer, and the inference adds statues as devotional aids. Neither addresses whether they are physically venerated or honored, so the two selected options remain partly unsupported and in tension.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated"],
+      "rationale": "The sole basis is an inferred generalization that Continuing Anglicans treat prophetic and miraculous gifts as ordinarily ceased while God still acts in mercy. It matches the option but cites no primary text, and 'miraculous gifts ceased' somewhat tensions continuing miracles.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The inference says Continuing Anglicans honor Mary as Mother of God and ever-virgin, deny her immaculate conception, and differ over invoking her; the 1928 Catechism confirms only the basic honor. Selecting both praying and not praying to her reflects unresolved division, not clear support.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "St. Matthew's is cited for asking Mary and the departed to pray, supporting the first option. The inference that the practice is optional in Prayer Book devotion supports the second, but no primary text establishes optionality, leaving that half inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated"],
+      "rationale": "The only support is an inferred generalization that Continuing Anglicans reject dispensationalist rapture schemes and read tribulation as ongoing experience. It matches the selected option but cites no synod, confession, or prayer book text to substantiate the rejection.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The 1928 burial office only commends the departed to God and expects resurrection; it does not clearly assert immediate conscious presence. The inference supplies consciousness with God and rejection of purification, so both elements rest largely on an unsupported generalization.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The Affirmation's confession of Christ judging the living and the dead only implies eternal condemnation; it does not state conscious eternal suffering. The inference adds the historic Anglican doctrine of eternal punishment, leaving key specifics inferential rather than explicitly cited.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The Affirmation grounds morals in Scripture and historic teaching, including natural law and the commandments, and the Catechism teaches the Decalogue. That supports innate moral order and scriptural principles, but the appeal to reason and lived experience is not addressed.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The sole basis is an inference that Continuing Anglicanism requires God as Creator and humanity in God's image without defining chronology, reading Genesis theologically and tolerating evolution. It supports the two options broadly but cites no text, and 'tolerated' falls short of God-guided evolution.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The inference asserts an inherited Anglican just-war tradition permitting lawful military service under strict conditions. The Affirmation is cited only for the State's legitimate authority and sanctity of life, which neither states nor clearly implies the just-war criteria.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The Affirmation declares marriage to be a union of one man and one woman and rejects sexual immorality, supporting the statement that acts are sinful. It says nothing about whether same-sex attraction itself is culpable, and the two selected options disagree on exactly that point.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "MET_03",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The inference claims Continuing Anglicans read difficult texts through creeds and Fathers, treating scientific conflicts as interpretive problems; the Affirmation's citation only asserts Scripture as infallible Word read in the creeds. That supports harmonization, not the second option's accommodation to an ancient worldview.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The 1928 Catechism presents the Christian life as receiving grace through sacraments while living by creed and commandments, and the Affirmation holds Scripture, creeds, and sacraments together. Both selected options are covered, though the doctrine-focused option rests on a lighter summary.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "The packet relies heavily on inferred rows for soteriology, worship, and eschatology; many summarize a denominational stance without citing a document. Primary Affirmation citations are generally explicit on creed, authority, church order, and sacraments. Multi-option answers frequently pair options in tension, which sources rarely support together."
+}

@@ -1,0 +1,327 @@
+{
+  "role": "evidence",
+  "denomination_id": "DENOM_097",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Solid Declaration explicitly confesses one divine essence in three persons and rejects anti-Trinitarian error, directly matching the option; Britannica independently confirms Gnesio-Lutheran adherence to Trinitarian doctrine.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Solid Declaration explicitly asserts Scripture alone as the sole rule and norm of doctrine, rejecting human traditions as binding. The historical introduction adds that the binding Formula is subordinate to Scripture, supporting the answer's core claim.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Solid Declaration explicitly teaches verbal inspiration, with God speaking through the prophets and apostles; the historical introduction likewise reports the Formula's doctrine of verbal inspiration. This directly covers every word being guided by God through human authors.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_07",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": [
+        "no_usable_source",
+        "inference_unstated"
+      ],
+      "rationale": "Neither source addresses the duration of prophetic gifts: the introduction expressly declines to define it, and Britannica lacks a defined article; the appeal to wider consensus is uncited. The cessationist answer therefore rests on an unexplained inference.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_09",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Solid Declaration treats the symbolical books as witnesses to Scripture and binds the church's teaching ministry to God's Word; the historical introduction says the Formula became binding and interprets Scripture through creeds and confessions. Together they directly support the selected answer.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [
+        "partial_coverage"
+      ],
+      "rationale": "The Solid Declaration presents Christ's obedience and satisfaction as the ground of forgiveness, and Britannica reports Gnesio insistence on forensic justification and vicarious satisfaction. These directly support substitution, but the specific legal penalty and divine wrath are not stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Solid Declaration's free-will article explicitly makes conversion God's gift while assigning unbelief and resistance to the creature; Britannica confirms Gnesio monergism alongside human responsibility for rejecting grace. Both halves of the selected answer are directly covered.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "direct",
+      "flags": [
+        "partial_coverage"
+      ],
+      "rationale": "The Solid Declaration and Britannica directly support justification as God's forensic declaration received by faith alone. Neither addresses the answer's further claim that this standing requires ongoing trust and can be lost through abandonment, leaving that condition unsupported.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_08",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Solid Declaration explicitly ties faith to the means of grace—Word, baptism, and the Lord's Supper—through which the Spirit creates trust; the historical introduction confirms this emphasis. The selected answer's faith-alone and sacramental channels are directly covered.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_14",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": [
+        "partial_coverage",
+        "inference_unstated"
+      ],
+      "rationale": "The Solid Declaration requires faith in Christ but expressly does not address the unevangelized, and the historical introduction states salvation for believers. Neither supports the strict claim that conscious faith during this life is required with no post-death chance.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Solid Declaration's subscription to Augsburg Confession VII defines the church as the assembly where the Gospel is purely preached and the sacraments administered; Hoppmann confirms Gospel and sacrament as the unifying marks. The selected answer is directly supported.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": [
+        "partial_coverage",
+        "inference_unstated"
+      ],
+      "rationale": "The historical introduction treats true teaching and confessional subscription without developing episcopal succession, while Hoppmann denies a necessary chain of ordained leaders. Neither states the positive claim that faithful teaching is handed down through connected ordained leaders.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Solid Declaration states Christ alone mediates while the church's Word-and-sacrament ministry conveys forgiveness; Britannica adds Gnesio rejection of priestly mediation and invocation of saints. Together they cover Christ's sole mediation, ordinary church ministry, and prayer not directed to saints.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_19",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": [
+        "partial_coverage",
+        "inference_unstated"
+      ],
+      "rationale": "The adiaphora article supports refusing ceremonies that compromise the Gospel, and Johnston describes Magdeburg resistance to religious impositions. These specific cases only partly support the broader rule that separation is required whenever a church formally teaches or tolerates serious error.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [
+        "partial_coverage"
+      ],
+      "rationale": "The Solid Declaration calls baptism the bath of regeneration and a means through which the Spirit grants new birth and forgiveness; Britannica confirms baptismal regeneration. The sources support sacramental efficacy, but not the precise claim that grace occurs the moment water is applied.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_03",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Solid Declaration defends infant baptism by Christ's command and promise and includes adult converts after instruction; Britannica confirms retention of infant baptism against Anabaptists. The selected recipients—believers' infants and unbaptized converts—are directly covered.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": [
+        "partial_coverage",
+        "inference_unstated"
+      ],
+      "rationale": "The Solid Declaration affirms ordered worship, pure preaching, and ceremonies serving the Gospel, while Britannica notes commitment to Luther's liturgy and doctrinal preaching. Neither source states that outward emotional displays are discouraged or that worship must be strictly solemn and mind-centered.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": [
+        "partial_coverage",
+        "inference_unstated"
+      ],
+      "rationale": "The adiaphora article treats images as Christian freedom, which supports acceptance but does not restrict them to decoration. Britannica says Gnesios retained images as adiaphora rather than prayer aids; that falls short of the categorical ban on using them as devotional aids.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": [
+        "no_usable_source",
+        "inference_unstated"
+      ],
+      "rationale": "Both citations expressly leave the extraordinary gifts undefined: the introduction does not address apostolic continuity, and Britannica discusses other controversies. The answer is said to reflect general confessional practice, an uncited inference with no stated support for either miraculous continuation or non-expectation.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_20",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "direct",
+      "flags": [
+        "partial_coverage"
+      ],
+      "rationale": "The Solid Declaration and historical introduction explicitly support Mary as Theotokos and reject invocation of saints, matching two clauses. But the Formula expressly does not define her subsequent virginity, so the selected 'ever-virgin' element lacks cited support.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_21",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [
+        "partial_coverage"
+      ],
+      "rationale": "The Formula's Augsburg Confession XXI says saints are honored as examples while prayer and worship belong to God alone; the historical introduction confirms rejection of invocation. That directly covers the answer, though the option's added claim of saints' consciousness in heaven is unstated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Solid Declaration's return and consummation articles reject a church removed before tribulation and stress ongoing cross-bearing; the historical introduction confirms persecution until Christ's return rather than a secret rapture. This directly matches the denial of rapture and ongoing-tribulation answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_06",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "indirect",
+      "flags": [
+        "partial_coverage"
+      ],
+      "rationale": "The Solid Declaration's articles are said to imply conscious fellowship with Christ at death and awaiting resurrection, while the historical introduction describes fellowship with Christ and rejects soul sleep. These support conscious presence, though immediacy and freedom from purification remain inferential.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [
+        "partial_coverage"
+      ],
+      "rationale": "The Solid Declaration retains final judgment and eternal condemnation for those rejecting Christ; the historical introduction states eternal punishment for impenitent unbelief. Eternal condemnation is explicit, but the particular claim of conscious suffering under divine wrath is not separately stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Solid Declaration makes Scripture's commands the norm for Christian obedience and says confessions guide the Decalogue; the historical introduction confirms reliance on Scripture and the Ten Commandments, with confessions as authoritative summary. Both biblical moral law and confessional guidance are directly supported.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_05",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [
+        "partial_coverage",
+        "inference_overreach"
+      ],
+      "rationale": "The Formula description concedes it defines no creation chronology; it supports only a literal six-day reading attributed to Gnesio-Lutherans. The young-earth dates are expressly inferred from literal exegesis, and the historical introduction does not address chronology, leaving recent creation unsupported.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": [
+        "partial_coverage",
+        "inference_unstated"
+      ],
+      "rationale": "The Solid Declaration permits holding office and soldiering when authorities rule justly, and Britannica confirms acceptance of lawful military office while judging justice. The sources support conditional acceptance but not the option's specific requirements of just cause, last resort, just conduct, or obligation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [
+        "partial_coverage"
+      ],
+      "rationale": "The Solid Declaration's original-sin and law articles call disordered desire sin and same-sex acts contrary to creation; the historical introduction grounds sexual ethics in law and gospel. The central claim is supported, but seeking total transformation or deliverance is not stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": [
+        "partial_coverage",
+        "inference_unstated"
+      ],
+      "rationale": "The Solid Declaration treats Scripture as God's true Word, and the historical introduction describes the party's approach as biblicist; verbal inspiration is said to support trustworthy Genesis and biblical history. Neither directly asserts scientific accuracy, inerrancy in science, or that modern theories are flawed.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": [
+        "partial_coverage",
+        "inference_unstated"
+      ],
+      "rationale": "The Solid Declaration makes pure doctrine and right use of Word and sacraments marks of the church; the historical introduction says the Formula preserved pure teaching and worship. Neither states that the Christian life is primarily believing and upholding these; that is an inference.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "The strongest citations directly state the selected option. Weakest items are E04 and E19, where the cited sources expressly leave the disputed doctrine undefined; several others extend credible general context to specific claims."
+}

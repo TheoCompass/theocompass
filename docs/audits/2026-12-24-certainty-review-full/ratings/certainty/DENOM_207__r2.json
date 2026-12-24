@@ -1,0 +1,218 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_207",
+  "reviewer_label": "r2",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification", "mixed_or_contested"],
+      "rationale": "Both cited sources trace the Church of God and Saints of Christ, not the whole movement, to Crowdy's Trinitarian Christianity; other Black Hebrew Israelite branches reject the Trinity, so the stance is strongly indicated but scoped to one strand.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier directly presents Crowdy as a divinely called prophet whose interpretations of both Testaments carried decisive authority for COG&SOC, clearly indicating the stance within that body, though other branches may locate authority differently.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The dossier only infers plenary verbal guidance from COG&SOC's reverent use of both Testaments; it never states inerrancy or that every word was divinely ensured, so the stance is more likely than not but thinly supported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Both sources report authoritative prophetic callings, Crowdy's 1892 commission and Ben Ammi's revelation, showing continuing prophecy is integral, though the evidence describes founding prophets rather than formal ongoing teaching on the gift.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier places interpretive authority directly in Crowdy's prophetic calling and COG&SOC's governing leadership, with Ben Ammi's comparable role at Dimona, so the stance is strongly indicated across these prophet-led branches.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "Penal substitution is only inferred from COG&SOC's New Testament use and Christian roots; the dossier never states a theology of atonement, and many Black Hebrew Israelite groups reject Christian doctrine entirely.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Not Sure",
+      "flags": ["body_may_not_address_question", "inference_only"],
+      "rationale": "The dossier says merely that COG&SOC is Bible-obedient and that Black Hebrew Israelites stress covenant obedience; neither supports a view of natural human capacity to accept the Gospel, so the body's stance cannot be determined.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier directly attests COG&SOC's Torah observance alongside Christian faith and the movement's law-observant character, supporting justification begun in grace and completed through strict obedience, though the exact formulation is inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "Torah observance and covenant law-keeping imply perseverance, but the dossier nowhere addresses whether salvation can be lost or requires endurance to the end; the connection to the selected option is an inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Leaning",
+      "flags": ["mixed_or_contested", "scope_or_qualification"],
+      "rationale": "The dossier infers exclusive salvation through Christ from COG&SOC's Christian founders, but the broader movement includes non-Christian Israelite groups, so the stance holds for one strand only.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Encyclopedia.com and Masorti Journal both present COG&SOC as restored Israel and portray Crowdy's calling as founding God's restored church, a central restorationist claim strongly attested for that body.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "The dossier directly presents Crowdy's 1892 calling as divine restoration of lost authority and describes prophetic restoration origins, indicating rejection of unbroken episcopal succession, though it does not explicitly discuss apostolic succession.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The dossier merely notes COG&SOC's Christian alignment and Crowdy's Christian foundations; it never addresses mediation or believer access, and the movement's hierarchical prophet-led structure leaves the selected emphasis unconfirmed.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier describes Black Hebrew Israelites as separatist restorationists and Crowdy's calling as restoring a distinct Israelite church, strongly supporting separation from fallen mainstream churches, though the required single restored body is inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The dossier calls COG&SOC's baptism a Christian sacramental practice but provides no statement on whether it conveys grace; the claim that it is purely symbolic is an inference, so the stance is only more likely than not.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "Believer's baptism is inferred only from COG&SOC's Christian origins and alignment; the dossier contains no description of baptismal practice or its proper recipients, leaving the recorded stance weakly supported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context"],
+      "rationale": "Encyclopedia.com describes the worship as lively and communal, and JTA places COG&SOC in an African American church setting, supporting expressive worship; the specific practices cited are not documented but the overall tenor is clearly indicated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The dossier infers strict avoidance of images from COG&SOC's Old Testament orientation and assumed Protestant iconoclasm; it never describes the body's actual practice or teaching on images, making the stance only probable.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "Encyclopedia.com calls the worship Spirit-filled and Masorti Journal describes COG&SOC as Bible-centered, implying gifts continue but are regulated; no source discusses prophecy, tongues, or healing practice, so the stance is plausible but thinly grounded.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The dossier only characterizes COG&SOC as non-Catholic Christian and assumes a Protestant view of Mary; it does not discuss her perpetual virginity, other children, or invocation, so the stance is inferred rather than attested.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "Both excerpts infer a non-Catholic stance from COG&SOC's Protestant-leaning founders; neither addresses the intermediate state or saints' conscious presence, so the combined answer is only weakly indicated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Not Sure",
+      "flags": ["body_may_not_address_question", "inference_only"],
+      "rationale": "Neither source addresses the rapture or end-times chronology; COG&SOC's heaven and hell teaching and general Bible obedience do not indicate the Church endures the tribulation, so the stance cannot be told.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context"],
+      "rationale": "Bible Reasons summarizes COG&SOC's heaven and hell teaching as supporting soul sleep, and the Old Testament emphasis points the same way, so the stance is strongly indicated, though only one critical source reports it.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context"],
+      "rationale": "Bible Reasons summarizes COG&SOC's heaven and hell teaching as supporting final destruction rather than eternal torment, and its Old Testament emphasis suggests conditional immortality, so the stance is strongly indicated though dependent on one critical summary.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Masorti Journal describes COG&SOC's strict use of Old and New Testaments grounding ethics in explicit biblical commands, and JTA ties it to Christian fundamentalist roots, strongly supporting Bible-only moral authority.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "Bible Reasons reports COG&SOC's literal Genesis teaching as supporting young-earth creationism, and Masorti Journal describes literal Bible belief; six literal 24-hour days and a recent earth are implied rather than directly stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "Pacifism is inferred from a peaceful Bible-obedient community and a presumed pacifist reading of Jesus; the dossier never addresses military service or refusal of lethal force, so the stance is only weakly indicated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "The dossier supports conservative biblical morality and Torah observance, which implies rejection of same-sex acts, but it never addresses whether attraction itself is a culpable sin; the stronger selected claim is inferred only.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "Both sources describe COG&SOC as literal Bible-believing with fundamentalist roots, strongly supporting the view that Scripture is without error in history and science, though inerrancy is not explicitly stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Encyclopedia.com calls Black Hebrew Israelites separatist restorationists and Masorti Journal portrays COG&SOC as a distinct Torah-observant community, strongly supporting a life separated from worldly corruption for strict holiness.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "Dossier centers on COG&SOC and Crowdy with a few Ben Ammi references, crossing a clearly diverse movement; most answers are inferred from generic labels. Ratings therefore stop at Pretty Sure or below, with explicit scoping flags."
+}

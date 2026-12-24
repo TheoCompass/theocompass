@@ -1,0 +1,278 @@
+{
+  "role": "evidence",
+  "denomination_id": "DENOM_148",
+  "reviewer_label": "r2",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "The inferred Trinitarian summary supports one God in three persons, but it never states that the persons are distinct and equal; that defining clause rests wholly on the reviewer's characterization, without a cited confession.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "West Jeff's primary confession explicitly makes Scripture the final authority for faith and practice, directly matching the selected stance. The IBFI citation adds KJV-preservation language but is not needed; the core claim is well supported.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The primary West Jeff confession explicitly affirms verbal, plenary inspiration and inerrancy, covering the 'every word' claim. It does not separately mention guidance through human authors' personalities, a minor gap.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "The inferred cessationist statement rejects new revelation and ongoing prophecy, supporting the answer's thrust. It never specifies that all supernatural revelation ended with the apostles, so the precise timing remains the reviewer's inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The inference rejects magisterial authority and points to Spirit-guided individual reading, but it also assigns a role to pastoral teaching. It does not establish that the individual believer is the definitive interpreter, leaving the central claim inferential.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "The inferred summary explicitly ties Fundamentalist Baptist preaching to penal substitution and satisfied divine justice, closely matching the selected option. However, no written source or premise is supplied beyond the reviewer's own characterization.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The cited primary confession is described only as reading election alongside gospel invitation and human responsibility; its actual text is not quoted. The crucial claim that people naturally can believe without a special inward work remains unsupported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The West Jeff confession explicitly teaches justification by faith alone as a permanent legal declaration through Christ's imputed righteousness, covering every element of the selected option.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_08",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The primary confession explicitly requires personal faith and repentance for salvation. It does not address the 'alone' clause or state that baptism and other rituals are merely symbolic, so that part of the answer rests on inference.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_14",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "The inferred exclusivism summary, grounded in John 14:6 and conversionist missions, supports the necessity of conscious faith in Christ. It does not address the further claim that no opportunity exists after death.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "The inferred ecclesiology describes gathered born-again, baptized believers in independent covenant congregations, closely matching the voluntary gathered community described in the selected option. Its only weakness is that the basis is an unsourced reviewer inference.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "The inferred statement explicitly says Independent Baptists deny episcopal apostolic succession and validate churches by doctrine and practice rather than lineage, closely matching the selected answer, though it remains an unsourced characterization.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_10",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "The inferred priesthood-of-believers summary explicitly holds Christ alone as mediator and direct access without priests or saintly intercession, closely matching the selected option. It is still only a reviewer characterization with no cited source.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_19",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "The inferred separatism summary states that IFB strict separatism requires withdrawal from churches tolerating doctrinal compromise, matching the selected stance on tolerating significant error. It adds ecumenical and worldly-practice grounds but does not cite a written source.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "The inferred statement that baptism is an ordinance of obedience conveying no saving grace supports the symbol-only stance. It does not explicitly say baptism publicly testifies to salvation already received, leaving that detail to implication.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_03",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "The inferred statement says IFB churches baptize only born-again, accountable believers who confess Christ, rejecting infant baptism and proxy faith. This closely matches the selected option, though the basis remains an unsourced reviewer characterization.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "The inference cites Scripture-governed expository preaching and allowed hymn warmth to support structured yet heartfelt worship. It does not directly establish deep internal conviction as a requirement, leaving that element inferential.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "The inferred statement covers both selected options: images kept from worship and art allowed as mere decoration. It does not explicitly exclude art as a prayer aid, though 'mere decoration' implies that restriction; the basis is unsourced.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "The inferred cessationism summary confines tongues, prophecy, and healing to the apostolic age and treats present claims with suspicion, closely matching the selected option. It remains an unsourced characterization rather than citation of a written source.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_20",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "The inferred statement supports Mary's later children and rejection of prayer or veneration, matching key clauses. It calls her honored as Jesus' virgin mother, which sits somewhat awkwardly with the option's 'simply' phrasing, and cites no source.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "The inference supports refusing prayer or special reverence to Mary and departed saints. It says nothing about departed believers being conscious in God's presence, so a significant clause of the selected answer is unsupported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "The inferred dispensationalist summary expects the church to be raptured before the seven-year tribulation, closely matching the selected option. It is a specific but unsourced reviewer characterization.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "The inferred statement places believers consciously with Christ at death, awaiting bodily resurrection and rejecting soul sleep. This closely matches the selected option, although the basis is an unsourced reviewer characterization.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "The inferred summary affirms eternal conscious punishment in literal hell and rejects annihilationism and universalism, closely matching the selected option. It remains an unsourced reviewer characterization rather than citation of a written source.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "The inferred statement that IFB biblicism derives moral commands directly from the literal King James text and subordinates philosophy supports the Bible-alone answer. It does not explicitly say Scripture is sufficient for every ethical situation, and cites no source.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "The inferred creationism summary affirms literal six-day recent creation and rejects evolution, closely matching the selected option. It remains a specific but entirely unsourced reviewer characterization.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_06",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "The inferred statement generally permits military service as service to lawful government and notes some noncombatant scruples. It never states the selected just-war conditions—just cause, last resort, just conduct—so the central conditional claim is unsupported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "The inferred statement condemns homosexual practice and same-sex unions, supporting part of the answer. It says nothing about same-sex attraction itself being a culpable sin of the heart, leaving a central clause unsupported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "The inferred statement says IFB inerrantism resolves apparent scientific or historical conflicts by trusting the literal King James text and biblical history, closely matching the selected option. It remains an unsourced reviewer characterization.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "MET_04",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "The inferred statement lists separation from worldliness and compromise among several aspects of IFB piety. It does not establish that separation is the primary characterization of the Christian life, so that emphasis remains the reviewer's inference.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "Most items rest solely on inferred reviewer summaries with no cited written source, capping them at moderate support. The few primary-confession citations for Scripture and justification are strong; the primary citation on sovereignty/free will is thin. Key gaps appear on just-war conditions, same-sex attraction, conscious intermediate state, and Mary's status."
+}

@@ -1,0 +1,278 @@
+{
+  "role": "evidence",
+  "denomination_id": "DENOM_199",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["other"],
+      "rationale": "The inference from Christian identity to trinitarian belief is plausible for an evangelical church, but it cites no specific confession or teaching. The conclusion rests on a general tradition label rather than documented evidence.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["other"],
+      "rationale": "Scripture as sole trustworthy authority is a standard evangelical Protestant conviction, making the inference plausible. However, no congregational statement or historical witness is cited, so the link to this church remains asserted rather than demonstrated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_02",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "Verbal inspiration is a specific conservative-Protestant claim, not something the packet documents for this church. The citation merely asserts the tradition holds it and supplies no statement, making the inference thin.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_07",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "Continuing prophetic gifts are asserted from vague revivalist or restorationist history, but the packet gives no teaching on modern prophecy or its testing. This is a speculative leap from general tradition, not a supported stance.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["other"],
+      "rationale": "Personal Spirit-guided interpretation fits a Protestant congregational ethos, so the inference is plausible. Still, no document is cited showing this church rejects churchly interpretation or assigns final interpretive authority to the individual believer.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "The citation asserts that Zion's evangelical preaching centres on penal substitution, but names no sermon, statement or witness. Penal substitution is a particular atonement theory, so general revivalist heritage does not establish it.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_06",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "The claim that Zion's revivalism is Wesleyan-leaning and stresses restored free will is asserted without any cited statement. The selected synergist option is a specific theological position that the general revivalist label cannot securely establish.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "Forensic justification by faith is a recognizable evangelical doctrine, so the inference is plausible for this church. Yet no confession or teaching is cited; the link rests on a broad Protestant revivalist label and an unstated permanence detail.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "Altar practice is cited as making personal faith and repentance the saving condition, but no order of service or teaching is quoted. The inference is plausible for revivalist evangelicalism, though it does not establish that sacraments are merely symbolic.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "Evangelical exclusivism makes required conscious faith in Christ a plausible inference, and the citation acknowledges the lack of catalogue sources. The specific denial of postmortem opportunity is not addressed, leaving part of the selected option only assumed.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "The citation posits both a gathered visible church and one invisible body of believers, matching the two selected options in outline. No source documents this congregation's ecclesiology, and the gathered-only-by-personal-believers detail is unestablished.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "Rejection of episcopal succession is plausible for an independent free-church Protestant congregation. Still, the inference cites no local statement, and the selected option's stronger claim that any historical chain is entirely irrelevant goes beyond the asserted heritage.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["other"],
+      "rationale": "Direct access to God without priests or saints is standard Protestant teaching, so the inference is plausible. Yet the citation cites no primary witness, and the strong 'Christ alone' mediation formula is asserted from general practice rather than a local statement.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_19",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "Separation over significant doctrinal error is asserted for independent evangelical Zion, but the packet cites no denominational statement or historical example. The claim is generally consistent with evangelical ecclesiology yet remains wholly inferential.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_02",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "Baptism as public testimony to prior salvation is inferred from a supposed evangelical baptistic practice, but the packet nowhere documents that this church holds believer's baptism. The citation asserts a specific sacramental position without a witness.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_03",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "Believer-only baptism is inferred from a 'baptistic stream' that the packet never documents for this church. The specific requirement of a conscious personal profession goes beyond the profile's general evangelical description and is unsupported by any cited statement.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "Heartfelt sincerity within an orderly service is asserted as Zion's revivalist worship style, but no bulletin, sermon or witness is cited. The inference is plausible yet does not establish the particular balance of emotion and structured order in the selected option.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_06",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "Allowing art as decoration while rejecting devotional images is asserted from generic evangelical practice. The citation supplies no evidence about Zion's meeting spaces, and the sharp line between decoration and prayer aid is a specific, unsupported distinction.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_08",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "The profile's emphasis on divine healing gives some contextual support for gifts being active today. However, tongues, prophecy, careful order, and evaluation are not addressed, and the citation itself supplies no source.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "The Protestant rejection of Marian devotion and Mary's ordinary motherhood are plausible from evangelical identity, but the specific claim that she later had other children is not addressed by the citation. No source is cited.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "Honouring departed saints as examples while reserving prayer for God is a plausible inference from Protestant practice. However, the citation provides no congregational witness, and the specific picture of saints as conscious in heaven is assumed rather than argued.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "The citation concedes the evidence is thin and only 'likely' supports a pretribulational rapture. Millenarian revivalism does not by itself establish the specific seven-year pre-tribulation scheme, so this is a weak, unsupported inference.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "Immediate conscious fellowship with Christ after death is a common Protestant expectation, so the inference is plausible. Still, no confession or teaching is cited, and the denial of purification is not specifically documented in the packet.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["other"],
+      "rationale": "Eternal conscious punishment is a standard conservative revivalist warning, making the inference plausible from the asserted heritage. Yet no sermon, confession, or historical witness is cited, so this church's actual teaching remains undocumented.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["other"],
+      "rationale": "Appealing to explicit Scripture for ethics is plausible for a conservative Protestant congregation. The citation gives no local statement, and the strong 'alone' wording excludes natural law or other sources without any supporting quotation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "The citation admits the inference is only Leaning and invokes what evangelical heritage 'commonly accepts.' Old-universe day-age creation is a contested position, and no local statement establishes it for this church.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_06",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "Leaving military service to individual conscience is a specific ethical position, and the citation cites no church teaching or historical example. Free-church Protestant practice does not by itself establish this permissive stance, so the inference is thin.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_09",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "The citation asserts that conservative evangelical morality treats both same-sex attraction and acts as sinful, but cites no statement. The specific claim that attraction itself is culpable goes beyond a generic heritage label and is only asserted.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "MET_03",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "The citation infers full historical and scientific accuracy from a conservative Protestant identity. That is a specific inerrancy position, and the packet supplies no congregational statement or witness, so the inference is thin and overreaches.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "MET_04",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["other"],
+      "rationale": "Personal relationship with Jesus and disciple-making are central evangelical emphases, so the inference is plausible. Yet the citation cites no local mission statement or historical witness, leaving the specific framing supported only by a general heritage appeal.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "All 30 items rely solely on uncited reviewer inferences, with no primary or secondary source or URL. Generic Protestant doctrines are rated 2 where the inference is plausible from the profile; specific contested positions are rated 1 for thin, overreaching inference."
+}

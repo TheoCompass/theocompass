@@ -1,0 +1,278 @@
+{
+  "role": "evidence",
+  "denomination_id": "DENOM_219",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The 1921 Declaration itself is cited as explicitly confessing one God in three persons, and Platt independently confirms the conservative Trinitarian identity. Both directly cover the single selected option, leaving no substantive gap.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The primary source is said to place Scripture and catholic Tradition together as the rule of faith, directly supporting joint authority. The stronger claim that they are strictly inseparable and equal is not explicitly stated, leaving a minor gap.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_02",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Declaration is described as teaching divine inspiration with human authors expressing the truth in their own words, which matches the selected option. Platt adds a moderate Anglican view rather than dictation, so coverage is direct.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_07",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The primary citation supports the closing of public revelation but says nothing about continuing private guidance, which the selected option also affirms. Platt's general catholic framework does not fill that specific gap.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Declaration is said to make the early Church's common faith the standard for interpreting Scripture, and Platt documents reliance on apostolic and early catholic teaching. This directly matches the conciliar-tradition option, though councils are not named.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_03",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The Declaration presents Christ's death as saving victory over sin and death, not a legal transaction; Platt confirms the Eastern-style victory theme including evil. The option's cosmic powers language is covered only in the secondary.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The primary source affirms grace enabling believers to will and work their salvation cooperatively, which supports synergism. The specific premise that the will is weakened but not destroyed is not stated, a minor doctrinal gap.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Declaration is said to describe justification as grace renewing the sinner inwardly and producing love and good works, while Platt locates this in transformational justification. The inward-transformation option is explicitly and fully covered.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_08",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The primary citation explicitly makes faith, love, baptism and Eucharist necessary elements of salvation, matching the three-part option. Platt corroborates sacramental practice. Both sources directly support the recorded answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_14",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Christ's sole Saviourship is explicitly confessed, and leaving the unevangelized to God's gracious judgment supports a hopeful outcome. The option's specific claim about those sincerely seeking God and following conscience is not stated, so coverage is partial.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Declaration defines the church as a visible, episcopally ordered body and mystical body of Christ, and Platt confirms a visible catholic-claiming denomination. Both directly support the selected institutional and body-of-Christ description.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_09",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Declaration and Episcopate documents are said to assert unbroken apostolic succession as necessary, directly matching the option. Platt examines the contested consecration but confirms the claim to continuing succession, so the stance is well evidenced.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Declaration and canons are cited as presenting priestly ministry and saints' intercession as channels of Christ's mediation. Platt corroborates the high-church mediating priesthood. The unique-mediator-plus-channels option is directly covered, though saints are thinner in the secondary.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_19",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "Both sources show the AOC justifying its Episcopal separation as fidelity to catholic worship and sacraments, not schism. Neither states the normative rule that separation is warranted only when Gospel, baptism and communion are fully abandoned, so the specific criterion is inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The Declaration is said to teach baptism as conveying new birth and remission of sins, and Platt confirms baptismal regeneration. The option's precise claim that grace operates at the moment water is applied is not explicit, a minor gap.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_03",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Declaration and canons are described as directing baptism of believers' infants and unbaptized adult converts, matching both parts of the option. Platt confirms infant baptism alongside adult reception, so coverage is direct and complete.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "Both sources describe formal episcopal liturgy marked by ritual reverence and doctrinal seriousness. That supports a reverent, truth-centred style, but the option's rejection of outward emotional display is an inference from formality rather than an explicit teaching.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The primary source is said to allow religious images and statues as aids to devotion and veneration, and Platt notes actual use of icons and statues. Both flat images and three-dimensional statues are directly covered.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The evidence is largely absence: the Declaration prescribes ordinary sacramental ministry without charismatic expectancy, and Platt depicts a conventional episcopal body. That indirectly supports non-expectation, but the claim that God may still act is unsupported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Declaration explicitly confesses Mary as Theotokos, ever-virgin and honoured in prayer while born under original sin. Platt confirms Marian devotion and non-immaculate conception. All four elements of the option are directly covered.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The primary source teaches that Mary and the departed saints intercede for believers, and Platt confirms liturgical invocation of them as intercessors. Both directly support the honoured-members-who-intercede option.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The primary citation rests mainly on the Declaration's silence about a pretribulational rapture, plus a general claim about tribulation. Platt's broad catholic-eschatology contrast offers indirect support, but the specific denial of a future seven-year tribulation is inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Declaration is said to affirm particular judgment followed by heaven or purgatorial purification, directly matching the option. Platt's inference from prayer for the dead is weaker corroboration, but the primary citation covers the stance.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The Declaration affirms everlasting punishment for the impenitent wicked and Platt confirms eternal judgment. The selected option adds conscious suffering, which the descriptions imply but do not explicitly state, leaving a minor gap.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Declaration and canons ground conduct in God-given conscience and moral order taught by the Church, and Platt confirms natural-law ethics under ecclesiastical guidance. Both elements of the selected option are directly supported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "indirect",
+      "flags": ["inference_overreach", "partial_coverage"],
+      "rationale": "The citations only show that the AOC did not require six-day literalism and accepted mainstream chronology. Neither asserts that God guided evolution, so the selected option requires a substantial inferential leap beyond the cited material.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The Declaration is said to permit military service only when waged for justice under legitimate authority, and Platt notes just-war reasoning. The option's further conditions of last resort and just conduct are not explicitly covered.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Declaration is described as treating homosexual acts as sinful while temptation is not itself sin, directly matching the recorded distinction. Platt adds conservative Anglican context. The specific teaching is attributed to the primary source explicitly.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Declaration is said to treat Scripture as teaching salvation truth in ancient forms rather than scientific report, closely matching the accommodation option. Platt adds non-literalist context. The ancient-worldview wording is supported by the primary description.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Declaration defines Christian life around sacraments, liturgy and common worship, and Platt confirms piety centred on Eucharist and sacramental devotion. Both directly support the selected option.",
+      "reviewer_confidence": "high"
+    }
+  ],
+  "overall_notes": "Most items rely on the same two works: McGuire's 1921 Declaration and Platt's 1989 article. Direct doctrinal items are well supported by the recorded descriptions, but several items—rapture, spiritual gifts, evolution, and separation criteria—rest on silence or inference. Descriptions are summarized, not quoted, so confidence is moderate."
+}

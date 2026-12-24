@@ -1,0 +1,278 @@
+{
+  "role": "evidence",
+  "denomination_id": "DENOM_116",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Westminster-documents study explicitly reports the Confession and Catechisms' confession of one God in three equal persons, and the Princeton history places that Trinitarian doctrine in mainstream Puritan orthodoxy.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Westminster-documents study explicitly attributes to the Confession Scripture alone as the only rule of faith and practice; the Puritan anthology independently describes authority grounded in the Word rather than tradition.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_02",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The study reports the Confession's doctrine of Scripture as immediately inspired, pure and inerrant, supporting divine superintendence and errorlessness. It does not explicitly describe God working through human authors' personalities and styles, leaving that mechanism inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The study explicitly reports the Confession's cessationist teaching that former ways of revelation ceased, and Princeton places this in Puritan tradition. The citation summary does not expressly address miraculous gifts, a minor coverage gap.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The Westminster study calls the Confession and Catechisms confessional guides for interpreting Scripture, and the thesis notes ministerial teaching and confession. Neither shows confessions authoritatively summarizing essential meaning, leaving a small interpretive step.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Westminster study explicitly reports the Confession's teaching that Christ's death satisfied divine justice as a penal sacrifice, directly matching the selected legal-substitute bearing punishment. The Princeton history adds contextual placement in Puritan piety.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Westminster study explicitly reports the Confession's unconditional election and passing by of the rest in sin, matching every element. The anthology's discussion of predestination debates supplies secondary context rather than the decisive support.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The study explicitly covers justification as God's free declaration received by faith and the Princeton history notes its forensic character and assurance. Neither citation directly establishes that this standing is permanent and cannot be lost.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Both confessions call baptism a sign and seal with grace really exhibited and conferred, supporting the baptism element. The citations omit preaching, communion, faith alone and the Spirit's saving elect, so major parts of the answer remain unsupported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The Westminster study explicitly reports the Confession's claim that those lacking knowledge of Christ cannot be saved, supporting strict necessity of explicit faith. The further claim of no post-death chance is not expressly addressed.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Westminster study explicitly reports the Confession's distinction between the visible covenant church and invisible elect. The Firmin study offers only general polity context, but the first citation directly covers the entire selected option.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The sources describe Puritan church-order debates, Cotton on ministerial succession, and directories for ordination and teaching. None explicitly addresses episcopal succession or states that faithful teaching through ordained leaders replaces it; the link is inferred from polity context.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Westminster study explicitly says the Catechisms teach Christ alone is Mediator and believers have access; the Princeton history describes approaching God directly through the Mediator. Together they cover sole mediation and direct access.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_19",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The sources document Puritan separation for purity and forming purified congregations, supporting the significant-error rationale. They do not establish that separation is warranted whenever it helps faithfulness or mission; that broader permissive option is only loosely implied.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Two primary confessional chapters explicitly call baptism a sign and seal of the covenant with grace really exhibited and conferred, directly supporting the selected sign-and-seal stance and the Spirit's saving use.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_03",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Westminster study explicitly reports the Confession and Directory directing baptism of infants of believing parents and adult converts; the Cambridge Companion corroborates covenant infant baptism. Both recipients in the selected answer are directly covered.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_05",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The Westminster study documents the Directory's structured order of preaching, prayer, singing and sacraments, while Princeton describes worship combining liturgical order with experimental affection. Both components are supported, though 'truth and order must lead' is inferred rather than stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The study reports the Assembly's Second Commandment teaching forbidding images of God in worship and devotion, and Cambridge describes Puritan iconoclasm. The sources support strict avoidance in worship but do not explicitly extend the prohibition to images kept at home.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Westminster study explicitly reports the Confession's teaching that extraordinary gifts and revelation ceased with the apostolic age. Princeton adds that Puritan piety stood broadly within a cessationist framework, consistent support with no important gap.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_overreach"],
+      "rationale": "Sources affirm Christ's birth from the Virgin and reject Marian invocation, covering 'not prayed to'. They do not directly address the title Mother of God or later children; the packet itself concedes those are inferred, and later children do not follow tightly from anti-invocation polemic.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The study explicitly reports the Confession's teaching that saints are received into heaven and not invoked, covering conscious presence and non-reverence. The second citation's fellowship in glory adds little, and no active role or intercession is not directly stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The sources describe Puritan amillennial and postmillennial hopes prevailing and apocalyptic expectation framed by covenant theology rather than dispensational rapture. That supports rejecting pretribulational rapture, but ongoing tribulation and a single simultaneous return are inferred, not stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Westminster study explicitly reports the Confession's teaching that the righteous are immediately received into heaven after death, directly supporting conscious presence with God. The Princeton history corroborates this through Puritan heavenly-mindedness.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Westminster study explicitly reports the Confession's doctrine of everlasting conscious punishment for the wicked in hell, matching the selected eternal suffering and condemnation. The anthology supplies only general context affirming eternal judgment.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Westminster study explicitly reports the Assembly's moral-law ethics in the Confession and Catechisms guiding Puritan casuistry; Princeton describes practical divinity guided by Scripture's moral law and Reformed confessions. Both elements of the selected answer are covered.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Westminster study reports creation in six days, Cambridge explicitly describes Puritan literal six-day creation and biblical chronology, and Princeton notes Ussher's young-earth dating and six-day creation. Together they cover literal days and recent creation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The Westminster study reports the Confession's just-war teaching permitting lawful military service under a just magistrate, and Princeton describes just-war participation. The stricter conditions—legitimate authorization, just cause, last resort, just conduct—are only partly reflected in the citation summaries.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Westminster study explicitly reports the Confession and Catechisms condemning same-sex acts and disordered sexual desire under the Seventh Commandment, which corresponds to both sinful acts and culpable attraction. Cambridge's moral rigorism adds context.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The sources report Scripture's truthfulness and sufficiency with literal exegesis, and Puritan biblical literalism and providential historiography. They do not establish that Scripture is scientifically accurate or that conflicts arise from flawed modern scientific theories; those key claims are inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Three studies describe doctrine and pure worship shaping Puritan piety; Princeton calls experimental Calvinism centered on orthodox faith and pure worship. This supports the emphasis, but sources also give weight to experience, obedience and church purification, so primacy is not exclusive.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "Many items rely on brief descriptions of the same Westminster study; explicit confessional loci were graded 4. Broader ecclesiology, eschatology and science items often infer the selected stance, and several multi-part answers receive only partial coverage."
+}

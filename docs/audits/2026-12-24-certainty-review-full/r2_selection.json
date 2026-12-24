@@ -1,0 +1,200 @@
+{
+  "seed": 20261224,
+  "total": 30,
+  "random_stratified": [
+    {
+      "id": "DENOM_093",
+      "stratum": "evidence_mean_q1",
+      "evidence_mean": 1.467
+    },
+    {
+      "id": "DENOM_021",
+      "stratum": "evidence_mean_q1",
+      "evidence_mean": 1.767
+    },
+    {
+      "id": "DENOM_120",
+      "stratum": "evidence_mean_q1",
+      "evidence_mean": 1.933
+    },
+    {
+      "id": "DENOM_207",
+      "stratum": "evidence_mean_q1",
+      "evidence_mean": 1.9
+    },
+    {
+      "id": "DENOM_091",
+      "stratum": "evidence_mean_q1",
+      "evidence_mean": 1.8
+    },
+    {
+      "id": "DENOM_226",
+      "stratum": "evidence_mean_q2",
+      "evidence_mean": 2.167
+    },
+    {
+      "id": "DENOM_051",
+      "stratum": "evidence_mean_q2",
+      "evidence_mean": 2.167
+    },
+    {
+      "id": "DENOM_147",
+      "stratum": "evidence_mean_q2",
+      "evidence_mean": 2.033
+    },
+    {
+      "id": "DENOM_072",
+      "stratum": "evidence_mean_q2",
+      "evidence_mean": 1.967
+    },
+    {
+      "id": "DENOM_061",
+      "stratum": "evidence_mean_q2",
+      "evidence_mean": 2.067
+    },
+    {
+      "id": "DENOM_077",
+      "stratum": "evidence_mean_q3",
+      "evidence_mean": 2.767
+    },
+    {
+      "id": "DENOM_186",
+      "stratum": "evidence_mean_q3",
+      "evidence_mean": 2.667
+    },
+    {
+      "id": "DENOM_164",
+      "stratum": "evidence_mean_q3",
+      "evidence_mean": 2.7
+    },
+    {
+      "id": "DENOM_229",
+      "stratum": "evidence_mean_q3",
+      "evidence_mean": 2.567
+    },
+    {
+      "id": "DENOM_053",
+      "stratum": "evidence_mean_q3",
+      "evidence_mean": 2.433
+    },
+    {
+      "id": "DENOM_117",
+      "stratum": "evidence_mean_q4",
+      "evidence_mean": 2.8
+    },
+    {
+      "id": "DENOM_115",
+      "stratum": "evidence_mean_q4",
+      "evidence_mean": 3.233
+    },
+    {
+      "id": "DENOM_188",
+      "stratum": "evidence_mean_q4",
+      "evidence_mean": 3.667
+    },
+    {
+      "id": "DENOM_165",
+      "stratum": "evidence_mean_q4",
+      "evidence_mean": 2.933
+    },
+    {
+      "id": "DENOM_140",
+      "stratum": "evidence_mean_q4",
+      "evidence_mean": 2.833
+    }
+  ],
+  "targeted": [
+    {
+      "id": "DENOM_148",
+      "reason": "low_evidence",
+      "score": 25,
+      "evidence_mean": 1.367
+    },
+    {
+      "id": "DENOM_019",
+      "reason": "low_evidence",
+      "score": 24,
+      "evidence_mean": 1.2
+    },
+    {
+      "id": "DENOM_197",
+      "reason": "low_evidence",
+      "score": 24,
+      "evidence_mean": 1.2
+    },
+    {
+      "id": "DENOM_088",
+      "reason": "low_evidence",
+      "score": 19,
+      "evidence_mean": 1.4
+    },
+    {
+      "id": "DENOM_215",
+      "reason": "low_evidence",
+      "score": 19,
+      "evidence_mean": 1.467
+    },
+    {
+      "id": "DENOM_010",
+      "reason": "inferred_heavy",
+      "score": 0,
+      "evidence_mean": 1.4
+    },
+    {
+      "id": "DENOM_173",
+      "reason": "inferred_heavy",
+      "score": 0,
+      "evidence_mean": 1.4
+    },
+    {
+      "id": "DENOM_004",
+      "reason": "inferred_heavy",
+      "score": 0,
+      "evidence_mean": 1.467
+    },
+    {
+      "id": "DENOM_020",
+      "reason": "inferred_heavy",
+      "score": 0,
+      "evidence_mean": 1.5
+    },
+    {
+      "id": "DENOM_009",
+      "reason": "inferred_heavy",
+      "score": 0,
+      "evidence_mean": 1.533
+    }
+  ],
+  "double_rated_ids": [
+    "DENOM_004",
+    "DENOM_009",
+    "DENOM_010",
+    "DENOM_019",
+    "DENOM_020",
+    "DENOM_021",
+    "DENOM_051",
+    "DENOM_053",
+    "DENOM_061",
+    "DENOM_072",
+    "DENOM_077",
+    "DENOM_088",
+    "DENOM_091",
+    "DENOM_093",
+    "DENOM_115",
+    "DENOM_117",
+    "DENOM_120",
+    "DENOM_140",
+    "DENOM_147",
+    "DENOM_148",
+    "DENOM_164",
+    "DENOM_165",
+    "DENOM_173",
+    "DENOM_186",
+    "DENOM_188",
+    "DENOM_197",
+    "DENOM_207",
+    "DENOM_215",
+    "DENOM_226",
+    "DENOM_229"
+  ]
+}

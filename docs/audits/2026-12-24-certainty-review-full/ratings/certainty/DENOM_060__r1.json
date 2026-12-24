@@ -1,0 +1,218 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_060",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Gutiérrez's foundational Theology of Liberation works within Catholic trinitarian faith, and the overview places the movement in Catholic theology; the dossier gives no indication of rejecting the Trinity, though its focus is liberationist rather than trinitarian.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Leaning",
+      "flags": ["thin_context", "scope_or_qualification"],
+      "rationale": "The dossier shows Scripture read through the experience of the poor and CDF scrutiny of hermeneutical authority, but never states the four-source formula; the aid of tradition, reason and experience is only partly attested.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The Biblical Interpretation article explicitly presents Gutiérrez's Scripture as human witness becoming God's Word in the community's encounter, and the selected options combine both descriptions; the dossier offers a single but direct attestation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The dossier directly states that liberation theology remains Catholic and treats public revelation as closed, while CDF criticism concerned political readings rather than new revelation; private guidance is not discussed but is standard Catholic teaching.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Leaning",
+      "flags": ["thin_context", "scope_or_qualification"],
+      "rationale": "CDF criticism shows liberation theologians reading Scripture from the community, but the dossier does not establish that the local community definitively interprets Scripture; the evidence indicates a contested hermeneutic rather than a settled ecclesial authority.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Gutiérrez presents Christ's death as victory over sin and death and salvation from oppression; CDF warns against reducing redemption to political liberation. Both attest the victory theme, with qualification about how far it is primary.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Gutiérrez treats salvation as God's gracious initiative requiring human cooperation, and the CDF instruction sets out grace healing and liberating freedom; together they support the cooperation formula, though the will's weakened state is not explicitly stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The CDF instruction connects justification with grace, conversion and good works and rejects purely political readings, which supports the inward-transformation and cooperation elements; the dossier gives one summary excerpt rather than Liberation Theology's own formulation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Leaning",
+      "flags": ["mixed_or_contested", "thin_context"],
+      "rationale": "The dossier supports faith and love, and liberation theology's ethical emphasis, but the combined options pair a moral-living stance with sacramental requirements, and the excerpt does not establish both or their priority.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Both CDF instructions affirm Christ as the only Savior and God's universal saving will while defending Christ's unique role; this closely matches the combined claim about Christ alone and grace reaching the unaware.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The overview and Wiley entry both describe base communities committed to the poor and liberation, strongly supporting the Church as a community organized for social justice; healing is not explicit but fits the liberation emphasis.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Leaning",
+      "flags": ["thin_context", "scope_or_qualification"],
+      "rationale": "The dossier says Catholic exponents do not deny apostolic succession and criticise hierarchy when it blocks the Gospel; it does not address the claim that this is the normal pattern while God may work outside it.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Leaning",
+      "flags": ["thin_context"],
+      "rationale": "The dossier shows Christ and the poor at the centre of liberation theology and examines Christ's mediation and solidarity, but it does not attest mediation through the ordained priesthood and heavenly saints.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Leaning",
+      "flags": ["thin_context", "inference_only"],
+      "rationale": "The overview mentions critique of unjust church structures, which gestures toward the stance, but the dossier does not discuss formal separation from a church body or state a moral necessity; the basis is thin.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "CDF warnings that political readings overshadow sacramental dimensions, and its presentation of baptism as a means of grace within the Church's liberating mission, support sacramental efficacy though not the exact moment-of-application formulation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The dossier directly states that liberationist Catholics generally baptise infants and adult converts, interpreting baptism as liberation; the practice is clearly attested as general rather than universal.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The dossier explicitly states that emotion, song and testimony are welcomed within structured services, which directly supports heartfelt expression inside an organized, planned order of worship.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The dossier states liberationists follow Catholic tradition by honoring images and statues for prayer and devotion, while critiquing ostentatious ornament; the selected option is supported, with simplicity as a qualification.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Leaning",
+      "flags": ["scope_or_qualification", "thin_context"],
+      "rationale": "The dossier describes liberationists as cautiously open to charismatic prayer while subordinating spiritual gifts to justice; cautious openness and subordination do not clearly show that prophecy and tongues are not expected or pursued.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The CDF instruction on liberation sets out Catholic teaching on Mary within that context, and liberation theologians are broadly Catholic; the dossier does not separately document their adherence to each Marian doctrine, but the stance is strongly indicated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The CDF instruction presents Mary and the saints as members of the Church who intercede for believers, matching the selected option; liberation theology's Catholic context makes this teaching applicable, although the excerpt is brief.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The dossier explicitly states that liberation theology rejects pretribulation rapture as a sectarian deviation and awaits the Kingdom's final consummation, which directly supports the denial of rapture and the tribulation stance.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Leaning",
+      "flags": ["thin_context", "body_may_not_address_question"],
+      "rationale": "The CDF instruction affirms eternal life with God as liberation's horizon, but the dossier does not address immediate conscious presence, soul sleep, or purification; the specific stance is only loosely indicated by the general hope.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier says liberationists generally retain judgment and hell and that CDF worried political readings undercut eternal punishment, supporting eternal judgment; it does not specify conscious eternal suffering rather than another account of hell.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Leaning",
+      "flags": ["thin_context"],
+      "rationale": "The CDF critique concerns ethical method and Marxist categories, and the overview notes concern for the oppressed; neither states that love, justice and harm reduction override specific biblical rules or are the primary source.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The dossier states that liberation theologians generally accept modern science and evolution and read creation as God's continuing gift in history, closely matching God planning or guiding the evolutionary process.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Leaning",
+      "flags": ["mixed_or_contested", "thin_context"],
+      "rationale": "The dossier notes many espouse nonviolent resistance while some accepted revolutionary violence, and says conscience and refusal fit better than just-war conditions; the combined options are internally contradictory and only partly attested.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier says liberation theologians mostly follow Catholic sexual ethics while prioritizing economic injustice, and that affirming same-sex marriage contradicts that; this supports the sinful-acts stance, though the attraction distinction is not explicitly stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Three independent dossier sources describe Gutiérrez and liberation theology using historical-critical and sociological readings and treating biblical texts as historically conditioned human writings, directly supporting human error and critical study.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Gutiérrez defines the Christian life as liberating praxis transforming unjust social structures, and the Wiley entry emphasizes transforming society through justice on behalf of the poor; this is the movement's central emphasis, firmly held.",
+      "reviewer_confidence": "high"
+    }
+  ],
+  "overall_notes": "Across items, Catholic background strongly shapes sacramental, Marian and moral stances; the dossier is thinnest on specific ecclesial authority, formal separation and eschatological detail."
+}

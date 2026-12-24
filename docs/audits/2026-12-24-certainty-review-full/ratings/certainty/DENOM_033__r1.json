@@ -1,0 +1,218 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_033",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Maronite profession of faith recorded by Benedict XIV explicitly confesses one God as Father, Son and Holy Spirit, three distinct and equal persons, leaving no doubt about the Trinitarian stance.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The same Maronite profession explicitly receives Scripture as the Catholic Church holds and interprets it, alongside Tradition and the magisterium, giving clear official warrant for the combined answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "The dossier infers inerrancy from full communion with Rome, yet limits it to what pertains to salvation, while the option claims every word perfectly conveys God's message without error; this gap makes the stance probable rather than firm.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier states Catholic teaching confessed by Maronites holds public revelation closed with the apostles and private revelations non-binding; ongoing private guidance is only implied, so the second half rests on a modest inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Communion with the Roman Pontiff and acceptance of Trent and Florence are said to give the Church and magisterium final interpretive authority, a strong official basis for an ongoing teaching office exercising binding interpretation.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier firmly traces satisfaction of God's honor to Tridentine teaching shared by Maronites, but support for victory over death and evil is only a general Catholic-tradition affirmation, and the profession's creed mentions only salvation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Catholic doctrine is reported as holding grace prevenient yet resistible, with human freedom cooperating, and the Syriac emphasis on divine love and human response reinforces this account of cooperation with grace.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier states justification is by grace received in faith working through love and the sacraments, not by faith alone, closely matching inward transformation through grace that requires love and good works.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Catholic soteriology in the dossier requires faith working through love, baptism and the Eucharist, with invincible ignorance not negating the Church's necessity, supporting the recorded answer about faith, love and sacraments.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier affirms Catholic exclusivity of Christ as universal Savior alongside hopeful possibility of salvation for the invincibly ignorant, which directly matches the recorded answer without material qualification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Benedict XIV's Maronite profession confesses one holy catholic and apostolic Church and acknowledges Rome as mother and teacher of all churches, supporting a visible, worldwide Church, though the body metaphor is only implicit.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier says Maronites claim apostolic succession through the See of Antioch, tracing their patriarchs to Peter, and that episcopal succession is essential, which matches the requirement for an unbroken chain of bishops.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier states Christ is sole mediator while the Church, sacraments and saints mediate participatorily, with Mary and monastic saints prominent, matching the recorded answer about priesthood and heavenly saints.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Certain",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Catholic ecclesiology in the dossier holds the Church indefectible and separation to be schism, never positively justified, matching the answer that formal division is never justified, though individual conscientious dissent is allowed.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Benedict XIV's Maronite profession confesses baptism as the sacrament of regeneration and remission of sins, which clearly supports the answer that baptism itself gives new birth and washes away sin.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier records Catholic practice of baptizing both infants and adults and notes Maronites historically conferred baptism, chrism and Eucharist together at initiation, establishing the practice as well attested rather than merely theoretical.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Liturgy is described as primarily sacramental and corporate; Syriac hymnody engages emotion, but worship is not governed by personal experience, so the answer is supported, though truth and order language is partly inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier describes an iconophile Catholic tradition venerating images and statues, especially Marian ones, while reserving worship for God alone, which directly supports the recorded answer embracing both flat images and statues.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier says gifts continue in principle through sacraments and charisms, but Maronite practice is sacramental and monastic rather than charismatic-focused, so continuation is clear while ordered charismatic practice is less firmly attested.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Maronite Patriarchal Synod's liturgical text honors Mary as the Immaculate Mother of God and ever-virgin, invoked by the faithful, closely matching all four elements of the recorded answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The same synodal text presents Mary and the saints as members of the Church in heaven who intercede for the faithful on earth, giving clear support for honor and intercession.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier says Catholic and Syriac eschatology rejects a separate pre-tribulation rapture and that the Church passes through tribulation toward Christ's return, supporting the answer, though a literal future tribulation is not spelled out.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier states particular judgment occurs upon death, with souls going to heaven, undergoing purification, or hell before the final resurrection, directly supporting immediate judgment followed by heaven or temporary purification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier describes hell as eternal conscious separation from God and affirms Catholic doctrine of eternal punishment, while noting the Church never declares individuals damned, which supports eternal conscious condemnation.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier explicitly says Maronites share Roman natural-law teaching that an innate moral order and conscience, guided by the Church, ground moral decisions, matching the recorded answer almost verbatim.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier says communion with Rome requires a directly created soul while evolution may be accepted and literary framework remains permitted; permissibility is clear but neither option is stated as the Maronite body's own firm teaching.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier says the just-war tradition holds military service permissible under legitimate authority for defence, and notes Maronites historically fought and defended their faith, supporting conditional service.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier says Catholic moral teaching treats heterosexual marriage as normative and same-sex acts as disordered, and the Maronite synod reaffirms this, supporting the recorded answer though the attraction-temptation nuance is not explicit.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier says Catholic biblical teaching allows literary and genre analysis and holds that the Bible teaches salvific truth rather than scientific detail, making scientific conflict apparent rather than real, closely supporting the recorded answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Eparchy of Saint Maron describes Maronite spirituality as liturgical and sacramental, centered on the Eucharist, Scripture and the Church's feasts, which clearly supports receiving grace through the Church's rites.",
+      "reviewer_confidence": "high"
+    }
+  ],
+  "overall_notes": "Most stances are explicit in Maronite professions or synodal texts. Lower-certainty ratings come from permissive or inferred bases and from option wording narrower than the dossier."
+}

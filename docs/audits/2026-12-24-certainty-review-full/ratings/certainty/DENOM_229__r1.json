@@ -1,0 +1,218 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_229",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Leaning",
+      "flags": ["scope_or_qualification", "thin_context"],
+      "rationale": "ProgressiveChristianity.org imposes no creed and leaves God's nature open to non-Trinitarian readings, so this anti-three-persons formulation is permitted but not the movement's uniformly held teaching.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The official ProgressiveChristianity.org article makes personal experience, reason, and conscience the practical final court for interpreting Scripture, strongly indicating the movement's stance despite its informal, non-binding authority.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The movement's original Eight Points describe the Bible as a human book recording encounters with God rather than inerrant divine word, a clear official statement supporting this answer despite the document's historical status.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Not Sure",
+      "flags": ["dossier_conflict", "inference_only"],
+      "rationale": "The dossier itself calls closed apostolic revelation a low-certainty inference and says Progressive Christianity treats revelation as ongoing human experience, so the recorded answer directly conflicts with the movement's characteristic stance.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The official 'By Whose Authority' article locates final interpretive authority in the individual's reason, conscience, and experience rather than church office, indicating a firm movement stance though no binding magisterium exists.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The Eight Points reject appeasing an angry God and present the cross as a loving, symbolic witness, supporting both selected options as characteristic progressive teaching, though the movement allows other atonement interpretations.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The official salvation article describes universal healing and wholeness with God's love drawing all freely, giving strong support, but the specific claim that grace fully heals every will and all inevitably choose God goes beyond the stated basis.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Leaning",
+      "flags": ["mixed_or_contested"],
+      "rationale": "The official article supports the lifelong healing and sharing in God's life, but not the additional claim of a status earned through moral effort without supernatural grace, leaving the combined answer only partly supported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The official salvation article states that salvation means living an ethical, compassionate life of love, justice, and care for creation, directly supporting the recorded answer with no significant qualification in the dossier.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The original Eight Points explicitly deny that the way to God's realm is exclusively through Jesus Christ and affirm other religious paths, a clear official statement supporting the answer, though the document is a past version of core values.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The original Eight Points orient the church toward peace, justice, and healing of creation rather than institutional hierarchy, strongly indicating this prophetic-community answer, though the formulary is historical and the movement is decentralized.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The dossier offers only a contextual inference that personal conscience and rejection of unchanging episcopal authority make succession irrelevant; many progressive Christians belong to episcopal churches, so the claim is plausible but thinly supported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The official 'By Whose Authority' article emphasizes direct personal spiritual experience over external religious mediation, including priestly institutions, supporting the answer's thrust, though it does not explicitly deny every form of clergy or sacrament.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Leaning",
+      "flags": ["scope_or_qualification", "thin_context"],
+      "rationale": "The Eight Points support leaving complicity in injustice, substantiating separation from oppressive churches, but the broader claim that separation is justified whenever it aids faithfulness or mission is not addressed in the dossier.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier states, without citation to an official policy, that Progressive Christians treat baptism as a meaningful community ritual without saving efficacy, making the answer a plausible generalization from the movement's ethical redefinition of salvation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Progressive mainline churches include both paedobaptist and believer-baptist congregations, so the movement permits infant baptism and adult profession alike; the combined answer fits the movement's internal diversity rather than a single uniform practice.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier characterizes progressive worship as valuing heartfelt authenticity and inclusive sincerity within a structured liturgy rather than doctrinal precision or ecstatic display, supporting the answer as a reasonable summary of the movement's typical practice.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Leaning",
+      "flags": ["scope_or_qualification", "inference_only"],
+      "rationale": "The dossier says Progressive Christianity typically uses art symbolically and as decoration rather than veneration, but 'typically' and the stronger claim that images should never focus prayer leave only moderate certainty.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "The dossier reports that progressives are generally skeptical of miraculous prophecy and tongues, treating spiritual experience as interior and moral, which supports the answer's distinction between not expecting such gifts and God still acting.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "A third-party comparison says progressive Christians commonly treat the virgin birth as symbolic and Mary as an ordinary human mother, a widely attested pattern, though 'commonly' allows that some progressive Christians affirm a literal virgin birth.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier states that Progressive Christians honor Mary and departed saints as examples but direct prayer only to God, directly supporting the answer, though the option's clause that the saints are conscious in heaven conflicts with the movement's common denial of conscious survival.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The dossier states that Progressive Christianity reads rapture and tribulation language as symbolic apocalyptic imagery rather than a future removed church and literal crisis, directly supporting the answer with no material qualification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier says Progressive Christianity commonly denies conscious survival after death, describing death as the end of personal consciousness while God remembers and gathers the dead, supporting the answer though 'commonly' and the gathering image leave some scope.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The official 'What the hell?' article rejects eternal punishment and reads hell as present metaphor while hoping God restores all people, supporting both selected options, though the specific remedial-state view is stated as hope rather than firm doctrine.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The original Eight Points make love of God and neighbor, compassion, and justice the test of Christian conduct rather than biblical legal codes, supporting the answer's priority on love, justice, and harm reduction.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier says progressives widely accept evolution, with some holding God-guided evolution and others unguided natural selection alongside metaphorical Genesis; selecting both options fits the movement's recognized internal diversity rather than a single uniform view.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier treats military service as a matter of individual conscience, directly supporting the answer, though it notes the movement's justice emphasis often favors peacemaking and conscientious refusal, a qualification that softens but does not undermine the stance.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Two sources, including a critical denominational paper and a comparison, identify full LGBTQ affirmation, same-sex marriage, and ordination as a defining progressive commitment; the pattern is strongly attested though not uniformly codified across every congregation.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The Eight Points reject inerrancy and call the Bible a human book to be interpreted critically, while the official hell article treats judgment imagery symbolically, supporting both selected options as characteristic progressive hermeneutical practice.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The original Eight Points define Christian discipleship chiefly as working for justice, peace, and healing of creation through compassionate action, strongly supporting the answer, though the wording is historical and the movement has no binding authority.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "Progressive Christianity is a decentralized movement with no binding magisterium; many packet entries rest on generalizing inference lines. SCR_07 directly conflicts with the movement's stance and is rated Not Sure, while several combined answers reflect real internal diversity."
+}

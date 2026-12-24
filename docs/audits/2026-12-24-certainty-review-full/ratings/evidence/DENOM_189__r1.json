@@ -1,0 +1,298 @@
+{
+  "role": "evidence",
+  "denomination_id": "DENOM_189",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Both the denominational Statement of Faith and Conroe beliefs explicitly describe the Father as supreme God and the Son as created and subordinate, directly matching every element of the selected option.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Both primary citations state that Scripture alone is the completely infallible rule of faith and practice, explicitly covering the option's claim of sole trustworthy authority for doctrine and life.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Both sources explicitly affirm verbal, plenary inspiration: every word given through human writers and fully trustworthy, directly matching the option's wording with only the inerrancy phrase implied.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_07",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Conroe beliefs explicitly state prophetic gifts ceased while divine healing continues; the Statement of Faith adds that revelation is confined to Scripture yet miracles remain possible, together covering both halves of the option.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_09",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [
+        "partial_coverage"
+      ],
+      "rationale": "Both citations describe congregations reading and discerning Scripture under local, Spirit-led leadership rather than centralized interpretation. They do not explicitly claim that the local community holds definitive interpretive authority, leaving that stronger wording to inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Both citations explicitly present Christ's death as a substitutionary sacrifice and as bearing the penalty of sin, directly matching the option's legal substitution and punishment-bearing language for repentant believers.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_06",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [
+        "partial_coverage"
+      ],
+      "rationale": "The sources affirm prevenient grace restoring the will and enabling genuine choice, matching the option's core. The description does not explicitly state that this grace is given to everyone, so universal availability remains a small inferential step.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [
+        "partial_coverage"
+      ],
+      "rationale": "Justification as a declaration through faith is explicitly supported, and conditionality on faith is stated. The option's further claim that justification can be lost by abandoning faith is only implied, not directly attested in either description.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Both sources describe salvation as initial faith followed by continuing faith, repentance, obedience, and perseverance necessary to final salvation, directly covering the option's initial-faith-then-perseverance structure.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_14",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [
+        "partial_coverage"
+      ],
+      "rationale": "Both citations explicitly affirm Christ as the only Savior and the necessity of conscious faith in him. The further element that no opportunity exists after death is not stated in either description and is supplied by implication.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [
+        "partial_coverage"
+      ],
+      "rationale": "The sources describe a voluntary, gathered community of believers committed to Scripture and fellowship. The option's stronger boundary claims—only those personally believing, baptized, and covenantally joined—are not explicitly covered by the recorded descriptions.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Statement of Faith grounds authority in Scripture and faithful teaching rather than episcopal succession, and the church summary calls apostolic succession irrelevant, directly supporting the recorded denial.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_10",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Both sources explicitly present Jesus as sole mediator and reject human priestly mediation, with the Statement of Faith adding direct access to God through him; all elements of the option are covered.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_19",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [
+        "partial_coverage"
+      ],
+      "rationale": "The Statement of Faith reportedly warns against false teaching and supports separation from bodies tolerating serious error, matching the core. The option's stronger claim that separation is required and that unity rests on shared truth is not explicitly attested.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Both primary descriptions explicitly characterize baptism as an outward testimony or public confession of faith already received, explicitly denying any saving ordinance, covering the option's full claim.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_03",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Both sources explicitly restrict baptism to believers who repent and personally profess faith, with the Conroe beliefs rejecting infant and proxy baptism, directly matching the option's conscious-profession requirement.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The descriptions explicitly combine heartfelt, sincere worship with orderly, structured services of preaching, hymns, and prayer, directly covering both the emotional sincerity and structured order elements of the option.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_06",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [
+        "partial_coverage"
+      ],
+      "rationale": "Both sources reject religious images as devotional aids and in worship spaces, supporting the option's core exclusion. The specific allowance that images may exist for education outside the church is not stated in either description.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Both sources explicitly state that apostolic gifts such as tongues and prophecy are not expected today while God may still act through healing or providence, directly covering both parts of the option.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_20",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [
+        "partial_coverage"
+      ],
+      "rationale": "The sources support Mary as Jesus' natural mother and reject invocation, perpetual virginity, and special reverence. Her later children and the rejection of the title Mother of God are only implied, not explicitly stated in the descriptions.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Both primary citations explicitly teach unconscious sleep until the resurrection and deny any present intercession by the dead, directly covering both the option's rationale and its conclusion about Mary and the saints.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_02",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Both sources explicitly place the church through the coming tribulation and reject a pretribulation rapture, with Christ's visible return afterwards, directly matching the recorded answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_06",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Both citations explicitly affirm soul sleep: the dead remain unconscious and without conscious existence until resurrection at Christ's return, directly matching every element of the selected option.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_07",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Both primary sources explicitly describe final punishment as complete destruction or annihilation rather than endless conscious torment, directly matching the option's complete cessation-of-existence claim after judgment.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Both descriptions explicitly make Scripture the sole standard for moral discernment, excluding natural-reason ethics and church tradition, directly matching the option's 'commands and principles alone' wording.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_05",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [
+        "partial_coverage"
+      ],
+      "rationale": "Both sources affirm six literal days and a recent creation with a historical Adam, supporting the option's core. The specific 6,000–10,000-year range is not attested in either description, so that detail rests on inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Both citations explicitly permit only noncombatant service and reject bearing arms, the Statement of Faith stating noncombatant roles only and Conroe counseling conscientious objection alongside noncombatant service; the option is directly covered.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_09",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [
+        "partial_coverage"
+      ],
+      "rationale": "Both sources explicitly call same-sex inclination and practice sinful, supporting the recorded answer. The option's additional repentance, total transformation, or deliverance language is not clearly attested; the second citation mentions chastity and compassionate ministry instead.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The sources explicitly affirm Scripture's scientific and historical accuracy, treating Genesis creation and flood as straightforward history against evolutionary theories, directly covering the option's core stance.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "MET_04",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Both citations present Christian life as believing, obeying, and upholding true apostolic doctrine and faithful scriptural worship, directly covering the option's doctrinal and worship emphasis.",
+      "reviewer_confidence": "high"
+    }
+  ],
+  "overall_notes": "Thirty answered items, no silences. All rest on two denominational documents (statement of faith and 1994 Conroe beliefs), described as directly matching; ten items carry partial-coverage gaps or inferential extensions."
+}

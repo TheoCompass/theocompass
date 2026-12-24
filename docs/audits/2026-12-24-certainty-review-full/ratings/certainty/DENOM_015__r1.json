@@ -1,0 +1,218 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_015",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Irenaeus explicitly reports Carpocrates teaching one unbegotten Father and Jesus as the natural son of Joseph, matching the selected option; the single hostile report warrants Pretty Sure rather than Certain.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Leaning",
+      "flags": ["inference_only"],
+      "rationale": "Irenaeus attests esoteric exegesis and a secret tradition, but the dossier never identifies Carpocrates as a divinely appointed messenger authoritatively interpreting Scripture; the link to the selected option is inferential and somewhat loose.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "body_may_not_address_question"],
+      "rationale": "The evidence concerns allegorical reading of spiritual meaning beneath narrative wording, not a doctrine of inspiration; treating this as the selected inspiration view is an inference the dossier does not directly support.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "Irenaeus mentions secret gnosis and magical revelations continuing beyond the apostolic writings, but not authoritative church prophecy continuing today; the selected stance is only loosely inferred and the body's actual position is unclear.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Irenaeus reports Carpocrates handing secret teaching to followers who claim authoritative interpretation of Jesus' hidden words; a commissioned interpreter is suggested though not expressly divine, and the group's structure fits the option.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Irenaeus reports a docetic reading of Christ's cross as symbolizing the soul's liberation from fleshly suffering, which directly matches a symbolic understanding of the death, though the detail comes through one hostile summary.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Irenaeus describes souls freeing themselves by remembering the Father and imitating Jesus' ascent, indicating self-driven salvation; whether grace or assistance is entirely excluded is an inference, so Pretty Sure rather than Certain.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "Irenaeus reports purification through successive bodily lives and ascent rather than forensic justification, which broadly fits a lifelong transformative process; the specific healing-and-sharing-in-God's-life framing is inferred and not directly attested.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Leaning",
+      "flags": ["body_may_not_address_question", "inference_only"],
+      "rationale": "Both Irenaeus and Clement report salvation through secret gnosis, initiation and magical practice, not following an inner divine light present in all people; the dossier supports the general inward-esoteric thrust but not the option's exact claim.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Irenaeus reports Jesus' soul ascending to the Father and other souls attaining the same liberation, while Hippolytus describes initiates seeking ascent beyond the creator; both attest salvation not exclusive to Jesus, supporting Pretty Sure.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "Irenaeus describes a secret fellowship of initiates claiming hidden gnosis over against the visible bishop-led church, fitting a spiritual rather than organizational ecclesiology; the option's 'all true believers' framing is an inference from a sectarian group.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Irenaeus reports authority derived from Carpocrates' secret gnosis and writings, independent of episcopal succession; this squarely fits the selected rejection of an unbroken line of human leaders, though from a single hostile source.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Irenaeus reports souls ascending directly past the creator's angels to the unbegotten Father without a priestly mediator, which directly matches direct inner communion with God and no external mediator. Pretty Sure, not Certain, given the single hostile report.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Leaning",
+      "flags": ["inference_only"],
+      "rationale": "Irenaeus and Epiphanius report Carpocratian secret conventicles separated from public churches, but neither states a principle that significant doctrinal error justifies separation; the rationale is inferred from practice, so Leaning with the gap flagged.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Irenaeus and Hippolytus report secret initiations and magical rites as saving mysteries, with water baptism at most secondary; this supports baptism being unnecessary for salvation, though the 'meaningful community practice' element is inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "Irenaeus reports mysteries transmitted only to adult initiates receiving secret teaching rather than infants, which suggests adult admission; but this describes secret initiation rather than water baptism, so the link is inferential and qualified.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The dossier itself speculates that secret-cell invocations were 'likely' ecstatic and emotionally intense; there is no attestation of vocal or physically expressive gathered worship, so this rests on a weak inference from thin context.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Irenaeus explicitly reports Carpocratians honoring, adorning and worshiping images of Jesus, Pythagoras, Plato and Aristotle; this directly supports devotional use of images, though the inclusion of three-dimensional statues is inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Leaning",
+      "flags": ["body_may_not_address_question", "inference_only"],
+      "rationale": "The evidence says Carpocratians sought supernatural power through magic and angelic invocations and that prophecy, tongues and healing were not central; that does not establish these gifts are not expected, so the stance is only loosely supported.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Irenaeus reports Carpocrates holding Jesus to be the natural son of Joseph and Mary and denying a literal virgin birth, which directly matches Mary as natural human mother and the non-literal virgin birth.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Leaning",
+      "flags": ["inference_only"],
+      "rationale": "The dossier reports souls reincarnating until perfected and Christ as model rather than intercessor, with saints not invoked; that supports prayer to God alone but not the positive honoring of departed saints as historical examples, which is inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "The dossier says Carpocratian souls transmigrate until perfected and that rapture and tribulation are not awaited as literal events; this supports the symbolic reading, though the specific 'entirely symbolic' wording is inferred from an absence.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Irenaeus and Clement both report Carpocratian teaching on transmigration and successive lives advancing the soul toward perfection, so the recorded answer is well attested across two sources despite their hostile provenance. Certainty is strong, with no material doubt in the dossier.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Irenaeus reports Carpocrates teaching temporary disciplinary suffering and transmigration until wicked souls finally attain perfection, which supports a temporary remedial afterlife; the precise framing of hell as purifying fire leading to universal reconciliation is inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Leaning",
+      "flags": ["body_may_not_address_question", "inference_only"],
+      "rationale": "Clement reports Epiphanes' On Righteousness rejecting conventional law and advocating natural equality, communal property and shared wives; this is an antinomian natural-law ethic, not clearly the love, justice and harm-reduction principles of the selected option.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "Irenaeus reports Carpocratians attributing the material cosmos to inferior angels and reading Genesis as myth rather than science; the 'not science' element fits, but an inspired theological framework is not what the dossier describes, so qualification is needed.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Leaning",
+      "flags": ["inference_only"],
+      "rationale": "The evidence only says military service was 'likely' refused because gnostic contempt for the material world made oaths incompatible; no direct report of a blanket prohibition on violence or military service appears, so this is a Leaning inference.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Leaning",
+      "flags": ["mixed_or_contested", "dossier_conflict"],
+      "rationale": "The recorded multi-option answer combines mutually incompatible positions: affirming same-sex marriage, total celibacy for all, and civil unions only. The hostile evidence mentions free love and merely permits the other readings; the body cannot coherently hold the combined stance.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Irenaeus reports Carpocratians reading biblical narratives allegorically as symbols of the soul's bondage and ascent rather than history, which closely matches treating the accounts as symbolic metaphors, though the 'purely' wording is inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Irenaeus reports Carpocratian life as the soul's ascent through secret rites and gnosis to the unbegotten Father, supporting direct union with God as the goal; the unmediated, contemplation-centered framing is partly inferred because secret rites are also mentioned.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "All 30 answered items rated from the packet. Most ratings rest on hostile heresiologist summaries (mainly Irenaeus), so direct attestations are Pretty Sure; speculative or mismatched inferences are Leaning, and the contradictory ETH_09 multi-option answer is flagged."
+}

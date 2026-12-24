@@ -1,0 +1,240 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_105",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The congregational constitution, an official ELCA synod exhibit, confesses the Triune God, Father, Son, and Holy Spirit, as the church's Trinitarian faith; this is standard confessional Lutheran teaching with no qualification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The ELCA Vision statement and a synod constitution both make Scripture the primary, trustworthy norm of faith, with the confessional Lutheran approach that tradition, reason, and experience serve as subordinate tools.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Pretty Sure",
+      "flags": [
+        "thin_context"
+      ],
+      "rationale": "A single dossier summary states ELCA teaching receives Scripture as inspired witness through which God's Word encounters hearers, squarely matching the option, but the basis is a bare summary without further official attestation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Pretty Sure",
+      "flags": [
+        "thin_context"
+      ],
+      "rationale": "The dossier says ELCA confesses the apostolic Scriptures as normative and trusts the Spirit's guidance through Word and sacrament rather than new public revelation; private guidance is only implied, leaving some scope uncertainty.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The synod-exhibit constitution adopts the ecumenical creeds and Lutheran Concord as normative witnesses shaping the church's teaching ministry, closely supporting the option, though the text-interprets-itself phrasing is only indirectly addressed.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The ELCA synod-exhibit constitution and Lutheran Concord confess Christ's death as both sin-offering and victory, and ELCA theology treats Christus Victor and substitution as valid metaphors; the pairing is firmly attested though described as multiple metaphors.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier states ELCA confesses salvation by grace alone through faith as God's gift while affirming humans can resist the Spirit, directly matching both halves of the option; this is classic Lutheran teaching.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Leaning",
+      "flags": [
+        "thin_context"
+      ],
+      "rationale": "The evidence only states the Lutheran Concord teaches justification by grace through faith alone received by trusting Christ; it does not attest the option's added claim that justification is conditional and can be lost through abandoning faith.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "A synod constitution grounds salvation in free grace received through faith alone, and ELCA worship principles locate faith's nourishment in preaching, baptism, and communion as means of grace, directly supporting the full answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Pretty Sure",
+      "flags": [
+        "scope_or_qualification"
+      ],
+      "rationale": "The Hope of Eternal Life, a Lutheran-Roman Catholic dialogue statement, grounds hope that God's saving grace may reach those who do not know Christ; the tentative 'may' and dialogue genre make this a qualified rather than firm stance.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The synod-exhibit constitution, adopting the Lutheran Concord, defines the church as the assembly where the Gospel is purely preached and the sacraments rightly administered, exactly matching the recorded option.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The dossier states ELCA's historic episcopate is a sign of apostolic continuity rather than a necessity, evidenced by full communion with non-episcopal churches; this directly supports the option, though phrased as a general summary.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Pretty Sure",
+      "flags": [
+        "thin_context"
+      ],
+      "rationale": "A general Lutheran ecclesiology summary holds Christ the sole mediator while the church's ministry of Word and sacrament ordinarily conveys grace; the anti-prayer-to-saints clause is supported by the broader Lutheran confessional tradition rather than the excerpt itself.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Pretty Sure",
+      "flags": [
+        "scope_or_qualification"
+      ],
+      "rationale": "The dossier says ELCA ecumenical commitments and social statements authorize separation for gospel faithfulness, doctrine error, or justice, never casually; this fits the doctrinal-error option and partly the mission option, but the casual-separation caveat qualifies both.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Both an ELCA worship-principles statement and the synod-exhibit Lutheran Concord present baptism as God's means of new birth and forgiveness through water and the Word, teaching that baptism really works forgiveness of sins.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "ELCA Principles for Worship, built on the 1997 Churchwide Assembly's Use of the Means of Grace, directs baptism of infants and unbaptized converts, exactly matching the recorded option with no sign of dispute.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "ELCA worship principles emphasize heartfelt, reverent worship within an ordered liturgy centered on Word and sacrament, matching the option's balance of sincerity and structure; the dossier offers one general summary without specific qualifications.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Pretty Sure",
+      "flags": [
+        "thin_context"
+      ],
+      "rationale": "The dossier states the Lutheran tradition permits religious art as an aid to devotion while rejecting worship of images, matching the option; as a broad tradition summary, it leaves ELCA's own practice varied and not explicitly documented.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The dossier says ELCA expects God's ordinary work through Word and sacrament rather than normative charismatic gifts, while allowing that God may still act, closely matching the recorded option as a general teaching summary.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Pretty Sure",
+      "flags": [
+        "mixed_or_contested"
+      ],
+      "rationale": "The synod constitution's creeds affirm Christ born of the Virgin Mary, and the dossier explicitly says ELCA permits both perpetual-virginity devotion and the view that Mary later bore children; selecting both options reflects genuine internal pluralism.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The synod-exhibit Lutheran Concord honors the saints as examples of faith while forbidding invocation of them and directing prayer to God alone, squarely supporting the recorded option.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The dossier says ELCA reads tribulation as the church's ongoing trial, rejects dispensational pretribulationism, and treats rapture language symbolically or spiritually, supporting both selected options as a general summary.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Pretty Sure",
+      "flags": [
+        "scope_or_qualification"
+      ],
+      "rationale": "The Hope of Eternal Life dialogue statement affirms hope that the faithful are with Christ immediately after death; the dialogical and hope-framed language supports the answer but slightly softens how firmly the body states it.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Leaning",
+      "flags": [
+        "scope_or_qualification"
+      ],
+      "rationale": "The dialogue statement holds final judgment and only the possibility of eternal separation while hoping for all; it does not firmly assert an eternal state of conscious suffering, so the recorded answer is qualified rather than clearly held.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The dossier says ELCA social statements apply Scripture through tradition, reason, and experience, guided by love, justice, and care for the neighbor; this supports both selected options, though harm-reduction wording is the extractor's gloss.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The dossier states ELCA accepts evolutionary science and reads Genesis as theological witness, affirming God's guidance of creation's processes, directly matching the option's guided-evolution position as a general summary.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The dossier says ELCA peace and justice statements respect conscientious objection while commending just-war criteria, allowing service or refusal by conscience, supporting both selected options though as a single general summary of social statements.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Pretty Sure",
+      "flags": [
+        "mixed_or_contested"
+      ],
+      "rationale": "The dossier describes ELCA churchwide actions permitting same-gender marriage and rostered leadership as official but contested; the stance is officially adopted, yet the acknowledged contest keeps it from being uniformly, firmly held without qualification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The dossier says ELCA biblical scholarship treats Scripture as human-divine witness from ancient cultures, trustworthy for faith but not inerrant in history or science, supporting both selected options as a general summary of the church's scholarly stance.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "ELCA worship principles ground Word and sacrament as the assembly's central act of receiving grace, while the ELCA Vision presents mission and justice as essential marks of church life, supporting both selected aspects, though the 'primarily' framing is not addressed.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "Most items are firmly attested by ELCA confessional, worship, or social-teaching sources. Weaker or qualified items are conditional justification, eternal punishment, the dialogical hope statements, and the contested sexuality stance."
+}

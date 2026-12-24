@@ -1,0 +1,218 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_090",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The packet describes the community as holding the fully Catholic Trinitarian faith, and its Christ-centered preaching and renewal occurred within the Church; nothing in the dossier suggests any deviation from the three-person Trinitarian doctrine.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The excerpt states Scripture and Catholic tradition were read through approved doctors, and Groote's letters guided reform without claiming new authority. This directly matches deferring to Scripture, tradition, and the Church's teaching office.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier says medieval Catholic doctrine of inspired Scripture was assumed with no new teaching, which strongly indicates verbal inspiration; however, it does not explicitly affirm every-word inerrancy, leaving a scope gap around the precise formulation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The excerpt explicitly states the community held public revelation closed with the apostles while emphasizing interior illumination by the Holy Spirit for personal devotion and renewal, matching both parts of the recorded answer directly and clearly.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier says the Brethren deferred interpretation to the Catholic Church and approved doctors and wrote devotional works rather than rival exegesis, strongly implying acceptance of the Church's official teaching authority, though it does not spell out the hierarchy's exclusive final power.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "The excerpt says the community inherited medieval Catholic atonement while noting that its spirituality followed the suffering Christ rather than speculating about the cross. That supports the honor-restoration view contextually, but the body's own emphasis is qualified and not explicitly stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The excerpt states the community retained Catholic grace and free cooperation, and that its practical piety stressed repentance, effort, and imitation of Christ within grace. This closely matches the recorded answer's divine initiative plus human cooperation.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier places the Brethren squarely within Catholic theology and says they stressed contrition, confession, sacraments, and interior renewal rather than forensic imputation. That clearly supports inward transformation through grace requiring love and good works.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The excerpt says the Brethren retained Catholic sacramental life, sincere repentance, humility, practical imitation of Christ, and loyalty to Church and sacraments. This fully supports faith, active love, and participation in baptism and communion as required for salvation.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "The excerpt says the community did not challenge Catholic exclusivism, and its Christ-centered piety implies Christ as sole mediator and savior. That strongly indicates the stance, though strict conscious-faith requirement and no post-death opportunity are not explicitly stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier describes the Brethren as a lay community within the one Catholic Church rather than a new sect. This strongly implies acceptance of the visible, global Catholic Church as Christ's body, though the excerpt states the community's location rather than the doctrine directly.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier says the Brethren remained loyal Catholic laity honoring bishops and priesthood and claimed no succession of their own. That loyalty strongly indicates acceptance of Catholic episcopal order, though it does not explicitly state that unbroken succession is required.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The excerpt says priests and Catholic sacraments mediated grace, while the Brethren also encouraged direct interior conversation with God. This fits mediated grace through the priesthood, though it does not mention heavenly saints and adds a direct-access qualification.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Pretty Sure",
+      "flags": ["official_vs_practice_ambiguous"],
+      "rationale": "The dossier states the Brethren practiced no formal separation, remained Catholic, criticized abuses from within, and left institutional breaks to Luther and others. That is consistent, well-established practice, but it does not explicitly articulate that dividing Christ's church is always a grave sin.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The excerpt says the Brethren affirmed Catholic sacraments including baptism and regarded them as means of grace administered by the Church, with no evangelical replacement. That clearly supports baptismal regeneration and remission of sin through the sacrament.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier says Catholic paedobaptism was assumed, that the Brethren's schools taught children and families, and that no credobaptist rejection is attested. This clearly supports baptizing infants of believers along with unbaptized converts.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The excerpt says interior, practical, affective piety mattered more than spectacle, while eucharistic worship remained Catholic and teaching stressed personal devotion. That directly supports heartfelt sincerity within an inherited, structured Catholic liturgy.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier says there was no iconoclast movement and the Brethren inherited Catholic use of images. That strongly indicates acceptance of images and statues, though their spirituality's preference for inward devotion suggests the active, warm use described is somewhat qualified.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The excerpt describes cautious medieval Catholic spirituality, no claims of prophetic gifts or tongues, and warily tested extraordinary graces. That strongly suggests prophecy and tongues were not expected while God might still act, though the stance is inferred from practice rather than stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier says Catholic Marian devotion was assumed, supporting Mary as Mother of God, ever-virgin, and prayed to. However, the specific claim that she was born with original sin is not addressed, and her role is described mainly as devotional exemplar.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The excerpt says the community retained Catholic veneration of Mary and saints, praying through them, with emphasis on imitation and communion. That directly supports honoring Mary and the departed saints as members of the Church who intercede.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier states there was no rapture doctrine and that the Brethren held Catholic eschatology with medieval last-judgment expectations. That strongly supports the recorded answer, though the specific denial of a future seven-year tribulation is inferred rather than explicitly articulated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The excerpt says the Brethren held the Catholic doctrine of particular judgment and viewed death as the gateway to eternal life. This strongly indicates immediate judgment, though the alternative of temporary purification is supplied by Catholic doctrine rather than stated explicitly.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The excerpt says the Brethren affirmed Catholic teaching on hell and eternal punishment, and that Groote's penitential preaching warned of judgment for sin. This explicitly and clearly supports the recorded answer of eternal conscious suffering and condemnation.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier says conscience was formed by Scripture, Christ's example, Catholic moral teaching, and regular confession and examination. That clearly supports Church-guided conscience, but the innate moral order knowable by reason is not explicitly affirmed in the excerpt.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Leaning",
+      "flags": ["scope_or_qualification", "thin_context"],
+      "rationale": "The excerpt says the Brethren inherited traditional medieval Catholic creation and fall with no engagement with modern science. That context makes a literal recent creation likely, but it does not specifically support six literal twenty-four-hour days or a six-to-ten-thousand-year dating.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Pretty Sure",
+      "flags": ["official_vs_practice_ambiguous"],
+      "rationale": "The dossier places the Brethren within the Catholic just-war context, notes they were pacific copying scholars, and says they did not reject the Church's position. That supports the just-war stance doctrinally, though their own peaceful practice introduces a qualification.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The excerpt says the Brethren upheld Catholic sexual ethics, honored celibacy, and affirmed marriage and the Church's sacraments. That strongly indicates the Catholic teaching that same-sex acts are sinful, though the specific non-sinful temptation clause is not explicitly addressed.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "The excerpt says a medieval literal-historical reading was assumed, with no engagement with modern science because those debates came later. This strongly indicates trust in Scripture's accuracy as written, though the modern anti-science clause is inferred from context rather than stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The excerpt says interior devotion, imitation of Christ, and Church loyalty defined the Christian life through sacraments, common life, and educational service. That strongly supports a personal relationship with Jesus, but global evangelization and disciple-making are not explicitly attested.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "Ratings rest solely on the packet's single-sentence dossier excerpts; many items are contextual inferences from the community's Catholic setting, marked accordingly. One item (ETH_05) is rated Leaning due to anachronistic specificity."
+}

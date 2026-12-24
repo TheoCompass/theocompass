@@ -1,0 +1,218 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_003",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "John's Gospel presents Father, Son, and Spirit as distinct and Jesus as one with the Father, but tri-personal equality is a later conciliar formulation, so the dossier supports it by inference rather than as the community's explicit teaching.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Leaning",
+      "flags": ["scope_or_qualification", "inference_only"],
+      "rationale": "1 John 2:27 and John 16:13 strongly attest Spirit-guided understanding, but 1 John 4:1-3 requires testing spirits and John 10:35 holds Scripture unbreakable, so the claim that inward revelation may supersede the written word is qualified.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The dossier shows eyewitness testimony and purposeful theological composition in John, but offers no direct teaching on how inspiration relates divine thought to human wording; the recorded theory is inferred, not positionally attested.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "The Spirit's ongoing teaching and the command to test prophets show continued revelation in the community, but the dossier never claims modern prophecy carries authoritative messages the Church must follow; the contemporary application is an extrapolation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Leaning",
+      "flags": ["scope_or_qualification"],
+      "rationale": "1 John 2:27 gives believers the anointing that teaches, yet 2 John 9-11 and 3 John 9-10 show apostolic authority and testing of teachers; individual Spirit-guided interpretation is present but materially qualified by communal and apostolic constraint.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "John 12:31, 16:33, and 1 John 3:8 make Christ's triumph over the world-ruler and the devil a firm theme, though calling it the primary meaning of the cross is an interpretive ordering the texts do not state.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "mixed_or_contested"],
+      "rationale": "John 6:44 stresses divine drawing and 3:16 universal love, but the precise scheme of sufficient grace plus effective grace for the chosen is a later Reformed synthesis nowhere stated in the Johannine corpus; the texts pull in mixed directions.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "body_may_not_address_question"],
+      "rationale": "New birth, knowing God, abiding, and becoming like him are strong Johannine themes, yet the category of justification as a lifelong process of healing and deification is a later Hellenistic synthesis not addressed by first-century texts.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "John 3:3-8 and 6:53-58 ground baptismal and Eucharistic necessity, and 1 John 3:23-24 joins faith to active love; the sacramental reading of John 6 is interpretive, so the composite stance is strongly indicated though qualified.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "John 14:6, 3:16-18, 3:36, and 8:24 state exclusivity through Christ clearly, but the added strict limit to conscious faith during this life and no postmortem chance is a later dogmatic specification the texts do not directly address.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "John 1:12-13, 15:19, 6:66-69, and 1 John 2:19 depict a distinct, sifted community of believers separated from the world, so a gathered community is well supported, though 'voluntary covenant membership' reads later ecclesiology into it.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "3 John 9-10 shows congregational rivalry rather than episcopal succession, and 1 John 2:27 grounds assurance in the Spirit, but declaring unbroken human leadership chains simply irrelevant is an inference from silence in a thin dossier.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "John 14:6, 16:23-27, and 14:13-14 direct prayer to the Father in Jesus' name, and 17:23 describes union through Christ; the Johannine corpus presents no priestly or saintly mediation, so sole mediation is strongly established.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "1 John 2:19 and 2 John 10-11 show the community separating from deniers of Christ's flesh and refusing them greeting; separation over serious Christological error is clearly attested, though the wider rule is an extrapolation.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "John 3:3-8 links new birth to water and Spirit and 4:1-2 notes disciples baptizing, but the claim that the water itself confers grace and forgives sin the moment it is applied is a later sacramental reading, not stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "John 4:1-2 depicts disciples baptizing converts and the epistles demand confession of Christ, supporting believer baptism; however, the strict exclusion of infants rests mainly on absence of first-century precedent, a thin inferential basis.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Leaning",
+      "flags": ["thin_context", "inference_only"],
+      "rationale": "The only citation, John 4:23-24, mandates worship in spirit and truth and says nothing about organized, planned order; heartfelt sincerity is attested, but the structured-service component is an unsupported later inference.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "John 1:18 and 4:24 stress God's invisibility and spirit, and first-century Jewish-Christian aniconism makes image avoidance likely; yet the absolute claim that every depiction of Jesus is inherently idolatrous goes beyond the dossier.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "1 John 4:1-3 shows prophetic claims were tested and John 16:13 affirms the Spirit's guidance, but later tongues, healing, and the claim that all gifts continue today are not attested; the dossier itself notes tongues were not a Johannine emphasis.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Not Sure",
+      "flags": ["mixed_or_contested", "inference_only", "thin_context"],
+      "rationale": "The recorded answer combines two mutually conflicting options, Mary having later children and Mary being ever-virgin; the dossier only notes Jesus' mother and brothers and absence of Marian cult, so the composite stance cannot be firmly attributed.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The Farewell Discourse reserves prayer to the Father in Jesus' name, and the corpus records no invocation of Mary or saints; honoring them as examples while praying only to God follows well, though the positive honoring is largely an inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "John 16:33 and 17:15 present tribulation as present experience and the community already faced hatred and expulsion; no distinct seven-year tribulation or secret rapture appears, so the denial is strongly implied, though largely by absent concepts.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Not Sure",
+      "flags": ["dossier_conflict", "mixed_or_contested", "inference_only"],
+      "rationale": "The recorded answer combines immediate conscious presence with God and unconscious sleep until resurrection, two incompatible options; the dossier itself cites John 14:2-3 and 5:24 for one and 3:13 and 5:28-29 for the other, leaving the body's stance unclear.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "John 3:36, 5:29, and 8:24 attest abiding wrath and resurrection to condemnation, but unending conscious suffering is a later doctrinal specification; the texts support enduring judgment without explicitly affirming eternal torment, a real gap.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "John 13:34-35 and 15:12 center ethics on Jesus' love command, 14:21-23 and 1 John 3:23-24 tie obedience to love, and 14:26 and 1 John 2:27 add the Spirit's inward teaching; both selected options are strongly attested.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context", "body_may_not_address_question"],
+      "rationale": "John 1:1-3 only identifies the Word as creator, and the dossier's claim that first-century Jews read Genesis as real history does not establish six literal twenty-four-hour days or a recent creation dated six to ten thousand years ago.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "John 18:36 and 18:11 show a kingdom not of this world and Peter's sword rejected, and sectarian separation makes military refusal plausible; however, the absolute rule that all Christians must always refuse military service is inferred, not taught.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context", "scope_or_qualification"],
+      "rationale": "A single inference note says the community inherited Jewish sexual ethics condemning same-sex desire and conduct; it does not attest the stronger claims that attraction is culpable sin of the heart, or that total transformation and deliverance are required.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Leaning",
+      "flags": ["inference_only"],
+      "rationale": "John 20:30-31 and 10:35 show a soteriological purpose and reverence for Scripture, but the claim that God accommodated ancient pre-scientific ideas is a modern hermeneutical inference the first-century community never addressed.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "John's indwelling, abiding, and unity language plus the Spirit's teaching strongly support direct union with God, yet the specific description of inward silence, contemplation, and journey beyond earthly structures is later mystical framing the corpus does not attest.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "DENOM_003 is a contested scholarly reconstruction whose dossier is largely canonical proof-texts plus brief contextual inferences. Explicit Johannine themes (Christ's exclusivity, mediation, separation, prayer to the Father) rate stronger; later dogmatic formulations, sacramental mechanics, and modern ethical or scientific positions are mostly inferred, and two composite answers contain mutually incompatible options."
+}

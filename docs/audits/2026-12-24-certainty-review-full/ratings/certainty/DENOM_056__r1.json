@@ -1,0 +1,218 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_056",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The movement explicitly identifies as Catholic and remains within the Catholic Church; the HCCRS overview contextualizes its Trinitarian fidelity. That strong contextual basis makes the classical Trinitarian answer firmly held, with no dossier doubt.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "ICCRS/CHARIS guidance from the Malines Documents explicitly directs the renewal's submission to Scripture, Tradition and Catholic teaching authority, directly matching the recorded answer with no contrary signal in the dossier.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context", "scope_or_qualification"],
+      "rationale": "The dossier attests general Catholic fidelity to Scripture and inspiration, not the specific compound answer. Its two selected options sit in tension on errors in history and science, leaving the exact stance somewhat qualified.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context", "scope_or_qualification"],
+      "rationale": "Catholic teaching holds public revelation closed, and the dossier strongly affirms continuing charismatic gifts under Church discernment. The Malines framing stresses ecclesial discernment rather than explicitly Scripture testing, so the compound answer is probably but not firmly established.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Malines Documents guidance explicitly requires the renewal's submission to the magisterium, the Church's official teaching office. This directly matches the recorded answer and no contrary evidence appears in the dossier.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context"],
+      "rationale": "The HCCRS overview only situates the renewal's soteriology generally within Catholic atonement doctrine. It does not show whether satisfaction and victory are both held as primary, so the compound answer is plausible but thinly supported.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The movement's Catholic identity situates conversion and grace within Catholic doctrine, which clearly teaches that grace initiates salvation and the weakened will cooperates. No dossier evidence qualifies or contradicts that firm contextual basis.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The HCCRS overview places the renewal's justification and sanctification teaching within Catholic doctrine. Catholic teaching clearly holds inward transformation by grace, love, good works and lifelong sharing in God's life; the dossier offers no qualification.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier explicitly situates the renewal's sacramental life within Catholic teaching on faith, love and sacraments. The recorded answer matches established Catholic sacramental doctrine, with no qualifying or contrary evidence.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The HCCRS overview situates the renewal's evangelism within Catholic teaching on Christ and those outside. Catholic doctrine holds Christ alone saves while allowing grace to reach the invincibly ignorant; the dossier gives no contrary signal.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context"],
+      "rationale": "Both HCCRS and CHARIS locate the renewal within the Catholic Church as a current of grace for the whole Church. That strongly supports the Catholic answer combining visible universal body and eucharistic local churches, though the dossier does not spell out the bishop's role.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The HCCRS overview explicitly situates the renewal under the Catholic bishops and historic episcopate. That matches Catholic apostolic-succession doctrine and the recorded answer, with no qualification or contrary evidence in the dossier.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context"],
+      "rationale": "The HCCRS overview situates charismatic prayer within Catholic sacramental and priestly mediation. It does not explicitly mention departed saints, but the movement's Catholic identity supplies a strong contextual basis for the full answer.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context", "scope_or_qualification"],
+      "rationale": "The Malines guidance and CHARIS newsletter strongly stress communion and ecumenical unity rather than division. They do not explicitly state that formal separation is always grave sin, so the absolute 'never' is supported by Catholic context, not direct evidence.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier explicitly affirms baptismal regeneration and places the renewal alongside Catholic baptismal teaching. The recorded answer directly matches that established doctrine, with no qualification or counter-signal.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The HCCRS overview reflects Catholic baptismal practice, and the dossier explicitly notes the discipline of baptizing infants and adult converts. That directly matches the recorded answer without qualification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "WWCCR statements describe expected tangible encounter, and Renewal Ministries frames the movement's expressive worship within Catholic theology. Together they strongly attest the charismatic answer as central practice, though the excerpts are summaries rather than direct quotations.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The HCCRS overview explicitly contextualizes continued use of images and statues within Catholic devotion. This directly aligns with the recorded answer and established Catholic practice, with no qualifying signal in the dossier.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "WWCCR official statements explicitly affirm prophecy, healing and other charismatic gifts today, while Malines guidance requires discernment, order and Church obedience. The two sources directly support both halves of the recorded answer without contradiction.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The HCCRS overview explicitly places Marian devotion within Catholic dogmas of Mary's sinlessness and virginity. The movement's Catholic identity strongly supports the full traditional answer, including Mother of God and invocation, and nothing in the dossier qualifies it.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The HCCRS overview explicitly situates the renewal's Marian and saintly intercession within the Catholic communion of saints. That directly supports asking Mary and departed saints for prayers, with no qualification in the dossier.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context"],
+      "rationale": "The HCCRS overview situates the renewal's eschatology within Catholic teaching on the Church's ongoing tribulation. That supports rejecting a secret rapture, but the dossier is general and does not directly address the seven-year scheme.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The HCCRS overview only implies adherence to Catholic teaching on particular judgment and purification. That doctrine strongly supports the recorded answer, but the dossier's link is inferential and brief, so it is not fully firm.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context"],
+      "rationale": "The HCCRS overview situates the renewal's eschatological hope within Catholic teaching on eternal judgment. That doctrine supports eternal conscious condemnation for the unrepentant, but the dossier gives no direct statement about this specific answer.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The HCCRS overview explicitly situates the renewal's moral teaching within Catholic natural-law ethics and Church guidance. That matches the recorded answer's reason, conscience and ecclesial guidance, with no qualification in the dossier.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification", "thin_context"],
+      "rationale": "The HCCRS overview situates the renewal within Catholic acceptance of theistic evolution and non-literal Genesis reading. Catholic teaching permits rather than mandates this view, so the body's firmness on the specific compound answer is probable but not official.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The HCCRS overview explicitly places the renewal's approach to military service within the Catholic just-war tradition. The recorded answer accurately reflects strict justice conditions, and the dossier offers no qualification or contrary evidence.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The HCCRS overview explicitly says the renewal adheres to Catholic teaching on sexuality and same-sex relationships. The recorded distinction between non-sinful inclination and sinful acts matches that teaching, with no contrary evidence.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context"],
+      "rationale": "The HCCRS overview only situates the renewal's biblical interpretation generally within Catholic teaching on faith and science. Both selected options are compatible with Catholic exegesis, but the dossier gives no specific support or qualification.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context"],
+      "rationale": "WWCCR statements describe the renewal's experiential, charismatic understanding of Christian life, while HCCRS situates it within Catholic sacramental and devotional practice. Both sources support the combined answer, though neither excerpt explicitly ranks the two as co-primary.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "Most answers are standard Catholic doctrine or practice strongly implied by the movement's Catholic identity and HCCRS framing; certainty is high for explicit sacramental, Marian, moral and charismatic items. Ratings are lower where the dossier is generic, inferential, or where two selected options qualify one another."
+}

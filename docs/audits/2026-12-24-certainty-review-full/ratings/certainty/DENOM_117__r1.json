@@ -1,0 +1,218 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_117",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Savoy Declaration chapter 2 confesses one God in three equal, eternal persons, exactly matching the recorded answer; the dossier shows no qualification or disagreement within this tradition.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Savoy chapter 1 explicitly makes Scripture the only sufficient, certain and infallible rule of faith and obedience, directly supporting the recorded answer with no qualification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Savoy chapter 1 grounds Scripture wholly in God and calls the Hebrew and Greek texts immediately inspired by God, firmly supporting verbal inspiration without noting any qualification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Savoy chapter 1 commits revelation wholly to writing and implies the apostles completed Scripture, but the dossier notes it does not explicitly define cessation, leaving the strict claim somewhat qualified.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Savoy makes Scripture its own interpreter and the Spirit in Scripture supreme judge, while Cambridge Platform gives congregations power to judge controversies; local-community interpretation is supported but qualified by confessional priority.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Savoy's mediation article says Christ's perfect obedience and sacrifice fully satisfied the Father's justice and purchased reconciliation for the elect, directly matching penal substitutionary atonement with no qualification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Savoy chapter 3 teaches God's eternal election of some and passing by of others to dishonor and wrath for sin, matching the recorded answer directly and firmly.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Savoy chapter 11 defines justification as God's pardoning and accounting persons righteous for Christ's sake alone, received by faith; the permanent standing follows its perseverance teaching, so the answer is firmly held.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Savoy chapter 29 calls baptism a sign and seal with grace really conferred, supporting the sacramental means, but the dossier does not document preaching and communion as parallel channels, leaving scope limited.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Savoy's effectual-calling chapter limits salvation to those called in Christ and denies salvation through natural light or another religion, though the strict exclusion of all post-death possibility is not explicitly defined.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Both Savoy's church chapter and the Cambridge Platform define particular churches as companies of professing believers gathered in Gospel order, firmly matching the gathered, voluntary community answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Cambridge Platform denies any church's subjection to another and locates ordination in the gathered church rather than episcopal succession, directly and firmly supporting rejection of an unbroken line of bishops.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Savoy chapter 8 names Christ the only mediator, and its worship article requires worship of God alone in Christ's name, firmly establishing direct access without earthly intermediaries.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context"],
+      "rationale": "The dossier says Congregationalists separated over unscriptural worship and imposed ceremonies and justified separation only when doctrine or worship is significantly corrupted, supporting the answer though stated as a single summary.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Savoy chapter 29 calls baptism a sign and seal of the covenant with grace really exhibited and conferred to the baptized, directly supporting the covenant sign-and-seal answer with no qualification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Savoy's baptism article expressly requires baptizing infants of one or both believing parents together with professing believers, directly matching the recorded answer and admitting no qualification in the dossier.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Savoy's worship article orders worship by divine institution and requires understanding, faith, reverence, humility and fervency; this supports ordered, truth-led worship but does not explicitly address emotion's proper place.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Savoy's worship article forbids worship by human devices or any visible representation, firmly grounding image rejection in worship; the stricter claim excluding all depictions at home is beyond what the dossier states.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Savoy's Scripture article confines saving revelation to completed Scripture, which grounds but does not explicitly define cessation of apostolic gifts, so the answer is probably held but qualified.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Savoy affirms Christ's birth of the virgin Mary and forbids invocation of saints; the later children claim rests on Reformed exegesis, so the composite answer is supported but partly inferential.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Savoy's worship article restricts religious worship to God alone and excludes invocation of angels, saints or any creature, firmly establishing prayer to God only, though honoring saints as examples is less directly stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier cites Reformed confessionalists generally reading tribulation as the church's ongoing trial and rejecting a two-stage rapture; this applies to Congregationalists by inference rather than a specific Congregationalist source.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Savoy's article on the state of men after death receives believers' souls into heaven while awaiting bodily resurrection, directly matching immediate, conscious presence with God.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Savoy's last-judgment article consigns the wicked to eternal torments and everlasting destruction from the Lord's presence, directly supporting an eternal state of conscious suffering and condemnation.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Savoy chapter 19 binds believers to the Decalogue as God's moral law and rule of life, firmly grounding biblical moral law, though guidance by historic confessions is characteristic rather than directly stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification", "thin_context"],
+      "rationale": "Savoy says God made the world in six days but does not define chronology, and historic Independents commonly read these as recent literal history; the specific six-to-ten-thousand-year age is unstated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Savoy's civil-magistrate article permits Christians to wage war upon just and necessary occasion, supporting limited just-war service, though the stricter conditions listed are not itemized in the dossier.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "Savoy confines marriage to one man and one woman and treats disordered desire as indwelling sin; the further claim that attraction itself is culpable rests on an inference from that premise.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Leaning",
+      "flags": ["scope_or_qualification", "inference_only"],
+      "rationale": "Savoy treats Scripture as infallible truth and creation as true history harmonized with natural knowledge, but the dossier does not specify adjusting biblical interpretation to established science as the method.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier says Savoy Calvinism framed the Christian life as repentance, faith, obedience and growing holiness expressed through orthodox doctrine and true worship; doctrine and worship are therefore an expression, not the whole description.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "Historical confessional Congregationalism (Savoy, Cambridge Platform) anchors most items firmly. Lower confidence items turn on qualifications added beyond the confessions—cessation of gifts, young-earth chronology, science harmonization, stricter sexual-ethics wording, and emotion in worship—where the dossier supports only broader principles."
+}

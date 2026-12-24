@@ -1,0 +1,218 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_051",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Both the Wikipedia overview and the sister church's Fe y Doctrina explicitly retain the Catholic creeds affirming one triune God, giving clear and uniform official warrant with no qualification in the dossier.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Fe y Doctrina and Macedo both describe ICAB retaining Catholic Scripture-and-tradition interpreted by its bishops while rejecting papal supremacy, a clear official stance with only the locus of authority altered.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Leaning",
+      "flags": ["inference_only"],
+      "rationale": "The sole basis is a contextual inference that ICAB retains Catholic inspiration doctrine without defining inerrancy; no official text is cited, so the combined thought-inspiration and salvation-only inerrancy stance remains probable rather than firmly attested.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier's only basis reasons from ICAB's complete apostolic deposit and restorationist claim that no new public revelation remains, leaving private guidance; this is a strong contextual inference but not direct official statement.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Fe y Doctrina places interpretation in bishops and common tradition, and Macedo confirms episcopal teaching authority after rejecting papal supremacy; both selected emphases are attested, though the claim of exclusive final interpretive power is not sharply specified.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Leaning",
+      "flags": ["thin_context"],
+      "rationale": "Fe y Doctrina presents the Mass as atoning sacrifice emphasizing satisfaction and victory over sin and death, clearly supporting two elements, but penal substitution bearing divine wrath is not attested, leaving the three-part answer only partly indicated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The dossier states that ICAB retains Catholic sacramental grace and free cooperation while rejecting double predestination, directly matching the answer, though only one brief undated summary is offered and no official wording is quoted.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Fe y Doctrina treats justification as inward renewal through grace expressed in love and good works rather than legal imputation, directly matching the record; the dossier supplies one official-adjacent source with no opposing evidence or qualification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Fe y Doctrina requires faith working through love together with baptism and the Eucharist for salvation, matching the recorded answer's three elements, but the dossier provides only a single summarized citation with no scope qualification or contrary signal.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Wikipedia notes ICAB's religious pluralism and openness alongside retained Christ-centered Catholic inclusivism, matching the answer's structure of Christ alone plus possible grace beyond explicit knowledge; one summary with pluralism noted leaves the precise limits somewhat soft.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Fe y Doctrina and Macedo both present the Church as Christ's body with visible bishops, sacraments and episcopate, supporting the answer; however, the dossier describes a national episcopate and does not establish the 'global institution' wording, a scope limitation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Wikipedia records ICAB's claim of apostolic succession through its bishop lineage, and Derond examines those succession claims and sacramental validity, showing the requirement is central; neither directly states the exclusive necessity of an unbroken chain.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Fe y Doctrina upholds Christ as sole mediator who ordinarily acts through the ordained priesthood and the communion of saints, directly matching both halves of the answer, with one summarized source and no contrary evidence in the dossier.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Macedo recounts ICAB's break from Rome over papal errors and its claim to preserve authentic faith, while Presbiteros ties the excommunication to criticism of Roman centralism, strongly showing separation judged justified when the church formally erred.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Fe y Doctrina lists baptism among seven sacraments conferring regeneration and remission of sin, and Derond confirms ICAB's ex opere operato sacramental theology, clearly supporting baptismal new birth and forgiveness at the washing itself.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The dossier states ICAB retains Catholic infant baptism with godparents alongside adult converts according to its seven-sacrament practice and statutes, directly matching both groups; this is a single unquoted summary rather than detailed official text.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Wikipedia notes ICAB's inculturated Masses blending local emotion and culture within structured Catholic liturgy, matching both selected options; the report emphasizes emotion and structure but does not explicitly articulate truth's priority, leaving some qualification.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Fe y Doctrina presupposes Catholic use of images and sacramentals retained by ICAB, and the Marian devotion study documents actual use of Our Lady's images, together clearly showing both flat images and statues honored in devotion.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier reports ICAB's openness to Spiritist and Afro-Brazilian settings permitting healings and charisms, while its official sacramental liturgy expects them only occasionally, matching the qualified answer but showing openness that softens the 'not actively expected' wording.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Fe y Doctrina explicitly affirms Mary's Immaculate Conception, divine motherhood, perpetual virginity and invocation, while the Marian imagery study documents strong devotion to Nossa Senhora; both sources clearly support all four recorded claims without qualification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The Marian devotion study documents ICAB's invocation of Mary and the saints as intercessors within popular Catholic devotion, directly matching the answer; a single practice-focused article leaves the official theological formulation less clearly attested.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The dossier describes ICAB as inheriting Catholic amillennial liturgy without pretribulation Rapture, reading tribulation as the Church's ongoing earthly experience, which matches the answer; this is a single contextual summary with no official text or contrary signal.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier infers immediate particular judgment followed by purification from ICAB's Catholic liturgy praying for the faithful departed, a strong contextual reading of standard Catholic eschatology, though the sources do not state the judgment timing explicitly.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier says ICAB inherits Catholic teaching on eternal hell for the unrepentant while its religious pluralism softens emphasis on final condemnation, supporting the answer but indicating a qualification in how firmly the stance is pressed.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Fe y Doctrina grounds moral decisions in natural law and conscience guided by the church's teaching, and Presbiteros connects Duarte Costa's social principles to Catholic morality, both supporting the answer, though only one source directly addresses ethical epistemology.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier states ICAB has no literal six-day creation test, accepts modern science and retains God as creator within Catholic theology; this supports guided evolution but does not explicitly affirm evolutionary processes or divine guidance, a modest inferential gap.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier says ICAB inherits Catholic just-war teaching permitting military service under legitimate authority, while its social gospel stresses peace and justice, supporting the strict conditions but introducing some tension in emphasis.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier states Catholic natural-law sexual ethics remain normative for ICAB, supporting the answer's teaching that same-sex acts are sinful, but it also notes married clergy and pastoral tolerance temper its discipline, leaving application somewhat mixed.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The dossier says ICAB's Catholic-trained bishops read difficult passages contextually, treating Genesis as theological teaching rather than flat science or history, supporting both harmonization and accommodation, though the selected wording is not explicitly stated in a single official formulation.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Fe y Doctrina presents the Christian life as receiving grace through the seven sacraments and liturgical worship, and Presbiteros shows social mission flowing from sacramental and pastoral life; both sources clearly support the primacy of holy rites and worship.",
+      "reviewer_confidence": "high"
+    }
+  ],
+  "overall_notes": "ICAB generally shows firm retention of Catholic doctrine and sacramental practice, with weaker certainty on inferential items (inspiration, closed revelation, intermediate state, creation) and on moral or pastoral areas qualified by pluralism and tolerance."
+}

@@ -1,0 +1,278 @@
+{
+  "role": "evidence",
+  "denomination_id": "DENOM_152",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Deed of Union, quoted in the Faith and Order statements, explicitly affirms the evangelical doctrines of the Trinity, and Wikipedia corroborates Trinitarian standards; the three equal persons are directly covered.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The Deed of Union explicitly makes Scripture the supreme rule of faith and practice, while the secondary sources only gesture at reason and experience; tradition and experience as aids are not directly documented, leaving a minor gap.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The citations affirm Scripture as inspired and note the Deed does not define verbal dictation or inerrancy; neither human error in history/science nor thought-versus-wording inspiration is stated, so both selected options rest on inference from silence.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The Deed's exclusion of new canonical revelation supports closed public revelation indirectly; the private-guidance clause appears only in the reviewer's inferred statement, without written support, so part of the answer is uncovered.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The MDPI article and Wikipedia support Wesley's writings and sermons as doctrinal standards, partly backing historic confessions; the local community's interpretive authority is never mentioned, and the church's teaching ministry only loosely.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The Holy Communion statement speaks of sacrifice bringing reconciliation and forgiveness, and Wikipedia of universal atonement; neither penal substitution's legal penalty and wrath nor the moral-influence motif of inspiring change is stated, leaving both options only indirectly supported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["single_source"],
+      "rationale": "Wikipedia's Wesleyan theology article explicitly describes Arminian prevenient grace restoring the will so all may freely believe, matching the selected option directly; it is a single secondary source.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "Both sources explicitly affirm justification by faith alone or grace through faith, but neither states a conditional legal declaration that can be lost by abandoning faith, so the conditionality half of the answer is inferential.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Two Wikipedia articles explicitly describe Wesleyan conditional preservation: repentance and faith begin salvation, and believers must continue in faith and holiness to be saved, directly covering the selected answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_14",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The primary statement supports Christ as universal Savior and the Church's witness, but the claim that grace reaches those who never heard the gospel appears only in the reviewer's inferred row, unsupported by any written citation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "Called to Love and Praise presents the Church as God's visible people with hidden depths, and Oxford Handbook describes Methodist ecclesiology; the invisible elect and presence of hypocrites in the visible body are not explicitly stated, so the answer is partly inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "Wikipedia confirms British Methodism has no bishops and is Conference-governed, supporting a negative answer indirectly; neither source states the positive criterion of faithful teaching handed down through mutually connected ordained leaders.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Wikipedia's Wesleyan theology article supports Christ as sole mediator and direct access to God; the British Methodist article supports ordained Word-and-sacrament ministry under Christ. The clause denying prayer to departed saints is not addressed.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_19",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The primary statement stresses catholicity and treats schism as a grave last resort, which cuts against separation; the specific criterion of tolerating serious doctrinal error comes only from the inferred row, with no written source establishing it.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The Faith and Order statement presents sacraments as means of grace, not automatic salvation, and the Deed's Articles call baptism a sign of regeneration; the specific idea that the sign can stand apart from grace is not stated, a minor gap.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_03",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Wikipedia's British Methodist article explicitly describes infant baptism alongside baptism of adult converts, and the inferred row restates it; both selected recipients are directly covered by a secondary source.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The MDPI article on Wesley documents emphasis on heartfelt experience, and Wikipedia's Wesleyan theology article describes warm devotion within ordered worship, together directly supporting heartfelt sincerity in a structured service, though both are secondary.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_06",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["no_usable_source"],
+      "rationale": "The only basis is the reviewer's inferred statement, which restates the answer without citing any written source; the chapel-focus premise is plausible but unsupported, so this is a bare assertion.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "Wikipedia's Wesleyan theology article supports only that tongues and healing are not required as normative evidence; the stronger claim that supernatural gifts are not actively expected or pursued, and that God may still act, comes from the inferred row.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["no_usable_source"],
+      "rationale": "The sole citation is a reviewer inference stating the full answer about Mary; no written source is cited for the virgin birth, later children, or refusal to pray to her, so the basis is an unsupported assertion.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["no_usable_source"],
+      "rationale": "The only basis is an inferred row restating that saints are honored as examples and prayers reserved for God; no primary or secondary written citation is offered, leaving the assertion unsupported beyond the reviewer's paraphrase.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["no_usable_source"],
+      "rationale": "The sole basis is the reviewer's inferred statement matching the answer; no written citation supports the claim about British Methodist eschatology or a single simultaneous return, so the support is thin and unexplained.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["no_usable_source"],
+      "rationale": "The citation is solely a reviewer inference asserting immediate conscious presence with Christ and no purgatory; no written source is cited, so the answer is asserted rather than evidenced.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "Wikipedia's British Methodist article notes final judgment and everlasting punishment for the impenitent, supporting eternal condemnation; the specifically conscious suffering under God's wrath is not stated, and the inferred row only adds eternal separation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Deed of Union explicitly grounds faith and practice in supreme Scripture, while the MDPI article documents Wesley's use of Scripture, tradition, reason and experience in moral reflection, together directly covering the selected answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_05",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["no_usable_source"],
+      "rationale": "The sole citation is a reviewer's inferred statement asserting that British Methodists accept evolution as God's means of creation; no written source is provided, so this is a bare, unsupported assertion.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "Wikipedia's British Methodist article pairs just-war restraint with support for conscientious objection, and Wesleyan theology stresses conscience; together they imply both serving and refusing are permitted, but no source states the absence of a fixed rule.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The MDPI article vaguely traces an inclusive turn on same-sex relationships, and the inferred row cites the 2021 Conference decision on marriage only; the full affirmation of ordination without restrictions is not supported by either.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The Deed treats Scripture as the rule for salvation rather than a science textbook, and the inferred row allows critical study; the ideas of ancient accommodation and actual human errors are not stated by any written source, so both options are only partly covered.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "Called to Love and Praise presents discipleship toward holiness through worship and works of mercy, indirectly touching one option; personal knowledge of Jesus, making disciples, and systemic societal transformation appear only in the inferred statement, so coverage is thin.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "Official primary citations directly carry the doctrinal core; several ethical and eschatological items rely solely or partly on reviewer inferences without written sources, capping those at grade 1-2."
+}

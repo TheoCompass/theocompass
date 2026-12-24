@@ -1,0 +1,278 @@
+{
+  "role": "evidence",
+  "denomination_id": "DENOM_178",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["single_source"],
+      "rationale": "Melton's archived university overview explicitly reports the snake handlers' Trinitarian confession, directly supporting the selected three-persons formulation. It is a single general secondary overview rather than a primary statement by the group.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["single_source"],
+      "rationale": "The Encyclopedia of Alabama entry explicitly links the movement's literal Mark 16 reading and congregational independence to Bible-only authority. The citation directly supports the selected stance, though it is a single regional secondary overview.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "The reviewer infers verbal, error-free inspiration from a literal reading of Mark 16 and Pentecostal heritage, while conceding no formal doctrine exists. That jump is plausible but not entailed; the specific inerrancy claim remains unsupported by any cited source.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "Mark 16:17-18 is the group's proof text for continuing sign gifts, but it mentions neither prophecy nor testing prophecy against Scripture. The 'subject to Scripture' half of the answer rests on the reviewer's assertion, not on the cited verses.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["inference_overreach", "single_source"],
+      "rationale": "Encyclopedia of Alabama documents congregational independence and no central teaching office, but that does not establish that the individual believer is the definitive interpreter. The step from polity to interpretive authority is the reviewer's, and the source does not address hermeneutics directly.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["single_source"],
+      "rationale": "Melton's overview explicitly reports a Pentecostal emphasis on Christ's substitutionary death for sin, which directly supports the penal-substitute answer. The legal-penal formulation is a specific gloss, but the core substitutionary claim is present in the cited secondary source.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "single_source"],
+      "rationale": "The Conversation article situates the movement within Arminian Pentecostalism, from which restored free will in choosing faith is a standard inference. The article's focus is Pentecostal women and serpent handling; it does not directly document the group's doctrine of prevenient grace.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "The reviewer infers conditional justification from Pentecostal Arminianism and the possibility of falling away. That supplies a premise but not the forensic 'legal declaration' element or the claim that justifying faith can be lost; the conclusion steps beyond the stated basis.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "single_source"],
+      "rationale": "Melton presents conversion and baptism as the start of persevering, sign-following obedience, which supports continued faithfulness. However, the citation does not state that perseverance to death is required to remain saved rather than being fruit or evidence of salvation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "Mark 16:16's condemnation of unbelief is a primary proof text for exclusive salvation through faith in Christ. It does not address whether conscious faith is required specifically before death or whether any post-mortem opportunity exists, leaving part of the selected option unsupported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "single_source"],
+      "rationale": "The Encyclopedia of Alabama stresses congregational independence and the absence of central headquarters, which supports a voluntary gathered body. It does not establish believers-only membership or a covenant community of the regenerate, so the 'true believers' component rests on inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "indirect",
+      "flags": ["inference_overreach", "recorded_class_questionable", "single_source"],
+      "rationale": "The Harbinger Innovations profile merely notes no headquarters or creed, which does not show that apostolic succession is irrelevant. The inference from absent hierarchy to rejecting episcopal succession is thin, and the website profile is a weak witness for this doctrinal claim.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["inference_overreach", "single_source"],
+      "rationale": "The Harbinger profile's lack of headquarters or priestly hierarchy implies no earthly mediator. It does not state the positive claim that Christ alone mediates or that every believer has direct access; that doctrinal content is inferred from congregational polity.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_19",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "single_source"],
+      "rationale": "Encyclopedia of Alabama records snake handlers separating over literal Mark 16 teaching, a concrete instance of separation over doctrine. The general principle that separation is required whenever a church formally teaches or tolerates significant error is broader than the cited historical example.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["single_source"],
+      "rationale": "Melton's overview treats baptism as the believer's public testimony following conversion, not as the means of regeneration, which directly supports the selected symbolic view. The citation is a single secondary summary, leaving minor room for nuance about the group's ordinances.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_03",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["single_source"],
+      "rationale": "Melton explicitly supports baptism of professing adult believers rather than infants, matching the selected conscious-profession answer. The option's 'regardless of age' wording is a slight extension beyond the source's adult-baptism framing, but the core stance is directly attested.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage", "single_source"],
+      "rationale": "The World Religions and Spirituality Project account documents emotionally intense worship with dancing and serpent handling as expected manifestations, supporting the tangible-manifestation stance. It does not itemize prophecy, healing, or tongues in the cited description, a minor gap in coverage.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_06",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "The reviewer asserts a specific distinction—images excluded from worship but ordinary art allowed as decoration—from Appalachian Pentecostal simplicity without citing any source. The claim that decoration is permitted is particularly unsupported, so this basis only gestures at the stance.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Mark 16:17-18 lists tongues and healing as signs following believers, giving primary-text warrant for expecting these gifts today. The ecstatic, minimally supervised mode of the group's worship is not stated in the verses and rests on the reviewer's description.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "The reviewer infers Mary's lack of devotional role and her later children from a literal Protestant Bible reading, without citing any source for the group's view. The inference is standard Protestantism and plausible, but undocumented; 'not prayed to' rests on assumption.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["citation_mismatch", "inference_overreach"],
+      "rationale": "The stated basis concerns 'Signs-following Baptists,' a different body, and is offered without any source. Nothing in the dossier documents this denomination's view that departed saints are conscious with God but receive no special reverence.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["inference_overreach", "single_source"],
+      "rationale": "The Conversation article places snake handlers in Pentecostal context, from which dispensational premillennialism and a pretribulational rapture are inferred. The article's cited description does not document the group's own eschatology, so the specific seven-year pretribulation position remains an assumption.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "The reviewer attributes to the group a generic Pentecostal expectation of immediate conscious presence with Christ at death, without citing a source. The inference is theologically conventional and plausible, but the dossier contains no documentation of this denomination's teaching on the intermediate state.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["single_source"],
+      "rationale": "Melton's overview explicitly presents eternal conscious punishment for the unconverted wicked as traditional Pentecostal doctrine. This directly supports the selected eternal-suffering answer; the only limitation is reliance on one general secondary summary rather than a group statement.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["inference_overreach", "single_source"],
+      "rationale": "Encyclopedia of Alabama's account of literal Mark 16 theology shows high regard for Scripture, but literal reliance on one passage does not establish that explicit biblical commands and principles alone govern every ethical decision. That ethical sufficiency is the reviewer's inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "indirect",
+      "flags": ["inference_overreach", "single_source"],
+      "rationale": "The Encyclopedia of Alabama depicts snake handlers as literal readers of Mark 16, but says nothing about Genesis, creation chronology, or the earth's age. Extending literalism on one passage into six-day young-earth creationism is an unsupported leap that only gestures at the stance.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["inference_overreach", "single_source"],
+      "rationale": "Melton's overview situates the movement in Appalachian Pentecostalism and notes no corporate pacifist rule, from which individual conscience on military service is inferred. Argument from absence is plausible but weak: the cited description never mentions military service or states a position.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "ETH_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "The reviewer infers that both same-sex attraction and acts are sinful from Appalachian holiness Pentecostalism's strict biblical sexual ethic, without citing a source. The tradition-level premise makes the stance plausible, but the specific claim that desire itself is culpable is not documented.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["inference_overreach", "single_source"],
+      "rationale": "The Encyclopedia of Alabama documents literal reliance on Mark 16, which supports a general literalist approach. It does not show the group extends this to scientific and historical accuracy of all Scripture or that conflicts are blamed on flawed science, which are inferences.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage", "single_source"],
+      "rationale": "Mark 16:17-18's promise of signs following believers is the primary text grounding the group's emphasis on experiencing and ministering supernatural power. The verse supports the core stance directly, though the phrasing as the Christian life's primary meaning is the reviewer's synthesis.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "Most citations are single secondary overviews (Melton, Encyclopedia of Alabama) that explicitly support mainstream Pentecostal beliefs; these were graded 3. Inferred-only rows mostly rest on unverified tradition-level assumptions and were graded 2, with E18/E21/E26 weaker. Primary Mark 16 proof texts support continuing signs but not the fuller doctrinal formulations."
+}

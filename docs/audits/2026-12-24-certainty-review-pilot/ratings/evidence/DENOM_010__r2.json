@@ -1,0 +1,278 @@
+{
+  "role": "evidence",
+  "denomination_id": "DENOM_010",
+  "reviewer_label": "r2",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_overreach", "single_source"],
+      "rationale": "Revelation condemns Balaam-style idolatry and immorality, not false gods. That absence only suggests Nicolaitans stayed within Jewish-Christian monotheism; it does not establish three distinct, equal persons, a later Trinitarian formulation. The leap from silence to full Trinitarianism is substantial.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_01",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach", "single_source"],
+      "rationale": "John's Apocalypse judging Nicolaitan teaching by Scripture shows the controversy's terms, not that Nicolaitans themselves held Scripture as the sole completely trustworthy authority. Their absence from friendly sources leaves the sect's own view of authority unstated; the conclusion is an unexplained polemical inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_overreach", "single_source"],
+      "rationale": "The absence of a distinct Nicolaitan canon plus supposed sharing in wider Christian esteem for divinely guided Scripture supports general respect, not verbal plenary inerrancy in every original word. The specific modern formulation is imported by the reviewer rather than shown from early witnesses.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_overreach", "single_source"],
+      "rationale": "Revelation is prophetic and arose amid active congregational prophecy, making continuing prophetic gifts plausible for a first-century Asian sect. Yet the added test of prophetic claims against apostolic teaching and the claim they accepted such gifts are not evidenced, only inferred from era and setting.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach", "single_source"],
+      "rationale": "Lacking apostolic appointment and promoting a private liberty teaching does not establish that each believer is the definitive interpreter of Scripture. Revelation's charge describes a contested party, not a hermeneutic; the claimed link to individual interpretive authority is anachronistic and unargued.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_overreach", "single_source"],
+      "rationale": "Revelation's slain Lamb conquering evil and its indictment of Nicolaitan ethics provide only a general Christian backdrop. They never report the sect's view of Christ's death; moving from that imagery and moral charge to Christus Victor soteriology is an unproven step.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_unstated", "single_source"],
+      "rationale": "Revelation condemns Nicolaitan licence without discussing predestination, and broader early churches reportedly held grace-enabled free will. This makes the recorded synergist position plausible by context, but no Nicolaitan statement on divine sovereignty or fallen will is cited; application to them remains inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach", "source_hostile_or_polemic", "late_or_secondhand", "single_source"],
+      "rationale": "Irenaeus, a late hostile secondhand polemicist, accuses Nicolaitans of moral indifference. From that accusation the reviewer infers a forensic imputation theology of permanent legal justification through trust alone. This is an anachronistic leap; the cited source neither states nor entails that justification doctrine.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_08",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach", "source_hostile_or_polemic", "citation_mismatch", "single_source"],
+      "rationale": "Patristic accusations that Nicolaitans treated idol-feasts and sexual sin as indifferent concern moral licence, not baptismal or Eucharistic theology. Inferring faith-alone assurance and purely confirmatory sacraments from that hostility is an anachronistic leap unsupported by any cited Nicolaitan or early Christian teaching.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_14",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_overreach", "single_source"],
+      "rationale": "Revelation treating Nicolaitans as an internal Christian party supports their general location within early Christian faith in Christ. It neither states their view nor rules out other saviors or posthumous chances; the explicit exclusivist formulation, including no chance after death, goes beyond the cited material.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_unstated", "single_source"],
+      "rationale": "Revelation locating Nicolaitans in Asian house churches supports the local-assembly and Lord's Supper elements. It provides nothing for the selected option's claim of a bishop in unbroken apostolic succession. Coverage is substantially incomplete.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_09",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach", "single_source"],
+      "rationale": "That Revelation condemns Nicolaitan moral teaching rather than irregular orders, and that the sect arose one generation after the apostles, does not show they deemed apostolic succession irrelevant. This is an argument from silence; they might simply have lacked or ignored the issue.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_10",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach", "single_source"],
+      "rationale": "The claim that Nicolaitans were a lay party lacking priests or patron saints is undocumented. Early Christian access through Christ plus that assumption makes direct mediation plausible, but does not establish every believer's immediate access or Christ's sole mediation for this sect.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_19",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach", "single_source", "citation_mismatch"],
+      "rationale": "Revelation addressing Nicolaitans as tolerated church members does not imply they regarded formal divisions as indifferent or unity as purely inward. Toleration by others, or absence of a recorded separation, cannot establish the sect's own ecclesiology; the inference lacks a supportive premise.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_02",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach", "inference_unstated", "single_source"],
+      "rationale": "Revelation's silence about baptism among Nicolaitans cannot show they retained it as mere public testimony conveying no grace. The citation gives no evidence for their baptismal theology, and the specific symbolic, non-saving view is read into the text rather than derived from it.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_03",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_unstated", "single_source"],
+      "rationale": "First-century mission practice of baptizing converts after personal confession, plus no recorded infant baptism among Nicolaitans, gives contextual plausibility for believer baptism. It does not establish their strict restriction to conscious profession or rule out household or infant practice, so the stance is inferred only.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_05",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach", "inference_unstated", "single_source"],
+      "rationale": "The citation asserts that Nicolaitans followed Asian worship patterns with emotion subordinate to truth and order, but supplies no evidence about their gatherings or emotional practice. Being a teaching party within congregations does not establish the selected option's specific account of emotion's proper role.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_overreach", "single_source"],
+      "rationale": "An image-averse Jewish milieu makes aniconic worship plausible for early Christians, but Revelation's lack of an image controversy cannot establish that Nicolaitans strictly avoided all religious images everywhere. The absolute prohibition, including at home, goes well beyond the cited contextual premise.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_overreach", "single_source"],
+      "rationale": "Active prophecy and healing in the apostolic-era Asian churches support the plausibility that Nicolaitans accepted such gifts. However, the silence about their rejection and ordinary congregational order do not establish continuation today or their careful-order practice; those remain unsupported steps.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_overreach", "single_source"],
+      "rationale": "Revelation and Irenaeus say nothing about Mary, giving no evidence that she had other children, that Nicolaitans rejected later titles, or that they did not pray to her. The argument is largely from silence, with only the lateness of Marian devotion gestured at.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_21",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_unstated", "single_source"],
+      "rationale": "Early Christian invocation through Christ and honoring the faithful as examples make the recorded stance plausible. Yet no Nicolaitan source or early witness addresses their view of departed saints; transferring the general pattern to this sect and excluding all saintly intercession remains inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_overreach", "single_source"],
+      "rationale": "Revelation and early church expectation of tribulation before Christ's return give some contextual basis for rejecting a pretribulation rapture. Yet no Nicolaitan teaching survives, and the option's specific future timeline—including being caught up only at the final return—is not established.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated", "single_source"],
+      "rationale": "The citation places Nicolaitans within apostolic congregations expecting departed believers to be conscious with Christ while awaiting resurrection, with no distinctive intermediate-state teaching reported. This contextual argument supports the position indirectly, but no Nicolaitan or named early source states their belief; the conclusion remains inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_unstated", "single_source"],
+      "rationale": "Revelation's threats of judgment and death support serious condemnation but not specifically eternal conscious torment. The broader claim that earliest churches commonly expected eternal conscious condemnation supports plausibility; applying that to Nicolaitans, whose own teaching is unrecorded, is an additional inference beyond the cited evidence.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach", "source_hostile_or_polemic", "late_or_secondhand", "single_source"],
+      "rationale": "Irenaeus's hostile, late report that Nicolaitans called adultery and idol-sacrifices indifferent may suggest antinomian licence, but it does not show their ethical criterion was direct inward leading of the Spirit. That specific epistemology is the reviewer's anachronistic inference, with no Nicolaitan source cited.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_05",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_overreach", "single_source"],
+      "rationale": "No Nicolaitan cosmology is recorded, and the claim that early Christians commonly read Genesis literally does not establish six twenty-four-hour days or a recent creation six to ten thousand years old. The option's precise chronology is imported beyond that thin premise.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_overreach", "single_source"],
+      "rationale": "Early congregations commonly refusing military service and violence gives some contextual support for pacifism; Revelation's silence about Roman arms adds little. Yet 'commonly' does not establish the absolute 'must always' rule or prove Nicolaitans adopted it; the universal obligation remains inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "evidence_grade": 0,
+      "support": "none",
+      "basis": "none",
+      "flags": ["no_usable_source", "inference_overreach", "source_hostile_or_polemic", "citation_mismatch"],
+      "rationale": "The citation offers no credible reason for silence: it infers from hostile accusations of sexual licence that Nicolaitans likely permitted same-sex relationships, then recommends withholding judgment. That speculation neither shows no applicable stance nor rejects the question's premise; the blank remains unexplained.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "MET_03",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach", "single_source"],
+      "rationale": "The citation notes Nicolaitan disputes were ethical rather than cosmological, then speculates spiritualized liberty led them to treat Genesis as salvation teaching. No source addresses their hermeneutic or view of science; this is an unargued leap from ethical controversy to an accommodationist reading.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_overreach", "single_source"],
+      "rationale": "Revelation attacking Nicolaitan moral liberty rather than devotion to Jesus supports at most broad personal allegiance. It says nothing about a heartfelt relationship or global disciple-making mission, so the option's evangelistic component is wholly unsupported and the devotional wording is inferred.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "All thirty citations are recorded as inferred and lean on Revelation, Irenaeus, or general early-church context; none supplies a Nicolaitan self-statement. Several infer specific later doctrinal formulations from polemical accusations or arguments from silence. E28's blank answer is not explained by its citation, which instead speculates the opposite."
+}

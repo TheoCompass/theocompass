@@ -1,0 +1,218 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_160",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The official Declaration of Faith opens by affirming one God eternally existing in three persons, directly matching the recorded answer with no qualification or ambiguity in the dossier.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Declaration of Faith affirms the Bible as the inspired Word of God and the only rule of Christian faith and practice, squarely matching the recorded answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The official Declaration of Faith explicitly affirms the verbal inspiration of Scripture through human authors without error, closely matching every element of the recorded answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The Declaration affirms the present work of the Spirit including spiritual gifts while exalting Scripture as the church's rule, strongly implying continuation; it does not directly address the fallibility of modern prophecy.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The 1912 minutes support centralized church teaching authority, but they address polity rather than scriptural interpretation; the specific claim that historic confessions authoritatively summarize Scripture is only indirectly inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "The Declaration calls Christ a sacrifice for the world's sins and says his blood secures justification; this supports substitution but does not explicitly articulate bearing the legal penalty and divine wrath.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The Declaration teaches that Holy Spirit grace enables all who repent and believe to be saved, consistent with restored free will; it does not explicitly discuss human inability or the healing of the will.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "The Declaration describes justification as God's act declaring the sinner who trusts in Christ righteous. That supports the forensic core, but the dossier does not show the conditionality and loss of standing.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The Declaration says salvation is received by faith alone and produces holy obedience, which supports persevering faith. It does not explicitly state that continued perseverance is required to remain saved.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification", "inference_only"],
+      "rationale": "The Declaration says full salvation comes through repentance and faith in Christ, supporting exclusivity. It does not address whether conscious faith is strictly required in this life or exclude postmortem opportunity.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The Declaration describes the church as the body of Christ, a called-out people, which fits a gathered believers' community; it does not explicitly address regenerate membership or covenanting.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The 1912 minutes show authority vested in the Assembly and its officers rather than episcopal succession, indicating a non-episcopal polity; they do not directly state that apostolic lineage is irrelevant.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Declaration explicitly affirms Christ as the only mediator between God and humanity and the priestly access of all believers, matching the recorded answer fully and without qualification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The dossier only implies separation from the denomination's restorationist self-understanding; no official statement actually addresses when separation becomes required or what counts as significant tolerated error.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Declaration presents water baptism by immersion as an ordinance symbolising salvation already received rather than regenerating, directly and fully matching the recorded answer's emphasis.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Declaration directs that believers who have repented and trusted Christ be baptised by immersion, directly supporting conscious personal profession as the proper recipient of baptism.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The Declaration describes worship as spiritual and expects the manifestation of the Spirit's presence and gifts, strongly supporting Pentecostal practice; the specific claim that tangible manifestation is the primary goal is not stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Pretty Sure",
+      "flags": ["official_vs_practice_ambiguous"],
+      "rationale": "The dossier reports that Church of God buildings typically avoid religious images, treating art as mere adornment while rejecting icons and statues, which supports the stance through common practice rather than formal teaching.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Declaration teaches the baptism with the Holy Spirit evidenced by speaking in other tongues and the continuing gifts of the Spirit, directly matching the answer's emphasis.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Leaning",
+      "flags": ["thin_context", "body_may_not_address_question"],
+      "rationale": "The Declaration affirms only the virgin birth and is explicitly silent on Marian devotion and Mary's later life; the dossier therefore does not establish the bundled claims about other children or prayer.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier states that Church of God teaching expects the righteous dead to be conscious with Christ, rejects prayers to saints and gives them no special reverence, directly matching the recorded answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Leaning",
+      "flags": ["thin_context", "inference_only", "body_may_not_address_question"],
+      "rationale": "The Declaration affirms Christ's bodily return but explicitly does not detail a tribulation timetable; the specific seven-year pretribulation rapture rests on an inference, not stated official teaching.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "The Declaration affirms the resurrection and eternal destinies but does not detail the intermediate state; immediate conscious presence with God is therefore a reasonable inference, though consistent with wider Church of God teaching.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The Declaration states the wicked go away into everlasting punishment, strongly supporting an eternal condemned state; conscious suffering is the natural reading but not spelled out in the excerpt.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier says Church of God ethics follow Scripture as read through the Wesleyan-Holiness tradition, supporting scriptural principles and tradition; reason and experience as explicit lenses are not directly attested.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Leaning",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier says the denomination historically read Genesis literally and many leaders defended recent creation, while the Declaration never dates the earth, showing real scope limitation and variation over the specific six-day young-earth claim.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier states that Church of God statements generally leave military service to individual conscience, neither condemning those who serve nor requiring enlistment, directly matching the recorded answer's liberty position.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier states that Church of God moral teaching treats same-sex conduct as sinful while viewing orientation itself as temptation rather than sin, directly matching the recorded distinction.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Pretty Sure",
+      "flags": ["official_vs_practice_ambiguous", "scope_or_qualification"],
+      "rationale": "The dossier describes a common apologists' approach of harmonising Scripture and genuine science, not official teaching; the denomination's literal creationist strand suggests qualified adherence to adjusting biblical interpretation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The Declaration emphasises Spirit baptism and the gifts and power of God for holy living and witness, strongly supporting an experiential Pentecostal framing, though 'primarily' and spiritual warfare language are not explicit.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "Thirty items rated for DENOM_160 (Church of God, Cleveland). Certainty is highest where the Declaration of Faith directly addresses the stance; lower where the dossier excerpt is silent or only implies specifics such as Mary's later life, the rapture timetable, the intermediate state, or separation criteria. No dossier conflicts were noted."
+}

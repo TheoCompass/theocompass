@@ -1,0 +1,278 @@
+{
+  "role": "evidence",
+  "denomination_id": "DENOM_183",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["single_source"],
+      "rationale": "Wikipedia overview explicitly reports conservative Trinitarian belief, matching the selected one-God-three-persons stance broadly; it is a single general encyclopedia source and gives no detail on equality or eternal persons.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["citation_mismatch", "single_source", "inference_unstated"],
+      "rationale": "Chapman's history concerns Australian Churches of Christ, a different body, and notes New Testament authority apart from creeds there; its relevance to this American fellowship is analogical, so support for Scripture-alone is indirect and unstated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_02",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "indirect",
+      "flags": ["citation_mismatch", "inference_unstated", "single_source"],
+      "rationale": "Same Australian history describes only a high view of Scripture as divinely guided in all its teaching; it does not establish verbal, every-word inerrancy or errorlessness, and it addresses another denomination, so the specific stance is largely inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["inference_unstated", "partial_coverage", "single_source"],
+      "rationale": "Wikipedia notes vague cessationist expectations about prophecy and allows God's present action; ongoing miracles are not stated, and the specific split between ceased prophetic gifts and continuing miracles is an inference from a single overview.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated", "single_source"],
+      "rationale": "Disciples Historical Society describes congregational ordination and local church authority, supporting local-community interpretation; individual believer interpretation is only inferred, because congregational polity is corporate and does not establish personal interpretive autonomy.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated", "single_source"],
+      "rationale": "Overview reports substitutionary atonement, supporting substitution generally; the specifically penal, legal substitute bearing punishment and satisfying justice or wrath is a more precise theory the cited description does not state, so coverage is partial and inferential.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "single_source"],
+      "rationale": "Wikipedia describes a free-will response to the gospel and rejection of Calvinist predestination, supporting the chosen option; the added claim that no special inward divine work precedes belief goes beyond the cited description, making coverage partial.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated", "single_source"],
+      "rationale": "Overview presents justification as a conditional declaration received through trusting Christ, supporting the core; the specific claim that salvation is forfeited by abandoning faith is not stated in the description and is an inference, so the multi-part option is only partly covered.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage", "single_source"],
+      "rationale": "Wikipedia explicitly reports faith, repentance, and believer's baptism as the required response, closely matching the selected option; only the precise claim that forgiveness is granted at the specific baptismal moment is not directly covered by the description.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage", "single_source"],
+      "rationale": "Overview indicates an exclusivist commitment to conscious faith in Christ as necessary for salvation, directly supporting the chosen answer; the further assertion that no opportunity exists after death is unstated but implied by exclusivism, a minor gap.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "single_source"],
+      "rationale": "Wikipedia describes a gathered local congregation of believers as basic ecclesial reality, supporting the visible gathered community; the specific regenerate-membership wording—personally believed, baptized, joined in covenant—is not directly stated in the cited description.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["inference_unstated", "single_source"],
+      "rationale": "Historical Society documents congregational polity and local ordination, from which rejection of required episcopal succession is inferred; the source does not directly deny apostolic succession, so the conclusion is plausible but indirect.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage", "single_source"],
+      "rationale": "Wikipedia affirms direct believer access to God through Christ without priestly mediation, closely supporting the chosen stance; explicit mention of departed saints or institutional structures as excluded mediators is not described, leaving a small gap.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_19",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["inference_overreach", "partial_coverage", "single_source"],
+      "rationale": "Overview indicates separation is warranted when a church abandons gospel, baptism, and communion; it does not state that this is the only justification, or the tragic last-resort and ruination qualifiers, so the exclusive threshold is an overreach.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "single_source"],
+      "rationale": "Wikipedia ties baptism of repentant believers to forgiveness of sins, supporting the central claim; the added non-sacramental qualifiers—no inherent power, earns nothing, appointed act—are not covered by the cited description, so only the core is supported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_03",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["single_source"],
+      "rationale": "Wikipedia reports believer's baptism on personal profession as the norm, with infant baptism excluded, which explicitly matches the selected option; the wording is a single general overview, but coverage of the stance is direct and consistent.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_05",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["inference_unstated", "partial_coverage", "single_source"],
+      "rationale": "Wikipedia says worship values both sincere emotion and ordered truth, supporting that emotions are welcome alongside order; it does not state the hierarchy that truth and order must lead or that feelings cannot drive worship.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["single_source"],
+      "rationale": "Wikipedia reports rejection of images as devotional aids while accepting art as decoration, which directly matches the selected option of art permitted for decoration but not prayer; the evidence rests on one general overview but is explicit.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated", "single_source"],
+      "rationale": "Wikipedia indicates apostolic spiritual gifts are not normative today, a weaker claim than the selected complete cessation with the apostles; the overview gestures toward cessationism without explicitly stating that all these gifts ended entirely.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated", "single_source"],
+      "rationale": "Overview presents Mary as Jesus' ordinary mother, not venerated or invoked, supporting the not-prayed-to element; her bearing other children and rejection of the Mother of God title are not stated in the cited description, so coverage is partial.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated", "single_source"],
+      "rationale": "Wikipedia describes believers as conscious with God after death and not objects of veneration, supporting those parts; the claim that departed saints have no active role or intercessory power is not stated, so the selected option is only partly supported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated", "single_source"],
+      "rationale": "Wikipedia reflects amillennial eschatology with tribulation as the Church's ongoing experience, supporting that broad framework; denial of a distinct seven-year tribulation and secret rapture, plus a single simultaneous return, is not directly stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "single_source"],
+      "rationale": "Overview reports immediate conscious fellowship with God for believers after death, directly supporting immediate conscious presence; the added details of no purification and awaiting bodily resurrection are not stated in the cited description, leaving partial coverage.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["single_source"],
+      "rationale": "Wikipedia indicates eternal conscious punishment for the finally impenitent, closely matching the selected eternal suffering and condemnation; the description is vague about details of wrath and penalty, but the core stance is explicitly supported by the cited overview.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage", "single_source"],
+      "rationale": "Wikipedia describes Scripture as the sole rule for ethics, including explicit commands and principles, directly matching the selected option; only the claim of sufficiency for every ethical situation is an unstated extension, a minor gap.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated", "single_source"],
+      "rationale": "Overview notes conservative creationism allowing both young-earth and old-earth special creation models, touching both selected options; the specifics of six literal days, six-to-ten-thousand years, day-age reading, and rejection of common descent are absent, so coverage is partial.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated", "single_source"],
+      "rationale": "Wikipedia notes just-war teaching alongside liberty of conscience for individual Christians, broadly touching both selected options; the specific just-war conditions and the claim that Christians may serve or refuse as conscience dictates are only loosely implied by that single sentence.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated", "single_source"],
+      "rationale": "Overview reports conservative teaching treating homosexual acts as sin while differing on attraction; the acts-sinful half is supported, but the selected claim that attraction is a non-sinful temptation is not established by the vague phrase differing on attraction.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["single_source"],
+      "rationale": "Wikipedia reports conservative biblical inerrancy treating Scripture as accurate on history and science, closely matching the selected literal accuracy stance; the added explanation blaming flawed secular theories is not stated but the core claim is directly supported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated", "single_source"],
+      "rationale": "Wikipedia describes doctrinal orthodoxy and personal discipleship as central, loosely echoing both selected options; neither knowing Jesus personally nor making disciples of all nations, nor proper worship, is stated, so support for the joint answer is only partial.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "All thirty items rest on a single cited source each: twenty-six on one Wikipedia overview, two on Graeme Chapman's Australian Churches of Christ history, and two on a Disciples historical society page. No official denominational statements or primary documents appear. Core Restorationist markers are explicit and graded three; finer casuistic positions are inferred and graded two, with one weak citation-mismatch item."
+}

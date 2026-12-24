@@ -1,0 +1,218 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_038",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Catechism, the normative teaching of the Catholic Church to which Benedictines belong, expressly teaches one God in three distinct, equal persons. The dossier shows no qualification or internal doubt.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Catechism explicitly teaches that Scripture and Tradition form one deposit authentically interpreted by the Magisterium. As official Catholic doctrine embraced by this Benedictine order, the stance is firmly held without qualification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Dei Verbum affirms full inspiration and inerrancy, but states Scripture teaches saving truth without error. That conciliar scope slightly qualifies the option's stronger claim that every word conveys the message without any error.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Catechism directly teaches that public revelation ended with Christ and the apostles, while private revelations may still offer guidance. This is official Catholic doctrine, firmly held by the Benedictine order without discernible qualification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Catechism expressly teaches that the Magisterium, the Pope and bishops in succession, authentically interprets Scripture and Tradition. This official Catholic doctrine is firm and directly matches the option's ongoing teaching office.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Catechism explicitly presents Christ's death both as sacrificial satisfaction restoring what sin destroyed and as victory over death. Both selected options reflect normative Catholic teaching, with no qualification or doubt in the dossier.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Catechism explicitly teaches that grace initiates and sustains salvation while the weakened human will cooperates. This is settled Catholic doctrine, matching the option closely, with no counter-signal in the dossier.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Catechism directly describes justification as inward renewal through grace working through love and good works. As normative Catholic teaching, this is firmly held and matches the option without material qualification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context"],
+      "rationale": "The Catechism firmly teaches baptism's necessity and the Eucharist as source and summit of Christian life. The excerpt does not separately address faith, active love, or repentance, though these are standard Catholic teaching alongside the sacraments.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Catechism explicitly teaches Christ as unique Savior while God's grace can reach those ignorant of the Gospel. This official Catholic doctrine directly supports the chosen option and is firmly held.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Lumen Gentium directly presents the Church as Christ's Body, both a visible society and spiritual community. This conciliar teaching is authoritative Catholic doctrine, firmly held by the Benedictine order without qualification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Lumen Gentium teaches that bishops succeed the apostles in unbroken succession. The option's stronger claim that such succession is required for a true church and valid sacraments adds exclusivity the excerpt does not spell out, warranting only Pretty Sure.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Catechism directly teaches Christ's unique mediation expressed through the ordained priesthood and the intercession of saints. These are settled Catholic doctrines, matching both parts of the option without reservation.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context"],
+      "rationale": "The Catechism calls divisions contrary to Christ's will and urges work for unity, but the excerpt does not state that formal separation is always a grave sin even amid corruption. That stronger absolute claim is only indirectly supported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Catechism expressly teaches that baptism conveys grace, giving new birth, forgiving sin and incorporating the believer into Christ. The option directly reflects official Catholic doctrine, firmly held without qualification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Catechism directly teaches that the infants of believers and unbaptized converts are proper recipients of baptism. This official Catholic teaching matches the option exactly and leaves no material doubt.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The Rule and Sacrosanctum Concilium emphasize reverence, ordered sung prayer and active participation, but the dossier never states that outward emotion is discouraged or feelings subordinated to duty, leaving the option's strict framing only probably held.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Sacrosanctum Concilium maintains veneration of sacred images and promotes noble sacred art in churches. Combined with well-established Catholic practice using paintings and statues, the option is firmly held without material doubt.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context"],
+      "rationale": "The Catechism teaches that charisms are graces of the Holy Spirit for the Church's common good and continue. The excerpt does not specifically address tongues, prophecy, healing, or ordered practice, so the option is supported but somewhat general.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Catechism explicitly teaches Mary's Immaculate Conception, divine motherhood, perpetual virginity, and invocation in prayer. Every element of the option is official Catholic doctrine, firmly held by the Benedictine order without qualification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Catechism directly teaches that Mary and the saints intercede for believers and are honored in the Church's prayer. This settled Catholic doctrine matches the option's description of their active role, with no qualification in the dossier.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The Catechism teaches that the Church must pass through the final trial before glory. It does not explicitly address rapture timing or a literal future tribulation period, so the option is strongly supported but not directly stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Catechism explicitly teaches particular judgment immediately after death, then heaven, purgatory, or hell. The option closely matches official Catholic doctrine, which is firmly held without material qualification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Catechism directly teaches eternal punishment for the wicked in hell rather than annihilation, though the excerpt cites general paragraphs. Official Catholic doctrine firmly supports eternal conscious condemnation, matching the option.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Catechism explicitly grounds moral judgment in conscience and natural law, with the Church's teaching guiding ethical decisions. Both elements of the option reflect official Catholic doctrine, firmly held without qualification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The Catechism and Humani Generis firmly treat Genesis as theological teaching and permit evolutionary research. However, Pius XII only allows inquiry rather than officially holding that God guided evolution, so the combined option is probable but qualified.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Gaudium et Spes accepts legitimate defense under strict moral limits while condemning total war and arms races. This official Catholic doctrine directly supports the option of service only under strict conditions of justice.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The 1986 CDF letter directly distinguishes homosexual orientation from acts, calling acts intrinsically disordered while respecting persons. This official Catholic teaching firmly supports the option that attraction is not sinful but acts are prohibited.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Dei Verbum explicitly teaches that Scripture conveys saving truth through diverse literary forms and accommodation to ancient human idioms. This conciliar teaching directly matches the option and is firmly held as official Catholic doctrine.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The Catechism presents the liturgy as the Church's source of grace and central worship, and the Rule centers prayer. The option's claim that Christian life is primarily receiving grace through rites is broadly supported, though it somewhat narrows Benedictine prayer, work and hospitality.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "Ratings reflect the Catechism, conciliar documents and the Rule of St Benedict as normative Catholic and Benedictine teaching. Most items are firmly held; lower ratings mark options whose stronger or more specific framing exceeds what the dossier explicitly states."
+}

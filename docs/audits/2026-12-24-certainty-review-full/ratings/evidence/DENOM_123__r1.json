@@ -1,0 +1,278 @@
+{
+  "role": "evidence",
+  "denomination_id": "DENOM_123",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Grosvenor Essay No. 7, a strong secondary source, explicitly reports the Nicene Creed's confession of one God as Father, Son and Spirit, directly supporting the Trinitarian answer, though it does not spell out the three equal eternal persons.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The Grosvenor essay on subscription and Articles of religion is a credible strong secondary source on authority, but the dossier records only its topic, not a statement that Scripture is primary and aided by tradition, reason and experience.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_02",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated", "partial_coverage"],
+      "rationale": "Only a reviewer's contextual inference is cited; the premise, SEC breadth on Scripture as inspired witness, does not establish verbal/conceptual inspiration or the specific error-free-on-salvation and fallible-on-history-and-science distinction; both selected options remain undemonstrated.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated", "partial_coverage"],
+      "rationale": "A single contextual inference asserts closed revelation from the absence of a confession and creeds preserving apostolic faith, which touches the closed-canon premise, but it gives no reason for the second half that private guidance continues.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated", "partial_coverage"],
+      "rationale": "One brief inference from General Synod, bishops and canon law supports that the church's teaching office guides interpretation, but it does not show the common agreement of the early Church or historic confessions as the definitive interpretive authority.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_03",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "direct",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The primary Scottish Liturgy explicitly describes Christ's death as full, perfect and sufficient sacrifice, supporting the substitutionary option, but the victory-over-death-and-evil option rests on an unshown inference and is not stated in the cited liturgy description.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated", "partial_coverage"],
+      "rationale": "Both selected grace-and-free-will positions depend on a single unquoted contextual inference from Articles and Prayer Book; the dossier supplies no text showing sufficient grace for all, effectual grace for the chosen, or a restored will, so the specific combination is unsupported.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The inference from justification by faith alone, attested by Articles and sealed in sacraments, supports trust in Christ as the basis of justification, but the conditional declaration that justification can be lost is not addressed by the stated premises.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated"],
+      "rationale": "The single contextual inference from required faith, repentance and ordinary means of grace, with baptism and Eucharist mediating grace, plausibly covers faith, love and sacraments, although it is unquoted and never establishes active love or ongoing repentance as conditions.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The inferred premise that Christ alone is Saviour and mediator supports exclusive salvation, but the hope that grace reaches those who do not know Christ is merely asserted; no source or theological step explains it, so the answer's distinctive second clause is unsupported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The inference describes the Church as a communion of the baptised around Word and sacrament with episcopal, conciliar order, which fits a visible institution, but it never states that the Church is global or that it is Christ's body.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The primary Code of Canons is credible for the church's ordered episcopal ministry and succession, supporting an expected pattern, but its recorded description says nothing about God working outside that line, which rests on a separate inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_unstated", "other"],
+      "rationale": "The single inference mentions priests, sacraments and saints as means of grace but does not resolve the two selected options' contradictory claims about praying to departed saints, nor establish Christ's unique mediation with either precise practice; it is too vague to support both.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_19",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated"],
+      "rationale": "The contextual inference that Scottish Episcopalians prize unity and lawful authority and permit separation only for grave error reasonably matches the answer's criterion of significant doctrinal error, though no written source or precise threshold is cited.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated"],
+      "rationale": "The inference that baptism is the sacrament of regeneration and an instrument of grace plausibly supports the answer's efficacy claim, but no written text is cited showing that new birth and forgiveness occur at the moment the water is applied.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_03",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The inference from the Scottish Episcopal Church's practice of infant baptism within the covenant community supports baptising infants of believers, while baptism of unbaptised converts is only an unstated implication; no source or text is cited.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_05",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "Grosvenor Essay No. 4, a strong secondary source, describes the 1929 Prayer Book's ordered and reverent liturgical worship, supporting order and truth leading, but it does not address whether personal emotion is welcome or valid in gathered worship.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_06",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated", "inference_overreach"],
+      "rationale": "The inference combines Anglican formularies' rejection of image worship with alleged SEC restraint and unspecified users treating icons as aids; it gives no evidence or reasoning for the answer's claim that images are deliberately used to focus prayer.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated"],
+      "rationale": "The answer rests wholly on a one-line inference asserting broad cessationism, some charismatic influence and no official renewalist doctrine; it cites no source or reasoning showing why gifts like prophecy and tongues are not expected or practised today.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_unstated", "inference_overreach"],
+      "rationale": "The inference that Mary is honoured as Virgin Mother of God in creeds and liturgy and that Roman mediation doctrines are avoided supports some titles, but it does not establish that she later had children or that prayer to her is rejected.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_21",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The single inference that saints are remembered on feasts and sometimes prayed for, with worship and invocation reserved to God, is ambiguous about prayers directed to saints and does not clearly establish they are honoured only as examples, nor their conscious heavenly state.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "ESC_02",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated", "inference_overreach"],
+      "rationale": "The inference that the liturgy expects Christ's glorious return does not itself show rejection of a secret pre-tribulation rapture or that tribulation is the Church's ongoing experience; those specific claims are asserted without a cited source or argument.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The inference that the departed are with Christ immediately while awaiting bodily resurrection aligns fairly well with the answer's conscious presence in heaven, though the claim that no purification is required is not addressed and no written source is cited.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The inference from creeds warning of eternal judgment and Articles allowing everlasting punishment moderately supports eternal condemnation, but conscious suffering is not stated and the added modern stress on mercy leaves the specific answer unestablished without citation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated"],
+      "rationale": "The inference from ethics grounded in Scripture, creeds, reason and Church tradition applied by Synod and the Doctrine Committee reasonably parallels the answer's Scripture-primary, tradition-reason-experience framework, though no written source or actual application is cited.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The single inference from God as Creator, general acceptance of evolution and Genesis read theologically rather than scientifically touches both selected options, but it is unquoted and does not show God guiding evolution or Genesis functioning as an inspired theological framework.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The inference that Scottish Episcopalians generally permit military service and affirm just war for justice reasonably supports the strict-conditions option, but the reluctant-restraint formulation is only loosely implied and no written source is cited for either.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The primary Doctrine Committee report on marriage and sexual ethics is an authoritative relevant source, but the recorded citation only names its topic and Canon 31:1, without stating that same-sex marriage and ordination are fully affirmed or addressing ordination explicitly.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "MET_03",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated", "inference_overreach"],
+      "rationale": "One contextual inference from Scripture read through creeds and liturgy and science respected does not explain the specific accommodation claim that biblical authors used ancient pre-scientific ideas; the inference is unquoted and overreaches what the stated premise supports.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The inference from the Christian life as sharing Christ's mission in worship and service, nourished by sacraments, loosely covers both selected options, but never states that grace is received primarily through holy rites or that the community embodies a counter-cultural reign of God.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "Twenty-two of 30 items rest solely on reviewer contextual inferences with no written source, many a single sentence and covering multi-option answers loosely. Four items cite primary documents and three cite Grosvenor Essays, giving stronger but partial support. No item reaches direct, complete support from a primary or strong secondary citation for every selected option."
+}

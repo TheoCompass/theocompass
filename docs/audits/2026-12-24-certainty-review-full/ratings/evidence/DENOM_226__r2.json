@@ -1,0 +1,278 @@
+{
+  "role": "evidence",
+  "denomination_id": "DENOM_226",
+  "reviewer_label": "r2",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["single_source"],
+      "rationale": "The secondary guide explicitly reports that the Covenant Affirmations confess the Trinity, which states the selected trinitarian option directly. It is a single secondary summarizer rather than the Affirmation text itself.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["single_source"],
+      "rationale": "The secondary source explicitly says the Affirmations treat the Bible as the only perfect rule for faith, doctrine, and conduct. That directly matches the selected option, though the citation rests on one secondary summary.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "single_source"],
+      "rationale": "The citation says the Affirmations permit both verbal-inspiration and infallibility readings, but it does not show the text stating either option's specific claim about errors in history or science. Both selections rest on the summarizer's inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["single_source"],
+      "rationale": "The secondary summary states that the Affirmations affirm spiritual gifts and that ECC's Pietist heritage expects ongoing private guidance grounded in the closed canon. Both halves of the answer appear, though expressed as the summarizer's synthesis.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "This is a reviewer inference from congregational polity and Pietist gathered-community practice; no written source is cited. The step to the local community as the definitive interpreter is plausible but goes beyond what the stated premises establish.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "direct",
+      "flags": ["source_contradicts", "partial_coverage"],
+      "rationale": "The official participant guide recounts that Mission Friends rejected penal substitution in favor of a moral-order view. That supports the second selected option but directly contradicts the first, so the recorded answer is only half-supported.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "single_source"],
+      "rationale": "The secondary summary only says the Affirmations stress new birth and Christian freedom without a rigid scholastic formula. It does not state either account of effective grace or restored will; the connection to both selected options is inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "single_source"],
+      "rationale": "The summary says the Affirmations stress new birth and salvation by grace without binding one account of justifying faith's permanence. That suggests openness to both options but never states either permanent or conditional justification.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "direct",
+      "flags": ["partial_coverage", "single_source"],
+      "rationale": "The secondary summary explicitly reports new birth, personal faith, and repentance, matching the core. It does not address the exclusive 'alone' claim or whether baptism is merely symbolic, which is a significant gap.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "Only a reviewer inference is offered. It concludes conscious faith is 'normally necessary,' which is weaker than the option's strict requirement and denial of any post-death chance; the step is not tight.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The independent guide describes a free-church body gathered around new birth and Christian freedom, supporting a voluntary gathered community. It does not clearly state that the visible church consists only of true believers.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "A reviewer inference from withdrawal from Swedish episcopacy and congregational polity. Its premises make succession unnecessary plausible, but 'irrelevant' and the claim that faithfulness alone marks a true church go beyond the stated basis.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "Reviewer inference from free-church Pietist convictions about direct access through Christ. No source is cited, but the conclusion that no priestly hierarchy or heavenly patrons mediate follows fairly directly from those stated premises.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_19",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "Official ECC history recounts one separation, from the Swedish state church, for faithfulness and mission. It does not state the broader normative principle that separation is justified whenever it helps any community pursue faithfulness or mission.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "single_source"],
+      "rationale": "The secondary summary says baptism is a sign of grace and new birth, not a saving ritual. This supports the first option and part of the second, but not the claim that it conveys no saving grace at all.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_03",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["single_source"],
+      "rationale": "The secondary summary states that ECC's Lutheran and Mission Friends heritage yields both infant and believer baptism, directly supporting both selected recipients. It is a single secondary source without detail on practice.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_05",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["single_source"],
+      "rationale": "The summary says Affirmations emphasize new birth and Christian freedom, shaping heartfelt worship within an ordered Lutheran-Pietist service. The link from new birth to heartfelt sincerity is the summarizer's inference rather than explicit teaching.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "Only a reviewer inference from Lutheran-Pietist worship heritage is given. The distinction between art as decoration and images as devotional aids is not established by the stated premises, so the specific boundary is unsupported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "A reviewer inference labels ECC's mainstream non-charismatic and allows room for extraordinary action. No written source is cited, and the claim that sign gifts are not expected or pursued is asserted rather than shown.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "A reviewer inference from Lutheran heritage and evangelical piety. It asserts denial of perpetual virginity and rejection of prayer to Mary without citing a source, so the three specific claims remain unsupported by the dossier.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "Reviewer inference from Pietist evangelical piety that Mary and saints are honored as examples and prayer goes only to God. The details about the departed being conscious in heaven are not addressed by the stated basis.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "Reviewer inference that non-creedal freedom permits all three eschatological readings. The inference is plausible, but no source is cited and the simultaneous selection of mutually exclusive positions is not shown to be actual ECC teaching.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "Reviewer inference from new birth and bodily resurrection to immediate conscious fellowship with Christ. That step is not tight, and no cited source addresses the intermediate state or rules out soul sleep.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "Reviewer inference from general evangelical confession of judgment and eternal destiny. Eternal conscious punishment is a specific position not shown by the premises, and the caveat about undefined detail weakens the asserted majority teaching.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["single_source"],
+      "rationale": "The secondary summary says Scripture is the only perfect rule while Pietist heritage reads it with tradition, reason, and experience. The triad applied to ethics is the summarizer's synthesis rather than an explicit formulary statement.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "Reviewer inference that non-creedal freedom permits young-earth, old-earth, and theistic evolution. No source is cited, and permission for all three specific positions is asserted rather than demonstrated from the cited basis.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "Reviewer inference from Pietist peace heritage and free-church conscience that members may serve or refuse. No written source is offered, though the conclusion is a fairly modest step from the stated premises.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "Reviewer inference from evangelical sexual ethics about marriage to the specific claim that same-sex attraction is temptation rather than sin. No source is cited, and the distinction goes beyond the stated premise.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "single_source"],
+      "rationale": "The secondary summary says the Affirmations treat Scripture as God's Word for faith and conduct and permit both harmonization and ancient-world readings. Both selected options are covered, though as the summarizer's account rather than explicit text.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "Reviewer inference from Pietist new birth emphasis and missionary identity to personal knowledge of Jesus and disciple-making as the Christian life's core. The conclusion is plausible but rests on uncited premises.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "Fifteen of thirty items rest solely on reviewer inference without a written source; those stances are plausible from ECC's Pietist free-church profile but not evidenced. The secondary summarizer carries most explicit items; one primary item (E06) contradicts half its selected answer."
+}

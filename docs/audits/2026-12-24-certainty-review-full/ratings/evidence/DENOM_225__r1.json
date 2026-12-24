@@ -1,0 +1,278 @@
+{
+  "role": "evidence",
+  "denomination_id": "DENOM_225",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Article 1 of the cited 2019 Statement of Faith explicitly affirms one God eternally existing as three equally divine Persons, directly matching the selected trinitarian option.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Article 2 explicitly names Scripture the verbally inspired, errorless Word of God and the ultimate authority for every realm of knowledge, directly matching the selected 'only completely trustworthy authority' option.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Article 2 explicitly teaches verbal inspiration through human authors and affirms the Bible is without error in the original writings, covering the selected option's core claim of every word guided by God.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Article 4 explicitly says the Spirit gives spiritual gifts today, supporting continued prophetic gifts in A05 only. It says nothing about public revelation closing or private guidance (A03), nor that gifts are rare (A04).",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The historical preface supports believer-only congregational polity, not the specific claim that the local congregation definitively interprets Scripture. Moving from congregational governance to interpretive authority is an important inferential step.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Article 3 explicitly calls Christ's death a sacrifice for sins accomplishing redemption and reconciliation, directly supporting substitutionary atonement. The specifically legal, penal-punishment and divine-wrath framing is not stated, leaving a modest gap.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "Article 6 is cited only for salvation by grace and the Spirit's work, with the citation admitting the confession does not resolve the will's cooperation with grace. Neither selected option's specific grace mechanism is actually supported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Article 6 explicitly teaches justification by grace through faith, being counted righteous through Christ's work, and being kept by God. The added idea that genuine trust naturally changes one's life is not covered by the citation.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_08",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Article 6 explicitly teaches salvation by grace alone through faith alone in Christ, received through personal repentance and faith. The option's further claim that baptism is merely symbolic and conveys no grace is not addressed and remains unsupported.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_14",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "Articles 3 and 6 present Christ as the only Savior and salvation through faith in Him, supporting exclusivity. The specific claim that conscious faith is required strictly before death with no post-death chance is not stated, an important inferential extension.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The historical preface explicitly recalls a believer-only gathered local church, supporting the core of the selected option. Details about personal baptism and covenant membership as conditions of the visible church are not covered by the citation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The historical preface describes congregational polity, from which the assessor infers that episcopal succession is not required. It does not state that the line of bishops is irrelevant or that present faithfulness alone marks a true church.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The citation shows only that the confession calls Christ sole Savior and the Spirit indwelling every believer. Direct access and the rejection of priestly or saintly mediation are the reviewer's implication, not statements the cited summary actually makes.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_19",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "indirect",
+      "flags": ["inference_overreach", "partial_coverage"],
+      "rationale": "The historical preface describes a withdrawal from state-church structures, a different issue from separating over doctrinal error. The citation does not establish a norm requiring separation when a church formally teaches or tolerates serious error.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The citation confirms baptism is an ordinance publicly identifying believers with Christ and conveying no regeneration, supporting A03. It does not support A02's covenant sign-and-seal framing or the claim that the Spirit gives covenant grace to the chosen at his own time.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_03",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The historical preface explicitly recalls the believer-only local church heritage and the practice of baptizing professing believers rather than infants, directly supporting the selected option. The 'regardless of specific age' nuance is left implicit but the stance is clear.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated"],
+      "rationale": "The sole basis is an inferred statement that revivalist heritage and structured gatherings imply heartfelt worship. No written source or concrete evidence for either premise is supplied, and the link to organized, planned services is asserted rather than shown.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated"],
+      "rationale": "The basis is a bare inference about free-church biblicist worship avoiding icon veneration while permitting decorative art. No document, confession, or congregational evidence is offered to show the EFCA actually draws this distinction.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Article 4's citation states the Spirit gives spiritual gifts and continues His ministry today, which supports A04's continuation claim only. A02's 'not actively expected' stance is not supported and actually sits in tension with continuing gifts.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The inferred basis asserts low-church piety honors Mary as Jesus' earthly mother, denies perpetual virginity, and rejects prayer to her. It never mentions her other children or the title Mother of God, and no written source documents any of it.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The citation supports departed believers' eternal destiny with Christ, implying conscious presence. It does not state that saints are not invoked, hold no intercessory role, or receive no special reverence; those parts of the selected option rest on the reviewer's inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The confession is cited only for Christ's return and final judgment while prescribing no rapture timetable. That silence fits a denomination permitting several views, but it does not positively support any of the four mutually exclusive selected options as the recorded answer.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The citation affirms believers' eternal destiny with Christ, a general basis for presence with him after death. The specific claims of immediate conscious entry, soul-body separation, no purification, and awaiting bodily resurrection are not stated, leaving key elements inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The citation states the last-things article affirms eternal punishment for the wicked and eternal life for believers, directly supporting eternal condemnation. Conscious suffering and divine wrath are not spelled out in the cited summary, a minor gap in coverage.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Article 2, as cited, makes Scripture the ultimate authority by which every realm of human knowledge and endeavor is judged, explicitly grounding ethics in its commands. This directly matches moral authority residing solely in the Bible's commands and principles.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_05",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The confession affirms God as Creator and humanity in His image while prescribing neither the earth's age nor a creation mechanism. That silence is consistent with allowing all three selected options, but the citation does not positively establish any of them or their actual acceptance.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated"],
+      "rationale": "The inferred basis asserts a non-pacifist heritage supporting just-war service and conscientious objection, but cites no written source or evidence. The specific 'strict conditions of justice' content of A02 is also not given any support.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated"],
+      "rationale": "The inferred basis asserts a conservative sexual ethic rejecting same-sex acts while treating attraction as non-sinful temptation. No source, statement, or confessional article is cited to substantiate this specific distinction, leaving only the reviewer's assertion, though the conclusion tracks the recorded answer.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "MET_03",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Article 2's affirmation that Scripture is without error in the original writings directly supports inerrancy and reasonably the Bible's historical and scientific accuracy. The stronger claim that apparent conflicts come from flawed modern theories is not addressed by the cited summary.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated"],
+      "rationale": "The sole basis is an inference that Pietist-evangelical emphasis on personal conversion and missionary purpose makes knowing Jesus and disciple-making central. No written citation supports either premise, and the specific overflow into global evangelism is asserted, not documented.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "Most items map directly onto the 2019 Statement of Faith and receive strong grades where articles state the stance. Weakest are the six inferred-only bases with no written source and multi-option selections where one citation cannot cover mutually exclusive options or unsupported clauses."
+}

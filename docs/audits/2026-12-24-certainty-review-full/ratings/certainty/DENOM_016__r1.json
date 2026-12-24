@@ -1,0 +1,218 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_016",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "Hippolytus supports acknowledgment of God and Christ, but the dossier only says ascetic dualism makes cosmic dualism possible and never establishes a Trinitarian confession. The combined two-option stance rests on reconciliation by inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Leaning",
+      "flags": ["scope_or_qualification", "thin_context"],
+      "rationale": "Epiphanius shows apocryphal Acts treated as scripture alongside Gospels and Prophets, while Paul is rejected. That supports authoritative ascetic texts, but not Scripture alone as the only completely trustworthy authority.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The dossier says apocryphal Acts are ranked with Gospels and Prophets and their ascetic teaching treated as divinely guided. It does not state verbal, plenary inspiration or inerrancy, so the recorded wording is supported only by extension.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The evidence only says Encratites grounded ascetic rule in Tatian and apocryphal Acts rather than continuing prophetic revelation. That absence is indirect; the dossier never states they taught revelation ceased with the apostles.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Leaning",
+      "flags": ["scope_or_qualification", "inference_only"],
+      "rationale": "Tatian's ascetic teaching and apocryphal Acts function as interpretive authority, according to the dossier. That is textual and teacherly authority, not clearly a divinely chosen messenger or governing body with definitive interpretive office.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The dossier infers victory over death and evil from Encratite dualism and the expectation that Christ defeats the devil. No explicit evaluation of Christ's death as a victorious atonement is recorded.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "Hippolytus says they prided themselves on being just, which suggests reliance on ascetic righteousness. The dossier does not state that salvation is entirely unassisted or that grace is wholly unnecessary, so the strong wording is inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Leaning",
+      "flags": ["scope_or_qualification", "inference_only"],
+      "rationale": "The dossier presents abstinence from marriage, meat and wine as a saving discipline, making moral rigor the basis of standing. It does not expressly deny supernatural grace, so the recorded exclusion of grace is a strong but unstated extension.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier says converts had to keep the faith through lifelong ascetic perseverance, supporting perseverance to the end. Initial belief and repentance are implied by 'converts,' but the saving role of initial faith is not separately described.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Leaning",
+      "flags": ["scope_or_qualification", "inference_only"],
+      "rationale": "The evidence says salvation was restricted to abstainers and Adam's salvation denied, excluding other paths. It does not mention conscious faith in Christ as the required condition; the support is for exclusivity, not the option's precise basis.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification", "inference_only"],
+      "rationale": "The dossier describes Encratites as saved ascetics gathering rigorous believers apart from the wider Church, which fits a gathered sectarian community. Personal faith, baptism and covenant are not specified, leaving the voluntary-believer description only partly attested.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier states Encratites followed Tatian's ascetic teaching rather than episcopal succession, and apostolic bishop lists were not their authority. That strongly indicates indifference to human leadership chains, though formal rejection is not quoted.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The dossier says Encratites looked directly to Christ as heavenly guide, with water-mysteries and ascetic discipline needing no priestly mediator. That directly supports sola-Christ mediation and direct access, though the historical summary is concise.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Irenaeus reports they held aloof from church communion and justified separation by claimed greater purity. That supports separation for faithfulness and purity, but the option's broader warrant—whenever it helps mission—is not evidenced.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The dossier says Encratite water-mysteries and strict initiation suggest baptism conveys new birth and cleansing. 'Suggest' marks an inference, and there is no explicit claim about the moment the water is applied.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification", "inference_only"],
+      "rationale": "The dossier says initiation required renouncing marriage, meat and wine, so only professing adults able to embrace asceticism entered. That strongly implies adult believers, but conscious profession as the baptismal criterion is inferred from the ascetic requirement.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification", "inference_only"],
+      "rationale": "The dossier says worship centred on Gospel and apocryphal Acts readings and water rites, not ecstatic experience or spontaneous praise. That supports restrained, word-focused worship, but strict reverence and duty-orientation are not explicitly described.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier states Encratites used no cult images and met austere gatherings for readings, exhortation and water rites. That clearly supports aniconic worship, though the broader claim about all visual depictions is slightly wider than the evidence.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The dossier infers continuing charismata because their treasured Acts contain healings and exorcisms, adding that this was without Montanist ecstasy. Treasured narratives do not establish present-day practice, and careful order is only indirectly supported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Leaning",
+      "flags": ["scope_or_qualification", "thin_context"],
+      "rationale": "The dossier supports perpetual virginity as an ascetic ideal and absence of Marian invocation. It says nothing about Mary as Mother of God, so only part of the three-part recorded stance is attested and the rest is inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier says Encratites venerated ascetic martyrs and prophets as examples rather than intercessors, and prayed to God alone. That clearly supports the stance, though Mary is not named alongside the saints.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Leaning",
+      "flags": ["inference_only"],
+      "rationale": "The dossier says Encratites saw the present fallen world as enduring trial and expected no removal before a future tribulation. That supports the stance, but it is an inference from world-view rather than explicit teaching about a rapture.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier says Encratite dualism expected the soul's upward ascent after death, leaving the body until resurrection. That strongly implies an immediate conscious afterlife with God, though the destination is not stated in explicitly theistic terms.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "The dossier says denial of salvation even to Adam implies final, permanent condemnation rather than universal restoration. That supports finality, but says nothing about conscious suffering, so the full eternal-punishment option is only tentatively supported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Leaning",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier grounds Encratite ethics in Gospel sayings and apocryphal Acts treated as divine commands. That supports scriptural authority, but apocryphal Acts are not Bible, so 'Bible alone' and sufficiency are not clearly attested.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier says Encratites spiritualized Genesis allegorically rather than computing creation chronology or scientific origins. That strongly fits an inspired theological framework, though the exact label 'not a science book' is modern and inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The dossier says hostility to the fallen order and bloodshed made military service inconsistent with ascetic discipleship. That is an inference from Encratite asceticism; no explicit rule of total nonviolence or military refusal is quoted.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Irenaeus, Hippolytus and Epiphanius independently report that Encratites rejected marriage outright and forbade it for all adherents. That is consistent, firm testimony of a uniform ascetic stance, leaving no material doubt in the dossier.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "The dossier says Encratites treated the material order as fallen and valued scripture for ascetic teaching, leaving physical science irrelevant. The last clause is inference, and no explicit epistemology rejecting science is recorded, so support remains limited.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "Three sources attest that Encratites rejected marriage, meat and wine and treated ascetic renunciation as central to discipleship. That strongly supports a life of separation and strict holiness, though the 'worldly corruption' framing is interpretive.",
+      "reviewer_confidence": "high"
+    }
+  ],
+  "overall_notes": "Most entries rely on compact reconstructions from Hippolytus, Irenaeus and Epiphanius; where the recorded option extends beyond the excerpt, certainty is held at Leaning or Pretty Sure."
+}

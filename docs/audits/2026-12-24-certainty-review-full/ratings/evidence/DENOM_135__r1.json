@@ -1,0 +1,278 @@
+{
+  "role": "evidence",
+  "denomination_id": "DENOM_135",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The 2015 Mennonite Brethren Confession of Faith is the body's current official doctrinal standard, and the packet records it as directly supporting the Trinitarian answer; core explicit teaching, adequate coverage.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The current official MB confession is a primary source explicitly backing Scripture as the only completely trustworthy authority; this is a core confessional article, directly matching the selected option.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "single_source"],
+      "rationale": "Only a general Wikipedia overview of the US Conference is cited, and the dossier shows it summarizing broad beliefs, not verbal inspiration or inerrancy; the precise stance is asserted rather than demonstrated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["no_usable_source"],
+      "rationale": "No written source is cited; the reviewer infers from MB confessional practice that public revelation closed while private guidance continues. The fit is plausible but both premises and link remain assertoric.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach", "no_usable_source"],
+      "rationale": "The reviewer's premise—congregations and ministers interpret Scripture under the Confession—does not establish that the local community alone definitively interprets it; the stated inference actually limits local autonomy and overreaches.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The official 2015 MB Confession is a primary source recorded as supporting Christ's death as penal substitute; atonement is a central confessional doctrine, giving direct coverage of the selected option.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "no_usable_source"],
+      "rationale": "The inference that MB theology stresses grace plus free response is plausible, but the specific mechanism—God restoring the will so people can choose—goes beyond the premise and lacks any cited written source.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The official confession is a primary source supporting justification by faith, but the dossier does not show explicit treatment of the strong permanence claim ('cannot be lost'), leaving a minor gap.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The current official MB confession is a primary source directly supporting salvation through personal faith and repentance; its teaching that baptism is a symbolic act of obedience fits the selected option.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The official 2015 MB Confession is a primary source that, per the dossier, backs the exclusivity of conscious faith in Christ; this is standard confessional doctrine directly matching the selected option.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The 2015 MB Confession, the current official primary standard, supports the gathered voluntary community of believers; believer's church ecclesiology is explicit, so coverage is direct and adequate.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["no_usable_source"],
+      "rationale": "No document is cited. The reviewer's inference that MBs reject episcopal succession and ground apostolicity in gospel teaching reasonably supports the answer, but it rests on an undocumented historical assertion.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The official current MB confession is a primary source supporting Christ as sole mediator and direct access to God; this is explicit confessional doctrine and covers the selected option.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_19",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The 1860 secession document likely illustrates separation over doctrinal error, supporting the first option; it does not establish the broader claim that forming new churches is normal whenever mission or faithfulness benefits, leaving the second option unsupported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The official MB confession is a primary source supporting baptism as a public testimony to salvation already received; this explicit confessional teaching directly covers the selected ordinance view.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_03",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The 2015 MB Confession, as current official doctrine, is a primary source that backs believer's baptism for those personally professing faith, directly matching the selected option.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "single_source", "late_or_secondhand"],
+      "rationale": "A general Wikipedia overview of the US Conference is the only support; the dossier describes it covering beliefs, communion and nonresistance, not this specific worship-style claim about heartfelt sincerity within structured services.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["no_usable_source"],
+      "rationale": "No citation is given. The bare assertion that MBs keep images out of worship for Anabaptist simplicity is a thin historical inference that gestures at iconoclasm without documenting any confessional or practice source.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "no_usable_source"],
+      "rationale": "The inference that MBs are cautious about tongues and prophecy plausibly supports 'not actively expected,' but it does not establish the second half—that God still heals and acts—and cites no source.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "no_usable_source"],
+      "rationale": "The reviewer infers MBs honor Mary as virgin mother yet reject invocation, supporting 'not prayed to'; however, 'Mother of God' and her later children by Joseph are not addressed and no source is cited.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["no_usable_source"],
+      "rationale": "The stated inference—MBs remember Mary and saints as examples while praying only to God—closely matches the selected option, but it rests on an undocumented historical generalization rather than any cited text.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach", "no_usable_source"],
+      "rationale": "The reviewer infers from expected return and tribulation plus no 'mandatory rapture' that the Church endures the entire future tribulation; absence of a rapture doctrine does not entail that specific scenario.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["no_usable_source"],
+      "rationale": "The reviewer's inference that MB confession holds believers rest in Christ's presence awaiting resurrection reasonably implies conscious presence with God, though the premise is asserted without citation and 'rest' remains somewhat ambiguous.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The current official MB Confession is a primary source recorded as supporting eternal conscious condemnation of the wicked, a standard confessional teaching that directly covers the selected option.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The official confession is a primary source supporting Scripture as the ethical authority, but the dossier does not show explicit coverage of the strong claim that biblical commands and principles alone suffice for every situation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The official confession is primary support for God as creator, but the dossier does not show it teaching an old universe, Day-Age reading, or rejection of common descent; those specifics rely on inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["single_source", "late_or_secondhand"],
+      "rationale": "A general Wikipedia overview of the US Conference is the sole source; it reportedly summarizes MB nonresistance, which supports the stance, but it is secondary and does not show the absolute refusal wording.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The official confession is a primary source backing the prohibition of same-sex acts and call to chastity, but the dossier does not show it distinguishing non-sinful same-sex attraction from sinful acts.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The official confession is primary support for Scripture's reliability, but the dossier does not show it asserting scientific and historical accuracy as written or blaming modern secular theories for conflicts; that extension is inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The current official MB Confession is a primary source that backs personal relationship with Christ overflowing into disciple-making mission; personal conversion and evangelism are explicit emphases, directly covering the option.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "Ten items rely only on reviewer inference with no written source; three use general Wikipedia overviews; one uses a 1860s secession collection. Official-confession citations dominate and are mostly direct, but several specific or two-option claims are only partially covered."
+}

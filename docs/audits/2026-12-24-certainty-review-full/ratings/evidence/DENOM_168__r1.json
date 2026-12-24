@@ -1,0 +1,318 @@
+{
+  "role": "evidence",
+  "denomination_id": "DENOM_168",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Both cited church statements explicitly affirm one God in three co-equal persons, Father, Son and Holy Spirit, directly matching the selected Trinitarian option without qualification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The primary church statement names the Bible as inspired, infallible and authoritative, the final rule for faith and conduct, directly supporting Scripture as the sole completely trustworthy authority.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": [
+        "partial_coverage"
+      ],
+      "rationale": "The citation only says Scripture is inspired and God's revelation; it does not state verbal guidance of every word or inerrancy, leaving the selected option's defining claims unsupported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [
+        "partial_coverage"
+      ],
+      "rationale": "Both sources explicitly affirm prophecy and spiritual gifts continue today, but they place prophecy under Scripture's final authority, so the stronger claim of direct authoritative prophecy is only partly matched.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [
+        "inference_unstated"
+      ],
+      "rationale": "The inferred basis points to confessional creeds and apostles guiding the church, but never identifies historic confessions or a teaching ministry as the definitive interpreter, so an important inferential step remains.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The cited church statement directly says Christ's atoning death bears the penalty for human sin, closely matching the legal-substitute option; the satisfaction-of-justice wording is implied rather than quoted.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [
+        "inference_unstated"
+      ],
+      "rationale": "The inference from prevenient grace and human responsibility to a restored will able to choose is plausible, but the specific claim that God heals the will is not stated by any cited source.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "direct",
+      "flags": [
+        "partial_coverage"
+      ],
+      "rationale": "The citation directly grounds salvation in grace through faith in Christ, but says nothing about a legal declaration, conditionality, or losing salvation, leaving half the selected option unsupported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "direct",
+      "flags": [
+        "partial_coverage"
+      ],
+      "rationale": "Both sources support repentance and faith in Christ as the initial response, but neither mentions persevering to the end or remaining saved, so the option's decisive perseverance element is unsupported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "direct",
+      "flags": [
+        "partial_coverage"
+      ],
+      "rationale": "The citation presents Christ as unique Savior and salvation through His name, supporting exclusivity, but does not establish conscious faith before death or exclude post-death opportunity as the option states.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [
+        "partial_coverage"
+      ],
+      "rationale": "The church statement directly describes the Church as those who repented and believed in Christ, supporting a believer's church, but does not mention voluntary gathering, baptism or covenant membership.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [
+        "inference_unstated"
+      ],
+      "rationale": "The inferred basis supports rejecting episcopal succession in favor of present-day apostles and prophets, but does not state that true authority was completely lost and restored through new messengers; that remains inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "The inferred statement says Jesus is sole Saviour and intercessor and directs believers to Him rather than Mary or saints, supporting direct access, though it does not address institutional priestly mediation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_19",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [
+        "inference_unstated"
+      ],
+      "rationale": "A single historical separation over doctrine shows the church permits division for scriptural fidelity, but does not establish the normative rule that official toleration of significant error requires separation; the step is inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "The inferred basis labels baptism an ordinance of obedience, not a regenerative sacrament, which closely implies a public profession of already-received salvation, though no church statement is cited.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_03",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "The inferred description of Pentecostal believer's-church ecclesiology restricting immersion to professing, repentant disciples closely matches the selected option, though it gives no direct church citation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_05",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [
+        "inference_overreach"
+      ],
+      "rationale": "The inference notes expressive praise, personal encounter and orderly spiritual gifts, which relates to the option, but does not show that a tangible supernatural manifestation is worship's primary goal or that flexibility is sought.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [
+        "partial_coverage"
+      ],
+      "rationale": "The inferred basis rejects icons and statues as aids to worship, but says nothing about art being acceptable as decoration, leaving the selected option's positive half unsupported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Both cited church statements affirm tongues, prophecy and healing continue today, and the Tenets teach Spirit baptism evidenced by speaking in tongues, directly covering active gifts with tongues emphasized.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_20",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "The inferred basis affirms the virgin birth, honours Mary without invocation, rejects Marian devotion and says she later bore children; it does not directly address the Mother of God title.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [
+        "partial_coverage"
+      ],
+      "rationale": "The inferred basis rejects prayers to Mary and departed saints and affirms Christ alone, but says nothing about departed believers being conscious in God's presence, leaving part of the selected option unsupported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [
+        "inference_unstated"
+      ],
+      "rationale": "The inferred basis says classical Pentecostal eschatology generally places the rapture before the tribulation, but offers no church-specific statement and does not support the specific seven-year period.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "The inferred basis states that classical Pentecostal eschatology expects departed believers consciously with Christ awaiting resurrection, closely matching the selected option, though it is a general tradition-level claim.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [
+        "partial_coverage"
+      ],
+      "rationale": "Both cited statements affirm eternal judgment and eternal punishment for the wicked, directly supporting eternal condemnation; conscious suffering is implied rather than explicitly stated in either citation.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [
+        "partial_coverage"
+      ],
+      "rationale": "The citations present Scripture as God's infallible Word and rule of conduct, supporting biblical moral authority, but do not establish that explicit commands and principles alone are sufficient for every ethical situation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": [
+        "inference_unstated"
+      ],
+      "rationale": "The inferred basis only says the church's constituency generally reads Genesis as literal early history, which at most gestures at young-earth creation and does not support six 24-hour days or a 6,000-10,000-year age.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": [
+        "inference_overreach"
+      ],
+      "rationale": "The inferred basis permits military service under just-war constraints, not a rule-free liberty of conscience to serve or refuse; it does not support the selected option's individual-conviction framing.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "The inferred basis grounds marriage in creation and asserts holiness ethics treat same-sex attraction and acts as sinful, closely matching the answer, though no direct church statement or rationale for culpable attraction is cited.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [
+        "inference_unstated"
+      ],
+      "rationale": "The inferred basis affirms Scripture without error and resolving conflicts through interpretation, but does not state that the Bible is scientifically and historically accurate as written or that modern science is flawed.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [
+        "partial_coverage"
+      ],
+      "rationale": "The inferred basis includes experiencing the Spirit's supernatural power in witness, but omits the dynamic ministry emphasis on healing, prophecy and spiritual darkness central to the selected option.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "Written primary sources strongly support the Trinitarian, bibliological, soteriological, Pentecostal and judgment items. Most governance, sacramental, eschatological and ethical rows rest on single inferred summaries that often cover only part of the selected option; several make tradition-level or historical leaps."
+}

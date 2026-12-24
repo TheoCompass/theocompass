@@ -1,0 +1,278 @@
+{
+  "role": "evidence",
+  "denomination_id": "DENOM_128",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Articles of Religion and Prayer Book are primary formularies explicitly confessing one God in three equal persons, Father, Son, and Holy Spirit, matching the selected option directly.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Official General Convention resolution and What We Believe both present Scripture as God's Word interpreted through tradition and reason, supporting the stance; primacy of Scripture over the other tools is only implied, not stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The Catechism affirms divine inspiration of human authors but says nothing about thoughts-only inspiration or humanly chosen wording; the second basis is an unsourced inference that does not establish the specific option.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_overreach"],
+      "rationale": "The resolution discusses tradition and the Spirit guiding the Church; neither source states that public revelation closed or that private guidance continues. The specific option rests on an unverified inference about TEC's expectations.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_overreach"],
+      "rationale": "The resolution places reason, experience, and tradition as partners within the community of faith, not as a final individual authority. The inference asserts broad-church practice without documentary support and overstates individual conscience.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "The resolution centers atonement on God's reconciling love, which supports the love theme, but neither it nor the unsourced inference establishes that inspiring moral change is the primary meaning; that step is inferential.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "The resolution affirms divine initiative and human response in salvation, a general premise only. The specific claim that grace restores the will for a final choice rests entirely on an unsourced, generalized Arminian inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "citation_mismatch"],
+      "rationale": "The Articles retain justification-by-faith language rather than the selected process view, and the unsourced inference that TEC favors formation over forensic categories does not establish a lifelong healing process as its justification doctrine.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "SAL_08",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Catechism expressly requires repentance, faith, and charity and ties salvation to baptism and Eucharist; the Articles add justifying faith and effectual sacramental grace. All elements of the option are covered, though synthesized across two sources.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_14",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The General Convention affirms Christ as Lord and Savior while cautioning against limiting saving grace, and What We Believe trusts God's mercy beyond the Church. Both halves are supported, though the extension to those who do not know Christ is implied.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Both sources describe the Church as Christ's body and a visible, Spirit-gathered community ordered by Word and sacrament, supporting the second option. The first option's local-church fellowship and unbroken episcopal line are not addressed.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Core Beliefs and the 1982 resolution explicitly affirm the historic episcopate as a sign of continuity with the apostles, supporting the normal pattern. Neither source says God's grace may still work in communities lacking that line.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_10",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The Catechism and Articles clearly teach Christ as sole mediator and his grace mediated through the Church's ministry. The selected option's added claim that departed saints are not prayed to is not addressed by either citation.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_19",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "What We Believe speaks of inclusive mission and prophetic justice, not of separating from a church body. The inference supports only departure from oppressive churches; separation for mission or faithfulness is left unsupported.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_02",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The Articles call baptism an effectual sign of regeneration and the Catechism says it incorporates us into Christ and makes us heirs of the kingdom. This supports grace conveyed in baptism; the exact immediacy of the washing is not stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_03",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The Catechism and Articles explicitly attest infant baptism of believers' children. The second half of the option, baptism of unbaptized adult converts, is not directly addressed, though it is the ordinary baseline practice.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_05",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Prayer Book's ordered liturgy and What We Believe's description of worship in Scripture, sacrament, and community directly support structured, heartfelt worship; room for local expression leaves emotional warmth implicit rather than required.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "What We Believe values visual arts as means of grace and notes parishes praying before icons, while the Prayer Book treats images as aids to devotion rather than worship objects. Both parts of the option are directly covered.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_08",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "Core Beliefs' emphasis on Scripture, sacrament, and reason is only an argument from silence about spiritual gifts. The claim that gifts are not actively expected rests on an unsourced inference about parish attitudes and cautious official theology.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Sources affirm Mary as Mother of God and virgin mother and reject her invocation, covering two clauses. Neither establishes her perpetual virginity; the Catechism expressly leaves her later life undefined, so that clause is unsupported.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_21",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The sources teach communion of saints and Christ-centered prayer but only leave invocation to conscience by not prescribing it. The affirmative permission to ask saints' prayers rests on an unsourced inference from some parishes' practice.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "Both citations affirm Christ's return and renewal of creation but say nothing about a rapture or tribulation. The denial of pretribulational rapture and the claim of ongoing tribulation rest on argument from silence and unstated inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The burial offices commend the departed to God's mercy and What We Believe speaks of the faithful departed resting in God's presence awaiting resurrection. Immediate conscious presence is implied; the denial of any further purification is not addressed.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated", "partial_coverage"],
+      "rationale": "The Prayer Book leaves the fate of the impenitent undefined, and the inference only says TEC increasingly hopes for universal reconciliation while retaining judgment language. A temporary remedial hell leading to universal salvation is not stated or tightly implied.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The 1982 resolution grounds ethics in Scripture and tradition read through reason, experience, and conscience, and What We Believe describes shared moral discernment using all four sources. Both citations directly cover every element of the option.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_05",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "Core Beliefs accept evolution as compatible with creation, and the resolution denies conflict between Scripture and science while describing creation as God's continuing work. Guidance is implied rather than stated, so the specific God-guided-evolution claim is one step beyond.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Prayer Book recognizes state authority and permits military service under justice constraints, and Core Beliefs' just-war tradition restricts participation. The citations support the conditional-permission stance, though the specific conditions of just war are not enumerated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "What We Believe and General Convention actions fully welcome LGBTQ+ persons including marriage and ordination, and the 2015 canons and marriage resolutions authorize both. The citations directly cover the full-affirmation stance, including the absence of separate tiers.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "MET_03",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "Both sources affirm historical-critical study and human authors shaped by their times, supporting critical study and human authorship. The specific claim that the Bible contains scientific and historical errors is not stated, leaving half the option to inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Catechism presents the Christian life as gratefully receiving grace through sacraments and common worship, and What We Believe makes worship and sacrament the primary context for discipleship. Both directly support the option's primacy claim.",
+      "reviewer_confidence": "high"
+    }
+  ],
+  "overall_notes": "Episcopal formularies often directly support answers; grades fall where distinctive clauses (inspiration mode, final interpretive authority, perpetual virginity, remedial hell, human errors) rely on unsourced inferences. Several items also rest on argument from silence about rapture or charismatic gifts."
+}

@@ -1,0 +1,218 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_046",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Two independent excerpts place Jansenists squarely within Catholic Trinitarian orthodoxy: they confessed the Triune God of Nicaea, and their disputes concerned grace, predestination and Church authority rather than the Trinity.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier locates Jansenists within the Catholic rule of faith, appealing to Scripture, the Fathers and tradition, and Unigenitus treats them as bound to magisterial authority; yet their repeated resistance to papal definitions leaves the teaching-office element qualified.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Evidence states directly that Jansenists inherited Tridentine teaching on full inspiration, with every word guided by the Holy Spirit, and the Augustinus argues from Scripture as divinely inspired authority.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Two excerpts state plainly that Jansenists held public revelation closed and prophecy ceased with the apostles, while expecting miraculous interventions such as the Holy Thorn at Port-Royal.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Augustinus grounds its reading of Scripture in Augustine, the Fathers and the early Church's consensus, and the packet presents this appeal to shared early-Church agreement as the Jansenists' interpretive authority.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Both excerpts firmly attest Christ's death as a true, efficacious sacrifice of satisfaction for sin for the elect, but they do not use the specific honour-restoration framing of the selected option.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Augustinus teaches fallen humanity cannot do good and only predestinating grace saves, while the anti-Jansenist formulary targets exactly those five propositions on inability and predestination.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Augustinus conceives grace as transforming the will and restoring God's image through charity that makes a person pleasing to God, and the Unigenitus dossier places Jansenists within Catholic inner renewal through love.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Both sources strongly attest that Jansenists required saving faith working through love and good works, but the excerpts do not explicitly mention participation in baptism and communion within that requirement.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier ties saving grace exclusively to those predestined in Christ and to Christ operating within his Church and sacraments, but it does not explicitly address conscious faith or any opportunity after death.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Unigenitus describes the Church as Christ's visible body mediating grace through sacraments and ministry, and the historical introduction places Jansenists and Port-Royal firmly within the visible Catholic Church.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "One excerpt explicitly states Jansenists retained the Catholic hierarchy of bishops and priests as apostolic successors mediating grace, and the historical introduction confirms their life under episcopal jurisdiction.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier states Jansenists held Christ's saving grace reaches sinners only through the Church's sacraments administered by priests, with saints' prayers assisting, and Pascal locates salvation through Christ in his Church.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Two excerpts state directly that Jansenists refused separation despite persecution, holding it lawful only if a church abandoned essential Gospel and sacraments, and Cognet documents their endurance of censure within communion.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Both sources explicitly attribute to Jansenists the Catholic doctrine that baptism itself confers grace and charity, objectively remits sin and restores the soul's life, with Unigenitus defending sacramental cleansing.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "An explicit excerpt states Jansenists practiced Catholic paedobaptism, baptizing infants of believers and adult converts while rejecting rebaptism and believer-only baptism, and the introduction confirms their Catholic sacramental practice.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Cognet and the dossier attest a reverent, recollected liturgy centred on God and objective truth, but the excerpts do not establish that outward emotional displays were discouraged or that duty excluded feeling.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier affirms Jansenists venerated images and statues without idolatry and shared the Catholic visual devotional world, but does not show the warm embrace and active use as focal points that the option describes.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Two excerpts state that Jansenists did not expect prophecy or tongues as normative, looking instead for grace and miraculous healing at relics and shrines, which matches the recorded stance.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification", "thin_context"],
+      "rationale": "The sole excerpt firmly attests Mary's birth with original sin and purification from actual sin, but it says nothing about her divine motherhood, perpetual virginity, or invocation, so the composite answer is only partly documented.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Cognet documents Marian and saintly devotion and the practice of seeking their intercession, while a second excerpt explicitly states Jansenists honored Mary as Mother of God and invoked saints' prayers.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier states directly that Jansenists read persecution as the last times and held the Church endures historical tribulation sustained by grace, not snatched away by a rapture; the introduction confirms this persecuted milieu.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Two excerpts state that Jansenists held each soul is judged at death and either enters heaven or undergoes purgatorial purification, with the Augustinus situated within Catholic eschatology.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier explicitly states Jansenists held the reprobate undergo eternal conscious punishment and that the Augustinus foregrounds the massa damnata and eternal punishment of the reprobate.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Pascal and the Augustinus strongly attest an objective moral law grounded in God's eternal truth and rightly formed conscience, but the excerpts do not explicitly describe conscience guided by authoritative Church teaching.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The single excerpt states explicitly that Jansenists read Genesis as six literal creation days and assumed the recent chronology and young earth of the ancient and medieval Church.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier attests Jansenists restricted war to just cause and right intention under Church teaching and opposed holy war, but does not mention legitimate authorization, last resort, or just conduct.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Leaning",
+      "flags": ["scope_or_qualification", "thin_context"],
+      "rationale": "The excerpts attest a rigorist moral law and the Catholic condemnation of same-sex acts, but they expressly leave same-sex acts unaddressed by Pascal and never say attraction itself is sinful, so the composite answer is only weakly supported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "An explicit excerpt states Jansenists held all Scripture infallibly true in whatever it affirms, including history and cosmology, interpreted through the Fathers' literal tradition; the introduction confirms their Catholic biblical scholarship.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Cognet presents the Jansenist Christian life as adoration, interior grace and Port-Royal's ascetic separation from the world, while Unigenitus shows their life of grace within Christ and the Church.",
+      "reviewer_confidence": "high"
+    }
+  ],
+  "overall_notes": "Most recorded answers are explicitly attested in the dossier and rated Certain. Ratings are lower only where the excerpts support part of a composite option or leave a specific qualifier unaddressed, especially on ethics and worship."
+}

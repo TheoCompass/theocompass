@@ -1,0 +1,218 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_013",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Certain",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Tertullian and Irenaeus independently report Marcion's two opposed principles, the good God and the just Creator. Core dualism is firmly attested, though the option's 'evil matter' wording slightly recasts the Creator as an evil force.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Tertullian expressly attacks Marcion's exclusive canon of an edited Luke and ten Pauline letters as his sole trustworthy Scripture. The single hostile excerpt is specific and unambiguous, though it does not detail his view of other authorities.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The dossier infers human-chosen wording solely from Marcion's editorial redaction of Luke and Paul. No Marcionite teaching on inspiration is reported, so this is a thin contextual inference rather than an attested doctrine.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Tertullian shows Marcion's closed apostolic canon admitting no new revelation beyond his edited Gospel and Paul. Cessation follows reasonably from that closed canon, but the dossier states no explicit Marcionite teaching on prophecy's end.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "Tertullian depicts Marcion claiming Paul's Gospel and his own authoritative interpretation against apostolic churches. This supports a divinely commissioned interpreter loosely, but the 'governing body' alternative and formal commissioning language are not evidenced.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Tertullian reports Marcion's docetic Christ whose apparent death displayed the good God's love rather than a penal sacrifice. That supports both a love-display and symbolic reading, though the dossier presents no developed Marcionite atonement doctrine.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Tertullian portrays Marcion's good God giving faith as gift while hearers remain able to reject the Gospel. This directly matches the combined option, though only one hostile excerpt reports it.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Tertullian reports Marcion's justification by faith apart from the Creator's law as gracious acquittal rather than works. The permanent, trust-alone framing is a reasonable reading, though the excerpt does not spell out its permanence.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Tertullian describes Marcionite converts believing the Gospel, repenting, and receiving water baptism for the good God's forgiveness. The rite is directly attested, though one hostile excerpt carries the whole claim.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Tertullian shows Marcion restricting salvation to those who hear and believe the good God's Gospel in this life. Exclusive conscious faith is clearly indicated, though the excerpt does not address every possible alternative.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Tertullian treats Marcionite congregations as organized visible churches claiming to be Christ's body over against Catholic churches. Visible church identity is attested, but 'global institution' and full catholicity are not shown.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Tertullian denies Marcionite churches any apostolic episcopal succession, grounding their authority only in edited texts and Marcion. Their rejection of succession is explicit, though reported through one hostile excerpt.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Tertullian portrays Marcionite believers approaching the good Father directly through Christ and bypassing the Creator and his priests. Direct access through Christ alone is clearly indicated in this single excerpt.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Tertullian records Marcion's break from Roman Catholic fellowship over the Creator God, treating that teaching as fatal error. That exemplifies separation over doctrinal error, though the general normative principle is inferred from one episode.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Tertullian discusses Marcionite baptism as the rite where repentant believers receive the good God's forgiveness and new life. The stated role matches the option directly, though the excerpt's detail is limited.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Tertullian indicates Marcionites baptize adult converts making conscious profession and exclude infants from the rite. Believers' baptism is clearly supported, though one excerpt supplies the evidence.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Tertullian reports Marcionite assemblies as austere and Word-centered, prizing apostolic teaching and reverence over sensory display. The sobriety is clear, though 'objective truth' and strict anti-emotion rules are somewhat inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The dossier reports that Marcionite worship rejected the Creator's material world and used no images, its austere services being aniconic. Avoidance of images is stated directly, though from a single summary excerpt rather than a primary text.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "Tertullian's report of Marcion's closed apostolic canon is taken to leave no place for continuing prophecy, tongues, or healing. That cessationist conclusion is an inference; no Marcionite statement on spiritual gifts is cited.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Tertullian's Against Marcion and On the Flesh of Christ both report Marcion's docetic Christ bringing a heavenly body through Mary as a mere vessel. Two works attest this distinctive claim clearly.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Tertullian describes Marcionite worship invoking only the good God, with Mary and departed saints treated as examples rather than intercessors. Prayer to God alone is indicated, though the excerpt does not detail veneration of saints.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "body_may_not_address_question"],
+      "rationale": "The dossier only states that Marcionite hope escapes the Creator's material world and that a physical pretribulation rapture is foreign. It never says the rapture and tribulation are entirely symbolic; that framing is unsupported inference.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Tertullian reports Marcionites expecting the saved soul's immediate rest with the good God while denying fleshly resurrection. Immediate conscious presence is clearly indicated in this single excerpt.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Tertullian reports Marcion's Creator consigning wicked souls to eternal punishment, from which the good God's Christ saves believers. Eternal conscious condemnation is clearly indicated, though one hostile excerpt carries it.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Tertullian shows Marcion deriving ethics from his edited Gospel and Paul while rejecting the Creator's law and works. Scripture's sufficiency is a reasonable inference, but explicit-commands-alone is not directly stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "body_may_not_address_question"],
+      "rationale": "Tertullian reports Marcion attributing the material cosmos to the Creator's direct work, distinct from the good God. That supports special creation but says nothing about an old universe or rejecting evolution, so the option is largely unaddressed.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The dossier speculates Marcionites would refuse service or leave it to conscience because they reject the Creator's world and wars. It hedges between two options the packet itself combines, with no attested Marcionite teaching on military service.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Tertullian reports Marcionite asceticism forbidding marriage and sexual procreation as entanglement in the Creator's material world. Universal prohibition of sexual intimacy and marriage is strongly indicated, though the excerpt focuses on marriage and procreation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "body_may_not_address_question"],
+      "rationale": "Tertullian shows Marcion rejecting the Creator's Old Testament and treating his edited Gospel and Paul as true revelation. Nothing addresses scientific or historical accuracy as written; biblical inerrancy is inferred from his canon choice.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Tertullian depicts Marcionite piety as rigorous ascetic separation from the Creator's world, pursuing purity and holiness. This matches the option's separation theme, though 'worldly corruption' is the dossier's interpretive gloss.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "Most core Marcionite distinctives are firmly attested, often via Tertullian's hostile reports. Several practical and doctrinal answers are thin inferences, especially rapture, creation age, military service, and biblical inerrancy, rated lower."
+}

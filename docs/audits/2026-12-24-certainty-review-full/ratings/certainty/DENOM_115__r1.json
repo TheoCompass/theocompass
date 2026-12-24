@@ -1,0 +1,218 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_115",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The denomination officially adopts the Westminster Standards, and the BPC Larger Catechism explicitly teaches one God in three distinct, equal, eternal persons. Official confessional teaching leaves no material doubt on this doctrine.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "BPC 'Our Beliefs' formally adopts the Westminster Standards, which name Scripture the only infallible rule of faith and practice and explicitly reject human traditions as binding authority. This is settled confessional doctrine for the body.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "BPC's official 'Our Beliefs' adopts the Westminster Standards, and the dossier attests the denomination's full verbal inspiration and complete inerrancy; an independent summary concurs. The stance is explicit, official and firm.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Westminster Confession 1.1 grounds ceased revelation, and the BPC summary reports cessationist teaching alongside continued belief in God's miraculous acts. The combination is well attested, though the continuation-of-miracles clause rests on less direct official support.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "BPC formally subscribes to the Westminster Standards as subordinate confessions guiding public teaching, and Westminster 1.9-10 places interpretation under Scripture while the church's ordinary teaching ministry serves the Word. The body holds this, with the qualification that Scripture remains supreme.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "BPC officially adopts the Westminster Standards, and Westminster 8.5 expressly describes Christ's death as a sacrifice fully satisfying divine justice and purchasing reconciliation. This is explicit confessional teaching, clearly and firmly held.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "BPC formally adopts the Westminster Standards, whose Confession 3.3 and 3.7 teach unconditional election and God's passing by the rest, leaving them in their sin. The stance is explicit, official and unambiguous.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "BPC adopts the Westminster Standards, and Westminster 11.1-11.2 defines justification as God's free legal declaration received by faith alone on Christ's imputed righteousness. The Confession's teaching also grounds the permanence the option describes, so the body firmly holds it.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "BPC adopts the Westminster Standards, and Westminster chapter 28 calls baptism a sign and seal with grace really conferred in its right use. The broader claim that preaching, baptism and communion all convey saving faith is confessional but not all directly cited.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "BPC formally adopts the Westminster Standards, and Westminster 10.4 states that those lacking knowledge of Christ and unable to believe cannot be saved by any ordinary means. The body consequently holds exclusive salvation through conscious faith in Christ.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "BPC officially adopts the Westminster Standards, whose Confession 25.1-25.2 distinguishes the visible covenant church, including professing families, from the invisible church of the elect. This is explicit confessional teaching held without qualification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "BPC adopts Westminster presbyterian government, which rejects prelacy and any necessary unbroken episcopal succession. Westminster 25.4-25.5 locates the church's apostolic continuity in faithful Word and sacraments rather than a bishop lineage.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "BPC officially adopts the Westminster Standards, and its Larger Catechism expressly teaches that Christ alone is Mediator and believers have direct access to God through Him. This is explicit official teaching with no material qualification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The denomination was founded by a separation from PCUSA over doctrinal apostasy, and its 'Our Beliefs' still reflects that continuing separatist identity. The dossier shows separationist practice, but cites no formal statement defining precisely when separation is required.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "BPC adopts the Westminster Standards, and Westminster chapter 28 calls baptism a sign and seal of ingrafting, regeneration and forgiveness, with grace really exhibited and conferred in its right use. The body holds baptismal grace, though 'saves the elect' is a synthesis.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "BPC officially adopts the Westminster Standards, and Westminster 28.4 requires baptizing infants of believing parents as well as professing adult converts. The practice is explicit confessional teaching and uniform denominational practice.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "BPC adopts the Westminster Standards, which order worship by Scripture's ordinary means while valuing reverent affection; Westminster 21.1 and 21.5 make truth and order regulative. The positive valuation of emotion is strongly implied rather than stated in the cited confessional text.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "BPC officially adopts the Westminster Standards, and its Larger Catechism Q109 expressly forbids making any images of God or Christ for worship or devotion. Westminster 21.1-2 and the catechism leave no ambiguity on the strict image ban.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Westminster Confession 1.1 grounds ceased revelation, and the Ready to Harvest BPC summary reports the denomination is cessationist, not expecting sign gifts while God may still act. The body clearly holds this, though official confessional wording addresses revelation rather than every gift.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Leaning",
+      "flags": ["thin_context", "inference_only"],
+      "rationale": "Westminster 8.2 affirms Christ's conception by the Holy Spirit in the Virgin Mary, supporting her title Mother of God. The dossier says nothing on her later children or prayer to her; those Reformed commitments are plausible but only inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "BPC officially adopts the Westminster Standards; Westminster 32.1 says the righteous are immediately received into heaven and behold God, and the BPC Larger Catechism forbids invoking saints and directs prayer to God alone. Both halves are explicit.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The dossier attests premillennialism and dispensational roots through two historical articles, but never states the denomination's official position on pretribulational removal or a seven-year tribulation. The specific rapture timing is inferred and plausibly varies within the body.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "BPC officially adopts the Westminster Standards, and Westminster 32.1 teaches that the souls of the righteous are immediately received into heaven, made perfect, and behold God's face. The intermediate state described is explicit confessional teaching.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "BPC officially adopts the Westminster Standards, whose Confession 33.2 assigns the wicked to everlasting torment and punishment, and 'Our Beliefs' affirms everlasting judgment. This is explicit, unambiguous confessional teaching.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "BPC's 'Our Beliefs' adopts the Westminster Standards as its doctrinal standard, and Westminster 19 presents God's moral law as the rule of life, expounded through the confessions. The body's confessional ethics follow this pattern clearly.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Westminster 4.1 states God created all things in the space of six days, and BPC's confessional subscription commits it to that wording. The young-earth age and literal twenty-four-hour reading are strongly indicated but not directly documented in this item's dossier.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "BPC officially adopts the Westminster Standards, and Westminster 23.2 states Christians may lawfully serve in a just and necessary war at the magistrate's call. The just-war conditions are the confessional framework, so the stance is firmly held.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "Westminster 24 and the Seventh Commandment confine marriage to one man and one woman and condemn same-sex acts, which BPC officially adopts. The stronger claim that same-sex attraction itself is culpable sin is strongly indicated by the body's conservative ethic but not directly cited.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "BPC adopts the Westminster Standards and is described as affirming full biblical inerrancy, young-earth creationism and a literal six-day view. The dossier strongly supports the stance, though the specific claim that conflicts stem from flawed secular science is not directly quoted.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The BPC summary identifies separatism, personal holiness and rejection of worldly compromise as defining commitments, and the denomination's 'Our Beliefs' adopts the Westminster call to holiness and separation from sin. The stance is strongly attested, though 'primarily' is an interpretive synthesis.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "Almost every item rests on the denomination's formal adoption of the Westminster Standards. Where the option adds specifics beyond the cited confessional text (Mary's later children, rapture timing, emotion's positive role, young-earth age, culpability of attraction, scientific accuracy), I rated lower or flagged the inference."
+}

@@ -1,0 +1,218 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_152",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Deed of Union and Faith and Order statements explicitly affirm Trinitarian doctrine, and the Church's official standards clearly teach one God in three equal, eternal persons.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Official standards name Scripture the supreme rule of faith and practice, and Methodist teaching consistently reads it through tradition, reason and experience, with no material qualification in the dossier.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "Official statements affirm inspiration but deliberately avoid defining inerrancy or verbal dictation. The specific fallibility-on-history and thought-inspiration view is a reasonable Wesleyan inference, not a formally adopted standard.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The Deed of Union's supremacy of Scripture indicates no new canonical revelation, and Methodist teaching closes public revelation with the apostles; continued private guidance is asserted only generally, not officially defined.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Leaning",
+      "flags": ["mixed_or_contested", "scope_or_qualification"],
+      "rationale": "Official Methodist teaching strongly supports Wesley's Notes and Sermons as doctrinal standards, but the local congregation is not the decisive interpreter in a connexional church; the combined answer is only partly supported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Official statements present Christ's death as a sacrifice accomplishing reconciliation for all, and Wesleyan theology clearly teaches universal atonement, but the specific penal-substitution framing is only one strand among several.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Prevenient grace restoring the will so all may freely believe is a defining Wesleyan doctrine, widely attested across Methodist teaching, with the dossier's secondary summary matching this core Arminian commitment.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Official standards affirm justification by grace through faith, and Wesleyan teaching holds that justifying faith must continue, so the conditional standing is well grounded; the precise legal-declaration language is less formally defined.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Wesleyan theology firmly teaches that believers must continue in faith and holiness to the end, so initial repentance and faith followed by perseverance is a clear, well-established Methodist stance.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Methodist statements confess Christ alone as universal Savior while expressing hope that God's mercy reaches those who never heard the gospel; the second half is a strong but not formally defined implication.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The Church is officially described as the visible community of God's people with hidden depths, yet the specific visible-covenant/invisible-elect distinction carries Reformed wording that Methodist standards do not formally define.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "British Methodism has no bishops and is governed by Conference, so it plainly rejects an unbroken episcopal chain as necessary; continuity through faithfully transmitted teaching and ordained ministry fits its established polity.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Methodist teaching clearly affirms Christ as sole mediator and the priesthood of all believers, with Word and sacrament as ordinary means of grace; prayer to departed saints is uniformly rejected.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Methodist statements call schism a grave last resort and stress catholic unity, while acknowledging that conscience bound to Scripture may require separation over serious error; the strong requirement language is qualified by that reluctance.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Official standards call baptism a sign of regeneration and a means of grace rather than automatic salvation, but Wesleyan teaching also values sacramental grace deeply; the exact 'does not save' formulation is slightly sharper than stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Methodist practice consistently baptizes infants of believing parents and adult converts, with later confirmation of the baptismal covenant. Both categories are standard, well-established practice across the denomination.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Wesleyan devotion strongly stresses heartfelt assurance and warm personal experience, while Methodist worship remains ordered and structured; both elements are well attested and held together without tension in the dossier.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Pretty Sure",
+      "flags": ["official_vs_practice_ambiguous", "scope_or_qualification"],
+      "rationale": "Methodist worship centres on preaching, hymnody and the Table, and Protestant standards reject images as aids to devotion; art as mere decoration is permitted, though the sharp 'never a focal point' boundary is more practice than formal rule.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Pretty Sure",
+      "flags": ["official_vs_practice_ambiguous", "scope_or_qualification"],
+      "rationale": "British Methodism generally expects orderly, edifying worship and does not require tongues or healing, while affirming that God may still act miraculously; charismatic renewal within Methodism keeps the precise practice somewhat varied.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context", "scope_or_qualification"],
+      "rationale": "Methodist teaching honors Mary as Jesus' virgin mother and rejects invocation and later Roman dogmas, but the claim that she later had children rests on a general summary rather than binding standards; 'Mother of God' is also loosely used.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Methodist teaching clearly honors Mary and the departed saints as examples and members of the church triumphant, while reserving prayer for God alone through Christ; the dossier gives no contrary signal.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification", "official_vs_practice_ambiguous"],
+      "rationale": "British Methodism teaches no separate pre-tribulation rapture and expects Christ's single return, but the particular claim that tribulation is simply the Church's ongoing experience is a widely held reading rather than a formally defined doctrine.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Methodist teaching holds that believers rest consciously in Christ's presence immediately at death, awaiting bodily resurrection, and has no doctrine of purgatory; this intermediate state is a well-established Wesleyan affirmation.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Pretty Sure",
+      "flags": ["mixed_or_contested", "scope_or_qualification"],
+      "rationale": "Official standards retain final judgment and eternal separation for the impenitent, but the dossier also notes Methodist universal love resisting vindictive readings; unending conscious suffering is therefore held, though with real internal qualification.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Deed of Union grounds Methodist ethics in Scripture as supreme rule, and Wesleyan moral theology consistently applies tradition, reason and experience; both official teaching and scholarship attest this approach clearly.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Pretty Sure",
+      "flags": ["official_vs_practice_ambiguous"],
+      "rationale": "British Methodists widely accept evolution as compatible with faith and reject literal six-day chronology, but the dossier describes general practice and 'many' accepting rather than a formally binding doctrinal standard.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Methodist social teaching combines just-war restraint with support for conscientious objection and personal conscience before God; no single rule obliges service or refusal, though the wider tradition is not purely individualistic.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Pretty Sure",
+      "flags": ["mixed_or_contested", "scope_or_qualification"],
+      "rationale": "The 2021 Conference decision clearly permits same-sex marriage and allows ministers to conduct or enter such marriages, but 'fully affirmed without any restrictions' overstates a contested settlement that includes conscience protections and continuing internal debate.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification", "inference_only"],
+      "rationale": "Official statements direct Scripture toward faith and salvation rather than science, and Methodist scholarship widely allows ancient cosmology and critical study; the stronger claim that the Bible 'contains human errors' is inferred rather than formally confessed.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Methodist teaching joins personal knowledge of Jesus with transforming society through justice and mercy; this personal-and-social holiness pairing is a defining Wesleyan emphasis, clearly reflected in official statements and practice.",
+      "reviewer_confidence": "high"
+    }
+  ],
+  "overall_notes": "British Methodist standards are explicit on Trinity, Scripture, grace, sacraments, church order and personal/social holiness, giving high certainty on most items. More inference is required on precise theories of inspiration, Mary's later children, eschatological details, and the scope of the 2021 same-sex marriage decision."
+}

@@ -1,0 +1,278 @@
+{
+  "role": "evidence",
+  "denomination_id": "DENOM_182",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "evidence_grade": 2,
+      "support": "partial_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "single_source"],
+      "rationale": "A Wikipedia overview notes a mainstream Trinitarian confession alongside congregational freedom on formulation; it never states the three distinct, equal persons formulation, so the specific selected option is only indirectly supported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_01",
+      "evidence_grade": 2,
+      "support": "partial_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The cited Disciples timeline supports Scripture's primacy through the 1809 Declaration and Address, but says nothing about tradition, reason, or experience as aids, leaving the second half of the selected statement unsupported.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["single_source"],
+      "rationale": "The denominational document is described as presenting Scripture as human witness shaped by religious experience and encountered as God's Word, directly covering both selected options; the single summarized secondary witness leaves only minor verifiability gaps.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["single_source"],
+      "rationale": "The identity document explicitly presents public revelation as closed while affirming continuing private guidance, matching both parts of the selected answer directly; only the single summarized witness limits certainty.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["single_source"],
+      "rationale": "The cited material stresses individual conscience and believer's interpretation under Scripture over any authoritative teaching office, which directly supports the individual believer option, though it stops short of saying the believer's interpretation is definitive.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["single_source"],
+      "rationale": "The citation explicitly says Disciples identity literature characteristically interprets the cross as self-giving love inspiring repentance and transformed living, matching the selected answer's display-of-love-that-inspires-change content.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "evidence_grade": 2,
+      "support": "partial_supports",
+      "basis": "indirect",
+      "flags": ["inference_unstated"],
+      "rationale": "The source is said to stress God's gospel invitation and human freedom to accept it, which supports the broad answer, but the stronger claim that people naturally can accept with no special inward work is the reviewer's inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["single_source"],
+      "rationale": "The identity material presents salvation as inward transformation through grace expressed in love and obedient discipleship, directly matching the selected answer's grace, inward renewal, love, and good works; only the single source summary is limiting.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "evidence_grade": 2,
+      "support": "partial_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The source presents personal faith and repentance lived out in ethical compassion rather than sacramental necessity, supporting both selected options in part; their stronger claims, faith alone and ethical living as salvific alternative, are not established.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["single_source"],
+      "rationale": "The citation says the identity material affirms Christ as Savior while trusting God's grace beyond explicit knowledge, supporting inclusivism; the specific 'through no fault of their own' and conscience-seeking details of the option are not addressed.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["single_source"],
+      "rationale": "The source describes the church as a voluntary covenant community organized for social justice and healing mission, directly covering both selected options; the single summarized denominational witness is adequate though not independently corroborated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["single_source"],
+      "rationale": "The citation says church-life material indicates congregational governance and rejection of episcopal apostolic succession as necessary, supporting the answer's denial; the stronger claim that any line of human leaders is irrelevant is only implied.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "evidence_grade": 2,
+      "support": "partial_supports",
+      "basis": "indirect",
+      "flags": ["inference_unstated"],
+      "rationale": "The citation only says identity material presumes direct access through Christ without priestly or saintly mediation; 'presumes' signals an inference rather than an explicit teaching, so the strong sole-mediator claim is partly supplied by the reviewer.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_19",
+      "evidence_grade": 2,
+      "support": "partial_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The source is said to permit separation when it enables faithfulness and justice, supporting the first option; it does not address systemic abuse or oppression specifically, so the second selected option rests largely on inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["single_source"],
+      "rationale": "The identity material treats believer's baptism as testimony to grace already received rather than a saving act, directly matching the selected option's public testimony and no saving grace claims, with only the single summarized source limiting confidence.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_03",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["single_source"],
+      "rationale": "The citation says church-life material affirms believer's baptism on personal profession of faith and excludes infant baptism as normal practice, directly supporting the selected option; the 'regardless of age' nuance is not addressed.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_05",
+      "evidence_grade": 2,
+      "support": "partial_supports",
+      "basis": "indirect",
+      "flags": ["inference_unstated"],
+      "rationale": "The source values heartfelt sincerity within structured, sacramental worship, but the citation itself calls this the 'likely answer on emotion,' flagging a reviewer judgment rather than an explicit stance on emotion's role.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "evidence_grade": 2,
+      "support": "partial_supports",
+      "basis": "indirect",
+      "flags": ["inference_unstated"],
+      "rationale": "A Wikipedia overview attributes to Protestants generally restraint toward images, allowing art but rejecting icons as devotional aids; applying that generalized Protestant position specifically to Disciples is an inference the citation does not document.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "evidence_grade": 2,
+      "support": "partial_supports",
+      "basis": "indirect",
+      "flags": ["single_source"],
+      "rationale": "The Wikipedia overview reports cautious openness to God's action while not expecting prophetic or tongues gifts as normative, matching the selected 'not actively expected, but God may still act' position; it is a general overview rather than a detailed denominational source.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The citation notes Protestant reluctance to venerate Mary while permitting both high and low Mariological opinions; it cannot support two mutually inconsistent selected options, one denying and one affirming Mary as Mother of God.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["single_source"],
+      "rationale": "The identity material honors saints as historical examples while directing prayer to God alone and rejecting invocation of the departed, directly covering the selected answer's honor/prayer distinction; only the single summarized source bounds confidence.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "evidence_grade": 2,
+      "support": "partial_supports",
+      "basis": "indirect",
+      "flags": ["inference_unstated"],
+      "rationale": "The Wikipedia overview attributes to mainline Protestantism generally a symbolic reading of rapture and tribulation rather than future chronology; it does not specifically document a Disciples stance, so applying the generalization is inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "evidence_grade": 2,
+      "support": "partial_supports",
+      "basis": "indirect",
+      "flags": ["inference_unstated"],
+      "rationale": "The citation attributes to mainstream Protestantism generally the hope of immediate conscious fellowship with God after death; it does not specifically document Disciples teaching, so the selected answer rests on a generalized inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The overview says hell is 'either' remedial hope or metaphor; it does not support holding both selected options together, nor the specific claim of purifying fire leading to universal reconciliation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "evidence_grade": 2,
+      "support": "partial_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The citation commends ethical discernment through Scripture, tradition, reason, and experience with love and justice central, covering the first option; the second option's claim that specific biblical rules are secondary to universal mandates is only implied.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["single_source"],
+      "rationale": "The identity material accepts evolution as compatible with faith and views God as guiding the creative process, directly supporting the selected option; it does not address the figurative reading of Genesis days mentioned in the option.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["single_source"],
+      "rationale": "The citation says identity material affirms liberty of conscience on military service, allowing Christians to serve or refuse without binding rules, directly matching the selected option; only the single summarized witness limits confidence.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "evidence_grade": 2,
+      "support": "partial_supports",
+      "basis": "direct",
+      "flags": ["single_source"],
+      "rationale": "A Wikipedia overview notes strong denominational affirmation of same-sex marriage and ordination amid ongoing congregational debate; that supports full affirmation, though as a general secondary overview it is less authoritative than a denominational statement.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "evidence_grade": 2,
+      "support": "partial_supports",
+      "basis": "indirect",
+      "flags": ["inference_unstated"],
+      "rationale": "The Wikipedia overview reflects mainline critical scholarship acknowledging human errors and historical conditioning in Scripture, supporting the answer, but it presents a general mainline stance rather than explicitly attributing critical error-acknowledging study to Disciples.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["single_source"],
+      "rationale": "The identity material defines Christian life as transforming society through justice and embodying God's peaceful reign, directly covering both selected options; the single summarized source is adequate but not independently corroborated.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "Most citations are single Wikipedia overviews or summarized Church for Disciples of Christ documents. Explicit matches on strong-secondary identity material grade 3; generalized, 'presumes/likely' or multi-option items grade lower, especially where selected options conflict."
+}

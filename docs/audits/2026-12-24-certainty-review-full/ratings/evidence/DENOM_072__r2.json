@@ -1,0 +1,278 @@
+{
+  "role": "evidence",
+  "denomination_id": "DENOM_072",
+  "reviewer_label": "r2",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "Schaff's history concerns Roman and Celtic rites and discipline; it only implies shared Nicene orthodoxy. The specific Trinitarian confession rests on the reviewer's inference, so this is partial indirect support.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_overreach"],
+      "rationale": "JSTOR describes Scripture read within living tradition, but not an inseparable, coequal authority. The equation of Scripture, patristic tradition, and synodal authority as one source is supplied only by inference.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_overreach"],
+      "rationale": "The JSTOR volume presents Scripture as authoritative and divinely inspired, but it does not establish verbal plenary inspiration, every-word guidance, or inerrancy. Those strict claims come only from the reviewer's inferred sentence.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_overreach"],
+      "rationale": "The volume says Scripture is authoritatively closed and guidance is sought through monastic discipline; it does not address private messages or revelation. The latter half is carried mostly by the reviewer's inference.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_09",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["citation_mismatch", "inference_overreach"],
+      "rationale": "The cited study examines episcopal consecration and inherited authority in two saints' lives, not who interprets Scripture. The claim about shared early-church consensus is an unexplained inference from that unrelated topic.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_03",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The JSTOR study explicitly reports a cross piety centered on Christ's victory and human restoration, matching both selected options. Specificity about victory over evil powers and perfection is limited, leaving only minor gaps.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The JSTOR summary explicitly describes grace-based cooperation and rejects pure monergism or self-salvation. It does not state God's initiating role or the will's weakened condition, so those parts remain minor inferential gaps.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_overreach"],
+      "rationale": "The JSTOR description supports grace transforming believers and requiring disciplined love and works. It says nothing about lifelong healing or sharing in God's life, so the first selected option remains largely unsupported.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_08",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["inference_overreach"],
+      "rationale": "The JSTOR description covers baptism, Eucharist, faith, and charity as central practices. It does not establish that all are required for salvation, a stronger claim supplied mainly by the reviewer's inference.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_14",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The volume supports mission and a patristic hope for the unevangelized, but Christ's sole saving role and the precise conscience-based exception come largely from the inferred sentence.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "Larsen documents bishops, monasteries, and local churches, supporting a visible episcopal network. Neither source establishes that this is Christ's global body or that each local Eucharist is fully the Church.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["inference_overreach"],
+      "rationale": "The study says apostolic succession was valued in episcopal consecration, not that an unbroken chain was required for a true church. The necessity claim is an overextended inference.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_10",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The JSTOR volume documents priestly sacraments and widespread saints' intercession, supporting mediated grace. It does not establish Christ's unique mediation or the precise heavenly-saint mediation in the selected option.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_19",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "indirect",
+      "flags": ["late_or_secondhand", "inference_overreach"],
+      "rationale": "A Wikipedia account of Whitby shows Celts yielding over Easter and tonsure rather than dividing. It does not establish a normative threshold for separation, so the stated conditions are an unsupported inferential leap.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_02",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The JSTOR summary explicitly assumes baptismal regeneration and sacramental new birth. Washing away sin at the moment of application is not stated, leaving a minor gap around immediacy and remission.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_03",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The volume reflects standard Western practice of baptizing infants and adult converts. This directly covers both recipient classes, though 'infants of believers' and 'unbaptized' converts are only lightly specified.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_05",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The JSTOR study explicitly describes structured prayer and liturgy shaping heartfelt devotion within disciplined communal worship. Both structure and sincerity are covered, with only the contrast against raw emotion left implicit.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The volume shows images and manuscript art used in worship and prayer, but not that they function specifically as focus aids or are deliberately not venerated. The selected option's key qualifications remain inferred.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_08",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["inference_overreach"],
+      "rationale": "The JSTOR description says miracles are expected occasionally and prophecy or tongues are not emphasized. 'Not actively expected' for those gifts is a stronger negative claim, and the key distinction rests on the inferred sentence.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "The volume refers generally to standard Western Marian doctrine and devotion, but does not specify original sin, Theotokos, perpetual virginity, or invocation. All four selected elements depend primarily on the reviewer's inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The JSTOR summary explicitly mentions veneration of saints and their intercession in liturgy. Mary's inclusion and the saints' status as honored members remain implicit, but the core answer is covered.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["inference_overreach"],
+      "rationale": "The JSTOR description reports no pretribulational rapture teaching and stresses present endurance and hope. That absence supports the stance only indirectly; it does not demonstrate the explicit denial or seven-year-tribulation rejection in the selected option.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The volume includes prayer for the dead and takes this to imply intermediate purification. Particular judgment and immediate entry into heaven are absent, so a substantial part of the selected answer remains inferred.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The JSTOR summary explicitly assumes final judgment and eternal punishment. It does not specify that the suffering is conscious, a distinguishing feature of the selected option, so that part remains an inferential extension.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "Penitentials applying Scripture and monastic tradition support Scripture and tradition as sources. Reason, lived experience, and Scripture's primacy are not stated, so they remain inferential extensions of a narrower citation.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_05",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_overreach"],
+      "rationale": "The Irish computus study supports literal creation chronology, not six 24-hour days or a 6,000–10,000-year age. The inferred leap from early chronology to a specific young-earth position is too large.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The JSTOR description assumes Christian warriors may serve within the moral order, supporting permissibility. It does not supply the stringent justice conditions or Augustinian criteria that are central to the selected answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The volume supports punishment of same-sex acts and non-sinfulness of temptation generally. It does not establish that same-sex attraction is the non-culpable temptation, so that linking step remains the reviewer's inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_overreach"],
+      "rationale": "The computus study supports a literal, historical reading of creation chronology. It does not show comprehensive scientific or historical inerrancy, or that modern theories are flawed, so the broader answer is only partially supported.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "MET_04",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The JSTOR summary explicitly identifies ascetic separation and sacramental worship as twin emphases. Both selected options are covered as a broad pattern; 'primarily' and worldly-corruption language remain interpretive but minor.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "Most items pair one broad JSTOR summary with a reviewer inference. Grades reflect how directly that summary states the recorded stance."
+}

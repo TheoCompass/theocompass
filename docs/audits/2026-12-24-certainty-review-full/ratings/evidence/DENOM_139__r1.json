@@ -1,0 +1,278 @@
+{
+  "role": "evidence",
+  "denomination_id": "DENOM_139",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "The inference from Reformation trinitarian inheritance to the selected trinitarian formula is tight and plausible, but it rests on an unsourced reviewer assertion rather than any cited primary or secondary text.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "The inferred statement directly matches the selected sola Scriptura option, but no written source or URL backs the claim that General Baptists rejected creeds and tradition as binding authority.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_overreach"],
+      "rationale": "The citation affirms Scripture as God-breathed and trustworthy for salvation and rejects dictation theory, but it does not support every word being errorless; the stronger selected option exceeds the stated basis.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "The citation supports closure of public revelation and rejection of continuing prophecies, but says nothing about tongues ceasing or miracles continuing; the selected option's second half is unsupported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "The inferred summary explicitly mentions both congregational discernment and individual responsibility, covering both selected options; however, the support is an unsourced reviewer inference, not documented evidence.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_03",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "The citation affirms Christ's atoning death for sin and victory over death and evil, covering both options broadly; penal substitution's legal-penalty and divine-wrath elements remain unmentioned and the basis is unsourced inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "indirect",
+      "flags": ["single_source"],
+      "rationale": "Schaff's strong secondary chapter reports General Baptist rejection of unconditional election and an Arminian soteriology preserving free response; the specific claim that grace restores the will is a small, reasonable contextual step.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "The inferred statement tracks the selected option almost verbatim, making justification conditional on persevering faith; it is a tight inference but rests on an unsourced reviewer summary with no cited text.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_08",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "The inference from General Baptist warnings about falling away to required initial faith plus persevering discipleship is coherent and matches the option, but no written source is cited to sustain the premise.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_14",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "The claim of explicit faith in Christ alone with no universalist hope supports the selected exclusivist option by implication, though it does not directly address opportunity after death; the basis is unsourced inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "The inferred statement closely mirrors the gathered, covenant-community option, but it is only an unsourced reviewer assertion rather than a cited confession or historical source.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "The rejection of episcopal succession and grounding of ministry in Christ's call and congregational recognition directly supports the option, yet the citation is only an unsourced inference.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_10",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "The inferred statement explicitly denies priestly mediation and affirms every believer's direct access through Christ alone, tightly matching the option, but no primary or secondary source is cited.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_19",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "The inferred summary supports separation over tolerated serious doctrinal error, largely matching the option, but it does not address official teaching and is unsupported by any cited source.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "The inference states baptism is a public testimony of faith and repentance already given by grace, not regeneration, closely matching the option, but it remains an unsourced reviewer assertion.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_03",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "The inferred statement restricts baptism to personal confession and rejects infant baptism, closely matching the selected option, but no written source or historical citation supports the claim.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "The citation supports scripture, reason and order governing worship, but only implies that heartfelt emotion is welcome and does not address clear teaching; it is also an unsourced inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "The inferred claim that images and crucifixes were rejected in worship supports the option's core, but the selected option extends strict avoidance to all religious images everywhere, including the home, which is not covered.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "The statement that apostolic gifts closed with the New Testament and continuing revelation was rejected supports the cessationist option, but it is an unsourced reviewer inference with no cited text.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_20",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "The citation supports rejecting invocation and elevated Marian devotion, but it calls Mary the virgin mother and never addresses her having other children; a key part of the selected option is unsupported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "The inferred summary affirms the saved dead are conscious with Christ and rejects invoking saints as mediators, matching both parts of the option, yet no written source is cited.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "The statement supports expecting Christ's return without a pretribulation rapture and tribulation as present or future, loosely covering both selected options, but their differing specifics remain unaddressed and the basis is unsourced.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "The claim that General Baptists expected believers to be consciously with Christ at death rather than sleeping directly matches the option, but it is an unsourced reviewer inference.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "The inferred statement affirms eternal conscious punishment for the impenitent rather than annihilation, closely matching the selected option, but no cited written source substantiates the claim.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "The inference supports seeking explicit New Testament commands and principles and rejecting human tradition as an equal rule, mostly matching the option, though the claim that Scripture alone suffices slightly exceeds the stated wording.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "The inferred statement affirms literal history, recent six-day creation and plain-sense reading, closely matching the option; the specific 6,000-10,000-year range is not stated, and no source is cited.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_06",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "single_source", "late_or_secondhand"],
+      "rationale": "The thesis reportedly notes a pacifist strand alongside other stances on war and the magistrate; it cannot support both mutually exclusive selected options simultaneously and rests on one thesis witness.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_overreach"],
+      "rationale": "The citation supports Scripture forbidding same-sex acts and norming male-female marriage, but not the option's stronger claim that same-sex attraction itself is culpable sin; that extension is an unsupported inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "The inferred assertion that Scripture is fully accurate on history and science matches the selected inerrancy option closely, but it is an unsourced reviewer summary with no cited text.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "MET_04",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "The inferred statement stressing new birth, holiness and separation from worldly corruption and superstition closely matches the selected option, but it rests on an unsourced reviewer assertion.",
+      "reviewer_confidence": "high"
+    }
+  ],
+  "overall_notes": "Most items rely on bare inferred reviewer summaries without written sources: tight matches graded 2, partial or overstated ones 1. Only two items cite a named secondary source; the thesis cannot support both mutually exclusive warfare options."
+}

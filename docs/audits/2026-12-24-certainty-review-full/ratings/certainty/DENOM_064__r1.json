@@ -1,0 +1,218 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_064",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Two official Coptic faith statements from the Diocese of Pennsylvania and the Austrian church confess one God in three distinct, equal persons, matching the selected option with no material doubt.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Multiple Coptic sources present Scripture and Tradition together, with the first three ecumenical councils, as the Church's authority, and keep Scripture within the Church's living Tradition, matching this inseparable-authority answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Leaning",
+      "flags": ["thin_context"],
+      "rationale": "The dossier affirms Scripture as divinely inspired and read through Tradition, but never addresses verbal inerrancy or thought-only inspiration. The combined options sit in some tension, leaving the specific stance only weakly indicated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context"],
+      "rationale": "One Coptic faith summary treats public revelation as complete with the apostles, clearly supporting closure. It does not address whether God still grants private guidance to individuals, leaving that secondary clause unverified.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Both a national church faith summary and a parish summary attribute definitive interpretation of Scripture to the early Church's Tradition, councils, Fathers and Creed, directly matching the selected option.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Two official church statements present Christ's death as triumph over death and sin and as healing or restoration of human nature, jointly supporting both selected options in Coptic soteriology.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier directly describes Coptic soteriology as making grace primary while genuine human freedom cooperates in repentance and obedience, matching the synergistic answer. Despite a single excerpt, the characterization is explicit.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Coptic faith summary places justification within the sacramental Tradition as healing and sharing in divine life, and a Coptic salvation essay describes lifelong growth into Christ rather than a legal verdict, matching the answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "A Coptic salvation essay presents faith, baptism, communion and active love as the sacramental path of union with Christ, directly matching the recorded answer's combination of faith, love and sacramental participation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The Diocese confesses Christ as unique Saviour while commending God's mercy toward the unevangelized, and the essay grounds salvation in Christ alone while leaving others to divine mercy. The universal clause is qualified and not tightly defined.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Diocese describes the Coptic Church as the apostolic Church founded by St Mark, a visible worldwide communion, while the Oriental Orthodox statement presents the visible communion of local churches sharing the first three councils.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Two official sources trace the Coptic Church's apostolic foundation and unbroken episcopal succession from St Mark, strongly implying the requirement. The excerpts attest succession as practiced rather than explicitly stating it is necessary for a true church.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Official and encyclopedic sources clearly attest mediation of Christ's grace through the ordained priesthood in confession. The excerpts do not address the heavenly saints' intercession included in the combined answer.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The Coptic faith summary bounds the Church by Scripture, Tradition and councils, implying separation only when that faith is abandoned. The specific criterion of fully losing Gospel, baptism and communion is an inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Diocese's official faith statement teaches one baptism for remission of sins, baptismal regeneration and new birth through water and Spirit, directly supporting the claim that baptism itself conveys grace.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Coptic faith summary presents infant baptism and converts' baptism as the ordinary entrance into the Church's sacramental life, squarely matching the recorded answer's two recipient categories.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The Diocese describes Coptic worship as an ordered, reverent Eucharistic liturgy centered on Christ, supporting structured reverence. The dossier does not address emotional expression or inward warmth, leaving part of the combined answer unsupported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier states directly that Coptic churches venerate flat icons and wall paintings as windows to heaven while avoiding statues in worship and devotion, matching every element of the selected option.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The dossier describes apostolic charismatic gifts as confessed yet marginal in Coptic spirituality, which centers on sacraments, monasticism and liturgy. That supports gifts being not actively expected while God may still act.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The Coptic faith summary clearly presents Mary as Theotokos, ever-virgin, honored and invoked. It does not mention her being born with ancestral sin, so one clause of the combined answer rests without direct attestation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "An official Coptic faith summary affirms the communion of saints and the faithful asking Mary and the departed saints for their intercession, exactly matching the recorded answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "A Coptic church beliefs page presents an amillennial hope with no pretribulational rapture, treating tribulation as the Church's ongoing experience. That directly matches the selected option despite being a single source.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "Coptic practice of praying for the departed on the third, seventh and fortieth days, trusting souls rest with Christ, implies conscious presence after death. The excerpt does not explicitly address immediacy or any further purification.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier states Coptic theology holds hell as eternal separation from God for the wicked, directly supporting eternal condemnation. It stresses divine mercy and prayers for the dead, and conscious suffering is implied rather than stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Leaning",
+      "flags": ["thin_context", "scope_or_qualification"],
+      "rationale": "The single Coptic faith excerpt grounds ethics in Scripture and Tradition as interpreted by councils and Fathers. It does not mention an innate moral order or conscience, so the primary source described in the answer is only weakly supported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The Diocese's statement confesses God as Creator but only says this is compatible with an old universe and special creation. That compatibility gloss is an inference, not an explicit Coptic teaching on the age of the universe.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Leaning",
+      "flags": ["thin_context", "inference_only"],
+      "rationale": "The dossier notes the Coptic Church does not forbid military service and honors soldier-martyrs, while its monastic ideal counsels peace. The specific just-war conditions in the selected option are not stated or clearly traced to Coptic teaching.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier states Coptic teaching rejects homosexual practice as contrary to Scripture and calls the unmarried to chastity. It does not explicitly say same-sex attraction itself is a non-sinful temptation, though the acts-attitude distinction is implied.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Both sources treat Scripture as read through Tradition and the Fathers and apparent scientific conflicts as matters of ancient idiom, supporting harmonization by adjusting interpretation. Neither states the both-true principle explicitly.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Two Coptic sources present the Christian life as sacramental communion and growth into divine life through the Church's rites, worship and mysteries, directly matching the selected answer's emphasis on receiving grace through holy rites.",
+      "reviewer_confidence": "high"
+    }
+  ],
+  "overall_notes": "Coptic Orthodox stances are strongly attested on creed, sacraments, liturgy, Mary and the saints. Specific ethical, scientific and eschatological details often rest on single summary statements or inference, and were rated lower for that reason."
+}

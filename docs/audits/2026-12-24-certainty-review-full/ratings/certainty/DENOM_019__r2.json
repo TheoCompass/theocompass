@@ -1,0 +1,218 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_019",
+  "reviewer_label": "r2",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The Alogi's rejection of John's Logos suggests an undivided God, and modalism fits better than symbolic Trinitarianism, but the dossier offers only inference, with no direct statement of their doctrine of God.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Epiphanius reports the Alogi receive both Testaments while rejecting John and Revelation as forgeries, showing scriptural authority; their use of reason and tradition alongside it is inferred rather than directly attested.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "Accepting the other Gospels as apostolic and Spirit-guided implies a high view of inspiration, but verbal inerrancy is not attested; the dossier itself calls this an implication rather than a stated Alogi doctrine.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context"],
+      "rationale": "Epiphanius reports the Alogi denied continuance of spiritual gifts and opposed Montanist prophecy, directly indicating cessationism; doubts about whether the group existed are noted but do not erase the attestation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Their testing of John's apostolic authorship by internal inconsistency and chronology shows reasoned examination overriding church acceptance, though the broader claim that conscience and modern knowledge are final interpreters is an inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The Alogi rejected only John's Logos and retained the second-century Paschal faith in Christ's death as victory over death; this is only contextual inference, with no direct Alogi statement on atonement.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "Opposition to Montanist prophecy and retention of church repentance suggest grace-enabled human cooperation, but the specific synergist formula is inferred from general second-century piety rather than Alogi teaching.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "Retention of the church's discipline of repentance and good works suggests justification as transforming grace, yet the dossier explicitly builds this from common second-century practice, not from Alogi statements.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The Alogi retained baptism, Eucharist and moral repentance while rejecting John's Gospel, so the sacramental saving path is fairly strongly implied, though the full combination of faith, love and sacraments is reconstructed.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "Accepting the Synoptic Christ while rejecting the Logos implies salvation through Jesus alone, but exclusivity is an inference from general second-century Christian conviction rather than a specific Alogi claim.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "Testing Revelation by whether Thyatira had a church implies belief in a visible historical society, yet the inference to the Church as Christ's body is thin and derivative, resting on one indirect implication.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The Alogi remained within ordered Asian churches and quarreled over John's books rather than episcopal succession, implying acceptance of apostolic succession as the normal pattern, though this is an argument from silence about bishops.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "As second-century churchgoers served by bishops and gathered worship, the Alogi most likely saw Christ as sole mediator through the Church's ministry, but this is inferred from general setting, not their writings.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "Their resistance to forged apostolic books and Montanist prophecy implies separation for significant error, but the Alogi stayed within existing churches, so the inference to formal separation is strained and thin.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Retention of the church's baptismal washing as forgiveness of sins fairly strongly indicates baptismal regeneration, though the specific claim that new birth occurs at the moment of water is inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The dossier says the Alogi probably retained infant baptism alongside converts' profession, an explicitly tentative inference from second-century practice, so the recorded answer is only leaning-level certain.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Opposition to Montanist ecstasy and rational judging of scripture directly imply sober, ordered, word-centred worship, but the strict exclusion of emotion and feelings is an extrapolation from that opposition.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "Second-century churches were broadly aniconic and the Alogi's biblicism gives no place for icons, but no source addresses their attitude to images, so this rests on general context and silence.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context"],
+      "rationale": "Epiphanius reports the Alogi denied the continuance of spiritual gifts and opposed Montanist prophecy, fairly directly attesting cessationism, though the source is hostile and details of their position are secondhand.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "Their Logos-less Christology and preference for the Synoptics leave Mary as Jesus' natural mother, honoured but not invoked; the claims about other children and rejection of Theotokos are inferred, not attested.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The dossier infers that the Alogi honoured apostolic witnesses like other second-century Christians while directing prayer only to God; no Alogi text confirms their practice toward Mary or departed saints.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "Rejecting Revelation as forged and resisting Montanist crisis-prophecy implies tribulation was present testing, but the Alogi's positive eschatology is unknown, so denying a future rapture is an inference from rejection of the book.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The dossier explicitly grounds immediate conscious rest with God in the wider catholic hope rather than distinctive Alogi teaching, making it a contextual inference with no direct attestation for this group.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "Shared second-century expectation of eternal punishment for impenitent sinners is inferred for the Alogi, with no distinctive or directly attributed statement, so the level reflects contextual probability only.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The Alogi accepted the churches' moral teaching while testing scripture by reason and experience, supporting this composite view of ethical authority, though the precise weighting of tradition, reason and experience is inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The dossier reasons from precritical second-century literal reading and the absence of any allegorical approach, an inference from general context rather than Alogi teaching; a young, recent creation adds further unstated specificity.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "The dossier says military service was left to conscience, supporting A05, but the recorded answer combines five options including pacifism and just war; this breadth reflects no firm Alogi rule rather than a clear stance.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "Retention of apostolic condemnation of same-sex acts is contextually inferred, and the distinction between non-sinful attraction and sinful acts is a later formulation not attested for the Alogi, so certainty is limited.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The Alogi applied internal criticism to John's authorship, but the claim that the Bible contains human errors and needs modern critical study is a modern position only loosely inferred from that authorship critique; the dossier is thin.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Leaning",
+      "flags": ["inference_only"],
+      "rationale": "Their main concern was the apostolic authenticity of the Church's scriptures and excluding forged books, which implies doctrinal correctness mattered centrally, though the broader description of the Christian life is an inference.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "Alogi data is almost entirely secondhand (Epiphanius, Wikipedia, Catholic Encyclopedia). Most answers are reconstructed from general second-century catholic practice rather than Alogi-specific evidence, so ratings stay at Leaning/Pretty Sure."
+}

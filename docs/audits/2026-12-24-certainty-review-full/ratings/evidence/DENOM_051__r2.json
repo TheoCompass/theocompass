@@ -1,0 +1,278 @@
+{
+  "role": "evidence",
+  "denomination_id": "DENOM_051",
+  "reviewer_label": "r2",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Both citations explicitly affirm Trinitarian faith: Wikipedia notes ICAB's Catholic creeds, and the sister church's Fe y Doctrina affirms the three ecumenical creeds. The sister-church witness is slightly indirect for ICAB itself.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Fe y Doctrina explicitly locates Scripture and tradition under episcopal interpretation, and Macedo confirms ICAB retained Catholic teaching authority while rejecting papal supremacy. Together they directly cover the selected option, though neither is an ICAB primary document.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach", "no_usable_source"],
+      "rationale": "Only an inferred row, with no written source. It asserts ICAB retains Catholic inspiration doctrine while defining no inerrancy, then speculates that both selected options fit. The step from silence to two specific positions is unsupported.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_07",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach", "no_usable_source"],
+      "rationale": "The sole basis is an inference with no cited document. That ICAB treats the apostolic deposit as complete does not establish closed public revelation, and the private-guidance element is asserted rather than derived. Thin support.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_09",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Fe y Doctrina places interpretive authority in bishops and common tradition, and Macedo confirms retained episcopal teaching authority. Both selected options are covered, though the early-church agreement option is supported only through the broader tradition language.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "One citation about the Mass as atoning sacrifice mentions satisfaction and victory over sin and death, which at best touches honor-restoration and Christus Victor. Penal substitution is barely addressed, and the link to Christ's death is indirect.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach", "no_usable_source"],
+      "rationale": "The item rests entirely on an uncited reviewer inference about Catholic sacramental grace and free cooperation. No ICAB or sister-church document is cited, so the conclusion about the weakened will is asserted without evidence.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_07",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Fe y Doctrina is cited as treating justification as inward renewal through grace, expressed in love and good works rather than legal imputation. That directly matches the selected option; the only gap is reliance on a sister church's summary.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_08",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Fe y Doctrina is cited as requiring faith working through love, together with baptism and the Eucharist, for salvation. This explicitly covers all elements of the selected option, though the source is a sister church summary.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_14",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "single_source"],
+      "rationale": "Wikipedia is the sole source, noting ICAB's religious pluralism and openness alongside Christ as Savior. Inclusivism and the 'may reach' qualification are inferred from that openness rather than stated, a secondary-source inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Fe y Doctrina describes the Church as Christ's body visible in the episcopate and sacramental fellowship, while Macedo confirms ICAB's visible churchly structure. Nothing explicitly addresses global scope, but the visible-body claim is directly supported.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_09",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Wikipedia records ICAB's claimed apostolic succession through its bishop lineage, and Derond's study examines those succession claims and sacramental validity. Both support the practice and claim, though the stronger requirement for a true church is inferred.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_10",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Fe y Doctrina is cited as upholding Christ as sole mediator ordinarily acting through the ordained priesthood and the communion of saints. That directly covers both halves of the selected option, with only the sister-church mediation as a minor gap.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_19",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "Macedo and Presbiteros recount ICAB's historical break from Rome over papal errors and Duarte Costa's excommunication. These show the specific case, not a general principle that separation is required whenever a church tolerates serious doctrinal error.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Fe y Doctrina lists baptism among sacraments conferring regeneration and remission of sin, and Derond confirms ICAB's ex opere operato sacramental theology. This directly supports the stance; the precise 'moment the water is applied' detail is only implied.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_03",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach", "no_usable_source"],
+      "rationale": "Only an uncited inference that ICAB retains Catholic infant baptism with godparents. It gestures at seven-sacrament practice and statutes without citing them; the adult-converts element and the claim about proper recipients are simply asserted.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "single_source"],
+      "rationale": "One secondary Wikipedia item notes inculturated Masses blending local emotion and culture within structured Catholic liturgy. This indirectly touches both options, but says nothing explicit about sincerity or truth and order leading.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "Fe y Doctrina merely presupposes Catholic use of images and sacramentals, and a Marian study documents images of Our Lady in worship. Neither distinguishes flat images from statues or explicitly affirms both as honored focal points of devotion.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach", "no_usable_source"],
+      "rationale": "An entirely uncited inference: openness to Spiritist and Afro-Brazilian settings supposedly permits healings and charisms, while liturgy expects them occasionally. It never establishes that prophecy and tongues are not expected or pursued, so the selected stance remains asserted.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_20",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Fe y Doctrina is cited as affirming Mary's Immaculate Conception, divine motherhood, perpetual virginity and invocation, and a Marian study documents devotional use. All four elements of the selected option are explicitly covered, from credible secondary sources.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_21",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["single_source"],
+      "rationale": "A peer-reviewed Marian devotion study documents ICAB's invocation of Mary and saints as intercessors in popular Catholic devotion. This directly supports the selected option, though it is a single secondary source focused on devotion.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["no_usable_source"],
+      "rationale": "Only an inference, but reasonably structured: ICAB inherits Catholic amillennial liturgy with no pretribulation Rapture, so tribulation is the ongoing experience. The conclusion follows if the stated inheritance premise holds, though no source documents it.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach", "no_usable_source"],
+      "rationale": "The inference from Catholic liturgy praying for the departed to immediate particular judgment and purification is thin. Prayer for the dead may imply purgatory, but immediate judgment after death is not shown to follow, and no source is cited.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["no_usable_source"],
+      "rationale": "The reviewer infers eternal hell for the unrepentant from ICAB's Catholic inheritance, while noting pluralism softens its emphasis. That is a coherent but uncited inference; the softening admission also leaves how firmly this is held unclear.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Fe y Doctrina grounds moral decisions in natural law and conscience guided by church teaching, and Presbiteros links Duarte Costa's social ethics to Catholic moral principles. Together they directly support the innate-order and ecclesial-guidance elements, though the second source is contextual.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_05",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach", "no_usable_source"],
+      "rationale": "The only basis is an uncited inference that ICAB has no literal six-day creation test and accepts modern science. Even granting that, guided evolution and figurative Genesis days are additional specific claims the reviewer does not document.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["no_usable_source"],
+      "rationale": "An inference from ICAB's Catholic inheritance of just-war teaching, moderated by its social gospel's stress on peace and justice. The conclusion follows plausibly from the asserted premise, but no citation documents the premise or ICAB's actual teaching.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["no_usable_source"],
+      "rationale": "An inference from Catholic natural-law sexual ethics supposedly remaining normative for ICAB. The specific distinction between attraction as non-sinful temptation and acts as sinful is a standard Catholic formulation, yet the packet cites no source to anchor it.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "no_usable_source"],
+      "rationale": "The uncited inference says ICAB's Catholic-trained bishops read difficult passages contextually and Genesis theologically. That partially suggests the ancient-accommodation option but does not state it, and harmonization with science is barely touched.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Fe y Doctrina presents the Christian life as receiving grace through the seven sacraments and liturgical worship, and Presbiteros describes social mission as flowing from sacramental and pastoral life. Both citations directly support the primacy of the Church's rites.",
+      "reviewer_confidence": "high"
+    }
+  ],
+  "overall_notes": "ICAB's own contemporary primary documents are absent; most support comes from a sister church's Fe y Doctrina, Wikipedia, and secondary studies. Directly documented items rate 3, five partly indirect items 2, and the twelve uncited inferred-only items 1–2."
+}

@@ -1,0 +1,278 @@
+{
+  "role": "evidence",
+  "denomination_id": "DENOM_154",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The official AME 'Our Beliefs' page presents the Apostles' Creed and Twenty-Five Articles, which explicitly confess the Trinity; this directly matches the selected option of one God in three equal persons.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The official Twenty-Five Articles explicitly affirm Scripture as the primary rule of faith and practice; the quadrilateral terms (tradition, reason, experience) rest on a reviewer's inference about Wesleyan heritage rather than a written citation.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_overreach"],
+      "rationale": "The cited Articles and paraphrase affirm Scripture's sufficiency for faith but never address inerrancy or historical and scientific error; the dossier gives no basis for either selected option, which also stand in tension with each other.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["inference_unstated", "partial_coverage"],
+      "rationale": "Scripture's sufficiency is explicit, but closure of public revelation is inferred from what the Articles omit, and continuing private guidance has no cited support at all; the packet supplies only a reviewer's inference for that second half.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["inference_unstated", "partial_coverage"],
+      "rationale": "The citations establish the Creed and Twenty-Five Articles as AME doctrinal standards, but no cited text says these confessions authoritatively summarize Scripture's essential meaning or that the church's teaching ministry definitively interprets it.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The AME standards explicitly affirm Christ's death as a sacrifice for the world's sins, supporting the substitution option; they provide no support for the moral-demonstration option, which denies direct payment for sins.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["inference_unstated", "partial_coverage"],
+      "rationale": "The Articles are described only as assuming grace-enabled human response rather than rigid predestination; prevenient grace restoring the will so sinners freely choose is supplied by an inferred Wesleyan-Arminian statement, not by a cited text.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["inference_unstated", "partial_coverage"],
+      "rationale": "The Articles explicitly teach justification by faith alone through Christ's merits, supporting the core; the conditional, losable nature of that declaration rests solely on an inferred Wesleyan statement about continuing faith and falling from grace.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["inference_unstated", "partial_coverage"],
+      "rationale": "The Articles teach salvation by faith with repentance and holy living as fruit, and Yale notes sanctified living; that perseverance is required to remain saved is an unstated inference, since fruit is not the same as condition.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "Citations affirm Christ as sole Savior and a missionary gospel, but say nothing about the unevangelized or the necessity of conscious faith; the two selected options contradict each other on that decisive point and neither is supported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The official Twenty-Five Articles define the visible Church by pure preaching of the Word and rightly administered sacraments, and the Allen Chapel paraphrase repeats that Wesleyan definition; both directly state the selected option.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["inference_unstated", "partial_coverage"],
+      "rationale": "The 1817 Discipline evidences Richard Allen's episcopal order and discipline, but no cited text denies unbroken apostolic succession or grounds continuity in faithful teaching through ordained leaders; that ecclesiology comes only from the reviewer's inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The official Articles explicitly affirm Christ as sole mediator between God and humanity; direct access for every believer without priestly mediation follows closely as a corollary, and the inference notes AME lacks priestly absolution or Marian intercession.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_19",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "indirect",
+      "flags": ["inference_overreach", "single_source"],
+      "rationale": "Yale recounts one historical episode, Richard Allen's withdrawal over racial discrimination, but the general norm that systemic abuse or injustice justifies separation is a large inference from that precedent, not a stated teaching; the secondary profile alone carries it.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The official Articles explicitly describe baptism as a sign of regeneration, received by faith rather than as automatic salvation; the additional claim that it seals God's promise to believers is not stated in the cited material.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_03",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The official Articles and church practice are recorded as including infant baptism and adult converts, and the Allen Chapel paraphrase likewise describes infants and believing adults as proper recipients; both citations directly match the selected answer.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_05",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["inference_unstated"],
+      "rationale": "The official page is said to value ordered liturgy, hymnody, and preaching alongside heartfelt Methodist devotion, which supports both elements loosely; the specific claim that heartfelt sincerity is required within a structured service is the reviewer's synthesis, not a quoted standard.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The Articles explicitly reject adoration of images and relics in worship, covering the prohibition on devotional use; the allowance of art as decoration is only implied by the inference about plain AME furnishings, not stated in the cited text.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "indirect",
+      "flags": ["inference_unstated", "partial_coverage"],
+      "rationale": "The simplified Articles are described only as cautious about extraordinary gifts while stressing holiness and conversion; neither silence on tongues nor the claim that God may still heal is stated, so the selected distinction rests on a largely unexplained Methodist inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["inference_unstated", "partial_coverage"],
+      "rationale": "The Creed supports the Virgin birth, and absence of later Marian dogmas weakly supports not praying to her; the specific claims that she is Theotokos, had later children, and is not invoked depend on the reviewer's inferred Methodist summary.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The Articles explicitly reject invocation of saints and relics and direct prayer to God through Christ alone, matching the prayer clause; honoring saints as examples is supported only by the reviewer's inference about the cloud of witnesses.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["inference_unstated", "partial_coverage"],
+      "rationale": "The Articles affirm Christ's single return and judgment, from which rejection of a dispensational rapture is inferred; the positive claim that tribulation is the Church's ongoing experience rests only on the reviewer's appeal to Methodist amillennial and postmillennial instincts.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["inference_unstated", "partial_coverage"],
+      "rationale": "The Creed affirms resurrection and eternal life with Christ but does not specify an intermediate state; immediate conscious presence after death is supplied only by the reviewer's inferred Methodist statement and funeral practice, so the timing remains an inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The official Articles affirm final judgment and eternal punishment for the impenitent, supporting eternal condemnation; conscious suffering is only loosely implied, since the inferred preaching summary emphasizes eternal exclusion from God's presence more than literal fire.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["inference_unstated", "partial_coverage"],
+      "rationale": "The Articles and Discipline ground moral teaching in Scripture and Wesleyan tradition, and Yale notes social holiness; reason and experience as interpretive lenses are not cited, so the full quadrilateral basis remains partly the reviewer's inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated", "partial_coverage", "single_source"],
+      "rationale": "The only specific support is an inferred claim that AME leadership largely accepts evolution and reads Genesis theologically, while admitting a conservative minority; the Yale profile mentions modern theological education but says nothing about evolution or Genesis.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["inference_unstated", "partial_coverage"],
+      "rationale": "The Articles permit obedience to lawful government and defensive war under authority, broadly supporting just-war participation; the specific conditions of just cause, last resort, just conduct, and reluctant restraint are not stated but supplied by the reviewer's framing.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["inference_unstated", "partial_coverage"],
+      "rationale": "The 1884 Discipline supports a norm of chastity and heterosexual marriage, which implies disapproval of same-sex acts; the distinction between non-sinful orientation and sinful acts, and the call to compassion, is only a reviewer's inference absent any cited text.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["inference_unstated", "partial_coverage"],
+      "rationale": "The Articles support Scripture's sufficiency for salvation, from which figurative or accommodated readings are inferred; neither ancient-worldview accommodation nor harmonization with established science is stated in a written source, only a reviewer's Wesleyan inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The 1817 Discipline evidences founding emphasis on discipline, education, and social uplift, supporting social transformation; Yale's profile notes evangelistic mission and social justice, covering both options, though the claim that either is primary remains the reviewer's synthesis.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "Most Trinitarian, ecclesial, sacramental, and moral-boundary answers have direct official support. Repeated weaknesses are Wesleyan quadrilateral details, eschatological timings, creation/evolution, and sexual-orientation distinctions, where the packet relies on reviewer inferences without a written AME source."
+}

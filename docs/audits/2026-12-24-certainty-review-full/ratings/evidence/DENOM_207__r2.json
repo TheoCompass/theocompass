@@ -1,0 +1,278 @@
+{
+  "role": "evidence",
+  "denomination_id": "DENOM_207",
+  "reviewer_label": "r2",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Masorti Journal and JTA both describe COG&SOC as retaining Trinitarian belief, which directly matches the selected option. However, the evidence covers only this Christian-aligned branch of a diverse movement, not Black Hebrew Israelites generally.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Masorti Journal and Encyclopedia.com both explicitly place final interpretive authority in Crowdy's prophetic calling and subsequent leaders, matching the selected option. The support concerns COG&SOC specifically rather than the whole movement, a moderate coverage gap.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["inference_overreach"],
+      "rationale": "Reverent use of both Testaments and a Bible-centered identity suggest high regard for Scripture, but neither citation states plenary verbal guidance, inerrancy, or that every word is divinely ensured. The specific inspiration model is the reviewer's inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["inference_overreach", "partial_coverage"],
+      "rationale": "Crowdy's 1892 calling and Ben Ammi's revelation show prophecy claimed in modern times, so continuation beyond the apostolic age is plausible. Yet neither citation establishes that authoritative prophecy continues today as an ongoing practice.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Masorti Journal explicitly locates interpretive authority in Crowdy and COG&SOC leadership, and Wikipedia attributes revelatory authority to Ben Ammi. Both secondary sources support the chosen answer, though coverage is limited to these two groups.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "indirect",
+      "flags": ["inference_overreach"],
+      "rationale": "Christian roots and New Testament use do not establish penal substitution, one theory among several. The citations assert only a general Christian profile and then leap to Christ bearing legal penalty and divine wrath.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_06",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "indirect",
+      "flags": ["inference_overreach"],
+      "rationale": "Bible-obedient and covenant-obedience themes do not show that humans naturally can accept the Gospel without any special inward work of God. The key claim about human capacity is entirely the reviewer's inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["inference_overreach"],
+      "rationale": "Torah observance alongside Christian faith makes a grace-plus-obedience soteriology plausible and gives partial support. However, neither source states that grace is merely foundational or that strict obedience completes justification, so the systematic formula is inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["inference_overreach"],
+      "rationale": "Sabbatarian law-keeping and covenant obedience show that works matter, giving some support for perseverance. But neither citation says initial faith must be sustained to the end to remain saved; that condition is inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "indirect",
+      "flags": ["inference_overreach"],
+      "rationale": "Christian alignment and Christian founders do not establish that conscious faith in Christ is the only path, nor that no post-mortem chance exists. The exclusivist claim goes well beyond the general Christian profile cited.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["inference_overreach", "partial_coverage"],
+      "rationale": "Sources describe COG&SOC as a restored church founded through Crowdy's calling, supporting the restoration claim. They stop short of asserting it is God's one true Church, and group-specific evidence cannot cover the diverse movement.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Masorti Journal explicitly describes Crowdy's calling as restoring lost authority and rejecting unbroken episcopal succession, directly matching the answer. Encyclopedia.com adds prophetic restoration. Coverage is still largely limited to COG&SOC.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "indirect",
+      "flags": ["inference_overreach"],
+      "rationale": "General Christian alignment and Christian foundations do not establish Christ's sole mediation or direct access for every believer. Nothing cited addresses priests, institutional structures, or departed saints; the answer is imported rather than supported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_19",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["inference_overreach", "partial_coverage"],
+      "rationale": "Separatist restorationist identity supports leaving fallen churches, and Crowdy's distinct church supports separation. The stronger claim that believers must join God's one restored true body, and that separation is morally required, is inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["inference_overreach"],
+      "rationale": "Christian practice and founders make a symbolic baptism view possible, but the citations do not state that baptism conveys no grace. Calling the practice sacramental sits uneasily with the purely memorial view, so support remains indirect.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_03",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "indirect",
+      "flags": ["inference_overreach"],
+      "rationale": "Christian-aligned practice and Christian origins do not show that baptism is reserved for conscious believers; Christian traditions include infant baptism. Nothing cited addresses the recipient's profession of faith, so the answer rests on an unexplained inference.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["inference_overreach"],
+      "rationale": "Encyclopedia.com's description of lively, communal worship gives partial support for vocal expressiveness. It does not show shouting, weeping, dancing, or clapping are normal and expected, and the JTA inference from African American setting is thin.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "indirect",
+      "flags": ["inference_overreach"],
+      "rationale": "Old Testament orientation does not entail rejecting all religious images, since many Old Testament-oriented Christians allow them. Nor do Christian founders imply Protestant iconoclasm. The citations give no direct statement about images, icons, or statues.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_08",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["inference_overreach"],
+      "rationale": "Spirit-filled worship supports the idea that spiritual gifts are active in Black Hebrew Israelite congregations. However, careful order is not evidenced, and a Bible-centered identity does not distinguish continuationists from cessationists.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Masorti Journal describes COG&SOC treating Mary as Jesus' ordinary mother with other children, and JTA supports rejection of Marian devotion. The citations cover the selected option, although both concern COG&SOC within a broader movement.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["inference_overreach", "partial_coverage"],
+      "rationale": "Non-Catholic or Protestant-leaning origins support rejecting special reverence for Mary and saints. They do not show that departed saints are conscious in God's presence; that clause is inferred and also sits awkwardly with the packet's soul-sleep answer.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "indirect",
+      "flags": ["inference_overreach", "citation_mismatch", "source_hostile_or_polemic"],
+      "rationale": "Bible Reasons' heaven-and-hell summary and Masorti's Bible-obedient description say nothing about rapture timing or tribulation. The claim that the Church endures the entire tribulation is an unexplained inference, with no cited eschatological premise.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["source_hostile_or_polemic", "inference_overreach"],
+      "rationale": "Bible Reasons' polemical summary of COG&SOC afterlife teaching is said to support soul sleep, giving limited explicit support. Masorti's Old Testament orientation does not imply unconsciousness, and no source detail confirms the doctrine.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["source_hostile_or_polemic", "inference_overreach"],
+      "rationale": "Bible Reasons' heaven-and-hell summary reportedly supports final destruction, providing partial support. But Masorti's Old Testament emphasis does not entail conditional immortality, and the cited descriptions do not distinguish annihilation from other accounts of judgment.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["inference_overreach"],
+      "rationale": "Strict use of both Testaments supports Scripture as a central ethical authority. The exclusive claim that explicit biblical commands alone suffice, excluding natural law, tradition, or reason, goes beyond the cited descriptions and is inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["inference_overreach", "source_hostile_or_polemic"],
+      "rationale": "Literal Bible-believing and literal Genesis teaching support a literal creation reading. Neither citation establishes six twenty-four-hour days or a recent earth, however; young-earth chronology is inferred rather than stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "indirect",
+      "flags": ["inference_overreach"],
+      "rationale": "A peaceful, Bible-obedient community does not show that Christians must always refuse military service, and Christian founders do not imply strict pacifism. The absolute prohibition on lethal force is asserted without supporting detail.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["inference_overreach", "source_hostile_or_polemic"],
+      "rationale": "Conservative biblical morality and Torah observance make rejection of same-sex acts plausible and partially supported. The stronger claim that same-sex attraction itself is culpable sin, requiring transformation, is not stated by either citation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["inference_overreach"],
+      "rationale": "Literal Bible-believing and fundamentalist roots make inerrancy plausible and give partial support. The specific claim that Scripture is accurate as written in science and history, while secular theories are flawed, is not explicitly stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["inference_overreach"],
+      "rationale": "Separatist and distinct Torah-observant language supports a separated community. It does not show separation specifically from worldly corruption and secular culture for strict holiness, rather than simply from other churches; that purpose is inferred.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "Most citations are secondary summaries of COG&SOC or general movement traits; many answers extend them to the whole diverse movement or to precise doctrinal positions not stated. Explicit support is strongest for the Trinitarian God, prophetic interpretive authority, restored authority, and Mary items. Several others rely on 'implying' clauses with unexplained jumps (penal substitution, credobaptism, pacifism, eschatology)."
+}

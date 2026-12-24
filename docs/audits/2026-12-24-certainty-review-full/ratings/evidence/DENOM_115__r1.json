@@ -1,0 +1,278 @@
+{
+  "role": "evidence",
+  "denomination_id": "DENOM_115",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The BPC's adopted Westminster Standards and Larger Catechism explicitly confess one God in three distinct, equal, eternal persons, directly matching the selected Trinitarian option without any material gap.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Westminster Confession 1.2 and 1.6, adopted by the BPC, explicitly name Scripture as the only infallible rule of faith and practice, fully supporting the recorded answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The BPC's adopted standards are cited as affirming full verbal inspiration and inerrancy in every matter, and Ready to Harvest independently confirms that belief; the description covers the selected option directly.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Ready to Harvest explicitly reports BPC cessationism on sign gifts alongside continued belief in God's miracles; Westminster 1.1 grounds ceased revelation. The continuing-miracles clause rests mainly on one secondary summary.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "BPC's adoption of the Westminster Standards as subordinate confessions governing public teaching supports the answer, and Westminster 1.9-10 places interpretation under Scripture with the church's teaching ministry; the confessions' summarizing role is implied.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Westminster Confession 8.5, adopted by the BPC, explicitly describes Christ's death as a sacrifice satisfying divine justice, directly matching the penal-substitution option without material gaps.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_06",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Westminster Confession 3.3 and 3.7, adopted by the BPC, explicitly teach unconditional election and God's passing over the rest, leaving them in sin, directly matching both clauses of the answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_07",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Westminster 11.1-11.2 directly defines justification as God's free legal declaration received by faith alone, but the cited description does not establish the answer's added claims of permanence and inevitable life change.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The BPC citation only adopts Westminster generally. Chapter 28 supports baptism as a sign and seal conferring grace, but preaching, communion and salvation by faith alone are not covered, leaving key elements of the answer unsupported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Westminster 10.4, adopted by the BPC, restricts salvation to the elect who know Christ, but its wording about ordinary means leaves the answer's absolute no-other-path clause slightly under-supported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Westminster Confession 25.1-25.2, adopted by the BPC, explicitly distinguishes the visible covenant church from the invisible church of the elect and notes the visible includes hypocrites, directly supporting the answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_09",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "indirect",
+      "flags": [],
+      "rationale": "BPC's presbyterian government and Westminster 25.4-25.5 tie true church order to Word and sacraments, rejecting any necessary bishop lineage. The positive claim about faithful teaching through ordained leaders is supported only by implication.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The BPC's adopted Westminster Standards and Larger Catechism explicitly teach Christ as sole Mediator and believers' direct access through Him, covering every clause of the selected option.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_19",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": [],
+      "rationale": "The primary citation only notes BPC's founding separation from the PCUSA, and the second source is an explicit inference from that history. Together they support separation over doctrinal error indirectly, without showing the answer's required conditions.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The BPC adopts the Westminster Standards, and chapter 28 explicitly calls baptism a sign and seal of regeneration and forgiveness with grace really conferred, directly supporting the selected option.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_03",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Westminster Confession 28.4, adopted by the BPC, explicitly requires baptizing infants of believing parents and professing adult converts, directly matching both parts of the selected option.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "indirect",
+      "flags": [],
+      "rationale": "BPC's adopted Westminster Standards regulate worship by Scripture and ordinary means, and the citation notes reverent affection. Truth and order leading is explicit; the validity of emotion is supported only by implication.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Westminster 21.1-2 and Larger Catechism 109, both adopted by the BPC, explicitly forbid images of God and Christ in worship and devotion, supporting the strict avoidance stance; extension to all settings is slightly implicit.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Ready to Harvest explicitly describes BPC cessationism, not expecting sign gifts while God may still act; Westminster 1.1 supports ceased revelation. The 'not expected' nuance rests mainly on that single secondary summary.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The cited standards affirm only Christ's conception through the Virgin Mary. They do not address Mary's later children or the refusal to pray to her, so two of the answer's three claims lack citation support.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_21",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Westminster 32.1 explicitly places righteous souls immediately with God, and the BPC Larger Catechism forbids invoking or reverencing saints, covering both the conscious state and non-reverence clauses.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The strong secondary citations establish BPC premillennialism and dispensational roots, but neither description explicitly states a rapture before a seven-year tribulation; the recorded timing is an inference from the tradition.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Westminster Confession 32.1, adopted by the BPC, explicitly says the righteous are immediately received into heaven and behold God, directly supporting immediate, conscious presence without purification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_07",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Westminster 33.2, adopted by the BPC, explicitly states the wicked go into everlasting torment in hell, directly matching the answer's eternal conscious suffering and condemnation without material gaps.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "BPC adopts the Westminster Standards, and Westminster 19 explicitly presents the moral law as the rule of life for believers and nations; the confessional guidance clause follows directly from that adoption.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_05",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "Westminster 4.1 says creation occurred in six days, but neither citation states literal twenty-four-hour days or a recent creation roughly six to ten thousand years old; the young-earth specifics are unsupported inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Westminster 23.2, adopted by the BPC, explicitly permits Christians to serve in a just and necessary war at the magistrate's call. The fuller just-war conditions in the selected option are only implicit.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "Westminster 24 and the Seventh Commandment, adopted by the BPC, confine marriage to male and female and condemn same-sex acts, but the citations do not support the answer's further claim that same-sex attraction itself is inherently sinful.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The BPC's adopted standards and Ready to Harvest both affirm biblical inerrancy, supporting the answer's core claim. The added assertion that conflicts arise from flawed modern science is not addressed by the cited descriptions.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Ready to Harvest explicitly highlights separatism, personal holiness and rejection of worldly compromise, while the BPC's Westminster Standards support holiness and separation from sin; together they directly cover the selected option with only a minor contextual step.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "Westminster Standards citations effectively support confessional core items. Weakest coverage: WOR_20 (two of three clauses uncited), SAL_08 (ordinances partly uncovered), ESC_02 (rapture timing inferred), ETH_05 (young-earth specifics unsupported), and ETH_09 (attraction clause uncited)."
+}

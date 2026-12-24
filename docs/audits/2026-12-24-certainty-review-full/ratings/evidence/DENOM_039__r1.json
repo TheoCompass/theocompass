@@ -1,0 +1,278 @@
+{
+  "role": "evidence",
+  "denomination_id": "DENOM_039",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Catechism's cited paragraphs (CCC 199–267) explicitly teach one God existing as three coequal, eternal persons—Father, Son, and Holy Spirit—directly matching the sole selected option.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "CCC 80–87 and 95 explicitly present Scripture and Tradition as one deposit authentically interpreted by the Church's Magisterium, directly supporting the single selected option on the teaching office.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Dei Verbum 11 directly teaches divine inspiration through human authors and affirms everything they assert; the stronger 'every word... without error' formulation is supported only partially by that conciliar wording.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_07",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "CCC 65–67 explicitly states that public revelation closed with Christ and the apostles, while acknowledging private revelations that may offer guidance, directly matching the single selected option.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_09",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "CCC 85–87 and 95 explicitly teach that the Magisterium—the Pope and bishops in succession—authentically interprets Scripture and Tradition, directly supporting the sole selected option on this question.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_03",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "CCC 599–623 is described as presenting Christ's death both as sacrificial satisfaction and as victory over death; the precise 'offended honor' framing of A08 is a narrower, somewhat less literal fit.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "CCC 1987–2016 explicitly teaches that grace initiates and sustains salvation while the will, weakened but not destroyed, cooperates with God's grace, directly supporting the single selected option.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_07",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "CCC 1989–2016 explicitly describes justification as inward renewal by grace, expressed through love and good works and requiring lifelong cooperation, directly matching the sole selected option.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_08",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The cited CCC paragraphs directly support baptismal necessity and the Eucharist's centrality, but they do not address the option's further elements of cooperating faith, active love, repentance, and good works.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_14",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "CCC 841–848 explicitly teaches that Christ is the unique Savior while God's grace can reach those who, through no fault of their own, do not know the Gospel.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Lumen Gentium 8 explicitly presents the Church as both a visible, hierarchically ordered society and the Mystical Body of Christ, directly supporting the selected description of one visible global body.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_09",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Lumen Gentium 20–21 directly teaches that bishops succeed the apostles in unbroken succession, but it does not explicitly state that such a line is required for a church to be 'true', leaving a small step.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "CCC 1544–1553 and 2673–2682 explicitly teach that Christ, the one mediator, acts through the ordained priesthood and the intercession of saints, directly matching both halves of the selected option.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_19",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "CCC 817–819 laments divisions as contrary to Christ's will and calls for unity, but it does not state that formal separation is always a grave sin or that unity must be preserved at any cost.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_02",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "CCC 1213–1284 directly teaches that baptismal washing confers new birth and forgiveness of original and personal sin, matching the option's claim that baptism itself conveys grace.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_03",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "CCC 1252 and 1257–1260 directly address infant baptism and the baptism of adult converts, supporting both groups named in the sole selected option with no material gap.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The CCC paragraphs and Carthusian liturgy page support ordered, Christ-centered worship, but neither states that emotion is discouraged or that worship is strictly duty and mind rather than feelings.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "CCC 1159–1162 explicitly teaches that sacred images are honored and venerated as aids to devotion; it does not separately specify three-dimensional statues, so the 'both' element is covered mostly by implication.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "CCC 799–801 affirms charisms as graces of the Holy Spirit for the Church's upbuilding, but it does not address the continuation of prophecy, tongues, and healing or their ordered practice today.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_20",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "CCC 487–511 and 2673–2682 explicitly teach Mary's Immaculate Conception, divine motherhood, perpetual virginity, and invocation in prayer, covering every element of the sole selected option.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_21",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "CCC 2673–2682 explicitly teaches that the saints in heaven intercede for believers and that Mary is honored and invoked, directly matching the selected option describing them as interceding members of the Church.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_02",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "CCC 675–677 directly says the Church must pass through the final trial before glory, supporting denial of a pre-tribulation removal; the specific literal-tribulation and final-catching-up framing goes beyond the cited text.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "CCC 1020–1041 explicitly teaches a particular judgment immediately after death, followed by heaven, purgatory, or hell, directly supporting the option's immediate judgment and temporary purification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_07",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "CCC 1056–1058 and 1020–1041 explicitly teach eternal punishment of the wicked in hell rather than annihilation, though 'conscious suffering' is an implication of the described state rather than a stated phrase.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "CCC 1776–1794 and 1954–1960 explicitly ground moral judgment in conscience and natural law, and the Catholic Church guides their application, covering both portions of the selected option.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_05",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "CCC 109–119 and 337–379 directly support Genesis as theological teaching, but the citations only permit evolutionary research rather than affirm God guided evolution or an ancient universe with figurative days.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Gaudium et Spes 79–82 explicitly accepts legitimate defense under strict moral limits while condemning total war and arms races, directly supporting the option's conditional permission for Christian military service.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_09",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The 1986 CDF letter, no. 3, explicitly distinguishes the homosexual inclination, which it says is not a sin, from acts it calls intrinsically disordered, directly supporting both parts of the selected option.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "MET_03",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Dei Verbum 12–13 explicitly teaches that Scripture uses literary forms and divine accommodation, conveying saving truth in the idioms of the human authors' ancient context, directly supporting the sole selected option.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "MET_04",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The Carthusian liturgy page calls liturgy the 'noblest part' of their life, supporting worship's centrality; the Spiritual Life page instead locates the essence in love and grace, leaving the rite-centered framing only partially supported.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "Most items rest on direct primary citations (Catechism, conciliar documents) that state the selected stance. Main weaknesses: CHR_19's 'always a grave sin' claim, WOR_05's emotional restraint, WOR_08's continuation of charisms, and ETH_05's guided evolution exceed what the cited texts say."
+}

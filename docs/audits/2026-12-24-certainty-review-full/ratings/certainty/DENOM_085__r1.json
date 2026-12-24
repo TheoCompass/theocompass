@@ -1,0 +1,218 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_085",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Utraquist confession retained the Catholic creed, so the standard Nicene Trinitarian faith of three equal, eternal persons was firmly presupposed rather than doubted in the dossier.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Moderate Hussites appealed to Scripture read with the early Church and fathers. This strongly implies a consensus-bound authority, though the dossier does not state that early councils bind interpretation formally.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "The scholastic Augustinian view of inspiration implies divine guidance of every word through human authors. The dossier does not separately establish the stronger claim of complete inerrancy in the original text.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Medieval Catholicism held public revelation closed while private guidance remained possible, and Utraquists retained Catholic creed and sacramental tradition. The dossier, however, states the medieval position without directly documenting Utraquist teaching on revelation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Hussite appeal to Scripture alongside the early fathers and councils implies that the early Church's consensus interprets Scripture. The dossier supports this contextual inference but records no formal Utraquist statement defining interpretive authority.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The dossier only says Utraquists most likely retained medieval satisfaction soteriology. That language marks a speculative inference, and no Utraquist text or explicit teaching identifies restoring divine honor as the cross's primary meaning.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Their Augustinian Catholic theology implies prevenient grace enabling a weakened will to cooperate with salvation. The sacramental continuity makes this Catholic synergist account probable, though the dossier supplies no direct Utraquist formulation of the will's role.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Retained Catholic sacramental piety implies justification as inward grace formed by love and good works. This is strongly indicated by continuity, though the dossier records no direct Utraquist treatment of justification against the later Protestant formulation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier states Utraquists held faith formed by love, baptism, and Eucharist necessary for salvation, and documents giving the chalice as their defining demand. The recorded answer closely matches this retained Catholic sacramental teaching.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier says retained medieval Catholic exclusivism normally held explicit faith in Christ necessary for salvation. That strongly supports the stance, but 'normally' leaves scope for qualification and does not expressly exclude every extraordinary case.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Moderate Utraquists kept Catholic ecclesiology as a visible sacramental body, not a merely gathered or invisible congregation. This strongly supports a visible Church, though the dossier does not expressly elaborate its worldwide institutional scope.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier states that Catholic order retained bishops and priests in succession and infers that an unbroken episcopal chain is required. Retention of succession strongly suggests this stance, though the specific necessity claim is stated as an inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Utraquist sacramental and Marian piety implies Christ mediates through ordained priests and the intercession of saints. Continued Catholic sacramental practice strongly indicates this package, though the dossier presents it as an inference rather than a defined teaching.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Their separation from papal obedience over forced single communion implies that official doctrinal error warranted separation. That practice strongly indicates the stance, although the dossier records no formal Utraquist principle governing separation generally.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier states Utraquists retained Catholic sacramental theology treating baptism as the instrumental cause of new birth and remission of sin. That directly supports baptismal regeneration conveyed when the water is applied, a standard retained Catholic doctrine.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Fudge documents Hussite infant communion showing infants were baptized, and the dossier states moderate Utraquists retained Catholic infant baptism while baptizing adult converts. Both categories in the recorded answer are therefore clearly attested in the evidence.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "Traditional structured liturgy strongly implies reverent worship centred on objective sacramental truth rather than spontaneous expression. The dossier does not explicitly address emotional display, so the stricter claim that emotion is discouraged rests on the liturgical form.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier states that, retaining traditional Catholic worship, Utraquists kept and venerated images and statues rather than treating them merely as focus aids. That directly supports honoring both flat images and statues in devotion.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The dossier says Utraquists retained the medieval belief that extraordinary apostolic gifts ceased, and notes no recorded prophetic or glossolalic practice. Argument from silent records weakens certainty, but inherited cessationism strongly indicates they held the gifts ended.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Leaning",
+      "flags": ["thin_context", "inference_only"],
+      "rationale": "The dossier attests Mary honored as Mother of God, ever-virgin, and prayed to, but says only that the Immaculate Conception was not defined. It gives no positive evidence that Utraquists held she was born with original sin.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier states retained Catholic devotion treated Mary and the saints as honored intercessors, not merely historical examples or unconscious sleepers. That directly matches the recorded stance that they are honored members of the Church who intercede.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Medieval Augustinian eschatology saw tribulation as the Church's present pilgrim experience rather than a future pretribulational removal. The dossier grounds this in inherited medieval theology rather than direct Utraquist statements, so continuity strongly supports but does not explicitly attest the stance.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier states Utraquists retained purgatory and prayers for the dead, which imply immediate judgment followed by heaven or temporary purification. Those retained Catholic practices directly and firmly support the recorded answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier states Utraquists retained medieval Catholic teaching on eternal punishment, implying conscious everlasting condemnation for the impenitent. The retained doctrine strongly indicates this stance, though consciousness and unending suffering are stated as implications rather than direct Utraquist formulations.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The dossier says Catholic moral theology grounded Utraquist ethics in natural law and conscience, corrected and guided by Church teaching. That closely matches the recorded answer, though the summary does not explicitly rank these sources as primary.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "The dossier says premodern Catholic exegesis accepted six literal creation days and recent chronology, which Utraquists inherited. Inheritance strongly indicates the stance, though the precise young-earth age range in the option is not documented.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "Utraquist nobles and Prague burghers waged defensive just war against crusaders, implying service under strict justice conditions is allowed. The practice strongly indicates participation in defensive warfare, though the dossier does not articulate the full just-war conditions.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier says Utraquists inherited medieval Catholic moral teaching condemning same-sex acts and disordered desire, with no distinctive legislative change. That strongly indicates the stance, though mapping disordered desire onto inherently sinful attraction is a theological inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Leaning",
+      "flags": ["thin_context", "inference_only", "scope_or_qualification"],
+      "rationale": "Retained scholastic confidence in Scripture's truth implies accuracy in what it affirms, including history. The dossier does not address scientific accuracy as written, so the fuller claim that the Bible contains no scientific errors rests on a thin extension.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Utraquist piety centred on the Eucharist and traditional rites implies the Christian life is primarily receiving grace through holy worship. The defining chalice demand strongly supports this Eucharistic focus, though the summary formulation is inferred rather than directly quoted.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "Most items rest on the packet's summary that Utraquists retained Catholic creed, sacramental theology, and piety. Those retained positions are firm for core doctrines; certainty is lower where the dossier only says 'most likely' or infers a stronger clause from silence."
+}

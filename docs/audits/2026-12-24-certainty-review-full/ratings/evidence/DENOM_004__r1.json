@@ -1,0 +1,278 @@
+{
+  "role": "evidence",
+  "denomination_id": "DENOM_004",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_overreach", "late_or_secondhand", "source_hostile_or_polemic"],
+      "rationale": "Epiphanius and Jerome attest one God and his Son/Messiah and the virgin birth, supporting A03 only partially. A01's three equal persons and A10's created human Messiah are not supported; the binitarian inference is reviewers', not the sources'.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_overreach"],
+      "rationale": "Epiphanius and Jerome attest acceptance of both Testaments and use of a Hebrew Matthew; they do not say Scripture alone is completely trustworthy. The leap from Hebrew reading to 'only authority' is the reviewer's, not a stated early witness.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach", "partial_coverage"],
+      "rationale": "The packet concedes Epiphanius does not detail their theory of inspiration; he only attests reverence for Hebrew Law and Gospel. Verbal, plenary guidance by human authors is an unsupported inferential leap from that reverence.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_07",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "Both ancient sources are silent about prophetic gifts among the Nazoraeans, as the packet admits. From that silence and an unexplained 'likely' it draws the specific option that gifts occur today but rarely; no attested premise supports it.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_overreach"],
+      "rationale": "Epiphanius attests assemblies devoted to Torah and Hebrew Scripture reading, which supports communal setting. He does not say the local community authoritatively interprets Scripture rather than teachers, elders, or the Gospel; the Spirit-guided collective interpretation is inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "evidence_grade": 0,
+      "support": "none",
+      "basis": "none",
+      "flags": ["no_usable_source", "partial_coverage", "inference_overreach"],
+      "rationale": "Both sources expressly leave the atonement's meaning unstated; Epiphanius covers Torah and Hebrew Matthew, Jerome notes suffering and resurrection. The reviewer says A01, A02 and A08 remain possible, which is not support for selecting all three mutually distinct theories.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_overreach"],
+      "rationale": "Epiphanius and Jerome attest Law observance alongside faith in Christ, which may imply human cooperation. They say nothing about original sin's effect on the will, grace initiating salvation, or monergism; the specific 'weakened will must cooperate' formulation is supplied by the inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_overreach"],
+      "rationale": "Epiphanius reports circumcision and Law-keeping as necessary for the Nazoraeans, which supports an obedience requirement. 'Foundational grace' and justification as a process completed by strict obedience are the reviewer's construction, not Epiphanius's stated rationale.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "evidence_grade": 0,
+      "support": "none",
+      "basis": "none",
+      "flags": ["no_usable_source", "partial_coverage", "inference_overreach"],
+      "rationale": "Epiphanius explicitly does not itemize salvation's conditions; Jerome attests only faith in Christ, virgin birth and Law-keeping. The reviewer's own summary says A01, A02 and A04 merely 'remain possible'; that admission is no support for choosing three conflicting baptism/communion conditions.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_14",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_overreach"],
+      "rationale": "The sources attest that the Nazoraeans confess Jesus as God's Son and Messiah. They do not state that conscious faith in him is the only way of salvation, nor exclude other paths or postmortem hope; the exclusivity clause rests wholly on the reviewer's inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_overreach"],
+      "rationale": "Epiphanius and Jerome attest a distinct Torah-observant visible community. The 'invisible elect' half, distinguishing true believers within a mixed visible body, is not mentioned by either source and is imported by the reviewer's inference about a saved remnant.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach", "partial_coverage"],
+      "rationale": "The sources show Nazoraean identity grounded in Torah and Hebrew Gospel and cite no episcopal succession claim. From that silence the reviewer concludes succession is 'irrelevant,' a positive doctrinal stance the packet nowhere supports.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_10",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_overreach"],
+      "rationale": "The sources attest Jewish monotheism and, in Jerome, Christ honoured as Son of God; neither says Christ is sole mediator or that every believer has direct access. The reviewer supplies 'through Christ' and the absence of priestly or saintly mediation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_19",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_overreach"],
+      "rationale": "The sources attest that Nazoraeans were a distinct Law-observant group separated from other Christians. They do not report that the Nazoraeans themselves justified separation by accusing the other church of significant doctrinal error; that rationale is the reviewer's.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach", "partial_coverage"],
+      "rationale": "The packet admits Epiphanius does not describe Nazoraean baptismal theology. Its inference merely assumes retained purification and proselyte immersion plus Gospel texts about repentance and baptism; the step to 'probably conferred forgiveness' is asserted, not shown.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_03",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach", "partial_coverage"],
+      "rationale": "The ancient sources mention circumcision and Torah observance, not baptismal recipients. Inferring believers-only baptism from the fact that infants were circumcised is an argument from silence; the strict 'conscious personal profession' requirement is nowhere attested for this sect.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_overreach"],
+      "rationale": "Epiphanius attests ordered synagogue-style Sabbath prayer and Scripture reading. That supports structured worship but not the claim that 'emotions are valid' or that truth must lead; the reviewer's either/or contrast between didactic liturgy and emotion is uncited.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_overreach"],
+      "rationale": "Epiphanius and Jerome attest strict Torah observance, from which the Decalogue's ban on divine images plausibly follows. Neither source actually mentions images, icons or statues; the universal exclusion in worship and at home is the reviewer's inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach", "partial_coverage"],
+      "rationale": "Both sources are explicitly silent about prophecy, tongues and healing among the Nazoraeans. Accepting both Testaments and Gospel healing accounts does not show that this sect expected all gifts to continue; the ordered practice claimed is wholly the reviewer's inference.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_20",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_overreach"],
+      "rationale": "Jerome attests birth from the Virgin Mary; Epiphanius attests the Hebrew Matthew. Neither source resolves whether Mary had later children or remained ever-virgin, and the packet concedes both A03 and A04 remain possible, so the paired options are ungrounded speculation.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_21",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_overreach"],
+      "rationale": "Jerome and Epiphanius attest Jewish monotheistic worship and no invocation of Mary or saints, supporting prayer to God alone. Nothing says Mary or departed saints are positively honoured as examples; that half of the answer is the reviewer's inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach", "partial_coverage"],
+      "rationale": "The sources never mention rapture teaching; Epiphanius's Jerusalem-fall and Roman-pressure context does not show the sect denied a rapture or treated tribulation as ongoing. The eschatological conclusion rests on the reviewer's contextual guess alone.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_06",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach", "partial_coverage"],
+      "rationale": "The packet states both sources are silent on the intermediate state. Mentioning resurrection and a Second Temple Jewish framework does not establish soul sleep; the specific claim of total unconsciousness until the end is a reviewer's inference with unstated premises.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_07",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach", "partial_coverage"],
+      "rationale": "Epiphanius and Jerome say nothing about hell's duration, as the packet admits. Appeal to Matthew's judgment warnings and Jewish retribution supplies no cited evidence that this sect affirmed eternal conscious torment; that specific option is inferred without an argued link.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_overreach"],
+      "rationale": "Epiphanius attests strict Torah observance and Jerome notes Hebrew Matthew use, supporting Scripture as a moral authority. Neither addresses natural law, church decrees, or whether explicit biblical commands alone are sufficient for every ethical decision; the 'alone' is inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach", "partial_coverage"],
+      "rationale": "Epiphanius does not record their creation chronology. A claim that they confessed God created all things plus literal Genesis reading cannot yield six literal twenty-four-hour days and a 6,000–10,000-year-old world; that young-earth package is heavily imported.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_06",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach", "partial_coverage"],
+      "rationale": "Both sources are silent on military service, as the packet admits. That Jewish heritage allowed warfare and the Pella flight was not pacifist does not establish that Nazoraeans adopted just-war criteria such as legitimate authority, last resort and just conduct.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_overreach"],
+      "rationale": "Torah observance makes Levitical prohibitions of same-sex acts a plausible inference, though the sources do not mention them. The further claim that same-sex attraction itself is culpable sin relies on asserted ancient anthropology and goes beyond the cited legal prohibition.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach", "partial_coverage"],
+      "rationale": "The packet concedes the sources do not address science or historical criticism. Literal Hebrew Scripture reading and Torah observance do not establish a modern inerrancy claim that the Bible is scientifically and historically accurate as written; that conclusion is anachronistic inference.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "MET_04",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_overreach"],
+      "rationale": "Epiphanius attests strict Law-keeping and separation from other Christians, supporting a disciplined, distinct holiness. He does not say this was separation from worldly corruption or secular culture, nor that holiness was the Christian life's primary description; the reviewer supplies that framing.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "Most answers rest on reviewer inference from late, hostile patristic notices about a c. 70 sect; the sources often explicitly leave baptism, atonement, eschatology and ethics unaddressed. Grades stay low where the inference leaps and zero where mutually exclusive options have no basis."
+}

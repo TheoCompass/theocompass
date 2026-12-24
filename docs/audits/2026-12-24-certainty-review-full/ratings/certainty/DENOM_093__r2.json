@@ -1,0 +1,218 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_093",
+  "reviewer_label": "r2",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The dissertation and overview both record the movement's denial of the Trinity and Christ's divinity, strongly implying one-person Father and created Messiah, though the exact pre-existence formulation rests on historical reconstruction.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Sources document the Judaizers' appeal to Scripture against church tradition and their rejection of ecclesiastical authority, strongly supporting Scripture as sole trustworthy authority, though the 'only completely trustworthy' phrasing is a later Protestant formulation.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "No surviving text states a formal inspiration doctrine. Literal Torah observance and high Scriptural authority make verbal guidance by God more likely than not, but the specific errorless, every-word formulation remains inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "No text directly addresses the closing of revelation. Rejection of church tradition and icons only suggests cessationism, so the stance is more likely than not but rests on a thin contextual inference about this sect.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The overview and thesis record rejection of ecclesiastical hierarchy, priests and traditional authority, plus insistence on individual Scripture reading. That strongly indicates individual interpretation, though the Spirit-guided formulation is not directly attested.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "Rejection of Christ's atoning divinity only suggests an exemplary view of the cross; the dossier infers rather than documents this. More likely than not, but a specific theology of love inspiring moral change remains unstated in the sources.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "Heavy emphasis on observing Torah implies salvation through human obedience, yet the dossier only contrasts this with divine monergism. The extreme claim of entirely unassisted effort without any need for grace is inferred, not directly attested.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The dossier characterizes law-centered Judaizing piety as treating grace as a foundation completed by strict obedience to Torah. This directly supports the recorded answer, though it reads as a descriptive synthesis rather than a quoted confessional formula.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Leaning",
+      "flags": ["mixed_or_contested", "inference_only"],
+      "rationale": "Inward repentance and rejection of sacramental mediation fit personal faith and repentance, but the movement's stress on law observance sits uneasily with 'alone', and no source states baptism is merely symbolic after salvation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The dossier only speculates that a Messiah-centered Unitarian sect would retain exclusive faith in Christ. There is no documented teaching on the fate of unbelievers or any chance after death, so this is an inference.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "Rejection of priestly hierarchy and monasticism suggests a voluntary gathered community rather than a visible institution, strongly indicating this ecclesiology. However, the option's reference to baptism as an entry rite is not established and may clash with their rejection of sacraments.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Both the overview and the Oxford thesis record repudiation of Orthodox hierarchy and episcopal succession as institutional corruption. A church without bishops therefore holds apostolic succession irrelevant, though the positive 'faithfulness to Christ' mark is not directly stated.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "Rejection of priesthood and saint veneration strongly implies direct access to God without churchly mediation. The dossier does not explicitly affirm Christ as sole mediator, a formulation complicated by the movement's denial of his divinity.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier records that anticlerical sectarians viewed the official church as doctrinally corrupt and idolatrous, making separation justified. Their own separation embodies this principle, though the general rule about tolerated significant error is inferred from practice.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "Rejection of icons, priesthood and external sacramental apparatus only implies an inward rather than water baptism. No source directly discusses the movement's baptismal theology, so this is more likely than not but thin.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "This rests on a chain of inference: denial of water baptism's necessity is taken to mean no physical baptism was practiced at all. The dossier itself uses 'likely', and no source describes the group's actual rites.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "Iconoclasm and anti-liturgical sectarianism suggest austere worship centered on biblical truth rather than images or emotion. The dossier infers this style, and no source describes the movement's actual gathered liturgy or emotional norms.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The overview records strict avoidance of religious images, and the encyclopedia notes iconoclastic rejection of images and their veneration. This is a core, well-attested stance, though the extension to all images everywhere and the stated rationale are slightly more specific.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The dossier relies on a general claim about sectarians denying church tradition, with no source addressing this movement's view of spiritual gifts. 'No contrary source surviving' is weak support for the specific cessationist stance.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The dossier states that the movement probably treated Mary as a natural human mother without virginal status. That supports the general answer, but denial of the virgin birth itself is an inference, and the sect's view of Mary's personal virtue is not attested.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "Rejection of saint veneration and churchly mediation implies the dead have no active role toward the living. However, the specific claim of unconscious sleep until resurrection is not documented here and is inferred from their general anti-traditional stance.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The dossier only says the sect's apocalyptic speculation likely read rapture and tribulation symbolism spiritually. No source records their eschatology, so the stance is more likely than not but rests on a speculative contextual inference.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The dossier generalizes that Old Testament-oriented sectarians probably held soul sleep, with no text about this movement. More likely than not, but the specific doctrine of total unconsciousness until bodily resurrection remains an inference.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The dossier says Unitarian literalists are inclined toward annihilation of the wicked rather than eternal torment. This supports the general stance but is a tendency claim, not a documented teaching of the Judaizers, leaving some scope uncertainty.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Law-observant Biblicism treats Scripture's explicit commands and principles as the sole direct source of moral decisions. This fits the movement's Torah-centered ethics and rejection of church tradition, though no source states the 'alone' clause formally.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The dossier only says literalist Genesis reading suggests young-earth, six-day creation, while noting the sect left no cosmological text. The specific 6,000-10,000 year chronology is an extrapolation from later literalist hermeneutics, not attested here.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Not Sure",
+      "flags": ["thin_context", "body_may_not_address_question"],
+      "rationale": "No record survives of their military ethics, and the dossier itself calls the evidence thin. An Old Testament precept permitting service does not establish a conscience-based liberty allowing either choice, so the stance is genuinely unclear.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "Torah-based moral rigorism implies condemnation of same-sex acts, but the sources never discuss sexuality. The stronger claim that attraction itself is culpable sin is a specific doctrinal formulation not implied by the dossier.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "Literal Torah observance suggests reading Genesis as accurate history, yet no source records their science hermeneutic. The broader claim of complete scientific and historical accuracy as written is more likely than not but remains inferred.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Rejection of churchly mediation and sacraments points toward sectarian separation from corrupt religion and world for strict holiness. This fits the movement's rigorist, law-observant, antisacerdotal profile, though the dossier states it as a contextual inference.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "The Judaizers are a medieval sect with sparse surviving texts. Core self-understandings (anti-Trinitarian, iconoclastic, anti-hierarchical, Torah-observant) are strongly attested; most other stances are contextual inferences from that profile, so ratings stay at Pretty Sure or Leaning, with military ethics genuinely unclear."
+}

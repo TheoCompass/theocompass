@@ -1,0 +1,278 @@
+{
+  "role": "evidence",
+  "denomination_id": "DENOM_030",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "source_hostile_or_polemic", "late_or_secondhand", "single_source"],
+      "rationale": "Theodoret explicitly reports a Trinitarian confession, but immediately qualifies it as materialized and collapsing into one hypostasis. That undermines three distinct, equal persons, and the supporting basis is inferred from a late hostile witness.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "source_hostile_or_polemic"],
+      "rationale": "The sources support prayer and sensible experience replacing church teaching and sacraments, but neither mentions Scripture or its interpretation. Treating inward revelation as the rule interpreting and superseding the written word is the reviewer's inference, not directly cited.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_02",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated"],
+      "rationale": "The single basis is an inferred restatement that Scripture becomes God's word only in an inward encounter. No written source is cited about scriptural inspiration, and the move from prayer-centred spirituality to this precise bibliology is asserted rather than shown.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage", "source_hostile_or_polemic"],
+      "rationale": "Theodoret reports dreams called prophecies, visible visions and foresight from the Spirit, echoed by the secondary survey. This supports continuing prophetic claims, though their authoritative weight for the Church is not stated. Theodoret is a late hostile heresiologist.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "The sole citation is the reviewer's inference that immediate illumination is final while spiritual masters only aid. It fits the movement's Spirit-centred prayer but cites no written witness showing individual believers receive authoritative interpretation independently of teachers.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "No cited source discusses Christ's cross or atonement. The claim that the cross is read as victory over demonic captors is an inference built from prayer expelling an indwelling demon, which does not establish this specific atonement model.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "The inference moves from persistent human prayer achieving perfection to a cooperative, weakened will with God initiating salvation. No cited source addresses grace, human ability or divine initiative, so the key theological premises are supplied by the reviewer.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "direct",
+      "flags": ["partial_coverage", "source_hostile_or_polemic"],
+      "rationale": "Theodoret describes the Spirit freeing the body from passions and making the soul inwardly righteous; the survey adds indwelling and prayer-perfection. Inward transformation is directly supported, but lifelong cooperation, love and good works are not explicitly covered.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "Both sources say prayer alone expels the indwelling demon, brings the Spirit and makes sacraments ineffective. That directly supports inward spiritual necessity, although following an inner divine light within all people is a broader formulation than the cited prayer practice.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_overreach"],
+      "rationale": "The inference says Christians hold Christ alone saves but need the Spirit's sensible indwelling rather than baptism. It does not address exclusivity, conscious faith before death, or those who never hear Christ, which are the selected option's central claims.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "The inferred basis contrasts a spiritual fellowship of perfected believers with visible hierarchy and sacraments. That supports an inward, non-institutional fellowship, but visibility, the inclusion of all genuine believers, and knowledge only to God are not stated in any cited source.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated"],
+      "rationale": "The inference from honouring Spirit-filled perfecti above bishops to episcopal succession being irrelevant is plausible but not tight. No cited source mentions apostolic succession or historical episcopal chains; the conclusion about what marks a true church adds an unsupported step.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Theodoret directly reports each soul meeting the Trinity in sensible prayer and priestly, sacramental mediation adding nothing; the survey corroborates direct sensible experience and perfecti honoured above clergy. Together they adequately support direct inward communion without external mediators.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_19",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "Theodoret says Messalians stayed in church communion while doubting sacraments, and visible structures were indifferent to the perfected. Remaining in communion does not establish that formal divisions do not matter, nor that unity is purely inward, so the answer is only indirectly supported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage", "source_hostile_or_polemic"],
+      "rationale": "Theodoret directly states baptism has no benefit because only prayer brings the Spirit's indwelling, and the survey says sacraments have no effect. That supports rejecting water baptism's necessity, though a purely inward baptism is more implied than explicitly stated.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_03",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "The citation only says baptism cannot expel the demon and inward sensible baptism matters. It never states that physical water baptism is not practiced or that no one is a recipient; that stronger claim is an inferred leap, especially given reported continued church communion.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_05",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage", "source_hostile_or_polemic"],
+      "rationale": "Theodoret reports worship absorbed in unceasing prayer and tangible experience of the Spirit, including prophetic dreams; the survey adds sensible perception of the Trinity. Tangible manifestation is supported, but flexible gathered worship, healing and tongues are not; the sources say they rejected formal church worship.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "No cited source mentions images, icons or statues. The inference from anti-material, Spirit-centred piety to a plain sanctuary and exclusion of visual depictions is not shown; the selected position on worship-space images is the reviewer's extrapolation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Theodoret and the survey explicitly report prophecy, foresight and sensible visions as prayer's fruit. The selected option also claims tongues, healing, free ecstatic practice and minimal oversight, none of which the citations address. Coverage is therefore partial for the full stance.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["source_contradicts", "citation_mismatch", "single_source"],
+      "rationale": "The cited inference says fourth-century Catholics honour Mary as ever-virgin Theotokos, but also that they ask for her prayers. That directly contradicts the selected 'not prayed to' clause, leaving only the Mother-of-God and ever-virgin elements supported.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_21",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "The inference says living perfecti are revered as teachers while departed saints and Mary have no mediating role because each soul meets God directly. That supports no intercession, but consciousness in God's presence and no special reverence are not stated and remain inferential.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "No cited source addresses the rapture, tribulation or eschatology. The claim that present prayer-experience of the Trinity makes both entirely symbolic is an ungrounded inference; reading future events spiritually does not follow inevitably or show the stated symbolic interpretation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "The inference moves from the perfected soul already experiencing the indwelling Trinity in prayer to immediate conscious joy with God after death. It does not establish that for all believers, nor that no purification is required; those added clauses are unsupported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach", "citation_mismatch"],
+      "rationale": "The inference identifies hell with present torment by the indwelling demon and passions, but that is literal present bondage, not a metaphor. No cited source supports recasting hell as psychological or social alienation, so the symbolic reading is unsupported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "single_source"],
+      "rationale": "The survey supports prayer-alone perfection and perfecti honoured above clergy, from which inner guidance replacing ecclesiastical discipline is inferred. It says nothing explicit about ethical decision-making or the Holy Spirit's direct leading, so the support is partial and indirect.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "Even accepting the inference that Genesis creation and the fall were read literally, that does not establish six twenty-four-hour days or a recent earth of six to ten thousand years. The young-creation answer imports specifics no cited source states.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_06",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "The inference from unceasing prayer and contempt for bodily passions to excluding soldiering is an extrapolation. No cited source addresses violence, military service or non-resistance, and the absolute claim that Christians must always refuse both is much stronger than the stated premise.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "direct",
+      "flags": ["partial_coverage", "late_or_secondhand", "source_hostile_or_polemic", "single_source"],
+      "rationale": "Apostoliki Diakonia reports later heresiological lists claiming Messalians condemned marriage among other things. It is a single late, hostile, contested witness, mentions marriage only in a list and does not establish that all sexual intimacy and marriage were prohibited for everyone.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_overreach"],
+      "rationale": "The inference says true knowledge of God comes only through the Spirit's sensible revelation in prayer, making secular learning irrelevant to perfection. That supports spiritual epistemology but not the stronger claim that physical science is fundamentally flawed or irrelevant to all conflicts with Scripture.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Both sources directly describe unceasing prayer aimed at the Spirit's sensible indwelling and sensible perception of the Trinity as the Messalian goal. This squarely supports an inward, experiential, unmediated pursuit of union expressed through contemplative prayer.",
+      "reviewer_confidence": "high"
+    }
+  ],
+  "overall_notes": "Most items rest on inferred bases, several extrapolating far beyond the dossier. Direct primary and secondary support is strongest on prayer, sacraments and spiritual experience. Theodoret is a late hostile witness; the Mary inference contradicts its own cited text."
+}

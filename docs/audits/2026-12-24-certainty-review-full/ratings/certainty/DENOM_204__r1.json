@@ -1,0 +1,218 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_204",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Official WMSCOG material presents Heavenly Father and Heavenly Mother as two distinct divine persons, a central distinctive claim, with no qualification or contrary signal in the dossier.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Official site presents Ahnsahnghong as Second Coming Christ whose restored teaching authoritatively explains Scripture; treating his writings as a co-equal rule is a reasonable but stated inference rather than explicit.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context"],
+      "rationale": "Dossier characterizes WMSCOG as biblicist restorationist holding every scriptural word divinely guided through human authors; passing summary rather than official citation, but no counter-signal appears in the packet.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Not Sure",
+      "flags": ["dossier_conflict", "mixed_or_contested"],
+      "rationale": "Bible as final authority is supported, but continuing prophetic gifts is not; another packet item records WMSCOG as cessationist and non-practicing, leaving the composite stance internally conflicting and genuinely unclear.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Official history presents Ahnsahnghong as divinely sent interpreter who restored truth necessary for salvation; strong indication of authoritative interpretive role, though the excerpt does not spell out a central governing body.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Dossier states the Passover-centered gospel presents Christ's death as substitutionary penalty prefigured by the lamb; clear alignment with the option, though phrased as summary characterization rather than direct official quotation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Dossier says WMSCOG stresses human choice and grace enables rather than determines response; supports human capacity, though the stronger denial of any special inward work is not explicitly attested.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Official WATV material makes knowing God's name and keeping the new covenant conditions of salvation, completing grace through obedience; this directly matches a foundational grace completed by strict obedience.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Official introduction requires faith, baptism, and Passover communion for salvation; active love and repentance are not detailed, but the core sacramental conditions match the recorded answer well.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Official WATV material limits salvation to those knowing God the Mother and keeping the new covenant, indicating conscious acceptance in this life is necessary; strict denial of any postmortem chance is not directly addressed.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Official history claims Ahnsahnghong restored Zion and the true church after apostasy, making WMSCOG God's one restored community; a central identity claim, clearly and firmly stated.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Official history teaches true authority and the Passover were lost in the apostasy and restored through Ahnsahnghong, directly matching the rejection of an unbroken episcopal line.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Dossier says WMSCOG has no separate restored priesthood and that Christ mediates through Ahnsahnghong's church and leaders; broadly fits, though mediation language and the no-saint-prayer detail are inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Official site calls people out of fallen churches into Zion, the restored community founded by Ahnsahnghong; separation from fallen Christendom is an explicit, central missionary claim.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Official introduction teaches water baptism gives new birth and remits sins when administered according to the restored covenant; matches the option, with the covenant qualification noted in the dossier.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Dossier states WMSCOG restricts baptism to accountable children and adult converts who understand the covenant, rejecting infant baptism; belief and practice align clearly, though only summarized.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Dossier describes structured liturgy and joyful song with doctrine and decorum governing worship, keeping emotion subordinate to truth; fits well, though stated as summary rather than official citation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification", "inference_only"],
+      "rationale": "Official introduction rejects the cross and religious images as idolatrous; the excerpt addresses worship, so extending strict avoidance to every setting at home is a reasonable but slightly broader inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Pretty Sure",
+      "flags": ["dossier_conflict", "inference_only"],
+      "rationale": "Dossier reports WMSCOG does not practice tongues or ecstatic prophecy and rests authority on restored doctrine and appointed leadership; cessationist practice fits, though the historical claim that gifts ended with the apostles is inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Dossier directly states WMSCOG treats Mary as Jesus' ordinary human mother with other children, rejecting perpetual virginity, divine maternity, and invocation; each element of the recorded answer is covered.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Dossier says WMSCOG expects departed saints to be conscious with God but directs prayer to the Father, Mother, and Christ, not saints; supports the stance, while denial of any active intercessory role is inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Dossier states WMSCOG expects the church to remain on earth through the coming tribulation, protected by Passover rather than removed beforehand; directly matches a non-rapture, endurance stance.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "Dossier only says Adventist roots and resurrection emphasis imply the dead sleep unconsciously; that is a generic inference, not a documented WMSCOG teaching, so the stance is plausible but uncertain.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Dossier reports WMSCOG teaches eternal conscious punishment for the wicked who reject the Passover, matching the recorded answer; summary phrasing rather than quotation leaves minor scope for qualification.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Dossier says WMSCOG grounds ethics in the Bible's explicit commands as restored by Ahnsahnghong, rejecting autonomous reason, tradition, and local discernment; matches the option, with the restoration qualifier noted.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Dossier states WMSCOG reads Genesis as recent six-day creation, rejects evolution, and treats the account as literal history; clear alignment, though presented as a secondary summary rather than official citation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification", "inference_only"],
+      "rationale": "Dossier says WMSCOG permits military service under just authority to restrain greater evil and rejects pacifism; the fuller just-war conditions in the option are only partly attested.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Dossier states WMSCOG's conservative sexual ethics treats same-sex attraction and acts as inherently sinful against creation design; direct alignment with the recorded answer, though summary in form.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Dossier says WMSCOG reads Genesis and biblical history as scientifically accurate in their plain sense, harmonizing science with literal Scripture rather than critical study; supports the answer, though stated as summary.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Dossier emphasizes separating from worldly corruption through Sabbath, Passover, veils, and strict covenant obedience as the holy life; clear alignment, though summarized rather than quoted from official teaching.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "Most stances are distinctive WMSCOG teachings well attested by official material or direct summaries. Lower certainty attaches to the cessation/continuation conflict (SCR_07, WOR_08), inferred soul sleep (ESC_06), and over-specific extensions in WOR_06 and ETH_06."
+}

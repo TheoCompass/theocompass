@@ -1,0 +1,218 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_123",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Nicene Creed, cited through Grosvenor Essay No. 7, explicitly confesses one God as Father, Son and Spirit; this trinitarian formula is official SEC liturgy and creed, with no contrary signal.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "SEC authority is ordered through Synod, Canons and liturgy with Scripture read through creeds, and the essay addresses subscription; the 'experience' element is not clearly attested, so strong but qualified.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "Only a broad contextual inference is offered: SEC Scripture is an inspired witness to Christ read through creeds, not a confession; the specific wording and history/faith distinction is not officially stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "SEC's closure of public revelation and creedal apostolic faith are strongly indicated, yet the packet offers only inference; private guidance continuing is a broader Anglican allowance without explicit official statement.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "scope_or_qualification", "thin_context"],
+      "rationale": "The inference cites Synod, bishops, Canons and liturgy guiding interpretation, but the SEC is notably non-confessional; the selected 'historic confessions' clause sits awkwardly, leaving the compound answer only moderately supported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "mixed_or_contested"],
+      "rationale": "The 1982 liturgy's sacrificial language supports an atonement theology, but penal substitution and Christus Victor are combined without direct SEC teaching; the dossier's inference is thin and contested.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "mixed_or_contested"],
+      "rationale": "Only a contextual inference from Articles and Prayer Book is offered, and the selected options mix effective predestinarian grace with universal prevenient grace; the SEC's exact stance is unclear, though a mainstream Anglican synthesis is plausible.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "Anglican Articles and sacramental practice attest justification by faith alone, and the packet's inference is plausible; however the specific 'conditional' and losable framing is not directly stated, warranting moderate confidence only.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "The inference from ordinary means of grace supports baptism and Eucharist as normally required, and active love and repentance fit Anglican teaching; the precise necessity language is inferred rather than explicitly defined.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "The dossier infers Christ as only Saviour and mediator with hope in God's mercy beyond the visible Church; this reflects mainstream Anglican teaching, though the precise possibility for the unevangelised is not formally defined.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "The contextual inference describes the Church as a communion of the baptised around Word, sacrament, episcopacy and councils, clearly a visible body; the 'single global institution' wording is stronger than the evidence.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Certain",
+      "flags": ["inference_only"],
+      "rationale": "The Code of Canons orders episcopal ministry, and SEC identity rests on maintaining episcopal succession while recognising the wider Anglican Communion; this is a firm, official and practical conviction, not merely inferred preference.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Leaning",
+      "flags": ["mixed_or_contested", "inference_only"],
+      "rationale": "The answer combines 'saints are not prayed to' with 'prayers of departed saints'; the inference mentions Christ alone and priests but not invocation, so the compound stance is internally inconsistent and only partly attested.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context", "body_may_not_address_question"],
+      "rationale": "Only an inference from SEC's valuing of unity and lawful authority supports this; the church has no formal teaching on when separation is required, and 'required' is stronger than 'permitting'.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "Anglican sacramental teaching and the SEC's baptismal liturgy strongly indicate regeneration conveyed through baptism, but 'the moment the water is applied' is a sharper ex opere operato formulation than the dossier explicitly supports.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Certain",
+      "flags": ["inference_only"],
+      "rationale": "Infant baptism within the covenant community, with sponsors and congregation, is the SEC's uniform and well-established liturgical practice, and adult converts are baptised as a matter of course; this is firmly held.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "Grosvenor Essay No. 4 on the 1929 Prayer Book notes ordered, reverent liturgy, and SEC worship is structured by set forms; the stance on emotion's subordinate role is a reasonable but only inferred application.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "Anglican formularies reject image worship while allowing devotional art, and the dossier notes SEC restraint alongside some use of icons; the positive 'helpful tools' framing is plausible but not uniformly practised.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "mixed_or_contested", "thin_context"],
+      "rationale": "The inference itself reports broad cessationism, charismatic influence in some congregations and no official renewalist doctrine; this variation leaves the settled SEC position on prophecy, tongues and healing genuinely moderate rather than firm.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "The creeds and liturgy honour Mary as Virgin Mother of God and Anglican practice rejects invocation, but her later children and the exact terms are not addressed; the dossier's inference leaves the compound answer significantly qualified.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "mixed_or_contested"],
+      "rationale": "The inference says saints are remembered on feasts and sometimes prayed for while worship and invocation are reserved to God; this supports Anglican official practice, though the 'sometimes prayed for' wording adds ambiguity.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "SEC liturgy expects Christ's single glorious return and contains no dispensational or secret-rapture teaching; the inference against pre-tribulationism is strong, though 'ongoing tribulation' is more a corollary than defined doctrine.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "The inference from departed believers being with Christ immediately and from eucharistic prayers signals a firm Anglican hope of immediate presence; the precise exclusion of any purification is also consistent with Article 22, though only inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "mixed_or_contested", "scope_or_qualification"],
+      "rationale": "The dossier itself notes creeds warning of eternal judgment, Articles allowing everlasting punishment, and modern stress on mercy; that modern qualification and Anglican breadth leave the strong 'eternal conscious suffering' stance contested rather than firm.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "The inference from ethics grounded in Scripture, creeds, reason and Church tradition applied by Synod and Doctrine Committee tracks the selected quadrilateral well; the 'experience' element is the least explicitly attested part.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "The inference reports God as Creator, general acceptance of evolution and Genesis read theologically; this fits SEC breadth, but the guidance of evolution and open mechanism are not stated in any official formulary.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "The inference says Scottish Episcopalians generally permit military service and affirm just war for justice; that supports both selected just-war formulations, though 'only reluctantly' adds a tragic-necessity emphasis the dossier does not explicitly establish.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context", "scope_or_qualification", "official_vs_practice_ambiguous"],
+      "rationale": "SEC practice has moved to permit same-sex marriage and ordination, but the dossier cites only a 2015 Doctrine Committee report and does not establish the 'no restrictions or distinct tiers' wording; the affirmation is probably held.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "The inference from Scripture read through creeds and liturgy, with science respected and no literal Genesis demanded, supports this classic Anglican accommodation view; the exact phrase 'ancient ideas' is inferred, not quoted.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "The inference that Christian life shares Christ's mission in worship and service, nourished by sacraments, supports both selected elements; SEC breadth includes them, though the 'primarily' ranking is not defined officially.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "Packet is largely contextual inference with few direct excerpts; strongest confidence attaches to creedal and sacramental items (Trinity, episcopal succession, infant baptism). Compound and contested ethics/eschatology answers are rated lower. One item (CHR_10) combines mutually contradictory saint-invocation clauses."
+}

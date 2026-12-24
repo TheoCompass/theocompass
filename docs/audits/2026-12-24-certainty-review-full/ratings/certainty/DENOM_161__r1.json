@@ -1,0 +1,218 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_161",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The official Statement of Faith expressly affirms one eternal God existing simultaneously as three distinct, coequal persons: Father, Son, and Holy Spirit, leaving no material doubt about the Trinitarian stance.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "COGIC's Statement of Faith declares the Bible the inspired and only infallible written Word of God and final authority, which matches the recorded answer directly and without qualification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The confession affirms Scripture's full inspiration and infallibility, and the dossier reads this as God-guided verbal inspiration through human writers; the every-word emphasis is the dossier's gloss rather than quoted text.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The Official Manual affirms continuing spiritual gifts and Spirit baptism, and the dossier states Scripture remains final authority over prophecy; the fallibility of modern prophecy is implied rather than expressly taught.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "The dossier asserts that Spirit-illuminated believers interpret Scripture, but it also says they are guided by the whole church and offers no official text, so individual-believer autonomy is qualified and thinly supported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The Statement of Faith teaches Christ's atoning death and cleansing through faith in His blood, from which the dossier infers substitutionary sacrifice; penal substitution and bearing divine wrath are not stated in the quoted material.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier states that COGIC's Wesleyan-Holiness and Arminian heritage affirms prevenient grace restoring the fallen will and enabling a free response of faith, a strong contextual basis though not an official quoted text.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The Statement of Faith ties cleansing to repentance and faith in Christ, supporting a declarative justification by trust, but the dossier says nothing about that standing being conditional or losable through abandoning faith.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The confession requires repentance, faith, regeneration and sanctification enabling continued holy living, which points toward perseverance, though it does not explicitly say that failing to persevere forfeits salvation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "COGIC's Statement of Faith presents Jesus Christ as the only means of salvation and requires personal repentance and faith in His blood, directly supporting exclusive salvation through conscious faith in Christ.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Official Manual describes the Church of God in Christ as the visible body of Christ, organized with episcopal government and a global mission, directly matching the recorded answer on a visible worldwide church.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier states COGIC values episcopally ordained leaders and apostolic doctrine without claiming an unbroken chain of bishop succession from the apostles; this is a clear assertion but a secondary summary.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier says COGIC's Pentecostal piety affirms every believer's direct access to God through Christ and the indwelling Spirit, rejecting saints or priests as mediators, a clear but secondary summary statement.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The Official Manual treats separation from churches tolerating major doctrinal error as sometimes necessary; the recorded option makes separation required in such cases, so the dossier shows a real qualification in strength.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The Statement of Faith presents water baptism by immersion as obedience to Christ while locating cleansing from sin in repentance and faith in His blood, which supports but does not expressly articulate a purely symbolic, non-saving baptism.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The Statement of Faith directs that all who repent should be baptized by immersion, restricting baptism to personally repentant believers, though it does not explicitly exclude infants or address age in the quoted material.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "PBS coverage describes COGIC worship as emotionally expressive and Spirit-filled, with preaching, music, testimony and spiritual manifestations, a widely attested practice consistent with the denomination's well-established Pentecostal worship style.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier states COGIC's Pentecostal Protestant practice permits artwork as decoration but rejects icons, images and statues as aids to prayer; this is asserted directly, though as a secondary summary of practice.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Official Manual affirms baptism in the Holy Ghost with speaking in tongues as the initial evidence and the continuing operation of spiritual gifts, directly matching the recorded answer's emphasis on active gifts and tongues.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier states COGIC's Pentecostal Protestant heritage treats Mary as Jesus' natural mother, rejects her perpetual virginity and does not pray to her; the having other children follows from rejecting perpetual virginity but is not stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier says COGIC regards departed believers as conscious with Christ and honored examples, not as intercessors or objects of special reverence, a direct assertion that accounts for the answer's non-reverence clause.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier attributes to COGIC's premillennial Pentecostal teaching an expectation that Christ will catch away the church before the great tribulation, a fairly direct but secondary summary of the end-times position.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier states that COGIC's evangelical Pentecostal hope places the saved immediately in conscious fellowship with Christ after death, not in soul sleep, directly addressing the answer though only as a secondary summary.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The Statement of Faith affirms resurrection of the saved to life and the lost to eternal damnation, from which the dossier infers eternal conscious punishment; the text does not explicitly describe conscious suffering.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Statement of Faith names the Bible the only infallible rule of faith and practice, and the dossier grounds moral decisions in its explicit commands and principles, directly supporting Scripture alone as the ethical source.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The dossier only says a literal reading of Genesis implies recent six-day creation; no official COGIC statement on the six days or Earth's age is quoted, so this specific young-earth position rests on inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier says COGIC's African-American Pentecostal heritage has generally honored military service and conscientious objection, leaving participation to individual conscience under biblical guidance, with 'generally' signaling some variation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "The dossier states COGIC's conservative holiness heritage restricts marriage to male-female union and treats same-sex attraction and conduct as contrary to God's created order, supporting the stance but as a summary rather than quoted official text.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The confession calls Scripture the inspired, only infallible Word, and the dossier infers literal acceptance of its historical and scientific statements; the stronger claim that modern secular science is simply flawed is not quoted.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Official Manual presents Spirit baptism, tongues, spiritual gifts, holiness and evangelism as central to Christian life and mission, clearly indicating an experiential, power-focused understanding of the Christian life.",
+      "reviewer_confidence": "high"
+    }
+  ],
+  "overall_notes": "Most answers track COGIC's official Statement of Faith or Manual and are rated Certain or Pretty Sure. Lower ratings reflect inferential dossiers, notably individual interpretation, conditional justification, and young-earth creation, where official text is not quoted."
+}

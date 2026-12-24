@@ -1,0 +1,1495 @@
+{
+  "pilot": "certainty-review-calibration",
+  "scope": "quick",
+  "coverage": {
+    "denominations": 12,
+    "denominations_double_rated": [
+      "DENOM_010",
+      "DENOM_094",
+      "DENOM_144",
+      "DENOM_190"
+    ],
+    "evidence_items": 360,
+    "certainty_reviewable_items": 338,
+    "silence_rows_excluded_from_certainty": 22
+  },
+  "evidence": {
+    "n": 360,
+    "grade_distribution": {
+      "0": 4,
+      "1": 72,
+      "2": 120,
+      "3": 78,
+      "4": 86
+    },
+    "mean": 2.472,
+    "support_distribution": {
+      "contradicts": 1,
+      "none": 3,
+      "partially_supports": 120,
+      "supports": 164,
+      "weak": 72
+    },
+    "basis_distribution": {
+      "direct": 156,
+      "indirect": 88,
+      "inferred_only": 91,
+      "none": 4,
+      "silence_basis": 21
+    },
+    "flags": {
+      "partial_coverage": 148,
+      "inference_unstated": 80,
+      "inference_overreach": 79,
+      "no_usable_source": 19,
+      "single_source": 16,
+      "late_or_secondhand": 5,
+      "citation_mismatch": 5,
+      "source_hostile_or_polemic": 4,
+      "source_contradicts": 3,
+      "other": 1
+    }
+  },
+  "certainty": {
+    "n": 338,
+    "proposed_distribution": {
+      "Certain": 104,
+      "Pretty Sure": 142,
+      "Leaning": 78,
+      "Not Sure": 14
+    },
+    "proposed_mean": 1.994,
+    "old_distribution": {
+      "Certain": 109,
+      "Pretty Sure": 126,
+      "Leaning": 64,
+      "Not Sure": 39
+    },
+    "old_mean": 1.902,
+    "flags": {
+      "inference_only": 119,
+      "scope_or_qualification": 107,
+      "thin_context": 66,
+      "body_may_not_address_question": 14,
+      "mixed_or_contested": 9,
+      "official_vs_practice_ambiguous": 3,
+      "dossier_conflict": 2
+    }
+  },
+  "agreement_double_rated": {
+    "evidence_r1_r2": {
+      "n": 120,
+      "exact": 94,
+      "exact_pct": 78.3,
+      "within_one": 119,
+      "within_one_pct": 99.2,
+      "qwk": 0.912,
+      "spearman": 0.918
+    },
+    "certainty_r1_r2": {
+      "n": 107,
+      "exact": 82,
+      "exact_pct": 76.6,
+      "within_one": 106,
+      "within_one_pct": 99.1,
+      "qwk": 0.827,
+      "spearman": 0.854
+    }
+  },
+  "old_vs_proposed_certainty": {
+    "n": 338,
+    "old_distribution": {
+      "Certain": 109,
+      "Pretty Sure": 126,
+      "Leaning": 64,
+      "Not Sure": 39
+    },
+    "proposed_distribution": {
+      "Certain": 104,
+      "Pretty Sure": 142,
+      "Leaning": 78,
+      "Not Sure": 14
+    },
+    "old_mean": 1.902,
+    "proposed_mean": 1.994,
+    "mean_delta": 0.092,
+    "same": 187,
+    "up": 88,
+    "down": 63,
+    "exact_pct": 55.3,
+    "within_one_pct": 96.4,
+    "qwk": 0.67,
+    "spearman": 0.676,
+    "transition": {
+      "Not Sure": {
+        "Not Sure": 10,
+        "Leaning": 20,
+        "Pretty Sure": 9,
+        "Certain": 0
+      },
+      "Leaning": {
+        "Not Sure": 4,
+        "Leaning": 34,
+        "Pretty Sure": 26,
+        "Certain": 0
+      },
+      "Pretty Sure": {
+        "Not Sure": 0,
+        "Leaning": 21,
+        "Pretty Sure": 72,
+        "Certain": 33
+      },
+      "Certain": {
+        "Not Sure": 0,
+        "Leaning": 3,
+        "Pretty Sure": 35,
+        "Certain": 71
+      }
+    }
+  },
+  "evidence_vs_certainty": {
+    "n": 338,
+    "evidence_mean": 2.521,
+    "evidence_spearman_old_certainty": 0.757,
+    "evidence_spearman_proposed_certainty": 0.796,
+    "mean_evidence_grade_by_old_certainty": {
+      "Not Sure": 1.333,
+      "Leaning": 1.625,
+      "Pretty Sure": 2.444,
+      "Certain": 3.56
+    },
+    "mean_evidence_grade_by_proposed_certainty": {
+      "Not Sure": 0.929,
+      "Leaning": 1.474,
+      "Pretty Sure": 2.444,
+      "Certain": 3.625
+    }
+  },
+  "quality_lists": {
+    "old_high_weak_evidence": [
+      {
+        "item": "DENOM_083|ETH_09",
+        "evidence_grade": 1,
+        "support": "weak",
+        "basis": "inferred_only",
+        "old_certainty": "Pretty Sure",
+        "proposed_certainty": "Leaning",
+        "evidence_flags": [
+          "inference_overreach",
+          "inference_unstated"
+        ],
+        "certainty_flags": [
+          "thin_context",
+          "scope_or_qualification"
+        ]
+      },
+      {
+        "item": "DENOM_083|MET_03",
+        "evidence_grade": 1,
+        "support": "weak",
+        "basis": "inferred_only",
+        "old_certainty": "Pretty Sure",
+        "proposed_certainty": "Leaning",
+        "evidence_flags": [
+          "inference_overreach",
+          "inference_unstated"
+        ],
+        "certainty_flags": [
+          "thin_context",
+          "scope_or_qualification"
+        ]
+      },
+      {
+        "item": "DENOM_083|MET_04",
+        "evidence_grade": 1,
+        "support": "weak",
+        "basis": "inferred_only",
+        "old_certainty": "Pretty Sure",
+        "proposed_certainty": "Leaning",
+        "evidence_flags": [
+          "inference_overreach",
+          "inference_unstated"
+        ],
+        "certainty_flags": [
+          "thin_context",
+          "body_may_not_address_question"
+        ]
+      },
+      {
+        "item": "DENOM_094|SAL_03",
+        "evidence_grade": 1,
+        "support": "weak",
+        "basis": "inferred_only",
+        "old_certainty": "Pretty Sure",
+        "proposed_certainty": "Leaning",
+        "evidence_flags": [
+          "inference_overreach",
+          "no_usable_source"
+        ],
+        "certainty_flags": [
+          "inference_only",
+          "thin_context"
+        ]
+      },
+      {
+        "item": "DENOM_094|SAL_07",
+        "evidence_grade": 1,
+        "support": "weak",
+        "basis": "inferred_only",
+        "old_certainty": "Pretty Sure",
+        "proposed_certainty": "Leaning",
+        "evidence_flags": [
+          "inference_overreach",
+          "no_usable_source"
+        ],
+        "certainty_flags": [
+          "inference_only",
+          "thin_context"
+        ]
+      },
+      {
+        "item": "DENOM_094|ESC_02",
+        "evidence_grade": 1,
+        "support": "weak",
+        "basis": "inferred_only",
+        "old_certainty": "Pretty Sure",
+        "proposed_certainty": "Leaning",
+        "evidence_flags": [
+          "inference_overreach",
+          "no_usable_source"
+        ],
+        "certainty_flags": [
+          "inference_only",
+          "thin_context"
+        ]
+      },
+      {
+        "item": "DENOM_094|ESC_07",
+        "evidence_grade": 1,
+        "support": "weak",
+        "basis": "inferred_only",
+        "old_certainty": "Pretty Sure",
+        "proposed_certainty": "Pretty Sure",
+        "evidence_flags": [
+          "inference_overreach",
+          "no_usable_source"
+        ],
+        "certainty_flags": [
+          "thin_context"
+        ]
+      },
+      {
+        "item": "DENOM_094|MET_03",
+        "evidence_grade": 1,
+        "support": "weak",
+        "basis": "inferred_only",
+        "old_certainty": "Pretty Sure",
+        "proposed_certainty": "Leaning",
+        "evidence_flags": [
+          "inference_overreach",
+          "no_usable_source"
+        ],
+        "certainty_flags": [
+          "inference_only",
+          "thin_context"
+        ]
+      },
+      {
+        "item": "DENOM_044|SCR_07",
+        "evidence_grade": 1,
+        "support": "weak",
+        "basis": "indirect",
+        "old_certainty": "Pretty Sure",
+        "proposed_certainty": "Leaning",
+        "evidence_flags": [
+          "inference_unstated",
+          "partial_coverage"
+        ],
+        "certainty_flags": [
+          "thin_context",
+          "inference_only"
+        ]
+      },
+      {
+        "item": "DENOM_044|SAL_14",
+        "evidence_grade": 1,
+        "support": "weak",
+        "basis": "indirect",
+        "old_certainty": "Pretty Sure",
+        "proposed_certainty": "Leaning",
+        "evidence_flags": [
+          "inference_unstated",
+          "partial_coverage",
+          "single_source"
+        ],
+        "certainty_flags": [
+          "inference_only",
+          "thin_context"
+        ]
+      },
+      {
+        "item": "DENOM_044|ESC_02",
+        "evidence_grade": 1,
+        "support": "weak",
+        "basis": "indirect",
+        "old_certainty": "Pretty Sure",
+        "proposed_certainty": "Leaning",
+        "evidence_flags": [
+          "inference_unstated",
+          "inference_overreach",
+          "citation_mismatch"
+        ],
+        "certainty_flags": [
+          "inference_only",
+          "body_may_not_address_question",
+          "thin_context"
+        ]
+      },
+      {
+        "item": "DENOM_044|ETH_01",
+        "evidence_grade": 1,
+        "support": "weak",
+        "basis": "indirect",
+        "old_certainty": "Pretty Sure",
+        "proposed_certainty": "Leaning",
+        "evidence_flags": [
+          "citation_mismatch",
+          "inference_unstated"
+        ],
+        "certainty_flags": [
+          "inference_only",
+          "thin_context"
+        ]
+      }
+    ],
+    "proposed_high_weak_evidence": [
+      {
+        "item": "DENOM_144|WOR_05",
+        "evidence_grade": 1,
+        "support": "weak",
+        "basis": "inferred_only",
+        "old_certainty": "Leaning",
+        "proposed_certainty": "Pretty Sure",
+        "evidence_flags": [
+          "inference_unstated",
+          "single_source"
+        ],
+        "certainty_flags": [
+          "scope_or_qualification"
+        ]
+      },
+      {
+        "item": "DENOM_144|WOR_06",
+        "evidence_grade": 1,
+        "support": "weak",
+        "basis": "inferred_only",
+        "old_certainty": "Leaning",
+        "proposed_certainty": "Pretty Sure",
+        "evidence_flags": [
+          "inference_unstated",
+          "single_source"
+        ],
+        "certainty_flags": [
+          "scope_or_qualification"
+        ]
+      },
+      {
+        "item": "DENOM_004|ETH_09",
+        "evidence_grade": 1,
+        "support": "weak",
+        "basis": "inferred_only",
+        "old_certainty": "Leaning",
+        "proposed_certainty": "Pretty Sure",
+        "evidence_flags": [
+          "inference_overreach",
+          "partial_coverage"
+        ],
+        "certainty_flags": [
+          "inference_only"
+        ]
+      },
+      {
+        "item": "DENOM_010|SAL_14",
+        "evidence_grade": 1,
+        "support": "weak",
+        "basis": "inferred_only",
+        "old_certainty": "Not Sure",
+        "proposed_certainty": "Pretty Sure",
+        "evidence_flags": [
+          "inference_overreach",
+          "single_source"
+        ],
+        "certainty_flags": [
+          "inference_only",
+          "thin_context"
+        ]
+      },
+      {
+        "item": "DENOM_010|CHR_10",
+        "evidence_grade": 1,
+        "support": "weak",
+        "basis": "inferred_only",
+        "old_certainty": "Not Sure",
+        "proposed_certainty": "Pretty Sure",
+        "evidence_flags": [
+          "inference_overreach",
+          "inference_unstated"
+        ],
+        "certainty_flags": [
+          "inference_only",
+          "scope_or_qualification"
+        ]
+      },
+      {
+        "item": "DENOM_006|WOR_21",
+        "evidence_grade": 1,
+        "support": "weak",
+        "basis": "inferred_only",
+        "old_certainty": "Leaning",
+        "proposed_certainty": "Pretty Sure",
+        "evidence_flags": [
+          "inference_overreach"
+        ],
+        "certainty_flags": [
+          "thin_context"
+        ]
+      },
+      {
+        "item": "DENOM_006|ETH_01",
+        "evidence_grade": 1,
+        "support": "weak",
+        "basis": "inferred_only",
+        "old_certainty": "Leaning",
+        "proposed_certainty": "Pretty Sure",
+        "evidence_flags": [
+          "inference_overreach"
+        ],
+        "certainty_flags": [
+          "scope_or_qualification"
+        ]
+      },
+      {
+        "item": "DENOM_094|ESC_07",
+        "evidence_grade": 1,
+        "support": "weak",
+        "basis": "inferred_only",
+        "old_certainty": "Pretty Sure",
+        "proposed_certainty": "Pretty Sure",
+        "evidence_flags": [
+          "inference_overreach",
+          "no_usable_source"
+        ],
+        "certainty_flags": [
+          "thin_context"
+        ]
+      }
+    ],
+    "old_low_strong_evidence": [
+      {
+        "item": "DENOM_001|SAL_06",
+        "evidence_grade": 3,
+        "support": "supports",
+        "basis": "indirect",
+        "old_certainty": "Leaning",
+        "proposed_certainty": "Pretty Sure",
+        "evidence_flags": [
+          "partial_coverage"
+        ],
+        "certainty_flags": [
+          "scope_or_qualification"
+        ]
+      },
+      {
+        "item": "DENOM_001|CHR_19",
+        "evidence_grade": 3,
+        "support": "supports",
+        "basis": "direct",
+        "old_certainty": "Leaning",
+        "proposed_certainty": "Pretty Sure",
+        "evidence_flags": [
+          "partial_coverage"
+        ],
+        "certainty_flags": [
+          "scope_or_qualification"
+        ]
+      },
+      {
+        "item": "DENOM_006|ESC_06",
+        "evidence_grade": 3,
+        "support": "supports",
+        "basis": "direct",
+        "old_certainty": "Leaning",
+        "proposed_certainty": "Pretty Sure",
+        "evidence_flags": [],
+        "certainty_flags": []
+      },
+      {
+        "item": "DENOM_078|CHR_19",
+        "evidence_grade": 3,
+        "support": "supports",
+        "basis": "direct",
+        "old_certainty": "Leaning",
+        "proposed_certainty": "Pretty Sure",
+        "evidence_flags": [
+          "inference_unstated"
+        ],
+        "certainty_flags": [
+          "inference_only"
+        ]
+      }
+    ],
+    "proposed_low_strong_evidence": [
+      {
+        "item": "DENOM_001|SAL_03",
+        "evidence_grade": 3,
+        "support": "supports",
+        "basis": "direct",
+        "old_certainty": "Pretty Sure",
+        "proposed_certainty": "Leaning",
+        "evidence_flags": [
+          "partial_coverage"
+        ],
+        "certainty_flags": [
+          "mixed_or_contested"
+        ]
+      },
+      {
+        "item": "DENOM_001|WOR_06",
+        "evidence_grade": 3,
+        "support": "supports",
+        "basis": "direct",
+        "old_certainty": "Pretty Sure",
+        "proposed_certainty": "Leaning",
+        "evidence_flags": [
+          "single_source",
+          "partial_coverage"
+        ],
+        "certainty_flags": [
+          "thin_context",
+          "scope_or_qualification"
+        ]
+      }
+    ],
+    "old_certain_but_not_grade_4": [
+      {
+        "item": "DENOM_190|SAL_06",
+        "evidence_grade": 2,
+        "support": "partially_supports",
+        "basis": "indirect",
+        "old_certainty": "Certain",
+        "proposed_certainty": "Pretty Sure",
+        "evidence_flags": [
+          "partial_coverage",
+          "inference_unstated"
+        ],
+        "certainty_flags": [
+          "inference_only"
+        ]
+      },
+      {
+        "item": "DENOM_190|SAL_14",
+        "evidence_grade": 3,
+        "support": "supports",
+        "basis": "direct",
+        "old_certainty": "Certain",
+        "proposed_certainty": "Certain",
+        "evidence_flags": [
+          "partial_coverage"
+        ],
+        "certainty_flags": []
+      },
+      {
+        "item": "DENOM_190|CHR_10",
+        "evidence_grade": 2,
+        "support": "partially_supports",
+        "basis": "indirect",
+        "old_certainty": "Certain",
+        "proposed_certainty": "Pretty Sure",
+        "evidence_flags": [
+          "partial_coverage",
+          "inference_unstated"
+        ],
+        "certainty_flags": [
+          "scope_or_qualification"
+        ]
+      },
+      {
+        "item": "DENOM_190|SAC_02",
+        "evidence_grade": 3,
+        "support": "supports",
+        "basis": "direct",
+        "old_certainty": "Certain",
+        "proposed_certainty": "Pretty Sure",
+        "evidence_flags": [
+          "partial_coverage"
+        ],
+        "certainty_flags": [
+          "scope_or_qualification"
+        ]
+      },
+      {
+        "item": "DENOM_190|WOR_06",
+        "evidence_grade": 3,
+        "support": "supports",
+        "basis": "direct",
+        "old_certainty": "Certain",
+        "proposed_certainty": "Pretty Sure",
+        "evidence_flags": [
+          "partial_coverage"
+        ],
+        "certainty_flags": [
+          "scope_or_qualification"
+        ]
+      },
+      {
+        "item": "DENOM_190|WOR_20",
+        "evidence_grade": 3,
+        "support": "supports",
+        "basis": "direct",
+        "old_certainty": "Certain",
+        "proposed_certainty": "Certain",
+        "evidence_flags": [
+          "partial_coverage",
+          "inference_unstated"
+        ],
+        "certainty_flags": []
+      },
+      {
+        "item": "DENOM_032|SCR_02",
+        "evidence_grade": 3,
+        "support": "supports",
+        "basis": "direct",
+        "old_certainty": "Certain",
+        "proposed_certainty": "Pretty Sure",
+        "evidence_flags": [
+          "partial_coverage"
+        ],
+        "certainty_flags": [
+          "scope_or_qualification"
+        ]
+      },
+      {
+        "item": "DENOM_032|SAL_06",
+        "evidence_grade": 2,
+        "support": "partially_supports",
+        "basis": "indirect",
+        "old_certainty": "Certain",
+        "proposed_certainty": "Pretty Sure",
+        "evidence_flags": [
+          "partial_coverage"
+        ],
+        "certainty_flags": [
+          "mixed_or_contested"
+        ]
+      },
+      {
+        "item": "DENOM_032|SAL_08",
+        "evidence_grade": 3,
+        "support": "supports",
+        "basis": "direct",
+        "old_certainty": "Certain",
+        "proposed_certainty": "Pretty Sure",
+        "evidence_flags": [
+          "partial_coverage"
+        ],
+        "certainty_flags": [
+          "scope_or_qualification"
+        ]
+      },
+      {
+        "item": "DENOM_032|CHR_09",
+        "evidence_grade": 3,
+        "support": "supports",
+        "basis": "direct",
+        "old_certainty": "Certain",
+        "proposed_certainty": "Pretty Sure",
+        "evidence_flags": [
+          "partial_coverage"
+        ],
+        "certainty_flags": [
+          "scope_or_qualification"
+        ]
+      },
+      {
+        "item": "DENOM_032|WOR_08",
+        "evidence_grade": 2,
+        "support": "partially_supports",
+        "basis": "indirect",
+        "old_certainty": "Certain",
+        "proposed_certainty": "Pretty Sure",
+        "evidence_flags": [
+          "partial_coverage"
+        ],
+        "certainty_flags": [
+          "thin_context"
+        ]
+      },
+      {
+        "item": "DENOM_032|ESC_07",
+        "evidence_grade": 3,
+        "support": "supports",
+        "basis": "direct",
+        "old_certainty": "Certain",
+        "proposed_certainty": "Certain",
+        "evidence_flags": [
+          "partial_coverage"
+        ],
+        "certainty_flags": []
+      },
+      {
+        "item": "DENOM_032|ETH_01",
+        "evidence_grade": 3,
+        "support": "supports",
+        "basis": "direct",
+        "old_certainty": "Certain",
+        "proposed_certainty": "Certain",
+        "evidence_flags": [
+          "partial_coverage"
+        ],
+        "certainty_flags": []
+      },
+      {
+        "item": "DENOM_144|SAL_07",
+        "evidence_grade": 3,
+        "support": "supports",
+        "basis": "direct",
+        "old_certainty": "Certain",
+        "proposed_certainty": "Pretty Sure",
+        "evidence_flags": [
+          "partial_coverage"
+        ],
+        "certainty_flags": [
+          "scope_or_qualification"
+        ]
+      },
+      {
+        "item": "DENOM_144|SAL_14",
+        "evidence_grade": 3,
+        "support": "supports",
+        "basis": "direct",
+        "old_certainty": "Certain",
+        "proposed_certainty": "Pretty Sure",
+        "evidence_flags": [
+          "partial_coverage"
+        ],
+        "certainty_flags": [
+          "scope_or_qualification"
+        ]
+      },
+      {
+        "item": "DENOM_144|ESC_07",
+        "evidence_grade": 3,
+        "support": "supports",
+        "basis": "direct",
+        "old_certainty": "Certain",
+        "proposed_certainty": "Certain",
+        "evidence_flags": [
+          "partial_coverage"
+        ],
+        "certainty_flags": []
+      },
+      {
+        "item": "DENOM_144|ETH_01",
+        "evidence_grade": 3,
+        "support": "supports",
+        "basis": "direct",
+        "old_certainty": "Certain",
+        "proposed_certainty": "Pretty Sure",
+        "evidence_flags": [
+          "partial_coverage"
+        ],
+        "certainty_flags": [
+          "scope_or_qualification"
+        ]
+      },
+      {
+        "item": "DENOM_078|GOD_01",
+        "evidence_grade": 3,
+        "support": "supports",
+        "basis": "direct",
+        "old_certainty": "Certain",
+        "proposed_certainty": "Pretty Sure",
+        "evidence_flags": [
+          "partial_coverage"
+        ],
+        "certainty_flags": [
+          "scope_or_qualification"
+        ]
+      },
+      {
+        "item": "DENOM_078|SCR_01",
+        "evidence_grade": 3,
+        "support": "supports",
+        "basis": "direct",
+        "old_certainty": "Certain",
+        "proposed_certainty": "Pretty Sure",
+        "evidence_flags": [],
+        "certainty_flags": []
+      },
+      {
+        "item": "DENOM_078|SCR_07",
+        "evidence_grade": 2,
+        "support": "partially_supports",
+        "basis": "indirect",
+        "old_certainty": "Certain",
+        "proposed_certainty": "Leaning",
+        "evidence_flags": [
+          "inference_unstated",
+          "single_source"
+        ],
+        "certainty_flags": [
+          "thin_context",
+          "inference_only"
+        ]
+      },
+      {
+        "item": "DENOM_078|SCR_09",
+        "evidence_grade": 3,
+        "support": "supports",
+        "basis": "direct",
+        "old_certainty": "Certain",
+        "proposed_certainty": "Pretty Sure",
+        "evidence_flags": [
+          "partial_coverage"
+        ],
+        "certainty_flags": []
+      },
+      {
+        "item": "DENOM_078|SAL_07",
+        "evidence_grade": 3,
+        "support": "supports",
+        "basis": "direct",
+        "old_certainty": "Certain",
+        "proposed_certainty": "Pretty Sure",
+        "evidence_flags": [
+          "partial_coverage"
+        ],
+        "certainty_flags": []
+      },
+      {
+        "item": "DENOM_078|CHR_09",
+        "evidence_grade": 3,
+        "support": "supports",
+        "basis": "direct",
+        "old_certainty": "Certain",
+        "proposed_certainty": "Pretty Sure",
+        "evidence_flags": [],
+        "certainty_flags": []
+      },
+      {
+        "item": "DENOM_078|WOR_20",
+        "evidence_grade": 2,
+        "support": "partially_supports",
+        "basis": "indirect",
+        "old_certainty": "Certain",
+        "proposed_certainty": "Pretty Sure",
+        "evidence_flags": [
+          "inference_unstated",
+          "partial_coverage"
+        ],
+        "certainty_flags": [
+          "inference_only",
+          "scope_or_qualification"
+        ]
+      },
+      {
+        "item": "DENOM_078|ETH_01",
+        "evidence_grade": 3,
+        "support": "supports",
+        "basis": "direct",
+        "old_certainty": "Certain",
+        "proposed_certainty": "Pretty Sure",
+        "evidence_flags": [],
+        "certainty_flags": []
+      },
+      {
+        "item": "DENOM_078|ETH_05",
+        "evidence_grade": 2,
+        "support": "partially_supports",
+        "basis": "indirect",
+        "old_certainty": "Certain",
+        "proposed_certainty": "Leaning",
+        "evidence_flags": [
+          "inference_unstated",
+          "partial_coverage"
+        ],
+        "certainty_flags": [
+          "inference_only"
+        ]
+      },
+      {
+        "item": "DENOM_078|ETH_09",
+        "evidence_grade": 2,
+        "support": "partially_supports",
+        "basis": "indirect",
+        "old_certainty": "Certain",
+        "proposed_certainty": "Pretty Sure",
+        "evidence_flags": [
+          "inference_unstated",
+          "partial_coverage"
+        ],
+        "certainty_flags": []
+      },
+      {
+        "item": "DENOM_078|MET_03",
+        "evidence_grade": 2,
+        "support": "partially_supports",
+        "basis": "indirect",
+        "old_certainty": "Certain",
+        "proposed_certainty": "Pretty Sure",
+        "evidence_flags": [
+          "inference_unstated",
+          "partial_coverage"
+        ],
+        "certainty_flags": [
+          "inference_only"
+        ]
+      },
+      {
+        "item": "DENOM_044|SAL_03",
+        "evidence_grade": 3,
+        "support": "supports",
+        "basis": "direct",
+        "old_certainty": "Certain",
+        "proposed_certainty": "Pretty Sure",
+        "evidence_flags": [],
+        "certainty_flags": [
+          "inference_only"
+        ]
+      },
+      {
+        "item": "DENOM_044|SAL_07",
+        "evidence_grade": 3,
+        "support": "supports",
+        "basis": "indirect",
+        "old_certainty": "Certain",
+        "proposed_certainty": "Pretty Sure",
+        "evidence_flags": [
+          "partial_coverage"
+        ],
+        "certainty_flags": [
+          "inference_only"
+        ]
+      },
+      {
+        "item": "DENOM_044|CHR_19",
+        "evidence_grade": 3,
+        "support": "supports",
+        "basis": "indirect",
+        "old_certainty": "Certain",
+        "proposed_certainty": "Certain",
+        "evidence_flags": [
+          "partial_coverage"
+        ],
+        "certainty_flags": []
+      },
+      {
+        "item": "DENOM_044|WOR_05",
+        "evidence_grade": 3,
+        "support": "supports",
+        "basis": "direct",
+        "old_certainty": "Certain",
+        "proposed_certainty": "Pretty Sure",
+        "evidence_flags": [
+          "partial_coverage"
+        ],
+        "certainty_flags": []
+      },
+      {
+        "item": "DENOM_044|WOR_06",
+        "evidence_grade": 3,
+        "support": "supports",
+        "basis": "direct",
+        "old_certainty": "Certain",
+        "proposed_certainty": "Certain",
+        "evidence_flags": [
+          "partial_coverage"
+        ],
+        "certainty_flags": []
+      },
+      {
+        "item": "DENOM_044|ETH_06",
+        "evidence_grade": 2,
+        "support": "partially_supports",
+        "basis": "indirect",
+        "old_certainty": "Certain",
+        "proposed_certainty": "Pretty Sure",
+        "evidence_flags": [
+          "partial_coverage"
+        ],
+        "certainty_flags": [
+          "scope_or_qualification"
+        ]
+      },
+      {
+        "item": "DENOM_044|ETH_09",
+        "evidence_grade": 2,
+        "support": "partially_supports",
+        "basis": "indirect",
+        "old_certainty": "Certain",
+        "proposed_certainty": "Leaning",
+        "evidence_flags": [
+          "partial_coverage"
+        ],
+        "certainty_flags": [
+          "scope_or_qualification"
+        ]
+      },
+      {
+        "item": "DENOM_044|MET_04",
+        "evidence_grade": 3,
+        "support": "supports",
+        "basis": "indirect",
+        "old_certainty": "Certain",
+        "proposed_certainty": "Pretty Sure",
+        "evidence_flags": [
+          "partial_coverage"
+        ],
+        "certainty_flags": [
+          "scope_or_qualification"
+        ]
+      },
+      {
+        "item": "DENOM_192|WOR_20",
+        "evidence_grade": 3,
+        "support": "supports",
+        "basis": "direct",
+        "old_certainty": "Certain",
+        "proposed_certainty": "Pretty Sure",
+        "evidence_flags": [
+          "partial_coverage"
+        ],
+        "certainty_flags": [
+          "scope_or_qualification"
+        ]
+      }
+    ]
+  },
+  "basis_types": {
+    "written_only": {
+      "items": 230,
+      "answered": 221,
+      "silences": 9,
+      "evidence_mean": 3.048,
+      "old_certainty_mean": 2.403,
+      "proposed_certainty_mean": 2.312
+    },
+    "mixed": {
+      "items": 37,
+      "answered": 37,
+      "silences": 0,
+      "evidence_mean": 1.568,
+      "old_certainty_mean": 0.973,
+      "proposed_certainty_mean": 1.351
+    },
+    "inferred_only": {
+      "items": 93,
+      "answered": 80,
+      "silences": 13,
+      "evidence_mean": 1.409,
+      "old_certainty_mean": 0.95,
+      "proposed_certainty_mean": 1.413
+    },
+    "none": {
+      "items": 0,
+      "answered": 0,
+      "silences": 0,
+      "evidence_mean": null,
+      "old_certainty_mean": null,
+      "proposed_certainty_mean": null
+    }
+  },
+  "silences_evidence_only": {
+    "n": 22,
+    "grade_distribution": {
+      "0": 1,
+      "1": 12,
+      "2": 3,
+      "3": 4,
+      "4": 2
+    },
+    "mean": 1.727,
+    "items": [
+      {
+        "item": "DENOM_144|SAL_06",
+        "evidence_grade": 4,
+        "support": "supports",
+        "basis": "silence_basis",
+        "old_certainty": "Not Sure",
+        "old_tolerance": "Discerning"
+      },
+      {
+        "item": "DENOM_010|ETH_09",
+        "evidence_grade": 1,
+        "support": "weak",
+        "basis": "silence_basis",
+        "old_certainty": "Not Sure",
+        "old_tolerance": "Discerning"
+      },
+      {
+        "item": "DENOM_006|WOR_06",
+        "evidence_grade": 2,
+        "support": "partially_supports",
+        "basis": "silence_basis",
+        "old_certainty": "Not Sure",
+        "old_tolerance": "Discerning"
+      },
+      {
+        "item": "DENOM_006|WOR_08",
+        "evidence_grade": 2,
+        "support": "partially_supports",
+        "basis": "silence_basis",
+        "old_certainty": "Not Sure",
+        "old_tolerance": "Discerning"
+      },
+      {
+        "item": "DENOM_094|GOD_01",
+        "evidence_grade": 1,
+        "support": "weak",
+        "basis": "silence_basis",
+        "old_certainty": "Not Sure",
+        "old_tolerance": "Discerning"
+      },
+      {
+        "item": "DENOM_094|SCR_02",
+        "evidence_grade": 1,
+        "support": "weak",
+        "basis": "silence_basis",
+        "old_certainty": "Not Sure",
+        "old_tolerance": "Discerning"
+      },
+      {
+        "item": "DENOM_094|SAL_06",
+        "evidence_grade": 1,
+        "support": "weak",
+        "basis": "silence_basis",
+        "old_certainty": "Not Sure",
+        "old_tolerance": "Discerning"
+      },
+      {
+        "item": "DENOM_094|WOR_06",
+        "evidence_grade": 1,
+        "support": "weak",
+        "basis": "silence_basis",
+        "old_certainty": "Not Sure",
+        "old_tolerance": "Discerning"
+      },
+      {
+        "item": "DENOM_094|WOR_08",
+        "evidence_grade": 1,
+        "support": "weak",
+        "basis": "silence_basis",
+        "old_certainty": "Not Sure",
+        "old_tolerance": "Discerning"
+      },
+      {
+        "item": "DENOM_094|WOR_20",
+        "evidence_grade": 1,
+        "support": "weak",
+        "basis": "silence_basis",
+        "old_certainty": "Not Sure",
+        "old_tolerance": "Discerning"
+      },
+      {
+        "item": "DENOM_094|WOR_21",
+        "evidence_grade": 1,
+        "support": "weak",
+        "basis": "silence_basis",
+        "old_certainty": "Not Sure",
+        "old_tolerance": "Discerning"
+      },
+      {
+        "item": "DENOM_094|ESC_06",
+        "evidence_grade": 1,
+        "support": "weak",
+        "basis": "silence_basis",
+        "old_certainty": "Not Sure",
+        "old_tolerance": "Discerning"
+      },
+      {
+        "item": "DENOM_094|ETH_05",
+        "evidence_grade": 1,
+        "support": "weak",
+        "basis": "silence_basis",
+        "old_certainty": "Not Sure",
+        "old_tolerance": "Discerning"
+      },
+      {
+        "item": "DENOM_094|ETH_06",
+        "evidence_grade": 1,
+        "support": "weak",
+        "basis": "silence_basis",
+        "old_certainty": "Not Sure",
+        "old_tolerance": "Discerning"
+      },
+      {
+        "item": "DENOM_094|ETH_09",
+        "evidence_grade": 1,
+        "support": "weak",
+        "basis": "silence_basis",
+        "old_certainty": "Not Sure",
+        "old_tolerance": "Discerning"
+      },
+      {
+        "item": "DENOM_078|SAL_03",
+        "evidence_grade": 3,
+        "support": "supports",
+        "basis": "silence_basis",
+        "old_certainty": "Certain",
+        "old_tolerance": "Opposed"
+      },
+      {
+        "item": "DENOM_078|SAL_14",
+        "evidence_grade": 3,
+        "support": "supports",
+        "basis": "silence_basis",
+        "old_certainty": "Certain",
+        "old_tolerance": "Opposed"
+      },
+      {
+        "item": "DENOM_078|SAC_02",
+        "evidence_grade": 3,
+        "support": "supports",
+        "basis": "silence_basis",
+        "old_certainty": "Certain",
+        "old_tolerance": "Opposed"
+      },
+      {
+        "item": "DENOM_078|SAC_03",
+        "evidence_grade": 3,
+        "support": "supports",
+        "basis": "silence_basis",
+        "old_certainty": "Certain",
+        "old_tolerance": "Opposed"
+      },
+      {
+        "item": "DENOM_044|ETH_05",
+        "evidence_grade": 0,
+        "support": "none",
+        "basis": "none",
+        "old_certainty": "Certain",
+        "old_tolerance": "Opposed"
+      },
+      {
+        "item": "DENOM_192|ESC_06",
+        "evidence_grade": 4,
+        "support": "supports",
+        "basis": "silence_basis",
+        "old_certainty": "Certain",
+        "old_tolerance": "Opposed"
+      },
+      {
+        "item": "DENOM_192|ETH_09",
+        "evidence_grade": 2,
+        "support": "partially_supports",
+        "basis": "silence_basis",
+        "old_certainty": "Certain",
+        "old_tolerance": "Opposed"
+      }
+    ]
+  },
+  "per_denomination": [
+    {
+      "id": "DENOM_190",
+      "name": "Jehovah's Witnesses",
+      "answers": 30,
+      "silences": 0,
+      "evidence_mean": 3.733,
+      "old_certainty_mean": 3.0,
+      "proposed_certainty_mean": 2.767,
+      "old_certain_pct": 100.0,
+      "proposed_certain_pct": 76.7,
+      "mean_delta": -0.233,
+      "double_rated": true,
+      "evidence_r2_mean": 3.467,
+      "certainty_r2_mean": 2.933,
+      "evidence_r1_r2_exact_pct": 76.7,
+      "evidence_r1_r2_qwk": 0.607,
+      "certainty_r1_r2_exact_pct": 83.3,
+      "certainty_r1_r2_qwk": 0.38
+    },
+    {
+      "id": "DENOM_032",
+      "name": "Roman Catholic Church (Latin Rite)",
+      "answers": 30,
+      "silences": 0,
+      "evidence_mean": 3.567,
+      "old_certainty_mean": 2.9,
+      "proposed_certainty_mean": 2.7,
+      "old_certain_pct": 90.0,
+      "proposed_certain_pct": 70.0,
+      "mean_delta": -0.2,
+      "double_rated": false
+    },
+    {
+      "id": "DENOM_144",
+      "name": "Southern Baptist Convention",
+      "answers": 29,
+      "silences": 1,
+      "evidence_mean": 3.1,
+      "old_certainty_mean": 2.207,
+      "proposed_certainty_mean": 2.276,
+      "old_certain_pct": 44.8,
+      "proposed_certain_pct": 44.8,
+      "mean_delta": 0.069,
+      "double_rated": true,
+      "evidence_r2_mean": 2.967,
+      "certainty_r2_mean": 2.483,
+      "evidence_r1_r2_exact_pct": 80.0,
+      "evidence_r1_r2_qwk": 0.904,
+      "certainty_r1_r2_exact_pct": 82.8,
+      "certainty_r1_r2_qwk": 0.736
+    },
+    {
+      "id": "DENOM_001",
+      "name": "The Apostolic Church (Early Church)",
+      "answers": 30,
+      "silences": 0,
+      "evidence_mean": 2.6,
+      "old_certainty_mean": 1.833,
+      "proposed_certainty_mean": 1.833,
+      "old_certain_pct": 0.0,
+      "proposed_certain_pct": 10.0,
+      "mean_delta": 0.0,
+      "double_rated": false
+    },
+    {
+      "id": "DENOM_004",
+      "name": "Nazarenes",
+      "answers": 30,
+      "silences": 0,
+      "evidence_mean": 1.467,
+      "old_certainty_mean": 0.8,
+      "proposed_certainty_mean": 1.167,
+      "old_certain_pct": 0.0,
+      "proposed_certain_pct": 0.0,
+      "mean_delta": 0.367,
+      "double_rated": false
+    },
+    {
+      "id": "DENOM_083",
+      "name": "Petrobrusians",
+      "answers": 30,
+      "silences": 0,
+      "evidence_mean": 1.867,
+      "old_certainty_mean": 1.833,
+      "proposed_certainty_mean": 2.067,
+      "old_certain_pct": 0.0,
+      "proposed_certain_pct": 23.3,
+      "mean_delta": 0.233,
+      "double_rated": false
+    },
+    {
+      "id": "DENOM_010",
+      "name": "Nicolaitans",
+      "answers": 29,
+      "silences": 1,
+      "evidence_mean": 1.433,
+      "old_certainty_mean": 0.0,
+      "proposed_certainty_mean": 1.103,
+      "old_certain_pct": 0.0,
+      "proposed_certain_pct": 0.0,
+      "mean_delta": 1.103,
+      "double_rated": true,
+      "evidence_r2_mean": 1.5,
+      "certainty_r2_mean": 1.414,
+      "evidence_r1_r2_exact_pct": 73.3,
+      "evidence_r1_r2_qwk": 0.529,
+      "certainty_r1_r2_exact_pct": 69.0,
+      "certainty_r1_r2_qwk": 0.6
+    },
+    {
+      "id": "DENOM_006",
+      "name": "Elchasaites",
+      "answers": 28,
+      "silences": 2,
+      "evidence_mean": 1.667,
+      "old_certainty_mean": 1.143,
+      "proposed_certainty_mean": 1.5,
+      "old_certain_pct": 0.0,
+      "proposed_certain_pct": 3.6,
+      "mean_delta": 0.357,
+      "double_rated": false
+    },
+    {
+      "id": "DENOM_094",
+      "name": "Free Spirit (Brethren of the Free Spirit)",
+      "answers": 19,
+      "silences": 11,
+      "evidence_mean": 1.867,
+      "old_certainty_mean": 2.0,
+      "proposed_certainty_mean": 2.211,
+      "old_certain_pct": 0.0,
+      "proposed_certain_pct": 42.1,
+      "mean_delta": 0.211,
+      "double_rated": true,
+      "evidence_r2_mean": 2.033,
+      "certainty_r2_mean": 2.105,
+      "evidence_r1_r2_exact_pct": 83.3,
+      "evidence_r1_r2_qwk": 0.906,
+      "certainty_r1_r2_exact_pct": 68.4,
+      "certainty_r1_r2_qwk": 0.741
+    },
+    {
+      "id": "DENOM_078",
+      "name": "Subbotniks",
+      "answers": 26,
+      "silences": 4,
+      "evidence_mean": 2.467,
+      "old_certainty_mean": 2.269,
+      "proposed_certainty_mean": 1.731,
+      "old_certain_pct": 46.2,
+      "proposed_certain_pct": 7.7,
+      "mean_delta": -0.538,
+      "double_rated": false
+    },
+    {
+      "id": "DENOM_044",
+      "name": "Cathars (Albigensians)",
+      "answers": 29,
+      "silences": 1,
+      "evidence_mean": 2.4,
+      "old_certainty_mean": 2.414,
+      "proposed_certainty_mean": 1.966,
+      "old_certain_pct": 48.3,
+      "proposed_certain_pct": 24.1,
+      "mean_delta": -0.448,
+      "double_rated": false
+    },
+    {
+      "id": "DENOM_192",
+      "name": "Christian Science",
+      "answers": 28,
+      "silences": 2,
+      "evidence_mean": 3.5,
+      "old_certainty_mean": 2.464,
+      "proposed_certainty_mean": 2.643,
+      "old_certain_pct": 46.4,
+      "proposed_certain_pct": 67.9,
+      "mean_delta": 0.179,
+      "double_rated": false
+    }
+  ],
+  "reviewer_confidence": {
+    "evidence_r1": {
+      "high": 113,
+      "medium": 233,
+      "low": 14
+    },
+    "evidence_r2": {
+      "high": 45,
+      "medium": 75
+    },
+    "certainty_r1": {
+      "high": 114,
+      "medium": 204,
+      "low": 20
+    },
+    "certainty_r2": {
+      "high": 46,
+      "medium": 51,
+      "low": 10
+    }
+  },
+  "validation_warnings": []
+}

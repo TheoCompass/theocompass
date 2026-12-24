@@ -1,0 +1,278 @@
+{
+  "role": "evidence",
+  "denomination_id": "DENOM_012",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "Irenaeus's report gives a dualism of Pleroma against defective matter and an ignorant Demiurge, but not two coequal divine forces; the second 'evil' principle is an inference from defective matter.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Irenaeus and Ptolemy show Valentinian Scripture reading mediated through secret apostolic tradition and appointed teachers; the claim that the Bible remains final authority is not stated, but the interpretive mediation is directly attested.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["inference_unstated", "partial_coverage"],
+      "rationale": "Irenaeus reports allegorical Valentinian exegesis, not a doctrine that God inspired thoughts while humans chose wording. The inspiration model is an inference from pneumatic interpretation and leaves the human-wording claim unsupported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "A secret post-apostolic tradition and ongoing gnosis show continuing authoritative revelation, but neither citation mentions prophecy or spiritual gifts as the selected option specifies. Continued revelation is supported; modern prophecy is inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Irenaeus and the Gospel of Truth explicitly ground interpretive authority in Valentinus's secret tradition and teachers transmitting gnosis; this supports a divinely chosen messenger, though 'governing body' is not evidenced.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Both Irenaeus's Valentinian report and the Tripartite Tractate explicitly present Christ's passion as revealing the Father's love and awakening spiritual believers through gnosis, directly matching the selected demonstration-of-love answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_06",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["single_source"],
+      "rationale": "The Tripartite Tractate distinguishes spiritual, psychic, and material natures and assigns salvation to the spiritual seed alone. This directly supports election of some and passing over others, though it is a single Valentinian source.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Irenaeus and the Gospel of Truth describe restoration to the Pleroma and the Father through gnosis, not forensic justification. 'Lifelong healing' is a paraphrase of that restorative process rather than its exact idiom.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Gospel of Philip and Irenaeus attest faith, love, baptism, and Eucharist as saving mysteries, but the option's ongoing repentance and good works are not covered; communion appears as Eucharist, while Philip emphasizes the bridal chamber.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach", "inference_unstated"],
+      "rationale": "The only basis is an inference that illumination may extend beyond the visible church, while the recorded premise still says salvation comes through Christ. Non-exclusivity to Jesus is an overreach not established by any cited source.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["single_source", "source_hostile_or_polemic"],
+      "rationale": "Irenaeus explicitly identifies the Valentinian Church with the spiritual seed united to the Pleroma, an invisible fellowship rather than the bishop-led institution. The sole witness is hostile and secondhand, but the description is direct.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage", "source_hostile_or_polemic"],
+      "rationale": "Irenaeus and Tertullian both report Valentinian claims of apostolic tradition and succession through appointed teachers rather than catholic bishops. 'Ordained' leaders is not explicitly attested, but the non-episcopal transmission is directly supported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "single_source", "source_hostile_or_polemic"],
+      "rationale": "Irenaeus describes Christ bringing pneumatics directly to the Father through gnosis, bypassing priests and angels. That supports direct access for spiritual believers, but Valentinian election means not 'every believer'; universal access is unsupported and likely overstated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_19",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated"],
+      "rationale": "The inferred basis cites Valentinian school separation from bishops judged doctrinally deficient. That supplies an instance and motive for separation, but the normative rule that doctrinal error justifies formal separation is the reviewer's generalization, not a written source.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "Gospel of Philip presents baptism as a saving mystery conferring illumination and the Spirit's seal, but not the mechanical ex opere operato claim of new birth and sin-washing at the moment water is applied; that sacramental specificity is unsupported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_03",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Gospel of Philip and Irenaeus depict Valentinian mysteries given to mature believers who consciously confess faith, not infants. The option's 'regardless of age' and explicit repentance are slightly underdeveloped, but believer's baptism is directly supported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_05",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["single_source"],
+      "rationale": "Gospel of Philip describes ordered sacramental mysteries requiring heartfelt participation and pneumatic understanding, which supports sincere worship in a structured service. Emotion and personal experience more broadly are addressed only by implication from this single text.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach", "inference_unstated"],
+      "rationale": "The inferred basis argues from silence: Valentinian sources mention no statues or icons, so aniconism is presumed. Absence of evidence does not establish that all religious images must be strictly avoided; the strong prohibition is an overreach.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach", "inference_unstated"],
+      "rationale": "The inference translates gnostic illumination and sacramental mysteries into marginal prophecy, tongues, and healing, with no cited text discussing those gifts. 'Not actively expected' is asserted and 'God may still act' is entirely unsupported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Gospel of Philip rejects Mary's Spirit-conception and Irenaeus reports the docetic view of Christ passing through Mary without assuming flesh. Together they directly support her natural motherhood and a non-literal virgin birth.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_21",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated", "partial_coverage"],
+      "rationale": "The inference plausibly argues that pneumatics join the Pleroma and that saints and Mary are not invoked. But no cited text supports conscious presence, and non-invocation is an argument from silence, leaving 'no special reverence' underdeveloped.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "ESC_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "Gospel of Truth spiritualizes resurrection and restoration, which indirectly supports symbolic end-time reading. But rapture and tribulation are not mentioned; treating both as entirely symbolic is the reviewer's application beyond the cited text.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Gospel of Truth and Tripartite Tractate explicitly describe the pneumatic's immediate ascent to the Father's rest after death, matching conscious presence with God. Awaiting bodily resurrection and applicability to all believers are not covered.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["single_source", "source_hostile_or_polemic"],
+      "rationale": "Irenaeus reports that Valentinians held material natures incapable of salvation, destined to perish or be consumed when the spiritual seed enters the Pleroma. That directly supports annihilation, from a single hostile witness.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["source_hostile_or_polemic"],
+      "rationale": "Gospel of Truth and Irenaeus both describe the illumined as guided directly by the Father's knowledge or Spirit rather than the Demiurge's law. This directly supports inward leading, though Irenaeus frames it polemically as antinomian license.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "Irenaeus reports allegorical Valentinian reading of Genesis as Sophia's fall and the Demiurge's work, supporting a non-literal reading. The specific modern taxonomy of inspired theological framework, not science book, is not attested.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach", "inference_unstated"],
+      "rationale": "The inference moves from dualism and spiritual valuation to absolute refusal of military service, but the recorded premise says only that service was 'unlikely.' Universal pacifism is overreach not supported by any cited source.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "evidence_grade": 0,
+      "support": "contradicts",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "source_contradicts", "inference_unstated"],
+      "rationale": "The inferred rationale says Valentinian asceticism was not uniform and that the Gospel of Philip's bridal chamber honored marriage, contradicting blanket prohibition for everyone; same-sex attraction is nowhere addressed. Neither selected option is adequately supported.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "MET_03",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "Ptolemy distinguishes divine, Mosaic, and elder traditions in the Law and reads Scripture allegorically, implying critical discernment of human additions. 'The Bible contains human errors' is a further step not stated, so support is partial and indirect.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Gospel of Truth and Irenaeus present the pneumatic's return through gnosis to unity and rest with the Father, supporting direct union as the Christian goal. 'Seeking' union in present life and contemplative silence are less directly covered.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "Many primary citations are hostile Irenaean reports; several items rest only on unlabelled reviewer inference. The weakest are SAL_14, WOR_06, WOR_08, ETH_06, and ETH_09, where the packet's own premises undercut the selected stance."
+}

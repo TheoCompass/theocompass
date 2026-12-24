@@ -1,0 +1,278 @@
+{
+  "role": "evidence",
+  "denomination_id": "DENOM_222",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The primary FAQ explicitly retains Trinitarian language of Father, Son, and Spirit, supporting one triune God; it does not state the distinct, equal persons formulation explicitly.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The primary FAQ describes Scripture read under the Inward Light, making Spirit-led interpretation the practical authority; the claim that inward guidance may supersede the written word is not explicitly covered.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The FAQ's stress on human writers and rejection of dictation implies human wording, but it does not articulate the specific thoughts-inspired, wording-human distinction; that step is the reviewer's inference from the description.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The primary FAQ expects continuing inward guidance while treating the apostolic scriptural deposit as complete, directly supporting continuing private guidance and implying that public revelation closed.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Stillwater Faith and Practice explicitly vests discernment in the local meeting and rejects centralized episcopal or academic teaching offices, directly covering the selected local-community answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_03",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Quaker Religious Thought article explicitly presents Wilbur's atonement as reconciled love and transformed life rather than penal substitution, closely matching the selected love-inspired-change option.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_06",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Quaker Religious Thought explicitly attributes to Wilbur restoring grace that frees the will for faith, which closely matches the selected answer; it is a single secondary witness.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_07",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Quaker Religious Thought article explicitly describes Wilbur's soteriology as inward transformation through grace issuing in love and obedient works, supporting the recorded answer without stating lifelong cooperation.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_08",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The primary FAQ makes following the Inward Light the practical path of salvation, with obedience to Christ's inward teaching, directly and adequately supporting the selected answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_14",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Quaker Religious Thought explicitly summarizes Wilbur's universal grace as Christ alone saving while His light reaches those who never heard, closely covering both parts of the answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The primary Faith and Practice describes the Church as the spiritual fellowship of true believers, supporting the core claim; its invisibility and contrast with visible organizations are only implied.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The primary Faith and Practice explicitly recognizes no apostolic succession of bishops and grounds ministry in the Spirit's call, directly supporting the rejection of an unbroken human line.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_10",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The primary FAQ and worship practice affirm direct inward communion with God while rejecting priestly and saintly mediation, directly and fully supporting the selected answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_19",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The secondary Quaker History article recounts Wilburite separation over doctrinal and disciplinary departure and treats such error as grounds for separation; the normative claim that separation is required is slightly stronger.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_02",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The primary Faith and Practice explicitly treats baptism as inward and spiritual and rejects water baptism as an ordinance, directly and fully supporting the selected answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_03",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The primary Stillwater discipline practices no water baptism and therefore recognizes no proper recipient of a physical rite, directly and completely supporting the selected answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The primary Faith and Practice preserves unprogrammed silent worship in which spontaneous Spirit-led ministry replaces planned liturgy, directly and adequately supporting the selected reliance on inner promptings over plans.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_06",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The secondary Quaker History II presentation explicitly says plain meetinghouses keep visual images out of worship while not forbidding all art, closely matching the selected sanctuary-plainness answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_08",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The secondary presentation supports not cultivating Pentecostal tongues or ecstatic gifts, but it does not address prophecy, healing, or the claim that God may still act; coverage is partial.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_20",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["no_usable_source", "inference_overreach"],
+      "rationale": "No written source is cited, only an unsourced inferred summary. It asserts denial of perpetual virginity and Marian prayer, but 'later had other children' also goes beyond what denying perpetual virginity establishes.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_21",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The secondary Quaker Religious Thought piece places the departed with Christ and denies invocation of Mary and saints, supporting conscious presence and no intercession, though not directly addressing special reverence.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["no_usable_source"],
+      "rationale": "The entry is an unsourced inference with no URL or cited premises. It asserts that Conservative Quaker eschatology spiritualizes rapture and tribulation language, but gives no evidence for that generalization.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_06",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Quaker Religious Thought explicitly presents Wilbur's salvation theology as expecting the believer's immediate, conscious presence with Christ at death rather than soul sleep, closely supporting the selected answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_07",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["no_usable_source", "inference_overreach"],
+      "rationale": "An unsourced inferred summary is the only basis. Its vague 'traditional warning of eternal punishment' does not establish eternal conscious suffering or condemnation, and no source or premise is cited for the generalization.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The primary FAQ makes the Holy Spirit's direct inward leading, tested by Scripture, the primary guide for moral decisions, directly and completely supporting the selected answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_05",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["no_usable_source"],
+      "rationale": "This is an unsourced inference with no URL or premises. It asserts Conservative Friends read Genesis as inspired theological teaching rather than science, but neither the claimed consensus nor the stance is evidenced.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_06",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The primary Stillwater FAQ preserves the peace testimony and treats military service and violence as forbidden to Christians, directly and adequately supporting the selected answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_09",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The primary discipline upholds traditional Quaker sexual ethics, treating same-sex acts as sinful while not condemning orientation itself, directly covering both parts of the selected answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "MET_03",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The primary FAQ treats Scripture as authoritative for faith and salvation while allowing ancient cultural forms and rejecting modern scientific literalism, directly supporting the selected answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "MET_04",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The primary Faith and Practice emphasizes inward union with God expressed through plain separation from worldly corruption, covering both selected options, though strict holiness and unmediated union are stated only in general terms.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "Most items rest on explicit primary Faith and Practice or FAQ statements. Four inferred rows (WOR_20, ESC_02, ESC_07, ETH_05) cite no source or premise and are graded weak. SCR_02 and WOR_08 rely on indirect or partial coverage."
+}

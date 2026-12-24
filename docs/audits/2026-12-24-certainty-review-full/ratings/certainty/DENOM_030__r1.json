@@ -1,0 +1,218 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_030",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The excerpt says they confess the Trinity as baptized Christians, yet materialize its essence and collapse it into one hypostasis; the profile suggests a qualified or muddled trinitarian stance rather than a firm one.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context"],
+      "rationale": "Both excerpts report prayer and sensible experience of the Spirit as the saving source, with church teaching and sacraments dismissed as useless; this strongly indicates inward revelation, though Scripture's interpretive role is not stated directly.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier states directly that the written letter cannot give perfection and that Scripture becomes God's word only through the Spirit's inward, sensible encounter with the praying believer; this matches the recorded option closely.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Theodoret and the survey report Messalians treating dreams as prophecies and claiming visions and foresight from the Spirit; this attests continuing prophetic claims, though the authoritative, church-binding character is less clearly established.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier says each believer must directly experience the Trinity and receive the Spirit's teaching, with spiritual masters only aiding and immediate illumination itself final; this states the individual believer's decisive interpretive authority plainly.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The excerpt states that prayer alone expels the indwelling demon and brings the Spirit, so Christ's cross is read as victory over those demonic captors; this supports the victory theme, though death receives little explicit attention.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The excerpt says perfection comes through persistent human prayer, not sacramental grace alone, and that this pursuit presupposes a will cooperating with God; divine initiative and human weakness are not addressed, making this partly inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Theodoret and the survey attest the Spirit's indwelling making the soul inwardly righteous through prayer, not legal declaration; the option's further requirement of love and good works is not attested, which tempers certainty.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Both sources say prayer alone expels the indwelling demon and brings the Spirit, with sacraments ineffective; this attests an inward soteriology, though following an inner divine light present within all people is not stated in those terms.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The excerpt says they hold Christ alone saves, yet receiving salvation requires the Spirit's sensible indwelling rather than baptism; exclusive reliance on Christ is supported, but conscious faith during this life is not directly addressed.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier describes the true Church as the spiritual fellowship of those who have experienced the Trinity, contrasted with visible hierarchy and sacraments; this closely matches the invisible spiritual fellowship, though it speaks of the perfected rather than all believers.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The excerpt states they honour Spirit-filled perfecti, men and women, above bishops and priests, so an episcopal chain from the apostles carries no saving authority; apostolic succession is directly discounted.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Two sources report each soul meeting the Trinity directly in sensible prayer, with priestly and sacramental mediation adding nothing and perfecti honoured above clergy; direct inner communion without external mediation is clearly attested.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Theodoret reports Messalians remained in church communion while doubting the sacraments, treating visible structures as indifferent to the perfected; this supports inward unity, though the excerpt does not directly address formal separation or divisions.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Theodoret says Messalians hold baptism has no benefit because only prayer brings the Spirit's transforming indwelling, and the survey reports sacraments without effect; water baptism's necessity is firmly denied across two sources.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier says they regard baptism as powerless and hold that only the Spirit's inward, sensible baptism matters for any person; this supports spiritual baptism only, though it less clearly states that the physical rite is never practiced.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Theodoret reports worship absorbed in unceasing prayer and tangible experience of the Spirit, with dreams called prophecies; the survey notes seeking sensible perception of the Trinity and rejecting formal worship. Tangible supernatural encounter is clearly central.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The excerpt says their anti-material piety treats images as belonging to the sense-world that the perfected soul transcends; this is an inference about rejecting images generally, not a direct statement about keeping depictions out of worship spaces.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Theodoret and the survey report prayer yielding prophecy, foresight and visible visions of the Trinity, making spiritual gifts central; the excerpt stops short of tongues, healing, or explicitly ecstatic free-flowing practice.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Leaning",
+      "flags": ["dossier_conflict"],
+      "rationale": "The citation honours Mary as ever-virgin Theotokos but also says they ask for her prayers, while its own note claims they chose non-devotional virginity rather than invoked intercession; this internal contradiction leaves the not-prayed-to clause unresolved.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The excerpt says departed saints and Mary have no mediating role, since each soul meets God directly, while living perfecti are revered; this supports no intercession, but conscious presence with God and absence of special reverence are not directly stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The excerpt states that since perfection and the Trinity's indwelling are experienced now in prayer, rapture and tribulation are read spiritually rather than as future dates; this directly matches the symbolic reading.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The excerpt says the perfected soul already experiences the indwelling Trinity in prayer, so death brings it immediately into conscious, joyful union with God; immediate conscious presence is directly taught, though the wording is limited to the perfected.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The excerpt states hell is the present torment of the indwelling demon and the passions, with the unperfected remaining under that bondage rather than facing a future place; this directly matches a present-life metaphor.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The only evidence is the survey's report of prayer-alone perfection and perfecti honoured above clergy, from which replacing ecclesiastical discipline with inner guidance is explicitly inferred; the direct leading of the Holy Spirit is not stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "The excerpt says they read Genesis creation and fall literally rather than allegorically, but it does not mention six twenty-four-hour days or a recent six-to-ten-thousand-year creation; the specific young-earth chronology is inferred beyond the text.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The excerpt says total devotion to unceasing prayer and contempt for the flesh's passions excludes soldiering, which belongs to the world they renounce; refusal of military service is supported, though a blanket rule against all violence is not stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Leaning",
+      "flags": ["mixed_or_contested", "scope_or_qualification"],
+      "rationale": "The sole support is later heresiological lists claiming Messalians condemned manual labour, fasting, marriage and church sacraments; this contested, polemical material supports rejecting marriage but not a firm mandate of absolute sexual abstinence for everyone.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The excerpt says true knowledge of God comes only through the Spirit's sensible revelation in prayer, making secular learning and literal history irrelevant to perfection; this supports spiritual truth's priority, though it addresses perfection rather than scientific conflicts directly.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Two sources report unceasing prayer aimed at the Spirit's sensible indwelling and the Trinity's vision, with perfection through prayer alone and sensible perception of the Trinity as the goal; direct, experiential union with God is clearly central.",
+      "reviewer_confidence": "high"
+    }
+  ],
+  "overall_notes": "Many answers rest on a single direct excerpt or on contextual inference; items on Mary, ethics and creation chronology show gaps or internal tension, reflected in lower certainty or flags."
+}

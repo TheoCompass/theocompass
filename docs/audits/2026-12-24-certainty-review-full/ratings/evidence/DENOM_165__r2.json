@@ -1,0 +1,278 @@
+{
+  "role": "evidence",
+  "denomination_id": "DENOM_165",
+  "reviewer_label": "r2",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The cited UPCI Articles explicitly teach one indivisible God who reveals Himself as Father, Son, and Holy Spirit, described as three modes of one person, directly matching the selected Oneness answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The UPCI Articles are cited as identifying the Bible as the inspired, infallible Word and the church's sole authoritative rule of faith and practice, directly stating the selected Scripture-alone answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The cited confession affirms full divine inspiration and inerrancy and states God guided the very words through human instruments, explicitly supporting the selected verbal-inspiration answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_07",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The Articles are cited as affirming present-day prophetic gifts while making Scripture final and adding no new revelation. That directly supports continuation, though testing modern prophecy for fallibility is only implied.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The citation establishes Scripture as final and denies an infallible interpretive office, but the step to the individual believer as definitive interpreter is inferred from Pentecostal hermeneutics rather than explicitly stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The Articles are cited as teaching substitutionary atonement and forgiveness through Christ's blood, which supports the answer; the specifically legal penalty and divine-wrath framing is the assessor's stronger gloss.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["inference_unstated"],
+      "rationale": "The citation grounds salvation in grace and affirms human choice, but the specific claim that God restores the will is expressly labeled an inference from Arminian soteriology, leaving the key mechanism only implied.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The citation says UPCI ties justification to Acts 2:38 and teaches that water baptism in Jesus' name enacts forgiveness, supporting the answer, though the precise legal-declaration timing is only implied.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The Articles are cited as making repentance, water baptism, and receiving the Spirit essential to salvation; personal faith and forgiveness occurring specifically at baptism are left implicit, so coverage is partial.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The citation affirms Christ as the only Savior and requires personal faith and obedience. It does not address whether conscious faith is required during this life or whether any post-death opportunity exists.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The official UPCI self-description presents the church as the restored New Testament body raised up in the twentieth-century Pentecostal revival, directly supporting the restorationist answer, though the claim to be uniquely the one true church is implied.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_09",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "UPCI's restorationist account is cited as saying apostolic authority and doctrine were lost and restored in the twentieth-century Pentecostal movement, directly supporting rejection of an unbroken episcopal line.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_10",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The cited Articles affirm Christ as sole mediator and the believer's direct access to God through the Spirit without priests or saints, directly matching the selected answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_19",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The UPCI restorationist identity is cited as treating separation from fallen churches as necessary to join the restored apostolic church it claims to be, directly supporting the answer with only minor interpretive framing.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The cited Articles teach that water baptism in Jesus' name applies forgiveness of sins to the repentant believer and unite baptism with salvation, directly stating the selected answer's central claim.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_03",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The cited confession administers baptism only to penitent believers who personally confess Jesus and rejects infant baptism, directly supporting the selected answer's personal, conscious profession-of-faith requirement.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The cited summary claims UPCI worship includes vocal praise, emotional expressiveness, spiritual gifts, and tangible manifestations, covering both selected options, though the supporting Articles text is not shown and specifics are generalized.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "The basis is an inference from holiness iconoclasm and a literal second commandment, with no cited text. Iconoclasm may suggest rejecting images altogether, so the claim that art is allowed as decoration is not shown.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The Articles are cited as teaching tongues as the initial evidence of receiving the Spirit and emphasizing spiritual gifts, directly supporting the answer; that all gifts continue today is only implied.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_20",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "The inferred basis asserts UPCI treats Mary as Jesus' ordinary mother and rejects prayers to her, supporting much of the answer, but it cites no source and does not establish that she had other children.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "The basis is a reviewer's inference without a cited text, but its premises—departed believers conscious with Christ plus rejection of praying to saints—tightly support the selected answer, with little gap.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The official UPCI eschatological teaching is cited as expecting the imminent premillennial catching away of the church before the great tribulation, directly supporting a pretribulational rapture; the seven-year period is not explicit.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_06",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The cited Articles affirm that the righteous are absent from the body and consciously present with the Lord at death, awaiting resurrection, directly supporting the answer; no further purification is implied rather than stated.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_07",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The cited Articles affirm eternal conscious punishment for the unrighteous and everlasting destruction in hell, rejecting annihilation or universal restoration, directly supporting the selected eternal-punishment answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The Articles are cited as making the Bible the final rule of faith and practice and grounding ethics in its commands and principles, supporting the answer, though exclusivity—Scripture alone—is implied rather than stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The cited confession affirms biblical inerrancy and a literal Genesis reading of creation in six recent days, supporting the answer, but the specific young-earth range of 6,000–10,000 years is not stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "The basis is an uncited inference asserting UPCI has no pacifist requirement and leaves military service or refusal to conscience; the conclusion is plausible but rests entirely on the reviewer's own statement.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The UPCI marriage resolution is cited as condemning homosexual practice and treating same-sex desire as a fallen inclination needing repentance, supporting the answer, though it does not explicitly call attraction itself inherently sinful.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The Articles are cited as treating Scripture as inerrant and authoritative, from which acceptance of its historical and scientific statements as written is drawn; the scientific-accuracy conclusion is an interpretive step beyond inerrancy.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The cited Articles emphasize Spirit baptism, spiritual gifts, divine healing, and evangelism as central, supporting the answer; that the Christian life is primarily experiencing supernatural power is a reasonable but interpretive summary.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "Most items rest on the UPCI Articles of Faith and directly state the recorded stance. Weaker items are the uncited inferred rows (WOR_06, WOR_20, WOR_21, ETH_06) and stances derived by inference from confessional premises (SCR_09, SAL_06)."
+}

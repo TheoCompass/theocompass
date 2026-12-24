@@ -1,0 +1,218 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_212",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "SRF is clearly non-Trinitarian, describing God as one reality with Father, Son, and Spirit as aspects of divine nature; the secondary analysis strongly corroborates this monistic teaching, with only a small gap from citing official material.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The official SRF lineage page presents the God-realized guru succession as the authoritative interpreter of original Christianity, strongly grounding definitive interpretation in a divinely chosen messenger, though the Bible's final authority is inferred rather than stated directly.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "SRF consistently treats biblical writers as spiritually illumined humans whose inspired insight conveys divine truth rather than verbally dictated words, so the enhanced-human-insight answer is strongly indicated even though the dossier's summary is brief and uncited.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Leaning",
+      "flags": ["inference_only"],
+      "rationale": "Dossier only infers closure of public revelation from SRF's claim to restore original Christianity; ongoing inner guidance is attested, but an explicit teaching that public revelation ended is absent, leaving the stance plausible yet significantly qualified.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The official lineage page grounds definitive scriptural interpretation in the God-realized guru succession, strongly supporting a divinely chosen messenger as authoritative interpreter; the specific governing-body alternative is not attested, but the selected answer's messenger clause fits clearly.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Yogananda's authoritative Second Coming of Christ interprets the crucifixion spiritually, treating the cross as a symbol of inner spiritual truth, so SRF's founder clearly teaches the symbolic meaning, with only minor qualification in his historical affirmations.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Leaning",
+      "flags": ["inference_only"],
+      "rationale": "The Kriya Yoga page presents grace-enabled practice, but it does not directly teach divine sovereignty or the weakened will; cooperation with grace is a reasonable inference, though the dossier leaves the monergist contrast and precise teaching unstated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Yogananda's Second Coming frames salvation as awakening to Christ-consciousness and divine life, strongly supporting a gradual healing and sharing in God's life rather than a legal transaction, though the technical category of justification is not addressed directly.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The official Kriya Yoga page presents meditation and inner God-realization as the saving path, strongly supporting following the inner divine light; the dossier infers this rather than quoting a direct statement about the required means of salvation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "SRF's well-known unity-of-religions teaching and the CRI analysis both indicate salvation through inner spiritual awakening available beyond Jesus, strongly supporting this non-exclusive stance, though the excerpt is a secondary summary without a direct SRF quotation.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "CRI's note on SRF's pan-Hindu universalism only indirectly supports an invisible spiritual fellowship; SRF maintains a visible organization and church structure, so the claim that the true Church is not a visible body is a scope-qualified inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The official SRF lineage page claims restoration of original Christianity through its guru succession, implying that historic episcopal authority was lost and true authority restored directly through new messengers; the answer fits firmly despite being partly inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Leaning",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Yogananda's Second Coming centers Christ-consciousness within the practitioner, supporting direct inner communion, but SRF also reveres gurus as spiritual mediators and maintains clergy and churches, so the no-external-mediator claim is significantly qualified.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "CRI's critique of SRF's unity of religions notes a low view of denominational boundaries, strongly supporting inward spiritual unity over formal divisions; SRF's own visible institution creates some qualification, but the universalist teaching is well attested.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The official SRF Kriya page stresses inner God-realization through yoga rather than water rites, strongly indicating that true baptism is inward and water baptism unnecessary; the dossier does not quote a direct rejection of water baptism.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The official Kriya Yoga presentation treats inner realization as the essential rite and does not attest any practice of water baptism for infants or adults, strongly implying that physical water baptism is not practiced; absence of a direct statement is the main gap.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Leaning",
+      "flags": ["thin_context", "inference_only"],
+      "rationale": "The Kriya page addresses structured meditation and devotion but not gathered worship, emotion, or liturgical order; heartfelt sincerity within a structured service is a reasonable inference from SRF's ordered devotional practice, yet the dossier is thin and indirect.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "SRF's devotional use of guru portraits, Christs, and sacred images as concentration aids is well attested, strongly supporting images as helpful focus tools rather than objects of worship, though the dossier's single summary does not cite official SRF material.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Leaning",
+      "flags": ["scope_or_qualification", "thin_context"],
+      "rationale": "The dossier only attests SRF's expectation of healing and yogic powers today; it does not address prophecy, tongues, or a structured biblical order for all gifts, so the composite answer that all gifts continue is qualified and only partly supported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The dossier merely makes a literal virgin birth unlikely from SRF's allegorical Christology and universalism; that is speculative inference, and no official or founder's statement on Mary's natural motherhood or the virgin birth is cited.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Yogananda's Second Coming honors saints and gurus as intercessory members of the spiritual Church, supporting prayerful honor of Mary and departed saints, though the dossier does not quote an explicit SRF teaching on asking Mary's intercession.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Yogananda's Second Coming interprets the Second Coming as awakening Christ-consciousness within, making the rapture and tribulation symbolic rather than literal historical events; the founder's authoritative commentary strongly supports this stance with no material dossier doubt.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Reincarnation is a central, repeatedly taught SRF doctrine, so the body firmly holds that the soul passes into another earthly body to continue its evolution; the dossier's brief summary is consistent and raises no material doubt.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "SRF's yogic eschatology treats hell as a state of present psychological suffering and wrong consciousness rather than eternal punishment, strongly supporting the metaphorical reading, though the dossier provides only a single summary statement without a direct citation.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "SRF's inner-light spirituality grounds moral decisions in direct intuitive guidance of the Spirit, strongly supporting inward leading as primary; formal yama-niyama rules and guru guidance also exist, so the 'rather than external rules' framing is somewhat qualified.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "SRF's cosmic evolutionary spirituality sees God guiding the universe's unfoldment toward Christ-consciousness, strongly supporting guided evolution; the dossier does not quote a direct statement on Genesis days, so the figurative reading is inferred rather than documented.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The dossier asserts SRF's nonviolent, non-sectarian ethic leaves military service to individual conscience, but no official SRF statement or founder's teaching is cited; the permissive conscience-based stance is plausible rather than firmly documented.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The dossier only says SRF's conservative Hindu-Christian householder morality implies same-sex attraction is a temptation and acts sinful; this is speculative inference without official or founder's support, so the detailed chastity teaching and non-sinful-attraction distinction are not firmly established.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Yogananda's Second Coming harmonizes spiritual readings of Scripture with yoga science, strongly supporting concord between Bible and science; the dossier shows the harmonizing method used rather than a direct statement of the two-authorities principle, so a modest gap remains.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The official Kriya Yoga page presents the royal technique as a path of direct, experiential God-realization, strongly supporting the Christian life as seeking unmediated union with God, though the church's mediation through gurus means the 'unmediated' phrasing carries a slight qualification.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "Most SRF positions align strongly with its official Kriya Yoga and lineage material or Yogananda's published commentary, so core metaphysical and soteriological answers are rated Pretty Sure; several specific ethical and ecclesiological items rest on uncited inferences, so those are Leaning. Only reincarnation reaches Certain as a uniformly held doctrine."
+}

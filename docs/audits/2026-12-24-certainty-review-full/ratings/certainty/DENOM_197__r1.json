@@ -1,0 +1,218 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_197",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Certain",
+      "flags": ["inference_only"],
+      "rationale": "Trinitarian confession is a settled, uncontested baseline across Open Brethren and their evangelical Brethren heritage; the dossier offers only contextual inference, yet no qualification or dissenting strand is indicated.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Certain",
+      "flags": ["inference_only"],
+      "rationale": "Scripture as sole final authority is a defining Brethren conviction, and the dossier reports it without qualification; absence of a catalogue source does not weaken how firmly the body holds this Bible-only, anticreedal tenet.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The dossier infers verbal inspiration from conservative evangelical Brethren consensus, a strong and standard position, but it supplies no direct statement or qualification check, leaving a modest gap.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier describes a traditional Brethren position that prophetic gifts ceased while providential miracles continue; this is strong but general attestation, without a direct statement, so Pretty Sure fits.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Certain",
+      "flags": ["inference_only"],
+      "rationale": "Rejection of clerical interpreters and reliance on Spirit-led individual conscience plus the gathered local assembly are defining Brethren distinctives; the dossier states both clearly, and no qualifying variation appears.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Substitutionary atonement is central to Brethren preaching and evangelical consensus, and the dossier states it is preached; however, the specific penal framing is inferred rather than directly documented.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "The dossier reports a general Brethren stress on human responsibility and universal gospel offer, reflecting an anti-Calvinist strand; the qualification leaves some variation, so the specific natural-ability claim is strongly but not firmly indicated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Justification by faith alone as God's declaration is standard evangelical Protestant teaching, and the dossier says Open Brethren teach it; the permanence clause is inferred from the same consensus without direct support.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Believer's baptism and salvation by faith and repentance alone are characteristic Brethren teachings; the dossier's inference from evangelical Brethren consensus is strong, though it provides no direct statement on saving conditions.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier infers from Brethren missionary practice that conscious faith in Christ is required for salvation; evangelistic practice strongly indicates this exclusive claim, but no direct teaching statement or qualification check is supplied.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Certain",
+      "flags": ["inference_only"],
+      "rationale": "Open Brethren distinctively distinguish the gathered assembly of believers from the universal invisible church; the dossier states this ecclesiology clearly, and the profile's gathered Lord's Supper practice corroborates the body's firm commitment.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Certain",
+      "flags": ["inference_only"],
+      "rationale": "Rejection of episcopal succession is a defining Brethren conviction tied to their anticlericalism; the dossier presents it as clear and unambiguous, with no mixed signal or qualification beyond the absence of a catalogue source.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Certain",
+      "flags": ["inference_only"],
+      "rationale": "Christ as sole mediator and direct access for every believer is central to Brethren priesthood-of-all-believers ecclesiology; the dossier states it plainly, and no clerical or saintly mediation is suggested anywhere in the profile.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Separation over significant doctrinal error is consistent with Brethren separatism, and the dossier reports it alongside limited interdenominational fellowship; the practice is strongly indicated but not documented by a direct source.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Certain",
+      "flags": ["inference_only"],
+      "rationale": "Believer's baptism as public testimony to salvation already received is a defining Brethren practice; the dossier's inference from baptist practice is strong, and the gathered believer-church ecclesiology corroborates it.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Certain",
+      "flags": ["inference_only"],
+      "rationale": "Believer-only baptism is a defining Brethren distinctive shared with Baptists; the dossier's inference that only conscious professors are baptized is strong and unambiguous, with no paedobaptist strand indicated in the denomination profile.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The dossier infers from typical assembly practice that worship is heartfelt yet orderly, guided by truth and edification; this is a plausible and widely attested Brethren pattern, but 'typical' leaves room for assembly-level variation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "The dossier says Brethren meeting halls typically avoid visual depictions, a claim supported by their plain, iconoclastic practice; 'typically' and the absence of direct documentation leave some variation, so Pretty Sure rather than Certain.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "Open Brethren are described as broadly cessationist, treating tongues and prophecy as ending with the apostles; the dossier's own wording 'broadly' signals some variation, so the stance is strongly indicated but not uniform.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier infers from conservative Brethren consensus that Mary is Jesus' ordinary mother with later children and no devotional role; this matches standard Protestant teaching, though no direct Brethren statement is documented.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier reports that Open Brethren view departed believers as conscious with God while rejecting veneration or invocation; this is clear Protestant and evangelical teaching, though the dossier supplies only a general inference without direct documentation.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "The dossier says Brethren dispensationalism generally expects a pretribulational rapture, a view rooted in Darbyite heritage; 'generally' acknowledges that some Open Brethren may hold other eschatological schemes, so Pretty Sure fits.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier infers from Brethren teaching that believers are consciously with Christ immediately after death; this is standard conservative evangelical doctrine, strongly indicated but resting on a general inference rather than direct documentation.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Eternal conscious punishment is standard conservative evangelical teaching, and the dossier says Open Brethren teach it; the inference from consensus is strong, though no direct body statement or qualification check is provided.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier reports that Brethren ethics appeal directly to Scripture's explicit commands and principles rather than church tradition; this fits their Bible-only heritage strongly, though the broad 'alone' claim is inferred without direct qualification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "The dossier says Open Brethren commonly affirm recent six-day creation while tolerating old-earth gap theory as an alternative; that tolerated alternative shows real internal variation, so the young-creation stance is strong but not uniform.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier infers from moderate separatism that military service is left to individual conscience rather than binding pacifism; this fits Brethren practice, though historic pacifist strands make the precise balance somewhat uncertain.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier infers from conservative evangelical consensus that Open Brethren treat same-sex attraction and acts as sinful; this is strongly characteristic of their moral teaching, though no direct Brethren statement or qualification is documented.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "The dossier says Open Brethren generally treat Scripture as accurate in history and science as written; 'generally' and the conservative-evangelical inference make this strongly indicated, but the qualification leaves some room for variation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier reports that Brethren stress personal conversion, relationship with Jesus, and evangelism; this strongly indicates the recorded stance, though it rests on a general inference rather than a direct statement.",
+      "reviewer_confidence": "high"
+    }
+  ],
+  "overall_notes": "All thirty items are inferred from Brethren evangelical consensus without catalogue sources. Core Brethren distinctives (Trinitarian confession, Scripture alone, gathered assembly, anticlericalism, believer's baptism) are rated Certain; generic evangelical positions Pretty Sure; qualified or varied stances (human ability, worship style, images, cessationism, pretribulationalism, creation, military service, science) remain Pretty Sure with scope flags."
+}

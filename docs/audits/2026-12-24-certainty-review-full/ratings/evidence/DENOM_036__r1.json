@@ -1,0 +1,312 @@
+{
+  "role": "evidence",
+  "denomination_id": "DENOM_036",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The cited catechism section explicitly confesses one God existing as three distinct, equal, eternal persons—Father, Son, and Holy Spirit—which fully and directly matches the sole selected Trinitarian option.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "CCC 50–141 explicitly presents Scripture and Tradition as one deposit of faith entrusted to the Church's magisterium, directly supporting the selected option; the council decree adds contextual confirmation of Eastern Catholic traditions.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [
+        "partial_coverage"
+      ],
+      "rationale": "The cited catechism teaches divine authorship and guidance of human authors so Scripture teaches saving truth without error; its summary does not expressly address every word of the original text, leaving the selected option's strongest formulation slightly under-specified.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "CCC 65–73 directly states that public revelation ended with Christ and the apostles while private revelations may still occur, though they are not required for faith, matching both halves of the selected option.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_09",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [
+        "partial_coverage"
+      ],
+      "rationale": "CCC 85–90 explicitly assigns authentic interpretation of Scripture to the living magisterium alone, corresponding to the selected ongoing teaching office; the citation summary does not spell out historic episcopal succession.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The cited catechism section explicitly presents Christ's death as satisfaction for sin, victory over evil and death, and recapitulation; the packet identifies all three selected themes, so the single citation covers every option.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "direct",
+      "flags": [
+        "partial_coverage"
+      ],
+      "rationale": "CCC 1987–2016 directly supports grace preceding and enabling human cooperation (A05), but the citation says nothing about sufficient grace for all or God ensuring the chosen freely believe (A03), leaving the second selected option unsupported.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_07",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "CCC 1987–1995 explicitly describes justification as God's gracious, inward transformation through faith working in love rather than mere declaration, directly supporting the selected option; good works are implicit in faith working through love.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_08",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "CCC 1987–2016 explicitly supports salvation through faith working in love, the sacraments, repentance, and perseverance; although the summary refers to sacraments generally rather than naming baptism and communion, it adequately covers the selected answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_14",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "CCC 841–848 explicitly affirms Christ as the sole Savior while teaching that those ignorant of the Gospel through no fault of their own may still be saved, directly matching both halves of the selected option.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": [
+        "partial_coverage"
+      ],
+      "rationale": "CCC 748–975 explicitly supports the visible, worldwide Body of Christ (A01). The particular-church and shared-sacrament citations only suggest local Eucharistic churches with bishops; none explicitly states the full fellowship described in A02.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [
+        "partial_coverage"
+      ],
+      "rationale": "CCC 861–862 presents episcopal apostolic succession as transmitting Christ's apostolic mission to the present, and the other citations confirm Chaldean episcopal succession; the packet does not expressly state that such succession is required for a true church.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "CCC 970 and 1544–1553 explicitly state that Christ alone mediates, ordinarily through the ordained priesthood, while the saints intercede; together with the second citation this directly supports every element of the answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_19",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [
+        "partial_coverage"
+      ],
+      "rationale": "CCC 811–822 directly calls schism a grave sin, supporting the core answer, though it qualifies that individual guilt varies. The other citations merely urge Eastern Catholics to retain communion and do not address whether separation is ever justified.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "CCC 1213–1228 explicitly teaches that baptism confers new birth and remits sin as the sacrament of faith, directly matching the answer; the second citation confirms a shared baptism with proper form and intention.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_03",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "CCC 1252 explicitly teaches that infants should be baptized shortly after birth and that uncatechized adults receive baptism after profession of faith and preparation, directly supporting both groups named in the selected option.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": [
+        "partial_coverage"
+      ],
+      "rationale": "The citations show that Chaldean worship is liturgical, ritual-rich, and reverent, with incense and chanting. They do not teach that outward emotional displays are discouraged or that worship centers on objective truth rather than feeling.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [
+        "partial_coverage"
+      ],
+      "rationale": "CCC 1159–1162 explicitly teaches relative veneration of images, and Orientalium Ecclesiarum endorses Eastern icons; the packet never specifically mentions three-dimensional statues, so that half of the selected option is covered only by implication.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": [
+        "partial_coverage",
+        "inference_unstated"
+      ],
+      "rationale": "The citations support prayer for healing and ordered liturgy and list the seven sacraments without treating prophecy or tongues as normative. They neither affirm that those gifts continue today nor state that they should be desired.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [
+        "partial_coverage"
+      ],
+      "rationale": "CCC 487–511 and 2673–2679 explicitly support Mary's Immaculate Conception, divine motherhood, and perpetual virginity, plus special veneration; the dossier's summary stops short of expressly affirming that she is invoked in prayer.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "CCC 956–958 explicitly teaches that the saints in heaven intercede for the pilgrim Church and may be asked for their prayers, while worship belongs to God alone; the citation's title includes Mary alongside the saints.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_02",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [
+        "partial_coverage"
+      ],
+      "rationale": "CCC 668–677 places the Church's final trial before Christ's consummating return, supporting the denial of a pre-tribulation rapture; it does not expressly discuss rapture timing or specify a future literal tribulation period.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "direct",
+      "flags": [
+        "partial_coverage"
+      ],
+      "rationale": "CCC 1021–1030 directly supports immediate particular judgment at death before resurrection and universal judgment. The cited description says nothing about the alternative outcomes of heaven or temporary purification, leaving the second half of the selected answer unsupported.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_07",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "CCC 1033–1037 explicitly describes hell as eternal separation from God in which the damned suffer conscious, irrevocable loss rather than annihilation, directly matching the selected answer's eternal conscious condemnation.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "direct",
+      "flags": [
+        "partial_coverage"
+      ],
+      "rationale": "CCC 1776–1794 and 1954–1960 directly support an innate moral order knowable by reason and conscience applying it. The citation's stated content does not mention Church teaching guiding or clarifying conscience, leaving that part of the selected option unsupported.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_05",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": [
+        "partial_coverage",
+        "inference_unstated"
+      ],
+      "rationale": "CCC 282–286 and 337–344 teach God as creator and immediately creating each soul while leaving evolution's mechanism open. They do not state that Genesis is non-scientific or that God guided evolution, so both selected options rest on inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "CCC 2307–2317 explicitly permits legitimate defense and just war only under strict moral conditions while rejecting aggression and indiscriminate destruction, directly supporting the selected answer's conditional permission for military service.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_09",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [
+        "partial_coverage"
+      ],
+      "rationale": "CCC 2357–2359 explicitly calls homosexual acts intrinsically disordered and urges respect and compassion toward those inclined. It does not expressly state that the inclination itself is non-sinful, which is supplied only by implication from the pastoral instruction.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "direct",
+      "flags": [
+        "partial_coverage"
+      ],
+      "rationale": "CCC 101–114 directly supports biblical truth for salvation expressed through ancient literary forms (A03). It says nothing about harmonizing Scripture with established science by adjusting interpretation (A02), leaving that second selected option unsupported.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "MET_04",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "CCC 1066–1075 calls the liturgy the summit and source of the Church's life where grace is received through the sacraments, and the other citations center Chaldean identity on Eucharistic worship, directly supporting the selected answer.",
+      "reviewer_confidence": "high"
+    }
+  ],
+  "overall_notes": "Most items rely on the Catechism; explicit support for the core Trinitarian, sacramental, and moral stances is strong. Several multi-option or applied items (SAL_06, CHR_01, WOR_05/08, ESC_06, ETH_01/05, MET_03) show partial coverage or inferential gaps where one selected component is not stated."
+}

@@ -1,0 +1,218 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_195",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "INC's official summary and Britannica both present the one God as the Father and Jesus as His created Son, explicitly rejecting the Trinity, so the recorded Unitarian stance is firmly held.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The official INC summary makes the Bible the sole authority as officially interpreted and taught by the Church; Manalo's Fundamental Beliefs stresses submission to the central administration's interpretation.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "INC's official summary affirms the Bible as the inspired, inerrant Word written through human authors, and Wikipedia records its plenary view that every word was guided by God.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The Bible is officially treated as complete apostolic revelation and Watchman confirms no new scripture after it, though the concurrent claim that Manalo is God's final messenger leaves some scope ambiguity.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "INC's official account presents its leadership as divinely appointed to administer and interpret the restoration, and Manalo's Fundamental Beliefs locates definitive interpretation in the central church administration's official teaching.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Manalo's Fundamental Beliefs presents Christ's death as a substitutionary sacrifice for human redemption, and Wikipedia summarizes INC as teaching that Christ bore sin's penalty as humanity's substitute.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The official summary and Manalo both stress free human faith and obedience responding to God's Gospel call rather than predestination, though they do not explicitly deny a prior inward work enabling that response.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Manalo's Fundamental Beliefs makes Christ's redemption foundational while requiring strict obedience to complete final salvation, and Wikipedia confirms INC's doctrine of grace completed by hearing, obeying and enduring in the Church.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "INC's official summary requires faith, repentance and water baptism in the true Church for salvation, and Wikipedia records the same essential requirements plus faithful enduring membership.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Official teaching and Britannica both stress that membership in INC, the one true Church, is exclusively necessary for salvation, though the dossier does not separately spell out that no post-death opportunity exists.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "INC's official website presents the Church of Christ as the one true church restored by God through Felix Manalo, and Britannica confirms its restorationist claim to sole authenticity.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Watchman traces INC's claim that true authority was lost in apostasy and restored through Manalo, and the official website presents Manalo as God's last messenger restoring the original church in 1914.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "INC's official summary presents Christ as sole mediator, accessed ordinarily through the restored Church's ministry, and the official website locates salvation through Christ within the Church established by God.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Britannica notes INC demands separation from other churches and exclusive allegiance to its restored body, and Apologetics Press documents its claim that leaving other churches for the Church of Christ is necessary.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "INC's official summary teaches that water baptism is the occasion when repentant believers receive forgiveness of sins, and Wikipedia confirms immersion brings forgiveness and church membership.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "INC's official summary requires converts to hear the Gospel, repent and be taught before baptism, while Wikipedia confirms it baptizes only accountable believers after personal faith and repentance, never infants.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The official summary describes orderly, heartfelt worship with joined prayer, hymns and Bible teaching, and Edgepedia describes services as structured, reverent, disciplined and sincere without charismatic emotional ecstasy.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Wikipedia summarizes INC's rejection of any religious images, icons and statues as forbidden idolatry, and Watchman confirms it strictly forbids images of God and Christ in worship.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "INC's official summary teaches that miraculous gifts belonged to the apostolic age and are not practised today, and Watchman confirms INC rejects modern tongues and prophetic gifts in favor of orderly preaching.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Wikipedia records INC honors Mary only as Jesus' mother, rejecting veneration, immaculate conception and perpetual virginity, and Watchman confirms INC rejects Catholic Marian devotion and treats her as an ordinary woman.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Wikipedia summarizes INC's belief that the dead are unconscious until the resurrection, so saints cannot intercede, and Watchman confirms its denial of conscious afterlife and prayer to saints.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "INC's official summary interprets the great tribulation as the Church's present experience rather than a future rapture, and Wikipedia confirms INC rejects the rapture and locates tribulation in ongoing historic suffering.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Wikipedia summarizes INC's conditionalism: the dead sleep unconsciously until Christ's return raises them bodily, and Watchman confirms its teaching of soul sleep and future resurrection, denying immediate conscious afterlife.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Wikipedia summarizes INC's belief in everlasting conscious punishment and torment for the wicked after judgment, and Watchman confirms INC affirms eternal hell, unlike nearby annihilationist restorationist groups.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "INC's official summary grounds ethics in the Bible's commands as officially taught, and Apologetics Press critiques its strict moralism deriving conduct directly from scriptural commands and prohibitions.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "INC's official summary teaches a literal six-day creation and young earth consistent with biblical chronology, and Wikipedia notes its literalist recent special creation, though the dossier gives no specific age range.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The official summary encourages lawful citizenship while leaving military service to individual prayerful conscience, and Britannica notes INC imposes no absolute pacifist ban, though refusal rights are not explicitly stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Leaning",
+      "flags": ["inference_only"],
+      "rationale": "Official INC material clearly condemns same-sex marriage, but treating same-sex attraction itself as culpable sin rests only on an inference from literalist conservative ethics rather than a stated teaching.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "INC's official summary treats the Bible as completely accurate in history and science as well as faith, and Wikipedia confirms its literalist approach rejecting modern evolutionary and critical views that conflict with Scripture.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Manalo's Fundamental Beliefs enforces strict holiness and church discipline with separation from worldly corruption, and Apologetics Press documents INC's demand for separation from worldly pleasures and total strict obedience.",
+      "reviewer_confidence": "high"
+    }
+  ],
+  "overall_notes": "Most items rest on the official INC summary plus a second source, supporting Certain. Lower ratings cluster where the recorded option adds specifics beyond the dossier: cessation/revelation and Manalo's role, human ability in salvation, exclusivity's no-second-chance clause, young-earth age range, military refusal liberty, and especially the inferred claim that same-sex attraction itself is sinful."
+}

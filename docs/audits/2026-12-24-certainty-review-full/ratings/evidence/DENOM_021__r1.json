@@ -1,0 +1,278 @@
+{
+  "role": "evidence",
+  "denomination_id": "DENOM_021",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Hippolytus and Tertullian, both primary reporters, attest the modalist claim that the same God acted as Father and as passible Son; the Catholic Encyclopedia confirms one hypostasis with three prosopa. All selected content is directly covered.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "single_source"],
+      "rationale": "Tertullian shows modalists wielding Isaiah 45 and John 10:30 as decisive proof-texts, which evidences high scriptural authority, but does not establish Scripture as the only completely trustworthy authority or exclude other authorities. One hostile source only.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_02",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach", "single_source"],
+      "rationale": "Literal proof-texting such as John 10:30 shows Scripture was treated as decisive testimony, but the leap to every word being divinely guided and wholly inerrant is the reviewer's unstated premise, not attested by any cited source.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach", "single_source"],
+      "rationale": "The inference argues from silence: no known writings by Sabellius and no prophets do not show that modalists held all supernatural revelation ended with the apostles. The premise concerns their Christology, not cessationism.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach", "partial_coverage"],
+      "rationale": "Teachers supplying a school's authoritative reading does not establish a divinely chosen messenger or governing body as the only binding interpreter; the inference itself says teachers rather than office decided meaning, undercutting the selected option's wording.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "The stated inference that the Son's death conquers death and saves humanity closely supports victory over death, but it is unsourced reviewer inference and does not mention triumph over evil powers or the devil.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "God's sole initiative plus calls to repent and obey plausibly support divine initiative and human response, but the specific claims of a weakened will and cooperation with grace are not shown by any cited material.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "Expected transformation into holiness and obedience supports inward righteousness and good works, but 'knew nothing of forensic declaration' is an unsourced argument from silence, and transforming grace and faith working through love are not evidenced.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "The inference explicitly names faith, repentance and water baptism as requirements, matching the core answer, but it is reviewer assertion without a cited source, and baptism as the specific moment of forgiveness is not addressed.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_overreach"],
+      "rationale": "Unique revelation in Christ and a sole saving confession support exclusivity of faith in Christ, but the strict requirement of conscious faith before death and denial of any post-death chance are not addressed by the inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach", "partial_coverage"],
+      "rationale": "Gathering around teachers who confess one God manifested as Father, Son and Spirit does not show the true church is defined by rightly preached Gospel and rightly administered baptism and communion. The inference substitutes a confession for those marks.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "Noetus' claim to be Moses and Sabellius leading a school plausibly indicate authority located in teachers rather than episcopal succession, so the inference has some footing, but it does not show an unbroken line of leaders is wholly irrelevant.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "other"],
+      "rationale": "Remaining within catholic churches with bishops and sacraments supports grace mediated through ordinary ministry, but the inference itself also says access is direct, not through a priestly hierarchy; Christ's sole mediation and rejection of prayer to saints are unaddressed.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_19",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "Retaining a doctrinally faithful group when teachers introduced distinct persons supports separation over serious doctrine, but the inference does not show a formal criterion of officially taught or tolerated error requiring separation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "Calling water baptism the washing of regeneration supports baptism conveying new birth, but the specific claim that forgiveness occurs at the moment water is applied, and the evidence for this inferred practice, are not supplied.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_03",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "Brought children to baptism supports infant recipients, and comparison with other third-century churches weakly implies converts too, but this remains an unsourced inference and does not explicitly cover unbaptized adult converts.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_05",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "Scripture and praise centered, with teachers expounding the Bible, supports truth and teaching leading worship, but the inference says nothing about emotion being valid or about orderly conduct, so half the selected option is unsupported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "Third-century Roman and Libyan burial art without devotional icons supports a non-iconic practice, but extending it to modalists is an inferred generalization, and the positive acceptance of art as decoration is not directly attested.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach", "partial_coverage"],
+      "rationale": "Having no prophets of their own and receiving prophecy through Montanist converts does not show prophecy and tongues were not expected, nor that God may still act in miracles. The conclusion exceeds the stated premise.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "single_source"],
+      "rationale": "Tertullian's report that modalists said the Father was born of the Virgin supports Mary truly being Mother of God, but the primary source says nothing of her perpetual virginity or of refusal to pray to her.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_21",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach", "partial_coverage"],
+      "rationale": "Strict monotheism focused on the one God in Christ might explain withholding special reverence from saints, but the claim that departed saints remain conscious in God's presence is simply asserted by the reviewer, not supported by any cited material.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "Absence of a millennial kingdom or pre-tribulation removal in the inference is argument from silence, and 'present tribulation best fits' is a guess that does not establish tribulation as the Church's ongoing experience.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "The inference says the righteous enter God's presence at death while awaiting bodily resurrection, which supports immediate presence, but it is an unsourced generalization about shared third-century hopes and says nothing of conscious joy or purification.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "The assertion that modalists expected the unrepentant condemned eternally supports an eternal condemnation, but it is an unsourced inference and does not establish conscious suffering under God's wrath rather than annihilation or mere exclusion.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_overreach"],
+      "rationale": "Placing Scripture's plain commands first and reasoning from biblical texts supports scriptural primacy for ethics, but 'first' does not establish Scripture alone as sufficient for every ethical situation, and the inference cites no concrete source.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach", "partial_coverage"],
+      "rationale": "Literal proof-texting makes a plain six-day reading merely probable, as the inference concedes. No cited material supports a recent creation of roughly 6,000 to 10,000 years, so the chronology is unsupported speculation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_overreach"],
+      "rationale": "The inference supports only conscience-based serving or abstaining (A05). The other four selected options mutually exclude one another and are not supported by the claim that teachers issued no rule demanding pacifism or holy war.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "Upholding scriptural chastity and condemning same-sex acts supports the act being sinful, but the fine distinction that unchosen attraction is not itself sin is asserted by the reviewer rather than demonstrated from any cited source.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "Reading Genesis and the Gospels as straightforward divine history supports historical accuracy, but the inference does not address scientific accuracy or the claim that conflicts stem from flawed modern science. It remains unsourced reviewer inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "Glorifying the one God in Christ through doxologies and teaching supports a confessional, doctrinal, worship-centered Christian life, but it is an unsourced inference; whether this constitutes orthodoxy, or excludes ethical living, is not addressed.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "Only GOD_01, SCR_01 and WOR_20 cite primary reports; most other items are inferred-only reviewer assertions with no written source, several overreaching the stated premise or arguing from silence. Multi-option ETH_06 is largely unsupported."
+}

@@ -1,0 +1,218 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_029",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier directly states the Audians stand in the catholic faith and liturgy and differ over God's bodily image and Easter, not the Trinity's three persons. That plainly affirms the selected answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Epiphanius and Theodoret report Audians appealing to Scripture together with apostolic constitutions and ancient custom, supporting both tradition and Scriptural primacy, though the combined authority formula is inferred from their polemical appeals rather than stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The dossier admits no source states Audian inspiration doctrine; it only says their literal Genesis reading and scriptural appeal suggest trust in wording. That slender inference weakly supports the specific verbal inerrancy answer.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier says Audians defend their claims from Scripture and ancient fathers, claiming no new revelation since the apostles. That directly supports closed public revelation, though it does not address whether private guidance continues.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Epiphanius reports Audians appealing to the ancient fathers' Paschal practice and apostolic constitutions against current bishops, indicating early-church agreement as interpretive authority. The dossier states this only indirectly, without a formal hermeneutical claim.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier explicitly says these Nicene catholics share the fourth-century Greek proclamation of Christ's cross as victory over death and the devil. That directly and firmly matches the recorded answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "The dossier states that Audian ascetic rigorism and monastic striving presuppose a will cooperating with grace rather than passivity. Cooperation is clear, but divine initiative is only implied and the excerpt is an inference from practice.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier describes Audian ascetic pursuit of purity and catholic sacraments as treating right standing with God as a transforming, deifying process. This clearly supports the lifelong healing answer, though it is inferred from practice rather than formal teaching.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier states Audians require faith, baptism and Eucharist together with ascetic striving, their rigorism adding moral discipline to grace. That strongly supports the recorded answer, though active love and ongoing repentance are not separately itemized.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier directly says Audians, like the catholic church they left, hold explicit faith in Christ necessary for salvation, and that their rigorist separatism sharpens this exclusivism. That firmly supports the recorded answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier says Audians remain a visible, episcopally ordered church with bishops, presbyters, monasteries and sacraments. Visible institutional order is explicit, but global extent and explicit identification as Christ's body are not stated.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "Epiphanius reports Audius was ordained by a separating bishop, with bishops, presbyters and monasteries continuing under his line. The dossier never states that an unbroken apostolic chain is required, so this is only a plausible inference.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier says Audians keep catholic altars, ordained priests and veneration of martyrs, so Christ's grace reaches the faithful through priests and saints' intercessions. This clearly implies the recorded answer, though it is framed as inference from practice.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Epiphanius reports Audius separated over Paschal practice and clerical misconduct to found strict ascetic communities, which supports separation for serious error. The recorded answer stresses official doctrinal error, while the dossier also includes moral misconduct, a slight scope difference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier explicitly says Audians accept the catholic sacraments, including baptismal regeneration, separating only over episcopal morals, Easter practice and God's bodily image. That directly confirms the recorded answer with no material doubt.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier directly says Audian communities baptize the infants of members. That firmly supports the paedobaptist part of the answer, though the packet does not explicitly mention unbaptized adult converts as recipients.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier says Audian liturgy follows reverent catholic order and their rigorism distrusts emotional display, emphasizing fasting and upright prayer. That clearly and firmly supports solemn, objective worship, though the phrasing comes from a summary.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier says Audian literal Old Testament rigorism and ascetic assemblies shun religious images. That directly and firmly supports keeping visual depictions out of the worship space, matching the recorded answer.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier says Audians claim no prophets or tongues and extraordinary gifts are not actively expected, while their ascetic piety values prayer and the memory of miracles. That supports the answer, though God's present action is only implied by remembered miracles.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier explicitly says Audians share fourth-century catholic veneration of Mary as ever-virgin Theotokos, honouring her among the saints and seeking her prayers. That supports the recorded answer, though her being born with ancestral sin is not explicitly stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier says Audian catholic ascetic piety honours martyrs and ascetics as heavenly intercessors, remembering Audius as a holy founder. That directly and firmly supports the recorded answer about honoured saints who intercede.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier states Audians expect Christ's single future coming rather than a secret rapture, with Quartodeciman Paschal piety fixing hope on his death and return. That directly and firmly supports the recorded answer denying a pretribulational rapture.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier says Audians follow catholic belief that the righteous soul passes immediately into God's conscious presence while awaiting bodily resurrection. That directly and firmly matches the recorded answer about immediate conscious presence with God.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier states that Audian rigorous moralism and Nicene orthodoxy assume a final judgment with eternal conscious punishment for unrepentant sinners. That firmly and directly supports an eternal state of conscious condemnation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier says Audian literal readings of Genesis and the Ten Commandments drive an ascetic morality enforced from Scripture rather than custom. That firmly supports Scriptural primacy, though application through tradition, reason and experience is not addressed.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier says the Audian literal reading of Genesis demands six literal creation days rather than accommodation to ancient science. That firmly supports six-day creation, though the specific recent, young-earth timeframe is not explicitly stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier says Audian Nicene catholics accept a legitimate ruler's just wars, though ascetic rigor restricts soldiers to lawful, just causes. That strongly supports the recorded answer, with the fuller just-war conditions only partially itemized.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier says Audian rigorist ascetic morality condemns same-sex acts and even the disordered desire, permitting sexuality only within marriage for procreation. That directly and firmly matches the recorded answer that both attraction and acts are sinful.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier says Audian literal Genesis reading requires that where modern science conflicts, Scripture's plain wording must prevail. That strongly supports the answer, though it does not explicitly claim the Bible is historically accurate on every point.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Epiphanius and Theodoret both report Audius withdrawing from compromised clergy and gathering strict ascetic communities practising fasting, moral purity and shared discipline. That directly and firmly supports separating from worldly corruption to pursue strict holiness.",
+      "reviewer_confidence": "high"
+    }
+  ],
+  "overall_notes": "All 30 reviewable items rated in packet order. Many dossier excerpts are single synthesized contextual descriptions; certainty reflects how firmly the stance is stated or implied, not evidence quality."
+}

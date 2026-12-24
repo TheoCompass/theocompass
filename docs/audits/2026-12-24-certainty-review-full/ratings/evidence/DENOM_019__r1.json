@@ -1,0 +1,278 @@
+{
+  "role": "evidence",
+  "denomination_id": "DENOM_019",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "The citation merely infers modalism from rejecting John's Logos; it supplies no cited source or argument showing one person appearing in three distinct modes rather than an undivided God.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "Epiphanius reports the Alogi received both Testaments while rejecting John and Revelation as forgeries; this shows respect for apostolic scripture but not primacy over tradition, reason, or experience.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_02",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "The inferred basis moves from accepting other Gospels as apostolic to verbal, error-free guidance without citing any source; the strong claim that every word was guided is unsupported.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "late_or_secondhand"],
+      "rationale": "Epiphanius and Wikipedia report opposition to Montanist prophecy and denial of continuing spiritual gifts; this supports cessationism but not the stronger claim that all supernatural revelation ended with the apostles.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "The citation only says the Alogi tested Johannine authorship by internal criticism; that tests authorship, not that human reason and conscience are the final authority for interpreting Scripture.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_03",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated", "inference_overreach"],
+      "rationale": "A bare reviewer assertion that second-century Christians shared a Paschal victory faith; no source connects the Alogi, who rejected only John's Logos, to this view of the atonement.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_06",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated", "inference_overreach"],
+      "rationale": "The citation merely asserts that opposing Montanist prophecy left the church's repentance preaching intact; it never shows that the Alogi held grace-enabled cooperation of a weakened will.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_07",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated", "inference_overreach"],
+      "rationale": "This is an unexplained inference from assumed second-century discipline of repentance and good works to a transformative doctrine of justification; no source or argument links the Alogi to that soteriology.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_08",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated"],
+      "rationale": "The citation asserts without any source that rejecting John's Gospel did not cancel Alogi baptism or Eucharist; the claim that faith, love, sacraments and repentance were their saving path is unsupported.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_14",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "A bare inference from acceptance of the Synoptic Christ to exclusive salvation through Jesus; the citation cites no source and does not address whether other paths or post-death chances were excluded.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_01",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "Testing the Apocalypse by whether Thyatira had a church shows concern for a visible historical community, but the leap to a single global institution that is Christ's body is uncited.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated", "inference_overreach"],
+      "rationale": "The inferred premise that the Alogi remained within ordered churches supports respect for church order, but says nothing explicit about bishops in apostolic succession, and God working outside that line is wholly unsupported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated", "inference_overreach"],
+      "rationale": "The citation is a bare assertion about second-century churchgoers; it provides no evidence that the Alogi held Christ as sole mediator or that his grace came through bishops, preaching, baptism, and Supper.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_19",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated", "inference_overreach"],
+      "rationale": "The citation asserts the Alogi judged forged books and Montanist prophecy significant errors, but no source shows they formally separated over them; the inference to a separation requirement for tolerated error is unstated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated", "inference_overreach"],
+      "rationale": "The citation asserts without evidence that the Alogi retained catholic baptismal regeneration because their criticism concerned Johannine authorship; the specific claim that water conveys new birth is never grounded in any source.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_03",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "From converts' profession of faith the citation speculates they probably retained infant baptism; that premise does not support baptizing infants, and no source addresses the Alogi's practice or the required recipients.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["inference_unstated"],
+      "rationale": "Opposition to Montanist ecstasy and rational testing of scripture plausibly imply sober, word-centred worship; however, the strict rejection of emotion and duty-focused reverence is a further inferred step.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated", "inference_overreach"],
+      "rationale": "The citation reasons from an assumed general second-century aniconism and absence of Alogi icon use; argument from silence and era does not establish that the Alogi strictly required avoiding all religious images.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["late_or_secondhand", "source_hostile_or_polemic"],
+      "rationale": "Epiphanius report and Wikipedia both state the Alogi denied continuing spiritual gifts and prophecy, which directly supports cessationism; Epiphanius is a late, polemical witness, leaving a minor gap about gifts ending with the apostles.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated", "inference_overreach"],
+      "rationale": "The citation infers Mary's later children and non-invocation from Logos-less Christology and Synoptic preference; no source states her perpetual virginity was denied or that the Alogi rejected praying to her.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_21",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated"],
+      "rationale": "A bare assertion that the Alogi honored apostolic witnesses while praying only to God; the citation offers no source for their practice toward Mary or departed saints.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_02",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "The citation infers from rejection of the Apocalypse's millennium and Montanist crisis prophecy that tribulation is present testing; no source addresses a rapture or the timing of Christ's return.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated"],
+      "rationale": "The citation simply asserts that the Alogi shared the catholic hope of immediate rest with God; no cited source or argument supports this specific eschatology against other second-century views.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_07",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated"],
+      "rationale": "The citation only asserts that the Alogi shared the second-century expectation of eternal punishment; it cites no source and adds that this was not their defining boundary, which weakens the claimed stance.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["inference_unstated"],
+      "rationale": "The citation plausibly links the Alogi's rational testing of the Apocalypse and acceptance of church moral teaching to reasoned application of scripture; however, scripture's primacy and the role of experience remain inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated", "inference_overreach"],
+      "rationale": "The citation generalizes about precritical second-century Christians and uses absence of allegory to infer literal six-day creation; it cites no source and does not show the Alogi held a young earth.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "evidence_grade": 0,
+      "support": "none",
+      "basis": "none",
+      "flags": ["partial_coverage", "no_usable_source", "inference_overreach"],
+      "rationale": "Only the conscience position is even asserted, by claimed absence of a rule, and the same silence is stretched to cover four mutually exclusive alternatives; no option receives actual cited support.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_09",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated"],
+      "rationale": "The citation asserts the Alogi retained apostolic condemnation of same-sex acts while distinguishing non-consensual temptation from sin; it cites no source for that distinction or for Alogi teaching on sexual ethics.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "MET_03",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "late_or_secondhand", "inference_unstated"],
+      "rationale": "The Catholic Encyclopedia notes internal-critical objections to John's authorship and uncertainty about the Son's Godhead; this merely gestures at critical study, not biblical errors, and the 1907 witness is late and secondhand.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "The citation infers from concern for apostolic authenticity and exclusion of forged books that the Alogi made doctrinal correctness the Christian life's primary focus; no worship or soteriological evidence supports that broader conclusion.",
+      "reviewer_confidence": "high"
+    }
+  ],
+  "overall_notes": "Nearly all items rest on inferred-only citations with no named source; only SCR_01, SCR_07, WOR_08 and MET_03 cite written material, and those are partial. ETH_06 selects five mutually exclusive options with no support for any."
+}

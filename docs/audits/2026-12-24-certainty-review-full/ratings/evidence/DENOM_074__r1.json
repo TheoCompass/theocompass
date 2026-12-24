@@ -1,0 +1,278 @@
+{
+  "role": "evidence",
+  "denomination_id": "DENOM_074",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Cosmas explicitly ascribes to the Bogomils a dualist cosmology of a good God and an evil creator; Wikipedia corroborates that God creates spirit while Satan creates matter. This directly covers the selected dualist option.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Cosmas reports the Bogomils rejecting ecclesiastical hierarchy and claiming the Holy Spirit teaches them directly; Jireček likewise grounds their doctrine in Scripture and inner illumination. This explicitly supports Scripture read through direct inward revelation.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "Cosmas describes rejecting the literal Old Testament and selectively reading Scripture dualistically; Radovanović covers symbolic reading, not verbal dictation. Neither source states that thoughts are inspired while human authors choose wording; the connection is inferential.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "Cosmas and Radovanović support the Bogomils' claim to direct inner guidance from the Spirit. Neither states that public revelation closed with the apostles; that half of the selected option is an unsupported inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["source_hostile_or_polemic"],
+      "rationale": "Cosmas presents each Bogomil believer as claiming direct insight into Scripture while rejecting authorized teachers; Wikipedia confirms rejection of hierarchy and individual Spirit-guided interpretation. Both directly support individual believer authority, though Cosmas is a hostile witness.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_03",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "Wikipedia links Bogomil dualism to Christ freeing captive souls from Satan, a victory over evil. But Cosmas says Bogomils rejected the cross and Christ's redemptive death, so the option's emphasis on death as triumph is only partly supported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Both sources explicitly describe Bogomil cooperation with grace through ascetic struggle and overcoming Satan's world. They do not address a weakened will or clearly state that God initiates salvation, leaving minor gaps in covering the option.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "Cosmas and Pleroma attest inward renewal, moral perfection, and purification through rejecting sacraments. The option's specific requirements of grace, love, and good works are not stated, so coverage is partial and indirect.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Cosmas and Ignispedia directly report that Bogomils rejected baptism and Eucharist and held personal faith and repentance as saving response. The description's claim that rituals are merely symbolic post-salvation obedience is not supported; they rejected rites altogether.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "Sources show the Bogomils claiming to be sole true Christians and Christ saving through their spiritual community. They do not state that conscious faith during this life is strictly required or exclude post-death hope; the option's specific content is only partly supported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Cosmas describes a gathered sect of professed saints rejecting bishops and visible structures; Wikipedia calls it a voluntary movement of believers claiming to be the true spiritual church. Direct support, though baptism, mentioned in the option, is not covered.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_09",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["source_hostile_or_polemic"],
+      "rationale": "Cosmas reports Bogomils despising apostolic order and ordained bishops and claiming true teaching for themselves; Wikipedia confirms rejection of hierarchy, making episcopal succession irrelevant. This directly supports the selected answer, though Cosmas is a polemical witness.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_10",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Cosmas says Bogomils rejected priestly mediation and claimed direct relation to God through the Spirit; Ignispedia confirms rejection of sacraments and hierarchy, leaving Christ alone as mediator. The sources explicitly cover both parts of the option.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_19",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["inference_unstated"],
+      "rationale": "Cosmas and Jireček describe Bogomil separation from the official church over corruption, false worship, hierarchy, sacraments, and tradition. This supports separation for doctrinal error, though the sources describe motives rather than formally stating the normative criterion.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Cosmas reports Bogomils rejecting water baptism as external and claiming inward spiritual baptism; Pleroma's lexicon independently confirms rejection of water baptism and the sacraments in favor of inward spiritual baptism. Both directly support the selected option.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_03",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Cosmas explicitly says Bogomils discarded water baptism for everyone, infants and adult converts alike; Ignispedia confirms rejection of water baptism replaced by an inward spiritual rite. This directly supports the no-practised-baptism answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "Sources attest austere Bogomil prayer, reading, and rejection of ornate liturgy and images. They do not state that worship must center on objective truth, that emotion is discouraged, or that focus is duty and mind rather than feelings.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Cosmas reports Bogomils rejecting the cross and images as idolatrous and forbidding veneration of material religious objects; Wikipedia confirms rejection of images and cross as illicit. This directly supports strict avoidance, though the option's home setting is not explicit.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "Cosmas notes Bogomil claims to direct inward inspiration and absence of emphasis on tongues or healings; Wikipedia mentions indwelling Spirit without charismatic gifts. This supports non-expectation indirectly, but the option's cautious 'God may still act' and gift cessation are not stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Cosmas directly reports that Bogomils denied Christ took flesh from Mary, saying he passed through her like a channel; Radovanović's docetism discussion confirms the heavenly body and Mary as instrumental vessel. Both support the selected option.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_21",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "Cosmas and Wikipedia confirm Bogomils rejected invocation of saints and the saints' cult, relying on direct illumination and prayer to God alone. Neither source states departed believers are conscious in God's presence, so one element is unsupported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach", "no_usable_source"],
+      "rationale": "Only an inferred rationale is supplied: dualism spiritualizes history and no source shows a futurist rapture. That absence plus general spiritualizing does not establish that rapture and tribulation are entirely symbolic; the conclusion is an unsupported step.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["source_hostile_or_polemic"],
+      "rationale": "Cosmas reports Bogomils teaching fallen souls pass through successive bodies until purified and restored to God; Ignispedia confirms successive bodily lives. Both directly support the reincarnation option, though Cosmas is a hostile polemical witness.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "Ignispedia attributes to Bogomils a universal restoration hope where punishment purifies souls; Wikipedia mentions final restoration of souls without describing hell. Neither directly states hell is temporary and remedial, so the specific selected claim is inferred from secondary summaries.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Cosmas reports Bogomils guided by direct inner illumination rather than church moral teaching, claiming the Spirit's leading in conscience; Radovanović confirms spiritual illumination governed scriptural and ethical judgment. Both directly support the inward-leading option.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_05",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "Sources say Bogomils read Genesis allegorically and treated the material creation as Satan's work, not God's good creation. They do not affirm Genesis as an inspired theological framework leaving scientific mechanism open; the selected option only loosely follows.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Cosmas reports Bogomil refusal of imperial oaths and military service as part of rejecting Satan's earthly powers; Encyclopedia.com confirms ascetic pacifism. This supports refusal of military service, though the option's strict ban on all lethal force and enemy-love rationale are not explicit.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Cosmas reports Bogomils condemning marriage and every sexual union as entanglement in Satan's material world; Encyclopedia.com confirms renunciation of marriage and sexuality for spiritual purity. This directly supports the option, though universal application to all members is not separately established.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "Sources attest allegorical reading of Scripture and indifference to literal history and cosmology. They do not directly state that physical science is irrelevant or that the physical world is fundamentally flawed, so the selected option requires an inferential step.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Cosmas describes Bogomils separating from church and world through strict fasting, prayer, and abstinence to attain holiness; Encyclopedia.com confirms ascetic withdrawal from worldly corruption toward spiritual perfection. Both directly support the selected separation-and-holiness option.",
+      "reviewer_confidence": "high"
+    }
+  ],
+  "overall_notes": "Cosmas the Priest is a hostile tenth-century polemicist yet a primary witness; most items pair him with secondary summaries that often echo option wording. Inferred and indirect items (E03, E04, E10, E17, E19, E21, E22, E24, E26, E29) carry the main evidence gaps."
+}

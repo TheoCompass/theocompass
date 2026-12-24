@@ -1,0 +1,218 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_092",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Certain",
+      "flags": ["inference_only"],
+      "rationale": "The dossier explicitly states the Eastern Orthodox Trinitarian faith was retained and that dissent targeted simony and ecclesiastical corruption, not the doctrine of God. This strong contextual inference supports the recorded Trinitarian answer.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Scripture was firmly appealed to against the corrupt hierarchy, but the dossier pairs it with apostolic tradition. That qualification leaves the 'only completely trustworthy authority' wording slightly overstated, though the underlying scriptural authority is strongly indicated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier says the Orthodox view of inspired Scripture was retained and that dissenters judged church practice by Scripture and patristic texts. That strongly implies the recorded verbal-inspiration view, though the specific 'every word' formula is inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier says the Orthodox closure of revelation was held, while lay teachers like Karp read Scripture prophetically to predict judgment. That prophetic reading sits awkwardly with a strict closure, so the 'private guidance remains' part is only inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "The dossier says educated laymen read Scripture and patristic texts for themselves and rejected clerical interpreters. It does not attest collective discernment by a local community, so 'the local community of believers' overstates the individualist evidence.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier states the Eastern Orthodox understanding of the cross was retained, with controversy centered on sacraments rather than atonement theory. The specific 'victory over death and evil powers' emphasis is a plausible Orthodox mapping rather than an explicit attribution.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Certain",
+      "flags": ["inference_only"],
+      "rationale": "The dossier explicitly says Orthodox synergism was inherited, with salvation through grace, faith and repentance, free human cooperation, and no Augustinian forensic shift. That directly matches the recorded answer of God initiating and the will cooperating.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier says justification was understood in Orthodox terms of grace, repentance and faithful life, not Latin imputation. That supports a lifelong process, though the specific language of healing and sharing in God's life is inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier says repentance, faith and moral renewal were required, and that salvation did not depend on simoniac priests' absolution. That implies continuing perseverance, though the initial-faith-then-endurance structure is not spelled out.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification", "inference_only"],
+      "rationale": "The dossier says Orthodox exclusivity of Christ was retained and polemic concerned corrupt clergy, not religious pluralism. The second clause, that grace may reach those who do not know Christ, is not addressed and remains inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "The dossier describes the true church as Christ's assembly of faithful laity living by Scripture and apostolic standards, not the simoniac institution. That matches a gathered believers' community, though the voluntary, covenant-bound details are inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier explicitly says apostolic succession through the simoniac hierarchy was denied and that they claimed primitive purity and lay preaching rather than episcopal lineage. That directly supports the recorded denial of an unbroken line of leaders.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier states that only God forgives and mediates salvation and that corrupt priests cannot stand between sinner and God. This directly supports Christ as sole mediator with every believer having direct access to God.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier says they separated from the corrupt hierarchical church by conscience, justified when leadership persisted in simony and denied apostolic standards. That fits separation over tolerated serious error, though the abstract doctrinal-error criterion is inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier says baptism was held necessary and its efficacy did not depend on unworthy ministers, though simoniac sacraments were rejected. That supports baptismal efficacy, but the specific moment-of-application regeneration formula is an inferred Orthodox doctrine.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier states infant baptism was retained and valued from Orthodox tradition. That firmly supports baptizing infants of believers, but the inclusion of unbaptized adult converts is an inference from standard Orthodox practice.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Leaning",
+      "flags": ["thin_context", "inference_only"],
+      "rationale": "The dossier notes fervent Scripture reading, repentance and moral earnestness in lay-led meetings, with emotional expression undocumented and Byzantine liturgical sobriety inherited. Whether these meetings retained a structured service is unclear, and the synthesis is thin.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier says Orthodox veneration of icons was retained, dissent targeting the simoniac priesthood and hierarchy rather than image theology. Icon veneration is clear, but the specific avoidance of three-dimensional statues is not addressed and is inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Leaning",
+      "flags": ["thin_context", "mixed_or_contested"],
+      "rationale": "The dossier reports no evidence of tongues or healing, yet says lay preachers claimed the prophetic gift in predicting the 1375 Second Coming. That mixed signal leaves the recorded 'not actively expected' stance only somewhat likely.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier says Orthodox veneration of Mary was retained, with no recorded polemic against Theotokos devotion because critique aimed at simony and sacramental fees. The specific ancestral-sin and ever-virgin details follow standard Orthodox teaching rather than explicit Strigolniki statements.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier says the Orthodox practice of invoking Mary and saints was 'probably retained,' dissenters contesting priestly mediation rather than the communion of saints. That 'probably' signals a real gap, so Pretty Sure rather than Certain fits.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier says Orthodox eschatology had no rapture concept and expected Christ's visible Second Coming, with one teacher dating judgment to 1375. The denial of rapture is direct; the ongoing-tribulation wording is inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier says Orthodox particular judgment was assumed, with some accounts claiming rejection of prayers and offerings for the dead as clerical abuses. Immediate conscious presence with God follows from particular judgment, but the excerpt leaves this partially inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier states Orthodox hell and eternal judgment were retained, and that the 1375 prophecy warned of impending divine judgment for ecclesiastical corruption. Eternal condemnation is clear, though conscious eternal suffering is standard Orthodox elaboration rather than an explicit attribution.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier says Scripture and apostolic tradition, applied to denounce simony and fee-taking, formed conscience, with Orthodox moral norms remaining standard. That qualifies the 'Bible alone' wording, since tradition and inherited norms also shaped moral authority.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Not Sure",
+      "flags": ["body_may_not_address_question", "thin_context"],
+      "rationale": "The dossier says Byzantine Orthodox creation doctrine was inherited and records no interest in cosmology, since moral and ecclesiastical reform dominated the agenda. It never addresses six literal days or a young earth, so the stance genuinely cannot be determined.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier says the Orthodox just-war tradition was assumed, that Novgorod dissenters were not pacifists, and no anti-military teaching is attributed to them. The strict justice conditions are inferred from that inherited tradition rather than explicitly recorded.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification", "inference_only"],
+      "rationale": "The dossier says Orthodox sexual morality was retained by married townsmen whose critiques concerned clerical corruption, not altering sexual ethics. Opposition to same-sex acts is strongly implied, but the specific claim that attraction itself is inherently sinful is not attested.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Leaning",
+      "flags": ["thin_context", "inference_only"],
+      "rationale": "The dossier says Orthodox tradition and ascetic reading knew no modern science conflict and that lay polemicists cited texts literally against abuses. That does not establish the recorded inerrancy-in-science stance, which is a modern formulation only weakly inferred from their literal reading.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier says the Christian life was primarily repentance, faithful Scripture reading and imitation of apostolic poverty and purity, opposed to simoniac clericalism. That strongly matches separation from corruption and strict holiness, though the worldly-separation phrasing is an interpretive gloss.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "The packet relies on a single contextual excerpt per item, mostly inferred from retained Orthodox doctrine. Ratings reflect how directly each excerpt matches the specific option; scope qualifiers (tradition alongside Scripture, individual lay reading, statues, attraction-as-sin) lowered ratings."
+}

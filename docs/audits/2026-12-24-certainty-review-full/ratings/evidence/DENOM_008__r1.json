@@ -1,0 +1,278 @@
+{
+  "role": "evidence",
+  "denomination_id": "DENOM_008",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["inference_unstated"],
+      "rationale": "Hippolytus and Irenaeus present Simon as the supreme Great Power manifested in him, but neither describes one God appearing in three Trinitarian modes. The modalist framing is an unsupported inference from Simon's self-deification.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["source_hostile_or_polemic"],
+      "rationale": "Hippolytus quotes the Great Declaration as Simon's authoritative revelation interpreting all scripture, and Irenaeus presents Simon as a divinely empowered revealer. The sources explicitly cover the single selected option, though both are hostile outsider reports.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["inference_unstated"],
+      "rationale": "Irenaeus and the Catholic Encyclopedia report that Simonians attributed prophecy to world-making angels rather than God, supporting a spiritual influence. However, the specific claim that this enhanced human insight, like other religious literature, is the reviewer's interpretive step.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "The only basis is an inference from Simonians treasuring Simon's Great Declaration and power claims. That supports continuing revelation through their founder, but the selected claim that authoritative prophecy continues today goes well beyond the cited premise.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_09",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["source_hostile_or_polemic"],
+      "rationale": "Hippolytus quotes the Great Declaration as Simon's self-revelation and Irenaeus presents Simon as the Great Power whose revelation governs the sect. Both primary hostile witnesses support Simon's authoritative interpretive role, though 'divinely chosen messenger or governing body' is a broad gloss.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["inference_unstated"],
+      "rationale": "Irenaeus reports Simonian denial of Christ's real suffering, which supports a docetic or non-literal reading. It does not state that the cross symbolises timeless spiritual truths about sacrifice and renewal; that symbolic meaning is an added inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["inference_unstated"],
+      "rationale": "The Great Declaration's claim that divine power rests in every person and is ours to develop, plus grace through Simon and Helena, only loosely fits cooperative grace. It does not clearly describe God initiating salvation or a weakened will cooperating.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["inference_unstated", "partial_coverage"],
+      "rationale": "Irenaeus and the Catholic Encyclopedia support salvation as freely given gnosis, not earned by works. But they also describe recognition, initiation, and gnosis as the required response, so the stronger claim of no human action or response at all is unsupported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["inference_unstated"],
+      "rationale": "The sources describe salvation through acknowledging Simon as Great Power and Helen as Ennoia, with gnosis and initiation. That is recognition of the founder and his consort, not clearly the option's following an inner divine light within all people.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Both sources present gnosis of Simon and Helen as the saving illumination, explicitly not faith in Jesus alone. The inner-awakening framing is a mild gloss, but the core non-exclusive, enlightenment-based stance is directly covered.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["inference_unstated", "source_hostile_or_polemic"],
+      "rationale": "Irenaeus describes Simonian initiates gathered around secret gnosis and distinct mystery rites within the churches, supporting a gathered initiated society. The specific 'voluntary community of true believers' and covenant-joining language is not stated by the hostile source.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["inference_unstated", "single_source", "source_hostile_or_polemic"],
+      "rationale": "Irenaeus presents Simon as self-authorized, bypassing the apostolic episcopate, which implies indifference to succession. It is a single hostile inference, and the option's positive criterion, present faithfulness to Christ and the Spirit, is absent.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "evidence_grade": 0,
+      "support": "contradicts",
+      "basis": "direct",
+      "flags": ["source_contradicts", "citation_mismatch"],
+      "rationale": "The cited sources describe Simon and Helen as divine mediators, with Simon's priests initiating worshippers. They say nothing of Christ as unique mediator, ordained Christian priesthood, or heavenly saints; the evidence in fact contradicts unique Christic mediation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_19",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "indirect",
+      "flags": ["inference_unstated", "source_hostile_or_polemic"],
+      "rationale": "The citations show Simonians as a separate sect holding a different creator doctrine, but they do not state the sect's criterion for separation or that it separated over tolerated error. The link from a hostile description to the selected rule is inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["inference_unstated"],
+      "rationale": "The citations report a distinct water-and-fire initiation conferring illumination and mystery rites, but not that water alone gives new birth and forgiveness at application. The specific baptismal mechanics are an inferred mapping from a different rite.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_03",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["inference_unstated"],
+      "rationale": "The sources indicate that Simonian initiation required informed assent to Simon's revelation and instruction, excluding infants. This supports a conscious adult profession structurally, though it was assent to Simon's gnosis rather than a Christian profession of faith in Christ.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_05",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["source_hostile_or_polemic"],
+      "rationale": "Irenaeus describes Simon as a wonder-worker and Simonians practicing incantations and magical rites seeking tangible supernatural power. That directly supports the desire for supernatural manifestations in worship, though it is hostile testimony about magic rather than their own theology.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["source_hostile_or_polemic"],
+      "rationale": "Irenaeus reports Simonian honoring of images of Simon and Helen for devotion, while the Catholic Encyclopedia and Wikipedia add statues of both figures. Across these witnesses, both images and statues are explicitly covered, though the primary report is hostile.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_08",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["inference_unstated"],
+      "rationale": "Irenaeus presents Simon and his followers as wonder-workers, prophets, and practitioners of exorcism and incantation, supporting active supernatural gifts. 'Flowing freely and ecstatically' with minimal oversight and the specific gift list are not clearly stated; they are inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "indirect",
+      "flags": ["inference_overreach", "partial_coverage"],
+      "rationale": "Irenaeus's notice that Simonians denied Christ's real suffering is docetic, but the citations nowhere say Jesus brought a body from heaven or passed through Mary like a pipe. The specific Marian claim is a substantial unsupported inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "evidence_grade": 0,
+      "support": "contradicts",
+      "basis": "direct",
+      "flags": ["source_contradicts", "citation_mismatch"],
+      "rationale": "The citations say Simonian devotion centred on Simon and Helena as divine powers and left no role for Mary or departed saints. That contradicts the option's honoring of saints as examples and arguably its prayer to God alone.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "The sole basis is an inference that gnostic dualism spiritualises apocalyptic hope because Simonians expected deliverance from world-making angels and the world's dissolution. No cited text mentions rapture or tribulation; 'entirely symbolic' is an overreach.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The inferred premise supports a post-death ascent of the soul through secret rites and gnosis to the Great Power's realm. It does not state a foretaste of heaven or that the Church aids this journey, which the selected option requires.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "evidence_grade": 0,
+      "support": "none",
+      "basis": "none",
+      "flags": ["citation_mismatch", "no_usable_source"],
+      "rationale": "Hippolytus's Great Declaration describes fire as the ultimate cosmic principle and the world's dissolution. That is cosmic conflagration, not the personal annihilation and cessation of the wicked; the citation is irrelevant to the selected doctrine.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated"],
+      "rationale": "The inferred basis locates guidance in Simon's liberating revelation and inward illumination of the divine spark, which loosely supports inward leading. It does not identify the Holy Spirit or immediate personal revelation; the mapping to the selected option is the reviewer's.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["source_hostile_or_polemic"],
+      "rationale": "Hippolytus reports the Great Declaration's allegorical cosmogony and the Catholic Encyclopedia explains the sect's allegorical reading of Genesis. These support treating Genesis as theology rather than literal science, though 'inspired framework' is a mild modern gloss.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "indirect",
+      "flags": ["inference_overreach", "citation_mismatch"],
+      "rationale": "The citations depict Simonian world-renunciation and escape from ignorant angelic powers through gnosis, not a rule refusing violence or military service. Pacifism is not stated or clearly implied; the link is an unsupported inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "evidence_grade": 0,
+      "support": "none",
+      "basis": "none",
+      "flags": ["no_usable_source", "citation_mismatch"],
+      "rationale": "The citations describe Simonian sexual licence and marriage with children, not a reason the body lacks a stance. Irenaeus actually alleges a sexual ethic, while the Wikipedia note merely says marriage is not same-sex affirmation; silence is unexplained.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated"],
+      "rationale": "The sole basis is an inference from reports that Simonians allegorised Moses and attributed prophecy to angels. That supports symbolic reading of some texts, but 'purely symbolic metaphors, not literal history' for all conflict accounts is a stronger, unstated conclusion.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["source_hostile_or_polemic"],
+      "rationale": "Irenaeus and the Catholic Encyclopedia present Simonian religion as centred on mysteries, magic, exorcism, and supernatural power, which directly supports an experiential power-focused life. The specific 'Holy Spirit' and ministering framing is a Christian gloss on Simonian power.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "Several items map Christian doctrinal options onto hostile second-century reports of Simonian practice; where the dossier states only gnostic illumination, magic, or Simon's authority, grades reflect the inference from those premises to the selected option."
+}

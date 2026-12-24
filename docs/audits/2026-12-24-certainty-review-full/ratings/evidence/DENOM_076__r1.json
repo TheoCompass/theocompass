@@ -1,0 +1,312 @@
+{
+  "role": "evidence",
+  "denomination_id": "DENOM_076",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Livanov's secondary survey and the 1791 Confession attest a unitary God, while the inferred citation supplies the modalist reading that Father, Son and Spirit are modes of one Spirit. Coverage is adequate, though the precise non-three-person formulation rests partly on inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Both Livanov's Living Book extract and Novitsky's Synodal summary explicitly present direct inward revelation and Spirit-given oral tradition as the practical authority by which Scripture is interpreted and sometimes superseded. The sources directly cover the selected stance, though both are nineteenth-century secondary witnesses.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": [
+        "inference_overreach"
+      ],
+      "rationale": "Livanov shows the Doukhobors valuing Spirit-informed writers while opposing their texts to the living oral word; this supports spiritual exegesis generally. The specific claim that God inspired thoughts but left wording to humans is supplied only by reviewer inference, not by the cited source.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Livanov's Living Book extract presents oral psalms as ongoing God-given revelation alongside and above the Bible, and Novitsky reports continuing direct revelation. Together they explicitly support new authoritative scripture, though both are nineteenth-century secondary sources rather than primary Doukhobor documents.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": [
+        "partial_coverage"
+      ],
+      "rationale": "Novitsky reports inspired leaders and direct revelation replacing Orthodox clergy, and the Heritage study grounds doctrine in Pobirokhin's authority. This supports divinely chosen messengers, but neither citation establishes a definitive interpreter or governing body with binding authority over Scripture's meaning.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": [
+        "inference_overreach"
+      ],
+      "rationale": "Livanov places Doukhobor teaching outside Orthodox atonement and notes spiritualized doctrines and rituals, supporting a non-literal reading generally. The specific claim that the cross symbolizes timeless spiritual truth appears only in the reviewer's inferred citation, an additional step the source does not document.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": [
+        "inference_overreach"
+      ],
+      "rationale": "Livanov describes God's spirit working within each person to enable obedience and salvation, a plausible premise. Yet the precise claim that grace heals the will so humans can make a final choice to believe or reject is the reviewer's inference, not stated in the citation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Livanov records Doukhobor emphasis on inward renewal and good works rather than forensic justification or merit, while the inferred citation identifies divine light transforming character expressed in love. The secondary source directly supports the inward-transformation and good-works stance, with grace largely implied.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Novitsky explicitly says Doukhobors follow God's direct revelation, the inner light, as the path of salvation, and the contemporary Saskatchewan Sobranie study documents salvation as following the indwelling divine light through life. Both written sources directly state the selected option, with no significant gap.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_14",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": [
+        "inference_overreach"
+      ],
+      "rationale": "Novitsky presents direct inward revelation rather than church membership as the saving way, supporting an inner spiritual path. The further claim that salvation is not exclusive to Jesus is drawn from reviewer inference about universal divine light, which the cited summary does not explicitly establish.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [
+        "partial_coverage"
+      ],
+      "rationale": "The 1792 primary conversation has Doukhobortsy defining their assembly spiritually and rejecting visible church structures, and the contemporary Saskatchewan study notes their self-understanding as a spiritual brotherhood. The sources support a spiritual fellowship, though 'invisible' and 'all true believers' remain slightly stronger than stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The 1792 primary conversation explicitly records Doukhobortsy rejecting Orthodox bishops, priests and apostolic succession in favour of Spirit-led worship, while the JSTOR study traces this rejection of clerical hierarchy to inner-light principles. The primary source directly states that no unbroken human line is required.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_10",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The 1792 conversation has Doukhobortsy rejecting priests and external mediation and claiming direct spiritual communion with God, and the 1805 primary account describes worship as direct address to God without priestly mediators. Two primary sources explicitly cover direct inner access.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_19",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": [
+        "inference_overreach"
+      ],
+      "rationale": "The JSTOR study shows Doukhobors rejecting Orthodox teachings and rites, but it does not state that doctrinal error justified formal separation. The reviewer's inference supplies both the separation criterion and the exclusivity claim, leaving the specific option only indirectly supported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": [
+        "partial_coverage"
+      ],
+      "rationale": "Livanov explicitly notes Doukhobors omit water baptism as an unnecessary external ceremony, supporting the rejection of water baptism. The claim that true baptism is purely inward comes only from the reviewer's inferred citation about Pentecostal Spirit baptism, so half the answer lacks direct support.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_03",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The 1805 primary exposition records that Doukhobors practice no water baptism and reject the Orthodox sacrament entirely, and the contemporary Saskatchewan study confirms they do not baptize infants or converts with water. Both sources directly establish the selected no-one stance.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Saskatchewan Sobranie study describes structured meetings of psalm singing and prayer marked by inward sincerity, and the 1952 attitude study depicts Doukhobor worship as communal, orderly and morally earnest rather than ecstatic. Together these credible sources explicitly support heartfelt sincerity within structured worship.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_06",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The 1805 primary account emphasizes Doukhobor destruction of icons and strict refusal of religious images or pictures, while the JSTOR study documents iconoclasm as a defining feature from the movement's eighteenth-century beginnings. The sources explicitly support strict avoidance of religious images in worship and devotion.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_08",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": [
+        "single_source",
+        "partial_coverage"
+      ],
+      "rationale": "The only citation is a bare reviewer inference from rejection of sacramental ritual and ecstatic tongues to non-expectation of charismatic gifts. No written source is offered, and the option's second clause that God may still act is not addressed at all.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": [
+        "inference_overreach"
+      ],
+      "rationale": "Livanov merely records a tendency to spiritualize biblical miracles and Mary's role. The conclusion that Mary was an ordinary natural mother with a human father, and that the virgin birth is legend, rests on reviewer inference and exceeds what the secondary description states.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": [
+        "partial_coverage"
+      ],
+      "rationale": "The 1792 primary conversation explicitly records prayer directed to God alone and rejection of saintly invocation or mediators. However, honoring departed saints and Mary as historical examples rests only on the reviewer's unsupported asserted inference, so the twofold answer is only partly covered.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": [
+        "inference_overreach"
+      ],
+      "rationale": "Livanov reports a spiritualized eschatology in which last-day expectations are fulfilled inwardly rather than literally. The specific claim that rapture and tribulation are entirely symbolic pictures of spiritual struggle is supplied by reviewer inference; the secondary description does not explicitly address those doctrines.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Livanov's 1870 doctrinal account explicitly mentions Doukhobor teachings on the soul's destiny including successive earthly lives, which directly supports reincarnation. The inferred citation itself concedes this is a contested reading and invokes denial of immediate heaven, but the written secondary witness still covers the stance.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": [
+        "inference_overreach"
+      ],
+      "rationale": "Livanov indicates Doukhobors reject literal eternal fire and locate judgment inside the conscience, which supports a non-literal hell. The further claim that hell denotes present earthly or psychological suffering is drawn from reviewer inference about internalized heaven's kingdom, not explicitly stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Novitsky presents direct revelation and the inner light as Doukhobor authority for faith and daily conduct, and the contemporary Sobranie study grounds ethics in following the indwelling Spirit through communal discernment. Both sources explicitly support Spirit-led ethics, with communal practice a minor nuance.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_05",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": [
+        "single_source"
+      ],
+      "rationale": "The sole citation is an unexplained reviewer inference asserting Doukhobors read Genesis spiritually as inspired theology rather than science. No primary or secondary written source is offered, and the step from spiritual reading to a non-scientific theological framework is not shown.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The 1805 primary account notes Doukhobor refusal of military service and oaths as contrary to Christ's commandments, and the JSTOR study documents absolute pacifism and the 1895 arms-burning as a defining collective witness. Both sources directly support refusal of violence and military service.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_09",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": [
+        "single_source",
+        "inference_overreach"
+      ],
+      "rationale": "The single citation is a bare reviewer inference asserting Doukhobor biblical ethics centered on love and purity yield this exact same-sex position. No written source is cited, and the specific distinction between attraction as temptation and acts as sinful is not shown to follow.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": [
+        "inference_overreach"
+      ],
+      "rationale": "The Living Book extract illustrates the Doukhobor contrast between dead biblical letter and living spiritual meaning, which implies allegorical reading generally. The stronger claim that historical narratives are purely symbolic metaphors rather than literal history is carried only by reviewer inference, not the cited extract.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The contemporary Saskatchewan Sobranie study depicts Doukhobors embodying peace, communal sharing and simpleness as God's reign on earth, and the 1952 attitude study stresses pacifism and withdrawal from coercive authority as counter-cultural Christian witness. Both written sources directly support the selected communal, counter-cultural stance.",
+      "reviewer_confidence": "high"
+    }
+  ],
+  "overall_notes": "Coverage is strongest where primary conversations or the contemporary Sobranie study directly attest Doukhobor practice; several doctrinal items rely on reviewer inference extending a general secondary tendency, and three have only inferred support."
+}

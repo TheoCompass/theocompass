@@ -1,0 +1,218 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_198",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Catechism's official trinitarian confession—one God in Father, Son, and Holy Spirit, rejecting both tritheism and modalism—is a firmly settled, central article of New Apostolic teaching.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Catechism vests definitive interpretation in the apostolic ministry and the Chief Apostle as God's appointed authority, an established and distinctive feature of New Apostolic ecclesiology.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The Catechism treats Scripture as fully trustworthy for faith and salvation while allowing human historical and scientific limitations; this general stance is attested, though the precise 'fallible on science' formula is not a formal confession.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The living apostolate continues to proclaim God's authoritative word, so continuation is firm; however, this is framed as apostolic teaching rather than the spiritual gift of prophecy, leaving scope ambiguity.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Catechism vests definitive interpretation in the apostolic ministry and the Chief Apostle as God's appointed authority, an established and distinctive feature of New Apostolic ecclesiology.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The Catechism presents Christ's death as a substitutionary sacrifice for sin that reconciles sinners to God, supporting the answer; the explicit penal 'divine wrath' and 'satisfying justice' framing is not the church's usual emphasis.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The Catechism affirms that fallen humans can still decide for God and that salvation requires grace-enabled cooperation of faith, closely matching the answer; the 'weakened will' terminology is a more Augustinian formulation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Official teaching describes justification as gracious renewal that must bear fruit in love, obedience, and good works, which directly matches an inward transformation requiring love and works.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The Catechism clearly requires faith active in love, baptism, and Holy Communion for salvation; the option omits Holy Sealing through the apostolate, which the church also treats as necessary.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Catechism firmly affirms Christ alone as Saviour while distinctly teaching that those who never heard the gospel can still accept it in the realm of the dead, a hallmark New Apostolic doctrine.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The Catechism presents the New Apostolic Church as God's restored church sent with the renewed apostolate; the claim of being the 'one true Church' is firmer historically than in recent ecumenically cautious language.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The church openly teaches that apostolic succession was broken during a long falling away and that God restored the apostolic ministry through a new, direct calling—central to its identity.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The Catechism teaches that Christ mediates forgiveness and the Spirit through the uniquely restored apostolic ministry and sacraments; 'earthly priesthood' and the denial of saints' prayers reflect the same official position.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Leaning",
+      "flags": ["thin_context", "body_may_not_address_question"],
+      "rationale": "Only a comparative web overview supports this precise rule; the New Apostolic Church's openness to other churches is attested, but formal conditions for justified separation are not a developed official teaching.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Catechism clearly teaches that water baptism in the triune name conveys forgiveness and regeneration, a core sacrament the church uniformly administers to infants and adults as effectual.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The New Apostolic Church uniformly practices infant baptism of members' children and baptizes unbaptized adult converts, so the recorded recipient practice is firmly established and officially taught.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context"],
+      "rationale": "New Apostolic worship is strongly liturgical and word-centered, with apostolic teaching and order governing the service; emotional warmth is welcomed but not directive, so the stance is well indicated though not formally codified.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context"],
+      "rationale": "Practice and the comparative overview indicate religious art and crosses serve decoratively without becoming devotional foci; the church's plain, word-centered worship supports this, though no detailed official icon policy is in the dossier.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The church does not practice Pentecostal tongue-speaking or pursue prophecy and healing as regular gifts, expecting God's activity ordinarily through Word and sacrament; however, it insists God may still act sovereignly.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Catechism honours Mary as God-bearer while expressly and firmly rejecting perpetual virginity and prayer to her, holding that Jesus had later siblings—a clear, distinctive official position.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Official teaching honours departed saints as examples of faith yet reserves all prayer and worship for God alone, firmly rejecting invocation of Mary or the saints.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The Catechism clearly teaches that the Lord will remove His church before the great tribulation and then return in glory; the specified literal seven-year tribulation period is not clearly attested in the dossier.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Catechism teaches a temporary realm of the dead where departed souls may still hear and accept the gospel, a distinctive and firmly held New Apostolic doctrine.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The Catechism affirms everlasting conscious punishment for those who finally reject God, rejecting annihilation and universal restoration; however, hell receives less doctrinal emphasis than the church's salvation message.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Scripture functions as the primary source of ethics, read within apostolic teaching; the Catechism also appeals to reason and lived experience, though this is not framed as a formal four-source method.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Leaning",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The Catechism declines to read Genesis as literal six-day science and permits scientific accounts under God's providence, but it does not officially adopt guided evolution, so the stronger evolutionary claim remains qualified.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The Catechism leaves military participation to the believer's conscience and the just requirements of civil government, matching the answer; this permissive stance is qualified by respect for legitimate state authority and individual conviction.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The New Apostolic Church officially rejects homosexual acts as sinful while distinguishing same-sex attraction from sin and calling persons to chastity; 'disordered inclination' reflects borrowed Catholic language rather than its own wording.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The Catechism reads Genesis as theological testimony rather than a modern scientific chronicle, holding Scripture trustworthy for faith and salvation while acknowledging ancient worldview; the precise accommodation formula is suggestive, not formally stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The Catechism defines Christian life principally through receiving grace in the apostolic Word, baptism, sealing, and Holy Communion; love and obedience are also essential, so the rites-centered formulation is firm but partial.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "NAC distinctives (apostolate, sealing, realm of the dead, anti-Marian devotion) rate Certain. Items resting on a single comparative web overview, especially separation and worship style, are thinner and rated lower."
+}

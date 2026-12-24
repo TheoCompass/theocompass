@@ -1,0 +1,218 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_217",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Both profiles present the Trinity as member churches' shared mainstream Protestant consensus and TSPM's Trinitarian faith; the umbrella's core Trinitarian doctrine is firm, with no material qualification in the dossier.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Both sources attest Scripture's primacy and faithful biblical preaching across member churches, but the dossier does not define how tradition, reason and experience rank alongside it; the combined formulation is strongly indicated, not precise.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Sources attest conservative Protestant belief in fully inspired Scripture, but neither specifies verbal inerrancy or which historical or scientific claims are fallible; the paired answer is probably held, though its exact boundary is unclear.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Leaning",
+      "flags": ["scope_or_qualification", "mixed_or_contested"],
+      "rationale": "Closed public revelation with private guidance is attested for TSPM generally, but continued prophetic gifts is credited only to Pentecostal-influenced registered congregations, a subset; the combined stance is therefore qualified and not clearly the umbrella's common teaching.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Leaning",
+      "flags": ["mixed_or_contested"],
+      "rationale": "The sources place historic confessions and teaching ministry alongside local congregations and individual believers; the selected combination of all three loci reflects the umbrella's breadth more than a firm single teaching on definitive interpretation.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Both profiles locate TSPM within mainstream evangelical Protestantism and attest Christ's atoning death and centrality, but they do not articulate penal substitution or moral-influence theories as its primary meaning; the combined answer is strongly indicated but imprecise.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Both profiles describe initiating grace enabling the weakened will to respond, and the thesis notes grace restoring the will for free faith; the two selected formulations are compatible and well attested, though umbrella teaching is not formally defined.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Leaning",
+      "flags": ["mixed_or_contested", "thin_context"],
+      "rationale": "Both sources affirm justification by faith alone, but neither addresses whether the resulting standing is permanent or can be lost; the two selected options contradict each other on final perseverance, a point of real Protestant variation, leaving the combined stance ambiguous.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The sources attest personal faith and inward repentance together with a perseverance emphasis across TSPM churches, but they do not define whether perseverance is merely evidence or a condition for remaining saved; the combined answer is likely held with that ambiguity.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Leaning",
+      "flags": ["thin_context", "mixed_or_contested"],
+      "rationale": "Christ as the only way of salvation is clearly attested, but nothing in the dossier supports the added claim that grace may reach those who do not know Him; the paired answer combines an exclusivist teaching with a wider-hope qualification not evidenced for TSPM.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Both profiles describe TSPM ecclesiology as including the invisible fellowship of true believers and visible assemblies where the Gospel is preached and sacraments maintained; this classic Protestant pairing is well attested, though the umbrella has no single formal confession.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Both sources present TSPM polity as non-episcopal and ministry-focused rather than claiming apostolic succession, strongly indicating rejection of an unbroken chain of bishops; the nuance about ordained leaders transmitting faithful teaching is less precisely documented.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Both the comparison profile and the Edinburgh thesis attest TSPM's Protestant emphasis on Christ's sole mediation and the priesthood of all believers; direct access to God without priestly or saintly mediation is a firm, uniform mark of the movement.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "TSPM's post-denominational church-unity platform is described as an ecclesial and moral duty, and the profile states its unity policy treats schism as grave sin; this distinctive official stance is firmly attested without material qualification.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Both sources attest that TSPM churches treat baptism as pictorial sign, seal, and testimony rather than a saving act; the two selected descriptions differ slightly on sealing God's promise versus purely testifying, but both fit the well-attested Protestant stance.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Pretty Sure",
+      "flags": ["mixed_or_contested"],
+      "rationale": "The comparison profile explicitly places both believers'-baptism and paedobaptist congregations within the TSPM umbrella, so the combined answer accurately reflects attested diversity; this is a permissive umbrella stance rather than uniform practice across member churches.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The sources describe ordered Protestant liturgy combining Reformed structure, doctrinal truth, evangelical heartfelt piety and personal sincerity; both selected emphases are well attested, though the dossier does not specify which should lead in every TSPM congregation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Both sources attest restrained, preaching-centered, iconoclastic worship with undecorated spaces, supporting exclusion of images from the sanctuary; allowance of art as non-devotional decoration is plausible but less directly documented for TSPM churches.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Leaning",
+      "flags": ["mixed_or_contested"],
+      "rationale": "The comparison profile notes differing Protestant views on spiritual gifts within TSPM, while the thesis notes openness to charismatic renewal; the two selected options expect opposite things about prophecy and tongues, so the umbrella reflects internal variation rather than a firm common stance.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Both sources attest mainstream Protestant Marian minimalism, rejection of Marian devotion, and Mary as mother of Jesus and ordinary believer; later children and the Mother of God title are not directly specified, so the combined answer is strongly indicated but somewhat imprecise.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Both sources attest that TSPM churches reject prayers directed to Mary or departed saints while honoring them as examples of faith, grounded in Christ's sole mediation and direct prayer to God; the stance is firmly and uniformly Protestant.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The sources indicate TSPM churches hold general Protestant end-times teaching, with tribulation characterizing the church's ongoing life and no sectarian rapture speculation; the precise alternative of enduring a future literal tribulation is not directly documented, leaving a scope qualification.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Both sources attest Protestant confidence in eternal life and immediate fellowship with Christ for departed believers; the precise claim of conscious presence with God before bodily resurrection is strongly indicated, though not stated in formal confessional language.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Leaning",
+      "flags": ["mixed_or_contested"],
+      "rationale": "The dossier clearly attests eternal punishment for the impenitent, which supports the first option, but it nowhere attests annihilation or cessation of existence; the combined answer joins contradictory views, so TSPM's holding of the full stance is unclear.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Both sources describe TSPM ethics as biblically grounded Protestant moral teaching that applies Scripture through church teaching, reason and Christian experience; the two selected descriptions are largely complementary and well attested across member churches.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Pretty Sure",
+      "flags": ["mixed_or_contested"],
+      "rationale": "The sources explicitly attest diversity across TSPM churches and seminaries, from young-earth six-day literalism through old-earth special creation to permitted God-guided evolution; the combined answer reflects real internal breadth rather than a single uniform teaching.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Both sources attest just-war restraint and conscientious liberty for military service within TSPM Protestant ethics; the three selected options fit that broad tradition, though their precise combination of justice conditions and freedom to refuse is not documented in detail.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Leaning",
+      "flags": ["mixed_or_contested", "thin_context"],
+      "rationale": "The sources place TSPM within conservative Protestant social ethics on marriage and sexual conduct, but neither addresses whether same-sex attraction itself is sinful or only acts; the two selected options contradict each other on that point, so the combined stance is unclear.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Pretty Sure",
+      "flags": ["mixed_or_contested"],
+      "rationale": "Both sources document TSPM hermeneutical diversity: literalist readings, acceptance of science and historical criticism, harmonization, and contextual readings all appear; the three selected approaches are attested across the umbrella, though not as one uniform method.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The official work report links evangelism, social service and theological construction as priorities, and the comparison profile notes evangelical identity, civic service, doctrine and Scripture-grounded order; all three selected dimensions are strongly attested, though which is primary is not resolved.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "TSPM is an umbrella, so certainty reflects shared member-church consensus or explicit umbrella policy. Core Protestant doctrines are rated firm; items combining divergent or contradictory options within the umbrella are rated lower."
+}

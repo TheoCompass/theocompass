@@ -1,0 +1,278 @@
+{
+  "role": "evidence",
+  "denomination_id": "DENOM_150",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["single_source", "partial_coverage"],
+      "rationale": "National Trust interview with Archbishop Goodridge explicitly attests Spiritual Baptist belief in the Trinity and Holy Spirit's guidance; the equal, eternal distinctness of persons is only implied.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "Inferred basis has the Bible as God's Word read under the Spirit, but places inherited ritual tradition alongside it, never stating Scripture is the only completely trustworthy authority.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_02",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated", "inference_overreach"],
+      "rationale": "Orthodox Protestant view of Scripture is a vague premise that does not assert verbal, plenary inspiration or inerrancy of every original word; the step to the selected option is an unexplained inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "Basis supports ongoing revelation through dreams, visions and Spirit guidance, but does not establish that modern prophecy is directly authoritative or that the Church must follow it, especially with Scripture as key standard.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "Basis states no central magisterium and that each believer discerns Scripture, but also assigns ordained elders a reading role, so the claim that the individual believer is ultimately authoritative requires an extra step.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated", "inference_overreach"],
+      "rationale": "Basis only says Christ's atoning death is central within evangelical Protestant doctrine; it never names penal substitution or a legal substitute bearing divine punishment, so the specific theory is an overreach.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated", "inference_overreach"],
+      "rationale": "Basis affirms grace and free choice in tension, but the option teaches humans naturally can accept the Gospel with no special inward work of God; that stronger natural-capacity claim does not follow.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "Basis grounds justification in Christ's atoning work received by faith, confirmed by repentance, baptism and Spirit; it does not state a legal declaration, trust alone, or that the standing can be lost.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "Basis says salvation requires repentance, faith and new birth, with baptism confirming incorporation; it does not say rituals are merely symbolic or unnecessary, and confirming incorporation may imply more than a symbol.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "Basis notes confession of Jesus as only Savior, which supports exclusivity, but also says Afro-Caribbean rhythms soften Western doctrinal boundaries; strict conscious faith during life with no post-death chance is not established.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "Basis describes congregations gathering baptized believers under Congress and elders, supporting a gathered community; voluntary membership, covenant, and restriction to true believers only are not stated and remain inferential.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "Basis says bishops derive authority from Spiritual Baptist ordination and independent Caribbean origins, not apostolic sees; that supports rejecting an unbroken line, but irrelevant and marked only by faithfulness are stronger unstated claims.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "Basis calls Christ the central mediator while Spirit-guided worship and elder-led ritual assist believers. It does not establish sole mediator or an immediate, direct access needing no ritual assistance.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_19",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "Two mutually tense options are selected. The basis describes persecuted congregations separating pragmatically over ritual and leadership, which neither says formal divisions are irrelevant to inward unity nor grounds separation in faithfulness or mission.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "Basis calls water baptism an ordinance of obedience and sign of new birth, distinct from Spirit baptism that confers ministry power. That reasonably supports a symbolic testimony, though publicly and conveys no saving grace are inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_03",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "Basis directly states Spiritual Baptists baptize personally repenting believers, do not baptize infants, and conversions are adult; this tightly matches the selected option with only minor unstated detail.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_05",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "Basis lists emotional, ecstatic worship marks—mourning, bells, clapping, chanting, shouting—but does not say the primary goal is a tangible supernatural manifestation or that spontaneous prophecy, healing and tongues are sought.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "Basis reports iconoclasm rejecting images and statues, which tensions with art being acceptable as decoration; it supports only rejecting images as devotional aids, not the selected compromise about decoration.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "Basis affirms tongues, prophecy and healing today and seeking them, which supports active gifts; but ritual discernment and testing qualify the flowing freely and minimal formal oversight clauses of the option.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "Basis supports honor for Mary as Christ's virgin mother without unique veneration, but says nothing about her having other children, her not being Mother of God, or the simply framing; a key clause is unsupported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "Basis states the dead are conscious with Christ and prayer belongs to the Trinity, supporting no saintly intercession; not objects of special reverence and Christ as sole mediator are only implied, while funeral remembrance adds nuance.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach", "inference_unstated"],
+      "rationale": "Basis explicitly says no standardized pretribulation rapture scheme is required in teaching, which is agnostic and cannot support the definite yes option of removal before a literal seven-year tribulation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "Basis directly states believers enter Christ's presence at death and await resurrection, closely matching immediate conscious presence with God; only the absence of purification and the joy descriptor go unstated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "Basis attributes eternal judgment for the wicked to evangelical teaching generally while noting hell has little ritual focus among Spiritual Baptists; conscious, unending suffering as the denomination's stance is not established.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "evidence_grade": 0,
+      "support": "contradicts",
+      "basis": "inferred_only",
+      "flags": ["source_contradicts"],
+      "rationale": "Basis explicitly says Bible and Spirit-guided discernment jointly shape ethics, with elders' counsel informing decisions; that directly opposes the option's claim that Scripture's explicit commands and principles alone are the source.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "Basis supports inherited evangelical creationism and a literal Genesis read against evolution, but does not specify six 24-hour days or a 6,000–10,000-year recent creation; those specifics remain inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "Basis says military service is accepted as civic duty inherited from missionary Protestantism with persecution-bred wariness; it does not establish the option's reluctant, tragic-necessity, restrain-greater-evil framing.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "Basis supports a one-man-one-woman marriage ethic and rejection of homosexual practice, covering the acts clause; it does not address same-sex attraction itself as culpable or call for transformation and deliverance.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "Basis describes Spirit illumination and harmonizing modern critical scholarship with Pentecostal trust in the Bible; harmonizing criticism does not establish that the Bible is scientifically and historically accurate as written.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "Basis calls the Christian life a Spirit-filled journey with spiritual gifts and holy living, supporting experiential Spirit life; ministering supernatural power to heal, prophesy and defeat darkness is a further step not stated.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "All 30 items answered; 29 rest on inferred-only bases with no URL or written source, while E01 alone cites a strong-secondary interview. Grades reflect how tightly each inferred basis supports the selected option; E25's basis opposes the answer and E22's is agnostic."
+}

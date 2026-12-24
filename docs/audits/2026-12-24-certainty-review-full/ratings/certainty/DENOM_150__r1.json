@@ -1,0 +1,218 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_150",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier's National Trust interview with Archbishop Goodridge attests Spiritual Baptist faith in the Trinity and the Holy Spirit's guidance. This is a core Protestant doctrine, firmly and uniformly held.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The Bible is held as God's Word, but the dossier explicitly places it alongside inherited ritual tradition. That qualification keeps the 'only completely trustworthy authority' framing from being fully firm.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier attests an orthodox Protestant view of Scripture under the Spirit's illumination, which strongly implies verbal inspiration. It does not explicitly state that every word is error-free in the original text, leaving a gap.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Spiritual Baptist worship expects ongoing revelation through dreams, visions, and Spirit guidance, so prophecy continues. However, the Bible remains the key standard, qualifying how authoritative modern prophecy is taken to be.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "No central magisterium governs interpretation and each believer's Spirit-guided discernment reads Scripture, supporting individual responsibility. Ordained elders also interpret within worship, so the individual's authority is not entirely exclusive.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Christ's atoning death is central within the denomination's evangelical Protestant platform, which strongly implies penal substitution. The dossier does not state the legal-substitute formulation explicitly, so the precise mechanism is inferred rather than directly attested.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Leaning",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier says salvation joins divine grace with experiential human response, holding grace and free choice in tension. That affirms free human response but qualifies the stronger claim that people naturally can accept the Gospel without any special inward work.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Justification is grounded in Christ's atoning work received by faith, supporting a legal declaration through trust in Christ. The dossier adds confirmation through repentance, baptism, and the Spirit, which fits the conditional and ongoing-trust emphasis.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Salvation requires repentance, faith in Christ, and new birth, consistent with personal faith and inward repentance. Yet water and Spirit baptism 'confirming incorporation' slightly qualifies the claim that all rituals are merely symbolic acts after salvation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Pretty Sure",
+      "flags": ["official_vs_practice_ambiguous"],
+      "rationale": "Spiritual Baptists officially confess Jesus as the only Savior, supporting conscious faith in Christ as the required path. The dossier notes Afro-Caribbean religious rhythms soften Western doctrinal boundaries in practice, a real qualification on strict exclusivism.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier says Spiritual Baptist ecclesiology gathers baptized believers into local congregations governed by Congress and ordained elders. This supports a gathered community of professing believers, though the congregational-diocesan structure adds more institutional order than the option implies.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Bishops and archbishops derive authority from Spiritual Baptist ordination and the faith's independent Caribbean origins, not apostolic sees. This directly supports rejecting an unbroken episcopal line as necessary for a true church.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier affirms Christ remains the central mediator before God, supporting direct access without priestly or saintly intercession. It also notes Spirit-guided worship and elder-led ritual assist believers, a minor qualification on the claim that Christ mediates alone.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "The dossier describes congregations separating pragmatically over ritual and leadership rather than confessional boundaries, which partly supports separation for faithfulness. It does not attest that formal divisions do not matter or that unity is purely inward, leaving the combined answer ambiguous.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Water baptism is described as an ordinance of obedience and sign of new birth, supporting the view that it publicly testifies to salvation without conveying saving grace. Spirit baptism through mourning confers ministry power, a separate role that does not contradict this.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier explicitly states Spiritual Baptists baptize believers who personally repent and exercise faith, that infants are not baptized, and that conversions are adult. This is a clear, well-established practice across the tradition.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier says worship welcomes emotion, mourning, bell-ringing, clapping, chanting, and shouting as marks of Spirit-filled ecstatic celebration. That firmly attests experiential worship, though the specific claim that tangible supernatural manifestation is the primary goal is inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier attests low-church iconoclasm rejecting images and statues, with bells, staffs, and banners serving ritual rather than devotion. That clearly supports restricting images, though the allowance of art as decoration is an inference not directly stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier says Spiritual Baptists actively seek tongues, prophecy, and healing today, firmly supporting continued gifts. It adds that manifestations are tested through ritual discernment, qualifying the claim of free flow with minimal formal oversight.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier says Mary is honored as Christ's virgin mother without unique veneration, supporting the rejection of prayer to her. It does not state that she had other children or deny the title Mother of God, leaving those specifics unconfirmed.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier states prayer belongs to the Trinity and the dead are conscious with Christ, supporting conscious presence without saintly intercession. Funeral ritual still remembers ancestors and saints, a nuance that keeps special reverence from being unambiguously absent.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Leaning",
+      "flags": ["scope_or_qualification", "thin_context"],
+      "rationale": "The dossier describes evangelical Protestant eschatology with intense Spirit expectation, but explicitly says no standardized pretribulation rapture scheme is required in teaching. That silence and variation leave specific pretribulationism more likely than not but hardly firm.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier states directly that believers enter Christ's presence at death and await the resurrection, supporting immediate conscious presence with God. This is a clear, explicit affirmation, and funeral rites emphasizing reunion with ancestors do not qualify the timing.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The dossier says evangelical teaching affirms eternal judgment for the wicked, supporting eternal conscious condemnation. It notes hell receives little ritual focus in Spiritual Baptist life, but that practical emphasis does not undermine the stated doctrinal affirmation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier affirms the Bible shapes Spiritual Baptist ethics, supporting its primary authority. But it says Spirit-guided discernment and elders' counsel jointly inform decisions, so the recorded 'alone' wording is qualified rather than unambiguously held.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier says Spiritual Baptists inherit evangelical creationism reading Genesis literally, which strongly implies six literal days and a recent creation. The precise 6,000–10,000-year range and appearance-of-age detail are not stated, so the specific formulation is inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "The dossier says Spiritual Baptists accept military service as civic duty inherited from missionary Protestantism, with persecution breeding wariness. Acceptance is clear, but the specific just-war framing of reluctant service only to restrain greater evil is inferred rather than stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Leaning",
+      "flags": ["thin_context", "inference_only"],
+      "rationale": "The dossier only says Spiritual Baptists reject homosexual practice and hold marriage as one man and one woman. It does not address whether same-sex attraction itself is inherently sinful, so the stronger claim including attraction is thinly supported and inferred.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Leaning",
+      "flags": ["scope_or_qualification", "inference_only"],
+      "rationale": "The dossier attests Pentecostal-style trust in the Bible and Spirit illumination, but also says Spiritual Baptists often harmonize modern critical scholarship, which sits uneasily with the claim that Scripture is scientifically and historically accurate as written.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier describes Spiritual Baptist life as a Spirit-filled journey confirmed by worship, water and Spirit baptism, spiritual gifts, and holy living. This directly and robustly supports the Christian life being primarily about experiencing and ministering the Spirit's supernatural power.",
+      "reviewer_confidence": "high"
+    }
+  ],
+  "overall_notes": "Ratings judge how firmly the body holds each recorded answer, not evidence quality. Several options use strong 'alone' or 'only' formulations while the dossier attests a qualified or mixed version, producing Pretty Sure or Leaning ratings. Core Protestant doctrines and clear practices are rated Certain; thin or inferential specifics are flagged."
+}

@@ -1,0 +1,278 @@
+{
+  "role": "evidence",
+  "denomination_id": "DENOM_210",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "Only an inferred note with no written source; 'broad Trinitarian language' does not establish the specific confession of three distinct, equal persons, and the citation itself hedges as merely 'most probable.'",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "direct",
+      "flags": ["partial_coverage", "single_source"],
+      "rationale": "A contemporary primary interview is said to support Scripture read through tradition, reason and experience, but the dossier does not show it teaching Scripture as highest authority; one witness for the wider movement.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "single_source"],
+      "rationale": "The same interview is described only as questioning rigid biblical authority; it is not shown to teach that the text becomes God's Word in encounter, so the constructive claim rests on the reviewer's inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "Inferred only, with no written source. Openness to prophetic imagination does not show that modern prophecy is practiced subject to Scripture; the limiting clause is asserted, not derived from anything cited.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "single_source"],
+      "rationale": "The interview is described as critiquing institutional church authority, not as locating definitive interpretation in the local congregation; the step from anti-clericalism to local-community authority is the reviewer's inference from a single source.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "Inferred only; the premise of an anti-penal, holistic theology plausibly points toward Christus Victor and moral-influence themes, but no source is given and the claim that both sit at the center is asserted.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "SAL_06",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "The stated premise, a preference for non-deterministic grace, does not entail the specific mechanism of God restoring the will; the citation asserts that implication without any supporting written source or argument.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "Suspicion of forensic religion might suggest a processive view of justification, but 'sharing in God's life' is a specific deification claim not derived from the brief inferred premise; no written source is cited.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_overreach"],
+      "rationale": "The Sightings summary supports justice emphasis, not salvation by ethical living; the inference about inward repentance is bare assertion. Neither citation establishes either selected option, which also sit in tension, nor the claim that faith alone is required.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "A bare inference from 'hopeful universalism' cannot carry the firm claim that Christ will ultimately save everyone, nor the inclusivist option; no written source distinguishes these two stances or shows they are both held.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "direct",
+      "flags": ["partial_coverage", "single_source"],
+      "rationale": "A single secondary profile notes McLaren's missional focus and justice as the church's work; that gestures toward a justice-oriented church but does not establish the church is 'primarily' organized for social justice and healing as the answer states.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "single_source"],
+      "rationale": "The primary interview is summarized as questioning institutional structures; that makes indifference to apostolic succession plausible but not stated. No source addresses succession, so the specific 'irrelevant' option goes beyond the reported material.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "Anti-clerical, Christ-centred spirituality plausibly implies direct access to God, but the stronger claim that Christ is the sole mediator is supplied by the reviewer; no written source is cited for either half.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_19",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "PBS critique of the institutional church supports separating where mission requires it; the Sightings summary supports justice concerns. Neither source is shown to address abusive or oppressive structures, so that second selected option is only loosely covered.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "Suspicion of institutional sacramentalism makes a non-sacramental view of baptism likely, but the positive claim that it remains meaningful community practice is supplied by the reviewer, and no written source is cited.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_03",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "Openness to other traditions does not entail holding both infant and professing-believer baptism as legitimate for oneself; these options are mutually exclusive practices, and the citation offers only a naked inference with no source.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_05",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "Emotional authenticity and liturgical experimentation do not entail an ordered, structured service; experimentation may point the other way. The specific composite answer is the reviewer's assertion with no written source behind it.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "Retrieval of icons and visual art plausibly makes images valued aids to prayer, though the qualification that they are not venerated is unaddressed. No written source is cited, so the step remains the reviewer's inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "Openness to spiritual gifts alongside suspicion of charismatic excess plausibly yields gifts that are active yet ordered, though the biblical-order rationale is supplied by the reviewer; no written source is cited.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "Nothing in the premise about Mary as Theotokos implies she later had other children; that is a distinct historical claim. The citation is a bare inference with no written source for either the Christological title or the children.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "A generally Protestant stance on saints plausibly yields honor without invocation, but the option also assumes the departed are conscious in heaven, which the inference never addresses; no written source is cited.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "Anti-rapture and symbolic readings support rejecting a literal rapture, but 'tribulation is ongoing experience' and 'entirely symbolic' are different claims; the citation infers both at once from a vague premise without argument.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "Suspicion of literalist after-death schemas would more naturally undercut than support a definite claim of immediate conscious presence with God; the stated inference runs against its own premise and cites no source.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_overreach"],
+      "rationale": "Hopeful universalism plausibly supports a remedial hell, but 'a metaphor for present suffering' is a separate, less literal reading that the premise does not entail; the citation simply bundles both with no written source.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The PBS interview's kingdom-of-God ethic and the Sightings emphasis on justice give some support to love and justice norms, but neither shows Jesus' teachings discerned by the local community, and the 'harm reduction' wording is supplied by the option.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "Acceptance of modern science and nonliteral Genesis makes some form of evolution likely, but it does not show that God guided the process rather than a naturalistic reading; the specific theistic-evolution answer is inferred without a written source.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "A general peace orientation does not entail the absolute rule that Christians must always refuse military service; pacifist and just-war strands can both be called peace-oriented. The citation is a naked inference with no written source.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "An inclusive posture and justice language do not entail unrestricted affirmation of same-sex marriage and ordination; the emerging movement is diverse and the citation cites no source for this strong, specific claim.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "single_source"],
+      "rationale": "The primary interview is said to support critical study and recognition of ancient cultural forms, which fits both selected options loosely. It is not shown to affirm that the Bible contains errors, and the enduring-truth claim is only implied by one witness.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Both a contemporary primary interview and a secondary profile describe the kingdom as a peaceful, countercultural reign believers embody and justice as the church's work, matching both selected options, though the dossier gives only summaries.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "Most items rest solely on reviewer inference without any written source; those covering two specific or mutually opposed options often overreach. The few sourced items rely heavily on one PBS McLaren interview and one Sightings profile."
+}

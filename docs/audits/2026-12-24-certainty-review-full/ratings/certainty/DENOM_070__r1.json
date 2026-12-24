@@ -1,0 +1,218 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_070",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The official Russian Old-Rite account presents Lipovan parishes as Orthodox Christians confessing the Nicene faith; Trinitarian doctrine is core to that faith, with no qualification or doubt in the dossier.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Old Believer identity is defined by fidelity to pre-Nikon liturgical books and ancestral tradition alongside Scripture; both sources present this inheritance as authoritative, though neither states the inseparable-single-stream formula explicitly.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Not Sure",
+      "flags": ["thin_context", "body_may_not_address_question"],
+      "rationale": "The dossier attests fidelity to pre-Nikon books and sacred tradition but never addresses biblical inspiration or whether human authors chose the wording; the specific thoughts-only theory is not substantiated.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Old Rite traditionalism fixes public revelation in Scripture and councils and treats later dreams or guidance as private opinion; the sources record no new public revelation, though private guidance is only implied.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Codex of Faiths credits Old Believers with preserving ancient conciliar tradition and liturgical texts as authoritative common inheritance, and the Vienna thesis names early Church fathers and pre-Nikon consensus as their normative doctrinal standard.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The Danube Delta account centers Old Believer liturgy on Christ's victory over death and resurrection hope, while Codex of Faiths locates their piety in Byzantine soteriology, icons, and hope of deification, supporting both options.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Codex of Faiths presents Old Believers as heirs of Byzantine Orthodox teaching on grace, free will, and human cooperation, and the Vienna thesis situates them within Eastern Orthodox soteriology, strongly indicating synergistic teaching.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Codex of Faiths stresses Orthodox teaching on grace transforming believers through faith and works, and the Vienna thesis links Old Believer piety to lifelong healing and sanctification within the Church's saving life.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The dossier presents Old Believer baptism as entry into ecclesial life and worship as Eucharistic and sacramental, centered on the liturgy and holy mysteries; faith and active love are implied but not separately addressed.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Leaning",
+      "flags": ["thin_context"],
+      "rationale": "Sources show Old Believers defending the one true faith against compromise but explicitly do not discuss the unevangelized or whether conscious faith in Christ is strictly required; the exclusivist specifics remain unclear.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The official account presents Lipovan parishes as a visible Eucharistic communion faithful to ancient church order, and the Danube Delta account describes visible local congregations united by Old Rite liturgy and hierarchy, supporting both descriptions.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The official account documents parishes led by priests under the Old-Rite hierarchy; CNEWA explains the Belokrinitskaya hierarchy restored bishops and priests, and the Ugal journal traces maintained episcopal succession, all directly supporting the requirement.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Sources document Old Believer priests offering sacraments and intercession under the restored Belokrinitskaya episcopal hierarchy, strongly indicating mediated grace through the ordained priesthood; the dossier does not address the role of heavenly saints.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Codex of Faiths recounts Old Believers separating over Nikon's reforms, which they condemned as doctrinal and liturgical error, and the Vienna thesis frames the schism as resistance to practices judged erroneous; this closely matches the stated justification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Crasovschi documents Old Believer baptism as ritual rebirth into community and ecclesial life, and Codex of Faiths grounds their sacramental worship in Byzantine Orthodox teaching on baptism and regeneration, supporting baptismal grace though not the exact moment.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Crasovschi documents Old Believer baptism aligning infants of believers and adult converts for ecclesial membership, and the Danube Delta account notes infant baptism as a distinctive inherited practice, directly supporting both recipients.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The official account presents worship strictly ordered according to the ancient rite, centered on God and inherited truth, and the Danube Delta account describes solemn reverence and structured ritual, strongly supporting the reverent, ordered emphasis of the combined answer.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Leaning",
+      "flags": ["mixed_or_contested"],
+      "rationale": "Sources clearly attest veneration of flat icons according to ancient custom, but do not support the claim that images are merely helpful tools not physically venerated, and say nothing about statues, leaving this combined answer only partly indicated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Codex of Faiths presents Old Believers as heirs of patristic Orthodoxy, cautious toward charismatic innovations and private revelations, and the Vienna thesis depicts sober spirituality resisting new religious movements, supporting restrained expectancy of such gifts.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Both sources place Old Believer devotion within Byzantine Orthodox veneration of the Theotokos, supporting Mary's title, perpetual virginity, and prayers; they do not address whether she was born with ancestral sin.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Codex of Faiths identifies Old Believers with Eastern Orthodox veneration of Mary and the saints, and the Vienna thesis presents common Orthodox prayers and commemoration of saints in worship, strongly indicating that they are honored and asked to intercede.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Codex of Faiths traces Old Believer eschatology to Orthodox Byzantine tradition emphasizing endurance rather than pretribulation rapture, and the Vienna thesis presents those awaiting Christ's return without Rapture doctrine.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Leaning",
+      "flags": ["thin_context"],
+      "rationale": "The dossier notes prayers for the departed and hope of resurrection, but says nothing about a journey of testing, aerial toll houses, or a conscious foretaste of heaven; the specific intermediate-state details are thinly supported.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Codex of Faiths presents Old Believer Orthodox eschatology affirming judgment, heaven and hell, and eternal accountability, and the Vienna thesis situates them within traditional Orthodox teaching on divine judgment and eternal destiny, strongly supporting eternal conscious condemnation.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Codex of Faiths portrays Old Believers as shaped by Byzantine Orthodox moral tradition, conscience, and Church guidance, and the Vienna thesis presents community discipline and religious norms transmitted through Church and custom, supporting the guided-conscience answer.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Codex of Faiths describes Old Believers as literalist readers of Genesis and sacred history honoring the creation days, and the Vienna thesis documents adherence to inherited Orthodox cosmology and chronology, supporting six-day creation though not the specific date range.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Leaning",
+      "flags": ["thin_context", "body_may_not_address_question"],
+      "rationale": "The dossier shows Old Believers enduring military conscription and balancing loyal citizenship with Orthodox nonviolence, but states no normative position that reluctant military service to restrain greater evil is permissible; the stance is not directly addressed.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Codex of Faiths describes strict Orthodox sexual morality and rejection of same-sex relations as sinful, and the Vienna thesis presents socially conservative Orthodox norms of marriage, family, and sexual conduct; the attraction-versus-acts distinction is not explicit.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Not Sure",
+      "flags": ["thin_context", "body_may_not_address_question"],
+      "rationale": "The dossier describes a traditional patristic-liturgical hermeneutic and literacy preserving Orthodox tradition, but never addresses modern science or an accommodationist reading; the specific answer about ancient pre-scientific ideas is not substantiated.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The official account presents parishes centered on traditional rites, icons, and inherited worship, while Crasovschi notes baptism as ritual entry into ecclesial life and the Vienna thesis documents strict moral discipline and separation from worldly corruption as identity markers.",
+      "reviewer_confidence": "high"
+    }
+  ],
+  "overall_notes": "Dossier is largely generic Orthodox background. Several theologically specific items, including biblical inspiration, unevangelized salvation, the intermediate state, military service, and science hermeneutics, are not directly addressed, so certainty is capped at Leaning or Not Sure for those."
+}

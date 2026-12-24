@@ -1,0 +1,218 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_215",
+  "reviewer_label": "r2",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "C&S is a Trinitarian Protestant-Pentecostal church; its self-description grounds it in historic Christian faith, and no dossier material disputes the Nicene doctrine of the triune God.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The Bible is presented as the church's supreme written authority, but C&S also treats prophetic visions and guidance as binding in practice, leaving some qualification of Scripture as the only trustworthy authority.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context"],
+      "rationale": "C&S's Pentecostal heritage affirms verbal inspiration, but the dossier gives only a generalized appeal to that heritage rather than a specific C&S statement, leaving the exact inerrancy formulation somewhat imprecise.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Prophecy and direct divine revelation are constitutive of C&S identity, from Christiana Abiodun's founding visions onward; authoritative prophetic guidance remains a defining Aladura practice, not a marginal or disputed belief.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Leaning",
+      "flags": ["scope_or_qualification", "thin_context"],
+      "rationale": "Aladura personal revelation supports individual discernment, yet C&S also invests prophets and church leaders with interpretive authority; the dossier itself hedges 'alongside church leaders', so individual believers as definitive interpreters is only partly supported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "C&S's Aladura spirituality centers on Christ's triumph over evil, sickness and death, making the victory motif a clear emphasis; the dossier does not show this formulated as an exclusive doctrinal definition of the atonement.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context"],
+      "rationale": "The church's Arminian Pentecostal theology teaches prevenient grace restoring the will for free belief; the dossier states this as a broad tradition-level characterization rather than a distinctively C&S confession.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "C&S's Pentecostal-Arminian soteriology treats justification as a declaration conditional on continuing faith; this coheres with its emphasis on holiness and perseverance, though formal confessional statements are not cited.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "C&S emphasizes personal repentance, faith and prayer, without tying salvation to sacraments; the dossier supports inward faith and repentance alone, though it does not explicitly discuss whether baptism is merely symbolic.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Pentecostal missionary exclusivism makes explicit faith in Christ the required path to salvation; the dossier characterizes this as C&S's outlook, though the exact position on deathbed or unevangelized cases is not specified.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Leaning",
+      "flags": ["thin_context", "inference_only"],
+      "rationale": "C&S is an independent gathered believers' movement with many branches, yet the dossier only notes its origin and branches, not a defined ecclesiology of a voluntary covenant community, so the selected option is plausible but under-attested.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "C&S broke with Anglican structures and relies on prophetic calling rather than episcopal succession, making an unbroken line of bishops irrelevant to its ecclesiology; the dossier treats this as clear though the term 'irrelevant' is stronger than stated.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Pentecostal priesthood of all believers and Aladura direct prayer to God support Christ as sole mediator without saints or an ordained priesthood; the dossier does not address whether prophets function as intermediaries in practice.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Leaning",
+      "flags": ["inference_only"],
+      "rationale": "The dossier infers a theology of separation from C&S's emergence as an independent Aladura movement over prayer, healing and white garments; that dispute concerned Anglican opposition, not formally tolerated doctrinal error, so the stance is only indirectly supported.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context"],
+      "rationale": "C&S's self-description presents baptism as an ordinance of public confession rather than a regenerating rite, supporting testimony to salvation already received, although a fuller statement on sacramental grace is absent.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "C&S baptizes confessing believers who have personally accepted Christ rather than infants, supporting conscious profession as the qualification; the dossier does not specify an age threshold, which the option already leaves open.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "C&S worship features white robes, barefoot prayer, lively psalmody and expectation of healing and prophecy, supporting tangible supernatural manifestation; the dossier is thin on whether spontaneous gifts operate with minimal structure.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context"],
+      "rationale": "As a Protestant-Aladura church C&S uses no icons as prayer aids, though art may decorate; the dossier's brief characterization supports decoration without veneration, but does not document an explicit C&S teaching on images.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "C&S's founding and ongoing practice center on prophecy, healing, and ecstatic Spirit manifestations recounted from Orimolade onward; these gifts are constitutive of the Aladura movement and actively expected, with no dossier evidence of cessationism.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Protestant biblical heritage denies Marian devotion, and C&S treats Mary as Jesus' ordinary earthly mother who bore other children and is not prayed to; this is a firm Reformation-era conviction though stated generically for C&S.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "C&S honors departed saints as examples while reserving prayer for God, supporting the historical-example option; the dossier says nothing about Mary specifically or about any Aladura veneration of angels and prophets.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context"],
+      "rationale": "Inherited Pentecostal premillennialism commonly expects believers to be caught up before the tribulation, but 'commonly' signals a widely attested belief rather than an official C&S confession, and the specific seven-year scheme is not detailed.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context"],
+      "rationale": "C&S's Pentecostal hope expects the saved to enter Christ's presence immediately at death, supporting conscious presence over soul-sleep or reincarnation, though the dossier is brief and does not address purgatorial purification.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Conservative Pentecostal preaching follows biblical warnings of eternal judgment, supporting eternal conscious punishment; the dossier attests this as C&S preaching, though without a formal confession or detailed treatment of alternatives.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Leaning",
+      "flags": ["scope_or_qualification", "inference_only"],
+      "rationale": "The dossier presents Scripture as C&S's foundation and infers ethics rest on its commands rather than inward leading or natural law, but Aladura reliance on prophecy and Spirit guidance qualifies an 'explicit commands alone' ethic, leaving the exclusive wording uncertain.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The dossier asserts a literal Genesis reading and Pentecostal heritage supporting young-earth creation, but offers no C&S statement; this is a contextual inference, and many Pentecostal bodies allow various creation views.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The claim rests on Aladura otherworldliness imposing no fixed pacifist or just-war rule, an argument from silence rather than positive teaching; individual conscience is plausible, but the dossier does not show C&S addresses military service.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context"],
+      "rationale": "Conservative Pentecostal moral teaching rejects both same-sex attraction and acts as inherently sinful, matching the selected option; the dossier characterizes this as C&S's stance without citing a formal denominational resolution.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "C&S Pentecostal biblicism treats miraculous and historical biblical reports as straightforwardly true, supporting as-written accuracy; the dossier does not specifically address modern science conflicts, so the full inerrancy claim is inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Black Aladura spirituality is defined by white garments, barefoot prayer, healing and prophetic power; C&S centers Christian life on experiencing and ministering the Spirit's supernatural power, a uniform and constitutive emphasis with no material doubt.",
+      "reviewer_confidence": "high"
+    }
+  ],
+  "overall_notes": "C&S's Aladura core (prophecy, healing, white garments, direct prayer) is uniformly attested. Protestant-Pentecostal doctrines are mostly solid but often asserted generically at tradition level; option-specific claims about church polity, separation, creation science and military service rest on inference or argument from silence and are rated lower."
+}

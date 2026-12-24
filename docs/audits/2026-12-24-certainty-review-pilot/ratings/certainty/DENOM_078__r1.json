@@ -1,0 +1,190 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_078",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Two sources describe Subbotniks as strictly monotheistic, rejecting the Trinity and treating Scripture as Old Testament law; the specific claim that Jesus was a created human Messiah is strongly indicated, though Christian elements persisted among some groups.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Both the archival study and the encyclopedia describe Scripture governing Subbotnik Sabbath, circumcision and ritual practice without church tradition or hierarchy, strongly supporting Bible-alone authority though the formal wording of total trustworthiness is not directly attested.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier says Subbotnik bibliology treats every scriptural word as divinely guided and cites conservative Scripture use, but the strong inerrancy clause about the original text is an inference from their literalist practice rather than stated teaching.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Leaning",
+      "flags": ["thin_context", "inference_only"],
+      "rationale": "Only one archival study supports this, inferring cessation from a closed scriptural canon and rejection of later church revelation; nothing directly addresses miraculous gifts or direct divine messages ending with the apostles, so the stance is thinly supported.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Sources record Subbotnik rejection of ecclesiastical hierarchy and apostolic succession, lay leadership, and independent Scripture reading without an authoritative teaching office, strongly supporting individual interpretation; the added guidance-of-the-Spirit wording is not directly attested.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Leaning",
+      "flags": ["inference_only"],
+      "rationale": "The sources infer free human response from Subbotnik law-keeping piety and rejection of predestination, but this does not directly state that no special inward work of God is needed to accept the Gospel; the link is inferential.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Two studies describe Subbotnik obedience-centered piety and law-obedience completing grace through strict commandments, strongly indicating the stance; the wording of foundational grace is the dossier's theological framing rather than a directly recorded Subbotnik formulation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Leaning",
+      "flags": ["mixed_or_contested", "scope_or_qualification"],
+      "rationale": "The sources show strict law observance and communal discipline rather than temple ceremonies, which supports moral seriousness but not the option's contrast with ritual or specific doctrine; Subbotniks practiced circumcision, Sabbath and dietary rules, so the stance is qualified.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Both sources present Subbotniks as voluntary peasant communities of converts separating from Orthodox parishes over Sabbath, circumcision and icons, strongly supporting a gathered believers' community, though the specific baptism-and-covenant formulation is not directly attested.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "UCL and RAN studies both record Subbotnik rejection of Orthodox episcopal hierarchy and apostolic succession claims, grounding authority in Scripture alone, strongly supporting the stance though the positive mark of present faithfulness to Christ and Spirit is not stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Sources record rejection of priestly hierarchy and icon mediation, affirming direct lay access to God and Christ without ordained mediators; the strongly indicated stance is held across the movement, though Subbotniks who fully converted to Judaism would not affirm Christ as sole mediator.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Subbotniks separated from Orthodox parishes over icons and hierarchy, and the dossier treats these as significant doctrinal disputes; the normative principle that separation is required in such cases is inferred from practice rather than explicitly taught.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Both sources describe ordered prayer, Scripture reading, solemn Sabbath observance and austere gatherings without emotional display or image-based worship, strongly indicating a reverent, truth-centered worship style; the dismissal of feelings rests on absence of evidence.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Both the RAN study of icon bans and the UCL study document strict Subbotnik prohibition and destruction of religious images in worship and devotion, a defining, uniformly attested practice of the movement; the dossier shows no material doubt about this stance.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Leaning",
+      "flags": ["inference_only"],
+      "rationale": "The sources argue from absence—no ecstatic gifts or prophecy in Subbotnik worship and a Wikipedia list omitting them—to cessationism; that the gifts completely ceased is an inference rather than documented teaching, so the stance is only weakly established.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "The Jewish Encyclopedia and archival study depict Subbotnik rejection of the Trinity and incarnation, treating Jesus as an ordinary human rather than virgin-born; this strongly indicates the stance though some retained Christian elements, and the exact natural-conception claim is inferential.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context"],
+      "rationale": "Both sources state Subbotniks pray only to one God with no invocation of Mary or departed saints and no cult of saints; the dead await resurrection without present intercession, strongly supporting no present role though the unconscious-sleep mechanism is not stated here.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The sources only note the absence of rapture doctrine and call symbolic tribulation 'the closest reading'; this is an inference from silence about a this-worldly Old Testament focus, not direct evidence that rapture and tribulation are entirely symbolic.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The Jewish Encyclopedia is cited as showing rejection of Christian afterlife doctrines and no conscious intermediate state, consistent with soul sleep; the archival study adds absence of conscious-afterlife evidence, making the stance likely but partly argued from silence.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The dossier only calls eternal punishment 'more likely than universal restoration' and 'compatible with' a literal Old Testament judgment framework, both hedged inferences; nothing documents Subbotnik teaching on eternal conscious suffering for the wicked.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Archival and encyclopedic sources show biblical commandments directly governing diet, dress and Sabbath without later tradition, and literal Hebrew Bible law as the ethical standard, strongly supporting the stance though the claim of sufficiency for every ethical situation is not directly stated.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Leaning",
+      "flags": ["inference_only"],
+      "rationale": "The sources establish literal observance of creation-grounded Sabbath commandments, which only 'favors' six-day creationism; six literal twenty-four-hour days and a recent earth of roughly 6,000–10,000 years are not directly documented, so the stance is inference-laden.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Not Sure",
+      "flags": ["body_may_not_address_question"],
+      "rationale": "The sources explicitly say Subbotnik relations with tsarist authorities show civic obedience and little pacifist teaching, and Shahvar describes peasant conformity and accommodation with no evidence of absolute pacifism; the dossier gives no support that the body holds this stance.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Chernin and the Moscow archival study ground Subbotnik sexual ethics in strict Old Testament law, with one excerpt explicitly treating same-sex desire and acts as sinful; this strongly supports the stance, though the call to total transformation or deliverance is not separately documented.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Three sources describe literal Old Testament observance and Genesis read as straightforward history, favoring biblical accuracy, but the stronger claims that Scripture contains no scientific errors and that modern science is simply flawed are inferences from literalism rather than stated teaching.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Both sources describe Subbotniks separating from Orthodox corruption and worldliness to pursue strict biblical holiness as their defining life, with icon prohibitions expressing separatist strictness; this is directly and consistently attested across the dossier.",
+      "reviewer_confidence": "high"
+    }
+  ],
+  "overall_notes": "Subbotniks are a decentralized sect without an official teaching office, so ratings rest on documented practice and archival description. Christological and inerrancy specifics are partly inferential; several eschatological and ethical stances lack direct documentation, while icon rejection and strict holiness are uniformly attested."
+}

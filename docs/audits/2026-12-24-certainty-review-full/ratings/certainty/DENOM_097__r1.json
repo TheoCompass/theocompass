@@ -1,0 +1,218 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_097",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Formula of Concord's Solid Declaration confesses one divine essence in three persons and rejects anti-Trinitarian errors, while Britannica places Gnesio-Lutherans within creedal Lutheranism affirming Trinitarian doctrine. The dossier shows firm, uniform official teaching.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Solid Declaration explicitly asserts Scripture alone as the sole rule and norm of doctrine, rejecting human traditions as binding additions. The historical introduction likewise presents the Formula as subordinate to Scripture, the sole rule of faith. This is firm confessional teaching.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Solid Declaration calls Scripture God's Word, verbally inspired, with God speaking through prophets and apostles. The historical introduction confirms the Formula's doctrine of verbal inspiration and Scripture's clarity and sufficiency. Verbal guidance of every word is therefore firm official teaching.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Leaning",
+      "flags": ["thin_context", "body_may_not_address_question"],
+      "rationale": "The dossier explicitly says the Formula does not define the duration of prophetic gifts and that Britannica gives no defined article on cessation or continuation. The answer rests only on a wider, unspecified consensus, leaving the specific stance thinly supported.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Solid Declaration treats the symbolical books as witnesses to Scripture and binds church teaching to God's Word. The historical introduction shows the Formula operating as a binding confession that interprets Scripture through ancient creeds and confessional writings. This supports the recorded stance firmly.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Solid Declaration presents Christ's obedience and satisfaction as the ground of forgiveness, not mere example. Britannica confirms Gnesio insistence on forensic justification and Christ's vicarious satisfaction against synergists and Majorists. The substitutionary, penal framing is therefore firmly held.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Solid Declaration's free-will article teaches conversion as God's gift while making unbelief and resistance the creature's own fault. Britannica likewise contrasts Gnesio monergism with synergists while retaining responsibility for rejecting grace. The recorded answer is clearly and firmly taught.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The Solid Declaration defines justification forensically, received by faith alone, with good works as fruits rather than conditions; Britannica confirms this against Majorism and synergism. However, the dossier does not address whether justification is conditional or can be lost through abandoning faith.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Solid Declaration ties saving faith to the means of grace, Word, baptism and the Lord's Supper, through which the Holy Spirit creates trust. The historical introduction confirms the Book of Concord's insistence that these are channels of saving faith. The stance is firmly taught.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The Formula and historical introduction clearly confess salvation by faith in Christ alone for believers and exclude works-righteousness. Yet the dossier notes the Formula does not treat the unevangelized, and the specific claims excluding any postmortem opportunity rest on confessional consensus rather than direct treatment.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Formula subscribes to Augsburg Confession VII, which defines the church as the assembly where the Gospel is purely preached and sacraments administered. Hoppmann likewise reads the Formula and AC VII as locating unity in Gospel and sacraments, not institutional uniformity.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context"],
+      "rationale": "The historical introduction treats confessional subscription and true teaching without developing episcopal succession or apostolic lineage, while Hoppmann centers unity on Gospel and sacraments rather than an ordained chain. Rejecting a necessary chain is indicated, but positive lineage through ordained leaders remains thinly addressed.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Solid Declaration has Christ alone mediating, while the church's ministry of Word and sacrament conveys forgiveness. Britannica notes Gnesio opposition to Catholic priestly mediation and saint invocation, stressing access through Christ alone. Both Christ's sole mediation and ordinary ministerial channels are firmly supported.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The Formula's adiaphora article forbids conceding ceremonies that compromise the Gospel under persecution; Johnston documents Magdeburg confessors and Flacius justifying resistance to religious impositions. This offers a strong pattern of separation from compromised worship, though the formal criterion is inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Solid Declaration's baptism article teaches baptism as the bath of regeneration, a means through which the Holy Spirit grants new birth and forgiveness. Britannica confirms Gnesio adherence to Lutheran sacramental realism, including baptismal regeneration, against Reformed and spiritualist views. This is firmly held.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Solid Declaration's baptism article defends infant baptism by Christ's command and promise and includes adult converts after instruction. Britannica notes Gnesio retention of Luther's sacramental practice, including infant baptism against Anabaptist demands. The recorded practice and recipients are firmly established.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The Formula affirms ordered public worship and pure preaching, valuing ceremonies serving the Gospel while rejecting their necessity for salvation. Britannica calls Gnesio-Lutherans strict confessionalists committed to Luther's liturgy and doctrinal preaching. This indicates truth-centered worship, but does not directly address discouraging outward emotional displays.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Formula's adiaphora article treats church ceremonies and images as matters of Christian freedom, neither commanded nor forbidden for salvation. Britannica states Gnesio-Lutherans retained images as adiaphora rather than treating them as aids to prayer. The recorded distinction is directly and firmly supported.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Leaning",
+      "flags": ["thin_context", "body_may_not_address_question"],
+      "rationale": "The dossier explicitly says the Formula leaves extraordinary gifts undefined and Britannica's survey addresses law, grace and adiaphora controversies, not spiritual gifts. The answer is said to reflect general confessional practice, but no concrete teaching or practice is given, leaving the specific stance thin.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The Formula invokes Mary as Theotokos within the creeds and rejects invocation of saints; the historical introduction confirms her honor as God-bearer while prayer belongs to God alone. Both are firm, but the Formula does not define her subsequent virginity, leaving the ever-virgin clause qualified.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Augsburg Confession XXI, confessed in the Formula, honors saints as examples of faith while reserving prayer and worship for God alone. The historical introduction confirms rejection of invoking saints as contrary to Scripture and Christ's sole mediation. This stance is firmly established in official teaching.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier states the confessional articles reject a church removed before tribulation, while the historical introduction presents Formula eschatology as expecting persecution until Christ's return rather than a secret rapture. The party's realism stresses ongoing cross-bearing and a single return. This is firm.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "The Formula's articles on justification and eternal life imply believers enter conscious fellowship with Christ at death, awaiting resurrection, and the historical introduction excludes soul sleep. The core is strongly indicated, but the claim of no further purification is not addressed.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Solid Declaration's articles on law and justification retain eternal condemnation for those rejecting Christ, and the historical introduction presents eternal punishment for impenitent unbelief. The dossier gives clear confessional support for an eternal, conscious state of condemnation for the wicked.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Solid Declaration's law and good-works articles make Scripture's commands the norm for Christian obedience, with confessions guiding the Decalogue. The historical introduction confirms reliance on Scripture and the Decalogue, treating confessions as authoritative summary rather than new law. The recorded stance is firmly taught.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The Formula does not define creation chronology, but Gnesio-Lutherans read Genesis literally and received six-day creation as the biblical account. The historical introduction explicitly labels the young-earth answer an inference from that literal exegesis. This strongly indicates the stance, leaving the specific age range unstated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The Solid Declaration permits Christians to hold civil office and serve as soldiers when authorities act justly within God's order, and Britannica notes two-kingdoms acceptance of lawful military office while judging its justice. The stance is firm, though detailed just-war criteria are not spelled out.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The Solid Declaration treats disordered desire as sin and same-sex acts as contrary to God's created order, and the historical introduction situates this rigor within the binding law-and-gospel framework. The core stance is strongly supported, though claims about transformation or deliverance are not directly addressed.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "The Solid Declaration treats Scripture as God's true Word, and verbal inspiration supports reading Genesis and biblical history as trustworthy; the historical introduction calls the party's approach biblicist. Trustworthiness is strongly indicated, though claims about scientific error and flawed modern theories are not directly stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The Solid Declaration treats pure doctrine and right use of Word and sacraments as church marks, and the historical introduction presents the Formula as a doctrinal confession preserving pure teaching and worship. This strongly indicates the party's doctrinal focus, though the whole-life application is inferred.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "Gnesio-Lutheran confessional core is strongly attested. Ratings are lower where the dossier itself notes the Formula is silent or where specific option details extend beyond the evidence, notably worship emotion, charismatic gifts, Marian perpetual virginity, and creation chronology."
+}

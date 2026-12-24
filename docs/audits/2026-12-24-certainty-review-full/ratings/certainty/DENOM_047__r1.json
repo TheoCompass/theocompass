@@ -1,0 +1,218 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_047",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Utrecht Declaration's rule of faith expressly affirms the ancient trinitarian creeds, which teach one God in three distinct, equal persons; the official declaration leaves no material doubt.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Utrecht Declaration binds Old Catholics to Scripture as God's Word read with the ancient Church's consensus; the recorded answer directly restates that official rule of faith.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Visser's history reports Old Catholic acceptance of historical-critical study that limits inerrancy to faith and salvation; this attested academic practice is clear, though secondary and not an official formula.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Old Catholic catechism treats public revelation as complete with the apostles while still allowing private guidance and continuing miracles; the official teaching matches the recorded answer closely.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "An Orthodox–Old Catholic dialogue statement roots authoritative interpretation in the early Church's common witness rather than a papal office; the answer is strongly indicated, though the excerpt is a dialogue text.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Unity in Diversity, an official Union of Utrecht statement, presents salvation as Christ's victory over sin and death and renewal of human nature, matching both recorded motifs without a formal atonement definition.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The Roman Catholic–Old Catholic dialogue report describes grace enabling a weakened human will freely to cooperate in salvation, directly matching the recorded answer; the agreed statement strongly indicates the body's teaching.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The same dialogue report presents justification as inward renewal through grace, not merely a legal verdict, bearing fruit in love; this strongly indicates the recorded answer, though good works are only implied.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Unity in Diversity calls Word and sacraments the common means of grace with baptism and Eucharist central, strongly indicating the answer, though the excerpt does not explicitly state necessity for salvation or active love.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The Roman Catholic–Old Catholic dialogue states Christ is sole Savior while affirming God's grace can reach those who never hear the Gospel, directly matching the recorded answer in an agreed statement.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "IBC Statutes describe the Union as a fellowship of member churches sharing faith, worship and sacramental life; this supports the answer, but the excerpt does not state each local church's full ecclesial status or bishop's apostolic line.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Utrecht–Uppsala communion agreement treats apostolic succession in the historic episcopate as essential, directly supporting the requirement of an unbroken chain of bishops from the apostles.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The Roman Catholic–Old Catholic dialogue describes Christ's unique mediation mediated sacramentally through ordained ministry and the communion of saints, strongly indicating the recorded answer though the wording is theological rather than catechetical.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Utrecht Declaration justifies separating from Rome over Vatican I's papal infallibility decrees as serious doctrinal error, and Visser confirms the Old Catholic break centered on erroneous Roman doctrines; official teaching and history align clearly.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Old Catholic catechism teaches that baptism regenerates, washing away original and actual sin and incorporating the baptized into the Church, directly matching the recorded answer in official teaching.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Old Catholic catechism confirms infant baptism within the Church and the admission of adult converts through baptism, matching the recorded answer's two proper recipients in official teaching.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Unity in Diversity presents ordered liturgical worship valuing objective truth alongside warm, sincere congregational participation, strongly indicating the answer's balance, though it does not directly address emotional spontaneity.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Old Catholic catechism endorses sacred images and statues as aids to devotion, honoring Mary and the saints without idolatry, directly matching the recorded answer's warm embrace of both.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Visser describes Old Catholics as ordinarily not expecting charismatic gifts while leaving room for God's free action; this secondary historical account clearly supports the answer but is not official teaching.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Old Catholic catechism honors Mary as Mother of God and ever-virgin, rejects the Immaculate Conception definition, and invokes her prayers, matching every element of the recorded answer in official teaching.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Old Catholic catechism teaches that Mary and the saints in heaven intercede for believers and may be asked for prayer, directly matching the recorded answer's description of honored, interceding members.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Old Catholic catechism places tribulation within the Church's ongoing pilgrim experience rather than a pre-tribulation rapture, directly matching the recorded answer's denial of a distinct rapture.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Old Catholic catechism affirms particular judgment at death followed by heaven or purification before final resurrection, directly matching the recorded answer in its official teaching.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Old Catholic catechism affirms eternal punishment for the persistently wicked while avoiding dogmatic certainty about their number, directly supporting the recorded answer's eternal conscious condemnation.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The Roman Catholic–Old Catholic dialogue report grounds Old Catholic moral discernment in Scripture applied through tradition, reason and experience, directly matching the recorded answer in an agreed statement.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Visser's history notes Old Catholics accept evolution as compatible with belief in God's guidance of creation, not literal six days; this secondary historical description clearly supports the recorded answer.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Old Catholic catechism permits military service only as just defence under strict moral conditions and rejects aggressive war, directly matching the recorded answer's strict justice conditions.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The Armenian–Old Catholic dialogue reports Old Catholic acceptance of same-sex relations and blessings across the Union, strongly indicating affirmation, but the excerpt does not establish full marital or ordination affirmation without restrictions.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The Roman Catholic–Old Catholic dialogue report notes Old Catholic exegesis uses historical-critical methods and acknowledges human literary forms and errors in Scripture, strongly indicating the recorded answer in an agreed statement.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Leaning",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Unity in Diversity centers the Christian life on Word and Sacrament and mentions legitimate diversity in social witness, but it does not support making systemic societal transformation primary; the composite answer rests on only partial evidence.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "Most items rest on the Old Catholic catechism or Utrecht Declaration and warrant Certain. Dialogue reports and Visser's history support Pretty Sure. Composite or broad answers (C09, C11, C28, C30) carry scope gaps; C30 is only Leaning because systemic societal transformation is not evidenced as primary."
+}

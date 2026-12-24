@@ -1,0 +1,218 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_134",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Dordrecht Confession, an adopted doctrinal standard for Old Order Amish, sets forth the Trinitarian faith, and the dossier records no qualification or dissent from it.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The Dordrecht Confession affirms Scripture as the trustworthy Word of God, but Amish practice also gives weight to tradition and the Ordnung, a qualification the one-line dossier does not address.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context"],
+      "rationale": "Adopted Dordrecht doctrine indicates a high view of Scripture, but the dossier only generically asserts support for this precise verbal inerrancy wording and supplies no direct statement.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier offers only a short historical inference that Amish expect no new apostolic revelation and treat Ordnung as church order, not Scripture; no official statement is cited.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "A single historical inference supports communal interpretation by congregational leaders within the disciplined community; the selected wording about every local community is not directly documented and leaves scope unclear.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The Dordrecht Confession presents Christ's death as a sacrifice for sin, yet this exact penal-substitution wording about satisfying justice and divine wrath is sharper than the single generic dossier excerpt indicates.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier's historical inference that Amish stress human response and Gelassenheit over predestination strongly indicates cooperation with grace, though the precise weakened-will formulation is not quoted from an official source.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The Dordrecht Confession, adopted by Old Order Amish, teaches grace producing inward renewal and obedient faith; the dossier gives no counter-signal to this transformation-centered justification stance.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The Dordrecht Confession stresses continuing in faith and obedience to the end, matching this perseverance stance; the dossier provides only a brief generic summary without noting any qualification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Dordrecht Confession, an authoritative standard adopted by Old Order Amish, teaches salvation solely through Christ, and the dossier records no exception or qualification to exclusivist faith in him.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The archived university overview supports the Amish believer's-church stance, and adult covenant baptism and gathered discipline are defining Anabaptist practices with no contrary signal in the dossier.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier's historical inference notes that Amish reject apostolic succession and select ministers from the congregation. This matches a defining Anabaptist conviction, though no official statement is quoted.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "A single historical inference affirms Christ as sole mediator with ministers serving only teaching and discipline. This fits Amish rejection of priesthood, though the broad direct-access wording is not directly quoted.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "The dossier's inference points to separation over tolerated sin and rejected discipline; the option's broader doctrinal-error framing is plausible but not directly documented, and the historical occasion concerned moral discipline.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Dordrecht Confession, adopted as an Amish standard, treats believer's baptism as an outward sign of inward faith rather than a means of grace, giving firm support to this stance.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Adult baptism upon personal profession is a defining Old Order Amish practice, and the adopted Dordrecht Confession supports it; the dossier shows no ambiguity about the proper recipient.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The ChristianPure overview supports a restrained, reverent Amish worship style, and plain gathered worship with solemn hymns fits this stance, though the summary does not detail explicit discouragement of emotion.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "The dossier offers only a historical inference that Amish reject religious images and statues as worldly vainglory. This is consistent with Anabaptist iconoclasm, but the sweeping everywhere-and-all-images wording is not directly attested.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier's historical inference states Amish are cessationist and expect no apostolic signs or tongues today. This is a strong contextual fit with Anabaptist practice, though no official teaching is quoted.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The inference covers honoring Mary as virgin mother and rejecting invocation, but not the claim that she later had other children. One element of the combined answer rests on thin, unaddressed ground.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier's historical inference directly states Amish remember saints as examples but pray only to God, matching the selected option; only the added detail that departed saints are conscious is left implicit.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "A single historical inference states Amish reject dispensational rapture schemes and read tribulation as present discipline, which maps closely onto the recorded answer without contrary evidence in the dossier.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier's historical inference states Amish hold believers enter Christ's presence immediately while awaiting resurrection, supporting this answer, though the surrounding detail about purification is not addressed by the excerpt.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Dordrecht Confession, an adopted Old Order Amish standard, teaches everlasting punishment for the unrepentant, and the dossier gives no indication of any alternative or qualified Amish position.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The ChristianPure overview supports the Amish ethics stance, and rooting ethics in Jesus' teaching as discerned through the Ordnung fits well-attested practice, though the summary is general.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "A historical inference says Amish typically read Genesis literally and reject evolutionary accommodation, supporting six-day creation; the specific six-to-ten-thousand-year age estimate and appearance-of-age clause are not addressed.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Old Order Amish nonresistance is a defining conviction, and the University of Akron study on adherence to the Dordrecht Articles supports this strict refusal of violence and military service.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The ChristianPure overview broadly supports Amish sexual ethics, and rejection of same-sex conduct is well attested, but the stronger claim that attraction itself is culpable sin is not separately documented.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "A historical inference says Amish read Scripture plainly and resist higher criticism and evolutionary science. This supports a high view of Scripture, but the strict no-error-in-science wording is not directly quoted.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Divinity Atlas overview on Ordnung and Gelassenheit supports separation from worldly corruption and strict holiness, a defining Old Order Amish conviction attested without any qualification in the dossier.",
+      "reviewer_confidence": "high"
+    }
+  ],
+  "overall_notes": "Most items are grounded in the Dordrecht Confession or well-attested Amish practice and are rated accordingly. Historical-inference-only rows are capped at Pretty Sure unless the specific wording adds unsupported detail; WOR_20 is Leaning because one component of its combined answer has no support in the dossier."
+}

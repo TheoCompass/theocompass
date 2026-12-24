@@ -1,0 +1,218 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_205",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The official doctrinal statement and founder's teachings both present one God revealed in three modes—Father, Son, and Holy Spirit—so the body firmly holds the recorded answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Both official sources state that the Leader's spoken teachings are ongoing divine revelation alongside Scripture, directly matching the recorded answer without material qualification in the dossier.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier affirms divine inspiration of Scripture but does not state verbal inerrancy, and it explicitly subordinates Scripture to the Leader's living revelation, leaving a scope qualification.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Official doctrine calls the Leader God's final Teacher and attests ongoing authoritative revelation, but 'new scripture equal to the Bible' is an inference from that authority rather than an explicit claim.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Both official BCS sources firmly locate definitive Scripture interpretation in the divinely commissioned Leader, claiming sole authoritative interpretation in his teaching office, exactly as recorded.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Founder's teaching presents Christ's death as substitutionary sacrifice bearing sin and punishment; the precise legal-penal and divine-wrath framing is not stated, leaving a modest gap.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Official sources present God initiating salvation and requiring obedient cooperation, rejecting passive salvation; the specific claim that the will is weakened but not destroyed is only implicit.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Both official sources say grace grounds justification yet strict obedience to the Leader's commands completes it, directly matching the recorded answer of foundational grace completed by obedience.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The baptism tract and the sacraments statement both make faith, active love, water baptism, and eucharistic communion essential to salvation, firmly matching the recorded answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Explicit faith and baptism are presented as necessary and the Leader's way as exclusive, but the claim of no post-death chance is unstated and sits uneasily with reincarnation and universal restoration attested elsewhere in the packet.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Official history and doctrine both identify the Brotherhood under the Leader as God's restored one true Church for the modern era, directly matching the recorded answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Official history narrates divine restoration of apostolic authority through Olumba after true authority was lost, and doctrine claims restoration in the Leader rather than an unbroken episcopal line.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The official doctrinal statement presents the Leader as divinely restored mediator channeling Christ's mediation, and the sacraments statement describes an ordained priestly ministry mediating Christ's grace.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Official history and doctrine identify the Brotherhood as God's one restored true Church and other churches as fallen; separation from them is a strong contextual inference rather than an explicit command in the dossier.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The baptism tract and sacraments statement both teach that water baptism itself confers new birth and forgiveness, directly matching baptismal regeneration at the moment of washing.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "BCS Europe's sacraments statement says immersion baptism is practiced for converts and infants of believing families alike, directly attesting both recipient classes in the recorded answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The UK worship statement and official doctrine describe lively, Spirit-led worship marked by vocal, physical, and charismatic expression, clearly matching the recorded highly expressive style.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Official doctrine rejects religious images and statues, and the UK statement emphasizes barefoot, imageless worship, so both sources firmly support strict avoidance of devotional images.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Official sources affirm active prophecy, tongues, and lively supernatural manifestations, but the dossier does not address minimal formal oversight or the strongly ecstatic, free-flowing practice described in the option.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Official sources treat Mary as an ordinary earthly mother and reject Marian devotion, sinlessness, and perpetual virginity; that she had other children is a strong but unstated inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Official doctrine rejects invocation of Mary and saints and directs prayer to God alone through Christ and the Leader, while founder's teaching calls the saints conscious but not objects of reverence.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Founder's teaching spiritualizes rapture and tribulation as present spiritual realities, and official doctrine interprets them symbolically while rejecting a future pre-tribulation removal, directly matching the answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Both official sources affirm reincarnation, describing repeated earthly rebirth as part of salvation's journey toward Christhood, so the body clearly and firmly holds the recorded stance.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Official teaching and doctrine both present hell as temporary remedial purification ending in final universal restoration rather than eternal torment, directly matching the recorded answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Official doctrine locates moral guidance in the Spirit's direct inward leading but explicitly mediates it through the Leader's teachings, qualifying the option's emphasis on immediate personal revelation and conscience.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Official sources support literal six-day creation and imply recent origins, but the specific twenty-four-hour days and six-to-ten-thousand-year timeframe are only inferred and not explicitly stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Two BCS sources commend a live-and-let-live ethic, vegetarianism, and peaceful barefoot discipleship opposed to violent coercion; strict refusal of all military service is a strong but unstated inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "Only one inferred note grounds this: conservative biblical literalism and Nigerian social context imply rejection of same-sex attraction and acts; no official statement supports treating attraction itself as culpable.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Official doctrine treats Scripture as factually accurate in science and history and rejects critical readings, while the founder's teachings affirm biblical literalism including Genesis and miracles.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "BCS sources present vegetarianism, live-and-let-live, and whole-life worship as embodied peaceful communal witness, but the specific framing of embodying God's counter-cultural reign is an inference.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "Most items rest on two official BCS sources; certainty is high where recorded wording matches explicit doctrine. Lower ratings occur where the packet relies on inference (SCR_07, CHR_19, WOR_20, ETH_05, ETH_06, MET_04), qualification (SCR_02, SAL_14, WOR_08, ETH_01), or thin external inference (ETH_09)."
+}

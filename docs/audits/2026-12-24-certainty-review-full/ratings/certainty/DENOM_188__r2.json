@@ -1,0 +1,218 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_188",
+  "reviewer_label": "r2",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The denomination's Declaration of Principles and its 2026 restatement both explicitly affirm one God eternally existing as Father, Son, and Holy Spirit, matching the selected Trinitarian option.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Both the Declaration of Principles and the 2026 Declaration explicitly designate Scripture the supreme and only infallible rule of faith and practice, exactly matching the selected answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Both declarations affirm divine inspiration and Holy Spirit guidance, but the dossier does not explicitly state every word of the original text is errorless; the recorded verbal inerrancy wording is somewhat stronger than the cited teaching.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Declaration of Principles and its 2026 restatement explicitly teach that apostolic signs ceased while divine healing and providential miracles may continue, directly matching the recorded cessationist position.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Both declarations uphold the individual believer's Spirit-guided interpretation and deny any hierarchical teaching office, though the Declaration also stresses mutual accountability within the congregation, a qualification not in the selected wording.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Both declarations present Christ's death as a substitutionary, atoning sacrifice for sin, but the dossier does not explicitly articulate the penal, legal-penalty and divine-wrath framework described in the selected option.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Both declarations explicitly teach that the Holy Spirit's grace restores free will so sinners can repent and believe, matching the recorded prevenient-grace answer with only minor wording differences.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The 2026 Declaration explicitly describes justification as God's conditional declaration of righteousness received through faith in Christ, directly matching the selected option's conditional legal declaration through trusting Christ.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Both declarations explicitly require personal faith and inward repentance for salvation and state that baptism or external ceremonies add nothing, directly matching the recorded answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Both declarations affirm Christ as the unique Savior and require personal faith during this life, but they do not explicitly address whether any opportunity after death exists, so the strict clause is inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Both declarations describe the church as a gathered community of believers bound by covenant and committed to Christ, closely matching the selected free, gathered-church ecclesiology.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Both declarations reject episcopal succession as necessary and ground the church in apostolic doctrine and faithful fellowship rather than an unbroken line of bishops, matching the selected answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Both declarations teach that Christ alone mediates and that believers have direct access to God, rejecting any ordained priestly mediator, directly matching the selected answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Both declarations allow or urge withdrawal from churches that officially endorse serious doctrinal error, though the dossier speaks of permission and calling rather than strict necessity, slightly qualifying the selected 'required' wording.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Both declarations present believer's baptism as a public testimony to conversion already received by faith, conveying no saving grace, directly matching the selected answer's symbolic-only interpretation.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Both declarations restrict baptism to believers who consciously repent and personally profess faith in Christ, with the 2026 Declaration adding believer's baptism by immersion, directly matching the recorded answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Both declarations call for heartfelt, Bible-centered worship where truth and orderly conduct govern emotion, supporting the recorded position, though this describes a general worship ethos rather than a detailed ruling on emotion's role.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Both declarations keep images out of devotional practice and allow art only as decoration or illustration, directing worship to God alone, directly matching the selected option.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Both declarations treat apostolic and extraordinary gifts as not expected or claimed today while allowing God's healing and providential action, closely matching the recorded position.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Both declarations present Mary as the virgin mother of Jesus and reject prayer or veneration directed to her, but the dossier does not mention her having other children, leaving that detail of the selected answer unaddressed.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Both declarations teach that the dead sleep unconsciously until the resurrection and cannot intercede for the living, a core Advent Christian distinctive, directly matching the selected answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Both declarations explicitly place Christ's visible second coming after the church endures a future tribulation and reject any pretribulation rapture, directly matching the selected answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Both declarations teach conditional immortality and soul sleep, denying conscious fellowship with Christ between death and the bodily resurrection, directly matching the selected answer and a core denominational distinctive.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Both declarations teach that the unrepentant are completely destroyed rather than suffering eternally, directly matching the selected annihilationist answer and a core Advent Christian distinctive.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Both declarations identify the Bible's explicit commands and principles as the sole rule for ethical decisions, grounding ethics in Scripture rather than natural reason or tradition, matching the selected answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Both declarations affirm a recent, literal six-day creation and treat Genesis as reliable history, including a young earth and special creation of humanity, directly matching the selected answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Both declarations explicitly leave military participation to individual conscience while urging believers toward peace, without imposing a single church-wide war ethic, directly matching the selected conscience-liberty answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Both declarations treat homosexual desire and conduct as sinful and uphold sexual intimacy only within heterosexual marriage, with the 2026 Declaration calling the orientation itself disordered, closely matching the selected answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Both declarations affirm Scripture's complete truthfulness in history and science and treat Genesis as reliable factual history, rejecting symbolic or critical readings, directly matching the selected answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Both declarations describe conversion, personal relationship with Jesus, and active witness or disciple-making as central to the Christian life, closely supporting the selected answer though stated as mission emphasis rather than a formal definition.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "DENOM_188's Declaration of Principles and 2026 restatement directly attest nearly all recorded answers, especially its Adventist and conditional-immortality distinctives. Pretty Sure entries reflect options whose specific wording exceeds the dossier, such as verbal inerrancy, penal substitution, other children of Mary, and no postmortem opportunity."
+}

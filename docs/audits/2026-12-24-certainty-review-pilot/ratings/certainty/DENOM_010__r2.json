@@ -1,0 +1,211 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_010",
+  "reviewer_label": "r2",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context", "body_may_not_address_question"],
+      "rationale": "Revelation charges the sect only with Balaam's immoral teaching, so Trinitarian monotheism is inferred from silence; the three-equal-persons formulation is later church doctrine. Plausible as a church party, but speculative and anachronistic.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "Revelation judges the Nicolaitans by Scripture, but being corrected by John's apocalypse does not show they held Scripture alone as the only completely trustworthy authority. The claim is an inference from their private teaching.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context", "body_may_not_address_question"],
+      "rationale": "No Nicolaitan writing survives, and verbal inerrancy is a later doctrine; the dossier merely assumes the sect shared emerging Christianity's general esteem for divinely guided Scripture. The specific every-word claim rests on thin inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The sect arose inside Asian churches where prophecy was active and its opponent Revelation is prophetic; continuing gifts are therefore well indicated. Subjection to Scripture is inferred rather than attested.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The Nicolaitans were an unappointed lay teaching party advancing private views on liberty, which supports individual interpretation over apostolic magisterium. However, no source states their hermeneutical principle, so the claim remains a reasonable inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "Revelation's slain Lamb conquering evil reflects Christus Victor imagery, and the sect's fault is ethical rather than doctrinal. Still, nothing records their atonement theology, so the shared outlook is probable rather than firm.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The dossier argues from silence: Revelation and Irenaeus condemn licence without linking it to predestination, and early churches generally held grace-enabled free will. The specific cooperative formulation is inferred, not taught by the sect.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context", "body_may_not_address_question"],
+      "rationale": "Irenaeus charges indifference to adultery and idol-feasts, from which the dossier speculates the sect held a settled legal verdict through trust in Christ. That causal leap is speculative and anachronistic; no Nicolaitan statement of justification survives.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context", "body_may_not_address_question"],
+      "rationale": "Accusations of treating idol-feasts and sexual sin as indifferent only loosely cohere with faith-alone assurance and confirmatory sacraments. No source reports Nicolaitan teaching on baptism or communion; the inference is weak.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "Revelation treats the Nicolaitans as a party within Christian churches rather than as universalists or promoters of other saviors, so exclusive faith in Christ is a strong contextual default. The explicit conscious-faith requirement is inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "Revelation locates the sect in Asian congregations and earliest Christianity was a house-church network around the table. However, the option's episcopal succession clause conflicts with their lay, non-apostolic character, leaving the claim qualified.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The sect appeared a generation after the apostles, was condemned for morals rather than irregular orders, and showed no interest in episcopal succession. That silence supports the answer, but the strong 'irrelevant' claim is inferred rather than stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "Nicolaitans were a lay party within first-century congregations with no priests or patron saints, and earliest Christian piety affirmed access to God through Christ. This contextual inference is strong, though no Nicolaitan text states it.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "Revelation addresses Nicolaitans as tolerated members still inside Asian churches, so they did not separate. That fact only suggests boundaries were secondary; the stronger claim that formal divisions do not matter is the dossier's inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context", "body_may_not_address_question"],
+      "rationale": "The dossier argues only that Revelation does not rebuke Nicolaitan baptism and assumes they retained it as outward testimony. The sacramental theology of the option, denying saving grace, is a later Protestant formulation that is not attested.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "First-century mission baptized converts after personal confession, and no trace of infant baptism appears among the sect or the earliest churches. Context supports the view, though the specific Nicolaitan practice is not directly recorded.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The dossier reasons that as a teaching party inside established congregations the sect likely followed the ordinary pattern of Scripture, prayer, and Supper with emotion subordinated. That is a plausible contextual guess without direct evidence.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "Early Christianity inherited Jewish aniconism and Revelation records no imagery dispute involving the sect, so rejection of divine images is a strong contextual inference. No Nicolaitan statement on images survives.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The sect lived in the apostolic generation when prophecy and healing were active in Asian churches, and nothing suggests it rejected gifts. Orderly practice is therefore probable, but the specific careful-order wording is inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context", "body_may_not_address_question"],
+      "rationale": "Revelation and Irenaeus are silent on Mary, and the sect is unlikely to have held later Marian titles or devotion. Yet the specific claims about other children and no prayer are inferences from silence.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "First-century Christians invoked God through Christ and honored the faithful as examples, with no evidence of prayers to Mary or saints among the sect. Context supports the stance, though no Nicolaitan text states it.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "Revelation's first-century churches expected present and future tribulation before Christ's visible return, and no pretribulation removal appears. The Nicolaitans left no separate teaching, so the inherited view is probable but not specifically attested.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The sect operated within apostolic churches expecting departed believers to be consciously with Christ while awaiting resurrection, and no distinctive intermediate-state teaching is reported. This is a strong contextual default, though inference from absence.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "Revelation threatens the sect with judgment and death, and earliest churches commonly expected eternal conscious condemnation for the wicked. The dossier reports no qualification, so the inherited view is probable though not directly Nicolaitan teaching.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "Irenaeus reports that Nicolaitans judged adultery and idol-sacrifices indifferent; inward liberty or spiritual knowledge is offered as the most intelligible criterion. That reconstruction fits, but no source attributes their ethics to the Spirit's direct leading.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context", "body_may_not_address_question"],
+      "rationale": "No Nicolaitan cosmology survives. The dossier infers the literal six-day young creation from common early Christian reading, but the specific recent-creation chronology and the sect's own view are unattested.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "Earliest congregations commonly refused military service and violence, and Revelation records no Nicolaitan accommodation to Roman arms. Still, the sect's antinomian liberty could cut toward accommodation, so the absolute refusal is probable rather than firm.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context", "body_may_not_address_question"],
+      "rationale": "The sect's disputes concerned ethics, not cosmology; the link from spiritualized liberty to a doctrinal acceptance of ancient-world accommodation is speculative. No Nicolaitan statement on Scripture and science survives, making the stance a weak inference.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "Revelation attacks the sect's moral liberty rather than devotion to Jesus, which only weakly indicates they understood the Christian life as personal allegiance and mission. The specific global disciple-making emphasis is the dossier's extrapolation.",
+      "reviewer_confidence": "low"
+    }
+  ],
+  "overall_notes": "Nicolaitans are an obscure first-century sect with no surviving writings. Every excerpt reasons from silence, context, or later Christian practice, so no item reaches Certain; several stances reflect later doctrinal formulations the sect could not have articulated. Flags therefore emphasize inference and thin context."
+}

@@ -1,0 +1,218 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_004",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Leaning",
+      "flags": ["mixed_or_contested", "inference_only"],
+      "rationale": "Epiphanius and Jerome attest one God and his Son, but the dossier admits the Spirit's status is open and a three-option answer conflates binitarian, Trinitarian and unitarian readings. The binitarian reconstruction is expressly an inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The sources attest acceptance of both Testaments, Hebrew Matthew and Law-keeping, and the dossier infers final scriptural authority from the absence of bishops or creed. The exclusivity of Scripture is inferred rather than directly stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "Epiphanius explicitly does not detail their theory of inspiration; the dossier only infers plenary guidance from reverence for Hebrew Law and Gospel. That contextual inference is plausible but reaches a precise bibliology the ancient sources never state.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Not Sure",
+      "flags": ["thin_context", "inference_only"],
+      "rationale": "Neither Epiphanius nor Jerome reports anything about continuing prophecy or spiritual gifts among the Nazarenes. The claim that gifts may still occur but are rare rests on silence and a speculative appeal to their apostolic-era origins.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Epiphanius describes Torah-observant assemblies reading Hebrew Scripture, so local communal interpretation is a reasonable fit. Yet no source says the gathered community authoritatively interprets Scripture; the conclusion is an inference from synagogue practice.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Not Sure",
+      "flags": ["body_may_not_address_question", "thin_context", "inference_only"],
+      "rationale": "The witnesses attest Christ's suffering and resurrection but no atonement mechanism; the dossier expressly says A01, A02 and A08 remain possible. Selecting all three competing theories cannot reflect a firm or identifiable Nazarene stance.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Leaning",
+      "flags": ["inference_only"],
+      "rationale": "The dossier infers cooperation from Law observance and anti-Pauline piety, which fits the selected synergist answer. However, no source states their view of the weakened will or grace's priority; the specific doctrinal formulation is inferred from practice.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Epiphanius reports circumcision and Law-keeping as necessary, and the dossier reads their boasting in the Law as justification completed by strict covenant obedience. That is a strong contextual fit, though the grace-obedience formula is inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Not Sure",
+      "flags": ["body_may_not_address_question", "thin_context"],
+      "rationale": "The dossier states the sources do not itemize conditions for salvation and that A01, A02 and A04 remain possible. The selected answer combines all three, so the evidence cannot identify which conditions the Nazarenes actually held.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "Epiphanius and Jerome attest Jesus as Messiah and Son of God, but the dossier only says they likely held his name necessary while retaining Law observance. The exclusive claim about no other path or post-death chance is unattested.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The witnesses attest a distinct Torah-observant community, but neither mentions an invisible elect or the visible-invisible distinction. The dossier's fit with a visible covenant body is an inference from circumcision and heredity.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Epiphanius mentions synagogues and never an episcopal succession, and the dossier infers that such a line was irrelevant to Nazarene identity. This is a reasonable argument from silence, though no source states the doctrine.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Their Jewish monotheism, synagogue prayer and absence of saint or priestly cult strongly suggest prayer directed to God alone through Christ. The dossier infers this from practice rather than any explicit mediation doctrine.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The sources attest a distinct Law-observant community and the dossier infers they judged law-free churches' error significant enough to warrant separation. The general principle about formal separation is not explicitly taught.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "Epiphanius does not describe baptismal forgiveness; the dossier only concludes that baptism probably conveyed forgiveness from ritual purification and Gospel themes. The specific claim that baptism is the appointed moment of forgiveness is inferred and thinly supported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The sources describe circumcision and Law observance rather than infant baptism, and the dossier infers adult believing initiation. This is a plausible inference from their Jewish-Christian setting, but no witness states their baptismal practice or its strict recipients.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Epiphanius notes Sabbath and festival observance with synagogue-style prayer and Scripture reading. The dossier infers structured, didactic liturgy where emotion is welcome but subordinate to truth and order; that ordering is not directly attested.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Their strict Mosaic Law adherence and inherited Jewish aniconism make rejection of divine images strongly indicated. The dossier's conclusion extends the Decalogue ban to all religious images everywhere, an inference from Torah observance rather than an explicit Nazarene statement.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Not Sure",
+      "flags": ["thin_context", "inference_only"],
+      "rationale": "Both witnesses are silent about prophecy, tongues and healings among the Nazarenes. The dossier's expectation that gifts continued under scriptural order rests on their apostolic-era setting and acceptance of Gospel narratives, a speculative inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Not Sure",
+      "flags": ["mixed_or_contested", "inference_only", "thin_context"],
+      "rationale": "Jerome attests the virgin birth and Jewish monotheism excludes Marian devotion, but the dossier says Mary's later children are unstated and both A03 and A04 remain possible. The recorded answer combines contradictory options on her perpetual virginity.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Their Jewish monotheism directs prayer to God alone, and the dossier finds no Marian or saintly intercession. Honoring Mary and the patriarchs as examples rather than mediators follows strongly, though the sources do not discuss the saints' role.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Not Sure",
+      "flags": ["body_may_not_address_question", "inference_only", "thin_context"],
+      "rationale": "Neither witness mentions rapture teaching, and the dossier only infers that Jerusalem's fall and Roman pressure led them to read tribulation as present. The specific denial of a future rapture is not addressed by the sources.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Not Sure",
+      "flags": ["thin_context", "inference_only"],
+      "rationale": "Epiphanius and Jerome are silent about the intermediate state. The suggestion of unconscious sleep until resurrection rests on their Jewish resurrection hope and an argument about later heavenly-ascent devotion, not on Nazarene teaching.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Leaning",
+      "flags": ["inference_only"],
+      "rationale": "The witnesses do not record the Nazarenes' view of hell's duration. The dossier infers eternal conscious condemnation from reverence for Matthew's judgment warnings and Jewish retribution beliefs, without directly attesting the selected doctrine.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Epiphanius presents strict adherence to Hebrew Mosaic Law and its explicit commandments, and the dossier infers Scripture alone as moral authority rather than church decree or natural law. The pattern is strongly indicated, though the exclusivity is inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "The dossier says Epiphanius does not record their chronology; six-day creation is only a probable inference from literal Genesis reading and Sabbath rhythm. The recent creation date of roughly 6,000 to 10,000 years is entirely unattested.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Not Sure",
+      "flags": ["body_may_not_address_question", "inference_only", "thin_context"],
+      "rationale": "Both witnesses are explicitly silent on military service and warfare. The just-war conditions are inferred from Jewish heritage and the flight to Pella, which the dossier calls non-pacifist; this is speculation rather than Nazarene teaching.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Their Torah observance and Mosaic Holiness Code prohibitions make condemnation of same-sex acts strongly indicated. The dossier also infers condemnation of same-sex attraction from ancient Jewish anthropology, a broader claim not directly attested among the Nazarenes.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Leaning",
+      "flags": ["inference_only"],
+      "rationale": "The sources attest literal Hebrew Scripture reading and Torah observance but do not address modern science or historical criticism. The dossier infers total scientific and historical accuracy from that literal reading, extending beyond what the witnesses state.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Epiphanius portrays strict Law-keepers separated from other Christians by circumcision, Sabbath and feasts, and the dossier infers a disciplined pursuit of holiness from that pattern. The characterization is a strong contextual fit rather than an explicit teaching.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "The dossier relies heavily on contextual inference from Torah observance and silence in Epiphanius and Jerome; certainty is highest where Law practice is directly attested and lowest where the packet admits multiple options remain possible."
+}

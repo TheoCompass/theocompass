@@ -1,0 +1,278 @@
+{
+  "role": "evidence",
+  "denomination_id": "DENOM_037",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The cited Catechism section (CCC 199–267) explicitly teaches one God existing as three distinct, equal, eternal persons, directly matching the sole selected option with full primary coverage.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "CCC 80–87 and 95 explicitly teach that Scripture and Tradition form one deposit interpreted authentically by the Magisterium, directly matching the recorded answer from a primary source.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "CCC 106–107 explicitly teaches full divine inspiration and inerrancy for saving truth; the option's stronger every-word, no-error wording is slightly more absolute than the recorded citation states.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "CCC 65–67 explicitly distinguishes public revelation, closed with Christ and the apostles, from private revelations that may remain as guidance, directly matching both parts of the selected option.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_09",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "CCC 85–87 and 95 explicitly identify the Magisterium, the Pope and bishops in succession, as the authentic interpreter of Scripture and Tradition, directly covering the selected ongoing-office option.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_03",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "CCC 456–460 and 599–623 explicitly present Christ's death as victory, healing of fallen nature, and sacrificial satisfaction, covering all three selected options directly from a primary source.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_06",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "CCC 1987–2016 explicitly teaches that grace begins and sustains salvation while the weakened human will cooperates, directly matching the single selected option from the primary Catechism.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_07",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "CCC 1989–2016 explicitly supports inward renewal through grace working in love and good works; the Melkite statement directly presents theosis as lifelong sharing in God's life, covering both selected options.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_08",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "CCC 1987–2016 explicitly grounds justification in grace, faith working through love, and good works; CCC 1210–1284 and 1322–1419 present baptism and Eucharist as saving, together covering every selected element.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_14",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "CCC 841–848 explicitly teaches that Christ is the unique Savior while God's grace can reach those sincerely seeking Him without knowledge of the Gospel, directly matching the selected option.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "CCC 748–975 directly supports the visible body of Christ; the second option, local churches gathered around the Supper with bishops, is only indirectly covered, and Orientalium Ecclesiarum addresses Eastern rites rather than this structure.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "CCC 861–862 explicitly teaches apostolic succession through bishops preserving the Church's faith and mission, but the citation only implies that an unbroken episcopal line is required for sacramental validity.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "CCC 748–975 and 2673–2682 explicitly present ordained ministry and the saints' intercession as exercised under Christ's mediation; Christ's uniqueness is implied rather than separately stated, a minor gap.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_19",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "CCC 817–819 laments divisions as contrary to Christ's will and urges unity, but does not state separation is always gravely sinful or never justified. The Orientalium Ecclesiarum citation concerns Eastern Catholic communion, not separating.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "CCC 1213–1284 explicitly teaches that baptism gives new birth and forgives sin, with the Melkite guide corroborating immersion, forgiveness, and adoption; the instantaneous bestowal is closely implied by sacramental efficacy.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_03",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "CCC 1252 and 1257–1260 explicitly teach that infants of believers and unbaptized converts are proper recipients of baptism, directly matching both parts of the selected option from the primary Catechism.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The citations establish ordered, participatory Byzantine liturgy and its centrality, but neither explicitly values personal emotion or states that truth and order must lead; the answer's specific balance is the assessor's inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The Melkite and Catechism texts explicitly support honoring and venerating icons, but neither states that three-dimensional statues are avoided in the sanctuary; that part of the selected option is unsupported by the packet.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "CCC 1507–1508 supports healing as a charism and 1312–1313 links confirmation with spiritual gifts, but prophecy and tongues as active today, plus careful structured order in worship, are not shown.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "CCC 487–511 and 2673–2682 explicitly teach Mary's Immaculate Conception, divine motherhood, perpetual virginity, and invocation in prayer, while the Melkite statement confesses her as Theotokos, covering every selected element.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_21",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "CCC 2673–2682 explicitly teaches that Mary and the saints intercede for believers and are honored, and the Melkite statement confirms communion with the Theotokos and saints, directly matching the selected option.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_02",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "CCC 675–677 explicitly says the Church must pass through the final trial before entering glory, supporting the core denial of a pre-tribulation removal; the option's catch-up-at-final-return detail is not directly cited.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "CCC 1020–1041 explicitly teaches particular judgment immediately after death followed by heaven, purgatory, or hell, directly matching the selected option's immediate judgment and heaven or temporary purification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_07",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "CCC 1020–1041 and 1056–1058 explicitly teach eternal punishment in hell for the wicked rather than annihilation, directly supporting the selected option's eternal condemnation, with conscious suffering closely implied.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "CCC 1776–1794 and 1954–1960 explicitly ground moral judgment in conscience and natural law, which Church teaching guides and clarifies, directly matching the selected option from the primary Catechism.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_05",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "CCC 282–286 and 337–379 support reading Genesis theologically and God as creator, but the citations do not address evolution, an ancient universe, or figurative creation days; the evolution option is unsupported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "CCC 2307–2317 explicitly sets strict conditions for legitimate defense and recognizes conscientious objection, directly matching the selected option that Christians may serve only under strict justice conditions.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_09",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "CCC 2357–2359 explicitly teaches that homosexual acts are intrinsically disordered and calls for respect toward persons, strongly supporting the acts-are-sinful claim while the non-sinful inclination distinction is implied rather than stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "CCC 109–119 explicitly teaches that Scripture uses human language and literary forms to convey saving truth rather than modern science, directly supporting the selected answer's ancient-ideas framing from a primary source.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "MET_04",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "CCC 1066–1075 and 1113–1134 present the liturgy as Christ's work and source of grace, while Melkite catechesis makes the Holy Mysteries and liturgy central to sharing God's life, directly supporting the selected answer.",
+      "reviewer_confidence": "high"
+    }
+  ],
+  "overall_notes": "Most items rest on explicit Catechism passages. Partial grades cluster where one selected option or absolute wording outruns the cited text (E11–E14, E17–E19, E22, E26, E28)."
+}

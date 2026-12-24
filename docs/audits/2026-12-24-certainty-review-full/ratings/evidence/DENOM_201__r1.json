@@ -1,0 +1,278 @@
+{
+  "role": "evidence",
+  "denomination_id": "DENOM_201",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The cited Divine Principle description explicitly affirms one God the Father and a created human Jesus, rejecting the Trinity. This directly covers both parts of the selected option, including Jesus's non-pre-existent humanity.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The cited source description states Divine Principle is new truth alongside the Bible and gives Moon's revelations authority for faith and practice, directly matching Scripture plus a founder's key writings.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The description explicitly says Scripture is human-authored and that inspired thoughts are expressed in human words, which directly matches the inspired-thoughts, human-wording option. It does not separately discuss historical details.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Divine Principle is said to bring new revelation through the True Parents 'beyond the Bible,' supporting ongoing revelation. The description does not clearly establish that this new scripture is equal in authority to the Bible.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The description presents Moon as divinely appointed interpreter of Scripture for the new age, supporting a commissioned messenger. It does not explicitly establish that his interpretation is the only binding one.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The description says Divine Principle interprets the cross as restoring the way to victory over sin, death, and Satan, directly matching the selected victory-over-death-and-evil-powers answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_06",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The description supports God's initiative and human responsibility cooperating in restoration and rejects unconditional predestination. It does not mention a weakened will or grace sustaining cooperation, leaving those elements of the option implied.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The description grounds justification in accepting Christ plus human responsibility through faith and obedience, supporting grace and obedience together. It does not clearly show that strict obedience completes foundational grace or that this is the justification mechanism.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The description states Divine Principle requires accepting the Messiah and persevering in faith and responsibility, matching initial faith plus perseverance. Repentance and endurance to life's end are not mentioned, and the anti-LDS aside is irrelevant.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The description teaches universal restoration in which all people reach salvation through Christ's lordship, supporting universal salvation. It does not explicitly state that Christ is the only Savior, leaving the exclusivity clause unsupported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The description calls the Unification Church God's restored community established through the True Parents in 1954, directly supporting the one true Church restored by God in the modern era.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_09",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The description says Divine Principle teaches Christendom lost apostolic authority and that true lineage and church were restored. That directly matches rejecting unbroken episcopal succession in favor of restored authority.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_10",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "The inferred basis asserts no separate restored priesthood and mediation through True Parents and church ministry. It covers church-mediated mediation but not Christ's sole mediation, the sacraments, or the denial of praying to saints.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_19",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The description says Divine Principle commands leaving fallen Christendom for God's restored church under the True Parents, directly matching separation to join the one restored body.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_02",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The description says water baptism is preparatory, not saving, while spiritual rebirth comes through Christ. It supports baptism's non-necessity for salvation but not the stronger claim that it is purely inward or entirely unnecessary.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_03",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "The inferred basis says practice centers on the Holy Wine and Blessing rather than water baptism, from which non-practice is inferred. That premise is plausible but unsourced and does not establish that water baptism is never practiced for anyone.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_05",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "The inferred basis cites singing, clapping, and testimony as characteristic practice, but gives no source and does not establish a normative 'should be' expectation or cover shouting, weeping, and dancing.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The description says Divine Principle upholds the Second Commandment's prohibition of divine images, excluding all religious images of God. That directly matches strict avoidance of visual depictions of the divine.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_08",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "The basis merely asserts that Unification practice is continuationist, expects gifts, and avoids disorder, without any source or supporting premise. It states the selected answer more than it argues for it.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The description affirms Mary's later children and ordinary human status without Marian devotion. That directly supports the selected answer; her being 'not the Mother of God' and not prayed to is covered only by the absence of devotion.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "The inferred basis says Unificationists honor departed believers and pray for ancestors, yet do not invoke Mary or saints as intercessors. It supports non-invocation but conflicts with 'no special reverence' and never addresses their conscious presence with Christ.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "The inferred basis spiritualizes rapture and tribulation into restoration-age struggles rather than physical removal. It supports rejecting a physical rapture, but 'entirely symbolic' is stronger than struggles located in restoration history, and no source is given.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The description says Divine Principle teaches immediate entry into the spirit world for growth and service while awaiting bodily resurrection, directly matching a temporary spirit-world stage of learning and service.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_07",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The description depicts hell as a temporary spirit-world condition of separation that ends in universal restoration, directly matching the temporary, remedial state leading to universal salvation.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "The inferred basis applies biblical principles through Divine Principle, reason, experience, and church guidance. Reason and experience are covered, but tradition is replaced by Divine Principle and church guidance, and no supporting source is cited.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "The inferred basis affirms an old cosmos and God's direct creation while rejecting unguided evolution. It matches old-universe special creation but not clearly a rejection of common descent or macro-evolution, and it cites no source.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "The inferred basis permits military service reluctantly to restrain evil and invokes just-war reasoning. It closely matches the selected answer but remains an unsourced assertion rather than evidence from Moon's writings or church teaching.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The description says Divine Principle and family teaching treat homosexual attraction and acts as disorder contrary to creation order. This supports both being disordered, though 'inherently sinful' and culpable desire go beyond the wording and family teaching is not separately cited.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The description says Divine Principle harmonizes Scripture with science, treating Genesis symbolically and miracles as natural processes. That directly supports the harmonization answer, though 'both are true' is implied rather than stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "direct",
+      "flags": ["partial_coverage", "citation_mismatch"],
+      "rationale": "The description says Divine Principle defines faith as believing 'the new truth,' true worship and building God's kingdom. That supports true worship and believing truth, but 'new truth' is not orthodox doctrine and confessions are unmentioned.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "Nine items rely solely on unsourced reviewer inference; most cover the chosen stance only partially. Primary Divine Principle descriptions generally match direct answers, with recurring minor gaps around exclusivity, stronger wording, or secondary clauses. Two items (E19, E21) rest on bare or partly conflicting assertions."
+}

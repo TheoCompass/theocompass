@@ -1,0 +1,278 @@
+{
+  "role": "evidence",
+  "denomination_id": "DENOM_035",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Both the CCC and Christ Our Pascha explicitly confess one God in three distinct, equal persons—Father, Son, and Holy Spirit—covering the single selected option directly.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "CCC 50–141 and the UGCC catechism both explicitly teach that Scripture and Tradition form one deposit interpreted by the Church's teaching office, directly matching the selected option.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Both catechisms teach divine authorship and inerrancy for salvation's truth, but the option's stronger claim that every original word perfectly conveys the message is only partly reflected.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "CCC 65–73 explicitly states public revelation ended with Christ and the apostles while private revelations may still occur; the UGCC catechism confirms revelation completed in Christ without new public revelation.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_09",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "CCC 85–90 assigns authentic interpretation of Scripture to the living magisterium, and Christ Our Pascha places definitive interpretation in the bishops' teaching office; both directly support the selected option.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_03",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "CCC 599–623 presents Christ's death as atoning sacrifice, satisfaction and victory over death; Christ Our Pascha adds the defeat of death and restoration of human nature, covering all three selected options.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_06",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "CCC 1987–2016 teaches grace preceding and enabling human cooperation, and the UGCC catechism describes salvation as gift with freedom healed by grace; both explicitly support God's initiative and cooperation.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_07",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "CCC 1987–1995 describes justification as inward transformation through faith working in love, and the UGCC catechism describes sharing God's life as lifelong growth; both selected options are explicitly covered.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_08",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "CCC 1987–2016 lists faith working through love, sacraments, repentance and perseverance, while the UGCC catechism names baptism, faith, repentance and sacramental life; together they cover every element of the selected option.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_14",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "CCC 841–848 explicitly affirms Christ as the sole Savior while teaching that those invincibly ignorant of the Gospel may be saved through grace; this directly matches the single selected option.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "CCC and the UGCC catechism explicitly support the visible Body of Christ and Eucharistic communion of local churches; Orientalium Ecclesiarum adds equal dignity of rites, though the bishop-centered local-church formula is only indirectly covered.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "CCC 861–862 teaches that episcopal succession from the apostles transmits Christ's mission, and the UGCC structure page cites apostolic order; the third citation praises fidelity generally, and sacramental validity is only implied.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "CCC 970 and 1544–1553 teach Christ's unique mediation exercised through the ordained priesthood and saints' intercession; the UGCC catechism confirms sole mediatorship with sacramental and Mary/saintly intercession.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_19",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "CCC 811–822 states that schism is a grave sin while noting varying personal guilt; Orientalium Ecclesiarum rejects separation, and Christ Our Pascha likewise warns against schism, supporting the option directly.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_02",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "CCC 1213–1228 and the UGCC catechism explicitly teach that baptism confers new birth and forgiveness of sins; the specific 'moment the water is applied' is a small contextual step not spelled out.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_03",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "CCC 1252 explicitly teaches baptism of infants shortly after birth and of adults after profession of faith and preparation; the UGCC catechism likewise teaches infant and adult-convert baptism.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "CCC 1066–1075, 1156–1162 and Orientalium Ecclesiarum praise liturgical ritual, music, signs and Eastern liturgical wealth; they support reverence and objective content but not the claim that emotion is discouraged.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "CCC 1159–1162 and Christ Our Pascha explicitly support honoring and venerating images, especially icons, but neither citation mentions any avoidance of statues, leaving that defining half unsupported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "citation_mismatch"],
+      "rationale": "The CCC citation mentions liturgy and prayer for healing, and the UGCC catechism allegedly lists the seven gifts rather than charismatic gifts; neither states prophecy, tongues or healing remain active, so support is thin.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "CCC 487–511, 2673–2679 and Christ Our Pascha explicitly affirm Mary's Immaculate Conception, divine motherhood, perpetual virginity and invocation; all four elements of the selected option are directly covered.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_21",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "CCC 956–958 teaches that heavenly saints intercede for the pilgrim Church and may be asked for prayers while God alone is worshiped; the UGCC catechism confirms their intercession and liturgical honor.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_02",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "CCC 668–677 places the kingdom's consummation after the Church's final trial, and the UGCC catechism awaits Christ's return rather than a pre-tribulational rapture; both support endurance, though 'literal future period' is not spelled out.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "CCC 1021–1030 explicitly teaches particular judgment immediately at death, and the UGCC catechism confirms it alongside prayer and commemoration; heaven or temporary purification is supported only implicitly, leaving a modest gap.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "CCC 1033–1037 explicitly teaches hell as eternal separation and conscious, irrevocable loss rather than annihilation, and the UGCC catechism affirms eternal judgment and eternal loss; the selected option is directly covered.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "CCC 1776–1794 and 1954–1960 ground conscience and moral judgment in the natural law God inscribed in human nature; Christ Our Pascha adds guidance by Church teaching and Gospel.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_05",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "CCC 337–344 leaves evolution's mechanism open while affirming God as Creator and direct creator of each soul; the UGCC catechism's catechetical six days only gestures at both options, so support is partial and indirect.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "CCC 2307–2317 explicitly permits legitimate defense and just war only under strict moral conditions, rejecting aggressive violence; the UGCC catechism confirms the prohibition of unjust killing and legitimate public authority.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "CCC 2357–2359 calls homosexual acts intrinsically disordered while urging respect for those inclined; neither citation explicitly states that attraction itself is not sinful, so that part of the option is inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "CCC 101–114 and Christ Our Pascha explicitly teach that Scripture uses ancient literary forms and teaches saving truth without error, supporting the first option; harmonization with science follows only by implication.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "CCC 1066–1075 presents the liturgy as summit and source of the Church's life where grace comes through sacraments; Christ Our Pascha describes Christian life through Holy Mysteries, prayer and worship, directly matching the option.",
+      "reviewer_confidence": "high"
+    }
+  ],
+  "overall_notes": "Most items have explicit support from the Catechism of the Catholic Church and Christ Our Pascha. Partial or weak coverage appears on WOR_05, WOR_06, WOR_08, ESC_02, ESC_06, ETH_05, ETH_09, MET_03 and SCR_02, where one element exceeds or is absent from the summarized citations."
+}

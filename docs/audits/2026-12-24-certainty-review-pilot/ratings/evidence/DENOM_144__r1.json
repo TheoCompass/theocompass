@@ -1,0 +1,278 @@
+{
+  "role": "evidence",
+  "denomination_id": "DENOM_144",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "BF&M 2000 Article II explicitly confesses one eternal triune God, Father, Son and Holy Spirit, equal in nature and attributes, directly matching the single selected trinitarian option.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The official confession names Scripture as God's revelation and the supreme standard by which all conduct and creeds are tried, directly supporting Scripture as the completely trustworthy final authority.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "BF&M 2000 calls Scripture divinely inspired, wholly true and trustworthy, and the 2012 resolution upholds full inerrancy; together they directly support every word being God-guided without error.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The FAQ leaves spiritual gifts to churches, the 1975 resolution and BF&M discuss the Spirit's work but never state that prophecy and tongues ceased while miracles continue; the cessationist stance is inferred from silence and context.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "BF&M 2000 makes Scripture the supreme standard and denies any human office binds the church, supporting individual interpretation; the local community's collective discernment is not stated in the cited descriptions, only implied.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_03",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "BF&M 2000 explicitly presents Christ's substitutionary death as the basis of salvation, satisfying divine justice for sinners, which directly matches the penal-substitution option covering the legal penalty and wrath.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_06",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "silence_basis",
+      "flags": [],
+      "rationale": "Two official sources explain that the convention does not impose one soteriological system: BF&M Article V deliberately allows Calvinist and non-Calvinist readings, and the FAQ leaves the sovereignty-freedom question open. This credibly grounds the recorded silence.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_07",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "BF&M 2000 Article IV directly describes justification as God's gracious provision for sinners who repent and trust Christ alone, but the cited description does not address the permanence or cannot-be-lost element of the selected option.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "BF&M 2000 calls sinners to repentance and faith and places baptism and the Lord's Supper after salvation, confirming rather than causing it; this directly supports salvation through personal faith and inward repentance alone.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_14",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "BF&M 2000 explicitly affirms Christ as the only way of salvation and calls all people to faith and repentance, but it does not address the option's further claim that no post-death opportunity exists.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "BF&M 2000 Article VI describes the church as a local assembly of baptized believers, gathered by profession of faith, and also the body of the redeemed; this directly supports the gathered, voluntary believers model.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_09",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "BF&M 2000 Article VI declares each church autonomous under Christ without episcopal hierarchy, and the SBC Constitution shows voluntary congregational cooperation; together they directly support rejecting any required unbroken succession of bishops.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_10",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "BF&M 2000 explicitly affirms Christ alone as mediator and the priesthood of every believer with direct access to God, and the committee report grounds access in Christ rather than clergy, directly covering the selected option.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_19",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_overreach"],
+      "rationale": "The cited BF&M and Constitution passages establish voluntary cooperation and that churches may withdraw over principle, but they do not state that separation is required when doctrinal error is taught; the obligation is an inference beyond the text.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "BF&M 2000 Article VII calls baptism an act of obedience symbolizing faith in the crucified and risen Saviour, and the SBC FAQ states baptism does not save but is public testimony, directly supporting the option.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_03",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "BF&M 2000 Article VII defines baptism as immersion of a believer following profession of faith, and the SBC FAQ states the proper subject is a believer who has consciously trusted Christ, not infants; both directly support the option.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated", "single_source"],
+      "rationale": "The sole citation is an inferred generalization about Baptist worship practice, with no written source, document or argument supporting the premise; the description merely restates the selected option's structured-yet-sincere stance.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_06",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated", "single_source"],
+      "rationale": "The sole citation is an inferred summary of Baptist worship practice with no written source or supporting premise; it simply restates the selected option's decoration-versus-devotion distinction without demonstrating why Baptist practice yields it.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_08",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The FAQ, 1975 resolution and BF&M indicate caution about normative tongues and prophecy and no promised sign gifts, but none explicitly states the gifts ceased with the apostles; the two selected options' strong cessationist claims are inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "BF&M 2000 affirms the virgin birth and Jesus' humanity, touching Mary's honor, but the cited sources do not state she had later children or was never prayed to; those claims rest mainly on an unsupported Baptist-practice inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "BF&M 2000 is cited as teaching prayer to God alone and that the departed do not mediate grace, supporting the no-special-reverence clause; the option's claim that departed saints are conscious in God's presence is not addressed by the cited description.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach", "single_source"],
+      "rationale": "The citation is an inference that explicitly concedes BF&M 2000 does not teach pretribulation timing; the gap is filled by a bare appeal to popular SBC dispensationalism, with no cited evidence for that premise or the seven-year scheme.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "BF&M 2000 states that at death the souls of the redeemed enter Christ's presence while awaiting bodily resurrection, directly supporting immediate conscious presence with God and implying no further purification is needed.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_07",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "BF&M 2000 describes hell as eternal punishment for the unregenerate, supporting the eternal condemnation element; the option's more specific claim of conscious suffering is not stated in the cited description, leaving a minor gap.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "BF&M 2000 Article I makes the Bible the supreme standard for conduct, creeds and religious opinion, directly grounding ethics in Scripture; however, the strong claim that explicit commands alone suffice for every ethical situation goes beyond the description.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "BF&M 2000 supports direct divine creation but leaves earth's age unstated; the young-earth six-day claim rests only on an inferred, unsourced statement about many Southern Baptists. The packet also selects the incompatible old-universe option without reconciling them.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "BF&M 2000 calls governments to restrain evil and permits believers' military service in a just cause, while the 2024 resolution explicitly affirms just-war constraints; together they directly support service only under strict conditions of justice.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "BF&M 2000 teaches marriage as one man and one woman and grounds sexual ethics in Scripture, which supports condemning same-sex acts; the selected option's further claim that same-sex attraction itself is culpable sin is not stated in the citation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "BF&M 2000 insists Scripture is wholly true and trustworthy and the supreme standard for faith and conduct, and the 2012 inerrancy resolution upholds its full truthfulness in history and science; both directly support the option.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "MET_04",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "BF&M 2000 presents the Christian life as repentance toward God, faith in Christ, discipleship and witness among the nations, directly supporting a personal relationship with Jesus expressed in making disciples of all nations.",
+      "reviewer_confidence": "high"
+    }
+  ],
+  "overall_notes": "Official BF&M 2000 and SBC resolutions give explicit support for most items. Weakest are inferred-only items (WOR_05, WOR_06, ESC_02) resting on unsupported generalizations, and multi-option items where one clause is not stated (ETH_05, WOR_08, WOR_20)."
+}

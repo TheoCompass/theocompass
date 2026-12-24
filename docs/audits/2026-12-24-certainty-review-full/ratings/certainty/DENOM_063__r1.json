@@ -1,0 +1,265 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_063",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Both the parish statement and the theology introduction confess God as Trinitarian, one being in three distinct, equal divine persons. The dossier shows uniform Armenian teaching with no qualification or dissent.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The parish statement and historical study both present Holy Tradition and the Creed as the authoritative apostolic faith, describing Scripture and Tradition as one inseparable authority. No contrary signal appears, though both are secondary summaries.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Leaning",
+      "flags": [
+        "thin_context",
+        "scope_or_qualification"
+      ],
+      "rationale": "Only a historical study mentions Scripture as divinely inspired apostolic teaching; it does not specify verbal inerrancy or distinguish faith and salvation from history and science. The two-part recorded answer is thinly attested.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Leaning",
+      "flags": [
+        "thin_context",
+        "inference_only"
+      ],
+      "rationale": "A single unsourced summary states the Church knows no new public revelation after the apostles. It does not address private guidance, so the second half of the combined stance rests on an unattested inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Both sources place Scripture's interpretation within Holy Tradition, the Creed and early councils. The parish statement and Creed Archive summary consistently attribute interpretive authority to the early Church's common faith, though neither details the exact mechanism.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Pretty Sure",
+      "flags": [
+        "thin_context"
+      ],
+      "rationale": "The parish statement of faith presents the cross as both victory over death and healing of human nature. This is clear support for the combined dual answer from a single secondary witness.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Pretty Sure",
+      "flags": [
+        "thin_context"
+      ],
+      "rationale": "A single summary asserts Armenian theology affirms grace as primary while the human will cooperates, rejecting strict predestination. This directly matches the selected option but rests on one unattributed sentence.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Pretty Sure",
+      "flags": [
+        "thin_context"
+      ],
+      "rationale": "One summary says Armenian soteriology prefers healing, deification and mercy to forensic accounting, with justification worked out in the sacraments. This closely matches the lifelong healing option, though only a single concise source is on file.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The parish statement explicitly ties salvation to faith in Christ together with baptism, communion and active love. The single secondary witness clearly matches the recorded answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Pretty Sure",
+      "flags": [
+        "thin_context"
+      ],
+      "rationale": "One summary says the Armenian Church confesses Christ as sole Saviour while trusting God's mercy toward those who do not know Him. It attests both halves, but offers no articulation of the sincere-seeker condition.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The official overview presents the Church as one holy, catholic and apostolic body, while the ecclesiology article describes a visible communion of local churches. Together they cover both selected options from the combined answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Pretty Sure",
+      "flags": [
+        "thin_context"
+      ],
+      "rationale": "One summary states the Armenian Church claims apostolic succession through Thaddeus and Bartholomew, insisting that unbroken episcopal lineage makes it truly apostolic. The requirement is clearly implied, though only a single concise source is present.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Pretty Sure",
+      "flags": [
+        "scope_or_qualification",
+        "thin_context"
+      ],
+      "rationale": "The parish sacraments page explains Christ mediating grace through the ordained priesthood. It does not mention prayers of departed saints, leaving part of the combined answer unattested by the dossier.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Leaning",
+      "flags": [
+        "thin_context",
+        "scope_or_qualification"
+      ],
+      "rationale": "One summary says separation is justified when a church abandons the apostolic faith. It does not state that this is the only grounds or that abandonment must destroy Gospel, baptism and communion, so the strict conditions are only partially supported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Pretty Sure",
+      "flags": [
+        "scope_or_qualification"
+      ],
+      "rationale": "The parish statement teaches baptism as sacramental new birth that washes away sin and incorporates believers into Christ. It does not address the exact timing at the moment the water is applied, though the core claim is clearly present.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The parish sacraments page sets out the Church's practice of baptizing infants of believers and adult converts. Both groups named in the recorded answer are explicitly supported by this single witness.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Pretty Sure",
+      "flags": [
+        "scope_or_qualification"
+      ],
+      "rationale": "Two summaries describe Armenian worship as structured, liturgical and reverent, placing objective sacramental devotion above personal spontaneity. Neither explicitly says outward emotional displays are discouraged or that feeling is excluded.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Leaning",
+      "flags": [
+        "thin_context",
+        "scope_or_qualification"
+      ],
+      "rationale": "The parish statement only grounds devotion in Holy Tradition authorizing veneration of icons and saints. It does not mention veneration of flat images specifically or the avoidance of statues, leaving the distinctive claim thinly attested.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Pretty Sure",
+      "flags": [
+        "thin_context",
+        "scope_or_qualification"
+      ],
+      "rationale": "One summary states charismatic tongues and prophecy are marginal in Armenian spirituality rather than actively expected. Miracles and healing are not addressed, so the softened clause that God may still act is not independently supported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Pretty Sure",
+      "flags": [
+        "scope_or_qualification"
+      ],
+      "rationale": "The parish statement presents Mary as Mother of God and ever-virgin, honored in liturgy and devotion. The assertion that she was born with ancestral sin is not addressed in the dossier.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The parish statement describes the communion of saints and Mary's intercession as part of Armenian belief and worship. Honoring saints and asking for their prayers is clearly indicated, though with one secondary witness.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The parish statement sets out Armenian eschatology where tribulation belongs to the Church's present pilgrimage rather than a pretribulational rapture. This directly supports the recorded denial of rapture.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Leaning",
+      "flags": [
+        "thin_context",
+        "scope_or_qualification"
+      ],
+      "rationale": "One summary says the Church prays for the dead on seventh and fortieth days, trusting souls rest in hope and foretaste ahead of resurrection. It does not mention a testing journey or aerial toll houses, leaving those details unattested.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Pretty Sure",
+      "flags": [
+        "scope_or_qualification"
+      ],
+      "rationale": "One summary says Armenian theology holds hell eternal for the impenitent yet stresses divine mercy and hope of restoration without defining universalism. The recorded eternal conscious condemnation is present but qualified by that tension.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Pretty Sure",
+      "flags": [
+        "scope_or_qualification"
+      ],
+      "rationale": "The parish statement grounds Armenian ethics in Holy Tradition, conscience and the Church's moral guidance. It does not articulate an innate universal moral order knowable by reason, leaving part of the option unaddressed.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Leaning",
+      "flags": [
+        "thin_context",
+        "scope_or_qualification"
+      ],
+      "rationale": "One summary says Armenian tradition reads Genesis allegorically and allows ancient cosmology and scientific accounts of origins. It affirms God as Creator but does not state that God guided evolution.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Leaning",
+      "flags": [
+        "thin_context",
+        "scope_or_qualification"
+      ],
+      "rationale": "One summary says Armenian tradition permits military service for national defense while prizing peace and honoring soldier-martyrs. It does not mention just-cause, legitimate-authority, last-resort or just-conduct conditions, so the stated criteria are unattested.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "One summary states the Armenian Church teaches marriage between man and woman, chastity outside it, rejects same-sex unions, and treats attraction as temptation. This directly matches both parts of the recorded answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "One summary says Armenian exegesis prefers allegory and divine condescension to literalistic concordism, reading Genesis through tradition. This supports the accommodated ancient-worldview reading, though it does not directly address historical or scientific errors.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The parish sacraments page and Creed Archive summary both describe Armenian Christianity as participation in seven sacraments and liturgical worship, receiving grace through rites. Converging secondary attestation gives a uniform and clear picture.",
+      "reviewer_confidence": "high"
+    }
+  ],
+  "overall_notes": "Many stances are strongly attested by parish and summary sources; distinctive details (toll houses, just-war criteria, statues, verbal inerrancy) are thinly supported."
+}

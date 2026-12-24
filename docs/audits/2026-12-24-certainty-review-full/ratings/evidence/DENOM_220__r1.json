@@ -1,0 +1,278 @@
+{
+  "role": "evidence",
+  "denomination_id": "DENOM_220",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The two Wikipedia summaries explicitly report a historic Trinitarian confession and creedal orthodoxy, directly covering the single selected option. Both are credible secondary overviews, though neither is an official primary text.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["inference_unstated", "partial_coverage"],
+      "rationale": "The summaries link BEC to creedal tradition alongside biblical authority and a Scripture-plus-tradition liturgy, but neither states that Scripture and tradition are one inseparable, equal authority. That equality is the reviewer's inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["inference_unstated", "partial_coverage"],
+      "rationale": "The cited overviews attest evangelical trust in inspired, trustworthy Scripture and an evangelical confession, but do not state verbal plenary inerrancy or that every word is errorless. The stronger selected wording is inferred from evangelical affiliation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["inference_unstated", "partial_coverage"],
+      "rationale": "The sources document Pentecostal roots and continuing charismatic ministry, which supports continuation of prophetic gifts. Neither states that modern prophecy is fallible or must be tested against Scripture, leaving an important part of the option inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["inference_unstated"],
+      "rationale": "The summaries report appeal to early catholic creeds and episcopal tradition in interpreting Scripture, which supports tradition's role. They do not explicitly make the common agreement of the early Church the definitive interpretive authority, so the specific stance is inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The first summary explicitly attributes to BEC a victorious atonement defeating death and evil, and the second situates it in the Christus Victor tradition. Support is direct but rests on secondary encyclopedia summaries rather than official texts.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Both summaries describe grace-initiated salvation that requires human cooperation, with the second naming sacramental synergism. This covers the selected synergist option explicitly, though the evidence remains secondary and broad rather than a detailed doctrinal statement.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "One summary describes inward renewal and holiness alongside sacramental life; the other supplies the theosis-centred spirituality. Both selected options are covered, but the liturgical and Pentecostal framing is generic, so the precise justification doctrine is only broadly attested.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The sources list seven sacraments, an evangelical conversion emphasis, and a sacramental system requiring faith, baptism and Eucharist. Those cover most components directly; active love and ongoing repentance are not explicitly attested in the recorded descriptions.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["inference_unstated", "partial_coverage"],
+      "rationale": "The obituary attests conversion-focused mission and evangelism, and the archdiocese summary describes explicit faith among converts. Neither establishes that conscious faith is the only path or that no post-death opportunity exists; exclusivity is inferred from missionary practice.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Wikipedia overviews report an episcopal, hierarchical structure and BEC's self-identity as Christ's body. That supports a visible institutional self-understanding, though the global scope and single-society claim are attested only at a general secondary level.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["inference_unstated", "partial_coverage"],
+      "rationale": "The official biography presents a 2003 consecration establishing episcopal lineage, and the obituary reports a succession claim. Neither shows that BEC requires an unbroken apostolic chain for valid sacraments, and the 2003 consecration makes the claim's strength questionable.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["inference_unstated", "partial_coverage"],
+      "rationale": "The summaries indicate an ordained priesthood, saints' devotion, and priestly mediation within the Syriac-Anglican liturgy. They do not explicitly state the composite claim that Christ uniquely mediates through priests and heavenly saints; that doctrinal framing is inferred from liturgical practice.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_19",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "indirect",
+      "flags": ["citation_mismatch"],
+      "rationale": "The citations describe BEC's episcopal self-understanding as continuing the apostolic church rather than separating. They do not address the criteria for legitimate separation from another church body, so the selected conditions for separation are unsupported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Wikipedia summaries explicitly list baptism among BEC's sacraments as conferring new birth and remission of sins, and describe baptismal regeneration retained in its hybrid liturgy. That directly covers the selected option, although only secondary encyclopedia sources are cited.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_03",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "One summary explicitly states that BEC administers infant baptism and converts' baptism; the second places its rite among paedobaptist episcopal churches. The practical practice is directly attested, though the sources remain secondary and give no rationale.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_05",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The summaries report a structured episcopal liturgy joined to evangelical warmth and ordered, lively worship. This directly supports both components, heartfelt sincerity and structured order, though the evidence is general secondary description rather than a statement of worship norms.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The first summary describes veneration of icons or flat images without statues; the second links this to Eastern icon veneration. The icon-veneration element is explicit, while avoidance of statues is attested only by the recorded summary's phrasing, with no official text.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Both summaries describe BEC's Pentecostal roots and continuing charismatic gifts alongside episcopal order and liturgy. Continuation is directly attested; the specific requirement of careful evaluation and structured biblical order is only implied by references to ordered liturgy.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The sources attest Marian devotion, the title Theotokos, and perpetual virginity. Neither addresses her birth with original sin or the absence of an immaculate conception, so a central distinguishing element of the selected option lacks cited support.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The summaries report invocation of Mary and the saints as intercessors in BEC's catholic-style liturgy and Syriac devotional practice. That explicitly supports the selected option's honored intercessor stance, though the evidence consists of secondary overviews rather than a primary statement.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "indirect",
+      "flags": ["inference_unstated", "other"],
+      "rationale": "The recorded descriptions argue from silence: general catholic eschatology and an obituary that omits dispensational rapture teaching. Omission does not establish denial of a pretribulational rapture or the view that tribulation is the Church's ongoing experience.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["inference_unstated", "partial_coverage"],
+      "rationale": "The sources vaguely suggest prayer for the dead and an intermediate state journey toward heavenly foretaste. They do not attest the specific testing, aerial toll houses, or the living's prayerful aid described in the option; that detail is supplied by inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The first summary reports acceptance of eternal judgment and hell; the second explicitly places BEC among traditions affirming eternal conscious punishment for the wicked. Both directly cover the selected option, though only secondary encyclopedic descriptions are cited.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["inference_unstated", "partial_coverage"],
+      "rationale": "The summaries characterize BEC's ethics as church-guided and sacramental within catholic moral theology. They do not attest a universal moral order knowable by reason or conscience as the primary source, so a key premise of the selected option is inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "indirect",
+      "flags": ["inference_overreach", "inference_unstated"],
+      "rationale": "Neither source states BEC's view on creation's age or six literal days. The obituary links the founder to literalist evangelical missions and the other says Pentecostal-evangelical origins typically hold young-earth creation; this is association, not direct evidence.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["inference_unstated"],
+      "rationale": "The sources assert that BEC's moral teaching is catholic in substance and include just-war conditions, and the second places ethics within Syriac-Anglican teaching on lawful warfare. This is explicit but sweeping secondary characterization, with no official BEC statement or detail on the strict conditions.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["inference_unstated", "partial_coverage"],
+      "rationale": "The summaries report traditional sexual ethics condemning same-sex acts and a conservative evangelical ethos. They do not establish the stronger claim that same-sex attraction itself is inherently sinful and culpable; that extension beyond acts is the reviewer's inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["inference_unstated", "partial_coverage"],
+      "rationale": "The summaries indicate trust in Scripture's historical and scientific accuracy and literalist hermeneutics, which broadly supports the option. However, the claim that no errors exist and that conflicts stem from flawed modern science is a stronger, specific position not stated in the recorded source descriptions.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "One overview links a life centred on liturgical rites with an evangelical mission body; the other connects disciple-making with sacramental liturgical life. Both selected options are covered, though this synthesis is broad secondary characterization rather than explicit statement about the Christian life's primary focus.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "All thirty assessments rest on secondary encyclopedia or obituary descriptions. General doctrines are attested explicitly, but many specific positions rely on reviewer inference from broad catholic or evangelical identity, and two items argue from silence."
+}

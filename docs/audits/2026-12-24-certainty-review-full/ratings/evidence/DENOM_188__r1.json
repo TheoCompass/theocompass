@@ -1,0 +1,278 @@
+{
+  "role": "evidence",
+  "denomination_id": "DENOM_188",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Both cited General Conference declarations explicitly affirm one eternal triune God as Father, Son and Holy Spirit; the Trinitarian wording directly covers the selected answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Both declarations explicitly make Scripture the supreme and only infallible rule of faith and practice, directly matching the claim that it is the sole completely trustworthy authority.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The declarations say Scripture is God-inspired and its writers Spirit-guided, supporting divine guidance; however, the specific claim of every word being error-free is not clearly stated, leaving verbal inerrancy only implicit.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Both declarations explicitly state apostolic signs or extraordinary gifts ceased while God still heals and acts providentially; tongues and prayer-answered miracles are not specifically named.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_09",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Both declarations explicitly affirm the individual believer's Spirit-guided interpretation and deny any hierarchical teaching office; the first adds congregational mutual accountability without contradicting individual responsibility.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_03",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The declarations explicitly call Christ's death a substitutionary sacrifice and atoning basis of justification, supporting substitution; the penal details of bearing divine wrath and satisfying justice are not stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Both declarations explicitly teach that the Holy Spirit's grace restores or enables the will so sinners can repent and believe, directly matching the selected answer while preserving personal responsibility.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_07",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The declarations explicitly present justification as God's conditional declaration received through trusting Christ, covering most of the option; they do not state that this standing can be lost through abandoning faith.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Both declarations explicitly require personal faith and inward repentance without adding baptism or ceremonies, directly matching the selected answer that salvation rests on faith and repentance alone.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_14",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The declarations make Christ the unique Savior and require personal faith during this life, supporting exclusivity; they do not explicitly deny a post-death opportunity, which the option also asserts.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The declarations describe the church as a gathered, voluntary covenant community of believers rather than a universal institution, supporting the core answer; believer's baptism and exclusivity of membership are not stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Both declarations ground the church in apostolic faith and doctrine rather than episcopal succession, explicitly rejecting an unbroken bishop's line as necessary; the selected answer is directly matched.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_10",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Both declarations explicitly affirm Christ as sole mediator and direct access to God through him, rejecting any ordained priestly intermediary; this directly matches the selected answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_19",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The declarations permit withdrawal from churches teaching serious error and call believers to leave bodies endorsing theological error; required rather than permitted separation, and toleration of error, are only partially supported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Both declarations explicitly call baptism an outward sign and public testimony to salvation already received, not itself the means of salvation, directly matching the selected answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_03",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Both declarations explicitly restrict baptism to believers who consciously repent and profess faith, describing believer's baptism after personal repentance; the selected answer is directly covered.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Both declarations explicitly value heartfelt, reverent worship while insisting that truth, Scripture and orderly conduct govern emotion, directly matching the option that feelings are welcome but not controlling.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_06",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The declarations explicitly allow visual art only as decoration or illustration while excluding images from devotional practice and prayer, directly covering both halves of the selected answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_08",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The declarations disclaim present-day apostles and prophets and treat extraordinary gifts as not ordinarily expected while allowing God's healing; speaking in tongues and active pursuit are not specifically addressed.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The declarations affirm Mary as virgin mother and reject prayer or veneration directed to her; they say nothing about her having other children or being merely an ordinary mother, leaving an important part of the option unsupported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Both declarations explicitly teach that the dead are unconscious until resurrection and cannot intercede, excluding departed saints from present ministry; the selected answer is directly matched.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_02",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Both declarations place Christ's visible second coming after the church's future tribulation and reject a pretribulation rapture, directly matching the selected answer that the church endures the entire tribulation.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_06",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Both declarations explicitly affirm unconscious soul sleep until the bodily resurrection and deny conscious fellowship with Christ between death and resurrection, directly matching the selected answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_07",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Both declarations explicitly teach annihilation and complete destruction of the unrepentant rather than eternal conscious torment, directly matching the selected answer that the wicked cease to exist.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Both declarations explicitly identify Scripture, including its commands and principles, as the sole rule for ethics, excluding natural reason and church tradition as alternative sources; the selected answer is directly covered.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_05",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Both declarations explicitly affirm recent, literal six-day creation, a young earth and the special creation of humanity as historical fact, directly matching the selected young-earth answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_06",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Both declarations explicitly leave military participation to individual conscience without imposing a church-wide war ethic, while urging peace; the selected answer permitting service or refusal according to conscience is directly covered.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_09",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Both declarations explicitly treat homosexual desire or orientation and conduct as sinful or disordered and uphold heterosexual marriage, directly covering both attraction and acts in the selected answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "MET_03",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Both declarations explicitly affirm Scripture's scientific and historical accuracy, treating Genesis as factual history and rejecting critical or symbolic readings; the selected answer is directly covered.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "MET_04",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Both declarations describe the Christian life as personal faith and relationship with Christ expressed through evangelism and disciple-making, directly matching the selected answer's personal knowledge and global mission.",
+      "reviewer_confidence": "high"
+    }
+  ],
+  "overall_notes": "Two General Conference declarations closely track most answers. Weakest is WOR_20, where Mary's other children are unsupported. SCR_02, SAL_03, SAL_07, SAL_14, CHR_01, CHR_19, WOR_08 and SCR_07 contain subclaims covered only implicitly."
+}

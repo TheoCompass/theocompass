@@ -1,0 +1,218 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_005",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Irenaeus, Eusebius and the Wikipedia survey all attest Ebionite adoptionism and rejection of the virgin birth, but the profile notes a second group accepting the virgin birth, so the stance is not uniform.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Not Sure",
+      "flags": ["body_may_not_address_question", "thin_context"],
+      "rationale": "The dossier attests acceptance of Matthew, rejection of Paul and binding Mosaic Law, but says nothing about a divinely appointed messenger whose writings authoritatively interpret Scripture.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "Only one inference-only excerpt claims their binding sectarian Bible makes plenary verbal guidance the most probable view of inspiration; no source directly addresses verbal inerrancy or the precise mechanism described.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The sole excerpt reasons from silence that no witness claims gifts ceased and concludes occasional gifts likely; this is a speculative inference, with no direct Ebionite teaching on supernatural gifts.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Not Sure",
+      "flags": ["body_may_not_address_question", "thin_context"],
+      "rationale": "Both excerpts describe Law observance and rejection of Paul, not who authoritatively interprets Scripture. The dossier offers no basis for a divinely chosen messenger or governing body as definitive interpreter.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The single excerpt infers a martyr's witness of love rather than sacrifice because their Gospel ends before the Passion. This is an indirect inference about the cross, not attested Ebionite teaching on its meaning.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "One inference-only excerpt moves from Jesus's obedient adopted humanity and Law observance to the conclusion that God enables and rewards cooperation with grace, without any direct Ebionite statement on sovereignty and free will.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Irenaeus and Eusebius strongly attest circumcision and Law observance as necessary, and Jesus as a man justified by virtue, but the foundational-grace element is not explicitly documented; the composite still fits their practice.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Eusebius reports the Mosaic Law as necessary for salvation, a lifelong obedience following confession of Jesus as Messiah, and Irenaeus confirms circumcision and Law keeping; this closely matches initial faith plus perseverance.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "One excerpt binds salvation to conscious allegiance to Jesus as Messiah together with circumcision and Torah keeping; this supports exclusive faith in Christ, though the added Torah requirement qualifies the selected option.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The single excerpt is an inference that their self-understanding as the poor covenant community fits a visible body with an invisible elect; no source states this ecclesiology, so the dossier is thin.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The sole excerpt infers normative unbroken succession from James as first bishop and his relatives as successors, while noting Gentile churches fell outside it; the qualification about God working outside the line is not directly attested.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "One inference-only excerpt notes they honored Jesus as human Messiah rather than divine high priest, had no saints or priests, and prayed directly to God; it does not clearly establish Christ alone as mediator.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The single excerpt infers that Ebionite separation from Gentile Christianity rested on doctrinal grounds, including rejection of Paul and insistence on circumcision and Law; it does not directly articulate a rule about tolerated significant error.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "Epiphanius reports excessive ritual washings, and the excerpt infers these likely conveyed forgiveness to the repentant alongside circumcision and Law observance; the specific claim that baptism has no power in itself is not addressed.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "The single inference-only excerpt points to adult converts and repeated ritual baths, suggesting accountable believers making a profession, but it also notes household circumcision complicates infant practice; no direct statement on baptismal recipients exists.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The single excerpt infers from synagogue-pattern worship that emotion was valued within an ordered, Law-governed context rather than replacing it; this is an indirect inference, not documented teaching on emotion in worship.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The sole excerpt argues from their insistence on circumcision, Sabbath, kashrut and the Mosaic Law that the second commandment excluded icons and statues; the reasoning is contextual inference, but the Law-observance basis is well attested.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "One inference-only excerpt argues that a Torah-centered piety produced no new prophets or scriptures, so spiritual gifts were not expected though God could still act; this reasoning from absence is thin and not direct teaching.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Irenaeus, Eusebius, Wikipedia and the Catholic Encyclopedia all attest Ebionite denial of the virgin birth and natural parentage, though the profile notes a second group accepted the virgin birth, so the stance is not uniform.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The sole excerpt infers from Ebionite monotheism, human Messiah Christology and honor for James that they prayed only to God and did not invoke Mary or saints; this is a contextual inference, not a documented rejection of such devotion.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The sole excerpt infers from Jewish apocalyptic expectation and the Roman-Jewish war that no Church removal before tribulation was posited; this is reasoning from absence, not direct Ebionite teaching about a rapture.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The single excerpt suggests sleep until resurrection from Jewish monotheism and bodily resurrection hope, noting departed saints await that day; this is an inference from silence about any conscious intermediate state.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "One inference-only excerpt argues that their Jewish framework lacked a Greek immortal soul, so final judgment most likely means the wicked are destroyed; this is a speculative inference, with no direct Ebionite teaching on hell.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Irenaeus and Eusebius attest circumcision and Mosaic Law as binding conduct, grounding ethics in Torah's explicit commandments, though the claim that Scripture alone is sufficient apart from tradition is not directly stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The sole excerpt merely says literal Genesis reading likely yielded six-day creation and a recent world; the specific young-earth dating and modern literal-day framing are not attested in any source.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "One inference-only excerpt calls nonviolence and refusal of Roman military service probable based on their asceticism, rejection of sacrifice and Sermon ethics; this is a speculative inference, not direct Ebionite teaching on military service.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The single excerpt infers that the whole Mosaic Law bound them to the Holiness Code's same-sex ban and that Jewish morality treated such desire as disordered; the specific claim that attraction itself is culpable sin is not attested.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The sole excerpt infers from literal Law reading and a non-allegorized Hebrew Gospel that they treated biblical cosmology and history as factual; this is an indirect inference, not a direct claim about scientific or historical accuracy.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Irenaeus, Eusebius and the New World Encyclopedia attest a Law-observant, ascetic body distinct from Gentile churches and rejecting Paul, strongly supporting a life of strict separation and holiness, though the exact framing is inferred.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "DENOM_005 is an obscure sect known mainly from hostile heresiologists; core Christological and Law-observant stances are well attested, while many later, highly specific answers (eschatology, creation, ethics) rest on inference-only reasoning."
+}

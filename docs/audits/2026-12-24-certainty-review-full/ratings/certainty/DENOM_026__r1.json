@@ -1,0 +1,218 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_026",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The encyclopedia explicitly identifies the Donatists as Nicene Trinitarians, noting their schism concerned purity and sacraments rather than the doctrine of God; nothing suggests a different Trinitarian stance.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Optatus reports Parmenian arguing from Scripture and Cyprian's African tradition, with Scripture treated as supreme judge. Reason and experience as interpretive aids are not attested, leaving the selected option's full method partly supported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier describes Scripture as God's fully trustworthy oracles and binding authority, and notes Petilian resisted critical scholarship. It does not spell out verbal, plenary inspiration or inerrancy of every word, so the specific formulation is inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification", "thin_context"],
+      "rationale": "The dossier states the Donatists produced no prophets, tongues, or fresh revelation, implying prophetic gifts ceased. It says nothing explicit about miracles continuing in answer to prayer, so that half of the combined answer rests on silence.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Donatist bishops in council claimed authority to interpret Scripture and Cyprian's canons, rejecting Roman and imperial adjudication. That strongly indicates an ongoing episcopal teaching office, though exclusivity and finality of that interpretive authority are not stated directly.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier grounds this only by inference: martyr piety celebrated martyrs sharing Christ's victory over death and the devil, which the excerpt itself says implies a Christus Victor understanding. The connection is plausible and specific, but not directly stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Donatist emphasis on human responsibility to keep the Church pure, cooperating with sacramental grace, explicitly rejected both predestinarian monergism and Pelagian self-sufficiency. That strongly matches the stated synergism, although the dossier's formulation is a compressed summary.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier presents baptism in the true Church as truly cleansing and making holy, with rigorous penance maintaining purity, so justification is inward transformation. Faith expressed in love and good works is only implicitly covered by that penitential discipline.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Parmenian and Petilian tie salvation to the true Church's baptism and communion, strongly supporting the sacramental element. The excerpt does not explicitly mention faith, active love, or ongoing repentance, so those elements are inferred from the broad description.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier indicates Donatists claimed to be the sole true Church, excluding Catholics and pagans from salvation, which strongly implies no other saving path. Conscious faith in Christ before death is not the stated ground; the emphasis is communion with the pure body.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Both Optatus and Augustine report the Donatist claim to be the one true Church, Christ's body, outside Catholic communion, with Petilian calling them the Church of the saints. This clearly and consistently matches the selected answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier says Donatists insisted on a pure episcopal line through Majorinus and Donatus, rejecting Caecilian's consecration by a traditor, and claimed legitimate succession from a purified African episcopate. That strongly indicates succession claims, though 'unbroken from the apostles' is not stated explicitly.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The dossier states grace comes through Christ's true Church and its sacraments administered by pure bishops, with martyrs and saints interceding for the faithful. This matches the combined answer, though the unique mediatorship of Christ is assumed rather than argued.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Optatus reports Donatist separation from Catholic bishops accused of tolerating betrayers, and the encyclopedia describes a rigorist schism over handing over Scriptures. Separation is clearly attested; framing it specifically around tolerated doctrinal error is an inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "All three sources say Donatists held baptism confers grace only in the true Church, rejecting Catholic baptisms and rebaptizing converts. That strongly affirms baptismal grace, but the 'moment the water is applied' mechanism and the minister's role are not spelled out here.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier directly states Donatists inherited North African paedobaptism, baptizing infants of members, and that converts from Catholic communities were rebaptized as adults entering the pure Church. This clearly matches infants of believers and converting adults.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier describes gatherings following the African liturgical order of psalms, readings, and sacraments, marked by rigorist austerity rather than emotional display. That strongly indicates solemn, restrained worship, though the phrase 'centered on objective truth' is not directly attested.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Leaning",
+      "flags": ["thin_context", "inference_only"],
+      "rationale": "The evidence is an argument from absence: images played no attested role in Donatist worship, and African Christianity generally avoided cult images. That suggests an aniconic practice but does not show Donatists prescribed keeping visual depictions out of the sanctuary.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier says Donatists claimed no ongoing prophecy, tongues, or healers, locating miraculous power in the martyrs' memory. That strongly supports prophecy and tongues not being expected, though God acting today is not explicitly addressed.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier states Donatists accepted the African teaching that Mary is ever-virgin Mother of God, while their devotion centered on martyrs rather than her cult. That supports the doctrinal clauses; the specific 'not prayed to' claim is inferred from her cult's absence.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Leaning",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier evidences a central martyrs' cult with relics, shrines, and feasts, and elsewhere saints interceding, supporting departed saints' honor. But Mary's inclusion is weakly supported: the packet says Donatist devotion centered on martyrs rather than her cult, so the combined answer is partly qualified.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier says Donatists awaited final judgment without any dispensational rapture scheme, sought martyrdom, and read present persecution as tribulation already endured. No rapture is attested, but the conclusion rests on absence and a modern question's framing.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "The excerpt explicitly says martyrs were venerated as already with Christ and active intercessors, implying righteous souls enter glory immediately at death. The claim is grounded in inference from martyrs and does not state a general doctrine for all believers.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The dossier only presumes a dire fate for betrayers and Catholics outside the true Church, implying judgment rather than universal restoration. It does not state eternal conscious suffering, so the specific hell doctrine rests on a slender inference from exclusivism.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier states Donatists judged traditio and rebaptism chiefly by Scripture and Cyprian's African tradition, applying gospel purity rigorously. That matches the Scripture-and-tradition core, but reason and lived experience as ethical lenses are not attested.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context"],
+      "rationale": "The dossier says Donatists held one good God created all things and sin entered through Adam, and that A02 through A04 remain permitted alongside young-earth A01. That supports a broad permitted range, though nothing addresses dating or how firmly each view is held.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Not Sure",
+      "flags": ["thin_context", "inference_only", "body_may_not_address_question"],
+      "rationale": "The only evidence is circumcellion violence against Catholic authorities and creditors, with bishops neither blessing nor controlling it. That shows some tolerated lethal force but does not establish the church's teaching on reluctant military service to restrain evil, so the stance is genuinely unclear.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier says Donatists shared North African teaching that marriage and procreation are good, sexual purity strict, and same-sex acts condemned as sin requiring penance. That clearly supports acts being sinful; the distinction about attraction itself being non-sinful temptation is not addressed.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "The dossier shows Donatists read Scripture's threats and laws literally and made it the court of appeal, rejecting human tradition excusing betrayers. That indicates biblical literalism and trustworthiness, but scientific and historical inerrancy as described is not addressed, so the specific claim is inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The encyclopedia presents Donatism as rigorous purity, separating from betrayers and honoring martyrs as true witnesses, clearly matching strict holiness and separation. Its boundary is ecclesiastical compromise rather than secular culture generally, so the answer is strongly indicated but partly qualified.",
+      "reviewer_confidence": "high"
+    }
+  ],
+  "overall_notes": "The dossier reliably attests Donatist ecclesiology, sacramental rigor, martyr piety, and separation. Several systematic or ethical answers rest on brief summaries and inference, especially on worship images, intercession involving Mary, hell, military service, and scientific inerrancy."
+}

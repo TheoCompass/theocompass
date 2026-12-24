@@ -1,0 +1,218 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_081",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier quotes the Waldensian Confession and Synod of Chanforan as expressing Trinitarian Reformed faith, squarely matching the selected answer; one citation, but it is official confessional material with no contrary signal.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Britannica and ESDA both describe the Waldenses as treating the Bible as sole or supreme authority, directly matching the answer; two independent attestations leave no material doubt about this established teaching.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Confessional quotations show a Reformed doctrine of Scripture generally, but the dossier never states verbal, every-word inerrancy or the exact extent of inspiration; the specific wording is plausible yet not directly attested.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Leaning",
+      "flags": ["inference_only"],
+      "rationale": "The dossier reports Waldensian rejection of later rites as human inventions and their memorised Scripture, then infers revelation ended with the apostles. This is an inference from practice, not explicit teaching, and the cessationist formula is stronger than the evidence.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Quotations show the church binding itself to Reformed confessions and that barbes and synods expounded Scripture's plain sense. This supports confessional and churchly interpretation, but does not explicitly rank confessions as the definitive authority in the exact form stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The single source describes the Waldensian Confession's Reformed soteriology centring on Christ's atoning death. It supports a substitutionary atonement generally but does not explicitly state the legal penalty and divine wrath bearing that the recorded answer specifies.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The only basis offered is an implication drawn from Chanforan's alignment with Reformed theology, not an explicit Waldensian statement on election. The reasoning is plausible but speculative in its exact form, so certainty is limited.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The Confession is cited as presenting justification as God's gracious verdict received by faith alone, directly matching the core answer. The claim that this standing is permanent and cannot be lost is not addressed in the dossier.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Confessional passages tie salvation to faith alone while retaining the two sacraments as seals rather than saving works, which matches the selected answer closely; the dossier treats this as settled Waldensian teaching.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "The dossier only notes itinerant preachers calling hearers to faith in Christ alone, then says this implies conscious faith is required. It never addresses those who never hear, or any post-death chance, so the strict exclusivity is largely inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "One citation places the Confession's church within Reformed communion of Word and sacraments; another states the gathered believers formed a visible church with an invisible elect remnant. Both support the visible/invisible distinction, though the covenant-children detail is not explicit.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The sources say Waldensian barbes were ordained from within the movement, not by bishops, and that episcopal lineage was not counted necessary. This directly supports the answer, though the positive role of ordained leaders is stated only generally.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The dossier states that rejecting saint invocation and purgatory masses left Christ as sole mediator with every believer granted direct access. This is presented as the clear consequence of Waldensian polemic, though no confessional citation is given.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The sources document the Waldensians' break from Rome over the Gospel and sacraments and their Reformed alignment. This supports separation over core Gospel abandonment, but the exclusive rule that separation is justified only then is not explicitly stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The 1532 Confession article 17 calls baptism and the Eucharist sacramental signs, with baptism showing promised perseverance and Christ's cleansing blood. This fits the answer's sign-and-seal framing, though it does not explicitly say baptism does not save.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The dossier says Waldensian practice inherited paedobaptism and the Reformed confession at Chanforan retained it against Anabaptist rebaptism. This clearly supports infant baptism; the inclusion of unbaptized converts is not separately mentioned but follows ordinary practice.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Reformed worship at Chanforan is described as emphasising public glory, psalmody and preaching, with emotion subordinated to Word and order. This supports truth and order leading, but the affirmation that emotions are valid and welcome is only inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Waldensian polemic rejected images, crucifix veneration and pilgrimages as idolatry, keeping worship word-centred. That directly supports strict avoidance of religious images, though the dossier's focus is public worship rather than images in every home.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Leaning",
+      "flags": ["thin_context", "scope_or_qualification"],
+      "rationale": "The dossier records no attested tongues, prophecy or healing ministry, with itinerant preaching as the Waldensians' charism. Absence of practice supports not actively expecting such gifts, but the claim that God may still act is not addressed.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier states Waldensians honoured Mary as Virgin Mother of God in their catholic inheritance while rejecting her cult, feasts and pilgrimage. This supports the answer's combination of honour with refusal to pray to her, though ever-virginity is only implied.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The dossier says Waldensians rejected saint invocation and prayers for the dead, holding the departed conscious in God's presence but not objects of special reverence. It does not separately discuss Mary here, but the stated stance matches the selected answer.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context"],
+      "rationale": "The dossier reports that Waldensian confessions contain no rapture scheme and that believers endure present tribulation awaiting Christ's return in judgement. This is an argument from confessional silence plus general eschatology, so the specific rejection of a pre-tribulation rapture is inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The dossier states Waldensians rejected purgatory and that at death the righteous are received into Christ's presence, awaiting bodily resurrection. This directly supports immediate conscious presence with God, though immediacy is only implied by that rejection.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier says the wicked face final judgement and eternal condemnation with no post-death purification. This supports eternal condemnation clearly, but conscious suffering under God's wrath is not described, so the specific conscious-torment element is only implied.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The dossier states Waldensian ethics rested on Scripture's Decalogue and Sermon on the Mount as summarised in their Reformed confessions, not autonomous reason. This closely matches the answer's biblical moral law guided by historic confessions.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "The dossier affirms God as Creator and says the confession and medieval literal Genesis reading imply direct special creation with a historical Adam. It never mentions an old universe or Day-Age reading; the medieval literal reading may even conflict with that element.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The dossier states Waldensians bore arms in Alpine self-defence and later served in armies, following just-war conditions rather than strict pacifism. This supports permissible service under justice conditions, though a developed just-war doctrine is not documented in detail.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Leaning",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier only says the Waldensian Reformed heritage grounds marriage in male and female and condemns same-sex acts as contrary to Scripture. It does not address whether attraction itself is a non-sinful temptation, so that key distinction in the answer is unaddressed.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Leaning",
+      "flags": ["thin_context", "scope_or_qualification"],
+      "rationale": "The dossier says Waldensians read Scripture literally and harmonised it with reason, trusting the plain text where tradition conflicted. This concerns reason and tradition, not modern science, and its literal emphasis sits awkwardly with adjusting interpretation to established scientific facts.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The dossier describes Waldensian life as discipleship through humility, poverty and gospel obedience, explicitly separating from worldly corruption to pursue strict holiness. This directly mirrors the selected answer's framing of the Christian life.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "Waldensian certainties rest largely on the Reformed Confession of 1532/Chanforan and later practice. Explicit confessional answers (Trinity, Scripture, faith, sacraments) rate high; positions known only by inference from Reformed alignment or absence (cessationism, election, science harmonisation, same-sex attraction distinction) rate lower."
+}

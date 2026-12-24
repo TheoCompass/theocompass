@@ -1,0 +1,218 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_004",
+  "reviewer_label": "r2",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Leaning",
+      "flags": ["mixed_or_contested", "inference_only", "dossier_conflict"],
+      "rationale": "Epiphanius places their confession in one God and his Son, and a binitarian shape is plausible; the three selected options conflict, and the Spirit's status remains open.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Leaning",
+      "flags": ["inference_only"],
+      "rationale": "Epiphanius and Jerome attest acceptance of Law and a Hebrew Gospel, but Scripture as the sole completely trustworthy authority is inferred from the absence of any rival hierarchy or creedal office.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "Epiphanius records reverence for Hebrew Law and Gospel but expressly does not detail their theory of inspiration; plenary guidance through human authors is a contextual inference, not attested teaching.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Not Sure",
+      "flags": ["body_may_not_address_question", "inference_only", "thin_context"],
+      "rationale": "Both ancient witnesses are silent about continuing prophecy or gifts; the dossier infers rarity from the sect's apostolic origin and lack of known prophets, which does not establish this stance.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Leaning",
+      "flags": ["inference_only"],
+      "rationale": "Synagogue reading of Hebrew Scripture places interpretation in the gathered assembly, but collective Spirit-guided discernment by the local community is inferred rather than taught by the cited witnesses.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Not Sure",
+      "flags": ["body_may_not_address_question", "thin_context", "mixed_or_contested"],
+      "rationale": "Epiphanius and Jerome attest Christ's death and resurrection but leave atonement undeveloped; the dossier itself says penal, victory and honor motifs all remain possible, so no mechanism is firmly held.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "Law observance alongside faith in Christ suggests cooperation with grace, but the specific claim of a weakened will and God's initiating grace is inferred, not stated, by either ancient witness.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "Epiphanius attests that Nazarenes treated circumcision and Law-keeping as necessary, strongly indicating obedience completes grace; the 'foundational grace' framing is an inference rather than stated teaching.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Not Sure",
+      "flags": ["mixed_or_contested", "body_may_not_address_question", "thin_context"],
+      "rationale": "Epiphanius and Jerome do not itemize salvation's conditions, and the three selected options disagree on faith alone, works and baptismal effect; the dossier concedes all remain possible.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "Their confession of Jesus as Virgin-born Messiah and Son is attested, but exclusive necessity of conscious faith and the denial of any postmortem chance are inferred from Jewish-Christian context, not stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "body_may_not_address_question"],
+      "rationale": "A visible Torah-observant covenant community is indicated by Epiphanius and Jerome, but the distinction between visible members and an invisible elect is a later doctrinal construct supplied by inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "Neither witness mentions episcopal succession; their silence and the sect's synagogue-based identity suggest it was irrelevant, but this is an argument from absence rather than a stated rejection.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Leaning",
+      "flags": ["inference_only"],
+      "rationale": "Jewish monotheism and the absence of any saint cult are attested, supporting direct prayer to God; Christ as sole mediator is a plausible inference, not explicitly affirmed by the sources.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Epiphanius and Jerome attest a distinct community that separated from law-free Christians over Torah; reading that as separation for significant doctrinal error is inferred, though strongly indicated by the dispute.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "Epiphanius does not describe their baptismal theology; forgiveness conferred in baptism is inferred from retained purification, proselyte immersion and Gospel texts linking repentance, baptism and forgiveness.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "Circumcision and Law observance are attested, but restricting baptism to conscious professing believers is inferred from silence about infant baptism and from Jewish practice of circumcising infants.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Leaning",
+      "flags": ["inference_only"],
+      "rationale": "Synagogue-style prayer and Hebrew Scripture reading indicate structured, didactic worship; the specific stance that emotion is valid yet subordinate to truth and order is inferred from that structure.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Torah observance, including the Decalogue's ban on carved images, and inherited Jewish aniconism strongly imply rejection of divine images, though neither witness directly states their policy.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context", "body_may_not_address_question"],
+      "rationale": "Both witnesses are silent about prophecy, tongues and healing; continuing gifts ordered by Scripture is inferred from the sect's apostolic-era origins and acceptance of Gospel accounts, a thin basis.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Not Sure",
+      "flags": ["mixed_or_contested", "dossier_conflict", "inference_only"],
+      "rationale": "Jerome attests only the Virgin birth; the dossier leaves Mary's later children and perpetual virginity both possible, and the two selected options contradict each other on that point.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Jewish sole worship of God and absence of Marian or saint invocation are attested or strongly implied; honoring them as examples while praying only to God follows from that monotheistic context.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "body_may_not_address_question"],
+      "rationale": "The witnesses say nothing about a rapture; reading tribulation as present experience is inferred from the Jerusalem fall and Roman pressures, while the option's single future return is unattested.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context", "body_may_not_address_question"],
+      "rationale": "Neither witness addresses the intermediate state; unconscious sleep until resurrection is inferred from a Jewish resurrection hope, leaving other views of the dead's condition possible.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "Both witnesses are silent on hell's duration; eternal conscious punishment is inferred from reverence for Matthew's eternal-fire warnings and Jewish retribution beliefs, a plausible but indirect basis.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Strict Torah observance grounded ethics in Mosaic commandments, strongly indicating Scripture's explicit commands; the stronger claim that these alone suffice for every ethical situation is inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "scope_or_qualification", "thin_context"],
+      "rationale": "Epiphanius records no creation chronology; six literal days are plausibly inferred from literal Jewish reading, but a recent 6,000–10,000-year creation is an anachronistic inference the dossier does not establish.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Not Sure",
+      "flags": ["body_may_not_address_question", "inference_only", "thin_context"],
+      "rationale": "Both witnesses are silent on military service; just-war conditions are a later framework only weakly inferred from Jewish acceptance of defensive warfare and the flight to Pella.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "Levitical prohibitions of same-sex acts follow from attested Torah observance; extending culpability to same-sex attraction itself is inferred from ancient Jewish anthropology, so the combined stance is strongly but indirectly indicated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Literal Hebrew Scripture reading and Torah observance are attested, strongly suggesting they treated biblical history and cosmology as accurate; the modern claim of scientific inerrancy is inferred, not directly stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Epiphanius attests strict Law observance and separation from other Christians, strongly indicating a disciplined holiness emphasis; the specific framing of separation from worldly corruption is inferred, not stated.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "Sparse ancient witnesses, mostly Epiphanius and Jerome, leave many modern questions answered by inference. Two multi-option rows (GOD_01, WOR_20) select mutually incompatible answers; salvation-mechanism rows remain open. Certainty judgments reflect the reconstructed teaching of the sect rather than evidence quality."
+}

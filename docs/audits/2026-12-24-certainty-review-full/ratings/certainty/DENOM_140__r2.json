@@ -1,0 +1,218 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_140",
+  "reviewer_label": "r2",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The 1689 London Baptist Confession, the denomination's founding standard, explicitly teaches one God subsisting in three equal persons, Father, Son, and Holy Spirit; no qualification appears in the dossier.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The 1689 Confession's opening chapter makes Scripture the final, sufficient rule for faith and practice, subordinating reason and experience; this is a defining Particular Baptist conviction.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The 1689 Confession teaches that all Scripture is entirely inspired by God and fully trustworthy, while God used human authors; verbal, plenary inspiration is standard Particular Baptist teaching, though the dossier summary is brief.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Certain",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The 1689 Confession explicitly states that God's former ways of revealing his will to his people have now ceased, with revelation committed wholly to Scripture; the cessationist stance is firmly held, though gifts language goes slightly beyond confessional wording.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The 1689 Confession makes Scripture its own infallible interpreter and treats confessions as subordinate summaries; congregational discernment under elders is also attested, but 'authoritatively summarized' overstates confessional status, so the composite answer is probably held.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The 1689 Confession explicitly teaches that Christ's sacrifice fully satisfied divine justice and purchased reconciliation for the elect; penal substitution is the clearly official Particular Baptist understanding of the cross.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The 1689 Confession grounds salvation in God's eternal particular election of sinners to grace and passes over the rest; unconditional election is a defining confessional conviction, clearly and firmly held.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The 1689 Confession defines justification as God's free declaration of righteousness in Christ received by faith alone, and its perseverance chapter teaches that justified persons cannot finally fall away; the answer is clearly official.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The 1689 Confession makes faith in Christ the alone instrument of justification, with repentance and good works as fruits, and treats baptism as an ordinance of obedience rather than a saving rite; clearly held.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The 1689 Confession presents Christ as sole mediator and Savior, and Particular Baptists firmly hold salvation only through conscious faith; however, the confession's chapter on effectual calling allows elect infants dying in infancy, so the strict form is slightly qualified.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The 1689 Confession describes the church as gathered saints visible in particular congregations under Christ's rule, and Baptist ecclesiology has always required personal faith and believers' baptism for membership; this is centralized, official teaching.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The 1689 Confession grounds pastoral office in Christ's call and congregational choice, with no bishop's line; Reformed Baptist sources squarely reject apostolic succession, though the confession does not address the issue as explicitly as other items.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The 1689 Confession makes Christ the sole mediator between God and believers and teaches direct access through him by the Spirit; this is explicit confessional teaching with no qualification in the dossier.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Particular Baptists duty to separate from churches abandoning Gospel truth is attested, while schism for personal preference is rejected; both selected thresholds can be reconciled but represent distinct emphases, so the composite stance is probably held with qualification.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The 1689 Confession calls baptism a sign of the believer's union with Christ in his death and resurrection, explicitly not the cause of new birth; Baptist teaching is uniform that baptism is a public profession, not saving grace.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The 1689 Confession limits baptism to those personally professing repentance toward God and faith in Christ, expressly excluding infants; this is a defining, sharply distinctive Particular Baptist conviction and is firmly held.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Reformed Baptists regulate worship by Scripture, prizing reverent order, plain preaching, and sober emotion; both selected options describe this, though strict discouragement of emotion overstates the confession's restrained but feeling-permitting stance.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The 1689 Confession forbids worshipping God under any visible representation and rejects icons and statues as aids to devotion; the regulative principle and anti-image stance are explicit and consistently held.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Reformed Baptists are widely cessationist, and the dossier states that miraculous apostolic gifts ceased with canon completion; however, the 1689 Confession does not explicitly teach cessation of all gifts and some Particular Baptists are continuists.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context"],
+      "rationale": "Reformed Baptists honor Mary as Jesus' mother and reject her invocation and the immaculate conception; rejection of the title Mother of God and belief in further children are mainstream Protestant positions, strongly attested though the dossier mentions only her honor.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The 1689 Confession holds that prayer is to God through Christ alone and that departed saints are not invoked or specially reverenced; the conscious intermediate state is explicitly taught elsewhere, making the composite answer well supported.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Pretty Sure",
+      "flags": ["mixed_or_contested", "scope_or_qualification"],
+      "rationale": "Reformed Baptists firmly reject a pretribulation rapture, but the two selected options reflect differing millennial views, ongoing tribulation versus a future literal period; Particular Baptists allow both amillennial and historic premillennial readings, so the composite is qualified.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The 1689 Confession teaches that the souls of the righteous are made perfect in holiness at death and immediately pass into glory with Christ; this intermediate state is explicit, official teaching with no qualification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The 1689 Confession explicitly teaches that the wicked are cast into hell and remain in eternal torments and conscious punishment without end; the answer is clearly official confessional teaching with no qualification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Reformed Baptists take Scripture's moral law, summarized in the Ten Commandments, as their rule for ethics, and the 1689 Confession uses the confessions as subordinate guides; the answer is strongly attested, though confessional guidance is derivative rather than primary.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The 1689 Confession states God created all things in six days, and young-earth creationism is widespread among Particular Baptists; however, the confession does not specify 24-hour days or a 6,000–10,000 year age, so some variation exists.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The 1689 Confession states Christians may lawfully wage war on just and necessary occasions, while rulers promote peace and justice; this just-war position is explicit official teaching.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context"],
+      "rationale": "The 1689 Confession defines marriage as a covenant between one man and one woman, and Particular Baptists uniformly reject same-sex acts; however, the confession does not directly address whether same-sex attraction itself is culpable sin, so that element is less firmly specified.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Leaning",
+      "flags": ["dossier_conflict", "scope_or_qualification"],
+      "rationale": "Reformed Baptists affirm Scripture and true science ultimately agree, but the dossier says apparent conflicts yield to Scripture's truth, not that biblical interpretation is adjusted to established science; the recorded mechanism conflicts with the attested stance.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Reformed Baptists understand the Christian life as holding orthodox doctrine and true worship together with putting sin to death in repentant sanctification; both options are attested, and historic Particular Baptist piety emphasized both confessional orthodoxy and strict personal holiness.",
+      "reviewer_confidence": "high"
+    }
+  ],
+  "overall_notes": "Particular Baptist confessional standards (1689) make most doctrinal items firm. Lower certainty reflects dual-selected composite answers, confessional silence on specifics (age of earth, attraction as sin, cessation of gifts), and one answer whose mechanism conflicts with the dossier."
+}

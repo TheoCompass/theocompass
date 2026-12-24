@@ -1,0 +1,218 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_139",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier states General Baptists inherited Reformation trinitarian faith and confessed one God in three persons, a direct and unqualified attestation of the recorded wording.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The excerpt directly says General Baptists made Scripture alone their rule of faith and practice, rejecting creeds and tradition as binding authority; this matches the recorded stance squarely.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier affirms Scripture as God-breathed and trustworthy while explicitly rejecting dictation theory, which fits guided human authors, but it stops short of stating every word's inerrancy.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The excerpt firmly attests that General Baptists held public revelation closed and rejected continuing prophecies, but it does not address the second half of the answer, that miracles continue.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier states congregationalism gave the gathered church authority to interpret Scripture while liberty of conscience emphasized individual responsibility, directly supporting both selected options together.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Leaning",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The excerpt attests atoning death for sin together with victory over evil, but it does not clearly support the penal-substitution framing of Christ bearing punishment and satisfying justice, leaving the combined answer loosely grounded.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The dossier reports General Baptist rejection of unconditional election and an Arminian soteriology preserving free human response, strongly indicating prevenient grace, though it does not spell out that God restores the will.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier directly states General Baptists made justification conditional on persevering faith in Christ and denied a permanent declaration secured apart from continued faith, matching the recorded option without qualification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The excerpt directly reports that General Baptists required faith in Christ, warned believers could fall away, and insisted initial faith continue in obedient discipleship, exactly matching the recorded answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier states General Baptist preaching called every hearer to explicit faith in Christ as the only Savior and held no universalist hope for the impenitent, directly supporting exclusive conscious faith.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The excerpt directly states General Baptists defined the church as the gathered company of baptized believers united by covenant in obedience to Christ, matching the selected option.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier directly reports General Baptists rejected episcopal succession as lacking New Testament warrant and grounded ministry in Christ's call and congregational recognition, supporting the recorded denial.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The excerpt states General Baptists rejected priestly mediation as a popish remnant and taught every believer's direct access to God through Christ alone, squarely matching the answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier directly reports General Baptist discipline separated from churches tolerating serious doctrinal error and from the national church's mixed communion, firmly supporting separation on those grounds.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The excerpt directly states General Baptists treated baptism as public testimony of faith and repentance already given by grace, not regeneration, matching the recorded symbolic view without qualification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier directly reports General Baptists restricted baptism to persons personally confessing faith and repentance and rejected infant baptism, exactly supporting the recorded believers-only position.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier attests that General Baptists valued heartfelt conversion and free prayer while scripture, reason, and order governed congregational practice, supporting truth and order leading, though emotion's positive role is only implied.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier firmly reports rejection of images and crucifixes in worship and plain meetinghouses, but the recorded option extends this to every depiction of God or Jesus at home, which the excerpt does not address.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The excerpt directly reports General Baptists rejected Quaker and Ranter continuing revelation and held the apostolic gifts closed with the New Testament, supporting the recorded cessationist stance.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The excerpt supports honoring Mary as virgin mother while rejecting invocation and elevated devotion, but it does not address the claim that she later had other children, a scope gap.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier directly states General Baptists held the saved dead conscious with Christ while rejecting invocation of saints and Mary as mediators, matching both parts of the recorded answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The excerpt clearly denies dispensational pretribulationism and describes tribulation as present or future church endurance, but it does not specify whether a distinct final period is expected, leaving the combined options imprecise.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The excerpt directly states General Baptists expected believers to be consciously with Christ at death rather than sleeping until the resurrection, matching the recorded answer without qualification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier directly reports General Baptists warned of eternal conscious punishment for the impenitent, grounding it in final judgment rather than annihilation, squarely supporting the recorded traditional view.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The excerpt reports General Baptists sought explicit New Testament commands and principles for ethics and rejected tradition as an equal rule; this supports Scripture's primacy, though the word alone is slightly stronger than stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier reports General Baptists generally read Genesis as literal history, expecting a recent six-day creation consistent with their plain-sense hermeneutic, strongly supporting the recorded young-creation answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Leaning",
+      "flags": ["mixed_or_contested", "thin_context", "scope_or_qualification"],
+      "rationale": "The dossier says a pacifist strand existed among early General Baptists alongside other stances on war and the magistrate; this variation does not show the body firmly holding both contradictory selected options together.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The excerpt attests that General Baptists held Scripture forbids same-sex acts and norms male-female marriage, but it does not explicitly address the stronger claim that same-sex attraction itself is inherently sinful.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The excerpt directly states General Baptists received Scripture as fully accurate as written on history and science, expecting apparent conflicts resolved in its favor, matching the recorded answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier directly reports General Baptist discipleship stressed new birth, sober holiness, and separation from worldly corruption and religious superstition, firmly supporting the recorded separationist understanding of the Christian life.",
+      "reviewer_confidence": "high"
+    }
+  ],
+  "overall_notes": "Most items are directly attested by single-sentence dossier summaries and warrant high certainty. Gaps remain where recorded answers combine options or extend beyond the summary (SAL_03, WOR_06, WOR_20, ETH_06, ETH_09), and several composites rely on inference. Excerpts are brief and closely echo the recorded answers, so evidence strength remains for the evidence assessor."
+}

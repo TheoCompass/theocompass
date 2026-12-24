@@ -1,0 +1,218 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_142",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "ABCUSA stands in the historic Baptist trinitarian confession, and the dossier's church summary presents God as Father, Son, and Holy Spirit; no material qualification or competing teaching appears.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "ABCUSA's official statement treats Scripture as God's Word and final authority while inviting reasoned interpretation; the combined emphasis on Scripture alone and Scripture aided by reason, tradition, and experience is broadly attested but not tightly defined.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The official Bible statement presents Scripture as God's revelation and witness to Christ rather than dictation, and the dossier allows diversity on historical details. Both recorded options fit this general Baptist posture, though error-free-on-faith-and-salvation language is not formally defined.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context"],
+      "rationale": "Baptist reliance on Scripture as final authority and the absence of any expected new authoritative revelation support closure of public revelation; the dossier's generic encyclopedia profile is thin on private guidance, which is inferred from standard Baptist practice.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Soul competency, the priesthood of all believers, and congregational polity are core Baptist distinctives, and the dossier directly attests both individual interpretation under the Spirit and each church's self-governance.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Leaning",
+      "flags": ["thin_context", "mixed_or_contested"],
+      "rationale": "ABCUSA's official history mentions Christ's saving grace but does not define the cross's meaning; Baptist atonement teaching is contested between penal-substitution and moral-influence emphases, so the combined answer is plausible but not clearly fixed.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Leaning",
+      "flags": ["mixed_or_contested"],
+      "rationale": "The dossier affirms personal response to grace and resistance to strict predestination, but the two recorded options differ on whether natural ability suffices or God must restore the will; ABCUSA's Arminian-leaning consensus does not settle that distinction firmly.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Leaning",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Baptists firmly ground justification in faith in Christ rather than sacraments, but the dossier omits the permanence and legal-declaration framing, and ABCUSA includes both eternal-security and conditional-perseverance streams, leaving the precise answer qualified.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "ABCUSA's official statement names repentance toward God and faith in Christ as the way of salvation, and Baptist practice treats baptism as an ordinance of obedience following salvation, matching the recorded answer without material qualification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Leaning",
+      "flags": ["mixed_or_contested", "scope_or_qualification"],
+      "rationale": "The dossier grounds ABCUSA in Christ-centered evangelistic mission but does not state how the unevangelized are treated; the two recorded options conflict, since one allows grace beyond explicit knowledge while the other requires conscious faith, leaving the combined answer ambiguous.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The gathered, voluntary church of personally believing and baptized members is a defining Baptist ecclesiological conviction, and the dossier's local-church summary directly describes the regenerate covenant community.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Baptist congregational polity rejects episcopal succession as necessary, and the dossier states that apostolicity is judged by fidelity to the gospel and New Testament order rather than a bishop's chain.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Christ as sole mediator and the priesthood of every believer are standard Baptist teaching, directly reflected in the dossier's statement that each person approaches God through Christ without clerical mediation. The recorded answer is firmly held.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Baptist church freedom and liberty of conscience support separation for faithfulness, as the dossier's 1845 slavery example shows. The recorded answer's broader 'greater faithfulness or mission' wording extends slightly beyond the dossier's Scripture-or-conscience rationale.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Baptists consistently treat baptism as an ordinance of public profession symbolizing a salvation already received, conveying no saving grace, and the dossier states this directly without qualification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Believer's baptism by immersion on personal profession of faith is a central Baptist distinctive, and the dossier's ReformedWiki profile explicitly excludes infant baptism. The recorded answer is firmly and uniformly held.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Baptist worship values heartfelt personal devotion while remaining orderly in preaching, singing, and prayer, as the dossier states; emotion is welcomed but not made the test, matching the recorded answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Baptist simplicity rejects icons and statues as devotional aids while permitting art as decoration, and the dossier states this directly. Some ABCUSA congregations vary in aesthetic style, but the stated no-devotional-use principle is firm.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Baptist confessions generally treat prophecy, tongues, and healing as apostolic gifts, and the dossier says ABCUSA tolerates charismatic diversity; the recorded cessationist-leaning answer is the mainline posture but admits congregational variation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Baptists reject Mary's Immaculate Conception, assumption, and mediatory role, and the dossier confirms this; the denial of Marian prayer is clear, while the detail that she had other children is customary Protestant teaching.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Baptists reserve prayer for God alone and reject invocation of saints while honoring departed believers as examples of faith; the dossier states this directly and the recorded answer matches standard Baptist teaching.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Leaning",
+      "flags": ["mixed_or_contested", "thin_context"],
+      "rationale": "The dossier says ABCUSA permits diverse eschatological views and does not make rapture timing a denominational test; the recorded no-rapture answer is plausible for mainline Baptists but is not a firmly held body-wide stance.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Historic Baptist confessions affirm that believers pass immediately into Christ's conscious presence at death while awaiting bodily resurrection, and the dossier states this directly; minor conditionalist currents do not materially unsettle the mainstream teaching.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Not Sure",
+      "flags": ["mixed_or_contested", "scope_or_qualification"],
+      "rationale": "The dossier affirms Baptist preaching on final judgment and eternal punishment while noting ABCUSA tolerance over hell's nature; the recorded answer combines eternal suffering with a temporary remedial hell leading to universal salvation, two incompatible positions the dossier does not support as one stance.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The dossier places Scripture at the center of faith and practice while interpreted by conscience and the Spirit; Baptist ethics also characteristically applies Scripture through reason and experience, though the dossier does not name tradition explicitly.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier reports that most American Baptists accept creation by God while allowing evolutionary science and read Genesis for theology rather than chronology; the answer reflects a broad majority but ABCUSA includes creationist minorities and makes no official test.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Baptist ethics historically permits military service in just cause while stressing liberty of conscience, and the dossier notes ABCUSA peacemaking currents; the recorded answer that Christians may serve or refuse by conscience is strongly attested.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Not Sure",
+      "flags": ["mixed_or_contested", "official_vs_practice_ambiguous"],
+      "rationale": "The dossier reports ABCUSA's stance on sexuality as contested: denominational leadership upholds male-female marriage while regions differ on LGBTQ inclusion. The recorded answer simultaneously affirms same-sex marriage and ordination and calls same-sex acts sinful, combining two incompatible positions with no unified body stance.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier presents Scripture as trustworthy for faith and practice, read with reason and without literalist science. Both recorded options fit mainline Baptist critical engagement with Scripture, though conservative ABCUSA constituencies would resist describing the Bible as containing human errors.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The dossier describes discipleship as personal faith in Christ expressed through evangelism, church community, social justice, and mission; ABCUSA's mainline identity embraces both, though individual congregations emphasize one pole more strongly.",
+      "reviewer_confidence": "high"
+    }
+  ],
+  "overall_notes": "Several ABCUSA answers combine two options; where options are contradictory or the dossier shows contested teaching, certainty is low even if evidence supports one component. Core Baptist distinctives carry high certainty; contested eschatology and sexuality do not."
+}

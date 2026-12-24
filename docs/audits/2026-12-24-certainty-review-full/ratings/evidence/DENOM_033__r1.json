@@ -1,0 +1,278 @@
+{
+  "role": "evidence",
+  "denomination_id": "DENOM_033",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Maronite profession of faith attributed to Benedict XIV explicitly confesses one God as Father, Son and Holy Spirit, three distinct and equal persons, directly matching the selected option.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The same primary profession states that Scripture is received as the Catholic Church holds and interprets it, together with Tradition and the magisterium, directly supporting authoritative interpretation by the teaching office.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_overreach"],
+      "rationale": "The inference moves from Catholic inerrancy for salvation to every word guided without error; the stated premise is narrower than the selected verbal-inspiration option, and no written source confirms the stronger claim.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated"],
+      "rationale": "A bare assertion that Catholic teaching holds revelation closed and private revelations non-binding; it supports the closure but does not explicitly address ongoing private guidance, and no written source is cited.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated"],
+      "rationale": "An assertion that communion with Rome and acceptance of Trent and Florence give the Church and magisterium final interpretive authority. It supports authoritative interpretation but does not directly establish an ongoing office of episcopal successors.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "One assertion says Maronites share Tridentine teaching on satisfaction of God's honour; the victory-over-evil option is merely noted as also affirmed in Catholic tradition, without any cited witness for either claim.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "SAL_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated"],
+      "rationale": "A general assertion that Catholic doctrine holds grace prevenient and resistible with cooperating freedom. It supports the broad synergy but does not show the weakened-but-not-destroyed will or cite any Maronite-specific witness.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated"],
+      "rationale": "A one-line assertion about justification by grace, faith working through love and the sacraments. It supports the cooperative, non-legal framing but does not state the inward transformation the selected option requires.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated"],
+      "rationale": "An assertion summarising Catholic soteriology as requiring faith working through love, baptism and Eucharist, with invincible ignorance possible. This covers the selected elements, though the asserted repentance and good works are only implied.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["single_source"],
+      "rationale": "A bare assertion of Catholic exclusivity of Christ together with hopeful possibility of salvation for the invincibly ignorant. It matches the selected option closely, but no written or official source is offered.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The primary Maronite profession confesses one holy catholic apostolic Church and calls Rome mother and teacher. It supports a visible institution, but being Christ's body and a worldwide society are not directly stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated"],
+      "rationale": "An assertion that Maronites claim succession through Antioch and trace patriarchs to Peter, with episcopal succession essential. It tracks the answer, but the basis is an unverified reviewer summary rather than a cited Maronite text.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated"],
+      "rationale": "A summary assertion that Christ is sole mediator while the Church, sacraments and saints mediate participatorily, with Mary and monastic saints prominent. It fits the option but supplies no written source for the priesthood or invocation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_19",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "A general Catholic-ecclesiology assertion that the Church is indefectible and separation is schism, never positively justified. It implies the answer but does not show that formal separation is always grave sin and admits conscientious dissent.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The Maronite profession explicitly accepts seven sacraments and confesses baptism as regeneration and remission of sins. The timing 'the moment the water is applied' is not stated, but the sacramental efficacy is directly covered.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_03",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated"],
+      "rationale": "A general assertion of Catholic infant and adult baptism, plus Maronite historical initiation practice. It supports the practice, but no document is cited and the infants-of-believers and converts distinction is only implied.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_05",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "An assertion that Maronite liturgy is sacramental and corporate, with Syriac hymnody engaging affect while personal experience does not govern worship. It supports affect but not the option's claim that truth and order must lead.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated"],
+      "rationale": "A bare claim that iconophile Catholic tradition venerates images and statues, especially Marian ones, while worship belongs to God alone. It matches the selected option, though no source or Maronite-specific witness is cited.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "An assertion that gifts continue in principle but that Maronite practice is sacramental and monastic rather than charismatic-focused. It is hedged and does not show the selected emphasis on ordered practice of all gifts today.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "WOR_20",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Maronite Patriarchal Synod's liturgical text, a primary official witness, honours Mary as Immaculate Mother of God and ever-virgin and says the faithful invoke her, covering each element of the selected option.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_21",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The same primary synodal text presents Mary and the saints as members of the Church in heaven interceding for the faithful on earth, directly matching honour and intercession, including being asked for prayers.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated"],
+      "rationale": "A bare reviewer assertion that Catholic and Syriac eschatology rejects a pre-tribulation rapture and has the Church pass through tribulation. It aligns with the answer, but no source is given for the Syriac or Maronite claim.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated"],
+      "rationale": "A summary assertion of particular judgment at death with heaven, purification or hell before the resurrection. It closely matches immediate judgment and temporary purification, though no written or official source is cited.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated"],
+      "rationale": "An assertion that hell is eternal conscious separation from God and that Catholic doctrine affirms eternal punishment. It supports the selected eternal conscious condemnation, but only as an unsourced reviewer summary.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated"],
+      "rationale": "A compound assertion mentioning Scripture, natural law, tradition, magisterium and conscience, then stating that Maronites share Catholic natural-law teaching on innate moral order and conscience guided by the Church.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The inference says communion with Rome requires a directly created soul, evolution may be accepted and literary framework remains permitted. 'May be accepted' and 'permitted' are weaker than the selected claims that God guided evolution or Genesis is a theological framework.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "ETH_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "A general just-war assertion allowing military service under legitimate authority for defence, plus Maronite history of fighting. It supports conditional legitimacy but omits just cause, last resort and just conduct required by the selected option.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated"],
+      "rationale": "An assertion that Catholic moral teaching treats heterosexual marriage as normative and same-sex acts as disordered, reaffirmed by the Maronite synod. It supports the acts being sinful but not explicitly the non-sinful-attraction distinction.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated"],
+      "rationale": "An assertion that Catholic biblical teaching allows literary and genre analysis and teaches salvific rather than scientific truth. It supports trustworthy faith teaching, but the ancient-worldview accommodation is not explicitly stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["single_source"],
+      "rationale": "A secondary but direct source, the Eparchy of Saint Maron, describes Maronite spirituality as liturgical and sacramental, centred on the Eucharist, Scripture and feasts, matching life centred on rites and worship.",
+      "reviewer_confidence": "high"
+    }
+  ],
+  "overall_notes": "Only five items rest on written sources (four primary Maronite professions/synod texts, one secondary eparchy page); the remaining twenty-five are unsourced reviewer inferences, mostly grade 2."
+}

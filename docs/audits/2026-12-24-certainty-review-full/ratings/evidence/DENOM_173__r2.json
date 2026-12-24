@@ -1,0 +1,278 @@
+{
+  "role": "evidence",
+  "denomination_id": "DENOM_173",
+  "reviewer_label": "r2",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["single_source", "partial_coverage"],
+      "rationale": "A single comparison overview is said to cover Word of Faith teaching and membership, but the dossier gives no quoted Trinitarian content. The selected answer follows plausibly from Pentecostal context, yet the step remains indirect.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["single_source", "partial_coverage"],
+      "rationale": "The same generic overview is cited for Scripture's final authority, but no description shows it addressing authority. The stance is credible for a Word of Faith congregation, though it relies on context rather than stated evidence.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["single_source", "partial_coverage"],
+      "rationale": "The overview is not described as discussing inspiration or inerrancy. Verbal, plenary inspiration is a standard conservative position and plausible here, but the link from a generic Word of Faith overview is an inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["single_source", "partial_coverage"],
+      "rationale": "Continuation of prophetic gifts fits Pentecostal identity, but the qualifier that modern prophecy is fallible and subject to Scripture is not evidenced. The citation is a generic overview, so an important part of this specific option is unsupported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated", "single_source"],
+      "rationale": "A one-line reviewer inference from 'emphasis on personal faith and Bible reading.' It gives no documented teaching that the individual believer, rather than pastors or church authority, definitively interprets Scripture.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_03",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["single_source", "partial_coverage"],
+      "rationale": "A generic overview is cited without describing its atonement teaching. Penal substitution is plausible for this conservative Pentecostal body, but the dossier never shows the cited material states it, so support is partial and contextual.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["single_source", "partial_coverage"],
+      "rationale": "The citation only gestures at 'sovereignty and free will' through a generic overview. Nothing shows the specific semi-Augustinian claim that God restores the will, so the precise selected option rests on the reviewer's inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["single_source", "partial_coverage"],
+      "rationale": "Generic overview, no described justification content. Conditional security is plausible for Pentecostal teaching, but the specific 'conditional legal declaration' formulation, including loss of salvation, is nowhere evidenced in the dossier.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["single_source", "partial_coverage"],
+      "rationale": "The overview is not described as treating perseverance. The answer is plausible from Pentecostal soteriology, yet the specific requirement of ongoing perseverance to remain saved is supplied by context rather than a stated citation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["single_source", "partial_coverage"],
+      "rationale": "No explicit content on exclusivity is recorded beyond a generic overview. Conscious faith in Christ alone is standard conservative teaching and plausible, but the citation does not show the source states this exact position.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["single_source", "partial_coverage"],
+      "rationale": "The overview says nothing about gathered, voluntary believer's-church ecclesiology. This specific congregational option is plausible within Pentecostal Christianity, but the dossier provides no stated support and the link remains contextual.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["single_source", "partial_coverage"],
+      "rationale": "No description of apostolic succession appears in the dossier. Rejection of episcopal succession is plausible for a Pentecostal body, but this generic overview citation leaves the specific claim unsupported by any stated content.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["single_source", "partial_coverage"],
+      "rationale": "The citation is a generic overview without stated mediation content. Christ as sole mediator is standard Protestant teaching and plausible, but the dossier's description does not show the source asserts it.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_19",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated", "inference_overreach"],
+      "rationale": "A one-line inference from 'aggressive church-planting mission.' Church planting does not establish that separation from existing churches is justified whenever it aids faithfulness or mission; the step is unexplained and overreaching.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["single_source", "partial_coverage"],
+      "rationale": "Generic overview cited without described baptism content. Believer's baptism as public testimony is plausible Pentecostal teaching, but the claim that it conveys no saving grace rests on context rather than anything the dossier says the source states.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_03",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["single_source", "partial_coverage"],
+      "rationale": "The overview is not described as addressing baptismal recipients. Believers-only baptism is plausible for this Pentecostal body, but the citation's generic description gives no stated content on the conscious-profession requirement.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_05",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated", "no_usable_source"],
+      "rationale": "Inferred from 'lively Word of Faith worship,' a vague premise. Seeking a tangible supernatural manifestation as the primary goal, with spontaneous prophecy, healing or tongues, is not documented by any cited source.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_06",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated", "no_usable_source"],
+      "rationale": "Inferred from 'Pentecostal avoidance of images,' which is itself unspecified. The nuanced position that art is acceptable decoration but never a prayer aid is not shown to follow, and no source is cited.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["single_source", "partial_coverage"],
+      "rationale": "The overview is said to cover Word of Faith teaching, which centrally includes Pentecostal spiritual gifts and tongues as evidence of Spirit baptism. Support is plausible and direct for the defining stance, though no quoted content and only one source.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated", "inference_overreach"],
+      "rationale": "A one-line inference from unspecified 'Pentecostal teaching about Mary.' The three specific claims about her title, later children, and prayer are not individually evidenced; the premise is too vague to establish the detailed option.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_21",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated", "partial_coverage"],
+      "rationale": "Inferred from rejection of saint invocation, which at most supports the 'not objects of reverence' portion. The claim that departed believers are conscious in God's presence has no cited basis at all.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_02",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated", "inference_overreach"],
+      "rationale": "Inferred from 'Word of Faith eschatology,' with no cited source. A pre-tribulation rapture is a plausible expectation within that stream, but the specific seven-year removal claim is supplied entirely by the reviewer's unstated reasoning.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_06",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated", "no_usable_source"],
+      "rationale": "Inferred from 'Word of Faith hope of heaven,' a vague phrase. Immediate, conscious presence after death and no purification are standard evangelical claims but are not shown to be taught by any cited material.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["single_source", "partial_coverage"],
+      "rationale": "The overview is cited generically and not described as discussing final judgment. Eternal conscious punishment is plausible conservative teaching, but the dossier contains no stated content supporting this specific option.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["single_source", "partial_coverage"],
+      "rationale": "Generic overview, no described ethical teaching. Scripture as the sole source of moral authority is plausible for this body, but the source description does not state the 'explicit commands and principles alone' position.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated", "inference_overreach"],
+      "rationale": "Inferred from 'literal Word of Faith creationism.' The specific six literal days and 6,000-10,000 year timescale are not implied by that label or documented anywhere in the dossier; the step is unexplained.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_06",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated", "inference_overreach", "no_usable_source"],
+      "rationale": "Inferred from the body's silence on military-service ethics. Silence does not establish that Christians may serve or refuse according to conscience; the permissive stance is an unsupported argument from absence.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_09",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated", "inference_overreach"],
+      "rationale": "Inferred from 'conservative Nigerian moral teaching,' a broad cultural premise. That context may support disapproval of same-sex acts, but the specific distinction between non-sinful attraction and sinful acts is not entailed or evidenced.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "MET_03",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["single_source", "partial_coverage"],
+      "rationale": "The generic overview is not described as addressing science and Scripture. Biblical inerrancy is plausible, yet the strong claim that the Bible is scientifically accurate as written is not shown in any cited content.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["single_source", "partial_coverage"],
+      "rationale": "The overview covers Word of Faith teaching, whose defining emphasis is the Holy Spirit's supernatural power in the believer's life. This directly supports the experiential, power-ministering option, though no quoted content is recorded.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "Most non-inferred items rely on a single generic Church Comparison overview whose description lists only Word of Faith teaching, twelve pillars, and membership; no item-specific content is recorded. Inferred items use one-line formulas with vague premises, several overreaching (church planting, silence on military service, Nigerian morals). Grades are capped accordingly."
+}

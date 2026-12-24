@@ -1,0 +1,278 @@
+{
+  "role": "evidence",
+  "denomination_id": "DENOM_100",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Kristiansen's historical survey explicitly links the church's confessional Lutheran heritage to the ecumenical creeds and Trinitarian faith, which state the three equal persons; the registration filing confirms identity only, not doctrine.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Kristiansen and the LLC history explicitly describe Laestadian adherence to Scripture as sole authority, subordinating confessional writings and church teaching to it. The registration filing mentions official teaching on Scripture but adds no specific doctrinal content.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_02",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Both secondary histories explicitly describe the movement's view of Scripture as verbally inspired, errorless, and entirely trustworthy. The every-word-guided wording is closely matched by the verbal inspiration description, though no primary doctrinal statement is cited.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The sources show Laestadianism claims no new revelation, scripture, or prophetic office, and emphasizes the written Word. They do not explicitly teach that all supernatural revelation or miraculous gifts ceased with the original apostles; that cessationist claim is inferred from absence.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Kristiansen and the LLC history explicitly tie Laestadian teaching to the Augsburg Confession, Small Catechism, and Book of Concord as normative confessional guides. The registration confirms congregational adherence to those confessions, but the church's ongoing teaching ministry is only implied.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "Both sources affirm Christ's atoning death, forgiveness, and justification by faith, making a substitutionary understanding plausible. Neither states the specific penal mechanism: Christ bearing legal penalty and divine wrath to satisfy justice, so the legal-substitute answer rests on the assessor's theological inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Both secondary sources describe conversion as God's work through Word and Spirit while treating human resistance and repentance as real responsibility. The precise claim that faith is a pure gift without human cooperation is unstated, but the descriptions closely cover both halves.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Both histories explicitly support justification by faith alone and a forensic declaration through Christ, mediated in absolution. They say nothing about that standing being conditional, requiring ongoing trust, or being lost through abandoning the faith, so a major clause of the selected option is unsupported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Kristiansen and the LLC history explicitly present faith as God's gift created through preaching, baptism, and the Lord's Supper, with absolution sustaining it. Both secondary sources cover every element of the selected option, though neither is a primary doctrinal statement.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_14",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The sources establish Laestadian exclusivism: salvation is available only through the true church's gospel and forgiveness. They do not address whether conscious faith is required during this life or whether any opportunity exists after death, so those parts of the option are inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The LLC history explicitly defines the church as those who believe and are baptized, where the gospel is preached and sacraments administered. The registration filing confirms only the congregation's Laestadian identity and official teaching, adding no independent coverage of the three marks.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The sources show a lay-driven revivalist movement without episcopal apostolic succession, so the rejection of an unbroken bishop line is supported. The positive alternative, faithful teaching transmitted through mutually connected ordained leaders, is not directly described; lay preachers and congregational continuity are mentioned instead.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Both secondary sources explicitly support Christ as sole mediator whose forgiveness is conveyed through the church's spoken absolution and ministry of the keys. Neither citation addresses prayers to departed saints, leaving that clause of the selected option unsupported and only conventionally implied.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_19",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "direct",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The sources show Laestadian groups claiming to be the only true church and separating from a fallen state church lacking the gospel. They do not explicitly state the historic church fell completely, lost all authority, or that separation is morally required; those clauses are inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Both secondary sources explicitly describe baptism as regeneration and a means of grace for infants and adults. The specific claim that new birth and forgiveness occur automatically the moment water is applied is not stated; the LLC description adds faith receiving the promise.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_03",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Kristiansen documents both infant baptism and baptism of adult converts; the LLC history presents infant baptism as the normal entrance into the covenant and welcomes adult converts after confession and instruction. Together the two secondary sources explicitly cover both categories named in the selected option.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The sources describe Laestadian worship as emotive, hymn-filled, vocally expressive, and physically expressive within Lutheran liturgical structures, supporting both selected options. The specific practices named—shouting, weeping, dancing, clapping—are not directly attested; the citations mention expressive singing and physical revival expression generally.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Both secondary sources explicitly describe plain, austere Laestadian worship spaces lacking religious images, crucifixes, and statues, with worship focused on the Word and song. This directly covers the selected answer that visual depictions are kept out of the sanctuary.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_08",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Kristiansen describes a movement without charismatic gift practices, where lay preaching and absolution replace prophecy and tongues; the LLC history explicitly presents continuing Lutheran cessationism, with the Spirit working through Word and sacraments rather than new prophetic utterance. Healing is not specifically addressed.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The sources support that Laestadians do not invoke Mary or pray to saints, holding her as Jesus' mother. They do not state that she later bore other children naturally with Joseph or affirm her title Mother of God; those clauses rely on inference from silence.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The sources explicitly support that Laestadians do not invoke saints or direct prayers to them. They do not state that departed saints are conscious in heaven or should be honored as examples of faith; that positive half is inferred from the rejection of invocation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Kristiansen's survey directly reports eschatology without a pre-tribulation rapture and with tribulation as the church's ongoing lot; the LLC history adds Christ's return for his own. Neither explicitly excludes a distinct future seven-year tribulation or specifies a single simultaneous return and resurrection.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Kristiansen and the LLC history explicitly teach that at death believers enter conscious fellowship with Christ or heaven immediately, while awaiting bodily resurrection at Christ's second coming. The secondary sources strongly support the recorded answer; the denial of any purification is not separately documented.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_07",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Kristiansen records Laestadius's hellfire preaching and eternal damnation of the impenitent; the LLC history retains eternal punishment and describes hell as everlasting separation from God. Both secondary sources explicitly support eternal conscious condemnation, though neither supplies a primary confessional statement.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The sources show Laestadian morality anchored in Scripture's commands, with strict discipline and rejection of worldly amusements. They do not state that Scripture's explicit commands and principles are the sole or sufficient authority for every ethical situation; that exclusivity and sufficiency are inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Kristiansen and Wikipedia explicitly report that Laestadian churches read Genesis's six days as literal history, reject evolution, and affirm a young earth. The specific 6,000–10,000-year estimate in the option description is not stated, but the recorded answer's literal six days and recent creation are covered.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The sources describe loyalty to lawful authorities, conscientious objection to unjust demands, and variation across Laestadian branches. They do not articulate the selected option's just-war conditions—legitimate authorization, just cause, last resort, just conduct—so the conditional-justice stance is inferred, not stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Both secondary sources explicitly condemn same-sex acts and same-sex marriage as contrary to Scripture and traditional Christian sexual ethics. Neither states that same-sex attraction itself is a culpable sin of the heart requiring repentance and transformation so that clause of the selected option is unsupported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Kristiansen reports Laestadian inerrancy, historical reliability, and rejection of critical and evolutionary readings; Wikipedia notes literal interpretation extending to historical and scientific statements. These directly support the recorded answer. The option's claim that conflicts stem from flawed modern science or misinterpretation is not documented.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Kristiansen identifies holiness and separation from the world as central to Laestadian identity, expressed in dress, entertainment, and discipline. Wikipedia likewise emphasizes sanctification, separation from worldly corruption, strict prohibitions, and church discipline. Both secondary sources directly cover the recorded answer, though neither is primary.",
+      "reviewer_confidence": "high"
+    }
+  ],
+  "overall_notes": "Most items rest on historical secondary descriptions; several doctrinal details go beyond what the cited descriptions actually state."
+}

@@ -1,0 +1,278 @@
+{
+  "role": "evidence",
+  "denomination_id": "DENOM_224",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The official C&MA Statement of Faith is cited as explicitly confessing one God eternally existing in three coequal persons, directly matching the selected Trinitarian option with no material gap.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The cited official statement declares Scripture the only infallible rule of faith and practice, supreme over tradition and reason, which directly supports the selected answer of Scripture as sole trustworthy authority.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The citation attributes to the official statement the plenary verbal inspiration of every word as God-breathed and fully trustworthy, directly matching the selected option; only the detail about human authors' styles is unstated.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_07",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The cited Alliance statements explicitly expect spiritual gifts today, including prophecy, while requiring every utterance to be tested by Scripture; this directly covers both parts of the selected continuationist option.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_09",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The citation says the statement commends historic confessions and the church's teaching ministry while affirming individual access to Scripture. That supports both selected poles, though 'authoritative summary' and individual interpretive responsibility are somewhat stronger than described.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The official statement is cited as presenting Christ's death as substitutionary atonement that bears sin's penalty and reconciles sinners, directly supporting the selected penal-substitution option; legal and wrath language is only implicit.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The citation supports grace restoring the will and enabling free faith, covering option A09, and mentions election only generally. It does not show that all receive sufficient grace or that the chosen receive effective grace guaranteeing belief, so A03 is unsupported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The citation grounds justification in trusting Christ alone and treats final salvation as conditional on persevering faith, supporting the core stance. The specifically legal declaration and possibility of losing the standing are only implied.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The official statement is described as requiring personal faith and repentance while treating baptism and communion as non-saving ordinances. This directly covers the selected option's inward-faith requirement and its refusal to make rituals saving.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_14",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The citation affirms conscious faith in Christ and that no other name saves, supporting exclusive salvation. It does not address whether conscious faith before death is strictly required or whether any post-death opportunity exists, leaving those parts inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The cited statement describes the Church as a gathered body of believers in Christ expressed through local congregations. That supports a gathered believers' community, but the voluntary, regenerate-membership, baptism and covenant nuances of the selected option are not explicit.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The citation says the statement recognizes no apostolic succession of bishops and grounds ministry in Christ's call and the Spirit's gifts, directly supporting the selected denial of an unbroken episcopal line as necessary.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_10",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The official statement is cited as affirming Christ as sole mediator and the priesthood of all believers, giving direct access to God. This explicitly supports the selected answer's core claim of Christ alone mediating without earthly priests.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_19",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "This is a bare reviewer inference from mission-driven polity and absence of formal schism rules. Absence of rules does not show that separation 'whenever' it aids faithfulness or mission is justified; the broad permissive conclusion is overreach.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The official statement is cited as treating water baptism as an ordinance that publicly testifies to salvation already received, not regeneration. This directly covers the selected option's claim that baptism is symbolic and conveys no saving grace.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_03",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The citation says the statement restricts baptism to believers who consciously profess faith and prefers immersion. This directly supports the selected believers-only option; the 'regardless of age' and credible profession details are reasonable implications.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["citation_mismatch", "partial_coverage"],
+      "rationale": "The description points to worship materials and Fourfold Gospel piety, not the Statement of Faith it is labeled as, and synthesizes 'ordered service, not ecstatic spontaneity.' The stance is plausible but rests on an indirect, unattributed characterization rather than a direct statement.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "WOR_06",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["recorded_class_questionable"],
+      "rationale": "The citation claims the official statement rejects icons as prayer aids while permitting visual art as decoration. Taken as described it covers both parts, though the attribution of a detailed art policy to the Statement of Faith itself is questionable.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "WOR_08",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The cited Alliance statements are described as expecting spiritual gifts today, including healing and tongues, while insisting on orderly edification. That directly supports the selected active-but-orderly option with no material gap.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_20",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The citation says the statement treats Mary as Jesus' earthly mother, not perpetual virgin or intercessor, supporting parts of the option. It does not state that she bore other children or address the 'Mother of God' title, so important elements are unsupported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The citation states the statement honors departed saints as examples and rejects invocation, directing prayer to God through Christ alone. That supports honor and prayer-only-to-God, though the saints' conscious heavenly state is not addressed.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The citation says the Statement of Faith and Fourfold Gospel expect Christ's coming to receive the Church before a future tribulation, directly supporting pretribulationism. The specific seven-year period and complete removal are not stated, a minor gap.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_06",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The official statement is cited as expecting the believer's immediate conscious presence with Christ at death, awaiting resurrection. This directly supports the selected option; the denial of further purification is a reasonable implication of immediate presence.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_07",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The citation says the statement affirms eternal conscious punishment for the wicked, explicitly excluding annihilation and restoration. That directly supports the selected eternal-torment option from an official primary source.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The citation makes Scripture the sole rule for faith and practice including moral decisions, supporting scriptural primacy. It does not establish that explicit biblical commands and principles alone are sufficient for every ethical situation, a stronger claim requiring a contextual step.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The citation affirms God's direct creation and declines to specify a young-earth chronology, supporting direct creation and an unspecified age. It does not state that the universe is old or endorse Day-Age reading and explicit rejection of common descent.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["recorded_class_questionable"],
+      "rationale": "The citation attributes a just-war tradition to the C&MA permitting service under strict justice and only to restrain greater evil. It covers both selected options, though the attribution to the Statement of Faith itself seems synthesized rather than direct.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "A bare reviewer assertion with no written source. 'Traditional Christian sexual ethics' alone does not establish the specific distinction between non-sinful attraction and sinful acts; the inference is plausible but essentially unexplained and overreaches the stated premise.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The citation says the official statement affirms Scripture's full truthfulness in history and science as written in the original manuscripts. It supports inerrancy but does not explicitly state that modern scientific theories are flawed, a minor gap.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Turnbull's 1927 official manual and the Fourfold Gospel are cited as centering discipleship on knowing Jesus personally and carrying the Gospel to all nations, directly supporting the option; the historical witness is strong but limited to that era.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "Most items rest on the C&MA Statement of Faith, which directly supports core doctrines such as Trinity, Scripture, baptism and last things. Recurring weaknesses: two inferred items (E14, E28) lack written support; several citations attribute detailed policy (worship style, art, Mary, creation age) to the confession beyond what it likely states."
+}

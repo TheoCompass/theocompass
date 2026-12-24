@@ -1,0 +1,218 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_226",
+  "reviewer_label": "r2",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Covenant Affirmations confess the Trinity as a core conviction, and the dossier presents this as settled denominational teaching, so the recorded trinitarian answer is held firmly without qualification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Covenant Affirmations identify the Bible as the only perfect rule for faith, doctrine, and conduct; the dossier presents this as settled teaching, so the Scripture-alone answer is held firmly.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier says the Affirmations permit both verbal-inspiration and infallibility readings, so the combined answer is broadly held; yet pairing guaranteed every word with fallibility in history and science carries internal tension.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier finds ongoing private guidance in ECC's Pietist heritage alongside affirmation of spiritual gifts, but this is a contextual inference; the closed canonical revelation is assumed rather than directly documented.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Leaning",
+      "flags": ["inference_only"],
+      "rationale": "Congregational polity and Pietist reliance on the gathered community suggest local discernment, but the dossier never documents a formal claim that local congregations definitively interpret Scripture; the inference is plausible yet significantly under-supported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Leaning",
+      "flags": ["mixed_or_contested", "dossier_conflict"],
+      "rationale": "The dossier's own guide says ECC's founders rejected penal substitution for a moral-order view, yet the recorded answer combines both; the body's present stance is not clearly indicated, so certainty is limited.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The Affirmations stress new birth and Christian freedom without a rigid scholastic formula, so both divine initiative and human cooperation fit; the dossier indicates permitted breadth rather than a defined position, keeping certainty moderate.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Pretty Sure",
+      "flags": ["mixed_or_contested", "scope_or_qualification"],
+      "rationale": "The dossier states the ECC stresses new birth and grace without binding members to one account of justifying faith's permanence, so the pairing of permanent and conditional declarations reflects allowed internal breadth rather than a settled single position.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier emphasizes new birth, personal faith, and repentance, supporting the core answer; however describing baptism as merely symbolic post-salvation obedience diverges from ECC's sign-and-seal and infant-baptism heritage.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "The dossier only infers that conscious faith is normally necessary; the recorded option asserts strict necessity with no other path or post-death chance, a stronger claim than the dossier establishes.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The dossier describes the ECC as a free-church body gathered around new birth and Christian freedom, which strongly supports the voluntary believers' community answer, though the excerpt comes from an independent guide rather than an official text.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The ECC's withdrawal from Swedish Lutheran episcopacy and its congregational polity strongly imply apostolic succession is not required, though the dossier states this as an implication rather than quoting an official denial.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier attributes to ECC a free-church Pietist conviction of direct access to God through Christ, strongly indicating the answer; it is a stated implication without citation to an official text.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "The official ECC history documents its founding secession from the state church for faithfulness and mission, but that is a historical precedent; the dossier does not show the body teaches separation whenever it aids faithfulness, a broader normative claim.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier affirms baptism as a sign of grace and new birth, not a saving ritual, supporting the core answer; yet calling it purely a public testimony of salvation already received sits uneasily with ECC's means-of-grace and infant-baptism heritage.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier explains that the ECC's Lutheran and Mission Friends heritage yields both infant and believer baptism, so the dual practice is accurately captured, though it reflects an internal dual heritage rather than one uniform rule.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "The dossier presents heartfelt response within an ordered Lutheran-Pietist service as the ECC's pattern, but it is a summarized heritage inference; ECC congregations vary in worship style, so the stance is probably held rather than uniform.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier states that ECC's Lutheran-Pietist heritage permits art and decoration while evangelical piety avoids images as devotional aids; this contextual description strongly supports the answer, without being a formally cited official statement.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier identifies a non-charismatic Pietist mainstream that does not expect sign gifts as normal while affirming the Holy Spirit's extraordinary action; this matches the answer well, with some latitude for charismatic minorities.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier states that ECC's Lutheran heritage affirms Mary as Theotokos while its evangelical piety denies perpetual virginity and rejects prayer to her; the condensed assertion supports the answer strongly but is not tied to a specific official text.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier states that ECC's Pietist evangelical piety honors Mary and the saints as examples while directing prayer exclusively to God through Christ, strongly supporting the answer; it is a summary assertion rather than a cited official text.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier states that ECC's non-creedal freedom expressly permits pretribulational, enduring-tribulation, and realized-tribulation readings, so the multi-selected answer reflects an allowed range, though the body holds no single eschatological timeline as its own.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier presents immediate conscious fellowship with Christ as an implication of ECC's evangelical hope in the new birth and bodily resurrection; the inference is plausible and probably correct, but no official statement is shown.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier identifies eternal conscious punishment as ECC's historic majority teaching, grounding the answer in evangelical confession; it also notes the body does not define every detail, so certainty is high but not absolute.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier presents Scripture as the only perfect rule alongside a Pietist heritage of reading through tradition, reason, and experience; this strongly supports the quadrilateral answer, though it is a contextual synthesis rather than a formal ECC formulation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier states that ECC's non-creedal evangelical freedom permits young-earth, old-earth, and theistic-evolution readings while rejecting purely naturalistic myth, so the triple-selected answer reflects an explicitly allowed range rather than one uniform teaching.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The dossier states that ECC's Pietist peace heritage and free-church respect for conscience allow members to serve or refuse military service according to conscience, supporting the answer strongly, though this is summarized rather than cited from a formal statement.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The dossier describes ECC's historic evangelical ethic reserving sexual intimacy for man-woman marriage and treating same-sex attraction as temptation rather than sin; this strongly supports the answer, though it is a heritage summary without a cited official action.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier says the Affirmations permit both harmonization and ancient-world accommodation readings of science passages, so the dual-selected answer reflects a permitted range rather than a single required approach; the body holds both options loosely.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier presents personal knowledge of Jesus through new birth and disciple-making mission as the core of ECC's Pietist identity, a central and pervasive emphasis, supporting the answer firmly.",
+      "reviewer_confidence": "high"
+    }
+  ],
+  "overall_notes": "ECC's non-creedal freedom produces several multi-selected answers reflecting permitted ranges; these are rated Pretty Sure because the denomination affirms latitude but does not bind one position. Items pairing mutually exclusive options draw lower certainty where the dossier shows tension or rejection."
+}

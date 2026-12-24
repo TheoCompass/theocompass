@@ -1,0 +1,218 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_171",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The denomination's official self-description supports the Trinitarian answer, and UCKG stands in the mainstream Pentecostal tradition that firmly affirms one God in three equal persons.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Scripture as sole trustworthy authority is standard Pentecostal teaching and the official page is cited in support, though UCKG's strong hierarchical interpretation creates some qualification to 'only'.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context"],
+      "rationale": "Pentecostal churches typically affirm full verbal inspiration, and the official page is cited for this answer, but the dossier gives no wording on inerrancy, so a gap remains.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification", "thin_context"],
+      "rationale": "Continuation of prophetic gifts is standard Pentecostal teaching and the official page is cited in support; the qualification that modern prophecy submits to Scripture is plausible but not detailed.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "UCKG's hierarchical episcopate and strong pastoral authority give a divinely commissioned leadership real interpretive weight, and the cited study supports its episcopal structure, though 'only' binding authority is a strong formulation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "UCKG's deliverance and exorcism ministry makes Christ's triumph over evil powers central, and the cited demonology study supports this; the dossier does not elaborate on the atonement's precise primacy.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Leaning",
+      "flags": ["thin_context"],
+      "rationale": "The recorded Arminian answer is plausible for a Pentecostal body, but the only cited support is a general encyclopedia article, leaving this specific account of restored free will thinly documented.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Leaning",
+      "flags": ["thin_context"],
+      "rationale": "A conditional justification that can be forfeited fits Pentecostal Arminian soteriology, but the cited encyclopedia overview is general and does not establish this specific legal-declaration formulation, so certainty is limited.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Personal faith and repentance alone is core Pentecostal soteriology, strongly implying this answer, though the dossier rests only on an inferred basis and the symbolic role assigned to baptism is not documented.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context"],
+      "rationale": "The official page is cited in support of Christ as the sole way of salvation, and UCKG's evangelistic Pentecostalism firmly maintains exclusivism, though the specific denial of postmortem opportunity is not detailed.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The gathered-believers answer is only inferred from generic Pentecostal ecclesiology; UCKG's large hierarchical, attractional church with open services does not clearly fit the strict covenant-community description.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Pentecostals typically reject apostolic succession as a mark of the true church, and the cited study of UCKG's episcopal structure supports it, so this answer is probably held.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Christ as sole mediator and direct access for every believer are standard Pentecostal teachings, strongly implied by the body's soteriology even though the dossier offers only an inferred basis.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Leaning",
+      "flags": ["thin_context", "scope_or_qualification"],
+      "rationale": "The official history page is cited, but the strong restorationist claim that the historic church fell away and only one restored body carries authority is not clearly established, so this is more likely than not rather than firm.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Believer's baptism as a symbolic ordinance without saving grace is standard Pentecostal teaching, and the cited overview supports it, though the dossier states only the general support.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "UCKG practices adult believer's baptism by immersion, and the cited overview supports restricting baptism to those making a conscious profession; infant baptism is not part of Pentecostal practice.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Tangible supernatural manifestations, healing and deliverance are central to UCKG worship, and the cited study supports this; the claim that worship remains flexible for spontaneous gifts is less clearly attested.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Pentecostal iconoclasm and UCKG's plain, image-free worship strongly imply this answer, but the dossier relies on a generic inference rather than explicit teaching covering images in homes.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Leaning",
+      "flags": ["scope_or_qualification"],
+      "rationale": "UCKG clearly affirms spiritual gifts for today, but its services are tightly structured under pastoral control, which does not fit the answer's stress on freely flowing, ecstatic gifts with minimal formal oversight.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Rejection of Marian devotion and belief that Mary was simply Jesus' earthly mother are standard Pentecostal positions, strongly implying this answer, though the dossier rests on inference rather than explicit UCKG teaching.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Protestant and Pentecostal rejection of saint veneration, combined with belief in conscious life with Christ after death, strongly implies this answer; the dossier offers only an inferred basis.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "Pretribulationism is common in Pentecostal circles, but this specific rapture chronology is inferred generically, and UCKG's eschatological emphasis on spiritual warfare does not clearly document it.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Conscious, immediate presence with God after death is standard Pentecostal and evangelical teaching, strongly implying this answer, though the dossier supplies only a generic inferred basis.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Eternal conscious punishment for the wicked is the standard literal Pentecostal reading of final judgment, strongly implying this answer; the dossier's support is only inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Pentecostal biblicism treats Scripture's commands and principles as the church's ethical authority, strongly implying this answer, though the dossier rests on a generic inference and 'alone' is a strong formulation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "Young-earth creationism is common among Pentecostals, but six literal days and a 6,000–10,000-year timescale are inferred generically; the dossier gives no evidence that UCKG officially adopts this specific chronology.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context", "body_may_not_address_question"],
+      "rationale": "The dossier only infers this from a general Pentecostal emphasis on conscience, yet most Pentecostals allow military service; whether UCKG actually teaches this specific liberty is unclear.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "Conservative Pentecostal moral teaching firmly rejects same-sex relationships, and UCKG shares that stance; the stronger claim that attraction itself is culpable sin is plausible but not documented beyond inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "Pentecostal inerrancy and a literal hermeneutic strongly imply this answer, but full scientific and historical accuracy as written, including its explanation of modern science, is supported only by generic inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "UCKG is defined by its ministry of deliverance, healing and prosperity, and the official page is cited in support; experiencing the Spirit's supernatural power is unquestionably central to its Christian life.",
+      "reviewer_confidence": "high"
+    }
+  ],
+  "overall_notes": "Many entries rely on single generic inferences from Pentecostal tradition rather than UCKG-specific statements; this lowers reviewer confidence and is flagged, but certainty ratings reflect how clearly the body appears to hold each stance. Items most in tension with UCKG's hierarchical, structured practice are rated lower."
+}

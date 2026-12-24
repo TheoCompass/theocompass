@@ -1,0 +1,278 @@
+{
+  "role": "evidence",
+  "denomination_id": "DENOM_156",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The 1823 Confession is quoted as opening with an explicit affirmation of one God in three distinct, equal persons, directly matching the single selected option.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The packet cites the Confession as treating Scripture as the supreme rule of faith and practice, subordinate only to God; this directly states the selected option claiming Scripture's complete trustworthiness.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The citation attributes to the Confession a doctrine of verbal inspiration and plenary authority, treating every Scripture word as God-given; this directly covers the selected option's claim about every word being guided by God.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_07",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach", "no_usable_source"],
+      "rationale": "An inference only: the claim that prophetic gifts ceased is drawn from Methodists expecting revivals rather than extraordinary gifts, which does not show cessation; no written source is cited, and continuing miracles are asserted without support.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The 1823 Confession and its catechism are cited as the church's doctrinal standard guiding interpretation, supporting the confessional-summary element; the 'teaching ministry' element and self-interpreting text are less directly evidenced.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Confession is cited as presenting Christ's death as a substitutionary sacrifice satisfying divine justice and bearing sin's punishment, explicitly matching the selected option of a legal substitute bearing penalty.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "direct",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The citation shows the Confession teaching eternal, unconditional election of some apart from foreseen merit, but says nothing about God passing over the rest or leaving them in sin, an important half of the selected option.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The Confession is cited for forensic justification by free grace received through faith alone in Christ; the citation directly supports the declaration and faith elements, though the option's permanence clause is not explicitly addressed.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The citation states the Confession requires faith alone for salvation and treats baptism and the Lord's Supper as confirming rather than conveying grace, directly covering both the sola fide claim and the sacramental qualification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_14",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The Confession is cited as limiting saving benefit to Gospel believers and making Christ's death efficient only for the elect; this supports exclusive faith in Christ, but the 'no chance after death' clause is left implicit.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The citation supports only the visible church of professing believers and their children governed by presbyters; the invisible body of the elect, half of the selected answer, is not addressed by the cited Confession description.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The official history is cited as tracing continuity through the 1823 Confession and Presbyterian polity rather than episcopal succession, supporting the rejection of bishops; transmission of faithful teaching through ordained leaders is largely implied.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Confession is cited as rejecting priestly mediation and saints' intercession and teaching direct access to God through Christ alone, directly matching the selected option's sole-mediator and immediate-access claims.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_19",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated", "partial_coverage", "no_usable_source"],
+      "rationale": "An unsourced inference: the PCW's separation from the establishment and general confessional principles are said to permit separation from unfaithful teaching; the specific criterion of official error or tolerated significant error is not shown by any cited text.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Confession is cited as describing baptism as a sign and seal of the covenant that does not effect regeneration or salvation, directly supporting the option that baptism does not save but seals God's promise.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_03",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The citation states the 1823 Confession is a paedobaptist standard requiring baptism of believers' infants and unbaptized converts, directly matching both categories named in the selected option.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["single_source"],
+      "rationale": "Wikipedia describes Calvinistic Methodism as combining heartfelt sincerity with emotional, vocal and physically expressive revival worship; this single secondary source directly covers both selected options, adding a small general-worship contextual step.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The Confession is cited as rejecting images as aids to worship while permitting art as decoration; this supports keeping depictions out of worship, though the option's specific 'plain sanctuary' formulation is a contextual extension.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach", "partial_coverage", "no_usable_source"],
+      "rationale": "An unsourced inference from revival preaching emphasis: not actively expecting supernatural signs does not establish that prophecy and tongues are not expected or pursued, and the 'God may still act' clause is asserted without cited evidence.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The citation appeals to Westminster norms rather than this denomination's own 1823 Confession, and infers Mary's later children from denial of perpetual virginity; her not being prayed to is supported, but the basis is inferred and generic.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Confession is cited as rejecting invocation of saints while affirming the redeemed are conscious with Christ and receive no special religious reverence, directly supporting both the conscious state and non-reverence clauses.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated", "partial_coverage", "no_usable_source"],
+      "rationale": "An unsourced appeal to Reformed confessions generally, not the 1823 Confession: reading tribulation as ordinary pilgrimage is said to exclude a seven-year scheme and rapture, but the doctrinal claim is asserted through inference rather than cited.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Confession is cited as teaching that believers' souls pass immediately after death into Christ's presence, awaiting bodily resurrection, directly matching the selected option of immediate conscious presence with God.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_07",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Confession is cited as teaching eternal punishment and damnation of the wicked, explicitly excluding annihilationism and universal restoration, directly supporting the selected option of eternal conscious suffering and condemnation.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The Confession is cited as grounding moral law in Scripture and the Ten Commandments; this supports the biblical-law element, but the option's confessional interpretive lens is not explicitly stated by the citation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated", "partial_coverage", "no_usable_source"],
+      "rationale": "An unsourced inference: the absence of young-earth chronology in the Confession plus a general claim about Welsh Methodists accepting geology and evolution implies both options, but no written source is cited for the evolutionary accommodation or framework reading.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated", "no_usable_source"],
+      "rationale": "An inferred assertion of the conclusion itself: 'Reformed confessional ethics' is said to permit military service only under strict justice conditions, but no specific confessional text or premise showing why that follows is cited.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated", "no_usable_source"],
+      "rationale": "The citation merely restates the selected answer, attributing it to 'biblically grounded Calvinistic Methodism' without naming any written source; the non-sinful-attraction distinction and chastity call are asserted rather than evidenced.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The Confession is cited as treating Scripture as true for faith and salvation without claiming modern scientific precision; this implies accommodation to ancient ideas, though the explicit pre-scientific-worldview formulation is a modest contextual step.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "single_source"],
+      "rationale": "Wikipedia's secondary description stresses new birth, heart religion and evangelism, supporting a personal, conversion-centred Christian life; the option's global disciple-making clause is only loosely implied by 'evangelism'.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "Primary 1823 Confession citations directly support most doctrinal items. The eight inferred-only rows are the weak point: several merely restate the answer or leap from generic Reformed norms, and multi-part options (SAL_06, CHR_01, ETH_05) are only partly covered."
+}

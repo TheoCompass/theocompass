@@ -1,0 +1,278 @@
+{
+  "role": "evidence",
+  "denomination_id": "DENOM_045",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The Primitive Rule and Glasgow study locate Templar worship within Catholic Trinitarian devotion to the one triune God; the precise formula of three distinct, equal persons is only implied.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "Both cited studies document papal privileges, exemptions and oversight over the Templars, showing submission to Rome, but neither states that Scripture and Tradition are interpreted by the Church's authoritative teaching office.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The Glasgow study shows Scripture received as the inspired Word within Catholic worship, but verbal plenary inspiration, every word guided through human authors, appears only in the reviewer's unsourced inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The Glasgow study supports openness to God's guidance and no claim to new public revelation, but closure of public revelation with the apostles rests on an unsourced inferred statement of Catholic teaching.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The two studies document papal governing authority and exemption over the Templars, an indirect basis only; neither addresses who holds ultimate authority to definitively interpret Scripture.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_03",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "Bernard's sermon links Templar vocation to Christ's redemptive death, but the satisfaction reading, restoring God's offended honor through Anselmian soteriology, is supplied only by an unsourced inferred statement.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "Bernard's sermon presupposes grace drawing Templars from self-will to God's service, but the specific synergy of weakened will cooperating with grace is stated only in an unsourced inferred summary.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The Primitive Rule's confession and Mass support a sacramental, transformative view of grace, but inward justification requiring love and good works, against mere legal imputation, comes only from an inferred statement.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The Primitive Rule orders Mass, confession and sacraments, and the Glasgow study reads Templar devotion as sacramental life where faith, love and sacraments formed salvation; active repentance and works are less directly shown.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_14",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_overreach"],
+      "rationale": "The papal crusade study shows salvation through Christ and the Church's ministry, but strict exclusion of every other path is only inferred, and the cited summary itself notes debate over invincibly ignorant people.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The Primitive Rule binds Templars to Catholic worship and obedience, and the papal-policy study places them within the universal visible Church, supporting a visible institution; the explicit 'body of Christ' description is not stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The papal study shows Roman oversight and canonical privileges consistent with hierarchy and apostolic succession, but that an unbroken episcopal line is required for validity of orders rests on an unsourced inferred claim.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The Primitive Rule provides priests, Mass and confession, and the Glasgow study documents devotion to saints, showing grace mediated through ordained ministry and saints; Christ's unique mediatorship is stated only broadly.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_19",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "Forey's study documents the order's mostly obedient acceptance of papal suppression, but the normative claim that formal separation is always grave sin, never justified, rests on an unsourced inferred assertion.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The Glasgow study shows Templars practicing baptism and presupposing sacramental efficacy generally, but that baptism itself confers new birth and remits sin when water is applied rests on an unsourced inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_03",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Glasgow study describes infant baptism and reception of converts as standard Catholic sacramental practice the Templars followed, directly supporting both parts of the recorded answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The Primitive Rule's ordered prayers, Mass and chapter discipline and the Glasgow study's sober, non-emotional liturgical piety support reverent, duty-oriented worship; 'centered on objective truth' is not explicitly addressed.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The Glasgow study attests images, relics and devotional art in Templar chapels, but that both flat images and three-dimensional statues were warmly venerated rests mainly on an unsourced inferred appeal to medieval Catholic practice.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The Glasgow study shows Templar devotion centered on sacraments, relics and saints rather than Pentecostal manifestations, but that prophecy and tongues are not expected today, while God may still act, is only inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The Glasgow study attests veneration of Mary without defining her exemption from original sin; that she was born with original sin rests on an inferred appeal to Bernard's rejection of the Immaculate Conception.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The Glasgow study directly documents devotion to Mary and the saints whose intercession was sought in Templar chapels; their status as honored members of Christ's body is supplied by the accompanying inference.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The Primitive Rule's penitential piety prepares knights for trial and death rather than escape, but explicit rejection of a pre-tribulation rapture and the ongoing-tribulation reading rest on an unsourced inferred summary.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The Primitive Rule's suffrages for deceased brethren support a purification before the beatific vision, but immediate judgment at death and heaven-or-purgatory alternatives are supplied mostly by an unsourced inferred summary.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The Glasgow study shows Templar life oriented toward salvation and judgment, but eternal conscious suffering as the dogma shared by the order rests on an unsourced inferred claim, with 'conscious' only implied.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The Bernardine chivalry study grounds Templar morality in the Church's objective moral order, but that this order is innate in human nature and known through conscience guided by Church teaching rests on inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated", "single_source"],
+      "rationale": "A lone inferred assertion that medieval exegesis commonly read Genesis' six days literally and held a recent young chronology; no written source is cited, and the 6,000–10,000-year figure is unsupported.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_06",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The Bernardine chivalry study explicitly grounds justified armed service in the Church's conditions of just warfare, and the Primitive Rule shows disciplined, obedience-bound military vocation rather than unconditional holy war.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The Primitive Rule's chastity and discipline reflect Church condemnation of same-sex acts at most; that same-sex attraction itself is culpable sin of the heart, requiring transformation, comes from an unsourced inference and is not shown.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The Glasgow study only shows Scripture read within Catholic tradition, and medieval exegesis harmonizing Scripture with natural science is an unsourced inference; adjusting interpretation to established scientific facts is not stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Primitive Rule organizes Templar life around prayers, Mass, confession and chapter, and the Glasgow study documents liturgy, sacraments and worship as the order's spiritual core, directly supporting the recorded answer.",
+      "reviewer_confidence": "high"
+    }
+  ],
+  "overall_notes": "Across 30 items the packet relies heavily on inferred summaries restating the selected option; written citations often support only a general Catholic setting. A handful (sacramental worship, baptismal recipients, worship style, saints' intercession, just war) are directly stated; ETH_05 rests on a single unsourced inference."
+}

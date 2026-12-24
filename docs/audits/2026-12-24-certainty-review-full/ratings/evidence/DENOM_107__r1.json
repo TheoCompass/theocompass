@@ -1,0 +1,278 @@
+{
+  "role": "evidence",
+  "denomination_id": "DENOM_107",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The citation summary says the Articles use Trinitarian language but does not state one being in three equal, distinct persons; the specific option is inferred from general Trinitarian commitment.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Westminster Confession chapter 1 is cited as declaring Scripture the only rule of faith and obedience and supreme judge, directly matching Bible alone as final trustworthy authority.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The secondary study only notes Church of Scotland liberty on the doctrine of Scripture; it does not state the selected view of errors limited to history and science.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Westminster chapter 1 supports cessation of revelation and completed Scripture, but the citation says nothing about miracles continuing, leaving that half of the selected option unsupported.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_09",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Book of Confessions makes Westminster a subordinate standard expounded by the church's teaching ministry, supporting both confessional and ecclesial authority with only a minor gap on definitive interpretation.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_03",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Westminster 8.5 explicitly states Christ satisfied divine justice and purchased reconciliation by his sacrifice, directly supporting the option of legal substitution bearing the penalty deserved by humanity.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_06",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Westminster chapter 3 explicitly teaches eternal election ordaining some to everlasting life while passing by others, closely matching the option of electing some and leaving the rest in sin.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_07",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Westminster 11 directly supports justification as God's declarative pardon and acceptance through imputed righteousness; permanence of the gift and faith alone are not stated in the citation summary.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_08",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Chapter 28 supports baptism as sign and seal conveying grace, but the record cites nothing on preaching, communion, or salvation by faith alone, leaving much of the compound answer uncovered.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_14",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "other"],
+      "rationale": "A bare inference from modern Declaratory emphasis is offered with no cited text or URL; it supports hope for the unevangelized vaguely and does not ground the Christ-alone clause.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Westminster 25 explicitly distinguishes the visible church as covenant community from the invisible church as the whole number of the elect, directly covering both halves of the option.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_09",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "indirect",
+      "flags": [],
+      "rationale": "The Articles' presbyterial government without required episcopal succession directly supports rejecting an unbroken bishop line; the positive claim about faithful teaching through ordained leaders is only implied.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Westminster presents Christ as only Mediator and church ministry and sacraments as ordinary means of grace, supporting the main stance; the citation summary omits rejection of praying to departed saints.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_19",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Westminster 25.5 does say separation is warranted when Gospel and sacraments are lost, supporting the answer; the exclusive 'only when fully abandons' framing is slightly stronger than the cited wording.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Chapter 28 explicitly calls baptism a sign and seal with grace exhibited and conferred, closely supporting the answer; the specific saving action of the Spirit on the elect is a small further step.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_03",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The official Book of Confessions is cited as directing baptism of infant children of believing parents and converts of any age, directly matching both specified recipients.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "indirect",
+      "flags": [],
+      "rationale": "Westminster 21's requirement that worship follow God's Word while valuing reverent, sincere affection implies truth and order lead while emotion remains valid; the citation does not directly state that priority.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Westminster's prohibition of image-worship and allowance of furnishings and art as indifferent things supports the distinction; the citation summary does not explicitly restrict art from devotional use or prayer.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["other", "inference_unstated"],
+      "rationale": "A bare inference about confessions and recent charismatic renewal is given with no cited text or URL; it neither documents cessation nor the continuing openness it asserts.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "Westminster supports the virgin birth and rejection of prayer to saints, but explicitly leaves later Marian details undefined, so the selected claims about other children and 'Mother of God' lack citation support.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_21",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Westminster 21.3 explicitly forbids praying to saints and angels while reserving worship for God and honoring saints as examples; the intermediate state of departed saints is not addressed in the citation.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_02",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["other", "inference_unstated"],
+      "rationale": "A bare inference from broad amillennial and postmillennial theology is asserted with no cited source or URL; it does not document the denial of rapture or the ongoing-tribulation reading.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Westminster 32.1 teaches the righteous are received into heaven after death, supporting immediate presence with God; conscious joy, absence of purification, and awaiting resurrection are not stated in the citation summary.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_07",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Westminster 33 supports eternal punishment for the wicked, implying the selected eternal state; however, conscious suffering is not stated in the citation, and the note that modern Church of Scotland holds this with liberty qualifies it.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["other", "inference_unstated"],
+      "rationale": "A bare inference about a broad Reformed moral tradition applying Scripture through confessions, reason and experience, with no cited text or URL; the quadrilateral method is asserted rather than shown.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "The bare inference says both theistic evolution and young-earth views are tolerated, so selecting guided evolution as the church's best description is an overreach not supported by citation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "Westminster 23 permits waging just war under lawful authority, but the citation summary gives no conditions of last resort or just conduct that the selected option requires.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach", "partial_coverage"],
+      "rationale": "A bare inference that ministers may conduct same-sex marriages is stretched to full affirmation including ordination without restrictions; no cited text or URL supports that broader claim.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["other", "inference_unstated"],
+      "rationale": "A bare inference about mainstream biblical scholarship reading ancient imagery non-literally, with no cited text or URL; it does not establish the church's stated approach to science and history.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "Being a confessional church under the Westminster Confession makes the answer plausible, but the Book of Confessions web page is only described as offering resources, not as defining the Christian life primarily by doctrine and worship.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "Two clusters are thin: the Marian items draw on material the WCF leaves undefined, and seven inferred rows cite no text or URL, receiving weak grades despite plausible trajectories. Primary WCF citations are generally explicit and adequate."
+}

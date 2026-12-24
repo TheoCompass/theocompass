@@ -1,0 +1,218 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_216",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The official CAC tenets explicitly confess the Trinity, and the packet cites that confession directly. No qualification or competing statement appears, so the recorded trinitarian answer is firmly and authoritatively held.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "A historical account in The Ecumenical Review records that CAC holds the Bible as supreme authority, supporting Scripture alone. The source is descriptive rather than a current official statement, so the stance is strongly indicated but slightly less direct.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "An HTS Teologiese Studies article on CAC's doctrine of inspiration supports the evangelical view that God guided every word through human authors. The evidence is a secondary study summary, but it directly attests the body's teaching rather than an outside inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "CAC's Aladura practice of prophetic messages and Spirit baptism treats prophecy as continuing authoritative guidance. This is an inference from a central Pentecostal practice rather than a formal statement, but the practice is characteristic and well attested.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "CAC's Pentecostal emphasis on personal Bible reading and the Spirit's illumination is said to give believers interpretive responsibility. This is inferred from general Pentecostal ethos; the dossier does not state an official position or address pastoral authority.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier infers from CAC's evangelical-Pentecostal preaching that Christ's death is substitutionary punishment for sin. Penal substitution is standard in this tradition, but the packet offers only a summary inference without a cited official text.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Leaning",
+      "flags": ["inference_only"],
+      "rationale": "The answer synthesizes CAC tenets on human depravity with Pentecostal Arminianism to infer restored-will synergism. That specific construct is not directly attested, so the stated stance is likely but rests on a theological inference from broader commitments.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "CAC's Arminian Pentecostal soteriology is said to make justification depend on continuing faith in Christ. The conditional declaration follows from that soteriology but is inferred rather than explicitly taught in the dossier.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "A pastoral article on CAC holiness and Spirit baptism supports repentance and faith followed by a persevering life. The emphasis is attested, though the conditionality of remaining saved is inferred from the holiness framework.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "CAC's missionary Pentecostal conviction that people must consciously believe in Christ is offered as the basis. The exclusive stance is a strong inference from Pentecostal mission practice and identity, though no official text is cited.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The answer rests on an inference from CAC's congregational Aladura polity and Pentecostal voluntarism toward a gathered believers' church. The dossier states this directly but cites no official ecclesiological text.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Leaning",
+      "flags": ["inference_only"],
+      "rationale": "CAC's independence from Anglican structures and revival origins show no claim to episcopal succession. That supports the answer, but 'irrelevant' is a stronger claim inferred from the absence of succession than from explicit teaching.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The CACYOF Tenets state God's all-sufficiency and direct access through Christ alone. This official summary supports the record, and the denial of priestly or saintly mediation follows clearly from CAC's Protestant Pentecostal teaching.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "body_may_not_address_question"],
+      "rationale": "The answer infers a separation principle from CAC's emergence out of Anglican mission over prayer and healing. That single historical case does not establish a formal teaching on when separation is required.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The record reflects the standard Pentecostal-evangelical practice of treating water baptism as public testimony to salvation already received. The dossier states this practice directly, though it is an inferred summary rather than a cited official statement.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "CAC is said to baptize believers who personally profess faith, reflecting its Pentecostal conversion theology rather than infant baptism. The practice is straightforward and directly stated, with no contrary signal in the dossier.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "A pastoral account of CAC holiness, divine healing, and Spirit baptism emphasizes tangible power and enthusiastic prayer. That supports seeking supernatural manifestation in worship, though the dossier draws the connection as an inference rather than stating it.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "CAC's Aladura Protestant worship rejects images of the divine, supporting avoidance. The answer's stronger claim of strict avoidance everywhere, including at home, goes beyond the stated rejection of images in worship.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "A pastoral account of CAC's Spirit baptism, divine healing, and holiness presents tongues and healing as active gifts. The specific claim that tongues are the essential initial evidence is not stated, though it is standard in this tradition.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier directly describes CAC's Protestant Aladura heritage rejecting Marian devotion and treating Mary as an ordinary mother who had other children. The answer is strongly indicated, though stated as an inference rather than a cited official text.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier states that CAC affirms the departed are conscious with God but receive no special reverence or prayer. The answer combines two claims that the summary attributes directly to the tradition, without citing an official text.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Pretty Sure",
+      "flags": ["official_vs_practice_ambiguous"],
+      "rationale": "The record likely reflects widespread CAC Pentecostal premillennial expectation of a rapture before a future tribulation. The summary says 'commonly expects', indicating common teaching rather than an unambiguous official position, and detail of a seven-year period is not addressed.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier infers from CAC's Pentecostal hope that believers are present with Christ immediately after death, supporting conscious presence over soul sleep. This is a standard evangelical-Pentecostal conviction, though only summarized rather than quoted from an official statement.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "CAC's Pentecostal evangelistic preaching of eternal judgment is the stated basis for eternal conscious punishment. This is inferred from preaching emphasis rather than a cited confessional statement, but it is standard across the tradition.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Leaning",
+      "flags": ["inference_only"],
+      "rationale": "The evidence only says a historical account implies CAC ethics rest on Scripture rather than experience or natural law. The answer's stronger claim that explicit commands alone suffice for every ethical situation is an inference not directly established.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier states that CAC's literalist Pentecostal reading of Genesis supports a recent six-day creation and young earth. The basis is asserted without a citation, but it is a standard conservative Pentecostal position and no qualification appears.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "body_may_not_address_question"],
+      "rationale": "The answer is inferred from CAC's mainline Protestant heritage accepting just-war conditions. The dossier gives no sign that CAC itself addresses military service or teaches the detailed justice criteria, so the stance is only plausibly attributed.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier attributes to CAC conservative Pentecostal moral teaching the view that both same-sex attraction and acts are inherently sinful. The stance is clearly indicated but rests on a summary inference, and the stronger claim about attraction itself is not separately documented.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "An HTS Teologiese Studies study on CAC's doctrine of inspiration and biblical authority is said to support full historical and scientific accuracy. The specific claim about science and history goes beyond what the excerpt spells out.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "CAC's identity and a pastoral account of divine healing, Holy Spirit baptism, and holiness present experiencing and ministering supernatural power as central. The dossier treats this as the tradition's pervasive emphasis, with no material doubt.",
+      "reviewer_confidence": "high"
+    }
+  ],
+  "overall_notes": "All 30 items rated. Dossier is uniformly thin: one excerpt per item, many phrased as inferences from practice or heritage. Ratings distinguish official tenets from contextual inference; no item was unclear enough for Not Sure."
+}

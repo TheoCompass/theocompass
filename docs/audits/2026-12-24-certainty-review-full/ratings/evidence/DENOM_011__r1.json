@@ -1,0 +1,278 @@
+{
+  "role": "evidence",
+  "denomination_id": "DENOM_011",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "Hippolytus reports three distinct sonships emanating from the cosmic seed toward the Father, but these are emanations, not the three divine persons of the option; the link to 'three separate divine beings perfectly united in purpose' is indirect and incomplete.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "Clement's Stromata and Hippolytus both place Basilidean Scripture interpretation within an esoteric school tradition, with Matthias as secret teacher; the option's further claim that Scripture is the final authority is only implied, not stated.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "Clement's reports show Basilidean exegesis treating inspired thoughts as veiled truth requiring allegorical reading, but nothing supports the option's specific claim that human authors chose the wording; the connection is inferential and partial.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "Hippolytus reports Basilides receiving Matthias' secret tradition, which at most shows continued esoteric teaching; it does not establish that authoritative prophecy continues today or that it functions as the option describes.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Hippolytus says Basilides grounded Scripture interpretation in Matthias' secret instruction, supporting a divinely sanctioned esoteric messenger; the alternative 'governing body' is unaddressed, but the option is disjunctive.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_03",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["inference_unstated", "partial_coverage"],
+      "rationale": "Irenaeus reports Simon of Cyrene dying in Christ's place, which supports a substitution or docetic reading; calling the crucifixion a symbolic representation of timeless spiritual truth is the reviewer's further inference, not stated by the cited source.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "Hippolytus's three sonships do present spiritual seeds selected for ascent while others remain below, but he does not describe God electing some to salvation and leaving the rest in sin; the doctrinal framing is inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Clement reports Basilidean gnosis and ethics as progressive purification and restoration of the soul rather than a forensic declaration, closely matching the option; the specific phrase 'sharing in God's life' is not explicitly attested.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "Hippolytus describes salvation through saving gnosis and illumination preserved in the school's secret tradition; the option's 'inner divine light present within all people' and its inward universal emphasis are not what the citation states.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated", "inference_overreach"],
+      "rationale": "The only basis is the reviewer's inference from Basilidean Nous revealing gnosis to spiritual seeds; there is no cited written source, and the leap to salvation not exclusive to Jesus and inner divinity in all people is speculative.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "CHR_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["inference_unstated"],
+      "rationale": "Hippolytus distinguishes the spiritual seed illumined by gnosis, which implies an invisible fellowship of gnostics; however, he does not state that the true Church is the invisible spiritual body of all genuine believers.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["inference_unstated"],
+      "rationale": "Basilides grounding his teaching in Matthias' secret tradition instead of an episcopal chain supports his indifference to apostolic succession, but the further conclusion that an unbroken line of human leaders is irrelevant is an inference from what Hippolytus reports.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "Hippolytus describes the illumined soul ascending through archons to the Father with Christ as revealer, supporting direct access without priests; 'Christ alone mediates' and 'every believer' immediate access are not exactly the gnostic ascent described.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_19",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated", "inference_overreach"],
+      "rationale": "The sole basis is an inference from Basilides founding his own school; no cited source shows that he formally separated over a church's tolerated doctrinal error, and the required criterion in the option is supplied by the reviewer.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["inference_unstated"],
+      "rationale": "Hippolytus centers salvation on secret gnosis and ascent, which supports baptism not being necessary; that water baptism remained a meaningful community practice and that the text implies its status is an argument from silence.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_03",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "indirect",
+      "flags": ["inference_overreach"],
+      "rationale": "Hippolytus reserving advanced gnosis for mature initiates does not show that Basilidean baptism was observed only by adults making a conscious profession; equating initiation into secret teaching with the baptismal recipient is a speculative leap.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "WOR_05",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "Hippolytus's silent esoteric mysteries may suggest restrained contemplation, but the option's 'strictly reverent, centered on objective truth' and discouraging emotional display are not stated; the inference is asserted without linking it to worship practice.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "WOR_06",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "No cited text says Basilideans avoided images; the argument moves from silence plus spiritualizing the divine to strict aniconism. That is an unexplained inference that could equally be argued from absence of evidence, so support is weak.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "WOR_08",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach", "partial_coverage"],
+      "rationale": "The inference from Hippolytus not centering prophecy, tongues, or healing supports at most that charismatic gifts were not expected; the option's claim that God may still act is entirely unaddressed by the cited rationale.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "WOR_20",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Irenaeus directly reports Basilides teaching that Christ passed through Mary as a channel, taking no flesh from her and bringing his body from heaven; 'physical' is slightly at odds with docetic apparent body, but the core is directly supported.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_21",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated", "partial_coverage"],
+      "rationale": "The inference from gnostic ascent through gnosis alone reasonably excludes Mary and saints as intercessors, but it does not show that they were honored as examples; the citation itself says 'perhaps admired', so this is weak.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "ESC_02",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated", "partial_coverage"],
+      "rationale": "The inference asserts a spiritualized resurrection and symbolic tribulation, then infers no pretribulation rapture; the cited basis does not establish that rapture and tribulation are entirely symbolic rather than literal events, and no source is quoted.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "ESC_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "Hippolytus gives a direct account of the soul ascending through archons toward its heavenly homeland, supporting a post-death spiritual journey; aid through prayers of the living and a conscious foretaste of heaven are not supported by the citation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["inference_unstated", "partial_coverage"],
+      "rationale": "Both citations merely suggest remedial purification: Clement's Basilidean gnosis is read as discipline toward restoration, and Hippolytus's third sonship as needing purification. Neither states temporary hell leading to universal reconciliation, so support is partial and inferential.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "Clement's testimony that the perfected follow inward illumination rather than external law or church teaching points toward inner guidance, but it does not identify the Holy Spirit or establish direct personal revelation as the primary ethical source.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "Hippolytus's account of Basilidean emanation cosmogony supports allegorical reading of Genesis rather than literal scientific history, but 'divinely inspired theological framework' and its precise modern formulation are the assessor's contextual gloss, not stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated", "inference_overreach"],
+      "rationale": "The cited rationale itself concedes no text mentions soldiers; it infers non-resistance from withdrawal and contempt for the material world. That supports at most a pacifist tendency, not the absolute prohibition on military service in the option.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_overreach"],
+      "rationale": "Clement attests only Basilidean indifference to sexual law; that does not support full affirmation of same-sex marriage and ordination (A03), and supports A05 only indirectly. The citation itself admits no same-sex affirmation is attested, so the combined answer overreaches.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "MET_03",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Clement's use of Basilides' Exegetica shows Scripture narratives treated as symbolic allegories conveying hidden spiritual truth rather than literal history, directly supporting the option's core claim; the word 'purely' adds a slight unverified emphasis.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "MET_04",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "Hippolytus describes the soul's ascent past the archons to the Father, supporting direct return to God, but the path is guided by gnosis and involves archons; 'unmediated union' and an inward contemplative Christian life are not exactly what he reports.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "Most items rely on Hippolytus or Irenaeus heresiology, and the inferred-only items frequently go beyond their recorded premises. Primary citations often support a context such as gnostic ascent, allegory, or docetic Christ without establishing the selected option's exact wording."
+}

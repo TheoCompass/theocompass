@@ -1,0 +1,218 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_185",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Leaning",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Official beliefs move toward Trinitarian formulation, but the classical wording of three distinct, equal persons is not clearly the church's settled teaching; its historical non-creedal, non-Trinitarian heritage leaves real qualification.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Official statement explicitly presents continuing revelation and an open canon, placing the Doctrine and Covenants alongside the Bible; that is a central, distinctive and firmly maintained identity of the church.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Official beliefs present Scripture as inspired through human writers rather than dictated verbatim, which directly matches thought inspiration; the church consistently rejects verbal dictation, so the stance is firmly established.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Official beliefs affirm ongoing revelation and an open canon, including the Doctrine and Covenants alongside the Bible, but the specific claim of new scripture equal in authority is an extrapolation not directly stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Leaning",
+      "flags": ["scope_or_qualification", "thin_context"],
+      "rationale": "Only a secondary scholarly overview supports communal interpretation, and even it does not claim the local community alone definitively interprets Scripture; the church also has conferences, official doctrine and scholarly resources that shape interpretation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Official beliefs centre the cross on God's self-giving love that calls forth repentance and transformed life, matching the recorded answer, though the church rarely denies other atonement motifs outright.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "Official teaching stresses grace inviting free human response rather than predestination, but the selected option's stronger claim that no special inward work of God is needed is a specific theological inference the dossier does not establish.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Official beliefs describe salvation as wholeness and inward renewal through grace, lived out in love and good works, which closely matches the selected option's transformative, cooperative framing of justification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Official beliefs describe discipleship as an initial faith commitment followed by lifelong faithfulness and perseverance, directly matching the selected option; the church's emphasis on enduring discipleship makes this a firm teaching.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Official beliefs affirm Christ as Savior while commending God's grace beyond explicit knowledge, supporting an inclusivist hope; the answer's cautious 'may reach' wording fits that firmly held but deliberately open position.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Official beliefs describe the church as a community of disciples called to peace, reconciliation, healing and justice, so the social-justice characterization is strongly indicated, though calling this the church's fundamental nature is an interpretive summary.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The denomination is restorationist with a priesthood restored through Joseph Smith rather than episcopal succession, so rejection of an unbroken bishop's line is firm; the strong claim of total loss and great falling away reflects classic restorationist teaching.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Official beliefs direct believers to Christ alone and affirm every Christian's direct access to God without priestly mediation, a standard and firmly held Protestant conviction that matches the selected option exactly.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Not Sure",
+      "flags": ["body_may_not_address_question", "inference_only"],
+      "rationale": "The dossier cites only generic wholeness language, not any teaching on when separation from a church body is justified; the two selected grounds are permissive inferences the church appears not to address directly.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Official beliefs present baptism as a covenant of grace and sign of new birth rather than a saving act, matching the first claim; the particular 'seals God's promise' and Spirit-gives-grace-when-he-wills wording is a confessional extrapolation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Official beliefs describe baptism of children old enough to account for themselves and adult converts, not infants; the church's practice and stated teaching align firmly with the selected option.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context"],
+      "rationale": "A general overview describes ordered sacramental worship where emotion is valued but order leads; this is a plausible characterization of the church's liturgical mainline style, but the dossier offers no official or detailed basis.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context"],
+      "rationale": "The overview notes Protestant restraint toward images, permitting art but not prayer aids; this fits the church's mainstream Protestant character, though the dossier relies on a general reference rather than an official statement.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context"],
+      "rationale": "The overview describes openness to spiritual gifts and evangelist blessing practiced with order, consistent with the church's sacramental and charismatic heritage; the dossier is general but the stance is not seriously contested.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context"],
+      "rationale": "The only dossier source is a comparison article noting the church does not venerate Mary and treats her as Jesus' natural mother; this fits its Protestant character, though the specific claims about other children are not directly documented.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Official beliefs honor the saints as examples within the great cloud of witnesses while directing prayer to God alone; this directly supports the selected answer and reflects a firm Protestant conviction.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context"],
+      "rationale": "A general overview places the church in mainline eschatology where rapture and tribulation are symbolic rather than literal chronology; no official statement is cited, but the non-literal reading is clearly the church's broad position.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The dossier offers only general affirmations of eternal life and resurrection, which do not clearly address whether believers are immediately and consciously present with God; that specific claim is an inference about the church's mainline leanings.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Leaning",
+      "flags": ["scope_or_qualification", "mixed_or_contested"],
+      "rationale": "The overview notes rejection of eternal punishment and openness to remedial or metaphorical views of hell; 'openness' is not firm endorsement, and the two combined options represent alternative readings rather than a settled teaching.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Official beliefs commend discernment through Scripture, tradition, reason and experience together for moral decisions, with Scripture primary, which directly matches the selected option's quadrilateral approach.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Official beliefs present God as Creator and affirm evolutionary science as compatible with faith in a guiding God; that strongly supports God guiding evolution, though the dossier does not quote an explicit endorsement of theistic evolution.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The overview notes the church's peace emphasis together with allowance for individual conscience on military service; the peace witness is strong, while the latitude given to conscience matches the selected answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification", "mixed_or_contested"],
+      "rationale": "The overview notes affirmation of same-sex marriage and ordination while some congregations remain traditional; official policy is clearly affirming, but the qualification about remaining traditional congregations keeps full, uniform affirmation from being Certain.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "A scholarly overview describes the church's critical, contextual reading of Scripture, acknowledging human errors and historical conditioning; this matches the selected option and reflects the church's firm rejection of inerrancy.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Official beliefs describe the church's mission as embodying God's peaceful reign through reconciliation, healing and justice, strongly matching the selected answer, though 'counter-cultural' is an interpretive gloss on that mission.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "Dossier for DENOM_185 is thin: one short excerpt per item, often a Wikipedia overview or inference from general Our Beliefs language. Certainty ratings largely reflect how explicitly the cited statement matches the recorded answer; several specific formulations (Trinity, free will, hell, intermediate state, separation) are more interpretive than official."
+}

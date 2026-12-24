@@ -1,0 +1,218 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_173",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Living Faith Church Worldwide is a Trinitarian Pentecostal body; its summary overview explicitly supports this answer, and no qualification or competing account appears in the dossier.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "As an evangelical Pentecostal church, Winners' Chapel treats Scripture as final authority; the dossier's overview explicitly supports this answer, with no qualification or competing authority noted.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Verbal, plenary inspiration is standard in this evangelical Pentecostal tradition, and the dossier expressly supports the answer on file; no qualification or contrary signal appears.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification", "thin_context"],
+      "rationale": "Continuation of prophetic gifts is a defining Pentecostal conviction and the overview supports it; the qualification that prophecy is tested by Scripture is likely but less directly attested.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The dossier infers this solely from Pentecostal emphasis on personal faith and Bible reading; this supports individual interpretation but is thin and does not address the body's strong pastoral authority.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Substitutionary atonement is a core evangelical Pentecostal teaching, and the dossier's overview directly supports this answer; nothing in the packet qualifies or contests the penal framing.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context"],
+      "rationale": "Pentecostal soteriology is synergist and often Arminian, fitting grace-enabled choice, but the dossier gives only a general overview and no specific statement on how the will is restored.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context", "scope_or_qualification"],
+      "rationale": "Pentecostal Arminian teaching supports conditional justification through faith, but the overview is a generic attribution with no specific statement on whether justification can be lost.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context"],
+      "rationale": "Pentecostal Arminianism stresses both initial faith and continued perseverance, so the stance fits; however the dossier provides only a generic overview reference without detailed teaching on perseverance.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Winners' Chapel's evangelistic Pentecostal tradition firmly affirms salvation only through explicit faith in Christ, and the dossier's overview supports this answer without indicating any qualification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context"],
+      "rationale": "An independent Pentecostal megachurch practices gathered, voluntary born-again membership, matching the answer, but the packet does not detail its formal ecclesiology or covenant membership requirements.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "As an independent Protestant Pentecostal church, Winners' Chapel rejects apostolic succession as necessary; the overview supports this answer and the dossier shows no counter-signal or qualification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Pentecostal evangelicalism firmly affirms Christ as sole mediator and direct access for each believer, and the dossier's overview supports this answer; no priestly or saintly mediation is suggested.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context", "body_may_not_address_question"],
+      "rationale": "The dossier infers this permissive separation view only from aggressive church planting; mission practice supports new local churches but does not establish the body's formal teaching on justified schism.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Winners' Chapel follows Pentecostal believers'-baptism teaching as an ordinance that testifies to prior salvation, and the dossier's overview supports this answer without noting any sacramental qualification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Believers-only baptism is a defining Pentecostal conviction, and the dossier's overview supports the answer; no infant-baptism or household-baptism practice is indicated in the packet at all.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "Pentecostal megachurch worship commonly seeks tangible Spirit movement with healing, tongues, and prophecy, making this likely; however the dossier relies on an inference from lively worship rather than a stated worship policy.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context", "scope_or_qualification"],
+      "rationale": "The dossier infers this from generic Pentecostal avoidance of images; that supports rejecting icons as prayer aids, but does not establish whether artwork is accepted as decoration.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Continuation of all spiritual gifts and emphasis on tongues as evidence of Spirit baptism are defining Pentecostal teachings, and the dossier's overview supports the answer; no cessationist qualification appears.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "Generic Pentecostal teaching strongly rejects Marian devotion and typically reads Jesus' siblings as real, but the dossier offers only an inference without citing the church's specific Marian teaching.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "Pentecostal teaching affirms conscious fellowship with Christ after death while rejecting invocation or special reverence of saints, but the dossier's inference addresses only rejection of saintly intercession.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context", "scope_or_qualification"],
+      "rationale": "The dossier infers a pretribulational rapture solely from general Word of Faith eschatology; that tradition commonly expects a pre-tribulation catch-up, but the specific seven-year scheme is not documented here.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Certain",
+      "flags": ["inference_only"],
+      "rationale": "Winners' Chapel shares the evangelical Pentecostal hope of immediate conscious fellowship with Christ after death and rejection of purgatory; although the dossier relies on an inference, this stance is standard in the tradition.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Eternal conscious punishment is standard in Pentecostal evangelical teaching, and the dossier's overview supports this answer; no annihilationist or conditionalist qualification is indicated in the packet.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context", "scope_or_qualification"],
+      "rationale": "Evangelical Pentecostal biblicism makes Scripture the final moral authority, but the dossier's generic overview does not establish that the Bible's explicit commands are the sole source for ethics.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context", "scope_or_qualification"],
+      "rationale": "The dossier infers a literal six-day, recent creation from Word of Faith creationism; literal Genesis is common in Nigerian Pentecostalism, but the specific 6,000-10,000-year timeframe is undocumented.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context", "body_may_not_address_question"],
+      "rationale": "The dossier expressly infers this permissive view from silence on military service; mainstream Pentecostal practice generally leaves military service to conscience, but no statement from this body documents that stance.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "Conservative Nigerian Pentecostalism strongly opposes same-sex acts, and classic Protestant moral theology treats temptation as non-sinful; the dossier, however, infers this from context rather than a stated position.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context"],
+      "rationale": "The dossier's overview supports this answer, and Word of Faith biblicism strongly affirms scriptural inerrancy, though it does not document the specific claim that apparent scientific conflicts stem from flawed secular theories.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Pentecostal spirituality centers on experiencing and ministering the Holy Spirit's power in healing, prophecy, and deliverance, and the dossier's overview supports this answer without qualification.",
+      "reviewer_confidence": "high"
+    }
+  ],
+  "overall_notes": "Ratings reflect a Pentecostal Word of Faith megachurch with clear evangelical core doctrines and Pentecostal distinctives; many specific ethical, eschatological, and creation details rest on generic overviews or inferred context and are rated lower or flagged accordingly."
+}

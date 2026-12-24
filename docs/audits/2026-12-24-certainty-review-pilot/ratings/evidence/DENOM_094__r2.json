@@ -1,0 +1,278 @@
+{
+  "role": "evidence",
+  "denomination_id": "DENOM_094",
+  "reviewer_label": "r2",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "silence_basis",
+      "flags": ["no_usable_source", "inference_unstated"],
+      "rationale": "The bare rationale asserts that no option captures pantheism, but it provides neither option analysis nor a written source and never substantiates why hostile certainty is unsupported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "Both secondary overviews report direct inner illumination and Holy Spirit guidance apart from church teaching, supporting inward revelation as authoritative; they do not explicitly say this revelation interprets or supersedes Scripture.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "silence_basis",
+      "flags": ["no_usable_source", "inference_unstated"],
+      "rationale": "The rationale states that the movement claimed direct Spirit inspiration, a premise packet citations corroborate, but no option list, written source, or explanation shows why this cannot yield a stance on biblical inspiration.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Two secondary overviews explicitly report continuing prophetic inspiration, new divine revelations, and ongoing revelation superseding church authority. They do not separately establish that all spiritual gifts continue or that the Church must follow modern prophecy.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Both secondary entries explicitly state that each illuminated believer, guided directly by the Spirit, becomes an authoritative interpreter, and that ecclesiastical magisterium was rejected in favor of that inner illumination.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_03",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["no_usable_source", "inference_unstated"],
+      "rationale": "A single reviewer inference about mystical pantheism's general tendency supplies the allegorical reading; it cites no source for the Free Spirit and does not explain why Christ's death would be treated symbolically rather than objectively.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "silence_basis",
+      "flags": ["no_usable_source", "inference_unstated"],
+      "rationale": "The rationale merely asserts that self-deification fits no grace-freedom option and that secondary reports leave the issue unresolved; no source text, option list, or supporting citation is supplied.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["no_usable_source", "inference_unstated"],
+      "rationale": "The sole basis is an inference that union with God as ongoing transformation fits better than legal justification; no citation establishes a lifelong healing process or sharing in God's life, and the leap remains unexplained.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Two secondary overviews directly report that perfected believers live by inner divine light and that indwelling Spirit replaces external law and sacramental observance; universality, salvation-by-obedience, and resulting righteous action are not spelled out.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The secondary entries support inward union with God and salvation possessed apart from the institutional church, but they never address Jesus' exclusivity; the selected non-exclusive claim about Jesus and inner spiritual awakening is therefore partly unsupported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Both secondary overviews explicitly describe rejection of the institutional church and identification of true religion with an invisible spiritual fellowship, directly supporting the selected invisible spiritual fellowship of all true believers.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_09",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Two secondary overviews explicitly report rejection of ecclesiastical hierarchy, bishops, and ordained mediation, with direct divine authority claimed instead; this directly supports the answer that an unbroken human episcopal line is irrelevant.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_10",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Both secondary entries explicitly state direct, unmediated communion with God and no need for churchly mediation or external mediators, directly supporting the selected answer of direct inner spiritual communion.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_19",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Both secondary overviews explicitly state that external church divisions are irrelevant and true unity lies in inward union with God, directly supporting the selected purely inward, spiritual understanding of unity.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The secondary overviews explicitly say water baptism and external sacraments were dismissed as unnecessary, but they only imply that true baptism is purely inward; the second half is a minor contextual step.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_03",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Both secondary overviews explicitly report rejection of physical water baptism and maintenance of no physical baptismal practice, supporting the selected answer that no one is baptized with water.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_05",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["single_source"],
+      "rationale": "A single secondary overview explicitly reports reliance on spontaneous inner promptings instead of prescribed liturgical order, directly supporting the selected stance; no second citation corroborates the broader claim that all planning is abandoned.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "silence_basis",
+      "flags": ["no_usable_source"],
+      "rationale": "The rationale notes rejection of sacraments and church externals but no specific discussion of images; this is a credible narrow reading of the packet, though it cites no source or options and leaves the scope of 'externals' unclear.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "silence_basis",
+      "flags": ["no_usable_source"],
+      "rationale": "The rationale notes ongoing inspiration is claimed but no source mentions tongue-speaking or healing; the packet supports the claimed inspiration, but the one-sentence silence basis cites no source or option set and remains a limited inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "silence_basis",
+      "flags": ["no_usable_source", "inference_unstated"],
+      "rationale": "The rationale merely says Marian devotion is absent from the sources and no option can be assigned; it provides no citation, source detail, or option analysis to make that absence claim checkable.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "silence_basis",
+      "flags": ["no_usable_source", "inference_unstated"],
+      "rationale": "The rationale only asserts that saints' intercession is undiscussed and its options do not fit pantheistic spirituality; no citation, source comparison, or option analysis supports the claimed silence.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["no_usable_source", "inference_unstated", "inference_overreach"],
+      "rationale": "The single inference speculates that spiritualizing, anti-premillennial mysticism likely makes rapture and tribulation symbolic; no written source connects the Free Spirit to those doctrines, and the speculative step is unexplained and overgeneralized.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "silence_basis",
+      "flags": ["no_usable_source", "inference_unstated"],
+      "rationale": "The rationale asserts that no source describes the postmortem state and that options fit neither mystical absorption nor churchly afterlife; no citation or option analysis substantiates the claimed gap, leaving silence unsupported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["no_usable_source", "inference_unstated"],
+      "rationale": "The sole basis asserts that the Free Spirit spiritualized future judgment and treated hell as present alienation; no written citation grounds that specific claim, so it remains an unexplained inference rather than supported evidence.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "Two secondary overviews report that the perfected, Spirit-led soul is placed above moral law and freed from external commandments, implying direct inward leading as ethical source; immediate personal revelation as the decision rule is only implicit.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "silence_basis",
+      "flags": ["no_usable_source", "inference_unstated"],
+      "rationale": "The rationale merely asserts that no creation account appears in the sources and that secondary evidence cannot select among cosmological options; it cites no source or option analysis, so the silence rationale remains a bare assertion.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "silence_basis",
+      "flags": ["no_usable_source", "inference_unstated"],
+      "rationale": "The rationale asserts that no surviving source discusses military service and that this absence requires no correction; no citation or source evidence is supplied to substantiate that sweeping absence claim.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "silence_basis",
+      "flags": ["no_usable_source", "inference_unstated"],
+      "rationale": "The rationale merely says sexual ethics are unattested and antinomian claims do not map onto modern options; it provides no citation or option analysis, leaving the asserted silence and modern-option mismatch unsupported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["no_usable_source", "inference_unstated", "inference_overreach"],
+      "rationale": "The inference makes a broad claim about mystical spiritualism valuing inner illumination over scientific accuracy, without any source on the Free Spirit; it also overreaches by treating physical science as wholly irrelevant and divine revelation as exclusive.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Both secondary overviews explicitly describe the movement's goal as direct, unmediated, mystical union with God and the soul's deification or absorption into God, directly supporting the selected understanding of the Christian life.",
+      "reviewer_confidence": "high"
+    }
+  ],
+  "overall_notes": "No packet citation is primary; explicit items rely on one or two secondary overviews. Silent and inferred rows offer asserted rationales without written sources, so most receive weak grades, with partial credit where packet context corroborates a narrow premise."
+}

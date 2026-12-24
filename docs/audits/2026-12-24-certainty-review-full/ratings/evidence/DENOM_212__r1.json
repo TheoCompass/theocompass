@@ -1,0 +1,278 @@
+{
+  "role": "evidence",
+  "denomination_id": "DENOM_212",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "single_source"],
+      "rationale": "CRI's critique of Yogananda's pantheism and religious unity indirectly supports a non-Trinitarian, monistic God, but never states that Father, Son, and Spirit describe God's nature rather than persons.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The official lineage page explicitly grounds authoritative interpretation in the God-realized guru succession, though it does not directly address Scripture's final authority or the Bible's role.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated"],
+      "rationale": "The reviewer's inference that SRF reads biblical writers as spiritually illumined rather than dictated matches the option, but no source or premise documents this esoteric reading.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach", "inference_unstated"],
+      "rationale": "The claim that restored Christianity through the guru line implies closed public revelation is a non sequitur; a restoration movement's ongoing guru teaching could equally imply continuing revelation. No source is cited.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The official lineage page explicitly presents the God-realized guru succession as the authoritative interpreter of Jesus' original teaching, directly supporting a divinely chosen messenger, though no governing body is mentioned.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Yogananda's primary text explicitly interprets the crucifixion spiritually as a symbol of inner truth, directly matching the selected option that Christ's death symbolically represents spiritual truth.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The official Kriya page supports a God-realization path requiring human practice, which only indirectly suggests cooperation with grace; it says nothing about sin weakening the will or God initiating salvation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The primary text's framing of salvation as Christ-consciousness awakening supports a transformative rather than legal salvation, but the specifically lifelong healing and sharing in God's own life is the assessor's inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The official Kriya page supports inner meditation as the path to God-realization, but does not show obedience to an inner divine light present in all people or the resulting righteous action.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "single_source"],
+      "rationale": "CRI's secondary analysis of Yogananda's unity of religions supports non-exclusivity, but the specific claim that salvation is an inner awakening is an inferential step not directly documented in the cited material.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "indirect",
+      "flags": ["inference_overreach", "citation_mismatch"],
+      "rationale": "CRI's note on pan-Hindu universalism and unity of religions does not establish an ecclesiology of the invisible fellowship of true believers; the link to the selected option is an unexplained inferential leap.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The official lineage page's claim of restored original Christianity through guru succession only indirectly implies lost authority; SRF presents a continuous guru lineage, so full episcopal discontinuity is not clearly supported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The primary text's emphasis on Christ-consciousness within the practitioner supports inward communion, but says nothing directly about external mediators, clergy, or structures being unnecessary, which remains the assessor's inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_19",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "single_source"],
+      "rationale": "CRI's critique of Yogananda's unity of religions suggests a low view of denominational boundaries, supporting inward unity indirectly, but it does not show that formal divisions are regarded as irrelevant or purely human-made.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "indirect",
+      "flags": ["citation_mismatch", "inference_unstated"],
+      "rationale": "A page about Kriya Yoga as a God-realization technique neither rejects water baptism nor teaches inward baptism; the claim that water rites are unnecessary is inferred from the page's emphasis on inner practice.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_03",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "indirect",
+      "flags": ["citation_mismatch", "inference_unstated"],
+      "rationale": "The Kriya page's focus on meditation does not document that SRF practices no physical baptism for anyone; that empirical claim about the community's rites rests on an unstated argument from silence.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_05",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The official Kriya page presents structured meditation and devotion, which partially supports ordered practice, but it does not address gathered worship, emotional sincerity, or planning of corporate services.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated"],
+      "rationale": "The reviewer's inference from SRF's devotional use of guru portraits and sacred imagery as concentration aids is plausible, but no source or premise is cited, and non-veneration is asserted rather than shown.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach", "inference_unstated"],
+      "rationale": "The inference moves from SRF's expected healing and yogic powers to the full list of New Testament gifts, especially prophecy and tongues, and to structured biblical order; the key steps are asserted, not argued.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach", "inference_unstated"],
+      "rationale": "The claim that allegorical Christology makes a literal virgin birth unlikely and Mary a natural mother is speculative, with no source or premise; 'unlikely' is a reviewer's judgment, not documented SRF teaching.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The primary text reportedly honors saints and gurus as intercessory members, which partially supports the option, but Mary's role and the practice of asking them for prayers are not directly documented.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "Yogananda's primary commentary treats the Second Coming as inner Christ-consciousness awakening, which strongly implies a symbolic rapture and tribulation, though the dossier does not quote the specific rapture or tribulation passages.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated"],
+      "rationale": "The reviewer's inference that Hindu-influenced SRF cosmology teaches successive earthly lives toward God-realization is specific and plausible, but it rests on an uncited characterization of SRF teaching.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated"],
+      "rationale": "The reviewer's claim that SRF's yogic eschatology treats hell as present psychological suffering rather than eternal punishment is plausible and directly matches the option, but no source or premise is cited.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated"],
+      "rationale": "The reviewer's inference that SRF's inner-light spirituality grounds ethics in direct intuitive guidance of the Holy Spirit matches the option but is uncited; the added contrast with external rules is asserted, not shown.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach", "inference_unstated"],
+      "rationale": "The inference from cosmic unfoldment toward Christ-consciousness to guided biological evolution and figurative Genesis days is an overreach; the cited premise, itself uncited, does not establish the selected option's specific claims.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach", "inference_unstated"],
+      "rationale": "The assertion that SRF holds a nonviolent but non-sectarian ethic leaving military service to individual conscience has no cited source or stated premise; it merely gestures at the selected option.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach", "inference_unstated"],
+      "rationale": "The inference from an unspecified 'conservative Hindu-Christian householder morality' to same-sex attraction as non-sinful temptation and acts as sinful is unsupported; no source states SRF's sexual ethics or this distinction.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "MET_03",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "Yogananda's primary text harmonizes spiritual interpretation of Scripture with yoga science, supporting concord, but the specific principle of adjusting biblical interpretation to established scientific facts is an inferential extension.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The official SRF Kriya Yoga page presents its technique as a direct experiential path to God-realization, explicitly supporting the selected option of seeking direct union with God.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "Several official SRF pages about Kriya Yoga and guru lineage are stretched to cover soteriological and ecclesiological claims they do not state. Inferred items cite no source at all. Strongest support is for symbolic crucifixion, guru authority, and direct union with God."
+}

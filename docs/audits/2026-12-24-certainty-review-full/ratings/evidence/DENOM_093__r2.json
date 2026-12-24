@@ -1,0 +1,278 @@
+{
+  "role": "evidence",
+  "denomination_id": "DENOM_093",
+  "reviewer_label": "r2",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "recorded_class_questionable"],
+      "rationale": "The dissertation and overview explicitly report denial of the Trinity and Christ's divinity, supporting one God and a human Messiah; the specific claim that Jesus was created and not preexistent is inferred, not stated. Grokipedia is a weak secondary.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "Both secondary sources describe an appeal to Scripture over church teaching and rejection of ecclesiastical authority; they do not establish that Scripture alone is completely trustworthy or the sole final authority in every matter.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach", "partial_coverage"],
+      "rationale": "The row itself concedes no surviving source states any formal inspiration doctrine. Literal Torah observance implies high regard for Scripture, but verbal plenary inspiration and inerrancy are a large, unstated step beyond that premise.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_07",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "The citation offers only an inference from rejection of church tradition and icon veneration to cessation of all supernatural revelation. That premise does not carry the specific claim about the apostolic age, and no source is cited.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "Secondary sources show rejection of priests, hierarchy and church authority plus individual Scripture reading. That makes individual interpretation plausible, but the claim that the Spirit guides the individual believer is not covered by the cited summaries.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "Only a reviewer inference is given: rejection of Christ's atoning divinity supposedly suggests an exemplary cross. Denying sacrificial atonement does not establish that Christ's death was primarily a love-display inspiring moral change.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_06",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach", "partial_coverage"],
+      "rationale": "The sole basis is an inference that Torah emphasis implies salvation through human obedience. That premise cannot support the strong claim of entirely unassisted moral effort without divine grace, which no cited material addresses.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_07",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "The single inferred row simply asserts that law-centered Judaizing piety treats grace as foundational and obedience as completing it. No written source or premise is supplied, so the citation restates the selected answer rather than evidencing it.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_08",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach", "partial_coverage"],
+      "rationale": "An inferred fit from stress on inward repentance and law observance. The law-observant premise actually sits awkwardly with faith and repentance alone and with rituals being merely symbolic, and no source addresses baptism's role.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "The citation is a bare inference that a Messiah-centered Unitarian sect would retain exclusive faith in Christ. It gives no basis for the further claims that conscious faith during this life is strictly required or that there is no postmortem chance.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_01",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "The sole basis is an inference from rejecting priestly hierarchy and monasticism to a gathered, voluntary covenant community. Those rejections do not imply a believer-baptism ecclesiology or the specific gathered-church model selected; no source is cited.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_09",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Both secondary sources explicitly say the Judaizers repudiated the Orthodox hierarchy and episcopal succession. That directly supports rejecting apostolic succession, though the further claim that a church is marked only by present faithfulness to Christ is not in the summary.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_10",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "Rejection of priesthood and saint veneration is a plausible premise for direct access to God, but the strong claim that Christ alone mediates is a theological conclusion the cited inference asserts without evidence. No written source is cited.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_19",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "An inference from anticlerical sectarians viewing the official church as corrupt and idolatrous to the general principle that separation is justified by significant doctrinal error. The specific criterion about formally taught or tolerated error is broader than the cited reasoning.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "Only an inference exists: rejection of icons, priesthood and external sacramental apparatus supposedly implies purely inward baptism. That premise does not show how this sect regarded water baptism or establish the specific purely inward view; no written source is cited.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_03",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach", "partial_coverage"],
+      "rationale": "A double inference: denial of water baptism's necessity is itself inferred, then taken to mean no physical baptism was practiced at all. Neither step is documented by a cited source, and nonnecessity would not establish nonpractice.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "The cited inference moves from iconoclastic, anti-liturgical sectarianism to austere worship centred on objective biblical truth. It does not establish the further claims that emotion and personal experience are discouraged or that worship must be strictly reverent; no source is cited.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_06",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Both secondary sources explicitly record the Judaizers' iconoclastic rejection and strict avoidance of religious images. This directly supports the stance, though the summary does not cover the extension to images everywhere or the idolatry rationale in the selected option.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_08",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "Only a vague generalization is offered: sectarians denying church tradition typically held sign gifts ceased. That is not evidence about this group, and the claim that no contrary source survives does not itself provide affirmative support for cessation; no source is cited.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_20",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "The inference from antitrinitarianism and anti-Marian devotion to a natural human mother with a nonliteral virgin birth is unsupported. Denial of her devotional status does not imply rejection of the virgin birth, and no cited source addresses her conception.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_21",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "Rejection of saint veneration and churchly mediation plausibly supports the departed having no active role toward the living. It does not, however, establish the key claim that they are unconscious until the resurrection; that element is unsupported inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "A bare speculation that apocalyptic speculation likely read rapture and tribulation symbolically. The citation does not even establish that this sect engaged in such speculation, and no written source is offered for the entirely symbolic stance.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_06",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "The citation is a general probability that Old Testament-oriented sectarians held soul sleep. It supplies no source or reasoning specific to the Judaizers, and the claim about immediate postmortem unconsciousness remains an unsupported inference from the group's orientation.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_07",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "Only an asserted inclination of Unitarian literalists toward annihilation is given. That general tendency is not evidence about this fifteenth-century Russian movement's view of the wicked, and no cited source addresses its eschatology.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "Rejecting church tradition and observing Torah plausibly makes Scripture the primary moral authority. However, the claim that its explicit commands and principles alone suffice for every ethical situation goes beyond the stated inference, and no written source is cited.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "The row infers young-earth six-day creation from a literalist Genesis reading and itself concedes no cosmological text survives. The specific recent creation date is modern and unsupported by the cited inference; only a general literalism is evidenced.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_06",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["no_usable_source", "inference_overreach"],
+      "rationale": "The citation admits no record of this group's military ethics survives and calls the evidence thin. It names an Old Testament precept that might permit service but gives no basis for the selected liberty-of-conscience stance; the answer is conjecture.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_09",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach", "partial_coverage"],
+      "rationale": "Torah-based moral rigorism might imply condemnation of same-sex acts, but the selected option goes further to call same-sex attraction itself culpable sin. The cited inference neither addresses that distinction nor cites any source discussing sexuality.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "MET_03",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "An inference from literal Torah observance and itself concedes no source records the sect's scientific hermeneutic. The strong claim that Scripture is without scientific or historical error and that modern science is flawed is far beyond the cited premise.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "MET_04",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "Rejection of churchly mediation and sacraments gives some basis for understanding the group as sectarian and separate. The specific call to separate from worldly corruption for strict holiness is a plausible but unproven inference; no written source is cited.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "Only five items (E01, E02, E05, E12, E18) cite written secondary sources; the other 25 rest on single inferred statements, often extending a general premise to specific doctrines. E12 and E18 are the only items with explicit direct support. Written-source coverage is thin throughout."
+}

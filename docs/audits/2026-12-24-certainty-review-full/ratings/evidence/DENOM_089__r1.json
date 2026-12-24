@@ -1,0 +1,333 @@
+{
+  "role": "evidence",
+  "denomination_id": "DENOM_089",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [
+        "inference_unstated"
+      ],
+      "rationale": "Inference from silence: the dossier gives no direct statement of the movement's Trinitarian belief; it assumes continuity with medieval Catholic doctrine because their protest targeted clerical wealth.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [
+        "partial_coverage",
+        "inference_unstated"
+      ],
+      "rationale": "Dolcino's prophetic letters support his role as authoritative interpreter, but the citation does not establish that Scripture remained final authority or that his writings were essential to interpret it.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_02",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": [
+        "inference_overreach",
+        "inference_unstated"
+      ],
+      "rationale": "The citation admits no developed inspiration doctrine; revering Scripture literally and reading it typologically does not establish verbal, plenary inerrancy of every word. The answer outruns the stated basis.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [
+        "partial_coverage"
+      ],
+      "rationale": "Dolcino's new age of the Spirit and epistles support ongoing authoritative prophecy, but the citation does not establish the broader claim that all spiritual gifts continue in the church.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "The citation states Dolcino and Segarelli claimed divine calling to expound Scripture prophetically and displaced bishops as authoritative interpreters, closely matching a divinely chosen messenger with binding interpretive authority.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": [
+        "inference_unstated",
+        "inference_overreach"
+      ],
+      "rationale": "The dossier records no distinctive atonement theory and mentions only Catholic passion piety; it gives no basis for the specific satisfaction theory that Christ's death restored God's offended honor.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [
+        "inference_unstated"
+      ],
+      "rationale": "The citation describes assumed medieval Augustinian-Catholic teaching on grace and the cooperative will, matching the answer's content, but the step that this particular movement held it rests only on reviewer inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "The citation states the movement grounded justification in penitence, apostolic poverty and following Christ as transformative grace, matching inward transformation requiring love and good works apart from clerical sacraments.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "The citation states salvation required repentance, renunciation and mendicant imitation of the apostles persevered in to the end, supporting a life of perseverance though initial faith is only implicit.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "The citation asserts they retained medieval Christian exclusivism and rejected corrupt Church mediation, not Christ's unique saving role or faith's necessity, which directly matches the exclusivist answer.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "The citation states they identified their penitential movement as the restored apostolic community of the last days while Rome was Babylon, directly supporting a restored true Church against a fallen one.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": [
+        "partial_coverage"
+      ],
+      "rationale": "Britannica's summary that the Apostolici denied priestly power undercuts unbroken episcopal succession, supporting the 'No' half; it does not address true authority being lost and restored through new messengers.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "indirect",
+      "flags": [
+        "single_source"
+      ],
+      "rationale": "The Britannica citation explicitly records their denial of sacerdotal mediation and direct approach to God through Christ, directly matching Christ as sole mediator and direct access for every believer.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_19",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "The citation states they withdrew from the wealthy institutional Church as the fallen harlot and joined their restored apostolic fellowship, directly supporting separation from a fallen church into a restored body.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [
+        "partial_coverage"
+      ],
+      "rationale": "The citation supports inward baptism sealed by God rather than ministry from corrupt clergy, but it does not clearly establish that water baptism was wholly unnecessary or rejected in every case.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_03",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "The citation explicitly states the movement held physical water baptism unnecessary, denied infant baptism and priestly sacraments, and pointed to inward baptism of repentance, matching the selected option.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_05",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [
+        "partial_coverage",
+        "inference_unstated"
+      ],
+      "rationale": "Absence of emotional revivalism and focus on penitential preaching support orderly, non-emotional worship, but the citation does not show emotions were positively welcomed as valid in worship.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [
+        "inference_unstated"
+      ],
+      "rationale": "The arguments from no attested iconoclasm and continuity with medieval Catholic devotion support image use generally, but not specifically that images were intentionally used as aids to focus the mind in prayer.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [
+        "partial_coverage",
+        "inference_overreach"
+      ],
+      "rationale": "Dolcino's prophetic self-claim supports continued prophecy, but the citation explicitly says tongues and healing were not expected, contradicting the option's claim that all spiritual gifts continue and should be desired.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_20",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [
+        "partial_coverage"
+      ],
+      "rationale": "The citation supports inherited devotion to Mary as Mother of God and ever-virgin, but it says nothing explicit about her birth with original sin, leaving one listed element unsupported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [
+        "inference_unstated"
+      ],
+      "rationale": "The citation offers a hedged inference that they likely retained invocation of Mary and saints because the protest targeted clerical wealth; direct evidence of their intercessory practice is not cited.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [
+        "partial_coverage",
+        "inference_unstated"
+      ],
+      "rationale": "The citation supports absence of dispensational rapture and no removal of the Church, but it does not address a future literal tribulation or being caught up at Christ's final return.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": [
+        "inference_unstated",
+        "inference_overreach"
+      ],
+      "rationale": "General medieval expectations of judgment and reward do not establish immediate conscious presence with God, and the citation notes no distinctive intermediate-state doctrine; the answer's specific claim is unsupported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [
+        "inference_unstated"
+      ],
+      "rationale": "The citation asserts eternal conscious punishment was assumed under medieval Catholic teaching; its first clause concerns historical apocalyptic destruction, so the specific stance rests on an unverified continuity inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": [
+        "inference_overreach"
+      ],
+      "rationale": "The citation says apostolic example and Dolcino's prophetic revelations, not canon law, governed ethics. That does not support Scripture's explicit commands alone and actually adds extra-biblical prophetic authority.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_05",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": [
+        "inference_overreach",
+        "inference_unstated"
+      ],
+      "rationale": "A shared medieval literal creation narrative does not establish six 24-hour days or a recent creation only 6,000 to 10,000 years ago; the young-earth chronology is not supported by the citation.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [
+        "partial_coverage",
+        "inference_unstated"
+      ],
+      "rationale": "Pacifist origins and Dolcino's later armed resistance suggest defensive violence was accepted, but the citation does not establish reluctant military service as a general Christian ethic restraining greater evil.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [
+        "partial_coverage",
+        "inference_unstated"
+      ],
+      "rationale": "Assumed medieval Catholic sexual morality makes condemnation of same-sex acts plausible, but the citation never mentions same-sex conduct or the specific claim that attraction itself is culpable sin.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": [
+        "inference_overreach",
+        "citation_mismatch"
+      ],
+      "rationale": "The citation says the movement had no modern science concern and read Scripture through typology rather than literal concordism; that does not support the Bible's scientific and historical accuracy as written.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "The citation states the Christian life centered on renouncing property and worldly ties, itinerant poverty and strict penitential imitation of the apostles, directly matching separation from worldly corruption for strict holiness.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "Most citations are reviewer inferences without written sources; grades reflect how tightly each stated premise supports the recorded option. Two Britannica-based items provide secondary support. In several items the stated basis is silence or medieval continuity rather than documented belief."
+}

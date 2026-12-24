@@ -1,0 +1,218 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_180",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The tradition firmly affirms the one God as Father, Son, and Holy Spirit, equal and eternal, while its non-creedal style avoids technical formulations. No material dissent appears in the dossier.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Restorationist commitment to Scripture alone as the all-sufficient rule of faith and practice is a foundational and consistently attested principle. The dossier states it directly without qualification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Restorationist primitivism treats Scripture as fully trustworthy and sufficient, strongly indicating verbal inspiration, but the dossier never states the precise every-word, inerrantist formulation, so the inference is contextual rather than explicit.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Churches of Christ firmly hold the New Testament pattern as final for the church. The dossier treats later prophetic claims as superfluous to completed Scripture, supporting cessation of apostolic revelation with little qualification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The denomination's congregational polity rejects any central magisterium or official interpreter, assigning direct responsibility under Scripture to each believer. The dossier supports this firmly, though teachers remain influential.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context"],
+      "rationale": "The dossier affirms Christ's atoning sacrifice but does not specify the penal, wrath-bearing substitution the answer describes. Conservative Churches of Christ commonly teach it, though Restorationist history shows some diversity, making the stance probable rather than certain.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "This is a defining emphasis: Churches of Christ strongly stress free moral agency, resist Calvinist predestination, and frame salvation as a free response to the offered Gospel. The dossier directly attests exactly this.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Water baptism as the point of forgiveness is a central Churches of Christ distinctive, widely taught and firmly held. The dossier links repentance and baptism to remission, though the specific legal framing is not explicit.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Faith, repentance, and immersion are the classic Churches of Christ conditions of salvation, taught as Gospel essentials. The dossier directly presents repentance and water baptism as essential responses, so the body's stance is firm.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context"],
+      "rationale": "The tradition firmly presents Christ as the one true Gospel outside whom salvation is not promised, but the dossier does not explicitly address conscious faith as a strict this-life requirement or any post-death possibility. The narrowed wording leaves scope uncertainty.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Churches of Christ understand the church as the gathered community of the saved, with each local congregation autonomous under Christ. The dossier attests this directly and the baptism-and-covenant emphasis is standard practice.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Rejection of apostolic succession and inherited episcopal authority defines the Restorationist identity. The dossier states that the movement rejected episcopal chains in favor of New Testament patterns; the stance is firm.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Restorationist teaching places each believer in direct covenant relation to Christ with no sacerdotal priesthood or required human mediator. The dossier directly supports this classic Churches of Christ position, and it is firmly established.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification", "thin_context"],
+      "rationale": "The dossier shows separations undertaken to restore baptism and the Lord's Supper as Gospel essentials, but does not establish that separation is justified only when all three listed marks are fully abandoned. The restrictive scope is therefore only probable.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Baptism as the appointed moment of receiving forgiveness is a central, widely taught Churches of Christ distinctive. The dossier explicitly states the tract teaches exactly this, with no material qualification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Churches of Christ practice baptism only after a conscious personal profession of faith and firmly reject infant baptism. The dossier directly addresses repentant believers confessing Christ, supporting the stance.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context"],
+      "rationale": "The dossier depicts worship ordered by apostolic precedent and rational teaching, valuing sincerity while rejecting emotional excess or unstructured spontaneity. That supports truth and order leading, though the positive welcome of emotion is only modestly attested.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier directly attests that Restorationist meetinghouses favor plain architecture and simple furnishings, keeping visual images out of the gathered worship space. This matches the recorded answer without material qualification.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Cessation of miraculous gifts is a standard Churches of Christ teaching: the dossier states these gifts belonged to the apostolic age and ceased once the New Testament was completed. The stance is firm and directly attested.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier attests the Restorationist pattern: Mary honored as Jesus' ordinary mother, prayers rejected, and later dogmas including perpetual virginity denied. This matches the recorded answer closely and the stance is standard.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier states Churches of Christ reject saint veneration and prayers to the departed while viewing the faithful dead as conscious with the Lord. This directly matches the recorded answer and reflects settled teaching.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification", "mixed_or_contested"],
+      "rationale": "The dossier explicitly notes no uniform end-times scheme; many, not all, treat tribulation as ongoing and the great tribulation as past. Rejecting dispensational rapture is firm, but the combined specific answer is only widely, not uniformly, held.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier directly attests the hope of immediate, conscious fellowship with Christ after death, explicitly rejecting soul sleep and purgatorial purification. That matches the recorded answer and is firmly held.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier states Churches of Christ teach final judgment and eternal conscious punishment for the impenitent, following the New Testament warnings. The recorded answer matches this directly with no material qualification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Thomas Campbell's Declaration and Address insists Scripture alone supplies the divine rule for faith, doctrine, and moral practice. That foundational Restorationist principle directly supports the recorded answer, and the body consistently holds it.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Pretty Sure",
+      "flags": ["mixed_or_contested", "scope_or_qualification"],
+      "rationale": "The dossier states Churches of Christ have no binding creation statement, with both recent six-day creationism and old-earth special creation represented among members. The recorded dual answer accurately reflects genuine diversity rather than a firm denominational position.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier directly states military service is treated as a matter of individual conscience, with members both serving and refusing on pacifist grounds. The liberty stance is well attested even though practice varies.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier states the teaching calls homosexual acts sinful while often treating same-sex temptation as an unchosen, non-sinful inclination. The act prohibition is firm; the specific 'often' qualifier on temptation leaves the recorded nuance probable rather than certain.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification", "thin_context"],
+      "rationale": "The dossier says Restorationist conservatism generally reads Genesis and biblical narratives as reliable history and resists critical scholarship. That supports the stance, but 'generally' signals some diversity and the strong claim of no scientific error is not explicitly stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier defines Restorationist spirituality by fidelity to New Testament doctrine and worship, restoring primitive Christianity in doctrine and practice. That directly supports the answer, though describing the Christian life primarily as doctrine and worship is a strong emphasis.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "Ratings reflect how firmly the denomination holds each recorded answer, not evidence quality. Core Restorationist distinctives (Scripture, baptism, congregational polity, cessationism, rejection of Marian and saint devotion) are firm. Qualification appears where the dossier reports internal diversity (eschatology, creation, military service) or where recorded wording is more specific than the dossier."
+}

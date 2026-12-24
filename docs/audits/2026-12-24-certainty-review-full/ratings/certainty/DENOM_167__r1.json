@@ -1,0 +1,218 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_167",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Assemblies of God Statement of Fundamental Truths explicitly confesses one God eternally existing as Father, Son and Holy Spirit, three distinct persons, so the recorded Trinitarian answer is firmly official teaching.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The official Statement of Fundamental Truths names Scripture as the infallible, authoritative rule of faith and conduct, making the recorded answer clear and firmly held by the denomination.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "An official AG position paper teaches verbal plenary inspiration, holding that every word is God-breathed through human authors, so the recorded answer reflects firm and authoritative denominational teaching.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "AG Pentecostal doctrine clearly expects prophetic gifts to continue, while its Statement makes Scripture final authority over them; this synthesis is strong but not a direct official quotation.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "AG trusts the Spirit-illuminated individual believer rather than an infallible church office, so the stance is probably held; however, AG's own Fundamental Truths and position papers qualify individual interpretation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Certain",
+      "flags": ["inference_only"],
+      "rationale": "AG's evangelical-Pentecostal heritage centers on Christ's substitutionary atonement, bearing sin's penalty; though stated as heritage rather than a quoted official clause, this is a core firmly held conviction.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "AG's Arminian heritage clearly affirms grace enabling human response, so God restoring the will to repent and believe is probably its stance, though the dossier gives only a summary rather than official wording.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "AG's Finished Work theology grounds justification in trusting Christ alone, while its Arminianism makes the declaration conditional on persevering faith, a strong but synthesized and qualified basis.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The official Statement of Fundamental Truths makes repentance toward God and faith in Christ the sole conditions for receiving salvation, squarely matching and firmly supporting the recorded answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "AG's missionary Pentecostalism and its Statement present Christ as the only Savior and man's only hope, but the strict no-postmortem-chance wording extends beyond the dossier's explicit claim.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "AG's Pentecostal ecclesiology gathers believers into Spirit-empowered congregations forming Christ's body; the recorded gathered-community answer is clearly inferred but the dossier does not quote an official ecclesiological clause.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "AG's restorationist Pentecostal roots prize apostolic doctrine while denying any necessary unbroken episcopal chain, so the recorded rejection of succession is strongly indicated but rests on a contextual inference.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "AG affirms Christ as sole mediator and direct believer access through the Holy Spirit without priestly mediation; the dossier states this clearly, though as a contextual summary rather than quoted official text.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "AG permits separation from churches compromising doctrinal fidelity or conscience, as its own founding separation showed; this is probably its stance, though the evidence is a contextual summary without official wording.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The official Statement of Fundamental Truths describes baptism as following repentance and faith and declaring the believer's death and resurrection with Christ, consistent with a symbolic testimony rather than saving grace.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The official Statement's ordinance on baptism grounds believer's baptism, saying all who repent and believe are to be baptized; this directly supports the recorded conscious-profession requirement with firm authority.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "AG Pentecostal worship welcomes heartfelt praise and vocal, physical expressiveness, but the dossier describes a general welcome rather than a fixed expectation of every listed practice, so some qualification remains.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "AG's Protestant-Pentecostal piety rejects icons and statues as objects of worship while allowing art as decoration rather than devotional aid; this inference from broad piety is clear but not an official text.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "AG's official governing Pentecostal doctrine, including its distinctive initial-evidence teaching, affirms all spiritual gifts remain active today and emphasizes speaking in tongues as initial physical evidence.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "AG honors Mary as Jesus' virgin mother yet rejects Marian devotion and holds she later bore children and is not invoked in prayer; this is probable Protestant-Pentecostal teaching but an inferred summary.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "AG locates departed believers consciously with Christ but rejects praying to Mary or saints as unbiblical mediation; the stance is clearly indicated, though inferred from piety rather than a direct official quotation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Pretty Sure",
+      "flags": ["official_vs_practice_ambiguous", "scope_or_qualification"],
+      "rationale": "AG's dispensational-Pentecostal heritage generally teaches a pre-tribulation removal, but its official statement only affirms Christ's imminent return, leaving the specific seven-year rapture timing qualified and not formally binding.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "AG's evangelical-Pentecostal hope holds believers are immediately and consciously with Christ at death, awaiting bodily resurrection; this is strongly indicated, though the dossier provides a summary rather than official wording.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The official Statement of Fundamental Truths affirms final judgment where the wicked are consigned to everlasting punishment in the lake of fire, firmly supporting eternal conscious suffering and condemnation.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The official Statement of Fundamental Truths makes Scripture the infallible rule of faith and conduct, grounding ethical decisions in its commands and firmly supporting the recorded answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "AG's Statement affirms God as Creator without fixing the age, and its constituency permits young-earth, gap-theory and old-earth direct-creation readings; the recorded multi-option answer captures permitted diversity rather than a required uniform stance.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "AG permits members to serve in the armed forces while recognizing conscientious objection, reflecting its patriotic evangelicalism; the dossier presents this as a summary, so the confessional-liberty answer is probably held.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "AG's official position affirms marriage as one man and one woman, same-sex acts as sinful, and same-sex attraction as temptation rather than sin itself, squarely backing the recorded answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "AG treats Scripture as verbally inspired and inerrant, so the stance is strongly indicated, but the dossier shows the tradition resolves apparent scientific conflicts through interpretation rather than formally binding the 'accurate as written' wording.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "AG's Pentecostal spirituality understands the Christian life as a personal relationship empowered by the Spirit for holiness, witness and supernatural ministry; this is clearly attested but inferred from a broad spirituality summary.",
+      "reviewer_confidence": "high"
+    }
+  ],
+  "overall_notes": "Single-source dossier; official Statement and position papers anchor several items as Certain, while heritage-based syntheses are capped at Pretty Sure. Rapture timing and origins show official breadth versus constituency practice; both are qualified rather than uniform."
+}

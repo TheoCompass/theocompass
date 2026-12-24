@@ -1,0 +1,278 @@
+{
+  "role": "evidence",
+  "denomination_id": "DENOM_013",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "citation_mismatch"],
+      "rationale": "The sources explicitly report two opposed gods, the good Father and the just Creator, but not the selected 'good spirit versus evil matter' framing; the Creator is just rather than evil matter, so coverage is partial.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["source_hostile_or_polemic", "single_source"],
+      "rationale": "Tertullian explicitly reports Marcion's exclusive canon of an edited Luke and ten Pauline letters as his sole trustworthy Scripture, directly matching the option; however, the witness is a single hostile polemicist writing after Marcion.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["inference_unstated", "citation_mismatch"],
+      "rationale": "The citation shows Marcion editing a Gospel and Apostle that convey the good God's truth, not a doctrine that God inspired thoughts while humans chose wording; applying it to the inspiration option requires an unstated inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The citation supports a closed apostolic canon with no new revelation beyond Marcion's edited Gospel and Paul, which partially establishes cessation; it does not address miraculous gifts ending, so the full option requires an unstated step.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "Tertullian depicts Marcion claiming Paul's Gospel and his own authoritative interpretation against apostolic churches, which supports a self-authorized interpreter; it does not show a divinely commissioned messenger or governing body as the option requires.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The sources support a docetic, apparent death revealing the good God's love, which partly fits both options; A10's symbolic reading and A07's transformative purpose are inferences the citation does not spell out.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage", "source_hostile_or_polemic", "single_source"],
+      "rationale": "Tertullian's report explicitly has Marcion's good God giving faith as a gift while hearers can reject the Gospel, matching the option's gift-and-resistance structure; the source is a single hostile late witness.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The citation explicitly reports justification by faith apart from the law as gracious acquittal, covering the trusting-Christ core; it does not state that this declaration is permanent and cannot be lost, leaving part of the option unsupported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["source_hostile_or_polemic", "single_source", "late_or_secondhand"],
+      "rationale": "Tertullian explicitly describes converts believing, repenting, and receiving water baptism for the good God's forgiveness, covering all three elements; the basis is one hostile, later polemical witness rather than a Marcionite text.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["source_hostile_or_polemic", "single_source", "late_or_secondhand"],
+      "rationale": "Tertullian explicitly reports Marcion limiting salvation to those who hear and believe the good God's Gospel in this life, directly supporting the exclusive, this-life requirement; the sole witness is a hostile later polemicist.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "direct",
+      "flags": ["partial_coverage", "single_source"],
+      "rationale": "The citation shows organized Marcionite congregations claiming to be Christ's body in opposition to Catholic churches; it does not establish a single visible worldwide institution, so the global-institution element is unsupported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["inference_unstated", "partial_coverage", "source_hostile_or_polemic"],
+      "rationale": "Tertullian says Marcionite churches lacked apostolic episcopal succession and grounded authority in edited texts and Marcion; that does not show they deemed succession irrelevant or were marked only by present faithfulness and the Spirit, an important inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["source_hostile_or_polemic", "single_source"],
+      "rationale": "Tertullian explicitly portrays Marcionite believers approaching the good Father directly through Christ, bypassing the Creator and his priests, which closely matches Christ as sole mediator and direct access; the report is a single hostile witness.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_19",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["single_source", "source_hostile_or_polemic"],
+      "rationale": "The citation records Marcion breaking from Roman catholic fellowship over the Creator God and treating that teaching as fatal error, which supports separation over significant doctrinal error; it is one hostile report of one case.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["source_hostile_or_polemic", "single_source", "late_or_secondhand"],
+      "rationale": "Tertullian explicitly describes Marcionite baptism as the rite where repentant believers receive the good God's forgiveness and new life, directly matching the selected option; the sole witness is hostile and later than Marcion.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_03",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["inference_unstated", "single_source"],
+      "rationale": "The citation reports Marcionites baptizing adult converts who make a conscious profession; the exclusion of infants is not explicitly stated but inferred from that practice, a minor gap in an otherwise direct match.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_05",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["inference_unstated", "single_source", "source_hostile_or_polemic"],
+      "rationale": "Tertullian reports Marcionite assemblies as austere and Word-centered, prizing apostolic teaching and reverence over sensory display; this supports the reverent, truth-centered core, though discouraging outward emotion is inferred rather than stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated", "inference_overreach"],
+      "rationale": "The sole citation is an inferred, uncited assertion that rejection of the Creator's material world yielded aniconic worship; no written source or argument establishes why images of the divine must be strictly avoided.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "indirect",
+      "flags": ["inference_unstated", "inference_overreach"],
+      "rationale": "The citation says Marcion's closed apostolic canon left no place for continuing prophecy, tongues, or healing; that conclusion does not follow directly from a closed canon and is the reviewer's inference, not stated evidence.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["source_hostile_or_polemic", "late_or_secondhand", "single_source"],
+      "rationale": "Both cited works explicitly report Marcion's docetic Christ bringing a heavenly body through Mary as a vessel, not from her flesh; the attestation is detailed and corroborated, though both are the same hostile later author.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["source_hostile_or_polemic", "single_source"],
+      "rationale": "Tertullian describes Marcionite worship invoking only the good God, with Mary and departed saints functioning as examples rather than intercessors; this directly supports praying only to God and honoring saints as examples, though the witness is hostile and single.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated", "inference_overreach"],
+      "rationale": "The uncited inference moves from Marcionite hope escaping the Creator's material world to rapture and tribulation being 'entirely symbolic'; not awaiting literal events does not establish a symbolic reading, so the conclusion overreaches its stated premise.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "direct",
+      "flags": ["partial_coverage", "source_contradicts"],
+      "rationale": "The citation supports the saved soul's immediate rest with the good God, but it also says Marcionites denied fleshly resurrection, directly contradicting the selected option's clause about awaiting the bodily resurrection; immediate conscious presence is only partly covered.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["single_source", "source_hostile_or_polemic"],
+      "rationale": "Tertullian reports Marcion's Creator consigning wicked souls to eternal punishment from which the good God's Christ saves believers; eternal condemnation is explicit, though the answer's 'God's wrath' framing sits awkwardly with the punitive Creator.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "direct",
+      "flags": ["partial_coverage", "single_source"],
+      "rationale": "The citation says Marcion derived ethics from an edited Gospel and Paul while rejecting the Creator's law, supporting Scripture as the ethical source; 'explicit commands and principles alone' as a sufficient rule for every situation is not stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "direct",
+      "flags": ["partial_coverage", "single_source"],
+      "rationale": "The citation supports the material cosmos as the Creator's direct work, but says nothing about an old universe, day-age reading, or rejection of evolution; most distinguishing elements of the selected option are unsupported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated", "inference_overreach", "partial_coverage"],
+      "rationale": "The only basis is an uncited inference that Marcionites would refuse military service or leave it to conscience; it hedges between two mutually incompatible selected options, A01 and A05, and no written source states either stance.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "direct",
+      "flags": ["partial_coverage", "single_source"],
+      "rationale": "The citation reports Marcionite asceticism forbidding marriage and sexual procreation, supporting a prohibition; it does not establish that absolute celibacy was mandated for every member regardless of orientation, so the universal scope is unsupported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "indirect",
+      "flags": ["inference_unstated", "citation_mismatch"],
+      "rationale": "The citation concerns Marcion's canon, his rejection of the Creator's Old Testament, and acceptance of an edited Gospel and Paul as true revelation; it does not address scientific or historical accuracy, so the inerrancy stance is only weakly inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["source_hostile_or_polemic", "single_source", "late_or_secondhand"],
+      "rationale": "Tertullian depicts Marcionite piety as rigorous ascetic separation from the Creator's world in pursuit of purity and holiness, directly supporting the selected option; the single witness is hostile and later than Marcion.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "Most items rest on a single hostile, later report by Tertullian rather than Marcionite texts. Explicit descriptions reach grade 3; several worship, ethics, and eschatology items rely on unsupported reviewer inference."
+}

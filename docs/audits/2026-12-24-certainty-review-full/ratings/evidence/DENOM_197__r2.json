@@ -1,0 +1,278 @@
+{
+  "role": "evidence",
+  "denomination_id": "DENOM_197",
+  "reviewer_label": "r2",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "Trinitarian stance is asserted as resting on 'common Brethren trinitarian confession,' but no confession, author, or document is cited. The premise is plausible yet entirely the reviewer's assertion.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "Bible-only, anticreedal Brethren heritage is a specific premise that closely entails the selected answer, though no document is named and the support remains the reviewer's own inference.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "Verbal inspiration and inerrancy are derived from a claimed conservative evangelical Brethren consensus, with no confession or writer cited. The conclusion is plausible, but every supporting premise is the reviewer's generalization.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "The citation asserts both cessation of prophetic gifts and continuing providential miracles, matching the answer, but names no document or writer. The premise is specific yet entirely unverified.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "Rejecting clerical interpreters and stressing individual conscience and the gathered assembly plausibly supports both selections. The corporate-discernment option is only implied, and no source substantiates the premise.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "Substitutionary atonement is inferred from a general Brethren evangelical consensus; no sermon, confession, or author is cited. The answer is plausible for this family, but the premise is asserted, not shown.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "Human responsibility and a universal gospel offer do not entail that people naturally can believe without any inward work of God. The premise stops short of the strongly anti-Calvinist option selected.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "Justification by faith alone as God's declaration plausibly follows from the stated Protestant consensus, but the premise is unsourced and does not address the answer's claim of permanence and perseverance.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "Personal faith and repentance as the sole saving condition is a plausible Brethren evangelical inference, but no document is cited; the rejection of baptismal regeneration is implied only through the broader Protestant context.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "Missionary practice plausibly implies that conscious faith in Christ is necessary, yet the citation supplies no missionary source and does not address the options' denial of post-death opportunity.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "The cited distinction between the gathered local assembly and the universal invisible church plausibly supports both selected options; however, no source is named and the answer's baptism-and-covenant detail is not covered.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "Rejection of episcopal succession follows readily from Brethren anti-clericalism, but the premise is the reviewer's assertion with no document cited, and the answer's precise criterion of present faithfulness is not addressed.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "Priesthood of all believers is a defining Brethren trait noted in the packet profile and closely entails direct access to God through Christ alone; no source is cited, leaving only a strong but implicit inference.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_19",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "Separation over significant doctrinal error is a recognizable Brethren practice, and the citation states it directly; yet no assembly document or historical source is cited, so the premise remains unestablished.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "Believer's baptism as public testimony to salvation already received is plausible given Brethren baptist practice, but the citation names no confession and does not explain the rejection of baptismal grace.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_03",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "Believer's baptism restricted to those making a personal profession is a tight inference from Brethren baptist practice, but no source is named and the answer's age-neutral detail is only implied.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_05",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "The citation asserts heartfelt yet orderly worship guided by truth and edification, matching the answer, but it rests on vague 'typical assembly practice' with no document or concrete reason supplied.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "Plain meeting halls avoiding visual depictions are plausible for Brethren iconoclastic practice, but the citation provides no historical source and leaves the distinction between worship space and educational images unaddressed.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "Cessationism is asserted as broadly held by Open Brethren, which would support the answer, but the citation offers no writer or confession and slightly hedges with 'broadly.'",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "Treating Mary as an ordinary mother with later children and no devotion is a plausible conservative Protestant inference, but no source is cited and the specific claim about other children is simply asserted.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "Conscious departed believers who are not venerated or invoked plausibly follows from Brethren rejection of saint devotion, yet the premise is unsourced and the claim about consciousness is only asserted.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "Pretribulational removal is inferred from asserted Brethren dispensationalism, but the citation names no document and itself hedges with 'generally,' leaving diversity within the movement unaddressed.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "Immediate conscious presence with Christ after death is a plausible Brethren teaching inferred from their evangelical context, yet no confession or author is cited and the answer's rejection of purification is implied only.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "Eternal conscious punishment is inferred from conservative evangelical consensus with no document cited; the answer is plausible for the family, but the specific details of divine wrath and endless penalty are not argued.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "Appealing to Scripture's explicit commands rather than church tradition follows from Brethren biblicism, but the citation names no source and does not show that Scripture alone is deemed sufficient for every ethical situation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "Recent six-day creation is asserted as commonly affirmed, but the citation gives no source and concedes old-earth gap theory as tolerated, leaving the strength and dominance of the selected view unclear.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "Moderate separatism does not establish that military service is left to individual conscience rather than pacifism; the link is unexplained and no Brethren statement or author is cited.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_09",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "A general claim that conservative Brethren morality treats homosexual attraction and acts as sinful does not substantiate the specific answer that attraction itself is culpable and transformable; no source is cited.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "MET_03",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "Treating Scripture as scientifically and historically accurate is a plausible inference from asserted Brethren conservatism, but the citation names no source and does not address the answer's strong rejection of scientific theories.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "Personal conversion, relationship with Jesus, and evangelism are plausible Brethren emphases, but the citation supplies no document and the answer's global discipleship language is only loosely implied.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "All 30 items rely solely on reviewer inference with no documented source; grades reflect how tightly each stated premise entails the selected option. Specific denominational distinctives score 2; generic consensus claims and unexplained leaps about free will, military service, or sexual ethics score 1."
+}

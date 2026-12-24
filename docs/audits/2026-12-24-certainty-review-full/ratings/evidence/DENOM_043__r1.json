@@ -1,0 +1,278 @@
+{
+  "role": "evidence",
+  "denomination_id": "DENOM_043",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Catechism citation explicitly states the mystery of the Most Holy Trinity: one God in three distinct persons, Father, Son, and Holy Spirit. It matches the single selected option directly and completely.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Dei Verbum 10 explicitly describes Scripture and Tradition as one sacred deposit entrusted to the Church's magisterium for authentic interpretation. That is precisely the selected option, with a direct primary conciliar witness.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Dei Verbum 11 explicitly affirms Scripture teaches saving truth without error, supporting inerrancy restricted to faith and salvation. The further claim that Scripture is fallible on history and science is an implication the citation does not state.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Catechism passages 66-67 explicitly teach that public revelation closed with Christ and the apostles, while private revelations may be authentic yet are not part of the deposit of faith. Both halves of the answer are directly covered.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_09",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Dei Verbum 10 explicitly locates authentic interpretation of Scripture in the living teaching office of the Church exercised by bishops in apostolic succession. It directly matches the selected option of an ongoing office in historic succession.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_03",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Catechism 613-618 explicitly presents Christ's death as satisfaction for sin and as a victorious sacrifice conquering sin and death. Both selected options, restoration of honor and victory over evil powers, are directly covered.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_06",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Catechism 1996-2005 explicitly teaches that grace initiates and sustains salvation and heals human freedom, which must freely cooperate with God's initiative. This directly matches the single selected option.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_07",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Catechism 1987-1995 explicitly describes justification as a transforming grace that makes the sinner inwardly righteous, not merely a legal declaration, and includes love. The additional requirement of good works is only implied, not stated in the citation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Catechism 1257 and 1814-1815 explicitly tie salvation to faith working through love and to incorporation through baptism and the Eucharist. All four elements of the selected answer are directly supported.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_14",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Catechism 846-848 explicitly teaches that Christ is the only Savior while those ignorant of the Gospel may be saved through grace given in ways God knows. Both affirmed elements of the selected option are directly supported.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Lumen Gentium 8 explicitly presents the Church as one complex reality, both a visible society and the mystical body of Christ. That directly supports the selected answer's visible, worldwide church-body description.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_09",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Lumen Gentium 20 and 22 explicitly teach that bishops succeed the apostles, preserving apostolic tradition through episcopal succession. The answer's stronger claim that an unbroken chain is required for a true church is a modest extrapolation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Catechism 1544-1550 directly supports Christ's unique mediation exercised through ordained priests. The saints' intercession is only asserted within this ministry citation; no passage on invoking heavenly saints is identified, so one element is less directly covered.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_19",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Catechism 817 and 2089 explicitly identify schism as a grave sin and, as recorded, deny that formal separation from the Church's unity is ever justified. Both clauses of the selected option are directly supported.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_02",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Catechism 1250-1252 explicitly teaches that baptism gives new birth from water and Spirit and washes away original sin and guilt. The exact timing, that this occurs the moment water is applied, is only implied by the washing language.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_03",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Catechism 1252 explicitly directs baptism of infants of believers, practiced from the earliest centuries, and of adult converts after profession of faith. Both categories in the selected option are directly covered by the citation.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Catechism 1077-1112 presents liturgy as structured worship using signs and seasons, and as recorded requires sincere interior participation by the faithful. Both the structured service and heartfelt sincerity in the selected option are directly supported.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_06",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Catechism 1161 and 2132 explicitly approve veneration of images and statues of Christ, Mary, and the saints, with honor directed to the prototype. Both flat images and statues as devotional focal points are directly supported.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_08",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "Lumen Gentium 12 affirms the Spirit distributes charisms for the Church's renewal, which does not establish that prophecy and tongues are not expected today. The citation supports God's continued action, but the non-expectation half is the reviewer's inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Catechism 484-495 and 971 explicitly teach Mary's divine motherhood, perpetual virginity, Immaculate Conception, and invocation as Mother of God. All four claims in the selected option are directly supported.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_21",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Catechism 956 and 2683 explicitly teach that saints in heaven intercede for believers and that invoking their prayers is right. The selected option's honored interceding members are supported; Mary is not named in the cited passages, though she belongs to the same communion.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Catechism 675-677 explicitly teaches the Church must pass through a final trial and bears tribulation throughout history before final deliverance. The denial of a secret rapture and seven-year tribulation is only implied, not stated in the cited passages.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Catechism 1021-1022 and 1030 explicitly teach particular judgment immediately after death, followed by heaven or purgatorial purification. Both elements of the single selected answer are directly covered.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_07",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Catechism 1033-1037 explicitly teaches hell as eternal conscious suffering and separation from God for those who die unrepentant. This directly matches the selected answer of unending conscious condemnation for the wicked.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Catechism 1954-1960, 1776-1780 and 2032-2040 explicitly teach natural moral law, conscience applying it, and the Church's guidance of moral judgment. All three elements of the selected option are directly supported.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_05",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "Catechism 283-285 and 337-344 directly support Genesis as theological material and origins open to research, alongside God as Creator. The selected claim that God planned or guided evolution is only compatible with, not stated by, these passages.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Catechism 2309-2317 explicitly sets strict just-war conditions, including legitimate defence, legitimate authority, just cause and right conduct. The selected option's conditional permission is directly supported, though the claim that service may be obligatory is not mentioned.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_09",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "direct",
+      "flags": ["partial_coverage", "source_contradicts"],
+      "rationale": "The Catechism 2357-2359 supports the first option: same-sex acts are intrinsically disordered while persons deserve respect. It does not support the second option's blessing of civil unions or individual-conscience sexual ethics, and its marriage teaching stands opposed to that option.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "MET_03",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Dei Verbum 11-12 explicitly supports the first option: Scripture teaches saving truth without error through ancient human modes of speech. The second option's claim that Scripture and science must be harmonized by adjusting interpretation is only loosely implied by coexistence.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "General Congregation 32 Decree 4 explicitly defines Jesuit mission as service of faith and promotion of justice, including social transformation, while Catechism 1077-1112 and 1123-1129 teach grace received through sacramental liturgy. Both selected options are directly supported by the two primary sources.",
+      "reviewer_confidence": "high"
+    }
+  ],
+  "overall_notes": "Most items rest on explicit conciliar or Catechism statements. Gaps cluster where the answer extends beyond the cited text: fallibility on history/science, good works, Mary's invocation, non-expectation of tongues, guided evolution, and the second ETH_09 option, which the cited passages do not support."
+}

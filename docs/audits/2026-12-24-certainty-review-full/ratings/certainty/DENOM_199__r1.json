@@ -1,0 +1,218 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_199",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Certain",
+      "flags": ["inference_only"],
+      "rationale": "Trinitarian faith is constitutive of the Zion movement's evangelical identity; the dossier's inference from that identity is strong and shows no qualification, so the body firmly holds this stance.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Certain",
+      "flags": ["inference_only"],
+      "rationale": "Scripture as final authority is definitional to the Bible-centred evangelical Protestant heritage attributed to Zion; this inference is strong and unqualified, despite the absence of a catalogue source.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Verbal inspiration is standard in the conservative Protestant tradition the dossier attributes to Zion; the basis is a generic heritage inference, so the stance is strongly indicated but not documented as this body's own teaching.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Zion's revivalist, restorationist history gives real support for continuing prophetic gifts; the 'subject to Scripture' qualification is a reasonable evangelical inference rather than an attested official formulation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Personal Bible reading under the Spirit is characteristic of the Protestant congregational ethos attributed to Zion; the inference is plausible, though it does not establish the strong claim that individual interpretation is definitive.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Certain",
+      "flags": ["inference_only"],
+      "rationale": "The dossier states that Zion's evangelical preaching centred on Christ's penal substitution, grounded in its conservative revivalist heritage; this is a core, unqualified conviction, so the body firmly holds it.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "mixed_or_contested"],
+      "rationale": "Zion's Wesleyan-leaning revivalism suggests restored free will cooperating with grace, but this rests on a single inferred basis and the Arminian-Calvinist question is contested across evangelicalism; the dossier itself concedes only Leaning.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "mixed_or_contested"],
+      "rationale": "The dossier supports forensic justification by faith, but the selected option also asserts permanent security that cannot be lost—a claim contested among evangelicals and in tension with Zion's Wesleyan-leaning revivalism; the full stance is less certain.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Evangelical altar revivalism making personal faith and repentance the saving condition is well attested in the dossier; the sharp claim that all rituals are merely symbolic is a standard Protestant inference, though not directly documented.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Missionary revivalism and evangelical exclusivism strongly indicate that conscious faith in Christ is required; the sharper denial of any postmortem chance is an inference from that heritage rather than a documented teaching.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier directly describes Zion as gathering visible believers while professing one invisible church; both selected options match that description, though the basis remains a general inference without a confessional source.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Independent free-church Protestant identity ordinarily rejects episcopal succession as necessary for validity; the dossier's inference is strong, though it rests on general heritage rather than a source addressed to Zion itself.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Certain",
+      "flags": ["inference_only"],
+      "rationale": "Christ as sole mediator and direct access to God are constitutive Protestant convictions of Zion's evangelical heritage; the dossier's inference is strong and unqualified, with no priestly or saintly mediation attested.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Independent evangelical ecclesiology typically makes separation over serious doctrinal error a matter of principle while tolerating minor differences; the dossier infers this from Zion's heritage, so the stance is well indicated but unattested directly.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier attributes baptistic practice treating baptism as public testimony to prior salvation; this is a standard Protestant conviction and strongly indicated, though the basis is general heritage rather than a Zion statement.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Believers-only baptism is standard among baptistic free-church evangelicals, the stream the dossier assigns to Zion; the stance is strongly indicated, though its basis is inferred from heritage and no actual practice is documented.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "Zion's revivalist worship might prize heartfelt sincerity within an orderly service, but the dossier offers only a generic heritage inference; the balance between emotion and structure is too thin to establish the specific stance.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Protestant evangelical meeting spaces commonly permit art as decoration while rejecting devotional images; the dossier's inference is strong, though it is grounded in general evangelical practice rather than a Zion-specific witness.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "Zion's healing revival and restorationist heritage strongly indicate that spiritual gifts remain active today; the 'careful order' qualifier is an inferred evangelical qualification rather than an attested official teaching.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Protestant evangelical practice treats Mary as Jesus' ordinary mother without devotional prayer; this anti-Marian stance is strongly indicated by Zion's heritage, though the specific claim about other children is an inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Zion's evangelical Protestant heritage reserves prayer for God alone while honoring saints as examples of faith; this is a standard conviction, though the dossier's basis is a generic inference without a direct statement.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context", "mixed_or_contested"],
+      "rationale": "The dossier only speculates that millenarian revivalism probably expects a pretribulational rapture and concedes the evidence is thin; rapture timing is contested among evangelicals, so this stance is merely Leaning.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Evangelical Protestant hope commonly affirms immediate conscious fellowship with Christ at death; the dossier's heritage inference is strong, though the specific denial of any purifying process is inferred rather than stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Zion's revivalist preaching heritage strongly indicates warnings of eternal conscious punishment for the wicked; this is the traditional evangelical view, though the dossier's basis remains an inference without a catalogue source.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Conservative Protestant ethics typically appeals directly to explicit Scripture as sufficient moral authority; the dossier's inference from Zion's revivalist heritage is strong, though the exclusivity 'alone' is not directly documented.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context", "mixed_or_contested"],
+      "rationale": "The dossier merely says Zion's evangelical heritage commonly accepts an old universe with direct creation acts and concedes uncertainty; evangelical creation views vary widely, so the specific old-earth direct-creation stance is only Leaning.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "Independent evangelical free-church practice leaves military service to individual conscience, but the dossier's inference is generic and the specific permissibility of serving or refusing is not addressed directly; Leaning fits.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Conservative evangelical morality traditionally treats same-sex attraction and acts as sinful, and the dossier attributes that heritage to Zion; the stance is strongly indicated, though the stronger claim of culpable attraction is an inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "The dossier attributes to Zion's evangelical tradition a reading of Scripture as historically and scientifically accurate; inerrancy is standard conservative Protestant teaching, though the strong 'as written' claim is inferred and varies among evangelicals.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Personal conversion and global disciple-making are central to evangelical revivalist mission, which the dossier attributes to Zion; the stance is strongly indicated, though it rests on a general heritage inference rather than direct teaching.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "All 30 items rest on single inferred excerpts with no catalogue sources; core evangelical and Trinitarian convictions rate Certain or Pretty Sure, while contested or body-specific claims (free will, eternal security, rapture, creation, worship style, military service) rate Leaning. Flags reflect the inference-only basis throughout."
+}

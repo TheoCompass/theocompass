@@ -1,0 +1,278 @@
+{
+  "role": "evidence",
+  "denomination_id": "DENOM_047",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Utrecht Declaration, as quoted, affirms the ancient trinitarian creeds teaching one God in three distinct, equal persons. This directly states the selected option from an official primary source.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Declaration binds Old Catholics to Scripture as God's Word read with the ancient Church's consensus, directly matching Scripture's primacy under early conciliar and creedal interpretation.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["single_source"],
+      "rationale": "Visser's history explicitly reports Old Catholic acceptance of historical-critical study, with inerrancy limited to faith and salvation. A credible secondary source states the selected position directly, though no denominational text is cited.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_07",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["single_source"],
+      "rationale": "The Old Catholic catechism explicitly treats public revelation as complete with the apostles while allowing private guidance and continuing miracles. It directly states both halves of the selected option, though the source is a secondary-level catechism.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_09",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["single_source"],
+      "rationale": "The Union of Utrecht ecumenical page states that authoritative interpretation rests on the early Church's common witness rather than a papal office, directly supporting the selected answer from a strong secondary source.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["single_source"],
+      "rationale": "Unity in Diversity presents salvation as Christ's victory over sin and death and the renewal of human nature. Both selected options are covered, though victory over evil powers is less explicit than victory over sin.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["single_source"],
+      "rationale": "The dialogue report describes grace enabling a weakened human will freely to cooperate in salvation, directly matching the selected answer. It is a single strong secondary source with no primary Old Catholic citation.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_07",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["single_source"],
+      "rationale": "The report describes justification as inward renewal through grace rather than a merely legal verdict, bearing fruit in love. It directly supports transformation and love, though explicit good works are only implied by fruit.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "single_source"],
+      "rationale": "The citation establishes Word and sacraments as means of grace with baptism and Eucharist central. It does not state that faith and active love are required for salvation, so a significant part of the selected answer is unsupported.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_14",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["single_source"],
+      "rationale": "The dialogue report states Christ is sole Savior while affirming God's grace can reach those who never hear the Gospel. Both elements of the selected answer are explicitly covered by this single strong secondary source.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "single_source"],
+      "rationale": "The IBC Statutes describe the Union as a fellowship of member churches sharing faith, worship and sacramental life. They do not state that each local church is fully the Church, gathers for the Lord's Supper, or requires episcopal succession.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["single_source"],
+      "rationale": "The Utrecht-Uppsala agreement treats apostolic succession in the historic episcopate and shared ministry as essential to full catholicity. This supports the requirement directly, though the citation concerns a communion agreement with Lutherans rather than a standalone Old Catholic definition.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["single_source"],
+      "rationale": "The dialogue report describes Christ's unique mediation as mediated sacramentally through ordained ministry and the communion of saints. Both elements of the selected option are explicit, though only a single strong secondary source is cited.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_19",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The Declaration justifies breaking with Rome over Vatican I's allegedly erroneous papal infallibility decrees, and Visser confirms separation as resistance to erroneous doctrine. Together they support separation for serious error, though the general principle is drawn from one historical case.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["single_source"],
+      "rationale": "The catechism explicitly teaches that baptism regenerates, washing away original and actual sin and incorporating the baptized into the Church. This directly supports baptismal new birth and forgiveness, from a single secondary-level source.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_03",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["single_source"],
+      "rationale": "The catechism explicitly confirms infant baptism within the Church and the admission of adult converts through baptism. It directly matches both selected recipients, though the citation is a single secondary source.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["single_source"],
+      "rationale": "Unity in Diversity presents ordered liturgical worship valuing objective truth and warm, sincere congregational participation over emotional spontaneity. This directly supports the answer that emotions are welcome but truth and order lead.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["single_source"],
+      "rationale": "The catechism endorses sacred images and statues as aids to devotion, honoring Mary and the saints without idolatry. It directly supports the use of both flat images and statues, from a single secondary source.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_08",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["single_source"],
+      "rationale": "Visser reports that Old Catholics ordinarily do not expect charismatic gifts while leaving room for God's free action. This directly matches not actively expected but God may still act, though only one strong secondary source is cited.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["single_source"],
+      "rationale": "The catechism honors Mary as Mother of God and ever-virgin, rejects the 1854 Immaculate Conception, and invokes her. These directly support the answer; 'born with original sin' follows by implication from rejecting that definition.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["single_source"],
+      "rationale": "The catechism teaches that Mary and the saints in heaven intercede for believers and may be asked for prayer. This directly supports their intercessory role, though the epithet 'honored members' is inferred rather than quoted.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_02",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["single_source", "partial_coverage"],
+      "rationale": "The catechism places tribulation within the Church's ongoing pilgrim experience rather than a pre-tribulation rapture. That supports the answer's core claim, but the single-simultaneous-return detail and rejection of a seven-year scheme are not stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["single_source"],
+      "rationale": "The catechism affirms particular judgment at death, followed by heaven or purification before the final resurrection. Both immediate judgment and temporary purification are explicitly covered by this secondary source.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_07",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["single_source", "partial_coverage"],
+      "rationale": "The catechism affirms eternal punishment for the persistently wicked while avoiding dogmatic certainty about their number. Eternal condemnation is explicit; conscious suffering is not stated in the cited description, leaving a minor gap.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["single_source"],
+      "rationale": "The dialogue report grounds Old Catholic moral discernment in Scripture applied through tradition, reason and experience. This directly matches the selected answer, though the citation is a single strong secondary source.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["single_source"],
+      "rationale": "Visser notes Old Catholics accept evolution as compatible with belief in God's guidance of creation and reject literal six days. This directly supports divine guidance of evolution and a figurative reading of Genesis.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["single_source"],
+      "rationale": "The catechism permits military service only as just defence under strict moral conditions and rejects aggressive war. This directly supports the answer that Christians may serve only under strict conditions of justice.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "single_source"],
+      "rationale": "The Armenian dialogue report notes Old Catholic acceptance of same-sex relations and blessings, with women's ordination, across the Union. It does not state that same-sex marriage is performed or that ordination is open without restriction, so the answer overreaches.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["single_source"],
+      "rationale": "The dialogue report says Old Catholic exegesis uses historical-critical methods and acknowledges human literary forms and errors in Scripture. This directly supports critical study and admitted errors, from a single strong secondary source.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "single_source"],
+      "rationale": "Unity in Diversity describes the Christian life centered on Word and Sacrament, with legitimate diversity in devotion and social witness. The first option is directly covered; the second is only weakly implied by social witness, not systemic transformation or justice.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "Most items rest on explicit statements from the Utrecht Declaration, Unity in Diversity, Visser, or the Old Catholic catechism. Weaknesses cluster where the recorded answer adds details beyond the citation (SAL_08, CHR_01, ETH_09, MET_04) and where a practice is described loosely."
+}

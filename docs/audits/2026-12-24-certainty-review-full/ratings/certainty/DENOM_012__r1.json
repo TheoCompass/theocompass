@@ -1,0 +1,218 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_012",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Irenaeus reports Valentinus's Pleroma opposed to defective matter, a real dualism, but not two coequal divine beings; the dossier supports the stance only with that qualification.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Two sources show Valentinian teachers claiming secret apostolic tradition and allegorizing Scripture, so truth is mediated through the school's teachers; the 'divinely appointed messenger' wording is a slight extension.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The single Irenaeus excerpt only 'implies' inspired thoughts clothed in human words unlocked by pneumatic teachers; it never states a doctrine of inspiration or human wording, so the stance is an inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Irenaeus reports a secret post-apostolic tradition and the Gospel of Truth presents ongoing illuminating gnosis through teachers; this supports continuing authoritative revelation, though 'prophecy' as a gift is not directly attested.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Irenaeus and the Gospel of Truth ground Scripture's interpretation in Valentinus's secret apostolic succession and appointed teachers; a single divinely chosen messenger or governing body is a close but slightly narrower description.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Both Irenaeus and the Tripartite Tractate present the passion as revealing the Father's love and awakening the spiritual seed through gnosis; the framing is revelatory rather than moral inspiration, but substantially matches the option.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The Tripartite Tractate's three natures, with the spiritual seed elected and the material left outside, strongly parallels this answer; election by nature differs from God decreeing to pass over individuals.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Irenaeus and the Gospel of Truth describe restoration to the Pleroma through gnosis rather than forensic justification; a lifelong process of healing is a reasonable but softened rendering of that progressive restoration.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The Gospel of Philip names faith, love and sacramental mysteries including baptism as necessary, and Irenaeus attests baptism and Eucharist conveying the Spirit; the bridal chamber replaces communion as emphasis, but the core matches.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Leaning",
+      "flags": ["scope_or_qualification", "thin_context"],
+      "rationale": "The sole excerpt says salvation awakens through Christ and only suggests the divine seed may be illumined beyond the visible Church; it does not support that salvation is 'not exclusive to Jesus' or independent of him.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Irenaeus's Valentinian schema identifies the Church with the spiritual seed united to the Pleroma, an invisible fellowship of pneumatics rather than the bishop-led institution; 'all true believers' fits only if restricted to pneumatics.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Irenaeus and Tertullian both report Valentinians claiming a secret apostolic succession transmitted through appointed teachers rather than catholic bishops, closely matching this answer; 'ordained leaders' is an approximation of their teachers.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Irenaeus presents Christ as revealer bringing pneumatics directly to the Father through gnosis, bypassing priestly mediation; 'every believer' overstates it, since access belongs to spiritual believers rather than all.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "One dossier excerpt reports Valentinus and followers forming separate schools in Alexandria and Rome to preserve secret tradition from bishops they judged doctrinally deficient; separation over doctrinal error is attested, though motives also included guarding esoteric teaching.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Leaning",
+      "flags": ["scope_or_qualification", "thin_context"],
+      "rationale": "The Gospel of Philip treats baptism as a saving mystery conferring illumination and the Spirit's seal on the spiritual elect; it does not attest instant new birth or washing away of sin when water is applied.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Gospel of Philip and Irenaeus both describe Valentinian mysteries given to mature believers who consciously confess faith and receive gnosis, not infants; the initiation is broader than baptism alone, but believer-only reception is well attested.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The Gospel of Philip describes ordered sacramental mysteries, chrism and Eucharist, received with heartfelt pneumatic understanding; that supports sincere participation in structured worship, though the excerpt addresses sacraments more than general emotion.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The dossier infers aniconism only because Valentinian sources and Irenaeus mention no statues or icons; absence of mention does not establish a strict prohibition of all images as idolatry everywhere.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier states Valentinian spirituality reinterprets spiritual gifts as gnostic illumination and sacramental mysteries, leaving prophecy, tongues and healing marginal and not expected; the added clause that God may still act is not separately attested.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Gospel of Philip calls conception by the Holy Spirit ignorance of pneumatic conception, and Irenaeus reports Valentinian docetism, Christ passing through Mary without assuming flesh; both attest her natural motherhood and a non-literal virgin birth.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier says pneumatics join the Pleroma after death while worship addresses the Father through Christ, and that Mary and departed saints are not invoked as intercessors; conscious presence and lack of special reverence follow, though somewhat inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Leaning",
+      "flags": ["body_may_not_address_question", "inference_only"],
+      "rationale": "One excerpt says the Gospel of Truth spiritualizes resurrection and final restoration, treating tribulation and removal symbolically; the rapture/tribulation question is largely anachronistic for this school, so the symbolic rejection is only reasonably inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Both the Gospel of Truth and Tripartite Tractate describe the spiritual person's immediate ascent at death to the Father's rest and unity in the Pleroma, with no soul sleep; 'conscious presence with God in heaven' closely paraphrases that.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Irenaeus reports Valentinians held material natures incapable of salvation, destined to perish and consumed when the spiritual seed enters the Pleroma; complete destruction fits the material, though it concerns natures rather than individual 'wicked' persons.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Gospel of Truth presents the illumined as guided directly by the Father's knowledge and the Spirit's illumination rather than the Demiurge's law, and Irenaeus reports antinomian inward knowledge; direct inward guidance is well attested.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Irenaeus shows Valentinians allegorizing Genesis as Sophia's fall and the Demiurge's making of the world, not literal science; that supports non-literal theological reading, though 'divinely inspired' is awkward for a text they tied to the Demiurge.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The dossier only reasons that dualism and assigning the state to the Demiurge make military service 'unlikely'; it never attests a strict rule always refusing violence or military service, so the stance is speculative.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Leaning",
+      "flags": ["mixed_or_contested", "scope_or_qualification"],
+      "rationale": "The dossier reports ascetic rejection of sexual intimacy but says the Gospel of Philip's bridal chamber shows the school was not uniformly ascetic; it says nothing about same-sex attraction, so the combined two-option stance is mixed and contested.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "Ptolemy's Letter to Flora distinguishes divine, Mosaic and elder traditions within the Law and reads Scripture allegorically, implying human additions needing critical discernment; the excerpt supports critical study, though it stops short of saying the Bible contains errors.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Both the Gospel of Truth and Irenaeus's Valentinian account describe the spiritual person's return through gnosis to the Father and reabsorption into the Pleroma; direct union is the goal, though framed as eschatological return rather than present contemplative practice.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "Most answers track the dossier's descriptions of Valentinian teaching and practice, but several are inferences from silence or outward dualism, and some weaken Valentinian distinctives into generic options; those receive lower certainty. Ratings judge how firmly the body holds the recorded stance, not whether the answer is the best fit."
+}

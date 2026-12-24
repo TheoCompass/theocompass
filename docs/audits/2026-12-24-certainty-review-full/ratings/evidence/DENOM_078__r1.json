@@ -1,0 +1,278 @@
+{
+  "role": "evidence",
+  "denomination_id": "DENOM_078",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "Sources directly establish non-Trinitarian monotheism and Old Testament orientation, supporting one God, but neither description states that Jesus was a created human Messiah or identifies the one God specifically as Father.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The archival study reports Scripture, not church tradition or hierarchy, governing Sabbath and ritual observance, while Wikipedia confirms literal biblical law as their standard. This explicitly supports Scripture's sole authority, though the phrase completely trustworthy is not stated.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_overreach"],
+      "rationale": "Citations attest conservative Scripture use and describe every scriptural word as divinely guided, but they do not state the personality-through-human-authors mechanism or strict inerrancy claimed in the selected definition; those are inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "single_source"],
+      "rationale": "The archival study's closed canon and rejection of later church revelation support cessation in a broad sense, but do not show that all supernatural gifts and direct messages ended specifically with the apostles.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "Cited studies show rejection of clerical hierarchy and independent lay Scripture reading, but do not establish that the individual believer, rather than the community, is the definitive interpreter guided by the Spirit.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "silence_basis",
+      "flags": [],
+      "rationale": "Both citations explain that Subbotniks rejected Orthodox atonement doctrine and cross-centered piety, making a question about the primary meaning of Christ's death inapplicable. The Jewish Encyclopedia states the rejection directly.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "Wikipedia describes free moral response and rejection of predestination, and the archival study notes law-keeping piety. Neither explicitly states that no special inward work is needed for natural acceptance of the Gospel; that mechanism is inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_overreach"],
+      "rationale": "Citations document strict Judaic commandment observance and obedience-centered piety, but do not establish a theology of foundational grace completed by obedience; the grace component is supplied by the reviewer rather than the described evidence.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_overreach", "source_contradicts"],
+      "rationale": "Sources attest law-centered communal discipline, not universal salvation or moral living prioritized over ritual. Strict Sabbath, diet and circumcision observance actually cuts against the option's claim that ethics matter more than religious rituals.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "silence_basis",
+      "flags": [],
+      "rationale": "The Jewish Encyclopedia explicitly says Subbotniks rejected Christian exclusivism and faith in Jesus as necessary for salvation; the UCL study's description also notes rejection of Christian exclusivism. That credibly explains silence on an exclusivist premise.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The studies document voluntary separation from Orthodox parishes and gathered communities of converts, explicitly supporting a believers-only voluntary congregation. The specific Baptist-like requirement of personal baptism and covenant membership is not directly covered.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_09",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Both strong-secondary studies describe Subbotnik rejection of episcopal hierarchy and apostolic succession, grounding authority in Scripture. That explicitly supports the answer that an unbroken human episcopal line is irrelevant.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_10",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Citations report rejection of priestly hierarchy and icon veneration, leaving direct access to Christ without ordained mediators. They strongly imply Christ's sole mediation, though they do not explicitly address departed saints or the phrase Christ alone.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_19",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Both studies describe separation from Orthodox parishes over icons and hierarchy as doctrinal disputes, supporting separation over significant error. They show one concrete application rather than the full rule about officially tolerated error.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "silence_basis",
+      "flags": ["partial_coverage"],
+      "rationale": "The studies depict rejection of Orthodox sacramental claims and a non-sacramental framework hostile to baptismal regeneration, giving a credible reason for silence. The second citation explicitly draws that hostility.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_03",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "silence_basis",
+      "flags": ["partial_coverage", "inference_overreach"],
+      "rationale": "Citations show rejection of Orthodox infant baptism and sacramental ritual, but not an explicit rejection of every baptismal practice. Treating the proper-recipient question as wholly inapplicable therefore rests on an extra inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_05",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_overreach"],
+      "rationale": "Sources describe orderly prayer, Scripture reading and solemn Sabbath gatherings with little emotional display. That supports reverence and Bible focus, but discouraging emotion and centering duty and mind rather than feelings are inferences from observed austerity.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Two studies explicitly document strict prohibition and destruction of icons and images in worship and devotion. The selected option's extension to all visual depictions everywhere, including home use, is stronger than the described evidence.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_08",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "indirect",
+      "flags": ["inference_overreach"],
+      "rationale": "The citations report only that charismatic gifts and prophecy are absent from described worship. Ritual absence does not establish the theological claim that miraculous gifts ceased with the apostles, so the cessationist conclusion is an overextended inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The Jewish Encyclopedia explicitly describes Jesus as ordinary human and not virgin-born, while the archival study reports rejection of Christian dogma about Jesus. Together they support the natural-mother and non-literal virgin-birth answer, though the second is inferential.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "Citations establish prayer to God alone and absence of Mary or saint veneration, and describe the dead awaiting resurrection without present intercession. They do not explicitly teach unconsciousness or soul sleep, which is the answer's causal premise.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_overreach"],
+      "rationale": "The sources note absence of rapture expectation and a this-worldly focus. From that the citation moves to symbolic tribulation language, but absence of a literal rapture doctrine does not establish that both rapture and tribulation are entirely symbolic.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The 1906 encyclopedia is said to note no conscious intermediate state, and the archival study finds no evidence of conscious afterlife expectation. This favors soul sleep, but total unconsciousness until bodily resurrection is an extrapolation from limited descriptions.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "indirect",
+      "flags": ["inference_overreach"],
+      "rationale": "Citations only assert an Old Testament judgment framework and call eternal conscious punishment more likely or compatible with it. Compatibility is not evidence; the specific doctrine of unending conscious suffering is inferred without a source stating it.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "Sources show biblical commandments governing diet, dress and Sabbath without later tradition, supporting Scripture's ethical authority. They do not establish that explicit commands and principles alone are sufficient for every ethical situation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_overreach"],
+      "rationale": "The citations show literal Sabbath and creation-based law observance, which supports a literal reading generally. They do not state six 24-hour days or a 6,000–10,000-year-old creation; young-earth chronology is unsupported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "evidence_grade": 0,
+      "support": "none",
+      "basis": "none",
+      "flags": ["no_usable_source", "source_contradicts"],
+      "rationale": "The cited studies report civic obedience, peasant conformity and little or no pacifist teaching, with one explicitly saying absolute refusal is uncertain. Rather than supporting mandatory nonviolence, they provide no usable basis and lean against it.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The archival description says strict Old Testament sexual ethics treated same-sex desire and acts as sinful, and Chernin grounds that ethic in Judaic commandments. The answer's further claims about culpable desire and deliverance are not directly covered.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "MET_03",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_overreach"],
+      "rationale": "Multiple sources support literal Genesis creation and law observance. None states that the whole Bible is scientifically and historically accurate as written or addresses scientific conflict, so the broader inerrancy claim extends beyond the described evidence.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Both studies describe separation from Orthodox corruption and strict biblical holiness as central. This directly supports the selected separatist-holiness answer, though worldly corruption is represented mainly by Orthodox worship rather than secular culture broadly.",
+      "reviewer_confidence": "high"
+    }
+  ],
+  "overall_notes": "Many packets label inferences from ritual practice or absence as doctrine. Grades reward explicit coverage of the exact selected answer; broad doctrinal extensions and arguments from silence were downgraded."
+}

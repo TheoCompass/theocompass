@@ -1,0 +1,218 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_126",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Affirmation of St. Louis, the body's founding confessional document, expressly confesses one God as Father, Son and Holy Spirit, three distinct and equal persons. No qualification appears in the dossier.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Affirmation of St. Louis explicitly makes Holy Scripture primary while locating its reading within the creeds and early Church consensus. This is the body's founding confessional standard, and the dossier records no qualification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The Affirmation calls Scripture the Word of God and the only infallible rule of faith and practice, and a parish affirms it written for salvation. Verbal guidance is attested, but explicit fallibility in history and science is not.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier's summary states Prayer Book piety expects no new public revelation and treats prophetic gifts as ceased, with healing continuing. This is a general synthesis rather than formal teaching, so the twofold stance is strongly but not explicitly attested.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Affirmation of St. Louis expressly receives the seven Ecumenical Councils and creeds as the Church's authoritative reading of Scripture, matching the common agreement of the early Church. The dossier shows no qualification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The Affirmation and Prayer Book present Christ's death as satisfaction for sin, and the 1928 Catechism and liturgy proclaim victory over sin and death. Both elements of the combined answer are officially attested, though the honor framing is somewhat interpretive.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier reports that the Anglican Articles teach a fallen will unable to turn to God and prevenient grace requiring cooperation. Continuing Anglicans inherit these Articles, but the packet gives only a summarized inference rather than quoted confessional text.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The Affirmation and Articles confess justification by faith alone with good works as fruits, while the 1928 Catechism requires repentance, faith and charity and presents transforming sacramental grace. Both strands are attested, but the combined conditional declaration is a synthesis.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The Affirmation and Articles tie salvation to faith in Christ received through the Church's sacraments, while the 1928 Catechism requires repentance, faith and charity. The combined answer reflects both official strands, though its faith-alone wording sits uneasily with the other option.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier states the Affirmation's creedal exclusivity and missionary mandate privilege Christ alone while leaving the unevangelized to God's mercy. This supports the combined answer, although the coexistence of strict exclusivity and mercy is a qualification stated only briefly.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The Affirmation describes the Church as Christ's visible body ordered by bishops, sacraments and Gospel, and a parish similarly describes it gathered around Word and sacrament. Both selected options find support, though the local-church emphasis is mainly the parish summary.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Affirmation insists the historic episcopate is of the essence of the Church and requires unbroken succession, and St. Matthew's parish requires bishops in apostolic succession as a mark of the true Church. This is emphatic official teaching.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Leaning",
+      "flags": ["mixed_or_contested"],
+      "rationale": "The dossier shows Christ as sole mediator ministered through the ordained priesthood and communion of saints, with Prayer Book devotion asking saints' prayers. The selected second option denies praying to saints, directly contradicting the first option, so the combined answer is mixed.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The Affirmation records separation from the Episcopal Church over acknowledged abandonment of apostolic faith and order. That attests a grave departure justifying separation, though the dossier does not spell out the precise 'only when' criterion.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The Affirmation and 1928 Prayer Book explicitly teach baptismal regeneration, that the sacrament washes away sin and grants new birth, and the Catechism makes baptism membership in Christ. The precise 'moment the water is applied' wording is a minor specification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Affirmation and 1928 Prayer Book practice infant baptism as covenant grace for believers' children, and the Catechism assumes infant baptism and calls sponsors to bring children. Adult converts are standard alongside; the dossier shows uniform established practice.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The Affirmation and 1928 Prayer Book prize ordered, reverent liturgy centered on revealed truth rather than spontaneous emotional religion, and Continuing Anglicans share the 1928 BCP as liturgical standard. Emotional validity is implied rather than directly stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Leaning",
+      "flags": ["mixed_or_contested"],
+      "rationale": "St. Matthew's represents high-church devotion where images and statues assist prayer, and the dossier says Anglo-Catholic Continuing Anglicans retain them as devotional aids. Yet the second selected option says images are not physically venerated, creating tension with the first option's veneration.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier states Continuing Anglicans treat prophetic and miraculous gifts as ordinarily ceased since the apostolic age while God remains free to act in mercy. This directly matches the answer, but it is a general summary without named official text.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Leaning",
+      "flags": ["mixed_or_contested"],
+      "rationale": "The dossier states Continuing Anglicans honor Mary as Mother of God and ever-virgin and deny her immaculate conception, but explicitly differ over invoking her prayers. The answer selects both invoking and not invoking, so the body is genuinely divided on part of the composite.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "St. Matthew's parish practices the communion of saints, asking Mary and the departed to pray for the Church, and Prayer Book devotion permits the practice while leaving it optional. Both selected options fit this evidence, with the optionality explicitly attested.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier states Continuing Anglicans reject dispensationalist rapture schemes and read tribulation as the Church's ongoing worldly experience awaiting Christ's return. This matches the answer, though it is a broad summary rather than a cited formulary.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The 1928 burial office commends the faithful departed to God, trusting them to rest in Christ and await resurrection, and the dossier states Continuing Anglicans expect the faithful consciously with God while rejecting a purifying intermediate state. The rejection is a summary.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The Affirmation's creedal confession includes Christ's judgment of the living and the dead, implying eternal condemnation, and the dossier states Continuing Anglicans retain hell's eternal punishment while rejecting universalism and annihilationism. The first is implicit and the second a general summary.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The Affirmation grounds morals in Scripture and the Church's historic teaching, including natural law and the commandments, and the 1928 Catechism instructs believers in the Ten Commandments. Both selected options, natural law conscience and scriptural principles through tradition and reason, are attested.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Leaning",
+      "flags": ["thin_context", "scope_or_qualification"],
+      "rationale": "The dossier states Continuing Anglicanism binds itself to God as Creator and humanity in His image without defining chronology, reads Genesis theologically, and merely tolerates evolution. The answer's positive claim that God guided evolution exceeds tolerated allowance, so support is limited.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier states Continuing Anglicans inherit the Anglican just-war tradition permitting lawful military service under strict conditions, and the Affirmation acknowledges the State's legitimate authority while defending life's sanctity. This is solid but summary-level attestation of the just-war position.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Leaning",
+      "flags": ["mixed_or_contested"],
+      "rationale": "The Affirmation declares marriage a lifelong union of one man and one woman, rejecting same-sex unions and sexual immorality, clearly supporting that acts are sinful. Yet the answer selects both attraction non-sinful and attraction inherently sinful, contradictory positions the dossier does not resolve.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The dossier states Continuing Anglicans read difficult texts through the creeds and Fathers, treating apparent scientific conflicts as interpretive problems rather than biblical error, and the Affirmation treats Scripture as God's infallible Word read within historic faith. This supports both harmonization and accommodated ancient ideas.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The 1928 Catechism presents the Christian life as gratefully receiving God's grace through the sacraments and living by creed and commandments, and the Affirmation calls the Church to contend for the faith once delivered, holding Scripture, creeds and sacraments together.",
+      "reviewer_confidence": "high"
+    }
+  ],
+  "overall_notes": "Continuing Anglicanism's founding Affirmation yields high certainty on Trinity, Scripture, episcopacy, baptism and sacraments. Several packet answers combine two options that qualify or contradict each other, notably mediation of saints, images, Mary and same-sex attraction; those are rated Leaning. Remaining items rely on general summaries rather than cited formularies."
+}

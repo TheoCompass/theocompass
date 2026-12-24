@@ -1,0 +1,218 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_179",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Britannica describes the Shaker dual Godhead of Father and Mother as their doctrine, and this divine pair is central to Ann Lee's theology. The dossier gives a clear, unqualified statement of two distinct persons.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The Shaker Testimony presents Mother Ann's revelations as continuing divine light alongside Scripture, strongly implying ongoing revelation. Yet the excerpt does not clearly establish that this new revelation is binding and equal in authority to the Bible, leaving the full claim qualified.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Evans's authoritative Compendium treats Scripture as divinely inspired while explicitly denying verbal dictation, which directly supports human wording and authorship. The body's teaching is stated without qualification, so the recorded position is firmly held.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Shaker Testimony expressly presents Christ's second-appearing revelations as authoritative new scripture alongside the Bible, and this Testimony functions as a core Shaker text. There is no qualification in the dossier about its continuing authority.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Evans's Compendium describes Shaker polity in which elders and the ministry settle interpretation under Mother Ann's continuing revelation. That is a divinely commissioned governing body exercising binding interpretive authority, directly matching the selected answer with no material qualification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Britannica presents Christ's death in Shaker salvation as manifesting divine love and inspiring regeneration, explicitly not penal substitution. That directly matches the selected primary meaning of a love demonstration that changes hearts, with no qualification in the dossier.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Evans's Compendium presents grace as enabling human repentance and obedience and rejects Calvinist passivity, strongly implying cooperative free will. However, it does not explicitly articulate the precise claim that the will is weakened but not destroyed, or spell out divine initiation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Britannica describes Shaker justification as inward regeneration evidenced by love and good works, explicitly rather than a forensic declaration. This maps directly onto the selected answer's transformative, cooperative view, with no material doubt or qualification in the dossier.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Britannica joins faith to persevering obedience and purity and makes continuance necessary to final salvation, closely matching the answer. Still, it does not explicitly describe initial faith as the starting point or state that perseverance is required to remain saved, leaving a modest scope gap.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Leaning",
+      "flags": ["thin_context", "inference_only"],
+      "rationale": "The dossier provides one sentence saying Shaker teaching on Christ's second appearing and the spirit world implies the unsaved may receive the Gospel after death. That is a plausible inference, but it is thin and lacks explicit official or attested teaching.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Evans's Compendium presents the United Society as Christ's restored church commissioned through Mother Ann, his second appearing. This is a foundational identity claim of the Shaker body, clearly and firmly held with no qualification in the dossier.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Evans's Compendium grounds Shaker authority in restoration through Mother Ann and the ministry rather than historic episcopal succession. Denying an unbroken apostolic chain follows directly from that official polity and is presented as a core claim without qualification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The Shaker Testimony teaches direct spiritual access to Christ through the indwelling Spirit without an external sacramental priesthood, strongly supporting the answer. Yet Shaker life retained elders and communal authority, so the dossier does not establish that every external mediator or clergy role is unnecessary.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Evans's Compendium records the Shakers' separation from established churches as recovery of Christ's one true church through Mother Ann. Separation from a fallen church to join the restored body is therefore a foundational, unqualified part of Shaker identity and mission.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Evans's Compendium explicitly states that Shakers reject water baptism and instead hold an inward baptism of repentance by Christ's Spirit. This directly matches the recorded answer that water is unnecessary and true baptism is purely inward, with no qualification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Evans's Compendium states that Shakers administer no water baptism at their meetings, so no one receives the physical ordinance. This is a uniform, clearly attested practice directly matching the answer, with no evidence of any exception or qualification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Enfield Shaker Museum identifies ecstatic dance and singing as characteristic Shaker worship. That directly supports worship being highly vocal and physically expressive, and it is described as a defining, widespread practice rather than an isolated or disputed element.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Evans's Compendium records Shaker opposition to pictorial devotional aids in meetinghouses, keeping visual depictions out of worship spaces. The position is stated directly and aligns with the body's well-known plain worship architecture, with no qualification or ambiguity in the dossier.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The Shaker Testimony describes prophecy, healing, and unknown tongues as continuing in worship, strongly supporting active spiritual gifts. Yet the excerpt does not explicitly say gifts flow with minimal formal oversight or address all the listed gifts, so the full answer is not established.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Britannica treats Mary in Shaker doctrine as Jesus' ordinary earthly mother who had other children and was not an object of devotion. That directly supports all three elements of the answer, with no qualification or mixed signal in the dossier.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Britannica treats departed believers as conscious in God's presence while prayer is not directed to them, supporting the core answer. Still, it does not explicitly deny that saints intercede or explain their lack of any active role, leaving the answer's fuller claim only strongly indicated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Evans's Compendium treats Shaker eschatology symbolically, describing rapture and tribulation as spiritual states rather than a future dispensational sequence. That directly supports the selected rejection of a physical pre-tribulation rapture, and the dossier records no qualification or competing view.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Evans's Compendium presents the departed as entering the spirit world for further learning and service, which the dossier identifies as key Shaker afterlife teaching. The excerpt directly matches the selected temporary spirit-world answer and carries no qualification, caveat, or competing account.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Britannica describes Shaker hell as a temporary remedial state leading eventually to universal restoration, explicitly not eternal punishment. That directly matches the selected answer and is presented as the body's doctrine without any qualification or mixed signal in the dossier.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Shaker Testimony grounds ethics in the direct leading of Christ's Spirit, disclosed through Mother Ann and the community's gifts. This clearly makes inward Spirit-leading the primary ethical source, and the dossier gives no competing authority or qualification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Leaning",
+      "flags": ["thin_context"],
+      "rationale": "The dossier's single unsourced summary says Shaker spiritual exegesis treats Genesis as a theological framework and leaves modern origins debates open. That supports the answer's direction, but the thin, unattributed context and modern framing leave it genuinely uncertain how firmly the body held this stance.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Evans's Compendium records the Shaker testimony against war and oaths, which supports the church's absolute refusal of violence and military service. Pacifist non-resistance is a longstanding, defining Shaker commitment, and the dossier contains no qualification or counterevidence.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Britannica calls celibacy a defining Shaker obligation and says all sexual intimacy and marriage are prohibited for everyone. This is a foundational, uniform communal practice and doctrine, stated without qualification or any exception in the dossier.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The Shaker Testimony reads Genesis symbolically as spiritual metaphor rather than literal history, strongly supporting the answer. Yet the evidence addresses Genesis, not the broader range of biblical passages that seem to conflict with science or history, so the answer's full scope is not established.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Enfield Shaker Museum presents the community's celibate, pacifist, and communal discipleship as visibly embodying God's counter-cultural reign. That directly supports the selected answer, and such a distinct communal life is the Shakers' defining, well-attested practice rather than a disputed interpretation.",
+      "reviewer_confidence": "high"
+    }
+  ],
+  "overall_notes": "Most items concern distinctive Shaker doctrines directly summarized in the dossier; certainty is generally high. Lower ratings reflect thin or inferential evidence (SAL_14, ETH_05) or wording beyond what the excerpt explicitly attests (SCR_01, SAL_06, SAL_08, CHR_10, WOR_08, WOR_21, MET_03)."
+}

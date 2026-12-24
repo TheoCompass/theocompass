@@ -1,0 +1,218 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_135",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The 2015 Confession of Faith is the body's current official teaching and explicitly presents the Trinitarian stance recorded here, with no qualification or counter-signal in the dossier.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The 2015 Confession of Faith is official MB teaching and explicitly affirms Scripture as the final, completely trustworthy authority for faith and practice, so the body firmly holds this stance without qualification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The MB confession affirms Scripture's divine inspiration, but the dossier rests on a general Wikipedia overview and does not show the stronger verbal inerrancy wording, leaving scope for qualification.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier infers the stance from MB confessions closing public revelation while expecting Spirit guidance; this contextual inference is strong and consistent with Anabaptist teaching, though not stated directly.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "The only basis is an inference that MB congregations and ministers interpret Scripture under the Confession, which does not clearly establish the local community alone as definitive interpreter; the dossier is thin and ambiguous.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The 2015 Confession is current official MB doctrine and clearly presents Christ's death as bearing sin's penalty, so the dossier gives the penal-substitution stance firm, unqualified support.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "The dossier rests on an inference that MB theology stresses grace plus free human response rather than predestination; this fits the body's Arminian-leaning teaching, but the specific restored-will formulation is not documented.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The 2015 Confession is official MB teaching and supports the recorded justification stance clearly and without qualification, so the body firmly holds this permanent declaration through trusting Christ alone.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The 2015 Confession is official MB doctrine and supports salvation by personal faith and inward repentance alone, with baptism understood as symbolic obedience, leaving no material doubt in the dossier.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The 2015 Confession is official MB teaching and squarely supports exclusive salvation through conscious faith in Jesus Christ, so the body firmly holds the stance as recorded without qualification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The 2015 Confession is current official MB doctrine and supports the gathered, voluntary believers' church ecclesiology clearly; the dossier records no qualification or conflicting signal on this point.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier infers the stance from MB rejection of episcopal succession and grounding of apostolicity in gospel teaching; the inference is strong and consistent, though not tied to an explicit official statement.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The 2015 Confession is official MB doctrine and clearly supports Christ as sole mediator with every believer having direct access to God, with no qualification appearing in the dossier.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context", "scope_or_qualification"],
+      "rationale": "The 1860 secession document supports separation for faithfulness and mission, but the dossier does not document how broadly MBs endorse separation whenever it aids mission, leaving some scope qualification.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The 2015 Confession is current official MB doctrine and clearly treats baptism as public testimony to salvation already received, with no qualification or counter-signal in the dossier.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The 2015 Confession is official MB teaching and supports believer's baptism for those making a conscious profession of faith, aligning with the body's established practice and without qualification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context"],
+      "rationale": "The dossier's overview supports heartfelt worship within an ordered service, but it is a general summary rather than a specific MB statement, leaving modest scope for qualification.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier infers plain, image-free worship from Anabaptist simplicity; this is strongly consistent with established MB meeting-house practice, though the inference is contextual rather than directly documented.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier infers MB caution about tongues and prophecy from practice, which plausibly fits the recorded stance; the evidence is contextual and allows for some diversity, so certainty is qualified.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "The dossier infers that MBs honor Mary as virgin mother and reject invocation, but it does not address the Mother of God title or her later children, leaving the combined answer only partly documented.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier infers that MBs honor Mary and saints as examples while reserving prayer for God; this fits Anabaptist teaching strongly, though derived contextually rather than from a direct statement.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "The dossier only infers a non-rapture position from MB confessions expecting Christ's return and tribulation; the specific claim that believers endure a literal future tribulation is not clearly documented and allows diversity.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier infers immediate conscious presence with Christ from MB confession language about resting in Christ's presence awaiting resurrection; the inference is strong but contextual, with minor uncertainty about the precise formulation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The 2015 Confession is official MB doctrine and supports eternal conscious condemnation for the wicked, giving firm and unqualified support for the recorded hell stance in the dossier.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The 2015 Confession treats Scripture as final authority, but the dossier does not show MB ethics restricted to explicit commands and principles alone, since Spirit and community also feature; scope is qualified.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The 2015 Confession is official MB teaching, but the specific old-universe, special-creation formulation and rejection of macro-evolution are not clearly spelled out in the dossier, so some qualification remains.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier's overview supports MB nonresistance and refusal of military service, matching the body's established Anabaptist teaching and Confession, so certainty is firm despite the secondary source.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The 2015 Confession supports MB sexual ethics, but the specific distinction between non-sinful attraction and sinful acts is not clearly documented in the dossier, leaving modest scope qualification.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The MB confession affirms Scripture's truth and trustworthiness, but the dossier does not clearly show the stronger claim that the Bible is scientifically accurate as written and that modern theories are simply flawed.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The 2015 Confession is current official MB doctrine and clearly supports knowing Jesus personally and making disciples of all nations as central to the Christian life.",
+      "reviewer_confidence": "high"
+    }
+  ],
+  "overall_notes": "Official 2015 Confession rows are generally firm. Inferred stances on Scripture interpretation, spiritual gifts, Mary, and eschatology are less firmly documented, so they receive lower certainty."
+}

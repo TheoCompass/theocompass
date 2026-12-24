@@ -1,0 +1,278 @@
+{
+  "role": "evidence",
+  "denomination_id": "DENOM_006",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Hippolytus reports a gigantic subordinate heavenly Son alongside a female Holy Spirit. Subordination and pre-existence are explicit, but 'created' and one-person Father are not stated, leaving an important inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Hippolytus, Origen via Eusebius, and a secondary encyclopedia all describe Elchasai's angel-delivered book as authoritative alongside the Law. This explicitly supports a founder's writing supplementing Scripture, though the scope of 'Scripture' is not spelled out.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The sources say Elchasai's book came through an angel and was received as divine instruction. They do not claim exact divine dictation of biblical words or passive writers, so the specific inspiration view is only loosely implied.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The citations attest a new angelic book set beside the Law, but not that it was equal to the whole Bible or that such revelation continues today. The timeless, maximal claim rests on an unstated extension.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The sources show Elchasai's angel-delivered book was accepted as authoritative teaching and inspired interpretation. They do not establish that he or a body was the definitive interpreter of all Scripture, so the institutional claim is inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "The sole basis is an inferred link from cosmic angelology and eschatological warfare to Christ's atoning death. No cited author connects his death to victory over evil powers, so the inference is thin and unexplained.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "SAL_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "Repeated post-baptismal immersion and Law-keeping are reported, and a secondary source notes no predestinarian teaching. That supports human effort after grace, but weakened will and grace-enabled cooperation are inferred, not stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Hippolytus reports baptism in the great King's name granting remission, repeated for post-baptismal sins. That directly ties forgiveness to immersion, but the forensic 'declaration' and 'by grace through faith' elements are not in the citation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Hippolytus reports believing reception of baptism for forgiveness, plus circumcision and Law observance. Faith and water baptism are supported; repentance is not mentioned, and the citation adds Law-works not contained in the selected option.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "An inferred argument from baptismal remission and Law observance to exclusive conscious faith in Christ. It does not address those who never hear, post-death opportunity, or whether strict Law-keeping could save, so the exclusivist conclusion overreaches.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "CHR_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "The only basis is an inference that a distinct baptist elect practicing circumcision and repeated immersion looks like a gathered voluntary body. 'Voluntary' and 'only true believers' are not established by the reported practices.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "CHR_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "The inferred claim that authority rested on revelation and Law rather than episcopal succession is plausible. However, it does not show the sect considered succession irrelevant, and no cited source mentions their ecclesiology.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "CHR_10",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "The inference from invocation of the Father and Son in baptism to Christ's sole mediation through the Church is weak. It says nothing about departed saints' prayers, the Lord's Supper, or exclusivity of Christ's mediation.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "CHR_19",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "The inference that forming a Law-keeping sect implies they judged mainstream doctrine seriously defective is speculative. No source reports their stated reason for separating or their view of tolerated error.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "SAC_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Hippolytus explicitly says baptism in the great King's name granted forgiveness. The option's further claims that baptism has no power in itself, earns nothing, and requires a repentant believer are not supported by the citation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_03",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Hippolytus reports the rite addressed those who heard and believed, which supports believer's baptism. It does not state a personal profession or explicitly exclude infants, so the strict accountable-recipient claim is partly inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_05",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "The inference from ritual immersion, prayer toward Jerusalem, and angelic visions to 'emotions valid but truth and order lead' is not demonstrated. Law-framed worship does not establish their view of emotion's role or order's priority.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "WOR_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "silence_basis",
+      "flags": [],
+      "rationale": "The dossier records an inferred claim of Jewish aniconism alongside Epiphanius's report of idol-worship under persecution. That conflicting picture gives a credible reason for silence, but no source is cited for the aniconism claim itself.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "WOR_08",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "silence_basis",
+      "flags": [],
+      "rationale": "A primary source attests astrology, incantations and magical rites but no tongues or prophecy. Absence of attestation is a reasonable basis for silence, though it cannot show the sect rejected these gifts.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "Hippolytus's report that Christ was not born of a virgin and appeared repeatedly as an angel does not yield the specific claim that Jesus brought his body from heaven and merely passed through Mary.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "WOR_21",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "The inference asserts that Elchasaites treated Mary and saints as examples and never invoked them, but the reported premises only mention worshipping God and Son, keeping Law, and praying toward Jerusalem. The specific claim about saints is unsupported.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "ESC_02",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "The statement that Elchasai's book announced imminent judgment without pre-tribulation removal is an argument from silence. It does not establish that believers endure the entire tribulation or are caught up only at Christ's final return.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "ESC_06",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Hippolytus and a secondary encyclopedia both report the Elchasaites believed souls transmigrate, with Christ born repeatedly. That directly supports reincarnation, though 'new earthly body' and karmic evolution are the option's framing rather than the sources' wording.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_07",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "An inference from imminent judgment, cosmic conflict, and purity practices to eternal conscious suffering is not drawn out. The sources' reported premises do not mention hell, duration, or the wicked's fate, so lasting retribution is speculative.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "ETH_01",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "The inference moves from Law-observance detailed in Elchasai's book to 'Bible alone' as the ethical norm. It never supports exclusivity, and the sect's additional deference to Elchasai's book actually tensions with that claim.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "The inference from Torah observance and a Jewish-Christian setting to six literal days and a recent creation is an unsupported leap. No cited material addresses creation chronology, genre of Genesis, or the age of the earth.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "The inference from a separated, Law-keeping baptist sect awaiting divine judgment to blanket refusal of military service is speculative. Nothing cited addresses violence, Roman service, or a non-resistance ethic; 'without human holy war' is itself an argument from silence.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "ETH_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "Hippolytus reports circumcision and full Mosaic Law observance, and a secondary source grounds sexual ethics in Torah. That indirectly supports condemnation of same-sex acts, but not the stronger claim that attraction itself is inherently sinful.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "Selective use of Old Testament and Gospel passages may suggest a corrective posture, but it does not establish that the Elchasaites believed Scripture contains human errors or embraced modern critical scholarship. The conclusion rests on a loose analogy.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "MET_04",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Hippolytus, Jewish Encyclopedia, and Catholic Encyclopedia all report circumcision, full Law observance, and repeated purification baptisms for post-baptismal sin. This strongly supports a strict, separation-minded penitential sect, though 'worldly corruption' and secular culture are the option's framing.",
+      "reviewer_confidence": "high"
+    }
+  ],
+  "overall_notes": "Most explicitly attested answers are ritual and sectarian: authority of Elchasai's book, baptismal remission, transmigration, and strict Law observance. Many items, especially ethical, eschatological and Marian ones, rely on inferred-only rationales that move from sect practice to specific doctrinal positions without cited premises. Several are speculative."
+}

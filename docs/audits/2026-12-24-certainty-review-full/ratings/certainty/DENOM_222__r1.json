@@ -1,0 +1,218 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_222",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Stillwater's Conservative Friend FAQ grounds worship in the Inward Light while explicitly retaining traditional Quaker Trinitarian language; the dossier gives no indication of nontrinitarian teaching or internal dispute.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Stillwater's FAQ makes Scripture read under the Inward Light, so Spirit-led interpretation functions as practical authority. Conservative Friends are non-creedal and value Scripture highly, so the claim that inward revelation may supersede the text is strongly but not formally indicated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The Stillwater FAQ treats Scripture as divinely inspired yet stresses human authors and the Spirit's inward witness rather than dictation. That directly supports thought-level inspiration with human wording, though the exact formulation is inferred from a summary.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The FAQ expects continuing inward guidance while treating the apostolic scriptural deposit as complete. Conservative Friends clearly affirm ongoing personal revelation, though the technical distinction between closed public revelation and continuing private guidance is not spelled out in the excerpt.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Stillwater's Faith and Practice vests discernment in the local meeting rather than centralized episcopal or academic offices. Quaker practice is strongly communal, although individual Spirit-led conscience also operates, so local community as definitive interpreter is strongly implied rather than formally exclusive.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Quaker Religious Thought analyzes Wilbur's atonement theology as reconciled love and transformed life rather than penal substitution. As a scholarly reconstruction of the founding Conservative Friend's position, it strongly supports the moral-influence answer, though it is not an official denominational statement.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Quaker Religious Thought reports that Wilbur affirmed restoring grace freeing the will for faith rather than unconditional reprobation. This is a clear scholarly exposition of the tradition's founding theologian, though it derives the position from Wilbur's theology rather than current official teaching.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The same Quaker Religious Thought article presents Wilbur's soteriology as inward transformation through grace that issues in love and obedient good works. That aligns closely with the recorded answer, though it rests on a scholarly reconstruction of one theologian rather than a current corporate statement.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Stillwater's FAQ makes following the Inward Light the practical path of salvation through obedience to Christ's inward teaching. This is a central Quaker conviction directly attested in the meeting's own material, with no contrary signal in the dossier.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Quaker Religious Thought traces Wilbur's universal saving grace: Christ alone saves, yet His light reaches those who never heard. This is a distinctive Wilburite emphasis and a clear scholarly reconstruction, though not a contemporary corporate confession.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Stillwater's Faith and Practice describes the Church as the spiritual fellowship of true believers, while local meetings handle discipline. The invisible-church answer is directly supported and typical of Quaker ecclesiology, though the excerpt does not deny all visible structure.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Stillwater's discipline and Quaker History II recognize no apostolic succession of bishops, grounding ministry in the Spirit's call. Quaker rejection of episcopal succession is historic and firm, making this stance clearly established, although the dossier excerpt is brief.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Stillwater's FAQ and Conservative worship practice affirm direct inward communion with God and reject priestly and saintly mediation. This is a defining Quaker conviction, reflected in silent worship without clergy, so the body firmly holds the recorded answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Quaker History recounts Wilburite separation from Gurneyite Friends over doctrinal and disciplinary departure, treating such error as grounds for separation. The body's own separatist history makes this stance likely, though the dossier records historical practice rather than a formal current rule.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Stillwater's Faith and Practice treats baptism as inward and spiritual and rejects water baptism as an ordinance. This is a classic Quaker distinctive, directly attested in the meeting's own discipline, leaving no doubt about the recorded answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Stillwater's discipline practices no water baptism at all, so it recognizes no proper recipient of a physical rite. This follows directly from the Quaker inward-baptism teaching and is explicitly attested, making the answer firmly established.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Stillwater's discipline preserves unprogrammed silent worship, where spontaneous Spirit-led ministry replaces planned liturgy. This is perhaps the most distinctive and uniformly practiced Quaker conviction, directly and explicitly supporting the recorded answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Quaker History II reports that plain Conservative meetinghouses keep visual images out of worship, while not treating all art as forbidden. The excerpt thus directly supports the distinction between excluded worship-space depictions and images allowed elsewhere, matching the recorded option.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Quaker History II describes Conservative Friends expecting the Spirit's guidance yet not cultivating Pentecostal tongues or ecstatic manifestations. That supports the recorded moderate position, though the excerpt does not explicitly address prophecy or healing, so some inference remains.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The dossier states directly that Conservative Friends honor Mary as Mother of God and virgin-born mother, deny perpetual virginity, and reject Marian prayer. Those three claims correspond closely to the recorded answer, though Quakers lack formal Marian definitions and the excerpt is a summary.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Quaker Religious Thought's account of Wilburite soteriology places the departed consciously with Christ while denying invocation of Mary and saints. This supports the recorded answer, although the specific claim that saints exercise no intercessory role is inferred rather than stated verbatim.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Conservative Quaker eschatology spiritualizes rapture and tribulation language and rejects dispensational timelines while expecting Christ's present reign. That directly supports the entirely symbolic answer, though Quakers have no single official eschatological statement, so some variation in emphasis is possible.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Quaker Religious Thought reconstructs Wilbur's soteriology as expecting the believer's immediate conscious presence with Christ at death, not soul sleep. This is a clear scholarly reading of the tradition's founding theologian, though the dossier offers no current corporate confirmation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier says Conservative Friends retain the traditional warning of eternal punishment for the impenitent while stressing present salvation from sin. That attests the eternal-punishment stance, though the wording leaves the precise conscious-suffering formulation and unconditional duration slightly under-specified.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Stillwater's FAQ makes the Holy Spirit's direct inward leading the primary guide for ethics, tested by Scripture. That directly supports the recorded answer, though the Scripture-testing qualification means inward leading is not wholly unaccountable, a nuance the option omits.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier reports Conservative Friends reading Genesis as inspired theological teaching rather than scientific chronicle, while resisting fully naturalistic evolution. This strongly supports the recorded answer, though the option's claim that the scientific mechanism is left open is not explicitly confirmed.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Stillwater's FAQ preserves the Quaker peace testimony, treating violence and military service as forbidden to Christians. This is a long-standing and strongly held distinctive, directly attested in the meeting's own material, leaving no meaningful ambiguity about the recorded answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Stillwater's discipline upholds traditional Quaker sexual ethics, treating same-sex acts as sinful while not condemning orientation itself. That maps closely onto the recorded answer and is stated as the meeting's discipline, though the excerpt is brief and does not detail the 'non-sinful temptation' category.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Stillwater's FAQ treats Scripture as authoritative for faith and salvation while allowing ancient cultural forms rather than modern scientific literalism. That closely matches the recorded accommodated-ancient-worldview answer, though the excerpt is a summary and does not spell out the exact formulation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Stillwater's Faith and Practice and Quaker History II emphasize inward union with God expressed through plain separation from worldly corruption. Both halves of the recorded combined answer are directly supported, and the pairing is a recognizable Conservative Quaker distinctive.",
+      "reviewer_confidence": "high"
+    }
+  ],
+  "overall_notes": "All 30 items rated from one dossier excerpt each, mostly Stillwater material or scholarly reconstruction of Wilbur. Certainty reflects Conservative Friends' firmly held Quaker distinctives despite the absence of a formal creed."
+}

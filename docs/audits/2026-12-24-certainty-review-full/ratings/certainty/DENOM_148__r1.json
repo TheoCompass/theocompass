@@ -1,0 +1,218 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_148",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier presents Fundamentalist Baptist Trinitarianism as firmly confessing one God as Father, Son, and Holy Spirit, clearly and without qualification, matching the selected answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Both the West Jeff confession and the IBFI declaration make Scripture the final authority for faith and practice, firmly grounding the selected answer in official confessional teaching.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The West Jeff confession explicitly affirms verbal, plenary inspiration in which every word is God-breathed and inerrant, giving firm official support to the recorded answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier states that Fundamentalist Baptist cessationism holds Scripture complete and sufficient, rejecting new revelation and ongoing prophecy, so the body firmly holds this stance.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Independent Baptists reject magisterial authority and read Scripture under the Spirit's guidance, but the dossier also places pastoral teaching alongside individual interpretation, a mild qualification.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier says Fundamentalist Baptist preaching centers on penal substitution, describing Christ's blood as satisfying divine justice; this is central, firmly held teaching, not a marginal emphasis.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context"],
+      "rationale": "The dossier shows IFB churches read election alongside gospel invitation and human responsibility, strongly indicating a free-response stance, although it does not directly address whether special inward work is needed.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The West Jeff confession teaches justification by faith alone as a permanent legal declaration through Christ's imputed righteousness, directly and firmly supporting the recorded answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The West Jeff confession requires personal faith and repentance for salvation, and Baptist ecclesiology treats baptism as an ordinance for believers only, firmly excluding saving rituals.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier states that Baptist exclusivism grounded in John 14:6 drives IFB conversionist preaching and worldwide missions, clearly and firmly supporting the requirement of conscious faith in Christ.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier describes IFB ecclesiology as gathering born-again baptized believers into independent covenant congregations under Christ and rejecting denominational hierarchy, directly matching the selected gathered-believers answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier states that Independent Baptists deny episcopal apostolic succession and validate churches by biblical doctrine and practice rather than lineage, firmly supporting the rejection of an unbroken line of leaders.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier describes IFB priesthood-of-believers teaching as holding Christ alone as mediator and granting direct access to God without priests or saintly intercession, firmly supporting the recorded answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier says IFB strict separatism requires withdrawal from churches tolerating doctrinal compromise, ecumenical fellowship, or worldly practice, firmly grounding separation when a body formally tolerates serious error.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier states that IFB baptism is an ordinance of obedience portraying union with Christ and conveying no saving grace or regeneration, directly and firmly supporting the symbolism answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier states that IFB churches baptize only born-again accountable believers who confess Christ, rejecting infant baptism and proxy faith, firmly supporting the recorded believer-only baptism.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context"],
+      "rationale": "The dossier portrays IFB worship as governed by Scripture and expository preaching, allowing hymn-singing warmth while rejecting charismatic excess, which strongly implies orderly services with sincere warmth though sincerity is not explicit.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier states that IFB applies the Second Commandment strictly, keeping images and statues from worship while allowing art as mere decoration, firmly supporting both selected options.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier states that IFB cessationism confines tongues, prophecy, and healing to the apostolic age and treats present miraculous gifts with suspicion, firmly supporting the recorded answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier says IFB teaching honors Mary as Jesus' virgin mother but affirms her later children and rejects Theotokos veneration or prayer to her, firmly matching the recorded answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context"],
+      "rationale": "The dossier clearly rejects prayer to Mary and departed saints as idolatry, firmly supporting their exclusion from special reverence, but it does not state that the departed are conscious in God's presence.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier states that IFB dispensationalism expects Christ to rapture the church before the seven-year tribulation and then reign visibly on earth, firmly supporting the recorded answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier states that IFB teaching places believers consciously with Christ at death, awaiting bodily resurrection and rejecting soul sleep, firmly supporting immediate conscious presence with God.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier states that IFB preaching affirms eternal conscious punishment in literal hell, rejecting annihilationism, universalism, and purgatorial hope, firmly and clearly supporting the recorded answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier states that IFB biblicism derives moral commands directly from the literal King James text and subordinates philosophy and secular ethics, firmly supporting Scripture as the sole ethical source.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier states that IFB creationism affirms literal six-day recent creation, a historical Adam, and Noah's Flood while rejecting evolution and theistic evolution, firmly supporting the recorded answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Leaning",
+      "flags": ["thin_context", "scope_or_qualification"],
+      "rationale": "The dossier says IFB churches generally permit military service under lawful government, though some separatist congregations counsel noncombatant conviction, so strict just-war conditions are not clearly attested and the position varies.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context"],
+      "rationale": "The dossier firmly condemns homosexual practice as sin and rejects same-sex unions, but it does not explicitly address whether same-sex attraction itself is culpable, leaving the specific recorded claim somewhat under-supported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier states that IFB inerrantism resolves apparent scientific or historical conflicts by trusting the literal King James text and biblical history, firmly supporting the recorded answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier states that IFB piety defines Christian living as conversion, Bible study, prayer, soul-winning, and separation from worldliness and compromise, firmly supporting strict holiness and separation as central.",
+      "reviewer_confidence": "high"
+    }
+  ],
+  "overall_notes": "IFB is a loose network of independent churches, yet the dossier shows consistently firm biblicist, separatist, and dispensational positions. Most items are Certain; the weaker cases concern free will, worship style, saints, military service, and same-sex attraction, where the evidence states the general stance but not every element of the recorded option."
+}

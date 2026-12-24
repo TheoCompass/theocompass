@@ -1,0 +1,218 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_068",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Nicene–Constantinopolitan Creed and Dositheus Decree 1 both firmly confess one God in three consubstantial persons, giving explicit authoritative teaching for the whole Church with no material qualification in the dossier.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Dositheus Decree 2, an official synodical confession, expressly rejects reading Scripture apart from Tradition and calls both God-taught and inseparable, directly matching the recorded answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context", "scope_or_qualification"],
+      "rationale": "Dositheus Decree 2 receives Scripture as God-taught through human authors and rejects mere human invention, supporting divine guidance, but it does not explicitly state that every word is errorless.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context"],
+      "rationale": "A single summary states Orthodox ecclesiology treats public revelation as closed with the apostles while allowing private guidance, visions and spiritual counsel; this clearly reflects standard teaching, though the dossier names no official source.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Dositheus Decree 2 makes the Church, guided by Scripture and Tradition, the authoritative interpreter of faith, which fits the common agreement of the early Church, though the excerpt does not explicitly name councils or fathers.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification", "thin_context"],
+      "rationale": "Three sources attest Christ's victory over death and evil, but none explicitly develops the selected healing and perfection of human nature; the combined answer is strongly indicated overall yet unevenly supported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Dositheus Decree 3 explicitly affirms divine grace and human free will together, teaching that grace enables the weakened will to obey, which directly matches the recorded synergistic answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Dositheus Decree 9 defines justification as faith working through love with good works necessary, and the Russian Social Concept adds lifelong growth toward theosis, together firmly supporting both selected options.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Dositheus Decree 2 describes saving faith as active love joined with baptism and Holy Communion, an official conciliar statement that directly matches the recorded answer without qualification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Two sources affirm Christ as sole Savior while entrusting the unevangelized to God's mercy; the official decree cites that mercy only generally, leaving the precise scope of the qualifier somewhat indirect.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Dositheus Decree 10 calls the Church Christ's worldwide Body, the Nicene Creed confesses one catholic Church, and the Holy and Great Council locates it in local churches: both selected options firmly attested.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "Dositheus Decree 10 requires bishops to preach the faith handed down from Christ and the apostles, strongly implying apostolic succession, though the excerpt does not expressly state an unbroken chain of episcopal ordinations.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Dositheus Decree 8 explicitly affirms Christ as sole mediator while priests and saints intercede within that one mediation, exactly matching the recorded answer with strong official backing and no qualification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The 1848 Encyclical declares spiritual communion with heretics unlawful, citing an ecumenical canon, and Dositheus Decree 10 rejects those severing themselves; both support separation for serious error, mostly by implication.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Nicene Creed confesses one baptism for remission of sins, and Dositheus Decree 16 teaches baptism washes away sin and grants new birth, so the sacramental efficacy is firmly official.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Dositheus Decree 16 expressly requires baptizing infants of believers, rejects Anabaptist rebaptism, and the same decree covers adult converts, giving clear authoritative support for the recorded practice.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context"],
+      "rationale": "A single summary says Orthodox liturgical theology orders worship objectively and reverently while emotion accompanies truth rather than governs it, supporting all three selected emphases, though it explicitly names no official text.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context", "inference_only"],
+      "rationale": "Nicaea II mandates venerating holy images and Dositheus Decree 17 records icon veneration distinguished from worship of God; the avoidance of statues is attested only implicitly, not stated in the excerpts.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The Russian Social Concept affirms prophecy, tongues and healing with disciplined order, and a second summary notes ordered worship with cautious discernment, supporting continuation and order while tempering expectation of habitual tongues.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Dositheus Decree 17 affirms Mary as Theotokos and ever-virgin, commends honoring her, and explicitly denies her exemption from ancestral sin, matching each element of the recorded answer under official authority.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Dositheus Decree 8 commends invoking the saints, especially Mary, as intercessors through Christ the sole mediator, directly and officially supporting their honored, intercessory role in the Christian life.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context"],
+      "rationale": "A single general summary states Orthodox eschatology expects a single return and rejects pretribulation Rapture schemes, placing tribulation within the Church's ongoing history, which supports the answer without citing an official text.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification", "thin_context"],
+      "rationale": "Dositheus Decree 18 describes a prayerful journey and foretaste of heaven while awaiting resurrection, supporting the core answer, but the aerial toll houses imagery in the selected option is not attested in the dossier.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Dositheus Decree 18 teaches eternal conscious punishment for the impenitent and eternal life for the righteous, and the OCA catechesis confirms lasting judgment and hell, firmly establishing the answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Russian Social Concept grounds morality in God-given conscience and natural law which the Church guides, and Dositheus Decree 2 adds Scripture and tradition as God-taught guides, firmly supporting both elements.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Leaning",
+      "flags": ["mixed_or_contested", "scope_or_qualification"],
+      "rationale": "The dossier explicitly says Orthodox tradition permits both literal six-day creation and guided evolution as theological opinions, since no council defined the earth's age, so the combined answer reflects legitimate variation rather than firm teaching.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The Russian Social Concept teaches defense must serve restoring peace and restraining evil reluctantly while rejecting aggressive war, and the Holy and Great Council condemns aggression while addressing military duty, sustaining the qualified just-war answer.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification", "thin_context"],
+      "rationale": "The Russian Social Concept disapproves same-sex acts while directing pastoral care to persons with such inclinations, and the Holy and Great Council rejects same-sex unions; the claim that attraction itself is culpable sin is not directly attested.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "scope_or_qualification"],
+      "rationale": "Dositheus Decree 2 insists Scripture is God-taught and wholly true in faith and salvation without scientific literalism, while Russian and conciliar texts affirm science and faith cannot contradict, supporting accommodation though the precise phrasing is inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Dositheus Decree 8 and the decree on the sacraments locate grace in the Church's visible rites, worship and mysteries, and the Holy and Great Council names worship, sacraments and communal life as communion with God.",
+      "reviewer_confidence": "high"
+    }
+  ],
+  "overall_notes": "Ratings rest on the packet only. Conciliar and catechetical citations generally support firm certainty; items attested only by brief summaries, or where the combined selected options exceed the excerpts, are rated more cautiously, especially the mixed creation options in ETH_05."
+}

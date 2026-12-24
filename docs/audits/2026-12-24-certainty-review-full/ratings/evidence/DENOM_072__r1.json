@@ -1,0 +1,278 @@
+{
+  "role": "evidence",
+  "denomination_id": "DENOM_072",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["single_source", "partial_coverage"],
+      "rationale": "Schaff's contrast between Roman and Celtic rites implies shared Nicene orthodoxy, but does not explicitly state trinitarian belief. The three-persons formulation rests on the reviewer's inference, so support is real but indirect.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["single_source", "partial_coverage", "inference_overreach"],
+      "rationale": "The JSTOR study documents Scripture read within living ecclesiastical tradition, but not that Scripture and Tradition are one inseparable authority neither superior. That strong parity claim is supplied only by the inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["single_source", "partial_coverage", "inference_overreach"],
+      "rationale": "The volume presents Scripture as authoritative and divinely inspired, which supports inspiration generally. It does not establish verbal plenary guidance or inerrancy of every word, so the specific answer is partly unsupported inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["single_source", "partial_coverage", "inference_overreach"],
+      "rationale": "The source indicates Scripture was treated as authoritatively closed and spiritual guidance sought through monastic discipline. That does not show public revelation ended with the apostles while private guidance continues; the doctrinal distinction is inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach", "citation_mismatch"],
+      "rationale": "The article examines episcopal consecration and inherited authority in two saints' lives, not who definitively interprets Scripture. The answer rests on an unargued inference, so support is thin.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_03",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["single_source", "partial_coverage"],
+      "rationale": "The volume description says Celtic cross piety centered on Christ's victory and human restoration, loosely matching both options. Neither option's specific mechanism is stated, and the synthesis is supplied by the inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["single_source", "partial_coverage"],
+      "rationale": "The source description presents grace-based ascetic cooperation rather than monergism. That supports cooperation broadly, but the specific claim about a weakened will that can respond, and grace initiating and sustaining, goes beyond what is cited.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["single_source", "partial_coverage"],
+      "rationale": "The penitential evidence supports grace transforming believers and requiring disciplined love and works, covering the second option. The first option's lifelong healing and sharing in God's own life is not addressed and is supplied by inference alone.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["single_source", "partial_coverage", "inference_overreach"],
+      "rationale": "The cited description places baptism and Eucharist centrally alongside faith and charity, supporting the components. It does not state that these are required for salvation, and the 'exactly as this option describes' assertion is reviewer inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["single_source", "partial_coverage", "inference_overreach"],
+      "rationale": "The source only says the volume notes mission and patristic hope for the unevangelized. Christ as sole Savior is not addressed, and 'hope' is stretched to God's grace reaching sincere seekers; the link is an overreach.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["single_source", "partial_coverage"],
+      "rationale": "Larsen's dissertation shows bishops, monasteries and local churches, supporting a partly episcopal, partly local structure. The claim that the Church is Christ's global body and a fellowship around the Supper is not explicitly documented.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["single_source", "partial_coverage", "inference_overreach"],
+      "rationale": "The article shows apostolic succession was valued in saints' lives and episcopal consecration. It does not establish that an unbroken chain of bishops is required for valid baptism, Supper and leadership; the necessity claim is inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["single_source", "partial_coverage"],
+      "rationale": "The volume documents priestly sacraments and the intercession of saints, supporting both mediatorial channels. Christ's unique mediation, which qualifies the answer, is assumed rather than shown; the practical evidence does not state the doctrinal balance.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_19",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["single_source", "partial_coverage", "inference_overreach"],
+      "rationale": "Wikipedia shows Celtic delegates yielded at Whitby over Easter and tonsure instead of dividing. That supports continued communion, not the specific claim that separation is justified only for wholesale abandonment of Gospel, baptism and communion, which is inferred.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_02",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "indirect",
+      "flags": ["single_source"],
+      "rationale": "The volume's description explicitly says Celtic theology assumes baptismal regeneration and sacramental new birth, directly covering the answer's core. Only the 'moment the water is applied' specificity is not stated, a minor gap.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_03",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "indirect",
+      "flags": ["single_source"],
+      "rationale": "The source description states the standard Western practice of baptizing infants and adult converts, matching both parts of the answer. The qualification 'infants of believers' is only lightly covered, so support is good but not fully explicit.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_05",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "indirect",
+      "flags": ["single_source"],
+      "rationale": "The volume is described as documenting structured prayer and liturgy that shaped heartfelt devotion in communal service, which covers both structure and sincerity. The contrast with 'raw emotion' is inferred, but the main stance is well supported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["single_source", "partial_coverage"],
+      "rationale": "The source says images and manuscript art were used in worship and prayer, but not that they were pedagogical tools rather than objects of veneration. The focus-on-Christ rationale and its distinction from veneration come only from inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["single_source", "partial_coverage", "inference_overreach"],
+      "rationale": "The source notes miracles were occasionally expected while prophecy and tongues were not emphasized. Non-emphasis is not the same as not expecting or pursuing them; the cessationist reading of the answer is an inference from silence.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_20",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["single_source", "partial_coverage"],
+      "rationale": "The source only refers generally to standard Western Marian doctrine and devotion. It does not separately establish Mother of God, perpetual virginity, invocation, or the non-Immaculate claim about original sin; the specific four-part answer rests largely on inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "indirect",
+      "flags": ["single_source"],
+      "rationale": "The volume description explicitly includes veneration of saints and their intercession within Celtic theology and liturgy. That directly covers the selected option's core claim; only the 'just like living believers' comparison is not stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["single_source", "partial_coverage", "inference_overreach"],
+      "rationale": "The claim rests on the absence of pretribulational rapture teaching in the sources, an argument from silence that reads a modern doctrine backward. Present endurance and hope do not establish the specific denial of a future seven-year tribulation.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["single_source", "partial_coverage", "inference_overreach"],
+      "rationale": "Prayer for the dead is cited as implying belief in intermediate purification, but that inference is contested and does not establish immediate particular judgment or a choice between heaven and purification. The answer's core structure is supplied by the reviewer's inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["single_source", "partial_coverage"],
+      "rationale": "The source description assumes final judgment and eternal punishment, covering the eternal condemnation. It does not state that the suffering is consciously experienced, and the 'standard Western teaching' premise is asserted rather than documented.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["single_source", "partial_coverage", "inference_overreach"],
+      "rationale": "The source shows penitentials applying Scripture and monastic tradition under pastoral guidance. It does not address reason and experience as interpretive lenses; those elements of the four-part answer are added by the reviewer's inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["single_source", "partial_coverage", "inference_overreach"],
+      "rationale": "The computus study is said to explore early Irish calculations and literal creation chronology, supporting literal reading. A six-day, young-earth chronology of roughly 6,000-10,000 years is not shown and is supplied by the reviewer's inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["single_source", "partial_coverage", "inference_overreach"],
+      "rationale": "The source only says Christian warriors could serve acceptably within the moral order. It does not present just-war conditions such as legitimate authority, last resort and just conduct; Augustine's influence on Celtic acceptance is asserted without citation.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["single_source", "partial_coverage"],
+      "rationale": "The penitentials are said to punish same-sex acts, supporting the acts-are-sinful half. The claim that temptation is non-culpable comes from general classical moral theology, not Celtic evidence, so it is an imported inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["single_source", "partial_coverage", "inference_overreach"],
+      "rationale": "The computus study is said to show early Irish scholars treating creation chronology as literally and historically accurate. That covers literal chronology, not global scientific inerrancy or the rejection of modern science; the broader claim is inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "indirect",
+      "flags": ["single_source"],
+      "rationale": "The volume description explicitly presents ascetic separation and sacramental worship as twin emphases of Celtic Christianity, covering the two selected options. The specific framing of the Christian life as penance or Eucharist is a modest step from the evidence.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "Most items rest on a single frequently reused JSTOR volume description plus an explicit reviewer inference that restates the answer. Where the volume description names both the practice and the stance, grade 3; where the distinctive mechanism, condition or modern category is supplied only by inference, grade 2 or 1. Reuse of one source and argument from silence are common weaknesses."
+}

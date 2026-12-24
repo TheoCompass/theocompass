@@ -1,0 +1,278 @@
+{
+  "role": "evidence",
+  "denomination_id": "DENOM_098",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Loci Communes explicitly opens with one divine essence in three persons and rejects anti-Trinitarian errors; the Encyclopedia.com biography independently confirms Melanchthon's lifelong Trinitarian confession. Both statements directly match the selected option without inference.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Loci Communes explicitly upholds Scripture as the sole norm of faith and doctrine, interpreted through the ancient creeds; the Encyclopedia.com survey confirms his commitment to scriptural authority. The citation directly states the selected answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Loci Communes describes Scripture as divinely inspired, with God speaking through human authors while preserving their style, and Encyclopedia.com calls the doctrine verbally inspired. However, neither citation explicitly states the perfection or errorlessness of every original word that the option adds.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "evidence_grade": 0,
+      "support": "none",
+      "basis": "none",
+      "flags": ["no_usable_source"],
+      "rationale": "Both cited surveys expressly say nothing about prophetic gifts, tongues, or the closure of revelation; they only cover Melanchthon's reforms, Loci, and controversies. No cited material addresses either half of the selected stance, so there is no usable basis.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_09",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Loci Communes binds the church's teaching ministry to Scripture and the creeds, subjecting councils to God's Word; the Cambridge study confirms authority grounded in Scripture and early confessions. This supports confessional guidance and teaching ministry, but not quite confessions as definitive interpreters.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_03",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Loci Communes explicitly treats Christ's sacrificial death as satisfaction and propitiation, bearing the penalty for sin and reconciling God to sinners; Encyclopedia.com confirms a forensic soteriology grounded in Christ's atonement. The primary source directly states the penal-substitution answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_06",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Loci Communes assigns conversion to the Word and Spirit while stating the will is not passive but assents by cooperating power; ChurchHeritage confirms Melanchthon and the Philippists asserted cooperation against Flacius. Both directly support divine initiative joined with human cooperation.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Both sources explicitly support justification as a forensic declaration through faith alone, but neither citation states that the standing is conditional, requires ongoing trust, or can be lost. The conditional and mutable parts of the selected option remain unsupported by this dossier.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_08",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Loci Communes explicitly presents Word, baptism, and Lord's Supper as means through which the Holy Spirit grants faith and forgiveness; Grokipedia confirms his sacramental realism and that sacraments seal faith. The citations directly cover faith given through all three listed means.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_14",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "Both citations state only that justification is tied to faith in Christ; each explicitly notes the fate of the unevangelized is not addressed. The strict claim about no other path or postmortem chance rests on an inferred confessional consensus, leaving the decisive exclusivity unsupported.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Loci Communes defines the church as the assembly where the Gospel is rightly taught and sacraments administered; the Cambridge study shows Augsburg Confession VII locating unity in Gospel and sacraments rather than ceremonies. Both directly support the selected definition.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_09",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The Cambridge study shows Melanchthon valued continuity of teaching above lineal episcopal succession, and Encyclopedia.com presents no necessary chain of ordination. The citations support rejecting an unbroken bishop line, though ordained leaders handing on teaching are covered only by implication.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Loci Communes presents Christ as sole mediator while the ministry of Word and sacrament conveys forgiveness; the Cambridge study confirms Melanchthon rejected invocation of saints while retaining churchly forms as adiaphora. Both directly support mediation exclusively through Christ and ordinary church ministry.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_19",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Loci Communes grounds unity in Gospel and sacraments and treats ceremonies as adiaphora, not grounds for separation; the Cambridge study confirms Melanchthon tolerated ceremonies and separated only over Gospel and sacraments. The absolute wording about full abandonment is slightly stronger than stated.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_02",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Loci Communes teaches baptism as a means of grace washing away sin and giving new birth; Grokipedia confirms Melanchthon retained baptismal regeneration and infant baptism. Yet Loci qualifies reception through faith, so the option's automatic wording at the moment water is applied is slightly stronger.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_03",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Loci Communes explicitly defends infant baptism as apostolic practice and Christ's command and includes adult converts making profession of faith; Grokipedia confirms his adherence to infant baptism and catechesis of converts. Both directly support the selected recipients.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Loci Communes treats order and sound doctrine as necessary, ranking ceremonies and emotion beneath the Word; the Cambridge study confirms ordered, reverent worship and biblical preaching. Truth and order leading is directly supported, while the positive validity of emotions is only implied.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach", "partial_coverage"],
+      "rationale": "Both citations explicitly say they do not address religious images; adiaphora and ceremonial freedom are offered as a basis for inference. Treating images as decoration but not prayer aids requires a further step the stated premises do not establish.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_08",
+      "evidence_grade": 0,
+      "support": "none",
+      "basis": "none",
+      "flags": ["no_usable_source"],
+      "rationale": "Both cited surveys explicitly state they do not address cessationist arguments or whether spiritual gifts continue; they cover justification, sacraments, church authority, and adiaphora instead. Nothing in the dossier supplies a basis for the claim that the gifts ended with the apostles.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_20",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["single_source"],
+      "rationale": "Grokipedia explicitly notes Melanchthon affirmed Mary's perpetual virginity and Theotokos status while rejecting invocation and worship of her. Encyclopedia.com admits it does not specify his view on perpetual virginity. The stance rests on one secondary survey but covers all selected elements.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "direct",
+      "flags": ["partial_coverage", "single_source"],
+      "rationale": "Grokipedia explicitly supports Melanchthon's rejection of invoking saints and insistence that Christ alone mediates, and prayer is addressed to God alone. However, the positive claim that departed saints are honored as historical examples is not stated by either citation; Encyclopedia.com details nothing here.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "Loci Communes expects Christ's return and final judgment without a two-stage rapture schema, but the ongoing-tribulation positive claim is expressly inferred; Encyclopedia.com does not treat his end-times timetable and defers to wider confession. The stance rests on inference from silence rather than direct statement.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Loci Communes describes eternal life as the righteous enjoying fellowship with God and Christ, not unconscious sleep awaiting resurrection; Encyclopedia.com affirms conscious fellowship with God after death. The immediate timing and soul-body separation are not spelled out, a minor gap in otherwise direct support.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Loci Communes's articles on judgment and hell affirm eternal punishment for impenitent sinners, ruling out annihilation and universal restoration. Encyclopedia.com does not focus on eschatological punishment. Eternal condemnation is directly supported, though the qualifier conscious suffering is not explicitly stated in the citation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Loci Communes's article on the law expounds the Decalogue as God's abiding norm, and Melanchthon's confessions guide moral reasoning; Encyclopedia.com presents his ethics as combining Scripture's commands with the church's confessions. Both directly support the biblical moral law guided by historic confessions.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_05",
+      "evidence_grade": 0,
+      "support": "none",
+      "basis": "none",
+      "flags": ["no_usable_source"],
+      "rationale": "Both cited surveys explicitly say they do not address the age of the earth or creation's chronology, focusing on justification and authority. No cited material supports six literal days or a recent creation, leaving the answer without usable evidence.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_06",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_overreach"],
+      "rationale": "Loci Communes discusses lawful magistrates and Christian obedience, and Encyclopedia.com records acceptance of lawful authority, while both explicitly disclaim developing just-war criteria or treating military service here. The strict justice conditions in the option are supplied by the reviewer, not the cited material.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_09",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Loci Communes treats disordered sexual desire and same-sex intercourse as contrary to God's law in its articles on original sin and the Decalogue. Grokipedia confirms a traditional sexual ethic. Both sinful attraction and acts are supported, but the culpability and transformation emphasis is less explicit.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "Loci Communes treats Scripture as God's true Word, but the citation notes Melanchthon's approach is not modern inerrancy; Encyclopedia.com adds he allowed textual and historical scholarship. This only partially supports strict scientific and historical accuracy as written, leaving the inerrancy claim inferential.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Loci Communes's preface presents church renewal as recovering pure doctrine and right worship, with sound teaching its primary work; Britannica shows Melanchthon's life work in doctrinal confession and ordering churches toward pure teaching. Applying this to the individual Christian life is a small contextual step.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "Most items rest on Melanchthon's Loci and secondary surveys and are directly adequate. Gaps cluster where the dossier itself says sources are silent (cessation, young earth, images) or where the option adds conditions the citations do not state."
+}

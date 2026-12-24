@@ -1,0 +1,218 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_129",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The official church overview confesses the Nicene Creed and the Triune God of historic Christianity, directly matching the recorded answer of one God in three distinct, equal persons.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The official overview affirms Scripture as primary authority, read alongside creeds, liturgy and Reformed confessions. The added tools of reason and experience are not explicitly named, leaving a slight scope gap.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The official overview calls the Bible verbally inspired and final authority, strongly matching divine guidance of every word. The precise claim of complete inerrancy is not stated in the dossier, leaving a modest gap.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Leaning",
+      "flags": ["thin_context"],
+      "rationale": "Only one unattributed summary states that Mar Thoma piety expects the Spirit's gifts today while prioritizing Scripture and church order over tongues and healing claims. The rarity and caution described are plausible but thinly documented.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Leaning",
+      "flags": ["scope_or_qualification", "official_vs_practice_ambiguous"],
+      "rationale": "The official overview and George Mathew place interpretation under the episcopal teaching office and corporate clergy reading, not private judgment alone. However, the option's claim of exclusive, final interpretive power exceeds what these sources say for a Scripture-primary Reformed church.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "George Mathew presents Christ's death as a substitutionary sacrifice for sin accomplished for us alongside victory over death; a parish statement confesses his atoning death and resurrection as salvation's basis. Both selected motifs are attested, though the emphasis is not specified.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "George Mathew says divine grace restores the human will so that it may believe, and the parish statement joins grace in Christ with personal repentance and faith. Cooperation is strongly indicated, though the precise weakening of the will is not spelled out.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "George Mathew describes justification as God's gracious declaration received through faith in Christ, not earned by works, and the parish affirms salvation by grace through faith alone. The conditionality and possible loss of that standing are not addressed.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "George Mathew presents faith as the sole condition of salvation, with baptism and Qurbana as covenant seals rather than the cause of salvation. The parish calls the sacraments means of grace, a slight qualification, yet affirms salvation through faith in Christ.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "George Mathew's faith statement holds Jesus as the only Savior and no other name saves; the parish affirms Christ's uniqueness and faith's necessity. The specific strict temporal claim about no post-death opportunity is not directly addressed in these source summaries.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The official church overview describes itself as a church where the Gospel is preached and the two sacraments are rightly administered, and George Mathew defines the Church by that same Word-and-sacrament pattern.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The Santhigiri Statement recognises Mar Thoma apostolic succession and historic episcopal ministry, and the official overview traces its bishops to that succession. The stronger claim that an unbroken chain is required for a true church is not explicitly stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The official overview presents Jesus Christ as the one mediator, with the Church's ministry serving his reconciling work; George Mathew describes ordained priests and bishops as exercising Christ's own continuing mediation. The rejection of praying to departed saints is separately attested.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The 1836 Reformation broke with the Syrian patriarchate over renewal and biblical authority, and the dossier says the church permits further separation for serious error. The wording that separation is required, rather than permitted, is stronger than the stated basis.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "George Mathew describes baptism as a covenant seal of regeneration received by faith, not itself the cause of salvation, and the parish statement calls it a sign and seal of new birth received by faith.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "George Mathew notes the Mar Thoma Church practices infant baptism, bringing children of believing parents into the covenant community, and official catechetical notes describe baptism of infants and adult converts as entry into sacramental life.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Holy Qurbana training notes describe a structured West Syriac liturgy in which congregational prayer and singing require heartfelt devotion, and the Durham thesis shows the fixed order shaping congregational worship and personal sincerity.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Catechetical notes arrange worship around the cross and sanctuary furnishings with no images or statues, and the Durham thesis shows plain Mar Thoma sanctuaries with the cross and Bible, rejecting images and statues in worship.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Leaning",
+      "flags": ["thin_context"],
+      "rationale": "A single unattributed summary states that the Mar Thoma Church affirms spiritual gifts in principle while tongues and healing are rarely expected, emphasizing Scripture, sacraments and orderly worship. The 'not actively expected' element is only thinly supported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The Durham thesis notes the liturgy honours Mary as Theotokos and ever-virgin while Reformed doctrine forbids invoking her; George Mathew likewise records calling her Mother of God while rejecting prayers to her and the Immaculate Conception.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "George Mathew says Mar Thoma doctrine rejects invocation of saints while retaining their memory as examples of faith within the liturgy. The Durham thesis records a tension: the Qurbana names saints and Mary, yet Reformed teaching directs prayer to God alone.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "George Mathew's survey treats the Mar Thoma view of the end as Christ's return and judgment, without rapture schemes or a future seven-year tribulation; the parish confession likewise omits rapture or tribulation schedules. The ongoing-tribulation reading is inferred from this absence.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "George Mathew's account says the faithful at death enter Christ's presence and await bodily resurrection, and the parish affirms life after death with Christ for believers. The 'no further purification' detail is not stated but fits Mar Thoma teaching.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "George Mathew says Mar Thoma faith retains the biblical doctrine of eternal judgment for the impenitent, and the parish affirms Christ's return as judge with eternal separation from God for those who reject him. Conscious suffering is implied rather than detailed.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "George Mathew describes Mar Thoma ethics as Scriptural principles applied through the Church's tradition, reason and conscience, and the official overview presents moral teaching as Scripture applied under the guidance of the Holy Spirit and Church.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "George Mathew's survey treats Genesis as a theological confession of God's creation, without requiring a literal cosmology or denying relative freedom of science. That supports an inspired theological framework, though the explicit 'not a science book' wording is an inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "George Mathew records Mar Thoma moral teaching as cautious just-war reasoning, noting military service accepted under lawful authority and restraint; the official overview acknowledges the State's lawful authority while upholding peace and restraint in the use of force.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The official overview commits the Church to biblical marriage as the union of one man and one woman, and the dossier says Mar Thoma teaching, aligned with Lambeth 1998, holds same-sex acts incompatible with Scripture while welcoming persons. The attraction/act distinction is implied.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "George Mathew reads Scripture's salvation teaching in its ancient cultural clothing, distinguishing Gospel truth from ancient cosmology, and the Durham thesis describes the Mar Thoma approach as theological and doxological rather than literalistic in natural knowledge.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The official overview identifies the Church's mission as sharing the Gospel, making disciples and serving the world in Christ's name, and George Mathew describes Mar Thoma spirituality as personal knowledge of Jesus lived out in witness, prayer and mission.",
+      "reviewer_confidence": "high"
+    }
+  ],
+  "overall_notes": "Thirty non-silence items rated. Most stances are firmly attested by the official overview or George Mathew's study, with gaps mainly where option wording is stronger than the dossier (exclusive teaching office, inerrancy, conditional justification, required episcopacy). Two items rest on a single unattributed summary and are rated Leaning."
+}

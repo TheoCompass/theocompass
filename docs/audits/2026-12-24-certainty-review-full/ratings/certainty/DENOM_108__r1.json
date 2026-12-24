@@ -1,0 +1,218 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_108",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The French Confession of Faith opens by confessing one triune God—Father, Son, and Holy Spirit—which directly matches the recorded answer's Trinitarian wording; the official confessional basis makes this firm.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Huguenot guide explicitly identifies Scripture alone as the rule of faith and life for Calvinist Huguenots, directly matching the answer's claim that Scripture is the only completely trustworthy authority.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The Huguenot guide attests that Scripture's words are divinely inspired through human authors, supporting verbal inspiration, but its summary does not explicitly state the selected option's claim of complete inerrancy.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The guide presents Huguenot Calvinist doctrine as holding the Bible to be God's completed, sufficient revelation, with apostolic prophecy now closed, firmly supporting the answer's cessationist position.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Reid notes the Gallican Confession and rule of discipline as authoritative standards for the French Reformed churches, supporting confessional authority, though the excerpt does not directly describe confessions as the definitive interpreters of Scripture.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Baird's history reports the early Reformed doctrine that Christ's death alone fully satisfied God's justice for sin, closely matching the answer's legal-substitute and punishment-bearing language.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Huguenot guide explicitly presents Calvinist predestination as God electing His people and leaving the rest in their sin, matching the recorded answer directly with no qualification or mixed signal.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Baird reports early Huguenot Reformed teaching that believers are justified by faith alone on account of Christ's satisfaction. This supports the answer's core, but the excerpt does not mention its claim that justification is permanent and cannot be lost.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Article 35 supports baptism as a sign, seal, and Spirit's washing, but the dossier does not address saving faith given through preaching and communion, so the full composite answer is only partly attested.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The guide presents Huguenot Calvinism as holding salvation in Christ alone with no other name given, supporting exclusivity, but it does not explicitly state the answer's strict requirement of conscious faith during this life.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The French Confession defines the true church as where the pure Word of God is preached and the sacraments rightly administered, directly matching the recorded answer's Word-and-sacraments definition.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Huguenot guide describes presbyterian consistorial governance in which ordained pastors and elders carry faithful teaching rather than episcopal succession, directly supporting the answer's rejection of an unbroken bishoply line.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The French Confession presents Christ as the sole Mediator and the church's ministry and sacraments as ordinary means of grace, directly supporting the answer's combined claim.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The French Confession identifies the Roman Church as false because of its doctrines and worship, justifying Huguenot separation. The excerpt supports separation for serious error, though it does not state a general rule about tolerated error.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Article 35 of the French Confession calls baptism the sign and seal of adoption and the Spirit's washing uniting us to Christ, closely matching the answer, though its phrasing of saving the elect is not explicit.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The French Confession's practice includes baptizing infants of believers as covenant members. That supports infant baptism strongly, though the excerpt does not explicitly mention unbaptized adult converts.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Cambridge's history describes Huguenot worship as rejecting the Mass and Catholic festivals and being ordered around the Reformed Word and praise, supporting truth and order leading, though emotion's role is not directly addressed.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Cambridge's history notes Huguenot worship rejected Mass images and Catholic ceremonies in favor of simple biblical worship. That supports rejection of religious images in worship, though it does not expressly cover images in homes or all depictions of Jesus.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Huguenot guide presents Calvinist doctrine as holding that the apostolic age's extraordinary miraculous gifts have ceased, directly matching the recorded answer that prophecy, tongues, and healing ended with the apostles.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The French Confession affirms Christ born of the Virgin Mary while rejecting prayer to saints and purgatory. That supports the answer's Marian and non-invocation claims, though her later children and the title Mother of God are not addressed in the excerpt.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The French Confession rejects invocation of saints and purgatory, reserving prayer to God alone and honoring the saints as examples, which closely matches the recorded answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "Foot's history describes a persecuted Reformed church whose suffering shaped an ongoing tribulation expectation. That supports the answer's first clause, but the denial of a future seven-year tribulation or secret rapture is not directly attested.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The French Confession rejects purgatory and holds that believing souls at death pass immediately into God's presence, directly matching the answer's claim of immediate conscious presence with God.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The guide presents Huguenot Calvinist doctrine of final judgment as including eternal condemnation for the impenitent wicked, strongly matching the answer, though it does not explicitly mention conscious suffering.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Reid highlights the Gallican Confession and rule of discipline as moral and ecclesial standards for the French Reformed, supporting confessional guidance, though the excerpt does not directly identify Scripture's moral law as the primary source.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The guide presents Huguenot Calvinism as receiving Genesis literally, including six-day creation and a recent human origin. That supports the core, though the specific six-thousand-to-ten-thousand-year range and appearance-of-age detail are not addressed.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Reid recounts Huguenot armed resistance and a just-war defense of the Reformed churches under persecution, supporting permission for war under justice conditions, though the detailed criteria in the selected option are not spelled out.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The guide presents Huguenot Calvinist moral teaching as applying biblical sexual ethics strictly to same-sex conduct. That supports disapproval of acts, but the answer's further claim that attraction itself is inherently sinful is not addressed.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The guide presents Huguenot Calvinism as holding Scripture to be God's truthful Word in history and doctrine. That supports historical reliability, but the answer's claim of scientific accuracy and its dismissal of secular theories are not explicitly addressed.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The French Confession organizes Huguenot piety around true doctrine, pure worship, and the church's order, strongly supporting the answer's emphasis on orthodox belief, confessions, and proper worship as the Christian life's focus.",
+      "reviewer_confidence": "high"
+    }
+  ],
+  "overall_notes": "Core Reformed doctrines—Trinity, Scripture, predestination, church, mediation, and last things—are directly attested by the French Confession or Huguenot guides. Several recorded answers add modern specifics or second conjuncts beyond the single excerpt supplied, warranting Pretty Sure or, for the rapture item, Leaning."
+}

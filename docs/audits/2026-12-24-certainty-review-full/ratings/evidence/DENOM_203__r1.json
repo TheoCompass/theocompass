@@ -1,0 +1,278 @@
+{
+  "role": "evidence",
+  "denomination_id": "DENOM_203",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["single_source", "source_hostile_or_polemic", "late_or_secondhand"],
+      "rationale": "A 2026 counter-cult summary quotes Shincheonji books denying Jesus' deity and calling him adopted Son, directly matching the option; it is secondhand and hostile, though the quoted texts are specific.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The official organization page explicitly presents the promised pastor as alone interpreting Scripture and his teaching as decisive authority, directly stating the option's core claim of Scripture read through a divinely appointed messenger.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["single_source", "source_hostile_or_polemic", "partial_coverage"],
+      "rationale": "The secondary summary reports Shincheonji's verbal inspiration view that every biblical word is divinely guided through human authors. It addresses the option's wording but does not state the inerrancy element about conveying the message without error.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["single_source", "source_hostile_or_polemic", "partial_coverage"],
+      "rationale": "The secondary source explicitly presents Lee Man-hee as receiving authoritative ongoing revelation from Jesus for the final age, matching continuing authoritative prophecy. It does not address the option's additional claim that all spiritual gifts continue.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The official organization page presents the promised pastor as divinely chosen to interpret Scripture and govern the church, directly supporting the selected option's claim that a divinely commissioned central leader gives the only binding interpretation.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_03",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach", "partial_coverage"],
+      "rationale": "The reviewer's inference says Shincheonji retains Christ's atoning death as forgiveness's basis, but the option requires penal substitution, bearing legal penalty and divine wrath. General atonement does not show that specific legal theory; the step is overreach without a cited source.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated", "inference_overreach"],
+      "rationale": "The inference contrasts human response with unconditional predestination, which does not establish that people naturally can accept the Gospel without any special inward work of God. The key claim is an unexplained leap from a vague, unsourced premise.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "direct",
+      "flags": ["partial_coverage", "single_source", "source_hostile_or_polemic"],
+      "rationale": "The secondary summary ties justification to Christ's work completed through obedient faith and the promised pastor's mediation, supporting grace plus obedience. It does not establish the option's stronger claim that strict obedience to commandments, laws, and ordinances is required.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["single_source", "source_hostile_or_polemic"],
+      "rationale": "The secondary source reports Shincheonji requires receiving the word and enduring faithfully to the end rather than a single faith decision, directly supporting initial faith plus perseverance. Reliance on one counter-cult summary is the main limitation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "direct",
+      "flags": ["partial_coverage", "single_source", "source_hostile_or_polemic"],
+      "rationale": "The secondary summary supports exclusivity, saying Shincheonji's gospel excludes other paths and requires faith in Christ through the promised pastor. It does not address the option's further claims that faith must be conscious and that no postmortem chance exists.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The official self-description presents Shincheonji as God's restored true church organized into twelve tribes, directly stating the option's claim of a true church restored by God in the modern era.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_09",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The official site states that apostolic authority was lost and restored in Lee Man-hee as the promised pastor of the new era, directly supporting the option's denial of an unbroken episcopal line and its restoration claim.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_10",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "The reviewer's inference says Shincheonji has a lone promised pastor and Christ mediates through the church's teaching ministry. That partially fits mediation through ministry, but the option's specifics of baptism, Lord's Supper, and no prayer to saints are unsupported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_19",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The official site describes Shincheonji calling people out of fallen churches into its restored twelve-tribe community under the promised pastor, directly supporting separation from a fallen church to join God's restored body.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated"],
+      "rationale": "The reviewer's inference closely matches the option: baptism as public testimony after receiving the word, not regeneration, and water not saving. The conclusion is tight, but no written source is cited to support the asserted premise.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_03",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated"],
+      "rationale": "The inference asserts Shincheonji baptizes converts after confessing faith and accepting its word, restricting baptism to conscious believers, which matches the option. It is a tight inference, but the premise rests solely on the reviewer with no cited source.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_05",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage", "single_source", "source_hostile_or_polemic"],
+      "rationale": "The secondary summary says worship centers on ordered Bible teaching and Revelation interpretation, prizing doctrinal truth over emotional spontaneity, supporting the truth-over-feeling contrast. Strict reverence and duty are not explicitly stated, leaving a minor gap.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated"],
+      "rationale": "The reviewer's inference says Shincheonji avoids icons and religious images in worship spaces, consistent with a literal Second Commandment reading. That directly matches keeping visual depictions out of the worship space, though the premise is unsourced and the permission for educational images is unaddressed.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated", "partial_coverage"],
+      "rationale": "The inference says Shincheonji treats apostolic miraculous gifts as ended while locating supernatural authority in the promised pastor's inspired interpretation. That supports cessation, but prophecy's ongoing authoritative role sits awkwardly beside the option and the premise has no cited source.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated"],
+      "rationale": "The reviewer's inference says Shincheonji treats Mary as Jesus' ordinary mother with other children, rejecting perpetual virginity, divine maternity, and invocation. That matches the option closely, though it rests on no cited written source.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated", "partial_coverage"],
+      "rationale": "The inference says Shincheonji expects the faithful dead to be conscious with God but does not invoke Mary or saints as intercessors. That supports conscious departed believers and no invocation, but does not explicitly cover the option's denial of special reverence.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["single_source", "source_hostile_or_polemic", "partial_coverage"],
+      "rationale": "The secondary source reports Shincheonji reads Revelation's rapture and tribulation as fulfilled symbolic events centered on the promised pastor and twelve tribes. That explicitly supports a symbolic rather than literal rapture, though the option's broader symbolic typology is not detailed.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated"],
+      "rationale": "The reviewer's inference says Shincheonji teaches the dead remain unconscious until resurrection, denying immediate entry into heaven at death. That tightly matches unconscious sleep until bodily resurrection, though no cited written source underpins the premise.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated"],
+      "rationale": "The reviewer's inference says Shincheonji warns of eternal conscious punishment for the wicked while restricting salvation to the sealed twelve tribes, which matches eternal conscious suffering. The tight conclusion, however, rests entirely on the reviewer with no cited source.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["single_source", "source_hostile_or_polemic", "partial_coverage"],
+      "rationale": "The secondary summary says Shincheonji grounds ethics in biblical commands as interpreted by the promised pastor, rejecting autonomous reason, supporting Scripture alone. The option omits that interpretive authority, so coverage is slightly indirect but the primary contrast is explicit.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated", "partial_coverage"],
+      "rationale": "The inference says Shincheonji reads Genesis creation as an inspired theological framework rather than literal science, emphasizing parabolic fulfillment meaning. That partially fits, but the option's claim that the scientific mechanism remains open is not addressed, and no source is cited.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated", "inference_overreach"],
+      "rationale": "The inference reasons from Shincheonji giving no binding just-war discipline to members serving reluctantly under civil authorities. Absence of a discipline does not establish the option's reluctant restraint-of-evil stance, and no written source is cited.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated"],
+      "rationale": "The reviewer's inference says Shincheonji's conservative sexual ethics treats same-sex attraction and acts as sinful, directly matching the option's claim about both attraction and acts. The conclusion is tight, though it is asserted without any cited written source.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["single_source", "source_hostile_or_polemic"],
+      "rationale": "The secondary source says Shincheonji treats difficult biblical accounts as symbolic parables whose hidden meaning the promised pastor reveals, not literal history, directly supporting purely symbolic rather than literal accounts. One counter-cult summary is the only support.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["single_source", "source_hostile_or_polemic"],
+      "rationale": "The secondary summary reports Shincheonji emphasizes separating from worldly churches and pursuing strict holiness through obedience to the promised word, directly matching the option's separation and strict-holiness emphasis. It relies on one counter-cult secondary summary.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "Five official-site items directly support institutional and interpretive claims. Most inferred-only rows match their options tightly but cite no written source, capping them at 2; overreaching inferences on atonement, human ability, and military service score 1. Bible Vaccine Center summaries are explicit but single-source and polemical, scoring 3 where close and 2 where partial."
+}

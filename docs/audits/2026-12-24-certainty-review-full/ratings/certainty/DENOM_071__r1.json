@@ -1,0 +1,218 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_071",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Packet identifies Old Calendarists as Eastern Orthodox traditionalists retaining the full Nicene faith, so the Trinitarian formula of three equal, distinct persons is firmly and uniformly held.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Old Calendarist polemic appeals to Scripture, patristic tradition and the early Church against ecumenism; the packet treats Scripture and Tradition as one inseparable received authority standard for this traditionalist body.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier states Old Calendarists treat Scripture as fully inspired through human authors following patristic consensus, but strict verbal inerrancy of every original word is extrapolated from generic Orthodox identity rather than directly attested.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Orthodox theology treats the apostolic deposit as complete while saints and elders still mediate private guidance; the packet asserts this closure as assumed within Old Calendarist traditionalism, giving a firm standard Orthodox position.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Having broken with the mainstream hierarchy over ecumenism, Old Calendarists explicitly appeal to patristic consensus and the early Church; locating interpretive authority in that common early agreement is therefore firmly held.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Orthodox soteriology centered on Christ's victory over death and human restoration is the tradition Old Calendarists inherited as standard; the packet presents both selected options as this body's firm, uniform teaching.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The packet calls Old Calendarists traditional Eastern Orthodox sharing the standard synergistic theology of grace and free cooperation; this is a settled Orthodox doctrine, so the denomination firmly holds it.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Old Calendarists retain the church's sacramental, grace-centered understanding of justification; the packet presents lifelong healing, deification and inward transformation requiring love and good works as inherited Orthodox teaching, firmly held.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Old Calendarists retained baptism, chrismation and eucharistic communion as saving mysteries; the packet states Orthodox practice ties salvation to faith, active love, baptism and communion, giving a firm, standard body position.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Old Calendarists insist Christ alone saves, and Orthodox tradition commits the ignorant to God's mercy. The second clause is a widely held theological opinion rather than formally defined dogma, so Pretty Sure fits better than Certain.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Romanitas review shows Greek True Orthodox claiming the visible Orthodox church; the packet also describes local eucharistic assemblies and bishops in unbroken line. Both ecclesiological affirmations are standard and firmly held.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Old Calendarists brand themselves True Orthodox precisely by claiming valid unbroken episcopal succession despite separation from mainstream bishops; the Romanian succession study confirms this is a central, firmly held requirement.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The packet states Old Calendarists retain Orthodox priests, saints and icons mediating grace, with Christ as unique mediator. This mediatorial structure is standard Orthodox teaching retained firmly while rejecting ecumenist bishops.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The 1920 encyclical and Greek Old Calendarist polemic justify separation over ecumenism and confessed doctrine; for this body, separating when a church officially tolerates serious error is a defining, firmly held conviction.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Old Calendarists retain Orthodox baptismal theology in which water baptism truly regenerates and washes sin, and the packet confirms they practice the church's saving sacraments including baptismal regeneration. This is uniform, firmly held teaching.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The packet states Orthodox baptismal practice admits infants of believing parents and adult converts, inherited unchanged by the Old Calendarist movement. The denomination uniformly maintains the church's customary infant and convert baptism.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Old Calendarist worship keeps Orthodox liturgical order, incense, chant and icons, prizing reverence over emotional spontaneity. The stricter claim that feeling is discouraged is partly extrapolated from general Orthodoxy, so Pretty Sure rather than Certain.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The packet directly states Old Calendarists defend the Seventh Ecumenical Council's veneration of icons while keeping the Orthodox avoidance of devotional statues; flat icons are essential to their worship and devotion.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The packet describes Old Calendarists as traditional Orthodox rather than charismatic, with prophecy and tongues treated as exceptional while God may still act. This matches standard Orthodox practice but is inferred from general tradition.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The packet explicitly states Old Calendarists follow Orthodox Mariology: Theotokos, ever-virgin and venerated, yet born under ancestral sin rather than the Latin immaculate conception. That is precisely the selected answer, firmly held.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The packet states Old Calendarists venerate Mary and departed saints as intercessors within the Church's communion, asking their prayers in liturgy; OrthodoxWiki confirms they retain invocations of saints and Theotokos. Practice and teaching are firm.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The packet places Old Calendarists within Eastern Orthodoxy, which rejects modern dispensational pretribulational rapture teaching and reads tribulation as the Church's ongoing historical experience. This rejection is standard and firmly held.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Particular judgment, foretaste and prayers for the departed are standard Orthodox belief which Old Calendarists share. The selected option's toll-house imagery, however, is an optional theologoumenon, so the overall answer is held with some qualification.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The packet says Old Calendarists share Orthodox eschatology in which the wicked face eternal conscious condemnation, and Orthodox tradition commonly affirms eternal punishment. Some Orthodox theologians hold alternative hopes, so qualification remains.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The packet states Old Calendarist ethics rely on the church's moral order and conscience, guided by Orthodox canon and spiritual fathers. This innate moral order with ecclesial guidance is standard Orthodox teaching the body firmly maintains.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The packet notes Orthodoxy has no dogmatic chronology and Old Calendarists read Genesis as inspired theology while opinion on the six days varies. The selected framework is mainstream but not uniform, warranting Pretty Sure.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Orthodox tradition honors defensive military service while admitting pacifist saints, and the packet says Old Calendarists typically permit reluctant service to restrain evil. The qualified, non-uniform character of this teaching supports Pretty Sure rather than Certain.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The packet grounds this in standard Orthodox moral theology condemning same-sex acts while treating inclination as temptation rather than personal sin. It is the church's traditional ethic, inferred from Orthodox identity rather than directly attested for Old Calendarists.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The packet states Orthodox exegesis reads Scripture with the Fathers, often allegorically, and Old Calendarists do not bind the church to literal modern science. This accommodates the selected answer, though the specific framework is inferred rather than directly taught.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The packet describes Old Calendarist spirituality as Orthodox liturgical sacraments joined to strict ascetic separation from worldly and ecumenist compromise, with Romanitas confirming sacramental worship joined to confessing resistance. All three selected elements are firmly attested.",
+      "reviewer_confidence": "high"
+    }
+  ],
+  "overall_notes": "Evidence for most items is generic Orthodox inheritance rather than Old Calendarist-specific attestation; core Trinitarian, soteriological, sacramental and ecclesiological doctrines rated Certain, while modern-phrasing or qualified positions rated Pretty Sure."
+}

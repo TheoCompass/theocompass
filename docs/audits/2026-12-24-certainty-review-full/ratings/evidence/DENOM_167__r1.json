@@ -1,0 +1,278 @@
+{
+  "role": "evidence",
+  "denomination_id": "DENOM_167",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The AG Statement of Fundamental Truths explicitly confesses one God eternally existing as Father, Son and Holy Spirit, three distinct persons, directly matching the selected Trinitarian option.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The primary Statement names Scripture as the infallible, authoritative rule of faith and conduct; its 'alone' emphasis is a small step but the cited description directly covers final authority.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The AG position paper explicitly teaches verbal plenary inspiration, every word God-breathed through human authors; its title includes inerrancy, so the selected option is directly covered.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "Only a reviewer inference is given: Pentecostal doctrine expects prophetic gifts while Scripture remains final authority. No written source is cited, so the connection to this precise option rests on the assessor's reasoning.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "Basis is a reviewer inference about Spirit-illuminated individual believers versus church office; no primary or secondary text is supplied. The cited reasoning itself also invokes the Fundamental Truths, leaving individual primacy partly unargued.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "A bare inference from AG's evangelical-Pentecostal heritage to substitutionary atonement, with no cited statement or position paper. The conclusion is plausible but entirely dependent on the reviewer's reasoning rather than recorded support.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "Reviewer-inferred link from AG's Arminian heritage to grace enabling human response; no written source is cited. The step is plausible but the specific claim that God heals the will for a final choice is not shown.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "Inference combines Finished Work theology with Arminian perseverance to reach a conditional justification; no primary citation is supplied. Both steps are plausible, but the conditionality claim rests wholly on the reviewer's synthesis.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The primary Statement makes repentance toward God and faith in Christ the sole conditions of salvation, directly covering the selected option; its description leaves baptism's merely symbolic status implicit.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_14",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_overreach"],
+      "rationale": "Reviewer inference from missionary Pentecostalism and 'only hope of redemption' reaches exclusivity, but the further claim of no postmortem opportunity is not established by the cited reasoning, leaving one step unsupported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "An inferred description of Pentecostal congregations as Spirit-empowered gathered believers; no church polity document is cited. The specific marks of personal belief, baptism and covenant membership are not directly shown.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "Reviewer inference from restorationist Pentecostal roots denies any necessary episcopal chain; no polity or doctrinal source is cited. Plausible, but the strong claim that an unbroken line is entirely irrelevant is asserted rather than demonstrated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "Inference that AG affirms Christ as sole mediator and direct access without priestly mediation; no supporting statement or theology text is cited. The stance is plausible from Pentecostal context but rests on the reviewer's summary.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_19",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "Inferred rationale moves from AG permitting separation over doctrinal compromise to requiring separation whenever serious error is tolerated; no cited source establishes that stronger obligation. The permission-to-requirement step is unsupported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The primary ordinance says believers are baptized after repentance and faith, declaring they died and rose with Christ. This supports public testimony and implies no saving grace, though the 'purely outward symbol' wording is the reviewer's gloss.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_03",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The primary Statement says all who repent and believe in Christ are to be baptized, directly grounding believer's baptism and the exclusion of infants; it supports the conscious profession criterion.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "Inference from Pentecostal worship welcoming heartfelt praise and vocal-physical expressiveness; no order-of-worship or liturgical source is cited. The strong claim that such expression is normal and expected is plausible but unsupported textually.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "Inference that AG piety rejects icons and statues as worship objects while allowing art as decoration; no statement or position paper is cited. The distinct decoration versus devotional-aid line is the reviewer's own distinction.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "Reviewer inference asserts AG doctrine affirms all gifts active and tongues as initial evidence; no written doctrinal source is cited. The content matches expected Pentecostal teaching but remains an unsupported summary in this dossier.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "Inference that AG honors Mary as virgin mother, rejects Marian devotion, holds she bore other children and is not invoked; no text is cited. Several specific claims, especially the later children, rest on unreferenced assertion.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "Inference locates departed believers consciously with Christ and rejects praying to saints; no cited source is given. The selected option's claim of no intercessory role follows only from the reviewer's broader rejection of mediation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_overreach"],
+      "rationale": "The inference admits the official Statement only affirms Christ's imminent return, then extrapolates pretribulationism from dispensational heritage. The specific seven-year, entire-removal scenario is not documented, leaving a substantial gap.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "Reviewer inference from AG's evangelical-Pentecostal hope that believers are immediately and consciously with Christ; no source is cited. The core claim is plausible but lacks recorded textual support.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The primary Statement affirms final judgment with the wicked consigned to everlasting punishment in the lake of fire. It directly supports eternal condemnation, while 'conscious suffering' is a standard but slight inference.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The primary Statement calls Scripture the infallible rule of faith and conduct, supporting biblical moral authority. The claim that explicit commands and principles are the sole source for every ethical situation goes beyond the cited description.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_05",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "Inference that the Statement affirms God as Creator without dating creation and permits young-earth, gap-theory and old-earth direct-creation readings. No statement text or constituency document is cited, so all three options rest on assertion.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "Reviewer inference says AG permits armed forces service and recognizes conscientious objection; no position paper is cited. The conscience-based liberty framing is plausible but not directly established by the recorded reasoning.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "Inference that AG affirms one-man-one-woman marriage and calls same-sex acts sinful while treating attraction as non-sinful temptation; no position paper is cited. The attraction-as-temptation distinction is asserted, not documented.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_overreach"],
+      "rationale": "Inference from verbal inerrancy to resolving science conflicts by careful interpretation; no position paper is cited. The option's stronger claim that modern scientific theories are flawed is not supported by the cited reasoning.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "Inference from Pentecostal spirituality to a life empowered for holiness, witness and supernatural ministry; no written source is cited. It supports the general emphasis, but 'primarily' supernatural power is the reviewer's framing.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "Seven primary-source items are directly supported. The remaining 23 rely solely on reviewer inference with no written citation recorded, so they receive grade 2; several overreach or only partly cover the selected option."
+}

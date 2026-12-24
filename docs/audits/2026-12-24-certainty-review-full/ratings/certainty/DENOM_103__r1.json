@@ -1,0 +1,218 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_103",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The WELS essay and official Scripture statement firmly presuppose the triune God confessed in the Book of Concord, which the synod accepts quia without reservation.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The synod's own statement on Scripture defends the Bible's verbal inerrancy and supreme authority, corroborated by the ReformedWiki profile; this is a hallmark of WELS confessional identity.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The official WELS statement affirms every word is verbally inspired and inerrant, and ReformedWiki confirms the synod's insistence on verbal inerrancy over liberal theology. The position is firm and unambiguous.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context", "inference_only"],
+      "rationale": "Two secondary sources attest WELS cessationism and rejection of charismatic renewal, but neither addresses whether God still performs miracles today; the combined option's second half is only inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The official WELS essay presents the Book of Concord as the church's binding, normative exposition of Scripture, and ReformedWiki confirms that confessional standards govern interpretation and teaching in the synod.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The synod's essay on quia subscription to the Book of Concord, which teaches Christ's death as substitutionary satisfaction, plus its official Scripture statement, clearly ground the recorded substitutionary understanding.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The WELS essay expounds the Book of Concord's monergistic account of conversion and grace, and ReformedWiki notes the synod's emphasis on gracious election and human responsibility, supporting a firm confessional stance.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The official WELS essay cites the Formula of Concord's justification by faith alone through imputed righteousness, and its Scripture statement supports righteousness credited through faith; the conditional, losable character is classical Lutheran teaching.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The official WELS essay explains faith as God's gift through the means of grace, and ReformedWiki confirms sacramental means of grace alongside strict doctrine and closed communion. Preaching, baptism and communion are standard confessional practice.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "WELS firmly applies strict biblical inerrancy to Christ's exclusive salvation claims, though the dossier notes it leaves God's freedom in unevangelized cases undefined, a qualification on the stance as worded.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The WELS essay invokes Augsburg Confession VII defining the church as the assembly where the Gospel is rightly preached and sacraments administered, and EBSCO confirms a confessional identity centered on pure Gospel and sacraments.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "ReformedWiki notes WELS rejects apostolic succession and hierarchical episcopal claims in favor of Word-based ministry, and EBSCO confirms its rejection of ecclesiastical hierarchy. The stance is clearly and consistently held.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "ReformedWiki attests Christ's direct mediation through Word and sacrament rather than priestly intermediates, and EBSCO confirms rejection of hierarchical mediation. This matches the confessional Lutheran teaching that Christ alone mediates.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "EBSCO recounts WELS's 1961 fellowship break with the Missouri Synod over unionism, and ReformedWiki describes strict fellowship discipline and separation from erroring churches; the synod's separatist practice is well established.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The official WELS essay on confessional subscription preserves the Augsburg Confession's baptismal teaching of new birth through water and Word, and ReformedWiki confirms Lutheran sacramental realism and infant baptism.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The WELS essay affirms infant baptism as the Augsburg Confession's biblical practice for believing households, and ReformedWiki confirms infant baptism and rejection of rebaptism. The synod's practice is uniform and well attested.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "ReformedWiki describes conservative, liturgy-minded worship resistant to contemporary styles and emotionalism, and a WELS norms summary prioritizes objective proclamation and sacramental reverence. 'Strictly' reverent overstates it slightly, but the direction is clear.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context"],
+      "rationale": "A single WELS summary states that adiaphora teaching permits art in churches but rejects images as devotional aids or objects of veneration. The stance is clear but rests on one brief, unattributed excerpt.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Both ReformedWiki and EBSCO attest WELS cessationism: miraculous apostolic gifts ended with the apostles, situated within conservative Lutheran resistance to Pentecostal revival. The doctrine is clear and consistently described.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context", "inference_only"],
+      "rationale": "The dossier attests conservative Lutheran Mariology and rejection of Marian devotion, supporting 'not prayed to,' but it nowhere addresses Mary's later children or explicitly the title Mother of God; those parts are inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The official WELS essay preserves the Book of Concord's rejection of invoking saints while honoring their example, and ReformedWiki confirms prayer to God alone, not saints or angels.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "ReformedWiki notes WELS amillennial eschatology and rejection of dispensational pretribulationism and rapture doctrine, while EBSCO confirms opposition to millennialism and rapture speculation. The stance is firmly held.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The WELS essay affirms the Lutheran hope of immediate fellowship with Christ after death, and EBSCO confirms traditional Lutheran eschatology without soul sleep, purgatory, or prayers for the dead.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The official WELS essay retains the Lutheran teaching of eternal conscious punishment for unbelievers, and ReformedWiki confirms the synod's strict doctrine of final judgment and eternal condemnation.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The official WELS essay takes the Book of Concord's moral law as the guide for Christian ethics, and ReformedWiki confirms conservative application of biblical moral law to church and society.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The official WELS Scripture statement grounds its insistence on the literal six-day creation account, and ReformedWiki confirms its defense of six-day creation and rejection of evolution within the synod.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier places WELS within the Lutheran two-kingdoms and Augsburg Confession XVI tradition permitting just military service under lawful authority, but it does not spell out the strict just-war conditions in the selected option.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "A WELS-specific summary states the synod applies strict law-centered sexual ethics treating same-sex desire and acts as inherently sinful against created order, and ReformedWiki confirms its conservative stance on sexuality and marriage.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The official WELS Scripture statement affirms verbal inerrancy and the Bible's full truthfulness in history and science, while ReformedWiki notes strict inerrancy against higher criticism, evolution and liberalism.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The WELS essay on confessional subscription presents Lutheran Christianity as believing and upholding pure doctrine and right worship, and ReformedWiki confirms doctrinally centered piety and confessional orthodoxy.",
+      "reviewer_confidence": "high"
+    }
+  ],
+  "overall_notes": "Most items rest on official WELS and Book of Concord material and are rated Certain. Lower ratings cluster where the dossier leaves part of a compound option unattested (miracles, Mary's later children) or attaches qualifications (unevangelized cases, just-war conditions)."
+}

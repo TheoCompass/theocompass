@@ -1,0 +1,218 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_190",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Watch Tower's official FAQ and Awake! both state Jehovah alone is God and Jesus is His created Son; the profile likewise notes the Michael teaching. This is explicit, uniform official teaching.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The official Watch Tower FAQ directs believers to the Governing Body as Jehovah's channel for interpretation, and the BBC overview corroborates submission to Watch Tower interpretation. The stance is explicit and consistently taught.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Watch Tower FAQ explicitly says Bible writers used their own words to express divine thoughts, and its library article says they were guided by God's spirit. Both attest the thought-inspiration position, so this is firm official teaching.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The official FAQ teaches the canon closed with the apostles and no new inspired scripture follows; the Watchtower library presents the apostolic writings as God's final revelation. The denial of ongoing supernatural revelation is explicit official teaching.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Watch Tower's FAQ names the Governing Body as the divinely appointed channel for interpreting Scripture, and Awake! identifies that body as the faithful and discreet slave. This is clear official teaching.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Watch Tower's FAQ describes the ransom as a corresponding payment substituting for condemned humanity, corroborated by the Wikipedia summary. Yet the option's language of bearing divine wrath and satisfying penal justice is not clearly JW framing; substitution is firm, penal-wrath details are qualified.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The official FAQ says the kingdom's gospel is accepted and obeyed freely, and Wikipedia describes salvation as conditional on freely accepting and obeying Jehovah's requirements, implying no effectual inward grace. The free human response is firmly held, though the no-special-work wording is somewhat inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The official FAQ says salvation requires faith in Christ's ransom together with obedience, dedication, baptism, and perseverance; Wikipedia's summary likewise describes justification as God's gift completed through works and faithful endurance. The grace-plus-obedience structure is clearly official teaching.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Both the official FAQ and Awake! list faith, repentance, dedication, baptism and continued faithful obedience or perseverance as the path to everlasting life. That is explicit, repeated official teaching matching the initial-faith-then-perseverance stance.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The official FAQ states that those who never heard the gospel may be resurrected and taught during Christ's millennial kingdom, and Wikipedia's salvation summary agrees on post-mortem teaching. The stance is explicit official teaching.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Watch Tower's FAQ presents Jehovah's Witnesses as God's one restored organization and the only true religion; Britannica corroborates the claim of restoring true Christianity through Charles Taze Russell. Restoration of the one true church is explicit and central.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context"],
+      "rationale": "Both the official FAQ and Britannica say true Christian authority was lost through apostasy and restored in the modern era. The denial of an unbroken episcopal line is explicit; how directly authority was restored through new messengers is less spelled out.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The FAQ and Awake! firmly teach Christ as the sole mediator, with the faithful slave organization dispensing Bible instruction and direction. However, the option's framing of grace normally conveyed through baptism and the Lord's Supper does not fit JW sacramental practice.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The official FAQ calls people out of false religion into Jehovah's one restored organization before destruction; Britannica notes their refusal of interfaith fellowship and conversionist claim. Separation from fallen Christendom is explicit, firmly held official teaching and practice.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Watch Tower's FAQ and Awake! both describe baptism as an outward symbol of prior dedication made in faith, not a means of salvation. The non-saving-symbol core is firm, though 'salvation already received' sits somewhat awkwardly with JW conditional salvation teaching.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The official FAQ restricts baptism to those who have heard the gospel, repented, and personally dedicated themselves to God, and Awake! requires maturity for that personal dedication. Conscious, personal profession is explicit official teaching.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The official FAQ describes congregation meetings as orderly Bible instruction and reverent worship, and Awake! emphasizes Bible study, theocracy, and sober, orderly meetings over emotional or charismatic display. The reverent, truth-centered, non-emotional stance is clearly official teaching.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Watch Tower's FAQ forbids religious images, statues, and crosses in worship as idolatrous, and Britannica corroborates rejection of images and icons. Yet the option's claim that any depiction of Jesus must be avoided everywhere, including at home, is broader than the dossier supports.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The official FAQ teaches miraculous gifts, including tongues and prophecy, ceased with the apostles and are not for today; Awake! says the early church's supernatural gifts passed away, leaving Scripture sufficient. Cessationism is explicit, repeated official teaching.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The official FAQ says Mary was Jesus' earthly mother, not God, and is not to be venerated or prayed to; Britannica notes rejection of her veneration, the Mother of God title, and perpetual virginity. The full stance is firm official teaching.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The official FAQ teaches the dead are unconscious until resurrection, so Mary and saints cannot intercede now; Wikipedia's summary agrees on soul sleep and denial of present intercession. This is explicit official teaching.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Watch Tower's FAQ says Jehovah's Witnesses will pass through the coming great tribulation, not be raptured beforehand, and Britannica corroborates rejection of a secret pre-tribulation rapture. The no-rapture, endure-the-tribulation stance is firm official teaching.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The official FAQ teaches the dead sleep in God's memory, unconscious until resurrection; Britannica notes soul sleep and future resurrection rather than immediate heavenly reward. The stance is explicit, repeated official teaching.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The official FAQ says the wicked face everlasting destruction and annihilation, not eternal conscious torment; Wikipedia's salvation summary describes them ceasing conscious existence in the second death. The annihilationist stance is explicit official teaching.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Certain",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The FAQ presents the Bible as God's sole authority for moral decisions, and Britannica notes Bible-based moral positions on transfusions, abortion, and celebrations. The Bible-alone principle is firm, though JW ethics also depend on Governing Body interpretation of Scripture.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The official FAQ says Jehovah created the universe directly in six long creative periods, not by evolution, and Britannica corroborates rejection of evolution and direct creative action. The old-universe, direct-creation, anti-evolution stance is explicit official teaching.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The official FAQ states Jehovah's Witnesses refuse military service and violence because they follow Christ's peaceful teachings, and Britannica notes pacifist refusal of military service, flag salutes, and war participation. The stance is explicit and well-established.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Watch Tower's FAQ treats homosexual desire and conduct as sinful, restricting sex to marriage between one man and one woman; BBC notes conservative teaching that homosexual practice is sinful. Desire-and-act condemnation is explicit official teaching.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The FAQ says authentic science agrees with the Bible, which is scientifically accurate where it touches nature, and Watchtower's library presents the Bible as compatible with true science. Harmony is firm, though adjusting Scriptural interpretation to established science is only indirectly attested.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The official FAQ describes Christian life as separation from worldly corruption, moral purity, Kingdom preaching, and loyal organization membership; Britannica emphasizes moral strictness, nonconformity to worldly society, and organized evangelism. The separation-and-strict-holiness stance is explicit official teaching.",
+      "reviewer_confidence": "high"
+    }
+  ],
+  "overall_notes": "Most items rest on explicit Watch Tower official teaching corroborated by independent overviews, warranting Certain. Lower ratings arise only where the selected option's elaboration (penal wrath, sacramental grace, images everywhere, science harmonization) exceeds or diverges from what JW officially teach, not from dossier weakness."
+}

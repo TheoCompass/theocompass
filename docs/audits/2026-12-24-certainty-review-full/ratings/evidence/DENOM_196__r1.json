@@ -1,0 +1,278 @@
+{
+  "role": "evidence",
+  "denomination_id": "DENOM_196",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The thesis explicitly records the denomination's trinitarian faith in one God as Father, Son, and Holy Spirit, directly matching the recorded answer; the equality and eternity of the persons follow from the trinitarian formula.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The thesis identifies Scripture as the supreme authority for doctrine, practice, and the separatist rule of life, directly matching the recorded stance that Scripture alone is the final, completely trustworthy authority.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The thesis directly attests verbal, God-breathed inspiration through human authors without dictation, but it does not explicitly state the option's stronger claim that every word of the original is errorless.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_07",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The thesis documents cessationism, stating that revelation and prophetic gifts ended with the apostolic age while God still acts providentially; the option's added claim that God now works only through Scripture is not directly covered.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "One citation is made to cover two selected options. It plausibly supports Spirit-led local assemblies and deference to leading brethren, but not the first option's divinely commissioned messenger or central body with alone-binding interpretation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The thesis explicitly reports Brethren acceptance of Christ's substitutionary death, bearing sin's penalty in the believer's place, which directly matches the recorded penal-substitution answer without qualification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The thesis supports divine election and human inability to believe, but adds universal gospel responsibility and says nothing explicit about God passing over the rest; the option's 'leaving the rest in sin' is the reviewer's inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The thesis records justification as God's final declaration received through faith in Christ alone, supporting the core stance; the option's claim that this standing can never be lost is only implied by 'final'.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_08",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The thesis identifies personal repentance and faith as the sole condition of salvation and treats ordinances as obedience, covering both the faith-alone requirement and the symbolic status of baptism.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_14",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The thesis explicitly notes Exclusive Brethren exclusivism: conscious faith in Christ is necessary and postmortem conversion is rejected, matching both the exclusive requirement and the denial of any afterlife chance.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The thesis describes the group as a gathered restoration of Christ's church separate from denominations, supporting both selected options in substance; the specific claims of restoration after a total falling away and covenant membership are not detailed.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The thesis records that Exclusive Brethren reject episcopal succession and treat human lines of bishops as irrelevant to true authority, directly supporting the answer; the option's added mark of present faithfulness is not addressed.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_10",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The thesis explicitly reports Brethren insistence on direct access to Christ for every believer without a mediating priesthood or saints, directly matching the recorded answer that Christ alone mediates.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_19",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Darby's primary treatise argues that God's people must withdraw from churches tolerating doctrinal evil and meet apart in assembly, directly and explicitly supporting separation for tolerated serious error.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_02",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The thesis records believers' baptism as a public, personal testimony to salvation already received by faith, directly supporting the answer that baptism testifies to a salvation already received rather than conveying grace.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_03",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The thesis explicitly states that Exclusive Brethren baptize only professing believers, not infants, and reject baptismal regeneration, directly covering the recorded answer about conscious personal profession of faith.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The thesis notes open, non-liturgical worship with Spirit-prompted prayer and Bible teaching rather than planned liturgy, supporting the stance; the option's stronger claim of completely abandoning planned structures and waiting in stillness exceeds the citation.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_06",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The thesis records iconoclastic practice: no religious images or statues in assemblies or devotion, supporting the core rejection; it does not explicitly extend the ban to all domestic settings or state the idolatry rationale.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_08",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The thesis explicitly describes cessationism among Exclusive Brethren: tongues, prophecy, and healing gifts ended with the apostles, which directly matches all of the recorded answer's claims.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_20",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The thesis records rejection of Marian devotion, holding that Mary had other children and was not prayed to, supporting most of the answer; the specific denial of the title Mother of God is only implied.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_21",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The thesis explicitly states that Brethren believe departed believers are conscious with God while rejecting praying to saints or special reverence, matching the recorded answer directly.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_02",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "The thesis directly documents pretribulationalism, that the true church is removed before the future great tribulation; the option's specific seven-year tribulation detail is not mentioned in the citation.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_06",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The thesis records the Brethren expectation that believers enter immediate, conscious fellowship with God at death while awaiting bodily resurrection, directly matching the recorded answer; the absence of purification is implicit.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_07",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The thesis explicitly records Exclusive Brethren belief in eternal conscious punishment for the wicked rather than annihilation or restoration, directly matching the recorded answer and adequately covering its elements.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_01",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The thesis shows Brethren ethical method as direct appeal to explicit biblical commands and principles without church tradition, directly supporting the recorded answer that Scripture alone guides ethics.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_05",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["late_or_secondhand"],
+      "rationale": "A third-party site reports the PBCC Statement of Belief affirming a recent, literal six-day creation; this is credible but secondhand reporting of the official position, so support is good rather than direct primary evidence.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The thesis notes Exclusive Brethren rejection of military participation and violence as incompatible with separated Christian discipleship, directly matching the recorded answer that Christians must refuse violence and military service.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_09",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The thesis explicitly reports Exclusive Brethren teaching that homosexual attraction and behaviour are both sinful, against God's created order, directly matching both elements of the recorded answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "MET_03",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The thesis portrays Exclusive Brethren biblical literalism, holding Genesis and Scripture accurate as written even against modern science, directly supporting the recorded answer's claim of scientific and historical accuracy.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "MET_04",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "The thesis identifies separation from worldly corruption and strict personal holiness as the defining shape of Exclusive Brethren Christian life, directly matching the recorded answer about separating from worldly corruption.",
+      "reviewer_confidence": "high"
+    }
+  ],
+  "overall_notes": "Twenty-nine of thirty items rely on the same 2021 Cambridge thesis on the PBCC, whose recorded descriptions mostly state the answers explicitly. Grades are lower where the thesis supports the broader stance but leaves specific option wording uncovered (E05, E07, E11, E12, E17, E18, E20, E22) or where reporting is secondhand (E26)."
+}

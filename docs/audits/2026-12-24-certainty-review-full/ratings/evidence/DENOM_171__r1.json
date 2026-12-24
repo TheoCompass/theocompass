@@ -1,0 +1,278 @@
+{
+  "role": "evidence",
+  "denomination_id": "DENOM_171",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "citation_mismatch"],
+      "rationale": "The official UCKG page is a credible primary witness, but the recorded description covers origins and deliverance, not Trinitarian doctrine; the Trinity stance is plausible from Pentecostal identity rather than shown in the cited material.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "citation_mismatch"],
+      "rationale": "The official Who We Are page is primary but described as covering origins and deliverance, not Scripture's authority. Sola scriptura is plausible for a Pentecostal body, yet the dossier never shows the page stating it.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "citation_mismatch"],
+      "rationale": "The cited official history page is credible, but its described origins and deliverance content does not establish verbal plenary inspiration or inerrancy. The specific claim that every original word is errorless is inferred from generic Pentecostal biblicism.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "An official page with deliverance focus makes continuation of spiritual gifts plausible, but it does not show that prophecy is fallible or must be tested against Scripture. That qualification comes from the reviewer, not the cited text.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "single_source"],
+      "rationale": "Concordia's study of UCKG demonology and episcopal structure makes centralized pastoral authority plausible, but does not show that bishops or a governing body hold the only binding interpretive authority. The hermeneutical claim is an inferential extension.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["single_source"],
+      "rationale": "A scholarly study of UCKG demonology directly addresses Christ's triumph over evil powers, making the victory-and-liberation framing well supported. The claim that this is the primary meaning of the cross is still partly an assessor's synthesis.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "indirect",
+      "flags": ["citation_mismatch", "partial_coverage", "single_source"],
+      "rationale": "Wikipedia's UCKG article is described only as covering prosperity theology and structure. It gives no indication of teaching about restored free will or prevenient grace, so the specific soteriological answer is asserted through the citation rather than supported by it.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "indirect",
+      "flags": ["citation_mismatch", "partial_coverage", "single_source"],
+      "rationale": "The Wikipedia overview is described as covering prosperity theology and structure, not justification. Nothing in the dossier shows it discussing a conditional legal declaration or loss of salvation through abandoning faith, so the cited support is essentially asserted.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "Inference from Pentecostal emphasis on personal repentance reasonably yields salvation by inward faith, but the strict 'alone' wording and the explicit dismissal of baptismal grace go beyond the stated premise. No UCKG source is cited.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "citation_mismatch"],
+      "rationale": "The official page supports a generally Pentecostal context but is described as covering origins and deliverance, not exclusivity of conscious faith in Christ. Strict exclusivism, including no postmortem opportunity, is supplied by inference rather than the cited text.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "The inference from independent Pentecostal gathered-church practice makes a voluntary believer community plausible, but it does not show the specific covenant-joining structure or the exclusion of all others. No written UCKG source is cited.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "single_source"],
+      "rationale": "Concordia's article describes UCKG episcopal structure, which may imply a polity without apostolic succession. It does not show the church teaching that historical succession is irrelevant or that present faithfulness alone marks a true church.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_overreach"],
+      "rationale": "The direct-access premise from Pentecostal soteriology supports Christ as sole mediator, a standard Protestant claim. The added claim that believers need no institutional structures or priests goes beyond the stated premise and remains unevidenced.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_19",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The official origins page could narrate the founding separation, making departure plausible. Yet nothing in its description supports the strong restorationist claim that the historic church lost authority and one restored body alone holds it today.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "single_source"],
+      "rationale": "ChurchComparison's overview of UCKG practices is a credible secondary venue for believer's baptism, so a symbolic, testimony-oriented rite is plausible. It is not shown to say baptism conveys no saving grace or has no sacramental role.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_03",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "single_source"],
+      "rationale": "An overview covering UCKG practices plausibly describes believer's baptism by immersion. However, the exact boundary excluding any infant or nominal recipient is not documented, and the overview is a single general secondary source.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_05",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "single_source"],
+      "rationale": "The SciELO study is strong secondary scholarship on UCKG rituals, so emotionally expressive worship is plausible. The dossier does not show it identifying tangible supernatural manifestation as the primary goal or spontaneous gifts as central.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_overreach"],
+      "rationale": "Inference from Pentecostal iconoclastic practice supports a general avoidance of devotional images. The stronger claim that any visual depiction of God or Jesus is inherently idolatrous and banned everywhere goes beyond the stated premise and lacks a cited source.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "The official deliverance-focused page supports expecting healing and deliverance gifts today. It does not show the added traits of ecstatic freedom or minimal formal oversight, and those specifics are inferred from broad Pentecostal practice.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "Pentecostal rejection of Marian devotion makes 'not prayed to' plausible, and denial of her perpetual virginity is standard Pentecostal belief. The specific claims about her later children and simply earthly status are inferred, with no UCKG citation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "Rejection of saint veneration plausibly yields no special reverence or intercession. However, the premise that departed saints are conscious in God's presence is a separate eschatological claim not established by the stated inference, leaving the option partly supported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "Dispensational Pentecostal eschatology commonly implies a pretribulation rapture, so the stance is plausible. The premise that UCKG specifically holds dispensationalism is unverified, and no church or scholarly source is cited for this detailed timeline.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "Belief in a conscious afterlife supports immediate presence with God after death. The absence of purgatory or further purification is an additional Protestant inference not covered by the stated premise, and no source is cited.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "A literal Pentecostal reading of judgment supports eternal conscious condemnation for the wicked, a common revivalist position. It remains a general tradition-based inference, however, with no UCKG-specific citation and no alternative views addressed.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_overreach"],
+      "rationale": "Pentecostal biblicism plausibly makes Scripture the leading ethical authority, but 'explicit commands and principles alone' excludes natural law, reason or church guidance, a stronger claim than the stated premise supports. No UCKG citation appears.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_overreach"],
+      "rationale": "Literal Pentecostal creationism supports six-day creation, but young-earth chronology and the specific 6,000–10,000-year range are additional commitments not entailed by that premise. No UCKG statement of faith is cited.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach", "partial_coverage"],
+      "rationale": "The stated premise of Pentecostal emphasis on individual conscience is vague and does not yield the specific position that Christians may freely serve or refuse military service. No UCKG teaching or other source is cited, so the stance merely gestures at the tradition.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_overreach"],
+      "rationale": "Conservative Pentecostal ethics plausibly condemns same-sex acts, but treating same-sex attraction itself as culpable sin, not temptation, is a stronger specific claim beyond the stated premise. No UCKG source is cited.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_overreach"],
+      "rationale": "Pentecostal inerrancy and literal hermeneutics support treating Scripture as accurate, but the claim that modern science is flawed whenever it conflicts is an added epistemological step not established by the premise. No UCKG source is cited.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["single_source"],
+      "rationale": "The official UCKG page's stated deliverance focus directly evidences a Christian life centered on supernatural power and defeating spiritual darkness. Witness, healing and prophecy are standard accompanying Pentecostal elements, though not individually shown.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "Most citations are generic official or secondary pages whose described coverage only loosely matches the specific doctrinal option. Fourteen rows rest solely on tradition-based inferences. Two Wikipedia citations are topically mismatched, and only the demonology article and deliverance page closely support their rows."
+}

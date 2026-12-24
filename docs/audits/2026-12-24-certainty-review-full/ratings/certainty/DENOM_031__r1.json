@@ -1,0 +1,218 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_031",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Nicaea and Constantinople’s official creeds jointly confess Father, Son, and Holy Spirit as one God and equal divine persons, giving the recorded Trinitarian stance clear conciliar authority without material qualification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Nicaea, Constantinople, and Chalcedon establish binding conciliar confession and patristic tradition alongside Scripture, strongly indicating both selected authorities; however, the dossier does not directly define Scripture’s primacy or their exact inseparability.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier reports bishops treating every God-breathed phrase as divinely reliable and errorless, arguing doctrine from exact wording; this directly matches the recorded verbal inspiration and inerrancy stance without any stated qualification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The councils are said to define and transmit the faith once delivered, giving no new public revelation and allowing only episcopal teaching and private guidance; this closely matches the recorded closed-revelation position.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Constantinople and Chalcedon bind the faithful to the assembled episcopate’s common confession and patristic consensus, strongly indicating that the early Church’s agreement authoritatively interprets the faith, though the dossier does not address scriptural interpretation in those exact terms.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Bishops explicitly proclaim Christ’s death and resurrection as victory over death and the devil and as restoring God’s image, clearly supporting both motifs; the fuller recapitulation and perfection language for human nature is only implied, so the composite stance is strong but not exact.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier says bishops preach grace healing and freeing the will while attributing that healing to effective grace and retaining both, strongly supporting cooperation and divine initiative; the precise claim that all receive sufficient grace and the chosen are ensured belief remains only partly specified.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier explicitly identifies divinization as the tradition’s aim, with grace healing human nature and renewing it inwardly rather than merely declaring righteousness; both selected descriptions of lifelong transformation are directly affirmed.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier states that salvation requires the Nicene faith received in baptism and Eucharist together with repentant love, and that imperial law excludes heretics from these mysteries; this directly matches the recorded answer’s required elements.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The excerpt establishes exclusive saving faith and the sole lawful religion, strongly indicating Christ’s necessity, but it does not explicitly address death or any postmortem opportunity, so the lifetime-only specification rests on inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Constantinople’s creed directly confesses one visible catholic church as Christ’s body, while its Eucharistic and episcopal setting only indirectly supports the local-church fellowship; both selected ecclesial descriptions are strongly indicated but not equally explicit.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Nicaea’s canons embed episcopal election and ordination within neighbouring bishops, and Constantinople consolidates patriarchal succession from the apostles, strongly indicating an unbroken episcopate; the dossier does not expressly state that such succession is necessary for a church’s sacramental validity.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier directly attests grace mediated through bishops and priests in the sacraments and martyrs and saints invoked as intercessors, but it does not state Christ’s unique mediation or explicitly frame these as subordinate to it.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier reports schism treated as a crime like heresy, with imperial law and bishops permitting no lawful separation from the one catholic church and requiring submission to its communion, directly matching the absolute anti-separation stance.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Constantinople’s creed confesses one baptism for the remission of sins, and the dossier grounds the Church’s washing and new birth in that official confession, directly supporting baptismal grace and forgiveness without any stated qualification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier says infants of believing households are baptized because the Church is a covenant of families, and that councils enforce the practice against those who delay it, firmly establishing infant reception while adult converts remain implicit.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier describes a structured, reverent Eucharistic liturgy centred on Scripture and explicitly retains heartfelt devotion, supporting all three chosen emphases; the qualification that emotion is welcome only under truth and order leaves the composite strong but not a simple uniform rule.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification", "mixed_or_contested"],
+      "rationale": "The dossier attests mosaics and paintings as devotional aids, notes they were not yet essential or adored, and adds that Eastern writers kissed and honored images; this supports a real but developing and mixed practice, while the exclusion of statues is not stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier says the age of prophecy and apostolic signs is closed, while God still heals through saints; this directly matches the recorded stance that supernatural gifts are not actively expected but divine action continues.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "Ephesus confirms Mary as Theotokos and ever-virgin and enforces Marian honor, firmly supporting her title, virginity, and veneration; her ancestral sin and invocation are not stated in the dossier and rest on contextual inference, so the full composite is probable rather than explicit.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier says martyr shrines, relics and saints’ feast days fill the calendar, with bishops praising their intercession and encouraging prayer requests; combined with the packet’s Marian honor, this firmly supports the recorded role for Mary and the saints.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier states that the Church expects one glorious return of Christ to judge the living and the dead and explicitly rejects a secret rapture or future seven-year tribulation, directly matching the recorded no-rapture position.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Pretty Sure",
+      "flags": ["mixed_or_contested", "scope_or_qualification"],
+      "rationale": "The dossier strongly attests conscious rest with Christ and liturgical prayer for the departed, supporting immediate presence and purification after death; however, the selected descriptions conflict over whether the faithful require further purification, leaving the combined stance mixed rather than fully resolved.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Leaning",
+      "flags": ["mixed_or_contested"],
+      "rationale": "The creed clearly affirms eternal conscious punishment, while the dossier notes only Gregory of Nyssa and Didymus teaching restorative purification before 543; this minority attestation makes the combined official-and-universalist answer significantly contested rather than a firm body stance.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification", "inference_only"],
+      "rationale": "Bishops ground Christian morality in Scripture and in the natural law written in the human heart, clearly supporting innate moral order, reason, and conscience; the dossier neither ranks natural law as primary over Scripture nor explicitly states the Church’s guiding role.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Leaning",
+      "flags": ["mixed_or_contested"],
+      "rationale": "The dossier sets Basil and Ambrose’s six literal days and recent creation against Augustine and Origen’s non-literal reading, so both selected approaches appear among bishops; this significant internal variation prevents the composite literal-and-framework stance from being firm or uniform.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier reports Christians serving in imperial armies after Constantine while bishops bless the emperor’s wars and set justice conditions for lawful warfare, directly matching the recorded permission limited by strict justice requirements.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Bishops read Scripture and natural law as condemning same-sex acts, penalize them in canon law, and demand repentance and purity from all; this firmly supports condemnation of acts, but the claim that attraction itself is culpably sinful is not stated and is inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier attests broadly episcopal confidence that Scripture and contemporary science agree, plus Augustine’s view that Scripture uses ancient cosmology to teach saving truth; both selected strategies are strongly present, though as complementary patristic approaches rather than one formally defined synthesis.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier places the Christian life’s centre on baptism, Eucharist, and the liturgical year, with grace poured through bishops and priests in worship; almsgiving and ascetic discipline accompany rather than displace this primacy.",
+      "reviewer_confidence": "high"
+    }
+  ],
+  "overall_notes": "Ratings follow the packet’s conciliar and episcopal evidence. Direct creedal or canonically enforced doctrines are rated Certain. Composite or indirect formulations are mostly Pretty Sure. The contested composite eschatologies and creation readings are rated Leaning where the dossier itself records opposing options."
+}

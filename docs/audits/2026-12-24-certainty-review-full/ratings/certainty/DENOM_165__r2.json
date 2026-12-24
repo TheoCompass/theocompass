@@ -1,0 +1,218 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_165",
+  "reviewer_label": "r2",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The UPCI Articles of Faith officially teach one indivisible God revealed as Father, Son, and Holy Spirit understood as three modes of one person, a defining Oneness distinctive with no qualification in the dossier.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The UPCI Articles of Faith explicitly identify the Bible as the inspired, infallible Word of God and the church's sole authoritative rule of faith and practice, an official and unambiguous confessional stance.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The official UPCI Articles affirm full divine inspiration and inerrancy, holding that God guided the very words through human authors; this verbal inspiration position is stated firmly without qualification in the dossier.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The UPCI Articles officially affirm present-day gifts of the Spirit including prophecy, while treating Scripture as final with no new revelation added; this continuationist but Scripture-subordinate position is clearly and consistently taught.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The official confession makes Scripture the final rule, and Pentecostal hermeneutics directs Spirit-guided interpretation by ordinary believers without an infallible teaching office; the dossier supports this but does not quote an explicit statement on individual interpretation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The UPCI Articles officially teach Christ's death as substitutionary atonement with forgiveness flowing from His shed blood; the specifically penal, legal-penalty framing is strongly indicated but not spelled out in the dossier.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier itself states that restoring the will so sinners believe is inferred from UPCI's Arminian soteriology; official teaching grounds salvation in grace and affirms human choice, but the specific prevenient grace mechanism is not directly documented.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The UPCI Articles tie justification to Acts 2:38, teaching that repentance and water baptism in Jesus' name enact forgiveness. This is a defining Oneness Pentecostal distinctive taught officially and firmly.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The UPCI Articles make repentance, water baptism in Jesus' name, and receiving the Holy Spirit essential for salvation, an official distinctive affirmed firmly. The recorded answer names the faith, repentance, and baptism components without contradiction.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The UPCI Articles affirm Jesus Christ as the only Savior, requiring personal faith and obedience to His gospel. The further claim that no postmortem opportunity exists is strongly implied by this exclusivity but not expressly stated in the dossier.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The UPCI's official self-description presents itself as the restored New Testament church raised up in the twentieth-century Pentecostal revival, a core restorationist identity held firmly and central to its self-understanding.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The UPCI's restorationist account holds that apostolic authority and doctrine were lost during a great falling away and restored in the twentieth-century Pentecostal movement, an official identity claim that clearly denies any unbroken episcopal succession.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The UPCI Articles affirm Christ as sole mediator and the believer's direct access to God through the Spirit, without priests or saints. This official teaching is firm and unambiguous.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The UPCI's restorationist identity treats separation from fallen churches as necessary to join the restored apostolic church it claims to be; this is strongly indicated by its self-description but the dossier does not quote an explicit formal separation directive.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The UPCI Articles officially teach that water baptism in Jesus' name applies forgiveness of sins to the repentant believer, a defining Oneness Pentecostal distinctive held firmly and without qualification in the dossier.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The UPCI Articles administer baptism only to penitent believers who personally confess Jesus and reject infant baptism, an official, well-established practice with no mixed signal in the dossier.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The UPCI Articles expect Spirit-led worship with vocal praise and spiritual gifts, and its services are characterized by emotional expressiveness and tangible manifestations; both elements are strongly attested as normal, expected practice.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Leaning",
+      "flags": ["thin_context", "inference_only"],
+      "rationale": "The only evidence is a bare assertion that UPCI holiness iconoclasm permits religious art modestly while never using images devotionally; the concession that art is acceptable decoration is inferred rather than clearly documented, leaving the full answer uncertain.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The UPCI Articles teach that speaking in tongues is the initial evidence of receiving the Holy Spirit, alongside continuing gifts and Spirit-filled worship. This is a core official distinctive of the denomination, held firmly.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier describes UPCI's Oneness Pentecostal Protestant heritage as treating Mary as Jesus' ordinary mother, denying perpetual virginity, and rejecting prayers to her, a strong contextual inference though stated without direct citation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier states UPCI regards departed believers as conscious with Christ while rejecting prayers to Mary or saints and treating them only as examples of faithfulness, a firm stance though presented as summary rather than direct citation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "UPCI eschatological teaching, as summarized from its official statement, expects the imminent premillennial catching away of the church before the great tribulation; the specific seven-year period detail is not documented but the underlying position is clearly taught.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The UPCI Articles affirm that the righteous are absent from the body and consciously present with the Lord at death, awaiting resurrection. This official statement is clear and unqualified in the dossier.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The UPCI Articles affirm eternal conscious punishment for the unrighteous, with everlasting destruction in hell, explicitly not annihilation or universal restoration. This official teaching is firm and unqualified.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The UPCI Articles make the Bible the final rule of faith and practice, grounding moral decisions in its commands and principles. Pride of place is clearly official, though the exclusive 'alone' formulation is the reviewer's summary.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The UPCI Articles affirm complete inerrancy and a literal Genesis reading of creation in six recent days; the specific young-earth chronology of roughly 6,000 to 10,000 years is strongly implied but not stated in the dossier.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The dossier states UPCI has no official pacifist requirement and that members may serve or refuse according to conscience, including noncombatant options; this permissive stance is clear though drawn from summary rather than quoted resolution.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "A UPCI resolution limits marriage to one man and one woman, condemns homosexual practice, and treats same-sex desire as fallen inclination needing repentance; the official resolution firmly supports treating both attraction and acts as sinful.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The UPCI Articles treat Scripture as inerrant and authoritative, which strongly implies accepting its historical and scientific statements as written; the stronger claim that modern scientific theories are simply flawed is inferred rather than directly documented.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The UPCI Articles and Pentecostal ethos emphasize Holy Spirit baptism, spiritual gifts, divine healing, and worldwide evangelism as central to Christian life, supporting the experiential, power-oriented framing firmly, though 'primarily' is an interpretive summary.",
+      "reviewer_confidence": "high"
+    }
+  ],
+  "overall_notes": "Most items rest on explicit UPCI Articles of Faith positions and are rated Certain. Lower certainty reflects answers the dossier itself calls inferred (SAL_06, CHR_19, WOR_06), or details beyond the summarized sources (SAL_14, WOR_06, ETH_05, MET_03)."
+}

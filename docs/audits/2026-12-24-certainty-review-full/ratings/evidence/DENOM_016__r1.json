@@ -1,0 +1,278 @@
+{
+  "role": "evidence",
+  "denomination_id": "DENOM_016",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "Hippolytus directly attests that Encratites acknowledge God and Christ, supporting A01, but A06's cosmic dualism is only a possibility drawn from ascetic practice. The two selected options conflict and the second is inferred.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage"],
+      "rationale": "Epiphanius reports Encratites used apocryphal Acts as scripture and rejected Paul. That supports scriptural authority but not Scripture as the only trustworthy authority; their canon and rejection of Paul cut against the selected wording.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_02",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated"],
+      "rationale": "The inferred citation only says apocryphal Acts rank beside Gospels and Prophets and contain divinely guided ascetic teaching. It nowhere addresses verbal inspiration, human authorship, or inerrancy, so the selected every-word position is an unsupported leap.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_07",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated"],
+      "rationale": "The inferred basis says the ascetic rule rests on Tatian and apocryphal Acts rather than continuing prophecy. That does not establish that all revelation ceased with the apostles; the cessationist conclusion is unstated inference from silence.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_09",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated"],
+      "rationale": "The inferred claim merely asserts Tatian's teaching and apocryphal Acts served as interpretive authority against private judgment. It never identifies a divinely chosen messenger or governing body, so the selected institutional option is unsupported by any written source.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_03",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated", "inference_overreach"],
+      "rationale": "The inferred statement moves from dualism to Christ defeating the devil, then to the cross being primarily a victory over death and evil powers. No source states this meaning of Christ's death; the conclusion rests on the reviewer's inference alone.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["inference_unstated"],
+      "rationale": "Hippolytus reports they prided themselves on being just, which suggests self-reliance. But the selected option claims God leaves salvation entirely to unassisted human effort and denies any need for grace; self-righteousness alone does not establish that strong denial.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated"],
+      "rationale": "The inferred basis treats abstinence from marriage, meat and wine as a saving discipline, then concludes standing before God is earned by moral rigor. No source explicitly addresses justification, so the link from ascetic practice to merit is an editorial inference.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_08",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated", "partial_coverage"],
+      "rationale": "The inferred claim only says converts had to keep the faith through lifelong ascetic perseverance. The selected option also requires initial faith and repentance and frames perseverance as remaining saved; those elements are not addressed by any written source.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_14",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated", "partial_coverage"],
+      "rationale": "The inferred basis says salvation was restricted to abstainers and even Adam was denied. It never mentions conscious faith in Christ during this life, the core of the selected option, so the strict exclusivism claimed is not supported.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated", "partial_coverage"],
+      "rationale": "The inferred basis asserts they gathered rigorous believers apart from the wider Church. It does not show a voluntary covenant community of baptized believers; the selected option's specific voluntary and baptismal features remain unsupported by written evidence.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_09",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated"],
+      "rationale": "The inferred claim that Encratites followed Tatian rather than episcopal succession does not establish that an unbroken line of leaders is irrelevant. That is a negative inference from an alternative allegiance, not a stated view on apostolic succession.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_10",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated"],
+      "rationale": "The inferred statement says Encratites looked to Christ as heavenly guide and needed no priestly mediator for water rites. It supports direct access in practice, but does not establish the exclusive doctrinal claim that Christ alone mediates for every believer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_19",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Irenaeus directly reports Encratites held aloof from church communion and justified separation by greater purity. That supports separation for faithfulness, though the option's additional reference to mission is not covered by the citation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated"],
+      "rationale": "The inferred basis mentions Encratite water-mysteries and strict initiation, then suggests baptism conveys new birth and cleansing. No cited source states baptismal regeneration or that grace is given when water is applied; the sacramental claim is inference.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_03",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated"],
+      "rationale": "The inferred claim says initiation required renouncing marriage, meat and wine, so only professing adults entered. That does not establish believers' baptism restricted to a conscious personal profession; the inference from ascetic requirements to baptismal recipients is unstated and strained.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated"],
+      "rationale": "The inferred basis notes worship centered on readings and water rites rather than ecstatic experience or spontaneous praise. Absence of ecstasy does not show that outward emotion is discouraged or that objective truth is the focus; the option is asserted, not supported.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated", "partial_coverage"],
+      "rationale": "The inferred claim says Encratites used no cult images, with meetings limited to readings, exhortation and water rites. That gives some basis for aniconic practice, but the selected option's allowance of images outside church for education is not addressed.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated", "inference_overreach"],
+      "rationale": "The inferred basis says their treasured apocryphal Acts contain healings and exorcisms, so charismata continue today. Narratives about healings in revered texts do not establish that gifts remain active for today, let alone with careful biblical order.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_20",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated", "partial_coverage"],
+      "rationale": "The inferred basis argues that rejecting intercourse made Mary's perpetual virginity an ideal and that she received no cult invocation. The title Mother of God is unsupported, and absence of invocation is argued from silence rather than a written source.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_21",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated"],
+      "rationale": "The inferred statement asserts Encratites venerated ascetic martyrs and prophets as examples, not intercessors, with prayer to God alone. It cites no written source and the first half about honoring saints is unexplained; the entire basis is a bare assertion.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_02",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated"],
+      "rationale": "The inferred basis says Encratites viewed the present fallen world as enduring trial and expected no rapture before a future tribulation. The second claim is an argument from silence; no cited source addresses a rapture or end-time tribulation.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated", "partial_coverage"],
+      "rationale": "The inferred basis says dualism and the Acts of Thomas expect the soul's ascent after death, leaving the body behind until resurrection. That partly supports immediate presence but does not establish conscious, joyful presence with God or a defined heavenly state.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated", "inference_overreach"],
+      "rationale": "The inferred basis says denying Adam salvation implies final permanent condemnation rather than universal restoration. That does not establish eternal conscious suffering for the wicked; the specific punishment view selected is an inference not stated in any source.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_01",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated", "partial_coverage"],
+      "rationale": "The inferred basis grounds the strict ethic in Gospel sayings and apocryphal Acts treated as divine commands. Apocryphal Acts are not the Bible, and the claim that Scripture alone is the source of ethics is not shown; the option's exclusivity is unsupported.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_05",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated", "inference_overreach"],
+      "rationale": "The inferred statement says rejecting procreation as fallen led Encratites to spiritualize Genesis allegorically rather than compute chronology. That does not show Genesis is an inspired theological framework, or that scientific origins are left open; the modern framing is inference overreach.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_06",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated", "inference_overreach"],
+      "rationale": "The inferred basis asserts hostility to the fallen order and to bloodshed, then concludes military service is inconsistent with ascetic discipleship. No cited source discusses warfare, bloodshed or military service; the absolute refusal position is an inference built on unsupported premises.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_09",
+      "evidence_grade": 4,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "Irenaeus, Hippolytus and Epiphanius all independently report that Encratites reject marriage outright and forbid it for adherents, grounding this in ascetic dualism. Together they directly and adequately cover the selected option of prohibiting marriage and sexual intimacy for everyone.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "MET_03",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated", "inference_overreach"],
+      "rationale": "The inferred basis says the material order was seen as fallen and scripture valued for ascetic teaching, hence physical science is irrelevant. That conclusion about science and revelation is stated or warranted nowhere; the selected option is an inference from dualism rather than cited teaching.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "MET_04",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "Irenaeus, Hippolytus and Epiphanius report Encratite rejection of marriage, meat and wine and pride in ascetic rigor, directly supporting strict holiness. The selected option's separation from secular culture and compromised religion is a broader framing only partly covered.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "Most items rest on bare reviewer inferences unsupported by any written source; only ETH_09 has strong direct primary coverage. CHR_19, MET_04 and the dualist A06 of GOD_01 are the only other items anchored in cited primary texts, with partial fit."
+}

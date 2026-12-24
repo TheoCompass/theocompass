@@ -1,0 +1,218 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_177",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier states the church has an official Trinitarian confession of one God in three equal persons, with no qualification or counter-signal, so the body firmly holds this stance.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Vähäkangas's study of official Kimbanguist theology supports Scripture read through Kimbangu as God's divinely appointed envoy, strongly indicating the stance, though the excerpt summarizes rather than quotes a formal teaching.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The overview presents Scripture as divinely guided in every word, matching the recorded verbal-inspiration answer; the dossier gives no formal doctrinal citation but the stated basis is direct and unqualified.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The study supports ongoing prophetic gifts exercised under the church's Scripture norm, matching the answer; the qualification that prophecy remains fallible and tested by Scripture is not separately documented.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The study of official Kimbanguist theology supports Kimbangu as the divinely appointed interpreter of Scripture, a defining prophet-centred claim of the movement, so the body firmly holds this stance.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The overview supports a Christus Victor reading shaped by healing and deliverance from evil powers, strongly indicating the answer, though it does not show this is the church's formally primary atonement doctrine.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Kimbanguist grace-and-obedience theology is said to imply divine initiative enabling human cooperation, which is a contextual inference rather than stated teaching, though it fits the church's known synergistic discipline.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The study supports the church's demand for strict moral obedience alongside grace, strongly indicating the stance; the stronger claim that obedience completes justification is not separately stated in the excerpt.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The study links salvation to persevering obedience within the church's strict puritanical discipline, directly supporting faith followed by lifelong perseverance; the dossier offers no contrary or qualifying signal.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The article on Kimbanguist-WCC relations examines official doctrine and supports the church's exclusive claim that conscious faith in Christ is required, indicating a firm stance though without detailing the afterlife clause.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The study supports Kimbangu's self-understanding as the restored church led by God's special envoy; this restorationist identity is central to the movement, so the body clearly holds the stance.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "CDAMM presents Kimbangu's movement as a restoration of apostolic authority outside colonial mission structures, strongly indicating the answer; the claim that historic authority was completely lost is not stated explicitly.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Leaning",
+      "flags": ["body_may_not_address_question", "thin_context"],
+      "rationale": "The only excerpt concerns Kimbangu's unique mediating role, not a restored earthly priesthood with saving covenants; the link to the recorded answer is tenuous, though prophet-centred mediation makes some unique human mediation plausible.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "CDAMM's history supports the church's claim to be the restored body gathered out of fallen mission churches, strongly indicating the answer; it does not directly address whether formal separation is morally required.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The overview presents baptism as public testimony within the church's discipline, supporting the symbolic view; the stronger claim that baptism conveys no saving grace is not explicitly documented.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The overview of ritual practice supports believer's baptism after a personal profession of faith at Nkamba and local congregations, a well-attested practice matching the answer; the dossier shows no infant-baptism counter-practice.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "Tianmu's overview shows structured worship centred at Nkamba while allowing heartfelt African hymnody and prayer, supporting the balance of sincerity within an orderly service; the dossier gives no formal liturgical statement.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier's inference from Protestant mission roots and rejection of fetishes suggests aniconic worship space, but the specific allowance of images for education outside the church is not directly attested.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The study reflects ordered spiritual gifts under the church's hierarchical leadership, matching the answer's combination of active gifts and careful order; the dossier gives no contrary signal on tongues or healing.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The overview shows Mary honoured as Jesus' mother without devotion or prayers directed to her; the further details that she had other children and is not 'Mother of God' are not explicitly documented.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier states Kimbanguists regard the departed as conscious before God and do not direct prayer to Mary and saints, matching the answer; the further denial of any intercessory role is only implied.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Leaning",
+      "flags": ["thin_context", "inference_only"],
+      "rationale": "The dossier says Kimbanguist memory of colonial persecution fosters an ongoing-tribulation reading, but explicitly notes the church lacks a formal eschatological timetable; the no-rapture stance is an inference from ethos rather than teaching.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The dossier states Kimbanguist Christian teaching expects the faithful dead to be immediately with God rather than sleeping or in a temporary spirit world, directly matching the answer; no qualification appears.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The dossier states Kimbanguist puritan preaching upholds final judgment and eternal conscious punishment for the wicked, following classic Christian teaching, which directly supports the recorded answer without qualification.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The study supports strict biblical commands as the church's primary moral authority, strongly indicating the answer; the stronger claim that Scripture is the sole authority is not established, given Kimbanguist prophetic and disciplinary authority.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context"],
+      "rationale": "The dossier says a Kimbanguist literal reading of Genesis favours six-day creation and a recent earth, but official teaching gives the question little attention, so the stance is probable rather than firmly taught.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The dossier states Kimbanguists lack an official pacifist doctrine and members may serve or refuse according to conscience under church oversight, directly matching the answer while showing it is practice rather than formal teaching.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The dossier states Kimbanguist puritan moral discipline rejects same-sex attraction and acts alike as contrary to its strict holiness code, directly matching the recording; it is framed as discipline and preaching rather than formal doctrinal text.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The dossier states Kimbanguist literal Bible reading treats Genesis and historical narratives as accurate, without official engagement in critical scholarship, strongly supporting the recorded answer but without a formal statement on science.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Vähäkangas's analysis of official Kimbanguist theology and puritanical discipline supports the emphasis on separation from worldly vices, strongly indicating the answer; the framing as the Christian life's primary meaning is interpretive.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "Dossiers are uniformly single-excerpt summaries; core identity items (Trinity, prophetic interpreter, restored church) are rated Certain, most specific doctrinal positions Pretty Sure. Inferred positions (synergism, aniconism, no-rapture eschatology, age of earth) are flagged and given lower confidence, with the restored-priesthood item judged body-may-not-address."
+}

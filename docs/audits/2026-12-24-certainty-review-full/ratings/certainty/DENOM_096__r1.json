@@ -1,0 +1,218 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_096",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Large Catechism's Creed explains one God in three equal divine persons, matching the selected option; the Augsburg Confession introduction supports this as official confessional teaching. No counter-signal appears in the dossier.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Luther's theological writings ground Christian authority in Scripture alone as God's trustworthy Word. This is a hallmark of confessional Lutheran teaching, clearly matching the answer, with no qualification or contrary evidence in the dossier.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The cited entry presents Scripture as God's Word mediated through human authors, supporting divine guidance, but it does not state verbal inerrancy of every word. That stronger claim is probably held but only implicitly attested here.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "No catalogue source addresses prophetic gifts; the rating rests on an inference from historic Lutheran cessationism about new revelation. The specific combination of ceased prophecy with continuing miracles is plausible but only thinly supported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The ecclesiology article states that confessed faith and the church's teaching ministry interpret Scripture, matching the selected answer. This reflects the confessional Lutheran role of the Book of Concord as authoritative summary.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Luther's writings present Christ's death as a saving exchange, bearing sin and punishment in the sinner's place. That clearly supports substitutionary atonement, though the specifically legal and penal framing comes from the excerpt's summary rather than a direct quotation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context"],
+      "rationale": "Luther's treatises clearly present faith as God's pure gift, not a human achievement. The added claim that individuals can resist and reject this grace is not stated in the excerpt but is consistent with wider Lutheran teaching, leaving minor qualification.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Luther's justification treatises present salvation as God's declaration received through trusting Christ, matching the answer. The condition that this standing can be lost by abandoning faith is not addressed in the excerpt but aligns with Lutheran teaching.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The Large Catechism teaches that faith alone receives salvation while exhorting believers to use baptism and the Lord's Supper. It supports faith alone and sacramental practice, though its wording stops short of explicitly calling all three means by which faith is created.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "A Catholic summary presents Lutheran doctrine as resting wholly on faith in Christ alone, supporting exclusivity. It does not address whether conscious faith is strictly required before death or whether any post-death chance exists, so the stronger formulation remains unconfirmed.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Large Catechism, with its Augsburg Confession introduction, identifies the church as the assembly where the Gospel is preached and the sacraments rightly administered. This is the classic Lutheran definition and is presented without qualification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The Lutheran ecclesiology article discusses apostolic succession as a historic sign subordinate to pure Gospel preaching, supporting both selected options. The combined answer that bishops are helpful but not necessary, and faithful teaching matters, fits that official treatment.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The ecclesiology article describes Christ's mediation exercised through called ministers preaching the Word and administering the sacraments, matching the answer. The added rejection of praying to departed saints is not in the excerpt but is standard Lutheran teaching.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Leaning",
+      "flags": ["mixed_or_contested", "scope_or_qualification"],
+      "rationale": "The dossier supports only conditional separation over Gospel and sacramental abandonment. The first selected option says separating is never justified, contradicting both the second option and the cited Lutheran precedents, so the combined record is internally mixed and qualified.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Large Catechism's Baptism article teaches that water joined to God's Word gives new birth, forgiveness, and life, closely matching the selected option. The timing phrase about the moment of application is stronger than the excerpt but consistent with the stated teaching.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Large Catechism defends baptizing infants as God's will and work and mentions instructed adult converts who believe. This matches both parts of the answer and reflects uniform Lutheran state-church practice, with no qualification in the dossier.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "No catalogue source addresses emotions in worship; the rating infers a balanced position from Lutheran reverence and liturgical order. That the tradition values truth and order is well attested generally, but the specific welcoming of emotion is thin.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "No catalogue source addresses images; the rating relies on an inference from Lutheran adiaphora and Luther's rejection of iconoclasm. Permitting images as non-venerated aids probably fits, but the claim that they are helpful prayer tools is only thinly attested.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "No catalogue source addresses spiritual gifts; the rating rests on an inference from confessional Lutheran caution and apostolic cessationism. Historic Lutheran teaching probably supports cessation, but the absolute claim that these gifts ended completely is only thinly supported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "No catalogue source directly states Lutheran Marian doctrine; the rating infers Luther's retention of ancient Christology and rejection of invocation. That pattern probably supports the selected position, though perpetual virginity and the precise title are only thinly attested.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "No catalogue source addresses saints; the rating infers from the Lutheran rejection of invocation while honoring departed believers. That established Reformation emphasis probably supports honoring saints as examples and praying only to God, though the dossier is thin.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "No catalogue source addresses the Rapture; the rating rests on an inference from Lutheran amillennial realism about ongoing tribulation. That tradition probably rejects a secret pretribulational removal, but the specific denial is only thinly attested in the dossier.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "No catalogue source addresses the intermediate state; the rating infers from Lutheran rejection of purgatory and confidence in Christ's presence. Immediate conscious fellowship with God probably follows, but the dossier offers no direct statement, making the basis thin.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "No catalogue source directly states hell's duration; the rating relies on an inference from historic Lutheran dogmatics affirming eternal conscious punishment. That tradition probably supports the selected option, but no direct statement is supplied, leaving the basis thin.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The Large Catechism's Ten Commandments section grounds Christian ethics in God's moral law expounded without antinomian evasion. That supports the answer, though guidance by historic confessions is supplied by the Lutheran confessions' general role rather than this excerpt.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "No catalogue source states creation chronology; the rating rests only on Luther's literal Genesis exegesis, and the dossier itself limits certainty. The inference supports a young creation probably, but the precise six-day, recent chronology remains thinly qualified.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Luther's treatise permits military service under lawful authority but restricts it to defense and just conditions, supporting the selected answer. The fuller just-war criteria of legitimate cause and last resort are not spelled out, leaving minor scope qualification.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Leaning",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "No catalogue source states sexual ethics; the rating infers from historic Lutheran moral teaching and natural-law exegesis. Traditional opposition to same-sex acts is probably firm, but the stronger claim that attraction itself is culpable sin is only thinly inferred.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only", "thin_context"],
+      "rationale": "No catalogue source addresses biblical accuracy; the rating infers from the historic Lutheran doctrine of verbal inspiration. That doctrine probably supports inerrancy, but the additional claim that modern scientific theories are flawed is not directly attested, leaving the answer only broadly supported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The Large Catechism presents Christian life through hearing God's Word and receiving baptism and the Lord's Supper. Both selected options fit this Word-and-sacrament pattern, though the excerpt emphasizes the rites more than doctrinal confession, leaving a minor scope qualification.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "Most core confessional items are well attested by Luther's catechism and writings. The main uncertainty lies in items resting only on generic inferences flagged as thin context, and in the internally conflicting two-option answer on separation."
+}

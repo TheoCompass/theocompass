@@ -1,0 +1,278 @@
+{
+  "role": "evidence",
+  "denomination_id": "DENOM_213",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "The premises (Trinity rejection, three successive incarnations) are asserted, not cited; three successive incarnations suggests tritheism rather than modalism, so the conclusion is an unsupported leap.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "An official CAG document presents the Age of Kingdom utterances as binding divine words for the present age, directly supporting ongoing revelation alongside Scripture, though it does not itself state their equality with Scripture.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "The cited basis only infers verbal inspiration from a high view of revelation and literal reading; it offers no explicit statement that every original word is inerrant. The step to full verbal inerrancy is the reviewer's inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "An official CAG text of the Age of Kingdom treats present divine utterances as authoritative new scripture, directly supporting continuing binding revelation said to equal the Bible; the equality wording is implicit in the primary document.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_09",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "An official CAG decree grounds the Age of Kingdom's teaching in God's present utterances delivered through the church's chosen leadership rather than private interpretation, supporting authoritative leadership interpretation, though the citation is described rather than quoted.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach", "single_source"],
+      "rationale": "The claim rests on an asserted inheritance of Protestant theology, without citation. Substitutionary suffering does not by itself establish that the penal, legal-penalty view is primary; the step from background to primary meaning is the reviewer's inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "The inference moves from CAG's stress on grace and continuing obedience to a specific account of a weakened-but-free will cooperating with grace. The premise supports cooperation language, but the anthropology of the will is supplied by the reviewer.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "The inference from grace plus strict obedience to a specific justification schema is plausible but asserted, not cited. It does not show that obedience completes justification as the selected option states, leaving the key theological step to the reviewer.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "The premise that CAG calls for endurance and obedience to the age's utterances plausibly supports perseverance, but the specific initial-belief-plus-endurance formulation and the claim that perseverance is necessary to remain saved are the reviewer's inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "The inference from CAG's exclusive claim to present God's final salvation to strictly required conscious faith in Christ is reasonable but unstated. Nothing cited establishes that no post-mortem chance exists, which is part of the selected option.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["partial_coverage"],
+      "rationale": "An official CAG text is said to describe the church as God's restored kingdom-age body, supporting restoration by God in the modern era. The exclusive 'one true' claim and loss through falling away are only implied, a minor gap.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_unstated"],
+      "rationale": "The basis is a bare reviewer assertion that CAG claims an apostolic fall and restored authority. No written source, premise, or concrete evidence is supplied, so the specific claim that the authentic chain broke is largely unexplained.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_overreach"],
+      "rationale": "Obedience to present utterances through the hierarchy does not establish a uniquely restored earthly priesthood mediating Christ's covenants, and the selected option's rejection of saintly intercession is not addressed. The identification of leadership with priesthood is unsupported inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_19",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "An official CAG age-of-kingdom decree is described as commanding members to leave churches outside God's current work and join the restored church, directly supporting separation as the justified course. The citation's description is paraphrased rather than quoted.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_02",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "The inference from CAG's not emphasizing physical baptism to a claim that water baptism is unnecessary and purely inward overreaches. Absence of emphasis does not establish rejection, and the 'purely inward' denial is asserted without cited support.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_03",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach", "partial_coverage"],
+      "rationale": "The basis says physical baptism is not necessary, then concludes that physical water baptism is not practiced and has no recipients. That is an inference from necessity to practice, and the same unsupported rejection premise underlies it.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_05",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "The reply supports lively group worship with hymns, prayers, and expressive response, which partially fits a vocal style. Shouting, weeping, dancing, or clapping as normal expected practice are not established by the cited description.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach", "inference_unstated"],
+      "rationale": "The claim of an iconoclastic Protestant-restorationist inheritance is asserted without citation. Even iconoclasm does not establish that every image of the divine must be strictly avoided at home, so the conclusion outruns the stated premise.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "Present utterances and prophetic manifestations support that gifts of revelation are active, but freely flowing ecstatic practice with minimal oversight is not shown. The selected option's key qualifiers are supplied by inference rather than the cited description.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "The stated premises (literal reading, rejection of Marian devotion) support not praying to Mary and not calling her Mother of God. The specific claim that she had other children is not derived from those premises, leaving part unsupported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_unstated"],
+      "rationale": "Rejection of invoking saints and a Protestant restorationist framework are asserted, not cited. The further claim that the departed are consciously with God is affirmed but not grounded, so the selected option is only partly supported.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "indirect",
+      "flags": ["inference_overreach", "single_source"],
+      "rationale": "A secondary article documenting CAG's millenarian identity does not establish a futurist great-tribulation expectation or that the church endures the entire tribulation. The move from millenarianism to the specific rapture position is a significant inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "Revivalist Protestant background and a literal resurrection hope are asserted, not cited. Neither settles the intermediate state, and the claim of immediate conscious presence with God without purification is a step beyond the stated premises.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "The premise that CAG's judgment preaching presents the wicked as finally destroyed is asserted without citation, and destroyed language does not necessarily mean annihilation rather than eternal punishment. The conditionalist conclusion is a contested inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["citation_mismatch", "partial_coverage"],
+      "rationale": "The official decree supports present divine direction for believers, but the selected option specifies directly received inward leading of the Spirit. CAG's cited model runs through its leadership's utterances, so the individualistic ethical guide is not what the source shows.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "Biblical literalism and a Chinese fundamentalist background are asserted to support a recent six-day creation. The specific young-earth range and rejection of old-universe or evolutionary readings are not established; the conclusion is a plausible but unverified inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach", "single_source"],
+      "rationale": "The reviewer explicitly concedes the evidence is inferential. Persecution and rejection of worldly allegiance do not show strict refusal of all military service and lethal force, so a pacifist position is suggested rather than shown.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach"],
+      "rationale": "The assertion that CAG holds a conservative Chinese Protestant moral code is uncited. Even a strict traditional ethic condemning same-sex acts does not establish that attraction itself is culpable sin, which is the selected option's distinctive claim.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "The inference from CAG's literalist doctrine to complete scientific and historical accuracy is reasonably tight, but the claim that modern science is flawed rather than the Bible is not grounded; it is supplied by the reviewer.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": [],
+      "rationale": "An official CAG decree is described as directing members to God's present work and strict separation from the corrupt world, directly supporting the separation-and-holiness model. The citation is a paraphrase, and 'worldly corruption' is the reviewer's rendering.",
+      "reviewer_confidence": "high"
+    }
+  ],
+  "overall_notes": "Most answers rest on inferred bases, several outrunning their stated premises; official CAG citations directly support ongoing revelation and separation, while details in selected options are often supplied by the reviewer."
+}

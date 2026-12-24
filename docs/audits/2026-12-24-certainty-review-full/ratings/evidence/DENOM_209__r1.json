@@ -1,0 +1,278 @@
+{
+  "role": "evidence",
+  "denomination_id": "DENOM_209",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage", "inference_overreach"],
+      "rationale": "Unitarian teaching plausibly yields one God the Father, but the further claim that Jesus was created and did not pre-exist is not shown. The premise itself is asserted without any cited source.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["single_source"],
+      "rationale": "The study document explicitly reports The Way's Bible-only stance, which supports the chosen option, but it also names founder-led reinterpretation as governing authority, tempering the 'only' claim. Single secondary witness.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_02",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach", "no_usable_source"],
+      "rationale": "Bible-only confidence and Aramaic-text restoration do not show that every word was divinely guided or errorless; the leap to verbal inerrancy is unexplained and unsupported by any written source.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "Pentecostal-style practice supports continuing gifts, but the qualification that modern prophecy is fallible and must be tested against Scripture is not derived; it rests on an asserted Bible-only norm.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "indirect",
+      "flags": ["partial_coverage", "single_source"],
+      "rationale": "Founder-led reinterpretation shows a leader exercising interpretive authority, but 'divinely chosen messenger' and its exclusivity are not established. The secondary study document offers only indirect support.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach", "no_usable_source"],
+      "rationale": "'Evangelical-style teaching on Christ's sin-bearing death' is vague and does not establish penal substitution as the primary meaning; the specific legal-penalty and divine-wrath mechanism is supplied by inference alone.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "Rejection of predestination and a free-will emphasis reasonably imply that people can naturally accept the Gospel, though the premise is asserted without a cited source and the denial of special inward work is only implied.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach", "partial_coverage"],
+      "rationale": "Faith in Christ without human merit supports justification by faith, but the permanent, inalienable legal declaration and the assured changed life are substantial additions never derived from the stated premise.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "Rejecting water baptism and stressing inward faith supports sola fide, though the specific requirement of inward repentance and the purely symbolic status of all rituals go beyond the stated premise.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach", "no_usable_source"],
+      "rationale": "An exclusive claim to restored biblical truth does not establish that explicit, conscious faith before death is strictly required or that no postmortem opportunity exists; both are inference overreach.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["single_source"],
+      "rationale": "A seminary thesis discussing Wierwille's 'great mystery' theology directly supports the Church as an invisible spiritual body of true believers; it is a credible secondary witness, though single and not primary.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "The claim that Wierwille restored apostolic teaching fairly implies that true authority had been lost, though the specifics of a complete falling away and direct divine commissioning are not documented by any cited source.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "Anti-sacramental, Bible-only piety only loosely implies that every believer has immediate access without priests or saints; the conclusion is plausible but the group's mediating leadership structure is not addressed.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_19",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "Readiness to separate from doctrinally corrupt churches supports a separation stance, but the specific criteria — official teaching or toleration of significant error and required separation — are derived without any cited source.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "The reported rejection of water baptism and emphasis on holy spirit baptism makes purely inward baptism a natural inference, though the premise itself rests on an uncited characterization.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_03",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "If The Way rejects physical water baptism as an ordinance, no proper recipient follows almost directly; however the premise is asserted without any primary or secondary citation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_05",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "Orderly charismatic gatherings and teaching emphasis plausibly put truth and order first, but the judgment that emotions are valid and welcome is not supported by the stated premise.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "'Iconoclastic, Word-centered worship' gives some reason to keep images out of the sanctuary, but the distinction allowing images for education elsewhere is an unsupported addition; the premise is uncited.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "Tongues practice and nine manifestations directly support continuation and emphasis, but the strong claim that tongues are the essential initial physical evidence of Spirit baptism is not derived from the premise.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach", "partial_coverage"],
+      "rationale": "Anti-creedal literal reading does not by itself establish that Mary had other children or that she is not prayed to; several distinct conclusions are bundled without any cited source.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "Conditionalism reasonably implies the departed are unconscious until resurrection and have no present role, though the packet offers no cited source for the underlying view and 'sleep' is a particular formulation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "A literal dispensational reading of the gathering together plausibly yields a pre-tribulation removal, but the specific seven-year tribulation and the completeness of removal are not documented by any cited source.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": ["partial_coverage"],
+      "rationale": "Conditionalist anthropology makes unconsciousness until bodily resurrection a sound inference; the specific claim of no passage of time is an added detail, and the premise is uncited.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "Conditionalist eschatology that denies eternal torment plausibly implies the wicked are destroyed and cease to exist; this is a reasonable inference but rests on an asserted, uncited premise.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "evidence_grade": 3,
+      "support": "supports",
+      "basis": "direct",
+      "flags": ["single_source"],
+      "rationale": "The study document explicitly reports a Bible-only stance, which supports grounding ethics in Scripture alone; however it also records founder-led reinterpretation, qualifying that exclusivity. Single secondary witness.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "evidence_grade": 2,
+      "support": "partially_supports",
+      "basis": "inferred_only",
+      "flags": [],
+      "rationale": "A gap-theory reading of Genesis implies an old universe and recent six-day restoration fairly directly, though no source is cited establishing that The Way holds gap theory.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach", "no_usable_source"],
+      "rationale": "An otherworldly, non-political posture does not establish liberty to serve or refuse military service by conscience; it could equally imply consistent refusal. The stated premise is vague and uncited.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach", "partial_coverage"],
+      "rationale": "Conservative literalist morality may support condemning same-sex acts, but the further claim that attraction itself is a culpable sin of the heart is a distinct step not entailed by the premise.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach", "no_usable_source"],
+      "rationale": "Literalist Bible-only teaching falls short of establishing that the Bible is scientifically and historically accurate as written; the step from literalism to inerrancy is asserted, not shown, and no source is cited.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "evidence_grade": 1,
+      "support": "weak",
+      "basis": "inferred_only",
+      "flags": ["inference_overreach", "no_usable_source"],
+      "rationale": "The course title 'Power for Abundant Living' is a thin basis for concluding the Christian life centers on experiencing and ministering supernatural power; the inference gestures at the stance without showing why it follows.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "Most items rely on uncited reviewer inference (inferred class, no URL); four cite secondary sources. No item has primary or official documentation. Grades are capped at 2 for inference-only rows whose premises are themselves asserted without support."
+}

@@ -1,0 +1,218 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_218",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Both cited academic studies describe early house-church leaders and independents holding mainstream Protestant Trinitarian doctrine. The dossier reports no internal challenge, making firm possession of the stated Trinitarian answer clear.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Two independent studies present Wang Mingdao, Watchman Nee, and grassroots house churches as Bible-centred, treating Scripture as final authority. That consistent attestation supports firm possession of the stated Scripture-alone stance.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The cited studies attribute strict verbal inspiration to Wang Mingdao and Watchman Nee and report ordinary believers treating every biblical word as God-guided. This consistently attested teaching supports firm possession of the selected view.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Dissertation evidence reports closed revelation alongside expected private guidance, and a Brill study documents prophecy continuing under Scripture among independent congregations. Both elements are attested, though continuationist practice varies across the decentralized movement, so the combined answer is probable rather than uniform.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Sources show house-church leaders using evangelical confessional standards and local teaching alongside grassroots congregations interpreting Scripture together. Both elements appear, but their relative weight and relation vary across independent churches, supporting Pretty Sure rather than Certain.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Both studies describe Wang Mingdao, Watchman Nee, and house-church preaching presenting Christ's substituting death as the ground of salvation. The dossier gives no indication of qualification, supporting firm possession of the penal-substitution answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The studies portray house-church leaders stressing God's enabling grace and human responsibility together in conversion. That supports the combined answer generally, but the specific distinction between effective grace and restored will is not closely documented, leaving some scope uncertainty.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Leaning",
+      "flags": ["mixed_or_contested", "thin_context"],
+      "rationale": "Both sources document forensic justification by faith through Christ alone, but neither addresses whether that standing is permanent or can be lost. The recorded answer joins mutually opposed options; the dossier leaves the movement's actual position on this specific distinction unclear.",
+      "reviewer_confidence": "low"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The studies show Wang Mingdao, Watchman Nee, and grassroots preachers calling for personal faith and inward repentance as the whole response to Christ. That consistently attested emphasis supports firm possession of the answer, including its rejection of ritual necessity.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Both sources report evangelistic exclusivism and insistence on faith in Christ alone for salvation among house-church leaders and believers. Nothing in the dossier qualifies that emphasis, supporting firm possession of the stated exclusivist answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Both studies describe house churches rejecting nominal membership and gathering committed, professing believers as the normative church form. This convergently attested ecclesiology supports firm possession of the gathered, voluntary community answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "A comparative thesis reports independents denying any need for unbroken episcopal succession, and another study grounds ministerial authority in Scripture and calling. Both sources support firm possession of the stated answer, with no contrary signal.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Both sources describe house-church teaching and grassroots practice emphasizing direct access to God through Christ without priestly or clerical mediation. The consistent attestation supports firm possession of the stated answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The sources strongly document separation from state-approved churches over doctrinal compromise and unfaithfulness. The second option, separation for faithfulness or mission generally, is less directly addressed, so the combined answer is probable but not fully documented.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Both studies present house-church leaders and practice treating baptism as public testimony following salvation by faith, not as conveying grace. This consistently attested symbolism supports firm possession of the selected answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The studies show Wang Mingdao and Nee rejecting infant baptism and requiring personal profession, with urban house churches baptizing accountable believers after faith. This convergently attested practice supports firm possession of the believers-baptism answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The Brill study describes emotionally expressive house-church worship combining orderly structure with loud devotion, and the urban study documents vocal, physically expressive praise. Both elements are attested, though styles vary across congregations, supporting Pretty Sure.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Two studies show conservative Protestant avoidance of religious images and bare rented worship spaces without visual religious depictions. This consistent evidence supports firm possession of the answer, though the excerpts address practice rather than formal teaching.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Pretty Sure",
+      "flags": ["mixed_or_contested"],
+      "rationale": "The dossier explicitly presents both strands: Pentecostal house churches actively practising tongues, healing and prophecy with order, while other grassroots gifts are expected but not doctrinally emphasized. The joined options reflect genuine internal variation, so Pretty Sure with mixed signals.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context"],
+      "rationale": "Both studies present Wang Mingdao, Nee, and grassroots preaching as holding conservative Protestant views of Mary as ordinary mother, not an object of devotion. The specific claim about other children is not directly documented, leaving a minor gap.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Two studies report house-church expectation of conscious presence with Christ after death combined with rejection of prayers to departed saints. Both elements of the selected answer are consistently attested, supporting firm possession.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Pretty Sure",
+      "flags": ["mixed_or_contested"],
+      "rationale": "The dossier directly reports internal disagreement over rapture timing: Watchman Nee's dispensational pre-tribulational expectation alongside some independents holding post-tribulational endurance. The recorded answer combines both positions, reflecting genuine mixed teaching across the movement rather than a uniform stance.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Both studies report house-church leaders and believers expecting immediate, conscious fellowship with Christ after death. That consistent attestation supports firm possession of the answer, with no qualifying signal in the dossier.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The studies describe Wang Mingdao, Watchman Nee, and grassroots preaching warning of eternal conscious condemnation for those rejecting Christ. This consistently attested teaching supports firm possession of the selected answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Both sources portray house churches grounding ethical instruction directly in Scripture's commands and principles rather than natural law or other authorities. The consistent attestation supports firm possession of the stated answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The two studies report a literal six-day creation and recent-earth reading of Genesis among Wang Mingdao, Nee, and independents opposing evolutionary accounts. This convergent evidence supports firm possession of the young-creation answer, despite variation elsewhere in Chinese Protestantism.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context"],
+      "rationale": "One study reports house-church leaders respecting conscience in political obedience, and another finds individual conscience governing military-service decisions rather than church imposition. The evidence supports the answer, though it is somewhat indirect about warfare specifically.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Both studies explicitly report conservative Protestant moral teaching among house-church leaders and grassroots ethics condemning same-sex attraction and acts alike. This convergent attestation supports firm possession of the answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Both studies describe Wang Mingdao, Nee, and grassroots house-church hermeneutics treating apparently scientific or historical passages as directly accurate and literal. This consistent attestation supports firm possession of the stated answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "One study reports house-church leaders prioritizing personal conversion, discipleship and evangelism; another describes independents pursuing strict holiness through separation from worldliness and compromised churches. Both elements are strongly attested, supporting the combined answer as firmly held across the movement.",
+      "reviewer_confidence": "high"
+    }
+  ],
+  "overall_notes": "The movement is decentralized and internally varied; core Protestant doctrines are consistently attested, while gifts, rapture timing, and justification's permanence show mixed evidence. Several joined options capture attested diversity rather than uniform teaching."
+}

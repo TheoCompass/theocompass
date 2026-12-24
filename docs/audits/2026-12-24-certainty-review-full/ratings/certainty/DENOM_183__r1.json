@@ -1,0 +1,218 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_183",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The overview reports conservative Trinitarian belief as a defining conviction of these churches; the body's stated evangelical identity leaves no material doubt about this answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The historical study notes the movement's insistence on the New Testament as complete authority apart from creeds; this is a defining Stone-Campbell conviction, firmly and uniformly held.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The historical study attests a high view of Scripture as divinely guided, but does not explicitly establish the every-word, errorless original-text claim; the denomination's stance is probable yet not documented in that precise form.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The overview notes cessationist expectations regarding prophecy while allowing God's present action, which directly matches the recorded answer; the qualification lies in the wording 'expectations' rather than a formal teaching statement.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The historical account stresses congregational ordination and local church authority, supporting both interpretations, but the dual emphasis on individual and local discernment is inferred rather than explicitly taught. Still, it fits the movement's anti-creedal congregational ethos.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The overview reports a conservative evangelical atonement theology centered on Christ's substitutionary death, strongly indicating a penal-substitution understanding; 'primarily' and legal-penal specificity are not separately documented.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The overview describes a free-will response to the gospel and rejection of Calvinist predestination, which strongly supports this answer; the precise claim that no inward work is needed is an implication not separately stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The overview presents justification as a conditional declaration received through trusting Christ, closely matching the recorded answer; the specifically legal framing and possibility of loss are only lightly indicated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The overview reports faith, repentance, and believer's baptism as the required response to the gospel; this is a hallmark, uniformly stressed Stone-Campbell conviction with no qualification in the dossier.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The overview indicates an exclusivist commitment to conscious faith in Christ as necessary for salvation, consistent with the body's conservative evangelical identity; the strict denial of any post-death opportunity is not separately spelled out.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The overview describes a gathered local congregation of believers as the basic ecclesial reality, strongly supporting this answer; the covenant-language and regenerate-membership details are not explicitly confirmed.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The historical account documents congregational polity and local ordination, which undercuts any required episcopal succession; this fits the movement's well-established anti-hierarchy stance, though the dossier states it by implication.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The overview affirms direct believer access to God through Christ without priestly mediation, a uniform Protestant conviction of these churches; the dossier presents it as established teaching with no qualification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The overview indicates separation is warranted when a church abandons gospel, baptism, and communion, but the strict 'only when fully abandons' threshold is hard to verify; the body's separatist history fits the stance generally.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The overview ties baptism of repentant believers to forgiveness of sins; this is the denomination's signature soteriological conviction, uniformly held and central to its identity, with no qualification in the dossier.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The overview reports believer's baptism on personal profession as the norm, excluding infant baptism; this is a defining, uniformly held Stone-Campbell practice with no qualification in the dossier.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The overview says worship values both sincere emotion and ordered truth, which roughly supports the answer; the specific claim that truth and order must lead is a finer ordering not explicitly documented.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The overview reports rejection of images as devotional aids while accepting art as decoration, directly matching the recorded answer; the conservative iconoclastic practice is well attested, though the dossier provides only summary confirmation.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The overview indicates cessationist expectations, with apostolic spiritual gifts not normative today, supporting the answer; 'expectations' and 'not normative' soften a claim stated more absolutely in the option.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The overview presents Mary as Jesus' ordinary mother, not venerated or invoked, supporting the main answer; the specific claim that she had other children is not mentioned in the dossier.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The overview describes believers as conscious with God after death but not objects of veneration; this directly matches the answer, though Mary's inclusion is inferred from the general rejection of saintly reverence.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The overview reports amillennial eschatology where tribulation belongs to the Church's ongoing experience, directly supporting the answer; it does not explicitly address rapture timing, but amillennialism implies the denial.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The overview reports immediate conscious fellowship with God for believers after death, directly matching the answer; this is standard conservative evangelical teaching and is stated without qualification in the dossier.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The overview indicates eternal conscious punishment for the finally impenitent, supporting the answer; 'indicates' suggests the overview summarizes rather than cites formal teaching, but the stance is standard conservative evangelical doctrine.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The overview describes Scripture as the sole rule for ethics, including explicit commands and principles, directly supporting the answer; the body's Restorationist biblicism makes this a firmly established conviction.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The overview notes conservative creationism allowing both young-earth and old-earth special creation models, directly supporting this multi-option answer; the combination appears genuine, though the overview is brief.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The overview notes just-war teaching alongside liberty of conscience for individual Christians, supporting both selected options; this combination is credible, though the summary gives no detail on how the two are balanced.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Leaning",
+      "flags": ["mixed_or_contested"],
+      "rationale": "The overview reports conservative teaching that homosexual acts are sin while noting differences on attraction, so the specific claim that attraction is a non-sinful temptation is not uniformly established across the body.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The overview reports conservative biblical inerrancy treating Scripture as accurate on history and science, directly supporting the answer; the body's conservative evangelical orientation makes this a strongly established stance.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The overview describes doctrinal orthodoxy and personal discipleship as central to Christian living, supporting both selected options; the summary does not weigh which is primary, but both are clearly affirmed.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "All 30 items were rated from a single overview-type dossier each, mostly the same Wikipedia article; no item lacked any indication, but many specific qualifications (every-word inspiration, Mary's other children, rapture timing, war ethics) rest on summary or inference rather than stated teaching. Core Restorationist distinctives rated Certain."
+}

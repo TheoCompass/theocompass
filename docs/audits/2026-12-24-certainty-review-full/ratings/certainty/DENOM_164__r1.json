@@ -1,0 +1,218 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_164",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The This We Believe declaration explicitly affirms one eternal God as Father, Son, and Holy Spirit, three coequal persons, directly matching the recorded Trinitarian answer without qualification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The official declaration explicitly names the Bible as inspired, infallible, authoritative Word of God and final rule for faith and life, matching exclusive trust in Scripture.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The confession affirms full divine inspiration and trustworthiness, but the packet only infers verbal, word-by-word guidance; inerrancy is implied rather than stated explicitly in the excerpt.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The confession clearly affirms present-day prophetic gifts while holding Scripture final and sufficient; the specific claim that modern prophecy is fallible and must be tested is inferred, not stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Leaning",
+      "flags": ["thin_context", "inference_only"],
+      "rationale": "Only a general claim about congregational ethos is offered, with no official statement locating definitive interpretation in the local community; the specific answer is inferred and somewhat overstated against Foursquare polity.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The declaration presents Christ's death as atoning sacrifice cleansing repentant believers, supporting substitutionary atonement; the specific legal-penalty and divine-wrath framing is inferred rather than explicitly stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The confession grounds salvation in grace while affirming human response, and the dossier explicitly derives restored-free-will Arminian mechanism from that theology; the mechanism is inferred rather than directly taught.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The declaration frames justification as gracious cleansing received through repentance and faith in Christ, but the conditional, forfeitable standing is not stated and rests on broader Arminian inference.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The official declaration states that repentance and faith in Christ's blood are the only means of cleansing from sin, excluding meritorious works and treating baptism as an ordinance rather than a saving rite.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The declaration presents Jesus as sole Savior and personal faith in him as the only way to salvation; the denial of any post-death opportunity is a standard implication not separately stated in the excerpt.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The confession describes the Church as Christ's body, a gathered fellowship of believers, supporting a voluntary believer's community; the exact boundaries excluding all others who have not personally believed and joined covenant are not stated.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Foursquare's ecclesiology explicitly denies that unbroken episcopal succession is necessary, grounding ministry in Spirit-called leaders and apostolic teaching; the dossier directly supports the recorded denial of historical succession.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The official declaration affirms Christ's sole mediation and every believer's direct access to God through faith and the Holy Spirit's baptism, matching the recorded answer without qualification.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Leaning",
+      "flags": ["thin_context", "inference_only"],
+      "rationale": "The dossier offers only a general inference from founding history and Pentecostal polity that separation is allowed when it serves faithfulness or mission; no official teaching supports morally justified separation whenever it helps a community.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The official declaration treats water baptism as an ordinance testifying to salvation already received through repentance and faith in Christ, directly matching the recorded answer that baptism conveys no saving grace.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The declaration describes believer's baptism, administered to those who personally repent and trust Christ; the dossier clearly supports reserving the ordinance to conscious, personal believers regardless of age.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Foursquare Pentecostal worship seeks tangible manifestations of the Spirit, including tongues, healing, and expressive praise; the specific claim that this is the primary goal and flexible by design is somewhat generalizing.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "Foursquare's Protestant Pentecostal practice permits religious art as decoration while excluding images and statues from devotional prayer; details about crosses as teaching tools and never being focal points are not spelled out.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The official declaration affirms baptism with the Holy Spirit and present-day gifts, with speaking in tongues emphasized as the expected evidence, matching the recorded answer's strong Pentecostal emphasis.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The dossier says Foursquare treats Mary as Jesus' natural mother, rejects perpetual virginity, and does not pray to her; her other children and the specific rejection of the Mother of God title are inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "Foursquare views departed believers as conscious with Christ and rejects invocation of saints or Marian devotion; the further claim that they have no active intercessory role is inferred from that rejection.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification", "inference_only"],
+      "rationale": "The declaration teaches Christ's imminent premillennial return, and the dossier says its church teaching is commonly understood as pretribulational; the specific seven-year tribulation and complete removal are hedged inferences.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier states Foursquare expects the saved to enter conscious fellowship with Christ immediately at death rather than soul sleep, directly supporting the recorded answer of immediate conscious presence with God.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The official declaration affirms final judgment, resurrection of the lost to condemnation, and eternal conscious punishment rather than annihilation or restoration, directly matching the recorded answer.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification", "inference_only"],
+      "rationale": "The confession treats Scripture as authoritative and its ethical method draws on biblical commands and principles, but the stronger claim that explicit Bible teaching alone is sufficient for every ethical situation is inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Leaning",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier says Foursquare's literalist reading favors six-day recent creation, yet its confession allows latitude on scientific details; the specific 6,000-to-10,000-year timescale is not clearly binding.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier states Foursquare has no binding pacifist rule and members may serve or refuse according to conscience, with just-war and noncombatant views respected; this is a liberty stance rather than fixed teaching.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "Foursquare's conservative sexual ethic treats same-sex attractions as a temptation to resist and homosexual acts as sinful, opposing affirmation, directly supporting the recorded distinction between non-sinful attraction and sinful acts.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The declaration treats all Scripture as fully inspired and true, expecting apparent scientific or historical conflicts to yield to biblical teaching; the stronger claim that secular theories are simply flawed is inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The official declaration centers Christian life on the fourfold Gospel—Jesus saves, baptizes with the Spirit, heals, and returns—emphasizing supernatural ministry, which clearly matches the recorded answer.",
+      "reviewer_confidence": "high"
+    }
+  ],
+  "overall_notes": "Most items rest on the official This We Believe declaration, warranting high certainty. Items relying on synthesized polity or Arminian inference (local interpretation, separation, detailed eschatology, young-earth specifics) are rated lower."
+}

@@ -1,0 +1,218 @@
+{
+  "role": "certainty",
+  "denomination_id": "DENOM_112",
+  "reviewer_label": "r1",
+  "items": [
+    {
+      "qid": "GOD_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The denomination is a confessional Reformed federation bound to the Belgic Confession, whose articles 8-11 confess one God in three coequal persons; the landscape study places it in orthodox trinitarian Protestantism.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Belgic Confession, article 7, submits the church wholly to Scripture as sufficient and supreme rule; the denomination's strict confessional Scripture principle is independently attested in the landscape study.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_02",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Three Forms of Unity bind the federation to Belgic Confession teaching on fully authoritative, inspired Scripture; the landscape study additionally reports its commitment to verbal inspiration and full scriptural authority.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SCR_07",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The Belgic Confession, article 7, treats Scripture as God's completed, sufficient revelation, and the dossier states the federation stands in confessional Reformed cessationism; the strong contextual basis supports the stance though it is not directly document-sourced.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SCR_09",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The federation fully subscribes to the Three Forms of Unity; Belgic Confession article 7 treats confessions and church teaching as subordinate guides, and the Dutch Reformed source describes them shaping public interpretation of Scripture.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_03",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Belgic Confession, articles 20-21, presents Christ's death as the satisfactory sacrifice appeasing divine justice, and the landscape study reports penal substitutionary atonement as the centre of this milieu's preaching.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_06",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Belgic Confession, article 16, teaches eternal election choosing some to salvation and leaving others in sin; the landscape study places the federation within Dort's sovereign-election tradition.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_07",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Belgic Confession, articles 22-23, teaches free justification by faith alone through imputed righteousness; the denomination's confessional subscription also carries Dort's perseverance, supporting the permanent declaration. The landscape study confirms justification as central preaching.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "SAL_08",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context"],
+      "rationale": "The Belgic Confession, article 34, calls baptism a sign and seal of the covenant and the Spirit's washing, consistent with Reformed means of grace; only one excerpt is cited and it does not address preaching and communion as faith-gifts.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAL_14",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Belgic Confession, articles 20-26, confines salvation wholly to Christ as sole mediator and Saviour; the landscape study confirms the necessity of Christ is firmly upheld in this conservative Dutch Calvinist body.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Belgic Confession, articles 27-29, defines the church as the congregation saved and visibly gathered under Word and sacraments, while acknowledging hypocrites; the covenant-practice dissertation evidences the visible community including children.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_09",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Belgic Confession, articles 30-31, grounds lawful ministry in the church's government and ordination without unbroken episcopal succession, and the Dutch Reformed source describes ministers called and ordained through church courts.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_10",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Belgic Confession, article 26, names Christ the one mediator and advocate, needing no other; the landscape study and Dutch Reformed source treat the church's ministry and worship as ordinary means through which Christ meets His people.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "CHR_19",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The Belgic Confession, articles 28-29, calls believers to join the true church and discern it by gospel marks, and the landscape study places the federation in a separatist Reformed milieu; the precise duty to separate over tolerated error is contextual.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_02",
+      "certainty": "Pretty Sure",
+      "flags": ["thin_context"],
+      "rationale": "The Belgic Confession, article 34, provides the only excerpt, calling baptism a covenant sign and seal and washing by the Spirit; the claim that the Spirit uses baptism to save the elect rests on this single general statement.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "SAC_03",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Belgic Confession, article 34, defends baptising infants of believers and converted adults, and the dissertation on Dutch Reformed covenant practice documents the baptism of believers' children; this is uniform confessional practice.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_05",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The landscape study locates the federation in the bevindelijk pillar, whose worship is sober, experiential and bound to ordered Reformed forms; the dossier states heartfelt sincerity accompanies the structured Presbyterian-Reformed order of preaching, prayer and psalm-singing.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "WOR_06",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier states the federation excludes images and statues from church buildings and worship and has historically avoided images; it does not attest the option's stricter claim that all depictions of God or Jesus are forbidden everywhere, including at home.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_08",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The Belgic Confession, articles 3-7, presents Scripture as completed revelation, and the dossier states the federation stands in the cessationist Reformed tradition, ordinarily expecting no prophecy, tongues, or healing as apostolic signs.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_20",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The Belgic Confession, articles 18-19, confesses Christ born of the virgin Mary without Marian veneration, and the dossier reports the federation rejects Marian invocation, sinlessness and perpetual virginity, honouring her above all women; the claim she had other children follows that denial.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "WOR_21",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The Belgic Confession, article 26, directs prayer to God through Christ alone with no invocation of saints, and the dossier states the federation holds departed saints with God but rejects invocation or special reverence. Their conscious state is attested.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_02",
+      "certainty": "Pretty Sure",
+      "flags": ["inference_only"],
+      "rationale": "The Belgic Confession, article 37, teaches Christ's second coming without a separate secret rapture, and the dossier places the federation in the historic amillennial Reformed consensus viewing tribulation as the church's ongoing experience; the confession itself does not address the rapture explicitly.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_06",
+      "certainty": "Pretty Sure",
+      "flags": [],
+      "rationale": "The Belgic Confession, article 37, treats final judgment without detailing the intermediate state, but the dossier states the federation follows Reformed orthodox teaching expecting believers' conscious fellowship with Christ at death.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ESC_07",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Belgic Confession, article 37, teaches Christ's final judgment with the wicked condemned to eternal fire, and the landscape study places the federation in the Orthodox Protestant milieu holding the classical doctrine of eternal punishment.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_01",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The Belgic Confession, articles 23-24, treats Scripture as the confessional standard for ethics and good works as faith's fruit; the dossier describes the federation's ethical rigorism and the Three Forms of Unity guiding church life and ethics.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_05",
+      "certainty": "Certain",
+      "flags": [],
+      "rationale": "The dossier explicitly states the federation teaches a literal six-day creation, rejects evolution, and holds Genesis 1-11 as straightforward history; the landscape study adds that young-earth creationism predominates in this conservative bevindelijk milieu.",
+      "reviewer_confidence": "high"
+    },
+    {
+      "qid": "ETH_06",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The Belgic Confession, article 36, authorises civil magistrates to bear the sword, and the landscape study says the SGP milieu historically approved defensive military service under Christian governments; the option's stricter just-war conditions are partly inferred.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "ETH_09",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier states the federation upholds the classical Reformed sexual ethic, condemning same-sex acts and viewing same-sex desire as disordered or sinful; the option's stronger claim that attraction itself is culpable sin is a step beyond this wording.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_03",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The dossier states the federation holds to biblical inerrancy and a young earth, rejecting historical-critical and evolutionist readings; the claim that secular scientific theories are simply flawed is a corollary not separately attested.",
+      "reviewer_confidence": "medium"
+    },
+    {
+      "qid": "MET_04",
+      "certainty": "Pretty Sure",
+      "flags": ["scope_or_qualification"],
+      "rationale": "The Belgic Confession, articles 29-32, defines the true church by pure gospel preaching, right sacraments and discipline, and the landscape study says sound doctrine and experiential worship focus this bevindelijk body's church life; its piety emphasis qualifies a doctrinally centred framing.",
+      "reviewer_confidence": "medium"
+    }
+  ],
+  "overall_notes": "DENOM_112 is a strictly confessional Dutch Reformed federation; most core trinitarian, scriptural, soteriological, ecclesial and eschatological answers rest directly on the Three Forms of Unity and are rated Certain. Items touching unconfessed specifics (images outside worship, rapture formulation, same-sex desire as culpable, military conditions) or resting on single or general citations are qualified as Pretty Sure."
+}
