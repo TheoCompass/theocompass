@@ -1,51 +1,9 @@
-/**
- * The question rules: metadata plus its answer options.
- *
- * A question is the unit the quiz shows. This module validates the part the
- * admin editor owns in slice 2: the question text, its category, its priority,
- * its three mode flags, and the answer options with their pairing to
- * `answer_scoring`. The 12-axis scoring vectors themselves are edited in
- * slice 3; an option whose vector is still all zeros is a *warning*, not an
- * error, so the draft state can be saved and worked through.
- *
- * Errors block the save (HTTP 422). Warnings never do; the form renders them
- * next to the errors, and the list page counts them.
- *
- * @module @theocompass/rules/questions
- */
-
 import { AXIS_NOT_APPLICABLE, AXIS_NUMBER, axisValueError } from './axes.js';
 import { AXIS_KEYS } from './labels.js';
 import { answerScoringPairingError } from './pairing.js';
 import { isAxisNA } from './scoring.js';
 import { didYouMean, fail, preview } from './text.js';
-
-/** The three mode flags, in display order. */
 export const MODE_FLAGS = ['include_quick', 'include_standard', 'include_deep'];
-
-/**
- * @typedef {{id?: string, answer_text?: string | null,
- *   theological_label?: string | null, description?: string | null,
- *   scoring?: Record<string, number | string | null> | null}} QuestionOption
- *
- * @typedef {{id?: string, category_code?: string | null, full_text?: string | null,
- *   priority_score?: number | string | null, include_quick?: unknown,
- *   include_standard?: unknown, include_deep?: unknown,
- *   display_order_quick?: number | string | null,
- *   display_order_standard?: number | string | null,
- *   display_order_deep?: number | string | null,
- *   options?: QuestionOption[], option_count?: number | null}} QuestionRecord
- *
- * @typedef {{categories?: string[] | Set<string> | null, modes?: string[] | null,
- *   options?: QuestionOption[]}} QuestionContext
- */
-
-/**
- * Read a stored axis value the way the exports mean it: a number in 0-100, the
- * explicit `N/A` sentinel, or nothing.
- * @param {unknown} raw Stored value.
- * @returns {number | null} The numeric weight, or null for N/A / blank.
- */
 function axisWeight(raw) {
   const text = String(raw ?? '').trim();
   if (text === '' || AXIS_NOT_APPLICABLE.test(text)) return null;
@@ -53,16 +11,6 @@ function axisWeight(raw) {
   const value = Number(text);
   return Number.isFinite(value) ? value : null;
 }
-
-/**
- * How many of the 12 axes carry a value.
- *
- * A zero is a real position on an axis, not an empty cell: the compass places a
- * tradition at an extreme just as legitimately as at the midpoint. The blank
- * cell and the malformed cell are what do not count; the `N/A` sentinel does.
- * @param {Record<string, unknown> | null | undefined} scoring Axis values.
- * @returns {number} Count in 0-12.
- */
 export function filledAxisCount(scoring) {
   if (scoring === null || typeof scoring !== 'object') return 0;
   let count = 0;
@@ -77,22 +25,9 @@ export function filledAxisCount(scoring) {
   }
   return count;
 }
-
-/**
- * Whether a scoring vector is complete: all 12 axes present and valid, whether
- * numeric (including 0) or an explicit N/A.
- * @param {Record<string, unknown> | null | undefined} scoring Axis values.
- * @returns {boolean} True when all 12 axes are answered.
- */
 export function isScoringFilled(scoring) {
   return filledAxisCount(scoring) === AXIS_KEYS.length;
 }
-
-/**
- * Normalize a mode flag to 0 / 1 / null.
- * @param {unknown} value Raw flag.
- * @returns {0 | 1 | null} Normalized flag.
- */
 function modeFlag(value) {
   if (value === true || value === 1) return 1;
   if (value === false || value === 0) return 0;
@@ -101,28 +36,9 @@ function modeFlag(value) {
   if (text === '0') return 0;
   return null;
 }
-
-/**
- * Validate one question and its answer options.
- *
- * Row convention: question-level findings use row 1; option *i* uses row
- * `i + 2` (the question is the header, the options follow). `column` is the
- * field name, so the form can put the message next to the input.
- *
- * An option with no `id` is new: the save handler inserts its zeroed
- * `answer_scoring` row in the same batch, so the pairing rule does not apply
- * to it yet, and it is reported as `scoring_missing` (a warning) instead.
- *
- * @param {QuestionRecord} record Question plus its options.
- * @param {QuestionContext} context Known category codes and mode flags.
- * @returns {{ok: boolean, errors: Array<object>, warnings: Array<object>}} Result.
- */
 export function validateQuestion(record, context) {
-  /** @type {Array<object>} */
   const errors = [];
-  /** @type {Array<object>} */
   const warnings = [];
-
   const options = Array.isArray(record?.options)
     ? record.options
     : Array.isArray(context?.options)
@@ -137,12 +53,10 @@ export function validateQuestion(record, context) {
         ? context.categories
         : new Set(context.categories);
   const categoryCodes = categories === null ? [] : [...categories];
-
   const fullText = String(record?.full_text ?? '').trim();
   if (fullText === '') {
     errors.push(fail(1, 'full_text', 'question_full_text_empty', 'question full text is empty'));
   }
-
   const categoryCode = String(record?.category_code ?? '').trim();
   if (categoryCode === '') {
     errors.push(
@@ -159,7 +73,6 @@ export function validateQuestion(record, context) {
       ),
     );
   }
-
   const priorityRaw = record?.priority_score;
   const priorityText = String(priorityRaw ?? '').trim();
   const priorityOk =
@@ -178,7 +91,6 @@ export function validateQuestion(record, context) {
       ),
     );
   }
-
   for (const flag of modes) {
     if (modeFlag(record?.[flag]) === null) {
       const raw = String(record?.[flag] ?? '').trim();
@@ -194,7 +106,6 @@ export function validateQuestion(record, context) {
       );
     }
   }
-
   const hasOptionsArray = Array.isArray(record?.options) || Array.isArray(context?.options);
   const optionCount = hasOptionsArray
     ? options.length
@@ -211,8 +122,6 @@ export function validateQuestion(record, context) {
       ),
     );
   }
-
-  /** @type {Map<string, number>} */
   const firstRowByText = new Map();
   options.forEach((option, index) => {
     const row = index + 2;
@@ -220,7 +129,6 @@ export function validateQuestion(record, context) {
     const label = String(option?.theological_label ?? '').trim();
     const id = String(option?.id ?? '').trim();
     const scoring = option?.scoring ?? null;
-
     if (text === '') {
       errors.push(
         fail(row, 'answer_text', 'answer_text_empty', `option ${index + 1} answer text is empty`),
@@ -237,7 +145,6 @@ export function validateQuestion(record, context) {
     } else {
       firstRowByText.set(text, row);
     }
-
     if (label === '') {
       errors.push(
         fail(
@@ -248,7 +155,6 @@ export function validateQuestion(record, context) {
         ),
       );
     }
-
     if (id !== '' && scoring === null) {
       const finding = answerScoringPairingError(id, false);
       errors.push(fail(row, 'answer_scoring', finding.rule, finding.message));
@@ -259,12 +165,6 @@ export function validateQuestion(record, context) {
         if (finding !== null) errors.push(fail(row, axis, finding.rule, finding.message));
       }
     }
-
-    // A new option (no id yet) gets its zeroed answer_scoring row inserted in
-    // the same batch, and an all-zero vector is a complete vector: zero is a
-    // position on the compass, not a missing value. There is nothing to warn
-    // about here.
   });
-
   return { ok: errors.length === 0, errors, warnings };
 }

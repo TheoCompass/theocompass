@@ -1,25 +1,15 @@
 import pandas as pd
-import math
 import re
 import os
 import hashlib
 import json
 import subprocess
 import sys
-
-# ==========================================
-# CONFIGURATION - Dynamic File Paths
-# ==========================================
-# Get the absolute path of the directory this script is currently in (the /scripts folder)
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
-
-# Define the paths relative to the script's location
 ROOT_DIR = os.path.join(SCRIPT_DIR, '..')
 DATA_DIR = os.path.join(ROOT_DIR, 'data')
 PRECOMP_DIR = os.path.join(ROOT_DIR, 'precomputed')
 MIGRATIONS_DIR = os.path.join(ROOT_DIR, 'theocompass-api', 'migrations')
-
-# Build the absolute paths for every required file
 FILES = {
     'questions': os.path.join(DATA_DIR, 'TheoCompass (v2.0) - QUESTION_MASTER.csv'),
     'answers': os.path.join(DATA_DIR, 'TheoCompass (v2.0) - Unified Answer Scoring Matrix.csv'),
@@ -27,24 +17,26 @@ FILES = {
     'hidden_dims': os.path.join(DATA_DIR, 'TheoCompass (v2.0) - Hidden Dimensions.csv'), # Fixed filename spacing
     'sequence': os.path.join(DATA_DIR, 'TheoCompass (v2.0) - QUIZ_SEQUENCE.csv'),
     'families': os.path.join(DATA_DIR, 'TheoCompass (v2.0) - FAMILIES.csv'),
-    
-    # This one comes from the Node.js output!
     'mode_summary': os.path.join(PRECOMP_DIR, 'denomination_mode_summary.csv')
 }
-
-# Drop the final seed file directly into the API folder for Wrangler
 OUTPUT_FILE = os.path.join(ROOT_DIR, 'theocompass-api', 'seed.sql')
-
-# --- axis validation ----------------------------------------------------------
-#
-# The axis-value rule lives in shared/rules/axes.js: a cell is a number in 0-100
-# or the explicit `N/A` sentinel, and anything else is an error. Re-implementing
-# it here is how the seed path drifted from the exports, so the seeder calls the
-# rule instead. `keep_default_na=False` matters: pandas turns the literal "N/A"
-# into NaN by default, which would hide exactly the sentinel the rule defines.
-
+dim_cols = {
+    'Theol_Cons_Lib': 'theol_cons_lib', 'Social_Cons_Lib': 'social_cons_lib',
+    'Counter_Pro_Modernity': 'counter_pro_modern', 'Supernatural_Natural': 'super_nat',
+    'Cultural_Sep_Eng': 'cult_sep_eng', 'Clerical_Egal': 'cleric_egal',
+    'Divine_Human_Agency': 'div_hum_agency', 'Communal_Individual': 'commun_indiv',
+    'Liturgical_Spontaneous': 'liturg_spont', 'Sacramental_Functional': 'sacram_funct',
+    'Literal_Critical': 'literal_crit', 'Intellectual_Experiential': 'intellect_exper'
+}
+score_cols = {
+    'Theol_Cons_Lib': 'theol_cons_lib', 'Social_Cons_Lib': 'social_cons_lib',
+    'Counter_Pro_Modern': 'counter_pro_modern', 'Super_Nat': 'super_nat',
+    'Cult_Sep_Eng': 'cult_sep_eng', 'Cleric_Egal': 'cleric_egal',
+    'Div_Hum_Agency': 'div_hum_agency', 'Commun_Indiv': 'commun_indiv',
+    'Liturg_Spont': 'liturg_spont', 'Sacram_Funct': 'sacram_funct',
+    'Literal_Crit': 'literal_crit', 'Intellect_Exper': 'intellect_exper'
+}
 RULES_MODULE = 'shared/rules/index.js'
-
 AXIS_VALIDATOR_JS = """
 import { readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
@@ -57,37 +49,9 @@ for (const cell of payload.cells) {
 }
 process.stdout.write(JSON.stringify(findings));
 """
-
-# file -> {csv column: canonical axis key}
 AXIS_COLUMNS = {
-    FILES['hidden_dims']: {
-        'Theol_Cons_Lib': 'theol_cons_lib',
-        'Social_Cons_Lib': 'social_cons_lib',
-        'Counter_Pro_Modernity': 'counter_pro_modern',
-        'Supernatural_Natural': 'super_nat',
-        'Cultural_Sep_Eng': 'cult_sep_eng',
-        'Clerical_Egal': 'cleric_egal',
-        'Divine_Human_Agency': 'div_hum_agency',
-        'Communal_Individual': 'commun_indiv',
-        'Liturgical_Spontaneous': 'liturg_spont',
-        'Sacramental_Functional': 'sacram_funct',
-        'Literal_Critical': 'literal_crit',
-        'Intellectual_Experiential': 'intellect_exper',
-    },
-    FILES['answers']: {
-        'Theol_Cons_Lib': 'theol_cons_lib',
-        'Social_Cons_Lib': 'social_cons_lib',
-        'Counter_Pro_Modern': 'counter_pro_modern',
-        'Super_Nat': 'super_nat',
-        'Cult_Sep_Eng': 'cult_sep_eng',
-        'Cleric_Egal': 'cleric_egal',
-        'Div_Hum_Agency': 'div_hum_agency',
-        'Commun_Indiv': 'commun_indiv',
-        'Liturg_Spont': 'liturg_spont',
-        'Sacram_Funct': 'sacram_funct',
-        'Literal_Crit': 'literal_crit',
-        'Intellect_Exper': 'intellect_exper',
-    },
+    FILES['hidden_dims']: dim_cols,
+    FILES['answers']: score_cols,
     FILES['mode_summary']: {
         'Theol_Cons_Lib_avg': 'theol_cons_lib',
         'Social_Cons_Lib_avg': 'social_cons_lib',
@@ -103,8 +67,6 @@ AXIS_COLUMNS = {
         'Intellect_Exper_avg': 'intellect_exper',
     },
 }
-
-
 def axis_cells():
     """Every axis cell in the master data, as raw text plus a file:row:column label."""
     cells = []
@@ -120,8 +82,6 @@ def axis_cells():
                         'where': f'{os.path.relpath(path, ROOT_DIR)}:{offset}:{csv_col}',
                     })
     return cells
-
-
 def validate_axis_cells(cells):
     """Run shared/rules/axes.js over the cells; returns the findings."""
     if not cells:
@@ -136,22 +96,17 @@ def validate_axis_cells(cells):
     if result.returncode != 0:
         raise SystemExit('the axis rule failed to run: ' + (result.stderr.strip() or result.stdout.strip()))
     return json.loads(result.stdout or '[]')
-
-
 def report_axis_findings(findings):
     """Print every finding and stop; a bad cell must never reach seed.sql."""
     print(f'❌ {len(findings)} axis cell(s) are invalid; seed.sql was not written.', file=sys.stderr)
     for finding in findings:
         print(f"  {finding['where']} — {finding['rule']}: {finding['message']}", file=sys.stderr)
     sys.exit(1)
-
 def clean_str(val):
     if pd.isna(val):
         return 'NULL'
-    # Escape single quotes for SQL
     cleaned = str(val).strip().replace("'", "''")
     return f"'{cleaned}'"
-
 def clean_num(val):
     if pd.isna(val) or val == 'N/A' or str(val).strip() == '':
         return 'NULL'
@@ -159,7 +114,6 @@ def clean_num(val):
         return str(float(val))
     except ValueError:
         return 'NULL'
-
 def parse_members(val):
     """Parse textual membership estimates into a REAL for SQL.
 
@@ -189,7 +143,6 @@ def parse_members(val):
     else:
         value = low * mult
     return str(float(value))
-
 def parse_cert(val):
     """Map a textual Certainty value to the 0-3 scale used by the API engine."""
     if pd.isna(val):
@@ -204,8 +157,6 @@ def parse_cert(val):
     if 'leaning' in s:
         return 1
     return 0
-
-
 def compute_dataset_version():
     """Deterministic version = YYYY.MM.DD-<short hash>.
 
@@ -230,8 +181,6 @@ def compute_dataset_version():
             with open(p, 'rb') as fh:
                 h.update(fh.read())
     return f"{datetime.utcnow().strftime('%Y.%m.%d')}-{h.hexdigest()[:8]}"
-
-
 def backfill_selected_options_sql():
     """0010's selected-option backfill, extracted so there is exactly one copy.
 
@@ -255,8 +204,6 @@ def backfill_selected_options_sql():
         )
     header = "-- BACKFILL: selected-option ids (extracted verbatim from migrations/0010)"
     return header + "\n" + match.group(1).rstrip() + "\n"
-
-
 def main(check_only=False):
     cells = axis_cells()
     findings = validate_axis_cells(cells)
@@ -267,342 +214,19 @@ def main(check_only=False):
         print('✅ --check-only: seed.sql left untouched.')
         return
     print("🚀 Starting SQL Seed Generation...")
-    sql_statements = []
-
-    # 0. Create Database Schemas
-    print("Generating Schema Creation Statements...")
-    sql_statements.append("-- ==========================================")
-    sql_statements.append("-- RESET AND INSERT ROWS (schema lives in migrations/)")
-    sql_statements.append("-- ==========================================")
-    
-    # Schema is owned by migrations/0011_reference_schema.sql. The seed replaces
-    # rows only: it emits no DROP and no CREATE, so re-seeding can never destroy
-    # a column a migration added — the class of bug where 0010's
-    # answer_option_id/answer_option_ids columns vanished on every seed while D1
-    # still recorded 0010 as applied, so the migration never re-ran.
-    #
-    # Children before parents. No foreign keys are declared in D1, so this order
-    # is for determinism and copy-paste safety, not constraint order.
-    sql_statements.append("-- 1. Clear reference rows (schema lives in migrations/)")
-    for table in (
-        "denomination_selected_options",
-        "denomination_answers",
-        "denomination_compass_coordinates",
-        "answer_scoring",
-        "hidden_dimensions",
-        "answer_options",
-        "questions",
-        "denominations",
-        "denomination_families",
-        "app_meta",
-    ):
-        sql_statements.append(f"DELETE FROM {table};")
-
-    # 0.6 Dataset version stamp (used by API responses + feedback/report tagging)
-    dataset_version = compute_dataset_version()
-    sql_statements.append(
-        f"INSERT OR REPLACE INTO app_meta (key, value) VALUES ('dataset_version', {clean_str(dataset_version)});"
-    )
-
-    # 1. Denominations & Families
-    print("Processing Denominations...")
-    df_denoms = pd.read_csv(FILES['doctrines'], sep='\t')
-    sql_statements.append("-- ==========================================")
-    sql_statements.append("-- TABLE: denominations")
-    sql_statements.append("-- ==========================================")
-    for _, row in df_denoms.iterrows():
-        d_id = clean_str(row['Denomination_ID'])
-        name = clean_str(row['Denomination_Name'])
-        family = clean_str(row.get('Denomination_Family'))
-        year = clean_str(row.get('Founded_Year'))
-        region = clean_str(row.get('Region_Origin'))
-        desc = clean_str(row.get('Description'))
-
-        # 0.5: activity + membership (Est_Members_Global === 0 => inactive/unknown)
-        active_raw = str(row.get('Is_Active', '')).strip().upper()
-        is_active_sql = '1' if active_raw in ('TRUE', 'YES', '1') else '0'
-        members_sql = parse_members(row.get('Est_Members_Global'))
-        
-        sql = f"INSERT OR REPLACE INTO denominations (id, name, family, founded_year, region_origin, description, is_active, est_members_global) VALUES ({d_id}, {name}, {family}, {year}, {region}, {desc}, {is_active_sql}, {members_sql});"
-        sql_statements.append(sql)
-
-    print("Processing Families...")
-    # Add to file paths at the top: 'families': os.path.join(DATA_DIR, 'TheoCompass v2.0 - FAMILIES.csv')
-    df_families = pd.read_csv(FILES['families'])
-    
-    sql_statements.append("-- TABLE denomination_families")
-    
-    for _, row in df_families.iterrows():
-        name = clean_str(row['Family_Name'])
-        century = clean_str(row.get('Founded_Century'))
-        region = clean_str(row.get('Region_Origin'))
-        members = clean_str(row.get('Est_Members_Global'))
-        desc = clean_str(row.get('Description'))
-        
-        sql = f"INSERT OR REPLACE INTO denomination_families (family_name, century, region_origin, approx_members, description) VALUES ({name}, {century}, {region}, {members}, {desc});"
-        sql_statements.append(sql)
-
-    # 2. Questions (Merged with Sequence)
-    print("Processing Questions and Quiz Sequence...")
-    df_q = pd.read_csv(FILES['questions'])
-    df_seq = pd.read_csv(FILES['sequence'])
-    
-    # Merge on Question_ID
-    df_merged_q = pd.merge(df_q, df_seq, on='Question_ID', how='left')
-    
-    sql_statements.append("\n-- ==========================================")
-    sql_statements.append("-- TABLE: questions (with sequence)")
-    sql_statements.append("-- ==========================================")
-    for _, row in df_merged_q.iterrows():
-        q_id = clean_str(row['Question_ID'])
-        
-        # Grab from the master side (_x)
-        cat = clean_str(row['Category_Code_x'])
-        score = clean_num(row['Priority_Score_x'])
-        
-        text_col = 'Full_Question_x' if 'Full_Question_x' in row else 'Full_Question'
-        text = clean_str(row[text_col])
-        
-        # Sequence data (from QUIZ_SEQUENCE) - FIX IS HERE
-        # We strip strings and check for 'TRUE'. If it matches, we output the integer 1. Otherwise 0.
-        
-        val_quick = str(row.get('Include_Quick')).strip().upper()
-        inc_quick = 1 if val_quick == 'TRUE' else 0
-        ord_quick = clean_num(row.get('Display_Order_Quick'))
-        
-        val_std = str(row.get('Include_Standard')).strip().upper()
-        inc_std = 1 if val_std == 'TRUE' else 0
-        ord_std = clean_num(row.get('Display_Order_Standard'))
-        
-        val_deep = str(row.get('Include_Deep')).strip().upper()
-        inc_deep = 1 if val_deep == 'TRUE' else 0
-        ord_deep = clean_num(row.get('Display_Order_Deep'))
-        
-        sql = f"""INSERT OR REPLACE INTO questions 
-        (id, category_code, priority_score, full_text, include_quick, display_order_quick, include_standard, display_order_standard, include_deep, display_order_deep) 
-        VALUES ({q_id}, {cat}, {score}, {text}, {inc_quick}, {ord_quick}, {inc_std}, {ord_std}, {inc_deep}, {ord_deep});"""
-        
-        sql_statements.append(sql.replace('\n', ' '))
-
-
-
-    # 3. Answer Options
-    print("Processing Answer Options...")
-    df_ans = pd.read_csv(FILES['answers'])
-    sql_statements.append("\n-- ==========================================")
-    sql_statements.append("-- TABLE: answer_options")
-    sql_statements.append("-- ==========================================")
-    for _, row in df_ans.iterrows():
-        a_id = clean_str(row['Answer_ID'])
-        q_id = clean_str(row['Question_ID'])
-        ans_text = clean_str(row['Answer'])
-        label = clean_str(row['Theological_Label'])
-        desc = clean_str(row['Full_Description'])
-        
-        sql = f"INSERT OR REPLACE INTO answer_options (id, question_id, answer_text, theological_label, description) VALUES ({a_id}, {q_id}, {ans_text}, {label}, {desc});"
-        sql_statements.append(sql)
-
-    # 4. Denomination Answers & Selected Options (Splits)
-    print("Processing Denomination Answers...")
-    sql_statements.append("\n-- ==========================================")
-    sql_statements.append("-- TABLES: denomination_answers & selected_options")
-    sql_statements.append("-- ==========================================")
-    
-    # We only process columns that end with _Answer, _Certainty, _Tolerance.
-    # Sorted, not a bare set: set iteration order is hash-randomised per process,
-    # so the same master data used to produce a different seed.sql every run.
-    q_ids = set()
-    for col in df_denoms.columns:
-        if col.endswith('_Answer'):
-            q_ids.add(col.replace('_Answer', ''))
-
-    # 0.3: accumulate per-denomination certainty to derive a certainty_score coordinate
-    cert_totals = {}
-    cert_counts = {}
-
-    for _, row in df_denoms.iterrows():
-        d_id = clean_str(row['Denomination_ID'])
-        
-        for q_id in sorted(q_ids):
-            ans_col = f"{q_id}_Answer"
-            cert_col = f"{q_id}_Certainty"
-            tol_col = f"{q_id}_Tolerance"
-
-            raw_answer = ''
-            if ans_col in row and not pd.isna(row[ans_col]):
-                raw_answer = str(row[ans_col]).strip()
-                if raw_answer == 'nan':
-                    raw_answer = ''
-            cert_text = '' if pd.isna(row.get(cert_col)) else str(row.get(cert_col)).strip()
-            tol_text = '' if pd.isna(row.get(tol_col)) else str(row.get(tol_col)).strip()
-            # A blank answer with a judgement pair is a stored silence: it keeps
-            # its denomination_answers row (certainty + tolerance) and has no
-            # selected option. Only the two canonical pairs are valid.
-            is_silence = raw_answer == '' and (cert_text != '' or tol_text != '')
-            if raw_answer == '' and not is_silence:
-                continue
-            if is_silence and (cert_text, tol_text) not in (('Not Sure', 'Discerning'), ('Certain', 'Opposed')):
-                # Committed legacy workbook cells whose labels are not a
-                # canonical silence pair are flagged and skipped, never seeded.
-                print('WARNING: %s %s: blank answer carries %r / %r, not a canonical silence pair; skipped'
-                      % (d_id, q_id, cert_text, tol_text))
-                continue
-
-            certainty = clean_str(row.get(cert_col))
-            tolerance = clean_str(row.get(tol_col))
-            sql_q_id = clean_str(q_id)
-
-            cert_val = parse_cert(row.get(cert_col))
-            if cert_val is not None:
-                _dn = str(row['Denomination_ID']).strip()
-                cert_totals[_dn] = cert_totals.get(_dn, 0) + cert_val
-                cert_counts[_dn] = cert_counts.get(_dn, 0) + 1
-            
-            # Insert main answer record
-            sql_ans = f"INSERT OR REPLACE INTO denomination_answers (denomination_id, question_id, certainty, tolerance) VALUES ({d_id}, {sql_q_id}, {certainty}, {tolerance});"
-            sql_statements.append(sql_ans)
-
-            if is_silence:
-                continue
-            
-            # Handle splits (separated by |)
-            splits = [s.strip() for s in raw_answer.split('|')]
-            for split_ans in splits:
-                clean_split = clean_str(split_ans)
-                sql_split = f"INSERT OR REPLACE INTO denomination_selected_options (denomination_id, question_id, answer_text) VALUES ({d_id}, {sql_q_id}, {clean_split});"
-                sql_statements.append(sql_split)
-
-    # 4b. Re-derive answer_option_id / answer_option_ids after the rows are replaced.
-    # The block is 0010's own, extracted from the migration rather than copied here.
-    sql_statements.append(backfill_selected_options_sql())
-
-    # 0.3: finalize per-denomination certainty coordinate (0-100 scale)
-    certainty_lookup = {}
-    for _dn, _tot in cert_totals.items():
-        _cnt = cert_counts.get(_dn, 0)
-        if _cnt > 0:
-            certainty_lookup[_dn] = round((_tot / _cnt) * (100.0 / 3.0), 1)
-
-    # 5. Precomputed Compass Coordinates (Materialized View)
-    print("Processing Scattermap Coordinates...")
-    df_mode = pd.read_csv(FILES['mode_summary'])
-    sql_statements.append("\n-- ==========================================")
-    sql_statements.append("-- TABLE: denomination_compass_coordinates")
-    sql_statements.append("-- ==========================================")
-    
-    # Build family lookup from the already-loaded denominations dataframe
-    family_lookup = dict(zip(
-        df_denoms['Denomination_ID'].astype(str).str.strip(),
-        df_denoms['Denomination_Family'].fillna('Unknown').astype(str).str.strip()
-    ))
-
-    for _, row in df_mode.iterrows():
-        d_id = clean_str(row['Denomination_ID'])
-        mode = clean_str(row['Mode'])
-        
-        # Resolve family from denominations table
-        raw_denom_id = str(row['Denomination_ID']).strip()
-        family = clean_str(family_lookup.get(raw_denom_id, 'Unknown'))
-        
-        tol_score = clean_num(row['ToleranceScore'])
-        # 0.3: per-mode certainty comes from the precompute engine (priority-weighted),
-        # mirroring how ToleranceScore is sourced. Falls back to the legacy global
-        # plain-mean lookup only if an older mode_summary without the column is used.
-        if 'CertaintyScore' in df_mode.columns:
-            cert_score = clean_num(row['CertaintyScore'])
-        else:
-            cert_score = clean_num(certainty_lookup.get(raw_denom_id))
-        
-        # Dimensions
-        tcl = clean_num(row['Theol_Cons_Lib_avg'])
-        scl = clean_num(row['Social_Cons_Lib_avg'])
-        cpm = clean_num(row['Counter_Pro_Modern_avg'])
-        sn = clean_num(row['Super_Nat_avg'])
-        cse = clean_num(row['Cult_Sep_Eng_avg'])
-        ce = clean_num(row['Cleric_Egal_avg'])
-        dha = clean_num(row['Div_Hum_Agency_avg'])
-        ci = clean_num(row['Commun_Indiv_avg'])
-        ls = clean_num(row['Liturg_Spont_avg'])
-        sf = clean_num(row['Sacram_Funct_avg'])
-        lc = clean_num(row['Literal_Crit_avg'])
-        ie = clean_num(row['Intellect_Exper_avg'])
-        
-        sql = (
-            f"INSERT OR REPLACE INTO denomination_compass_coordinates "
-            f"(denomination_id, mode, family, tolerance_score, certainty_score, theol_cons_lib_avg, social_cons_lib_avg, "
-            f"counter_pro_modern_avg, super_nat_avg, cult_sep_eng_avg, cleric_egal_avg, div_hum_agency_avg, "
-            f"commun_indiv_avg, liturg_spont_avg, sacram_funct_avg, literal_crit_avg, intellect_exper_avg) "
-            f"VALUES ({d_id}, {mode}, {family}, {tol_score}, {cert_score}, {tcl}, {scl}, {cpm}, {sn}, {cse}, {ce}, {dha}, {ci}, {ls}, {sf}, {lc}, {ie});"
-        )
-        sql_statements.append(sql)
-
-
-    # 6. Hidden Dimensions
-    print("Processing Hidden Dimensions...")
-    df_dims = pd.read_csv(FILES['hidden_dims'])
-    sql_statements.append("\n-- ==========================================")
-    sql_statements.append("-- TABLE: hidden_dimensions")
-    sql_statements.append("-- ==========================================")
-    
-    # Map verbose CSV headers to standard database column names
-    dim_cols = {
-        'Theol_Cons_Lib': 'theol_cons_lib', 'Social_Cons_Lib': 'social_cons_lib',
-        'Counter_Pro_Modernity': 'counter_pro_modern', 'Supernatural_Natural': 'super_nat',
-        'Cultural_Sep_Eng': 'cult_sep_eng', 'Clerical_Egal': 'cleric_egal',
-        'Divine_Human_Agency': 'div_hum_agency', 'Communal_Individual': 'commun_indiv',
-        'Liturgical_Spontaneous': 'liturg_spont', 'Sacramental_Functional': 'sacram_funct',
-        'Literal_Critical': 'literal_crit', 'Intellectual_Experiential': 'intellect_exper'
-    }
-    
-    for _, row in df_dims.iterrows():
-        q_id = clean_str(row['Question_ID'])
-        cols = ['question_id']
-        vals = [q_id]
-        
-        for csv_col, db_col in dim_cols.items():
-            if csv_col in row and not pd.isna(row[csv_col]):
-                cols.append(db_col)
-                vals.append(clean_num(row[csv_col]))
-                
-        sql = f"INSERT OR REPLACE INTO hidden_dimensions ({', '.join(cols)}) VALUES ({', '.join(vals)});"
-        sql_statements.append(sql)
-
-
-    # 7. Answer Scoring Matrix (Dimensions)
-    print("Processing Answer Scoring Matrix...")
-    df_scores = pd.read_csv(FILES['answers'])
-    sql_statements.append("\n-- ==========================================")
-    sql_statements.append("-- TABLE: answer_scoring")
-    sql_statements.append("-- ==========================================")
-    
-    score_cols = {
-        'Theol_Cons_Lib': 'theol_cons_lib', 'Social_Cons_Lib': 'social_cons_lib',
-        'Counter_Pro_Modern': 'counter_pro_modern', 'Super_Nat': 'super_nat',
-        'Cult_Sep_Eng': 'cult_sep_eng', 'Cleric_Egal': 'cleric_egal',
-        'Div_Hum_Agency': 'div_hum_agency', 'Commun_Indiv': 'commun_indiv',
-        'Liturg_Spont': 'liturg_spont', 'Sacram_Funct': 'sacram_funct',
-        'Literal_Crit': 'literal_crit', 'Intellect_Exper': 'intellect_exper'
-    }
-    
-    for _, row in df_scores.iterrows():
-        a_id = clean_str(row['Answer_ID'])
-        cols = ['answer_id']
-        vals = [a_id]
-        
-        for csv_col, db_col in score_cols.items():
-            if csv_col in row and not pd.isna(row[csv_col]) and str(row[csv_col]).strip() != 'N/A':
-                cols.append(db_col)
-                vals.append(clean_num(row[csv_col]))
-                
-        sql = f"INSERT OR REPLACE INTO answer_scoring ({', '.join(cols)}) VALUES ({', '.join(vals)});"
-        sql_statements.append(sql)
-
-
-    # Write output
+    from generate_sql_seed_sections import build_statements
+    sql_statements = build_statements({
+        'files': FILES,
+        'clean_str': clean_str,
+        'clean_num': clean_num,
+        'parse_members': parse_members,
+        'parse_cert': parse_cert,
+        'axis_columns': AXIS_COLUMNS,
+        'dataset_version': compute_dataset_version(),
+        'backfill': backfill_selected_options_sql(),
+    })
     with open(OUTPUT_FILE, 'w', encoding='utf-8') as f:
         f.write('\n'.join(sql_statements))
-        
     print(f"\n✅ Success! Wrote {len(sql_statements)} SQL statements to {OUTPUT_FILE}")
-
 if __name__ == '__main__':
     main(check_only='--check-only' in sys.argv[1:])

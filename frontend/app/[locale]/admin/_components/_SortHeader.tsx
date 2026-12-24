@@ -1,18 +1,6 @@
 "use client";
-
 import { ArrowDown, ArrowUp, ChevronsUpDown } from "lucide-react";
-
-/**
- * One sortable column head.
- *
- * Sorting belongs to the table, not to a select above it: a reader who wants to
- * order by validation clicks the word "Validation". The state lives in the URL
- * (`sort` and `dir`) so opening a record and coming back keeps the order, and
- * `aria-sort` tells a screen reader which column is doing the work.
- */
-
 export type SortDir = "asc" | "desc";
-
 export function SortHeader({
   label,
   column,
@@ -33,7 +21,6 @@ export function SortHeader({
   const active = sort === column;
   const ariaSort = active ? (dir === "asc" ? "ascending" : "descending") : "none";
   const Icon = active ? (dir === "asc" ? ArrowUp : ArrowDown) : ChevronsUpDown;
-
   return (
     <th
       scope="col"

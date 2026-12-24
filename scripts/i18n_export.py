@@ -10,14 +10,11 @@ Usage:
     python3 scripts/i18n_export.py --locale zh-Hans --group roadmap --group home
     python3 scripts/i18n_export.py --locale zh-Hans --out /tmp/zh-Hans.csv
 """
-
 from __future__ import annotations
-
 import argparse
 import csv
 import sys
 from pathlib import Path
-
 from i18n_catalog import (
     EN_PATH,
     SOURCE_LOCALE,
@@ -29,8 +26,6 @@ from i18n_catalog import (
     load_meta,
     validate_locale,
 )
-
-
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--locale", required=True, help="target locale, e.g. zh-Hans")
@@ -42,7 +37,6 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument("--out", help="CSV to write (default: data/i18n/<locale>.csv)")
     args = parser.parse_args(argv)
-
     locale = validate_locale(args.locale)
     en_flat = load_flat(EN_PATH)
     locale_flat = load_locale(locale)
@@ -55,7 +49,6 @@ def main(argv: list[str] | None = None) -> int:
             print(f"unknown group(s): {', '.join(unknown)}", file=sys.stderr)
             print(f"known groups: {', '.join(sorted(known))}", file=sys.stderr)
             return 2
-
     rows = export_rows(en_flat, locale_flat, hashes, groups=groups, context=load_context())
     out = Path(args.out) if args.out else csv_path(locale)
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -66,7 +59,6 @@ def main(argv: list[str] | None = None) -> int:
             writer.writerow(
                 [row["key"], row["group"], row["english"], row["translation"], row["status"], row["context"]]
             )
-
     counts = {"new": 0, "translated": 0, "stale": 0}
     for row in rows:
         counts[row["status"]] += 1
@@ -80,7 +72,5 @@ def main(argv: list[str] | None = None) -> int:
     )
     print("  translation column: " + locale)
     return 0
-
-
 if __name__ == "__main__":
     raise SystemExit(main())

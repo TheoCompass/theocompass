@@ -1,28 +1,9 @@
 "use client";
-
 import { useState } from "react";
 import { CircleHelp } from "lucide-react";
 import { DIALOG_BUTTON, Dialog } from "../../_components/_Dialog";
-
-/**
- * The one explanation the results filters get.
- *
- * "Active only" and "Families" are each two words of jargon doing real work --
- * one hides the traditions that no longer exist, the other ranks families by the
- * average of their members -- and neither can say so inside a toggle that has to
- * stay two words wide. The explanation therefore sits behind one control in the
- * same row, next to the thing it explains, rather than as a paragraph under the
- * filters: a permanent paragraph would either be skimmed or would push the
- * results down to make room for a note most readers never need.
- *
- * It is a labelled trigger, not a bare icon button: at `2xs` in a `py-2` row an
- * icon on its own is easy to miss and impossible to name out loud. The dialog is
- * the shared one, so Escape, the scrim, focus return and the scroll freeze are
- * already handled.
- */
 export function FiltersHelpButton({ quickMode }: { quickMode: boolean }) {
   const [open, setOpen] = useState(false);
-
   return (
     <>
       <button

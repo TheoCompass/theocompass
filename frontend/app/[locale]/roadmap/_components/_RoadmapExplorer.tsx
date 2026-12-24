@@ -1,5 +1,4 @@
 "use client";
-
 import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
 import { useTranslations } from "next-intl";
 import { AlertTriangle, Lock, MessageSquare, RotateCcw } from "lucide-react";
@@ -24,19 +23,7 @@ import { SiteHeader } from "../../_components/_SiteHeader";
 import { SiteFooter } from "../../_components/_SiteFooter";
 import { Button, ButtonLink } from "../../_components/_Button";
 import { FilterPills } from "../../_components/_FilterPills";
-
-/**
- * The roadmap page's one client component.
- *
- * It fetches `GET /api/roadmap` on mount rather than rendering on the server,
- * because the page is also the editor: a moderator changes a status in place and
- * every count on the page has to move with it. Everything below the header is
- * the same data — the summary, the filters, the phase cards and their tasks are
- * all derived from one `RoadmapData`, so they cannot disagree.
- */
-
 type Filter = "all" | RoadmapStatus;
-
 function Summary({
   data,
   filter,
@@ -51,7 +38,6 @@ function Summary({
   const { totals } = data;
   const byStatus = totals.byStatus;
   const live = byStatus.implemented_live;
-
   const options: Array<{ value: Filter; label: string; count: number }> = [
     { value: "all", label: t("status_all"), count: totals.tasks },
     ...ROADMAP_STATUS_ORDER.map((status) => ({
@@ -60,7 +46,6 @@ function Summary({
       count: byStatus[status],
     })),
   ];
-
   return (
     <section aria-label={a11y("roadmap_summary")} className="card mt-6 p-4 md:p-5">
       <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
@@ -110,20 +95,13 @@ function Summary({
     </section>
   );
 }
-
 export function RoadmapExplorer() {
   const t = useTranslations("roadmap");
   const chrome = useTranslations("site_chrome");
   const common = useTranslations("common");
   const [data, setData] = useState<RoadmapData | null>(null);
   const [loading, setLoading] = useState(true);
-  /**
-   * A heading and a body rather than one string: the free-tier quota outage is
-   * a whole-site pause, not a broken roadmap, and it deserves to say so.
-   */
   const [error, setError] = useState<{ heading: string; message: string } | null>(null);
-  // Filters are links to a view of the roadmap, so they live in the URL. The
-  // server snapshot is "all"; the client snapshot is the status query.
   const statusParam = useSyncExternalStore(
     (onChange) => {
       window.addEventListener("popstate", onChange);
@@ -137,7 +115,6 @@ export function RoadmapExplorer() {
     ROADMAP_STATUS_ORDER.includes(statusParam as RoadmapStatus)
       ? (statusParam as Filter)
       : "all";
-
   const changeFilter = (next: Filter) => {
     const url = new URL(window.location.href);
     if (next === "all") url.searchParams.delete("status");
@@ -148,15 +125,12 @@ export function RoadmapExplorer() {
   const [modCode, setModCode] = useState<string | null>(null);
   const [savingId, setSavingId] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
-
   const load = useCallback(async () => {
     setLoading(true);
     setError(null);
     try {
       setData(await fetchRoadmap());
     } catch (err) {
-      // The API already turned a depleted allowance into a D1LimitError; saying
-      // "could not load the roadmap" would blame the wrong thing entirely.
       setError(
         isD1LimitError(err)
           ? { heading: D1_LIMIT_HEADING, message: d1LimitMessage(err) }
@@ -169,34 +143,24 @@ export function RoadmapExplorer() {
       setLoading(false);
     }
   }, [t]);
-
   useEffect(() => {
     void load();
   }, [load]);
-
-  // sessionStorage, not localStorage: the code survives a reload but not the tab.
-  // It is a speed bump for shared statuses, so it is not worth keeping longer.
-  // The key lives in `lib/mod-code.ts` because the feedback queue reads the same
-  // one -- unlock either page and the other stops asking.
   useEffect(() => {
     const stored = readModCode();
     if (stored) setModCode(stored);
   }, []);
-
   const lock = useCallback(() => {
     setModCode(null);
     setNotice(null);
     forgetModCode();
   }, []);
-
   const changeStatus = async (taskId: string, status: RoadmapStatus) => {
     if (!data || !modCode) return;
-
     const previous = data;
     setData(withTaskStatus(data, taskId, status));
     setSavingId(taskId);
     setNotice(null);
-
     try {
       await updateRoadmapTask(taskId, status, modCode);
     } catch (err) {
@@ -208,7 +172,6 @@ export function RoadmapExplorer() {
       setSavingId(null);
     }
   };
-
   const visiblePhases = data
     ? data.phases.filter((phase) =>
         filter === "all"
@@ -216,7 +179,6 @@ export function RoadmapExplorer() {
           : phase.tasks.some((task) => task.status === filter)
       )
     : [];
-
   return (
     <div className="flex min-h-screen flex-col bg-paper font-sans text-ink">
       <SiteHeader section={chrome("nav_roadmap")} current="/roadmap" />
@@ -319,7 +281,6 @@ export function RoadmapExplorer() {
                   milestone.phases.includes(phase.index)
                 );
                 if (cards.length === 0) return null;
-
                 const sortedPhases = [...milestone.phases].sort((a, b) => a - b);
                 const rangeLabel =
                   sortedPhases.length === 0
@@ -331,7 +292,6 @@ export function RoadmapExplorer() {
                           to: sortedPhases[sortedPhases.length - 1],
                         });
                 const milestoneLabel = t(`milestone_${milestone.key}`);
-
                 return (
                   <section key={milestone.key} aria-label={milestoneLabel}>
                     <SectionIntro

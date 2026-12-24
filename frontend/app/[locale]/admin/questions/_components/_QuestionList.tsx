@@ -1,5 +1,4 @@
 "use client";
-
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Link, usePathname, useRouter } from "../../../../../i18n/navigation";
 import { useSearchParams } from "next/navigation";
@@ -20,243 +19,24 @@ import { AdminGate } from "../../denominations/_components/_AdminGate";
 import { AdminPager } from "../../_components/_AdminPager";
 import { SortHeader, type SortDir } from "../../_components/_SortHeader";
 import {
-  FilterBar,
   FilterChips,
-  FilterInput,
-  FilterSelect,
   readFilter,
   writeFilter,
 } from "../../_components/_TableFilters";
-
-/**
- * The question index: one row per question, with the validation column the
- * worker computes from shared/rules on load.
- *
- * The filters are the slice 2 work queues: `needs-scoring` is the slice 3
- * backlog (an option whose 12 axes are all still 0) and `missing-options`
- * finds a question that cannot be a choice yet. The API caps the list at 200
- * rows; the presets narrow the request and the column filters narrow the
- * loaded rows.
- */
-
-const PAGE_SIZE = 20;
-
-const FILTERS: Array<{ value: QuestionFilter; label: string }> = [
-  { value: "all", label: "All" },
-  { value: "quick", label: "Quick" },
-  { value: "standard", label: "Standard" },
-  { value: "deep", label: "Deep" },
-  { value: "needs-scoring", label: "Needs scoring" },
-  { value: "missing-options", label: "Missing options" },
-  { value: "errors", label: "Errors" },
-];
-
-const FILTER_KEYS = [
-  "qid",
-  "q",
-  "category",
-  "priority",
-  "modes",
-  "options",
-  "scoring",
-  "validation",
-] as const;
-
-type ColumnKey = (typeof FILTER_KEYS)[number];
-
-const CHIP_LABELS: Record<ColumnKey, string> = {
-  qid: "Id",
-  q: "Question",
-  category: "Category",
-  priority: "Priority",
-  modes: "Modes",
-  options: "Options",
-  scoring: "Scoring",
-  validation: "Validation",
-};
-
-const CHIP_VALUES: Partial<Record<ColumnKey, Record<string, string>>> = {
-  modes: { quick: "Quick", standard: "Standard", deep: "Deep" },
-  options: { none: "None", some: "1 or more" },
-  scoring: { complete: "Complete", incomplete: "Incomplete", unscored: "Unscored" },
-  validation: { errors: "Errors", warnings: "Warnings", clean: "Clean" },
-};
-
-function parsePreset(value: string | null): QuestionFilter {
-  return FILTERS.some((option) => option.value === value)
-    ? (value as QuestionFilter)
-    : "all";
-}
-
-function matchesColumnFilters(row: QuestionSummary, filters: Record<ColumnKey, string>) {
-  const id = filters.qid.toLowerCase();
-  if (id !== "" && !row.id.toLowerCase().includes(id)) return false;
-
-  const text = filters.q.toLowerCase();
-  if (text !== "" && !row.full_text.toLowerCase().includes(text)) return false;
-
-  if (filters.category !== "" && row.category_code !== filters.category) return false;
-
-  if (filters.priority !== "") {
-    const floor = Number(filters.priority);
-    if (Number.isFinite(floor) && (row.priority_score === null || row.priority_score < floor)) {
-      return false;
-    }
-  }
-
-  if (filters.modes !== "" && !row.modes[filters.modes as "quick" | "standard" | "deep"]) {
-    return false;
-  }
-
-  if (filters.options === "none" && row.option_count !== 0) return false;
-  if (filters.options === "some" && row.option_count === 0) return false;
-
-  const scoring = filters.scoring;
-  if (scoring === "complete" && !(row.option_count > 0 && row.scored_count >= row.option_count)) {
-    return false;
-  }
-  if (
-    scoring === "incomplete" &&
-    !(row.option_count > 0 && row.scored_count > 0 && row.scored_count < row.option_count)
-  ) {
-    return false;
-  }
-  if (scoring === "unscored" && row.scored_count !== 0) return false;
-
-  if (filters.validation === "errors" && row.validation.error_count === 0) return false;
-  if (
-    filters.validation === "warnings" &&
-    (row.validation.warning_count === 0 || row.validation.error_count > 0)
-  ) {
-    return false;
-  }
-  if (
-    filters.validation === "clean" &&
-    (row.validation.error_count > 0 || row.validation.warning_count > 0)
-  ) {
-    return false;
-  }
-
-  return true;
-}
-
-function validationCell(row: QuestionSummary) {
-  if (!row.validation.ok) {
-    return (
-      <span
-        className="block max-w-[20rem]"
-        data-testid={"admin-question-validation-" + row.id}
-      >
-        <span className="num text-meta font-semibold text-punch-ink">
-          {row.validation.error_count} {row.validation.error_count === 1 ? "error" : "errors"}
-        </span>
-        {row.validation.first_error !== null && (
-          <span
-            className="mt-1 block whitespace-normal break-words text-meta leading-snug text-ink-muted"
-            data-testid={"admin-question-first-error-" + row.id}
-          >
-            {row.validation.first_error}
-          </span>
-        )}
-      </span>
-    );
-  }
-  if (row.validation.warning_count > 0) {
-    return (
-      <span className="block max-w-[20rem]" data-testid={"admin-question-validation-" + row.id}>
-        <span className="text-meta text-ink-muted">
-          {row.validation.warning_count}{" "}
-          {row.validation.warning_count === 1 ? "warning" : "warnings"}
-        </span>
-        {row.validation.first_warning !== null && (
-          <span className="mt-1 block whitespace-normal break-words text-meta leading-snug text-ink-muted">
-            {row.validation.first_warning}
-          </span>
-        )}
-      </span>
-    );
-  }
-  return (
-    <span className="text-meta text-ink-muted" data-testid={"admin-question-validation-" + row.id}>
-      ok
-    </span>
-  );
-}
-
-function modeCell(row: QuestionSummary) {
-  const flags = [
-    { key: "quick", letter: "Q", on: row.modes.quick },
-    { key: "standard", letter: "S", on: row.modes.standard },
-    { key: "deep", letter: "D", on: row.modes.deep },
-  ];
-  return (
-    <span className="num text-meta">
-      {flags.map((flag, index) => (
-        <span key={flag.key}>
-          {index > 0 && <span className="text-ink-muted"> </span>}
-          <span
-            className={flag.on ? "text-ink-soft" : "text-ink-muted"}
-            title={`${flag.key} ${flag.on ? "included" : "excluded"}`}
-          >
-            {flag.on ? flag.letter : "\u2013"}
-          </span>
-        </span>
-      ))}
-    </span>
-  );
-}
-
-type SortValue = string | number | null;
-
-function sortValue(row: QuestionSummary, key: ColumnKey): SortValue {
-  switch (key) {
-    case "qid":
-      return row.id;
-    case "q":
-      return row.full_text;
-    case "category":
-      return row.category_code;
-    case "priority":
-      return row.priority_score;
-    case "modes":
-      return (row.modes.quick ? 1 : 0) + (row.modes.standard ? 2 : 0) + (row.modes.deep ? 4 : 0);
-    case "options":
-      return row.option_count;
-    case "scoring":
-      return row.option_count === 0 ? -1 : row.scored_count / row.option_count;
-    case "validation":
-      return row.validation.error_count * 100 + row.validation.warning_count;
-  }
-}
-
-function compareRows(a: QuestionSummary, b: QuestionSummary, key: ColumnKey, dir: SortDir) {
-  const left = sortValue(a, key);
-  const right = sortValue(b, key);
-
-  if (left === null || right === null) {
-    if (left === null && right === null) return a.id.localeCompare(b.id);
-    return left === null ? 1 : -1;
-  }
-
-  if (typeof left === "number" && typeof right === "number") {
-    if (left === right) return a.id.localeCompare(b.id);
-    return dir === "asc" ? left - right : right - left;
-  }
-
-  const leftText = String(left);
-  const rightText = String(right);
-  if (leftText === "" && rightText !== "") return 1;
-  if (rightText === "" && leftText !== "") return -1;
-  if (leftText !== rightText) {
-    const compared = leftText.localeCompare(rightText, undefined, {
-      numeric: true,
-      sensitivity: "base",
-    });
-    if (compared !== 0) return dir === "asc" ? compared : -compared;
-  }
-  return a.id.localeCompare(b.id);
-}
-
+import { countLabel, modeCell, validationCell } from "./question-list-cells";
+import { QuestionFilters } from "./question-list-filters";
+import {
+  FILTER_KEYS,
+  FILTERS,
+  PAGE_SIZE,
+  TABLE_COLUMNS,
+  chipsOf,
+  parsePreset,
+  parseSort,
+  viewRows,
+  type ColumnKey,
+} from "./question-list-model";
+const EMPTY_ROWS: QuestionSummary[] = [];
 export function QuestionList() {
   const router = useRouter();
   const pathname = usePathname();
@@ -269,13 +49,9 @@ export function QuestionList() {
       ) as Record<ColumnKey, string>,
     [searchParams],
   );
-  const rawSort = readFilter(searchParams, "sort");
-  const sort: ColumnKey = FILTER_KEYS.includes(rawSort as ColumnKey)
-    ? (rawSort as ColumnKey)
-    : "category";
+  const sort = parseSort(readFilter(searchParams, "sort"));
   const dir: SortDir = readFilter(searchParams, "dir") === "desc" ? "desc" : "asc";
   const rawPage = Number.parseInt(readFilter(searchParams, "page"), 10);
-
   const [code, setCode] = useState<string | null>(null);
   const [booting, setBooting] = useState(true);
   const [gateBusy, setGateBusy] = useState(false);
@@ -283,7 +59,6 @@ export function QuestionList() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [filtersOpen, setFiltersOpen] = useState(false);
-
   const load = useCallback(async (adminCode: string, nextFilter: QuestionFilter) => {
     setLoading(true);
     setError(null);
@@ -305,35 +80,29 @@ export function QuestionList() {
       setGateBusy(false);
     }
   }, []);
-
   useEffect(() => {
     setCode(readModCode());
     setBooting(false);
   }, []);
-
   useEffect(() => {
     if (code === null) return;
     void load(code, filter);
   }, [code, filter, load]);
-
   function unlock(nextCode: string) {
     setGateBusy(true);
     rememberModCode(nextCode);
     setCode(nextCode);
   }
-
   function lock() {
     forgetModCode();
     setCode(null);
     setList(null);
     setError(null);
   }
-
   function updateParams(next: URLSearchParams) {
     const query = next.toString();
     router.replace(query === "" ? pathname : `${pathname}?${query}`, { scroll: false });
   }
-
   function changeFilter(nextFilter: QuestionFilter) {
     const next = new URLSearchParams(searchParams.toString());
     if (nextFilter === "all") next.delete("filter");
@@ -341,20 +110,17 @@ export function QuestionList() {
     next.delete("page");
     updateParams(next);
   }
-
   function changeColumn(key: ColumnKey, value: string) {
     const next = writeFilter(searchParams, key, value);
     next.delete("page");
     updateParams(next);
   }
-
   function clearColumns() {
     const next = new URLSearchParams(searchParams.toString());
     for (const key of FILTER_KEYS) next.delete(key);
     next.delete("page");
     updateParams(next);
   }
-
   function changeSort(column: string) {
     const next = new URLSearchParams(searchParams.toString());
     if (next.get("sort") === column) {
@@ -366,34 +132,19 @@ export function QuestionList() {
     next.delete("page");
     updateParams(next);
   }
-
   function setPage(page: number) {
     const next = new URLSearchParams(searchParams.toString());
     if (page <= 1) next.delete("page");
     else next.set("page", String(page));
     updateParams(next);
   }
-
-  const visibleRows = useMemo(
-    () =>
-      (list?.data ?? []).filter((row) => matchesColumnFilters(row, columnFilters)),
-    [list, columnFilters],
+  const { visibleRows, sortedRows, page, pageRows } = useMemo(
+    () => viewRows(list?.data ?? EMPTY_ROWS, columnFilters, sort, dir, rawPage),
+    [list, columnFilters, sort, dir, rawPage],
   );
-  const sortedRows = useMemo(
-    () => [...visibleRows].sort((a, b) => compareRows(a, b, sort, dir)),
-    [visibleRows, sort, dir],
-  );
-  const pageCount = Math.max(1, Math.ceil(sortedRows.length / PAGE_SIZE));
-  const page = Math.min(Math.max(1, Number.isFinite(rawPage) ? rawPage : 1), pageCount);
-  const pageRows = sortedRows.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
-  const hasColumnFilters = FILTER_KEYS.some((key) => columnFilters[key] !== "");
-  const chips = FILTER_KEYS.filter((key) => columnFilters[key] !== "").map((key) => ({
-    key,
-    label: CHIP_LABELS[key],
-    value: CHIP_VALUES[key]?.[columnFilters[key]] ?? columnFilters[key],
-  }));
+  const chips = chipsOf(columnFilters);
+  const hasColumnFilters = chips.length > 0;
   const fromPath = `${pathname}${searchParams.toString() ? `?${searchParams.toString()}` : ""}`;
-
   if (booting) {
     return (
       <main id="main-content" tabIndex={-1} className="mx-auto w-full max-w-md px-5 py-12 md:py-16">
@@ -401,7 +152,6 @@ export function QuestionList() {
       </main>
     );
   }
-
   if (code === null) {
     return (
       <AdminGate
@@ -413,7 +163,6 @@ export function QuestionList() {
       />
     );
   }
-
   return (
     <>
       <ModHeader unlocked onLock={lock} section="Questions" />
@@ -471,80 +220,11 @@ export function QuestionList() {
             <ChevronDown aria-hidden="true" className={`h-4 w-4 transition-transform ${filtersOpen ? "rotate-180" : ""}`} strokeWidth={1.75} />
           </button>
           <div className={filtersOpen ? "" : "hidden md:block"}>
-          <FilterBar>
-            <FilterInput
-              label="Id contains"
-              value={columnFilters.qid}
-              onChange={(value) => changeColumn("qid", value)}
+            <QuestionFilters
+              filters={columnFilters}
+              categories={list?.categories}
+              onChange={changeColumn}
             />
-            <FilterSelect
-              label="Category"
-              value={columnFilters.category}
-              onChange={(value) => changeColumn("category", value)}
-              options={[
-                { value: "", label: "Any" },
-                ...(list?.categories ?? []).map((category) => ({
-                  value: category,
-                  label: category,
-                })),
-              ]}
-            />
-            <FilterInput
-              label="Question contains"
-              value={columnFilters.q}
-              onChange={(value) => changeColumn("q", value)}
-            />
-            <FilterInput
-              label="Priority at least"
-              value={columnFilters.priority}
-              onChange={(value) => changeColumn("priority", value)}
-              placeholder="Any"
-              inputMode="numeric"
-            />
-            <FilterSelect
-              label="Modes include"
-              value={columnFilters.modes}
-              onChange={(value) => changeColumn("modes", value)}
-              options={[
-                { value: "", label: "Any" },
-                { value: "quick", label: "Quick" },
-                { value: "standard", label: "Standard" },
-                { value: "deep", label: "Deep" },
-              ]}
-            />
-            <FilterSelect
-              label="Options"
-              value={columnFilters.options}
-              onChange={(value) => changeColumn("options", value)}
-              options={[
-                { value: "", label: "Any" },
-                { value: "none", label: "None" },
-                { value: "some", label: "1 or more" },
-              ]}
-            />
-            <FilterSelect
-              label="Scoring"
-              value={columnFilters.scoring}
-              onChange={(value) => changeColumn("scoring", value)}
-              options={[
-                { value: "", label: "Any" },
-                { value: "complete", label: "Complete" },
-                { value: "incomplete", label: "Incomplete" },
-                { value: "unscored", label: "Unscored" },
-              ]}
-            />
-            <FilterSelect
-              label="Validation"
-              value={columnFilters.validation}
-              onChange={(value) => changeColumn("validation", value)}
-              options={[
-                { value: "", label: "Any" },
-                { value: "errors", label: "Errors" },
-                { value: "warnings", label: "Warnings" },
-                { value: "clean", label: "Clean" },
-              ]}
-            />
-          </FilterBar>
           </div>
 
           {(hasColumnFilters || list !== null) && (
@@ -612,11 +292,11 @@ export function QuestionList() {
                       </span>
                       {!row.validation.ok ? (
                         <span className="meta shrink-0 rounded-full border border-punch-ink/30 bg-punch-soft px-2 py-0.5 text-punch-ink">
-                          {row.validation.error_count} {row.validation.error_count === 1 ? "error" : "errors"}
+                          {countLabel(row.validation.error_count, "error", "errors")}
                         </span>
                       ) : row.validation.warning_count > 0 ? (
                         <span className="meta shrink-0 rounded-full border border-rule px-2 py-0.5 text-ink-muted">
-                          {row.validation.warning_count} {row.validation.warning_count === 1 ? "warning" : "warnings"}
+                          {countLabel(row.validation.warning_count, "warning", "warnings")}
                         </span>
                       ) : null}
                     </Link>
@@ -628,14 +308,17 @@ export function QuestionList() {
                 <table className="w-full min-w-[60rem] border-collapse text-left">
                   <thead className="bg-paper-raised">
                     <tr>
-                      <SortHeader label="Id" column="qid" sort={sort} dir={dir} onSort={changeSort} />
-                      <SortHeader label="Category" column="category" sort={sort} dir={dir} onSort={changeSort} />
-                      <SortHeader label="Question" column="q" sort={sort} dir={dir} onSort={changeSort} />
-                      <SortHeader label="Priority" column="priority" sort={sort} dir={dir} onSort={changeSort} align="right" />
-                      <SortHeader label="Modes" column="modes" sort={sort} dir={dir} onSort={changeSort} />
-                      <SortHeader label="Options" column="options" sort={sort} dir={dir} onSort={changeSort} align="right" />
-                      <SortHeader label="Scoring" column="scoring" sort={sort} dir={dir} onSort={changeSort} />
-                      <SortHeader label="Validation" column="validation" sort={sort} dir={dir} onSort={changeSort} />
+                      {TABLE_COLUMNS.map((column) => (
+                        <SortHeader
+                          key={column.column}
+                          label={column.label}
+                          column={column.column}
+                          sort={sort}
+                          dir={dir}
+                          onSort={changeSort}
+                          align={column.align}
+                        />
+                      ))}
                     </tr>
                   </thead>
                   <tbody>

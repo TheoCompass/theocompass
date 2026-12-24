@@ -1,5 +1,4 @@
 "use client";
-
 import { useState, useSyncExternalStore } from "react";
 import { useTranslations } from "next-intl";
 import { ArrowUpRight, Search, X } from "lucide-react";
@@ -13,8 +12,6 @@ import {
 import { formatBuildDate } from "../../../lib/site";
 import { Heading } from "../_components/_Heading";
 import { Button } from "../_components/_Button";
-
-/** Which catalog key carries the human label for a conventional-commit type. */
 const TYPE_KEY: Record<string, string> = {
   feat: "type_added",
   fix: "type_fixed",
@@ -26,7 +23,6 @@ const TYPE_KEY: Record<string, string> = {
   ci: "type_housekeeping",
   build: "type_housekeeping",
 };
-
 type Kind = "all" | "added" | "fixed" | "changed";
 const KINDS: Array<{ value: Kind; key: string }> = [
   { value: "all", key: "filter_all" },
@@ -34,24 +30,19 @@ const KINDS: Array<{ value: Kind; key: string }> = [
   { value: "fixed", key: "filter_fixed" },
   { value: "changed", key: "filter_changed" },
 ];
-
 const PAGE_SIZE = 30;
-
 function kindOf(entry: ChangelogEntry): Exclude<Kind, "all"> {
   if (entry.type === "feat") return "added";
   if (entry.type === "fix") return "fixed";
   return "changed";
 }
-
 function subscribeToUrl(onChange: () => void) {
   window.addEventListener("popstate", onChange);
   return () => window.removeEventListener("popstate", onChange);
 }
-
 function readParams() {
   return new URLSearchParams(window.location.search).toString();
 }
-
 function writeParam(key: string, value: string) {
   const url = new URL(window.location.href);
   if (value === "") url.searchParams.delete(key);
@@ -59,8 +50,6 @@ function writeParam(key: string, value: string) {
   window.history.replaceState(window.history.state, "", url.toString());
   window.dispatchEvent(new Event("popstate"));
 }
-
-/** The commit type as a chip, in the roadmap's visual language. */
 function TypeChip({ type }: { type: string }) {
   const t = useTranslations("changelog");
   const meta = changelogTypeMeta(type);
@@ -70,13 +59,10 @@ function TypeChip({ type }: { type: string }) {
     </span>
   );
 }
-
-/** One commit. The subject is an h3 so the heading tree reaches each change. */
 function CommitEntry({ entry }: { entry: ChangelogEntry }) {
   const t = useTranslations("changelog");
   const [open, setOpen] = useState(false);
   const long = entry.lead.length > 150;
-
   return (
     <li id={entry.short} className="scroll-mt-24 border-t border-rule py-4">
       <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
@@ -141,7 +127,6 @@ function CommitEntry({ entry }: { entry: ChangelogEntry }) {
     </li>
   );
 }
-
 function MonthSection({ month, total }: { month: ChangelogMonth; total: number }) {
   const t = useTranslations("changelog");
   return (
@@ -158,7 +143,6 @@ function MonthSection({ month, total }: { month: ChangelogMonth; total: number }
     </section>
   );
 }
-
 export function ChangelogBrowser({
   entries,
   housekeeping,
@@ -174,7 +158,6 @@ export function ChangelogBrowser({
   const rawKind = params.get("type");
   const kind: Kind = rawKind === "added" || rawKind === "fixed" || rawKind === "changed" ? rawKind : "all";
   const [limit, setLimit] = useState(PAGE_SIZE);
-
   const filtered = entries.filter((entry) => {
     if (kind !== "all" && kindOf(entry) !== kind) return false;
     if (query === "") return true;
@@ -183,7 +166,6 @@ export function ChangelogBrowser({
       .toLowerCase();
     return haystack.includes(query);
   });
-
   const shown = filtered.slice(0, limit);
   const months = groupByMonth(shown);
   const monthTotals = new Map(groupByMonth(filtered).map((month) => [month.key, month.entries.length]));
@@ -204,7 +186,6 @@ export function ChangelogBrowser({
     window.dispatchEvent(new Event("popstate"));
     setLimit(PAGE_SIZE);
   };
-
   return (
     <>
       <div className="mt-4 flex flex-wrap items-end gap-3">

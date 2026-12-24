@@ -1,59 +1,23 @@
 "use client";
-
 import { useEffect, useState } from "react";
 import { ChevronDown } from "lucide-react";
 import type { QuizStats } from "../../../lib/api";
-import { FALLBACK_GROUP_BASE, TIER_STEPS } from "../../../lib/palette";
 import {
   BREAKDOWN_RUNS,
   collectiveFigures,
-  comparedCount,
   formatCount,
-  formatScore,
-  hasFeedbackFigures,
   loadQuizStats,
-  MIN_FEEDBACK,
-  MIN_JUDGED,
   MIN_QUIZZES,
   OPEN_COLLECTIVE_RESULTS,
-  topOneMatch,
 } from "../../../lib/quiz-stats";
-import { formatDay } from "../../../lib/roadmap";
-import { FAMILY_COLORS } from "../../../lib/taxonomy";
 import { Heading } from "./_Heading";
 import { AsyncError, AsyncLoading, SkeletonBlock, useAsyncResource } from "./_AsyncState";
-
-/** Until this many runs, the panel says so rather than implying a trend. */
-const EARLY_RUNS = 200;
-
-function share(part: number, total: number): string {
-  if (total <= 0) return "—";
-  const pct = (part / total) * 100;
-  if (pct > 0 && pct < 1) return "<1%";
-  return `${Math.round(pct)}%`;
-}
-
-function shortDay(iso: string): string {
-  const date = new Date(`${iso}T00:00:00Z`);
-  if (Number.isNaN(date.getTime())) return iso;
-  return date.toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
-}
-
-/**
- * Aggregate results from completed quizzes. One anonymous fetch per page view,
- * no polling, no per-person data. While it is pending the box is reserved by a
- * skeleton; if it fails one line offers Retry; below MIN_QUIZZES runs there is
- * nothing to say and the panel is absent.
- *
- * The request itself lives in `lib/quiz-stats.ts`, because the hero strip above
- * quotes the same payload: one page view, one request.
- *
- * Every figure carries its own denominator. That is the point of the panel: a
- * percentage without "of how many runs" is a claim, not a statistic.
- */
+import { ClosenessTile, PostureTile } from "./_LiveStatsCloseness";
+import { MethodDetails, UnlockPanel } from "./_LiveStatsMethod";
+import { EARLY_RUNS } from "./_liveStatsModel";
+import { FamiliesTile, FeedbackTile, VolumeTile } from "./_LiveStatsTiles";
 export function LiveStats() {
   const { status, data, retry } = useAsyncResource(loadQuizStats);
-
   if (status === "loading") {
     return (
       <AsyncLoading label="Loading collective results" className="mx-auto mt-10 max-w-3xl">
@@ -76,40 +40,17 @@ export function LiveStats() {
       </AsyncLoading>
     );
   }
-
   if (status === "error") {
     return (
       <div className="mx-auto mt-10 max-w-3xl">
-        <AsyncError
-          message="Collective results are unavailable right now."
-          onRetry={retry}
-        />
+        <AsyncError message="Collective results are unavailable right now." onRetry={retry} />
       </div>
     );
   }
-
-  // The panel itself returns null below MIN_QUIZZES: a small sample says nothing
-  // useful, and a reserved box would promise a card that is not coming.
   return <LiveStatsPanel stats={data} />;
 }
-
-/**
- * Presentational half, exported so the 10–49, 50–199 and 200+ states can be
- * rendered without a live database (and so the fetch wrapper stays trivial).
- *
- * The card keeps three figures visible and puts the analysis behind a
- * disclosure: a landing page should not spend a screen height on charts before
- * the reader has taken the quiz, and the figures that stay are the honest
- * advertisement for the breakdown they can open.
- */
 export function LiveStatsPanel({ stats }: { stats: QuizStats }) {
   const [open, setOpen] = useState(false);
-
-  // Two ways in, both deliberate. The hero strip links to
-  // `#collective-results`, so the browser scrolls here and the hash effect
-  // opens the panel; the same click also fires a custom event, because once
-  // the hash already matches, a repeat click produces no `hashchange` and
-  // would leave a panel the reader had collapsed closed.
   useEffect(() => {
     const show = () => setOpen(true);
     const fromHash = () => {
@@ -123,15 +64,12 @@ export function LiveStatsPanel({ stats }: { stats: QuizStats }) {
       window.removeEventListener(OPEN_COLLECTIVE_RESULTS, show);
     };
   }, []);
-
   if (stats.totalQuizzes < MIN_QUIZZES) return null;
-
   const total = stats.totalQuizzes;
   const daily = stats.daily ?? [];
   const histogram = stats.scoreHistogram ?? [];
   const detailed = total >= BREAKDOWN_RUNS;
   const early = total < EARLY_RUNS;
-
   return (
     <div className="reveal-static mx-auto mt-10 max-w-3xl">
       <section
@@ -198,24 +136,10 @@ export function LiveStatsPanel({ stats }: { stats: QuizStats }) {
           }`}
         >
           <div className="overflow-hidden">
-            {/* Paired by content height, not by importance.
-                Two columns in reading order put the tallest tile (feedback)
-                beside a short one, so the short card stretched to the tall
-                card's height and its footer sank to the bottom of a hollow
-                box. Feedback closes the grid as a full-width band, because five
-                bars and a sentence do not fit a half column; the four smaller
-                tiles pair where their content is closest in size -- runs with
-                closeness, family shares with posture -- so a row's leftover
-                space is a line or two rather than half a tile. Below the gate
-                there are only three cards, and they stack as full-width bands. */}
             <div className="mt-5 grid gap-5 md:grid-cols-2">
               <VolumeTile
                 stats={stats}
                 daily={daily}
-                // Below the breakdown gate this grid is a stack of full-width
-                // bands, so the volume card takes both columns too -- at half
-                // width it would sit beside an empty cell, because the feedback
-                // band below it is too wide to fit in the other one.
                 className={detailed ? undefined : "md:col-span-2"}
               />
               {detailed && (
@@ -236,27 +160,10 @@ export function LiveStatsPanel({ stats }: { stats: QuizStats }) {
     </div>
   );
 }
-
-/**
- * The figures that stay on the page while the breakdown is closed.
- *
- * The list itself comes from `collectiveFigures()` in `lib/quiz-stats.ts`, which
- * is where the gates live: runs are the card's own reason to exist
- * (MIN_QUIZZES), the median appears with the closeness tile at BREAKDOWN_RUNS,
- * and the rating appears with the star average at MIN_FEEDBACK. That matters
- * beyond tidiness -- the hero strip quotes the same three figures, and a second
- * copy of the arithmetic is how one surface ends up showing a number the other
- * refuses to.
- *
- * An absent figure is simply not rendered, and the grid loses a column rather
- * than printing a dash: a dash above "See the full breakdown" reads as a
- * broken measurement.
- */
 function CollectiveSummary({ stats }: { stats: QuizStats }) {
   const items = collectiveFigures(stats);
   const columns =
     items.length >= 3 ? "sm:grid-cols-3" : items.length === 2 ? "sm:grid-cols-2" : "";
-
   return (
     <dl className={`mt-5 grid gap-x-6 gap-y-3 border-t border-rule pt-4 ${columns}`}>
       {items.map((item) => (
@@ -271,605 +178,5 @@ function CollectiveSummary({ stats }: { stats: QuizStats }) {
         </div>
       ))}
     </dl>
-  );
-}
-
-function VolumeTile({
-  stats,
-  daily,
-  className,
-}: {
-  stats: QuizStats;
-  daily: Array<{ date: string; count: number }>;
-  className?: string;
-}) {
-  const since = formatDay(stats.trackingSince);
-  const max = Math.max(1, ...daily.map((day) => day.count));
-  const first = daily[0];
-  const last = daily[daily.length - 1];
-
-  return (
-    <article className={`well flex h-full flex-col p-4 md:p-5 ${className ?? ""}`}>
-      <Heading level={3} size="label">Runs recorded</Heading>
-      <p className="mt-2 flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
-        <span className="num text-heading font-semibold leading-none text-ink">
-          {formatCount(stats.totalQuizzes)}
-        </span>
-        {since && <span className="text-meta text-ink-muted">since {since}</span>}
-      </p>
-
-      {daily.length > 0 && (
-        <figure className="mt-4">
-          <figcaption className="sr-only">
-            Runs recorded on each of the last {daily.length} UTC calendar days.
-          </figcaption>
-          <div
-            role="img"
-            aria-label={`Runs per day over the last ${daily.length} UTC days: ${daily
-              .map((day) => `${shortDay(day.date)} ${day.count}`)
-              .join(", ")}`}
-            className="flex h-16 items-end gap-1"
-          >
-            {daily.map((day, index) => {
-              const isToday = index === daily.length - 1;
-              const height =
-                day.count === 0 ? "2px" : `${Math.max(6, Math.round((day.count / max) * 100))}%`;
-              const color =
-                day.count === 0 ? "bg-rule-strong" : isToday ? "bg-cerulean-900" : "bg-cerulean-500";
-              return (
-                <div
-                  key={day.date}
-                  className="flex h-full flex-1 items-end"
-                  title={`${shortDay(day.date)}: ${formatCount(day.count)} run${day.count === 1 ? "" : "s"}`}
-                >
-                  <div
-                    aria-hidden="true"
-                    className={`w-full ${color}`}
-                    style={{ height }}
-                  />
-                </div>
-              );
-            })}
-          </div>
-          {first && last && (
-            <div className="mt-1 flex justify-between text-micro text-ink-muted">
-              <span>{shortDay(first.date)}</span>
-              <span>{shortDay(last.date)}</span>
-            </div>
-          )}
-        </figure>
-      )}
-
-      <p className="mt-auto pt-3 text-meta leading-relaxed text-ink-soft">
-        <span className="num font-semibold text-ink">
-          {formatCount(stats.last7Days)}
-        </span>{" "}
-        in the last 7 days &middot;{" "}
-        <span className="num font-semibold text-ink">{formatCount(stats.today)}</span>{" "}
-        today
-      </p>
-    </article>
-  );
-}
-
-function FamiliesTile({ stats }: { stats: QuizStats }) {
-  const families = stats.topFamilies ?? [];
-  const hasSample = typeof stats.familySample === "number" && stats.familySample > 0;
-  const sample = stats.familySample ?? 0;
-  const topTotal = families.reduce((sum, family) => sum + family.count, 0);
-  const other = hasSample ? Math.max(0, sample - topTotal) : 0;
-
-  const rows = [
-    ...families.map((family) => ({
-      name: family.name,
-      count: family.count,
-      color: FAMILY_COLORS[family.name] ?? FALLBACK_GROUP_BASE,
-    })),
-    ...(other > 0
-      ? [{ name: "Other families", count: other, color: FALLBACK_GROUP_BASE }]
-      : []),
-  ];
-  const max = Math.max(1, ...rows.map((row) => row.count));
-
-  return (
-    <article className="well flex h-full flex-col p-4 md:p-5">
-      <Heading level={3} size="label">Where results land</Heading>
-      <p className="mt-1 text-meta text-ink-muted">Share by tradition family</p>
-
-      {rows.length === 0 ? (
-        <p className="mt-4 text-meta text-ink-soft">Family shares are updating.</p>
-      ) : (
-        <ul className="mt-3 space-y-2.5">
-          {rows.map((row) => (
-            <li key={row.name}>
-              <div className="flex items-baseline justify-between gap-2">
-                <span className="min-w-0 truncate text-meta font-medium text-ink" title={row.name}>
-                  {row.name}
-                </span>
-                <span className="num shrink-0 text-meta font-semibold text-ink">
-                  {hasSample ? share(row.count, sample) : "—"}
-                </span>
-              </div>
-              <div className="mt-1 flex items-center gap-2">
-                <div className="h-2 flex-1 overflow-hidden rounded-card bg-cerulean-100">
-                  <div
-                    aria-hidden="true"
-                    className="h-full rounded-card animate-bar-grow"
-                    style={{
-                      // Encode share of the sample, not share of the leader: the
-                      // number beside the bar says 31%, so the bar must too.
-                      width: `${
-                        hasSample
-                          ? Math.max(1, Math.round((row.count / sample) * 1000) / 10)
-                          : Math.round((row.count / max) * 100)
-                      }%`,
-                      backgroundColor: row.color,
-                    }}
-                  />
-                </div>
-                <span className="num w-10 shrink-0 text-right text-micro text-ink-muted">
-                  {formatCount(row.count)}
-                </span>
-              </div>
-            </li>
-          ))}
-        </ul>
-      )}
-
-      <p className="mt-auto pt-3 text-micro leading-relaxed text-ink-muted">
-        {hasSample ? (
-          <>
-            Share of {formatCount(sample)} runs with a family
-            {typeof stats.distinctFamilies === "number"
-              ? ` · ${formatCount(stats.distinctFamilies)} families`
-              : ""}
-          </>
-        ) : (
-          "Share data is updating."
-        )}
-      </p>
-    </article>
-  );
-}
-
-/**
- * How the quiz felt, in five stars, and how often the #1 match was right.
- *
- * Two measurements with two different histories. The stars used to ask how close
- * the match felt and now ask about the experience, so `/api/stats` counts only
- * `rating_metric = 'experience'` rows in the average and in the buckets below it.
- * The buckets are printed as well as the mean, because "4.2 out of 5 from 118
- * ratings" reads exactly the same whether everyone said four or half said five
- * and half said three.
- *
- * The tile used to carry a second panel: the rank curve, "where the closest
- * denomination sat". It answered a question the results page answers better --
- * a reader's own place in the list, beside their own match -- and here it cost
- * the band twice its height for a shape most readers had to be told how to read.
- * The stars are the reader-experience figure, so they stay and the curve does
- * not.
- *
- * The top-1 line is the four-answer stance question, not the old yes/no. Only
- * `fit` -- "that's about where I am" -- counts as a hit, so a reader who said
- * "close, but not quite" is a printed near-miss rather than a hit: that is the
- * whole reason the figure used to overestimate itself. A row that said "not
- * close" is a miss even if its denomination was #1, a row that said "exploring" --
- * no church to compare against -- is not in the figure at all, and a pre-0008
- * row's boolean is not divided here either, because a legacy "yes" may have meant
- * "close" and nothing can split it after the fact. The `exploring` exclusion is
- * carried by the denominator rather than by a footnote: the line under the
- * figures says "% of 16 readers who compared", a population the exploring rows
- * are outside of, so nothing has to be subtracted from a number the sentence
- * never described.
- *
- * That split is why the gate is a union rather than a single count. Until ten
- * experience ratings exist the tile says so instead of printing a mean, but it
- * still appears once ten readers have judged their stance -- resetting the stars,
- * or gaining a question, must not hide a percentage that is still meaningful.
- * Neither figure waits for BREAKDOWN_RUNS: ten responses are already worth
- * printing, and each one travels with its own denominator. An older cached
- * payload without the field renders nothing rather than a zero.
- *
- * The match question keeps a denominator of its own. A "no" written before 0007
- * never said how far off the match was, so those rows count in the headline and
- * not in the compared figure; the sentence under the figures prints how many
- * answers its percentage is a share of, and below ten comparisons it prints the
- * count instead of a share.
- *
- * The comments never appear here. A count is a statistic; a sentence typed by
- * one reader, shown to all of them, is not.
- *
- * The #1 sentence in the footer is `topOneMatch()` itself rather than a second
- * division of the same counts, so there is one definition of the published
- * percentage -- and below ten comparisons it says how many are in so far instead
- * of printing a share of three, which is the same gate the function applies.
- */
-function FeedbackTile({ stats, className }: { stats: QuizStats; className?: string }) {
-  const feedback = stats.feedback;
-  // The same predicate the panel uses to decide whether this band exists, so the
-  // card beside it never stretches to fill a row that has only one occupant.
-  if (!feedback || !hasFeedbackFigures(feedback)) return null;
-
-  const total = feedback.total;
-  const hasRatings = total >= MIN_FEEDBACK;
-  // `topOneMatch()` is the only definition of the published percentage, so no
-  // other surface can quote a different one -- or, below ten comparisons, a
-  // percentage this panel refuses to print.
-  const topOne = topOneMatch(feedback);
-  // The count that sentence is built on, printed while it is still short of the gate.
-  const compared = comparedCount(feedback);
-
-  const histogram = feedback.ratingHistogram ?? [];
-  // Five buckets or nothing: an older cached payload that predates the field
-  // cannot be drawn as five stars, and the average above it is still valid.
-  const hasHistogram = hasRatings && histogram.length === 5;
-  const max = Math.max(1, ...histogram);
-
-  return (
-    <article className={`well flex h-full flex-col p-4 md:p-5 ${className ?? ""}`}>
-      <Heading level={3} size="label">What readers said</Heading>
-      <p className="mt-1 text-meta text-ink-muted">Quiz experience, 1 to 5</p>
-
-      {/* The average in the left half, its histogram in the right. The band is
-          two columns wide and five rows of bars would have stretched across all
-          of it; below the gate there is no histogram, so the sentence takes the
-          whole width instead of sitting in a half column beside an empty cell. */}
-      <div className={`mt-3 grid gap-x-6 gap-y-4${hasHistogram ? " md:grid-cols-2" : ""}`}>
-        <div>
-          {hasRatings ? (
-            <p className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
-              <span className="num text-heading font-semibold leading-none text-ink">
-                {feedback.averageRating === null ? "—" : formatScore(feedback.averageRating)}
-              </span>
-              <span className="text-meta text-ink-muted">
-                out of 5, from <span className="num">{formatCount(total)}</span> rating
-                {total === 1 ? "" : "s"}
-              </span>
-            </p>
-          ) : (
-            <p className="text-meta leading-relaxed text-ink-soft">
-              Experience ratings are still building. The star question changed, so only answers to
-              the new one are averaged here.
-            </p>
-          )}
-        </div>
-
-        {hasHistogram && (
-          <ul className="space-y-1" aria-label="Quiz experience ratings by star">
-            {[5, 4, 3, 2, 1].map((star) => {
-              const count = histogram[star - 1] ?? 0;
-              return (
-                <li key={star} className="flex items-center gap-2">
-                  <span className="num w-5 shrink-0 text-right text-micro text-ink-muted">
-                    {star}★
-                  </span>
-                  <div className="h-1.5 flex-1 overflow-hidden rounded-card bg-cerulean-100">
-                    <div
-                      aria-hidden="true"
-                      className="h-full rounded-card bg-cerulean-600"
-                      style={{
-                        width: `${Math.max(count === 0 ? 0 : 2, Math.round((count / max) * 100))}%`,
-                      }}
-                    />
-                  </div>
-                  <span className="num w-8 shrink-0 text-right text-micro text-ink-muted">
-                    {share(count, total)}
-                  </span>
-                </li>
-              );
-            })}
-          </ul>
-        )}
-      </div>
-
-      <p className="mt-auto pt-3 text-micro leading-relaxed text-ink-muted">
-        {topOne ? (
-          <>
-            {topOne.percent}% of {formatCount(topOne.judged)} readers who compared said the #1
-            match is exactly where they are
-            {topOne.closePercent > 0 ? `; another ${topOne.closePercent}% called it close` : ""}.
-            {" "}
-          </>
-        ) : compared > 0 ? (
-          <>
-            The exactly-right share appears once {MIN_JUDGED} readers have compared the match with
-            their own church; {formatCount(compared)} so far.{" "}
-          </>
-        ) : (
-          <>Nobody has compared their top match with their own church yet.{" "}</>
-        )}
-        Comments are read by a moderator and counted, never quoted.
-      </p>
-    </article>
-  );
-}
-
-type TierCount = { label: string; range: string; hex: string; count: number };
-
-/** Fold the 20 five-point histogram buckets into the five tiers the results page uses. */
-function tierCountsFrom(histogram: number[]): TierCount[] {
-  const counts = TIER_STEPS.map(() => 0);
-  histogram.forEach((count, bucket) => {
-    const lowerBound = bucket * 5;
-    const index = TIER_STEPS.findIndex((step) => lowerBound >= step.min);
-    if (index >= 0) counts[index] += count;
-  });
-  return TIER_STEPS.map((step, index) => ({
-    label: step.label,
-    range: step.range,
-    hex: step.hex,
-    count: counts[index],
-  }));
-}
-
-function ClosenessTile({ stats, histogram }: { stats: QuizStats; histogram: number[] }) {
-  const median = typeof stats.medianTopMatch === "number" ? stats.medianTopMatch : null;
-  const mean = typeof stats.avgTopMatch === "number" ? stats.avgTopMatch : null;
-  const headline = median ?? mean;
-  const sample = stats.scoreSample ?? 0;
-  const hasDistribution =
-    sample > 0 && histogram.length === 20 && histogram.some((count) => count > 0);
-  const tierCounts = hasDistribution ? tierCountsFrom(histogram) : [];
-  const topMatch = stats.topMatches?.[0];
-  const matchSample = stats.matchSample ?? 0;
-
-  return (
-    <article className="well flex h-full flex-col p-4 md:p-5">
-      <Heading level={3} size="label">How close</Heading>
-
-      {headline === null ? (
-        <p className="mt-4 text-meta text-ink-soft">Closest-match scores are updating.</p>
-      ) : (
-        <>
-          <p className="mt-2 flex flex-wrap items-baseline gap-x-2">
-            <span className="num text-heading font-semibold leading-none text-ink">
-              {formatScore(headline)}
-              <span className="text-body font-normal text-ink-muted">%</span>
-            </span>
-            <span className="text-meta text-ink-soft">
-              {median !== null ? "median closest match" : "average closest match"}
-            </span>
-          </p>
-          {median !== null && mean !== null && (
-            <p className="mt-1 text-meta text-ink-muted">
-              Mean <span className="num text-ink-soft">{formatScore(mean)}%</span>
-              {sample > 0 ? ` over ${formatCount(sample)} scored runs` : ""}
-            </p>
-          )}
-        </>
-      )}
-
-      {hasDistribution ? (
-        <>
-          <div
-            role="img"
-            aria-label={`Closest-match tiers: ${tierCounts
-              .map((tier) => `${tier.label} ${share(tier.count, sample)}`)
-              .join(", ")}`}
-            className="mt-4 flex h-2.5 w-full overflow-hidden rounded-card bg-cerulean-100 animate-bar-grow"
-          >
-            {tierCounts.map((tier) =>
-              tier.count > 0 ? (
-                <span
-                  key={tier.label}
-                  style={{
-                    width: `${(tier.count / sample) * 100}%`,
-                    backgroundColor: tier.hex,
-                  }}
-                />
-              ) : null
-            )}
-          </div>
-          <ul className="mt-3 space-y-1">
-            {tierCounts.map((tier) => (
-              <li key={tier.label} className="flex items-center gap-2">
-                <span
-                  aria-hidden="true"
-                  className="h-2 w-2 shrink-0 rounded-full"
-                  style={{ backgroundColor: tier.hex }}
-                />
-                <span className="min-w-0 flex-1 truncate text-meta text-ink-soft">
-                  {tier.label} <span className="text-ink-muted">{tier.range}</span>
-                </span>
-                <span className="num w-9 text-right text-meta font-semibold text-ink">
-                  {share(tier.count, sample)}
-                </span>
-                <span className="num w-10 text-right text-micro text-ink-muted">
-                  {formatCount(tier.count)}
-                </span>
-              </li>
-            ))}
-          </ul>
-        </>
-      ) : sample > 0 ? (
-        // An empty sample already has its message above; this one only covers a
-        // sample that exists but whose histogram is unusable. Two placeholders
-        // in one card read as two problems, not one missing figure.
-        <p className="mt-3 text-meta text-ink-muted">Score distribution is updating.</p>
-      ) : null}
-
-      {topMatch && (
-        <p className="mt-auto border-t border-rule pt-2 text-meta leading-relaxed text-ink-soft">
-          Most often closest to <span className="font-semibold text-ink">{topMatch.name}</span>
-          {matchSample > 0 && (
-            <span className="whitespace-nowrap text-ink-muted">
-              {" "}
-              &middot; {share(topMatch.count, matchSample)} of {formatCount(matchSample)} named matches
-            </span>
-          )}
-        </p>
-      )}
-    </article>
-  );
-}
-
-function Gauge({
-  label,
-  value,
-  left,
-  right,
-}: {
-  label: string;
-  value: number | null;
-  left: string;
-  right: string;
-}) {
-  const clamped = value === null ? null : Math.min(100, Math.max(0, value));
-  // Keep the marker inside the track at 0 and 100; its width would otherwise
-  // hang over the track's end.
-  const marker = clamped === null ? 50 : Math.min(98, Math.max(2, clamped));
-
-  return (
-    <div>
-      <div className="flex items-baseline justify-between gap-2">
-        <p className="meta">{label}</p>
-        <p className="num text-body font-semibold text-ink">
-          {clamped === null ? "—" : Math.round(clamped)}
-          <span className="text-meta font-normal text-ink-muted">/100</span>
-        </p>
-      </div>
-      <div
-        className="relative mt-2 h-1.5 rounded-card bg-cerulean-100"
-        role="img"
-        aria-label={
-          clamped === null
-            ? `${label} is updating.`
-            : `${label}: ${Math.round(clamped)} of 100. 0 is ${left}, 100 is ${right}.`
-        }
-      >
-        {clamped !== null && (
-          <span
-            aria-hidden="true"
-            className="absolute top-1/2 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full border border-paper-raised bg-cerulean-900"
-            style={{ left: `${marker}%` }}
-          />
-        )}
-      </div>
-      <div className="mt-1 flex justify-between text-micro text-ink-muted">
-        <span>{left}</span>
-        <span>{right}</span>
-      </div>
-    </div>
-  );
-}
-
-function PostureTile({ stats }: { stats: QuizStats }) {
-  const posture = stats.posture;
-  const tolerance = typeof posture?.tolerance === "number" ? posture.tolerance : null;
-  const certainty = typeof posture?.certainty === "number" ? posture.certainty : null;
-  const sample = posture?.sample ?? 0;
-  const hasAny = tolerance !== null || certainty !== null;
-
-  return (
-    <article className="well flex h-full flex-col p-4 md:p-5">
-      <Heading level={3} size="label">How people answered</Heading>
-      <p className="mt-1 text-meta text-ink-muted">Average posture across all answers</p>
-
-      {hasAny ? (
-        <div className="mt-3 space-y-4">
-          <Gauge label="Tolerance" value={tolerance} left="Dogmatic" right="Accepting" />
-          <Gauge label="Certainty" value={certainty} left="Unsure" right="Certain" />
-        </div>
-      ) : (
-        <p className="mt-4 text-meta text-ink-soft">Posture averages are updating.</p>
-      )}
-
-      {/* The denominator only has a job once there is a figure to divide: when
-          nothing is averaged, the placeholder above is the whole message. */}
-      {sample > 0 && (
-        <p className="mt-auto pt-3 text-micro leading-relaxed text-ink-muted">
-          Averaged over {formatCount(sample)} runs that answered both sliders.
-        </p>
-      )}
-    </article>
-  );
-}
-
-function UnlockPanel({ total, className }: { total: number; className?: string }) {
-  const clamped = Math.min(total, BREAKDOWN_RUNS);
-  const pct = Math.round((clamped / BREAKDOWN_RUNS) * 100);
-  const remaining = Math.max(0, BREAKDOWN_RUNS - total);
-
-  return (
-    <div className={`well p-4 md:p-5 ${className ?? ""}`}>
-      <p className="meta">More detail at {BREAKDOWN_RUNS} runs</p>
-      <p className="mt-2 text-meta leading-relaxed text-ink-soft">
-        {remaining} more run{remaining === 1 ? "" : "s"} unlock family shares, the closest-match
-        distribution and the two posture averages. We wait for a sample before describing one.
-      </p>
-      <div
-        className="mt-3 h-1.5 w-full overflow-hidden rounded-card bg-cerulean-100"
-        role="progressbar"
-        aria-valuemin={0}
-        aria-valuemax={BREAKDOWN_RUNS}
-        aria-valuenow={clamped}
-        aria-label={`Runs until the detailed breakdown unlocks: ${clamped} of ${BREAKDOWN_RUNS}`}
-      >
-        <div
-          className="h-full rounded-card bg-cerulean-600 animate-bar-grow"
-          style={{ width: `${pct}%` }}
-        />
-      </div>
-      <p className="mt-1.5 text-micro text-ink-muted">
-        <span className="num">{formatCount(total)}</span> of {BREAKDOWN_RUNS} runs
-      </p>
-    </div>
-  );
-}
-
-function MethodDetails({ stats }: { stats: QuizStats }) {
-  const counts: Array<{ label: string; value: number | undefined }> = [
-    { label: "Completed runs", value: stats.totalQuizzes },
-    { label: "With a score", value: stats.scoreSample },
-    { label: "With a named match", value: stats.matchSample },
-    { label: "Distinct families", value: stats.distinctFamilies },
-  ];
-  const available = counts.filter(
-    (item): item is { label: string; value: number } => typeof item.value === "number"
-  );
-
-  return (
-    <details className="mt-6 border-t border-rule pt-3">
-      <summary className="text-meta font-semibold text-cerulean-900">
-        How these numbers are counted
-      </summary>
-      <div className="mt-3 space-y-2 text-meta leading-relaxed text-ink-soft">
-        {available.length > 0 && (
-          <dl className="flex flex-wrap gap-x-5 gap-y-1">
-            {available.map((item) => (
-              <div key={item.label} className="flex items-baseline gap-1.5">
-                <dt className="text-ink-muted">{item.label}</dt>
-                <dd className="num font-semibold text-ink">{formatCount(item.value)}</dd>
-              </div>
-            ))}
-          </dl>
-        )}
-        {/* Four bullets, not nine. The long version explained each figure again
-            below the counters that already are its denominator; what is left is
-            the handful of rules a reader cannot infer from the numbers. */}
-        <ul className="list-disc space-y-1 pl-4">
-          <li>
-            One row per completed run, anonymous. No email, IP address or user agent is stored,
-            and the only free text kept — a report or a comment — is read by a moderator and
-            never published.
-          </li>
-          <li>
-            Days are UTC, so &ldquo;last 7 days&rdquo; is today plus the six before it. The tiers
-            are the results page&rsquo;s five: 90+, 75&ndash;89, 60&ndash;74, 40&ndash;59 and
-            0&ndash;39.
-          </li>
-          <li>
-            Stars rate the quiz, not the top match, and only answers to the current question are
-            averaged. The #1 figure counts only readers who compared the match with their own
-            church, so its denominator is smaller; the posture figures use runs that answered both
-            sliders.
-          </li>
-          <li>
-            Detailed breakdowns appear at {BREAKDOWN_RUNS} runs; the early-data label clears at{" "}
-            {EARLY_RUNS}.
-          </li>
-        </ul>
-      </div>
-    </details>
   );
 }

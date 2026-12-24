@@ -1,19 +1,11 @@
 #!/usr/bin/env node
-// Review-efficiency bench (v2, read-only): measures the saved reviews in
-// .theocompass/authoring and shows what the sparse save protocol removes from
-// the model output. No file is written; no network call is made.
-//
-// Usage: node scripts/review-bench.mjs [--json]
-
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const cwd = process.env.THEOCOMPASS_CWD || path.resolve(__dirname, '../../..');
 const dir = path.join(cwd, '.theocompass', 'authoring');
 const asJson = process.argv.includes('--json');
-
 function filesIn(folder, out = []) {
   if (!fs.existsSync(folder)) return out;
   for (const entry of fs.readdirSync(folder, { withFileTypes: true })) {
@@ -23,11 +15,9 @@ function filesIn(folder, out = []) {
   }
   return out;
 }
-
 function words(text) {
   return String(text ?? '').trim() === '' ? 0 : String(text).trim().split(/\s+/).length;
 }
-
 const rows = [];
 for (const file of filesIn(dir)) {
   let review;
@@ -42,8 +32,6 @@ for (const file of filesIn(dir)) {
   const changed = items.filter((i) => i.kind === 'change');
   const cited = items.filter((i) => Array.isArray(i.sources) && i.sources.length > 0);
   const cards = items.filter((i) => Number.isInteger(i.score) && i.score >= 7);
-  // What a sparse model would have had to emit: every non-auto item, with the
-  // unchanged value omitted for keeps.
   const proposals = items
     .filter((i) => i.auto !== true)
     .map((i) => {
@@ -69,7 +57,6 @@ for (const file of filesIn(dir)) {
     savedPct: fullChars === 0 ? 0 : Number((100 * (1 - sparseChars / fullChars)).toFixed(1)),
   });
 }
-
 const totals = rows.reduce(
   (t, r) => ({
     reviews: t.reviews + 1,
@@ -84,7 +71,6 @@ const totals = rows.reduce(
   { reviews: 0, items: 0, auto: 0, changes: 0, cited: 0, cards: 0, fullChars: 0, sparseChars: 0 },
 );
 const savedPct = totals.fullChars === 0 ? 0 : Number((100 * (1 - totals.sparseChars / totals.fullChars)).toFixed(1));
-
 if (asJson) {
   console.log(JSON.stringify({ totals: { ...totals, savedPct }, reviews: rows }, null, 2));
 } else {

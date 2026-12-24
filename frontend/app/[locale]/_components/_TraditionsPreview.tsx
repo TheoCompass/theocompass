@@ -1,35 +1,19 @@
 "use client";
-
 import { Link } from "../../../i18n/navigation";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { fetchPublicFamilies, type PublicFamily } from "../../../lib/public-api";
 import { Section } from "./_Section";
 import { SectionIntro } from "./_Heading";
 import { AsyncError, AsyncLoading, SkeletonBlock, useAsyncResource } from "./_AsyncState";
-
-/**
- * The traditions, by family, on the landing page.
- *
- * A server fetch would have made `/` dynamic: the page is static today and a
- * build in a checkout with no worker must still succeed. So this is one
- * anonymous request after mount, like the collective stats strip — no polling.
- * A skeleton reserves the grid, a failure shows one line with Retry and still
- * keeps the link to the full directory, which is the useful thing to click.
- */
-/** Compact membership figure, e.g. 1.3B, for a line that already has a count. */
 function membersLabel(value: number): string {
   if (value >= 1_000_000_000) return `${(value / 1_000_000_000).toFixed(1).replace(/\.0$/, "")}B`;
   if (value >= 1_000_000) return `${(value / 1_000_000).toFixed(1).replace(/\.0$/, "")}M`;
   if (value >= 1_000) return `${Math.round(value / 1_000)}K`;
   return String(value);
 }
-
 export function TraditionsPreview() {
   const { status, data, retry } = useAsyncResource(fetchPublicFamilies);
   const families: PublicFamily[] | null = data;
-
-  // Membership is the only cross-family popularity figure the data carries;
-  // the API already orders by it, and this keeps the order true if it stops.
   const shown = [...(families ?? [])]
     .filter((family) => family.family !== "" && family.count > 0)
     .sort(
@@ -39,7 +23,6 @@ export function TraditionsPreview() {
         a.family.localeCompare(b.family),
     )
     .slice(0, 8);
-
   return (
     <Section id="traditions">
       <SectionIntro

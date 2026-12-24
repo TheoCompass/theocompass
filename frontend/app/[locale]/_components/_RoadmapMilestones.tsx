@@ -1,5 +1,4 @@
 "use client";
-
 import { ArrowRight } from "lucide-react";
 import { fetchRoadmap } from "../../../lib/api";
 import {
@@ -13,49 +12,23 @@ import { Heading, SectionIntro } from "./_Heading";
 import { Section } from "./_Section";
 import { ButtonLink } from "./_Button";
 import { AsyncError, AsyncLoading, SkeletonBlock, useAsyncResource } from "./_AsyncState";
-
-/**
- * The landing page's roadmap: three milestones, not nine phases.
- *
- * It replaced four hand-written "phases" that mapped to nothing in the real
- * plan - one of which promised creedal alignment under "Deep Dive" when the
- * spreadsheet schedules it for launch. The groups now come from
- * `ROADMAP_MILESTONES`, the same constant `/roadmap` groups by, so the two pages
- * cannot disagree again.
- *
- * The bullets are editorial on purpose: the essentials of each milestone, not
- * its task list. The one thing fetched is a count per milestone: a skeleton
- * reserves the space, a failure shows one line with Retry next to the plain
- * roadmap link, and the page never waits on the worker or shows a number it
- * cannot back up. Nothing here claims a future feature
- * is live: the Beta card lists what exists today, which is why multiple choice
- * and in-quiz reporting are among its bullets. They shipped after the card was
- * written, and the "still in the beta" list they sat under was wrong the day it
- * was read - so the list is gone rather than emptied.
- */
-
 const MARKER: Record<MilestoneState, string> = {
   live: "border-sage bg-paper text-sage ring-2 ring-sage/25",
   next: "border-cerulean-600 bg-paper text-cerulean-800",
   later: "border-rule-strong bg-paper text-ink-muted",
 };
-
 const PILL: Record<MilestoneState, string> = {
   live: "bg-sage text-paper",
   next: "bg-cerulean-50 text-cerulean-800",
   later: "bg-muted-soft text-ink-muted",
 };
-
 const BULLET: Record<MilestoneState, string> = {
   live: "bg-sage/60",
   next: "bg-cerulean-600/60",
   later: "bg-rule-strong",
 };
-
 export function RoadmapMilestones() {
   const { status, data, retry } = useAsyncResource(fetchRoadmap);
-
-  /** Per milestone: how many tasks exist, how many started, how many are live. */
   const countsFor = (phases: number[]) => {
     if (!data) return null;
     const tasks = data.phases
@@ -70,7 +43,6 @@ export function RoadmapMilestones() {
     }
     return { tasks: tasks.length, started, live };
   };
-
   return (
     <Section id="roadmap">
       <SectionIntro
@@ -133,14 +105,11 @@ export function RoadmapMilestones() {
       </Section>
   );
 }
-
 interface MilestoneCounts {
   tasks: number;
   started: number;
   live: number;
 }
-
-/** One milestone: number, state, the essentials, and a count when we have one. */
 function MilestoneItem({
   milestone,
   index,
@@ -151,11 +120,7 @@ function MilestoneItem({
   counts: MilestoneCounts | null;
 }) {
   const state = milestone.state;
-
   return (
-    /* Not `.card`: on a phone this is a raised plate, on the rail it is a
-       transparent grid row, and `.card` would set the ground `md:` has to take
-       back — the utility loses that tie to source order. */
     <li className="reveal-up relative w-[80%] shrink-0 snap-start rounded-card border border-rule bg-paper-raised p-4 md:grid md:w-auto md:grid-cols-[1.75rem_1fr] md:gap-x-5 md:border-0 md:bg-transparent md:p-0 md:pb-9 md:last:pb-0">
       {/* Desktop rail: a numbered marker and a connector that keeps running
           between milestones, so the live stretch is visibly punch and the rest

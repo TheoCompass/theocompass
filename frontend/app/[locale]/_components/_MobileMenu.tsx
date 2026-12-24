@@ -1,12 +1,9 @@
 "use client";
-
 import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { ArrowRight, Menu, X } from "lucide-react";
 import { COMMUNITY, SITE_NAV } from "../../../lib/site";
 import { Link } from "../../../i18n/navigation";
-
-/** Which catalog key names each destination in `SITE_NAV`. */
 const NAV_KEYS: Record<(typeof SITE_NAV)[number]["href"], "nav_denominations" | "nav_roadmap" | "nav_changelog"> = {
   "/denominations": "nav_denominations",
   "/roadmap": "nav_roadmap",
@@ -16,33 +13,12 @@ import { IconButton } from "./_Button";
 import { cx } from "./_cx";
 import { QuizEntryButton } from "./_QuizEntryButton";
 import { useModalA11y } from "./_useModalA11y";
-
-/**
- * The phone drawer.
- *
- * It was inside the landing page, which is why `/roadmap` and `/changelog` had
- * no way to reach the quiz at all, and why the landing page had to stay a client
- * component for one boolean. It is now the only part of the masthead that needs
- * state, so the pages that render the masthead can stay on the server.
- *
- * It is a modal, and now behaves like one: `role="dialog"`, `aria-modal`, focus
- * moves into the sheet and returns to the hamburger, Tab stays inside it, and
- * Escape closes - all from `useModalA11y`, the same hook `_Dialog` uses. It used
- * to close on Escape and nothing else, so a keyboard user tabbed straight past
- * the links into the page behind the scrim, and a screen reader never
- * heard that the menu was a boundary at all.
- *
- * A resize to desktop closes it, from this component rather than the hook: an
- * open drawer that survives a resize is an invisible open state, and the next
- * tap on the hamburger then reads as "already open".
- */
 export function MobileMenu({ current }: { current?: string }) {
   const t = useTranslations("site_chrome");
   const a11y = useTranslations("a11y");
   const [open, setOpen] = useState(false);
   const panelRef = useRef<HTMLDivElement>(null);
   const close = () => setOpen(false);
-
   useEffect(() => {
     const desktop = window.matchMedia("(min-width: 64rem)");
     const onBreakpoint = () => {
@@ -51,9 +27,7 @@ export function MobileMenu({ current }: { current?: string }) {
     desktop.addEventListener("change", onBreakpoint);
     return () => desktop.removeEventListener("change", onBreakpoint);
   }, []);
-
   const { trapTab } = useModalA11y({ open, onClose: close, panelRef });
-
   return (
     <div className="lg:hidden">
       <button
@@ -62,10 +36,6 @@ export function MobileMenu({ current }: { current?: string }) {
         aria-expanded={open}
         aria-controls={open ? "mobile-menu" : undefined}
         aria-label={open ? a11y("close_menu") : a11y("open_menu")}
-        /* 44px hit area: centring the 20px icon in it leaves a 12px inset, so
-           `-mr-3` puts the icon's right edge back on the column's content edge,
-           like the wordmark's left edge does; the hit area still reaches into
-           the gutter (the column has 20px of padding). */
         className="-mr-3 inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-card p-2 text-ink-soft transition-colors hover:bg-muted-soft hover:text-ink"
       >
         <Menu aria-hidden="true" className="h-5 w-5" strokeWidth={1.75} />

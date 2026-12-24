@@ -1,15 +1,3 @@
-/**
- * theocompass-draft — drafting-only denomination tool for TheoCompass.
- *
- * Registers one tool, `draft_denomination`, which asks the currently selected
- * model for a JSON draft, then validates every id and enum against the
- * caller-supplied allow-lists and checks that each requested question is
- * answered exactly once. The plugin imports no DSH package at runtime and has
- * no D1 client: it cannot write to the database.
- *
- * @module theocompass-draft
- */
-
 import {
   buildSystemPrompt,
   parseDraftResponse,
@@ -17,11 +5,8 @@ import {
 } from './lib/draft.js';
 import { collectDraftText } from './lib/llm.js';
 import { resolveDraftConfig, resolveModelRoute } from './lib/route.js';
-
 export const name = 'theocompass-draft';
 export const inject = ['tools', 'llm'];
-
-/** Tool parameters, model-facing raw JSON Schema. */
 const PARAMETERS = {
   type: 'object',
   additionalProperties: false,
@@ -65,8 +50,6 @@ const PARAMETERS = {
     },
   },
 };
-
-/** Tool result schema: a success result or a parse failure. */
 const OUTPUT_SCHEMA = {
   type: 'object',
   additionalProperties: false,
@@ -97,25 +80,10 @@ const OUTPUT_SCHEMA = {
     },
   },
 };
-
-/**
- * Read the harness cancellation signal from the second execute() argument.
- *
- * @param {unknown} exec Tool execution context.
- * @returns {AbortSignal | undefined} Signal when the host supplied one.
- */
 function signalOf(exec) {
   const signal = exec?.signal;
   return typeof AbortSignal !== 'undefined' && signal instanceof AbortSignal ? signal : undefined;
 }
-
-/**
- * Render a one-line tool result for the conversation.
- *
- * @param {{denominationName?: string}} args Validated arguments.
- * @param {object} value Tool result.
- * @returns {{type: 'text', text: string}[]} Render blocks.
- */
 function renderDraft(args, value) {
   if (value?.error === 'parse_failed') {
     const raw = typeof value.raw === 'string' ? value.raw : '';
@@ -131,7 +99,6 @@ function renderDraft(args, value) {
       },
     ];
   }
-
   const draft =
     value?.draft !== null && typeof value?.draft === 'object' && !Array.isArray(value.draft)
       ? value.draft
@@ -139,7 +106,6 @@ function renderDraft(args, value) {
   const family = typeof draft.family === 'string' ? draft.family : 'unknown family';
   const answerCount = Array.isArray(draft.answers) ? draft.answers.length : 0;
   const violations = Array.isArray(value?.violations) ? value.violations : [];
-
   return [
     {
       type: 'text',
@@ -155,19 +121,8 @@ function renderDraft(args, value) {
     },
   ];
 }
-
-/**
- * Build the tool definition for one plugin instance.
- *
- * Exported for tests; `apply` registers the result.
- *
- * @param {{tools: {register: (definition: object) => void}, llm: object, get?: (name: string) => any}} ctx Harness context.
- * @param {unknown} config Plugin config (`{ provider?, model?, maxTokens?, temperature? }`).
- * @returns {object} Registry-ready tool definition.
- */
 export function createTool(ctx, config) {
   const draftConfig = resolveDraftConfig(config);
-
   return {
     name: 'draft_denomination',
     description:
@@ -183,8 +138,6 @@ export function createTool(ctx, config) {
       const input = validateDraftArgs(args);
       const route = resolveModelRoute(ctx, draftConfig);
       const signal = signalOf(exec);
-
-      /** @type {Record<string, unknown>} */
       const options = {
         ...route,
         messages: [
@@ -200,20 +153,11 @@ export function createTool(ctx, config) {
           : { temperature: draftConfig.temperature }),
         ...(signal === undefined ? {} : { signal }),
       };
-
       const text = await collectDraftText(ctx, options);
       return parseDraftResponse(text, input);
     },
   };
 }
-
-/**
- * Activate the plugin.
- *
- * @param {object} ctx Harness context.
- * @param {unknown} config Plugin config.
- * @returns {void}
- */
 export function apply(ctx, config) {
   ctx.tools.register(createTool(ctx, config));
 }

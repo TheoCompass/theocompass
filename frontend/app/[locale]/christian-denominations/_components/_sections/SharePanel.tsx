@@ -1,5 +1,4 @@
 "use client";
-
 import {
   BarChart3,
   Download,
@@ -11,36 +10,6 @@ import {
 } from "lucide-react";
 import { Button, ButtonLink } from "../../../_components/_Button";
 import { Heading } from "../../../_components/_Heading";
-
-/**
- * Share — three visual artefacts, each with its own download.
- *
- * The previous version was three identical text rows, so every button looked
- * like it produced the same file. Each card now previews what you get, says who
- * it is for, and downloads only that artefact.
- *
- * One download per card, at every width, and ONE element does both jobs: on a
- * phone it rides the right edge of the row, beside the thumbnail; from `md` up it
- * becomes the card's footer, full width and square. Both are the same `Button`
- * with the same label — only its box changes — so there is nothing to keep in
- * sync and nothing that can render twice.
- *
- * That last point is why the placement is a flex direction and not a display
- * toggle. A phone once got a square icon button and `md` got the labelled one,
- * with `hidden` on the other; both showed anyway, because `hidden` cannot switch
- * off the button's own `inline-flex` — one class deep each, and Tailwind emits
- * `hidden` before `inline-flex`, so the base recipe won and the row carried the
- * same action twice. The card is a row that becomes a column: the button is its
- * third child either way, so no breakpoint can disagree about it.
- *
- * The footer needs no `rounded-b-none`: the card's own `overflow-hidden` and
- * `rounded-card` already give the button its bottom corners.
- *
- * The visible label is the action only — "Download PNG" — because the card's
- * heading sits directly above it. The accessible name adds the artefact after
- * the visible label (still starting with "Download PNG"), so three identical
- * names in a row cannot be confused by a screen reader or voice control.
- */
 export function SharePanel({
   isExporting,
   isExportingLabels,
@@ -62,7 +31,6 @@ export function SharePanel({
   onDownloadFingerprint: () => void;
   onRetake: () => void;
   onReviewAnswers: () => void;
-  /** False for an older saved result that stored no answers to review. */
   canReviewAnswers: boolean;
   isReviewing: boolean;
   reviewError: string | null;
@@ -99,7 +67,6 @@ export function SharePanel({
       tint: "bg-cerulean-100",
     },
   ];
-
   return (
     <div className="animate-fade-in">
       <div className="border-b border-rule pb-2">
@@ -112,7 +79,6 @@ export function SharePanel({
       <div className="mt-4 grid grid-cols-1 gap-2 md:grid-cols-3 md:gap-3">
         {artefacts.map((artefact) => {
           const Icon = artefact.icon;
-
           return (
             <div
               key={artefact.key}

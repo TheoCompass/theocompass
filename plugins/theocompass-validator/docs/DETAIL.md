@@ -254,9 +254,9 @@ for row 0), then `... N more error(s) not shown.`
   character splitter limit, 256 KiB header probe. None of them can silently
   truncate a verdict — when a bound bites, the summary or a finding says so.
 - **No runtime dependency on `@deepseek-ai/dsh-tools`.** The definition helper
-  is looked up in the harness first and falls back to `lib/tool.js`, an
-  API-identical mirror (parameter property map, per-property `required`,
-  argument validation, `ToolArgsError`). A directory installed by the plugin
-  manager is linked, and a linked plugin cannot resolve modules from the
-  harness's own resolution root; the mirror keeps the tool loadable either
-  way.
+  is looked up in the harness first and falls back to the repository's
+  `shared/tools/define-tool.js`, an API-identical mirror (parameter property
+  map, per-property `required`, argument validation, `ToolArgsError`). A
+  directory installed by the plugin manager is linked, and a linked plugin
+  cannot resolve modules from the harness's own resolution root; the mirror
+  keeps the tool loadable either way.

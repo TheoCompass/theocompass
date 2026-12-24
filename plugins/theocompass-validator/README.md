@@ -136,8 +136,9 @@ a row number.
 
 The plugin has no runtime dependencies. It calls the shipped
 `@deepseek-ai/dsh-tools` `defineTool` when the host makes it resolvable and
-otherwise uses `lib/tool.js`, which implements the same definition shape,
-parameter/output DSL, argument validation and `ToolArgsError`. This matters
+otherwise uses the repository's `shared/tools/define-tool.js`, which
+implements the same definition shape, parameter/output DSL, argument
+validation and `ToolArgsError`. This matters
 because the plugin manager installs a local directory as a *link*, and a
 linked plugin does not share the host's module resolution root.
 
@@ -149,7 +150,7 @@ node --test test/      # 25 tests against the real v2.0 fixtures, ~1.3 s
 
 ```
 index.js        plugin entry: defineTool, inject ['tools'], renderer wiring
-lib/tool.js     API-identical defineTool mirror for linked installs (no runtime dependency)
+../shared/tools/define-tool.js  API-identical defineTool mirror shared by both plugins
 lib/csv.js      strict RFC 4180 reader (parseDelimited, sniffDelimiter)
 lib/table.js    Table view, file loading, sibling reference discovery
 lib/schema.js   axis registry, dataset detection, allowed label sets

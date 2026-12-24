@@ -25,37 +25,7 @@ import { SiteFooter } from "./_components/_SiteFooter";
 import { SupportCallout } from "./_components/_SupportCallout";
 import { ButtonLink } from "./_components/_Button";
 import { QuizEntryButton } from "./_components/_QuizEntryButton";
-
-/**
- * The landing page, reworked for a phone first.
- *
- * Three things were doing damage: a full-bleed photo behind a 68vh hero, an
- * 800px vertical timeline you had to scroll past to reach anything, and a
- * support section tucked out of sight. The
- * photo stays: it was a 2.4 MB PNG, and the fault was the file, not the picture,
- * so it is back at 2400x1000 AVIF (109 KB) cropped to the viewport behind the
- * type. The roadmap is a snap carousel on phones and a numbered timeline from
- * md up, and every call to action is the same accent.
- *
- * The roadmap section is `<RoadmapMilestones />` rather than markup here: the
- * milestones are shared with `/roadmap`, and the hand-written phases that used
- * to live in this file disagreed with the real plan.
- *
- * It is a server component. The header's drawer (`_MobileMenu`) and the two
- * stats strips are the only state on the page; everything else here is markup
- * and links.
- *
- * A "What the beta adds" accordion used to sit between the live product card and
- * the roadmap: four native `<details>`, each with a miniature of a screen the
- * reader could reach in one click. It was a third telling of the same four
- * claims (the hero makes them, the product card counts them, the changelog dates
- * them), and it pushed the roadmap — the answer to "what am I getting into?" —
- * below a demo of the app itself.
- */
-
-// Cloudflare Pages has no Node server; this route must run on the edge.
 export const runtime = "edge";
-
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
   openGraph: {
@@ -66,8 +36,6 @@ export const metadata: Metadata = {
     url: "/",
   },
 };
-
-
 export default async function Home({
   params,
 }: {
@@ -75,7 +43,6 @@ export default async function Home({
 }) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "home" });
-
   return (
     <div className="flex min-h-screen flex-col bg-paper font-sans text-ink">
       {/* 1. Header - one chrome band, the same one every page wears */}
@@ -205,7 +172,6 @@ export default async function Home({
                 lib/site.ts, the same constant the downloaded cards print, so a
                 stale build is visible in review instead of plausible, and it
                 links to /changelog, where the corrections themselves are.
-
                 A change count used to ride beside it ("N changes in 30 days").
                 It was the one figure in the row about the process rather than
                 the product, and it turned a list of facts into a dashboard; the

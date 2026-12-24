@@ -1,5 +1,4 @@
 "use client";
-
 import { useMemo, type RefObject } from "react";
 import type { DenominationMatch } from "../_types";
 import type { Label } from "../TheologicalLabelCloud";
@@ -19,7 +18,6 @@ import { PostQuizFeedback, type FeedbackTopMatch } from "./_PostQuizFeedback";
 import ExportCard from "./_ExportCard";
 import ExportLabelsCard from "./_ExportLabelsCard";
 import ExportFingerprintCard from "./_ExportFingerprintCard";
-
 export interface ResultsViewProps {
   results: DenominationMatch[];
   familyMatches: RankedFamily[];
@@ -43,17 +41,12 @@ export interface ResultsViewProps {
   isExporting: boolean;
   isExportingLabels: boolean;
   isExportingFingerprint: boolean;
-  /** Why the last report download failed; cleared when the next attempt starts. */
   exportError: string | null;
   onRetryResults: () => void;
   onBackToQuiz: () => void;
-  /** Results only: go back to the quiz keeping every answer (Share tab). */
   onReviewAnswers: () => void;
-  /** Share tab: whether there are answers on hand to review. */
   canReviewAnswers: boolean;
-  /** Share tab: the question set for "Review answers" is still loading. */
   isReviewing: boolean;
-  /** Share tab: why the question set for "Review answers" could not be loaded. */
   reviewError: string | null;
   onSetShowSpecific: (value: boolean) => void;
   onSetActiveOnly: (value: boolean) => void;
@@ -70,8 +63,6 @@ export interface ResultsViewProps {
   exportLabelsRef: RefObject<HTMLDivElement | null>;
   exportFingerprintRef: RefObject<HTMLDivElement | null>;
 }
-
-/** Results, feedback, the hidden export cards and the footer. Pure presentation. */
 export function ResultsView({
   results,
   familyMatches,
@@ -118,17 +109,6 @@ export function ResultsView({
   exportFingerprintRef,
 }: ResultsViewProps) {
   const feedbackEnabled = results.length > 0 && !isCalculating && !calcError;
-
-  /**
-   * The lists the feedback card picks positions from.
-   *
-   * Filtered exactly as the dashboard's own list is, because the card promises
-   * the numbers in them are the numbers on the page: with "active only" on, a
-   * hidden tradition must not keep a rank. Both numbers come off these two lists
-   * -- the church's index in `feedbackResults`, and its `family` looked up in
-   * `feedbackFamilies` -- so the derived family place moves with the dashboard
-   * rather than with a list the reader cannot see.
-   */
   const feedbackFamilies = useMemo(
     () => (activeOnly ? filterFamiliesByActive(familyMatches, allCoordinates) : familyMatches),
     [activeOnly, familyMatches, allCoordinates]
@@ -137,13 +117,6 @@ export function ResultsView({
     () => (activeOnly ? filterDenomsByActive(results, allCoordinates) : results),
     [activeOnly, results, allCoordinates]
   );
-
-  /**
-   * Same lists, same Traditions/Families choice as the dashboard: #1 here is
-   * #1 there. The feedback prompt names this entry and says which kind it is,
-   * so "active only" and "rank by families" cannot leave it asking about a
-   * different, unfiltered tradition.
-   */
   const displayFamilies =
     selectedMode === "quick" && !showSpecific && feedbackFamilies.length > 0;
   const feedbackTopMatch: FeedbackTopMatch | null = displayFamilies
@@ -151,8 +124,6 @@ export function ResultsView({
     : feedbackResults[0]
       ? { kind: "denomination", id: feedbackResults[0].id, name: feedbackResults[0].name }
       : null;
-
-
   return (
     <>
         {/* HIDDEN EXPORT CARDS */}

@@ -1,28 +1,6 @@
-/**
- * Sparse save protocol: the model lists ONLY the targets that change or that
- * carry evidence; every other target of the review brief is materialised as an
- * automatic "keep" from the current record in the cached brief. The result is
- * still the same complete checklist the reviewer sees and the apply path
- * expects — nothing is omitted from the review, it just costs no model output.
- *
- * Pure data helpers: no I/O lives here.
- *
- * @module theocompass-authoring/sparse
- */
-
 import { isDeepStrictEqual } from 'node:util';
 import { isCitableSource } from '../../../shared/rules/provenance.js';
-
-/** Default rationale for a target the model did not mention at all. */
 export const AUTO_KEEP_RATIONALE = 'No change proposed; the current value is kept.';
-
-/**
- * The current value of one target, read from the brief's record shape.
- * @param {string} phase Authoring phase.
- * @param {any} record `brief.record` of the cached brief.
- * @param {string} target Checklist target.
- * @returns {any} The current value; null when the target has none.
- */
 export function briefTargetValue(phase, record, target) {
   if (phase === 'question-content') {
     if (target === 'question:text') return record?.full_text ?? '';
@@ -58,24 +36,10 @@ export function briefTargetValue(phase, record, target) {
   }
   return null;
 }
-
-/** Default review-attention score for a materialised item. */
 function defaultScore(kind, hasEvidence) {
   if (kind === 'change') return 5;
   return hasEvidence ? 3 : 1;
 }
-
-/**
- * Expand sparse proposals into a complete raw item list covering every target
- * of the brief. Each proposal may omit `value` to keep the current value while
- * attaching evidence (a citation-only proposal). A proposal whose value equals
- * the current value becomes a `keep` item; an unmentioned target becomes an
- * automatic `keep` item with a default rationale and a low score.
- *
- * @param {{phase: string, record: any, targets: string[]}} brief Cached brief.
- * @param {unknown} proposals Sparse proposals from the model.
- * @returns {{ok: true, items: object[], proposed: number} | {ok: false, errors: string[]}}
- */
 export function materializeSparseItems(brief, proposals) {
   if (!Array.isArray(proposals) || proposals.length === 0) {
     return { ok: false, errors: ['proposals must be a non-empty array of {target, value?, rationale?, sources?, score?, label?}.'] };
@@ -111,7 +75,6 @@ export function materializeSparseItems(brief, proposals) {
     chosen.set(lower, raw);
   });
   if (errors.length > 0) return { ok: false, errors };
-
   const items = [];
   for (const target of targets) {
     const before = briefTargetValue(brief.phase, brief.record, target);

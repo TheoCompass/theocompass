@@ -1,9 +1,6 @@
 import type { Metadata } from "next";
 import QuizController from "./_QuizController";
-
-// Cloudflare Pages has no Node server; this route must run on the edge.
 export const runtime = "edge";
-
 export const metadata: Metadata = {
   title: "Theological Alignment Quiz | TheoCompass",
   description:
@@ -16,7 +13,6 @@ export const metadata: Metadata = {
     type: "website",
   },
 };
-
 export default function QuizPage() {
   return <QuizController />;
 }

@@ -1,31 +1,17 @@
 "use client";
-
 import { useId, useState } from "react";
 import { ChevronDown } from "lucide-react";
 import type { PublicSource } from "../_api";
 import { Citation } from "./_Citation";
-
 export interface StanceLabelEntry {
   label: string;
   description: string;
-  /** Citations attached to the option text behind this label. */
   sources?: PublicSource[];
 }
-
-/**
- * The theological label and its description, folded away until a reader asks.
- *
- * The answer itself is the finding; the label and its description are the
- * interpretive frame around it. Keeping both behind a compact disclosure
- * means a long record stays scannable while the full frame remains one click
- * away. The trigger is deliberately a quiet inline control, not a section
- * heading, so a closed answer stays close to the height of its text.
- */
 export function StanceLabel({ entries }: { entries: StanceLabelEntry[] }) {
   const [open, setOpen] = useState(false);
   const panelId = useId();
   const plural = entries.length > 1;
-
   return (
     <div className="mt-1.5">
       <button

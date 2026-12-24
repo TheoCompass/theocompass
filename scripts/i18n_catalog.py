@@ -11,65 +11,39 @@ translation is stored.
 Run by ``scripts/i18n_export.py`` and ``scripts/i18n_import.py``; tests live
 in ``scripts/test_i18n_catalog.py``.
 """
-
 from __future__ import annotations
-
 import hashlib
 import json
 import os
 import re
 import tempfile
 from pathlib import Path
-
 SCRIPT_DIR = Path(__file__).resolve().parent
 ROOT_DIR = SCRIPT_DIR.parent
 MESSAGES_DIR = ROOT_DIR / "frontend" / "messages"
 DATA_DIR = ROOT_DIR / "data" / "i18n"
 CONTEXT_PATH = DATA_DIR / "context.json"
-
 SOURCE_LOCALE = "en"
 EN_PATH = MESSAGES_DIR / "en.json"
-
-# BCP 47-ish: zh-Hans, zh-Hant, pt-BR, en.  Kept deliberately strict because
-# the value becomes a file name and a URL segment.
 LOCALE_RE = re.compile(r"^[a-z]{2,3}(?:-[A-Za-z0-9]{2,8})*$")
-
-# `{name}` placeholders, and the lead of an ICU argument such as
-# `{count, plural, ...}`.  The catalog so far only uses simple placeholders,
-# but the validator should not silently stop checking if plurals arrive.
 PLACEHOLDER_RE = re.compile(r"\{([a-zA-Z_][a-zA-Z0-9_]*)(?=[,}])")
-
-# Rich-text tags rendered by next-intl's `t.rich` (e.g. <link>…</link>).  A
-# translation that drops or renames one would render the markup as literal
-# text or throw, so the import validator compares the tag sets too.
 TAG_RE = re.compile(r"</?([a-zA-Z][a-zA-Z0-9_]*)\s*>")
-
 CSV_CONTEXT_HEADER = "context"
-
-
 def validate_locale(locale: str) -> str:
     if not isinstance(locale, str) or not LOCALE_RE.match(locale):
         raise ValueError(f"not a valid locale code: {locale!r}")
     if locale == SOURCE_LOCALE:
         raise ValueError("the source locale is not a translation target")
     return locale
-
-
 def locale_path(locale: str) -> Path:
     validate_locale(locale)
     return MESSAGES_DIR / f"{locale}.json"
-
-
 def meta_path(locale: str) -> Path:
     validate_locale(locale)
     return DATA_DIR / f"{locale}.meta.json"
-
-
 def csv_path(locale: str) -> Path:
     validate_locale(locale)
     return DATA_DIR / f"{locale}.csv"
-
-
 def read_json(path: Path, default=None):
     try:
         with path.open(encoding="utf-8") as handle:
@@ -78,8 +52,6 @@ def read_json(path: Path, default=None):
         if default is not None:
             return default
         raise
-
-
 def write_text_atomic(path: Path, text: str) -> None:
     """Write the whole file or nothing; never leave a half-written catalog."""
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -96,8 +68,6 @@ def write_text_atomic(path: Path, text: str) -> None:
         except FileNotFoundError:
             pass
         raise
-
-
 def flatten(catalog: dict, prefix: str = "") -> dict[str, str]:
     """Turn ``{group: {key: text}}`` into ``{"group.key": text}``."""
     flat: dict[str, str] = {}
@@ -110,8 +80,6 @@ def flatten(catalog: dict, prefix: str = "") -> dict[str, str]:
         else:
             raise ValueError(f"message {dotted!r} is not a string: {type(value).__name__}")
     return flat
-
-
 def unflatten(flat: dict[str, str]) -> dict:
     """Inverse of :func:`flatten`; rejects keys that collide with a branch."""
     root: dict = {}
@@ -130,47 +98,29 @@ def unflatten(flat: dict[str, str]) -> dict:
             raise ValueError(f"key {key!r} collides with an existing message")
         node[leaf] = flat[key]
     return root
-
-
 def placeholder_names(text: str) -> set[str]:
     return set(PLACEHOLDER_RE.findall(text))
-
-
 def tag_names(text: str) -> set[str]:
     return set(TAG_RE.findall(text))
-
-
 def source_hash(text: str) -> str:
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
-
-
 def load_flat(path: Path) -> dict[str, str]:
     return flatten(read_json(path))
-
-
 def load_locale(locale: str) -> dict[str, str]:
     path = locale_path(locale)
     if not path.exists():
         return {}
     return load_flat(path)
-
-
 def dumps_json(data) -> str:
     return json.dumps(data, ensure_ascii=False, indent=2) + "\n"
-
-
 def save_locale(locale: str, flat: dict[str, str]) -> None:
     write_text_atomic(locale_path(locale), dumps_json(unflatten(flat)))
-
-
 def load_meta(locale: str) -> dict[str, str]:
     raw = read_json(meta_path(locale), default={"hashes": {}})
     hashes = raw.get("hashes")
     if not isinstance(hashes, dict):
         raise ValueError(f"{meta_path(locale)} has no 'hashes' object")
     return {str(key): str(value) for key, value in hashes.items()}
-
-
 def save_meta(locale: str, hashes: dict[str, str]) -> None:
     payload = {
         "source_locale": SOURCE_LOCALE,
@@ -182,16 +132,12 @@ def save_meta(locale: str, hashes: dict[str, str]) -> None:
         "hashes": {key: hashes[key] for key in sorted(hashes)},
     }
     write_text_atomic(meta_path(locale), dumps_json(payload))
-
-
 def load_context() -> dict[str, str]:
     """Optional per-key note, shown to the translator in the CSV."""
     raw = read_json(CONTEXT_PATH, default={})
     if not isinstance(raw, dict):
         return {}
     return {str(key): str(value) for key, value in raw.items()}
-
-
 def export_rows(
     en_flat: dict[str, str],
     locale_flat: dict[str, str],
@@ -224,8 +170,6 @@ def export_rows(
             }
         )
     return rows
-
-
 def formatter_note(english: str, note: str = "") -> str:
     """What the translator must leave untouched, plus any hand-written note.
 
@@ -246,8 +190,6 @@ def formatter_note(english: str, note: str = "") -> str:
             "keep placeholders unchanged: " + ", ".join("{" + name + "}" for name in placeholders)
         )
     return " · ".join(parts)
-
-
 def validate_import(
     en_flat: dict[str, str],
     existing_flat: dict[str, str],
@@ -298,15 +240,11 @@ def validate_import(
                 f"line {line}: {key!r} has unexpected tag(s) {', '.join('<' + n + '>' for n in extra_tags)}"
             )
         if translation == english and english != "":
-            # Not an error: some strings legitimately stay the same (brand
-            # names).  Just surface the count elsewhere.
             continue
     for key in existing_flat:
         if key not in en_flat:
             problems.append(f"locale catalog has orphan key {key!r} (no longer in en.json)")
     return problems
-
-
 def merge_import(
     en_flat: dict[str, str],
     existing_flat: dict[str, str],
@@ -326,8 +264,6 @@ def merge_import(
         previous = merged.get(key)
         if previous == translation:
             stats["unchanged"] += 1
-            # Backfill a missing hash for translations that predate the meta
-            # file, otherwise they would show as stale forever.
             if key not in merged_hashes and key in en_flat:
                 merged_hashes[key] = source_hash(en_flat[key])
             continue

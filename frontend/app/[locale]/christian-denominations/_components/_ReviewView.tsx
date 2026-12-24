@@ -1,5 +1,4 @@
 "use client";
-
 import { ArrowLeft, Check, ChevronLeft, ChevronRight, Minus, X } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
 import type { Question, UserResponse } from "../_types";
@@ -13,21 +12,11 @@ import {
 import { Button, IconButton, cx } from "../../_components/_Button";
 import { Heading } from "../../_components/_Heading";
 import { SILENCE_COPY } from "./_SilenceCard";
-
 interface ReviewViewProps {
   questions: Question[];
   answers: Record<string, UserResponse>;
   onBackToResults: () => void;
 }
-
-/**
- * A read-only record of the answers behind the results.
- *
- * "Review answers" used to reopen the live quiz: the same editable controls,
- * no review banner and no way back to the results except walking all 30
- * questions or restarting. This view changes nothing, exposes its purpose in
- * the heading, offers a numbered jump list and keeps one persistent way back.
- */
 export function ReviewView({ questions, answers, onBackToResults }: ReviewViewProps) {
   const [index, setIndex] = useState(0);
   const total = questions.length;
@@ -35,9 +24,6 @@ export function ReviewView({ questions, answers, onBackToResults }: ReviewViewPr
   const question = questions[safeIndex];
   const headingId = useId();
   const previousIndex = useRef<number | null>(null);
-
-  // When the reader moves between questions, put focus on the new question
-  // heading so keyboard and screen-reader users know the content changed.
   useEffect(() => {
     if (previousIndex.current === null) {
       previousIndex.current = safeIndex;
@@ -48,7 +34,6 @@ export function ReviewView({ questions, answers, onBackToResults }: ReviewViewPr
     document.getElementById(headingId)?.focus({ preventScroll: true });
     window.scrollTo({ top: 0, behavior: "smooth" });
   }, [safeIndex, headingId]);
-
   if (!question) {
     return (
       <main id="main-content" className="mx-auto w-full max-w-[54rem] flex-grow px-5 py-10 md:px-8">
@@ -64,7 +49,6 @@ export function ReviewView({ questions, answers, onBackToResults }: ReviewViewPr
       </main>
     );
   }
-
   const saved = answers[question.id];
   const selectedIds = saved && !saved.isSilence
     ? saved.answerIds && saved.answerIds.length > 0
@@ -84,7 +68,6 @@ export function ReviewView({ questions, answers, onBackToResults }: ReviewViewPr
     saved && !saved.isSilence ? CERTAINTY_SHORT[saved.certainty] ?? null : null;
   const toleranceLabel =
     saved && !saved.isSilence ? TOLERANCE_SHORT[saved.tolerance] ?? null : null;
-
   return (
     <main
       id="main-content"

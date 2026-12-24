@@ -1,5 +1,4 @@
 "use client";
-
 import { Link } from "../../../../../i18n/navigation";
 import { ArrowRight, ChevronDown } from "lucide-react";
 import { Button } from "../../../_components/_Button";
@@ -9,15 +8,6 @@ import { MetaRow } from "../_MetaRow";
 import { MatchMeter } from "../_MatchMeter";
 import { ScoreArc } from "../_ScoreArc";
 import { ResultSelection } from "./_panelTypes";
-
-/**
- * The #1 match — the only card on the page with a designed moment in it.
- *
- * Five blocks, in this order: rank/kind · name + score arc · founding facts ·
- * description · alignment summary. The 14-axis fingerprint that used to live
- * here (four bipolar tracks plus trait chips) is now ONE line with a link to
- * its own tab: the card states the outcome, the tab shows the data.
- */
 export function MatchesPanel({
   selection,
   rank,
@@ -52,19 +42,11 @@ export function MatchesPanel({
       </div>
     );
   }
-
   const tier = getTierStyle(selection.score);
   const isFamily = selection.kind === "family";
   const summary = getAlignmentSummary(selection.dimCoords, userCoords);
   const membersInFamily = selection.membersInFamily ?? [];
-
   return (
-    /* `.card`, because there is no coloured edge left to protect: the tinted
-       3px left band is gone and the tier is stated by the dot, the badge and
-       the arc. `shadow-lift` is the elevation the system reserves for the #1
-       match. Nothing inside it is lifted, decked or divided: the header, the
-       `Details` summary and the body it opens are one plate, and the tints are
-       the only thing that says where a block starts. */
     <article className="card shadow-lift animate-fade-in overflow-hidden">
       {/* The outcome, and nothing else: name, score, band. Closest match used to
           carry its own fingerprint, compass link and axes summary, which pushed

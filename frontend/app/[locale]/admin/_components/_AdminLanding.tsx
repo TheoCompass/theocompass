@@ -1,5 +1,4 @@
 "use client";
-
 import { useEffect, useState } from "react";
 import { Link } from "../../../../i18n/navigation";
 import {
@@ -28,17 +27,6 @@ import {
   fetchDenominations,
   type DenominationList,
 } from "../denominations/_api";
-
-/**
- * The front door to the moderator surfaces, and the overview behind it.
- *
- * The gate is the only place that names every destination and checks the code
- * against the worker before storing it (`POST /api/roadmap/unlock` is the one
- * endpoint that validates without returning data). Once the code is open the
- * page stays here instead of redirecting: the first thing a moderator needs is
- * how much work is waiting, not a table.
- */
-
 const DESTINATIONS = [
   {
     href: "/admin/denominations",
@@ -65,7 +53,6 @@ const DESTINATIONS = [
     Icon: Users,
   },
 ] as const;
-
 function Stat({
   label,
   value,
@@ -83,7 +70,6 @@ function Stat({
     </div>
   );
 }
-
 export function AdminLanding() {
   const code = useModCode();
   const hydrated = useHydrated();
@@ -93,13 +79,10 @@ export function AdminLanding() {
   const [questions, setQuestions] = useState<QuestionList | null>(null);
   const [denominations, setDenominations] = useState<DenominationList | null>(null);
   const [overviewError, setOverviewError] = useState<string | null>(null);
-  // Nothing is loaded yet while the first reply is outstanding.
   const loadingOverview = code !== null && questions === null && overviewError === null;
-
   useEffect(() => {
     if (code === null) return;
     let cancelled = false;
-
     Promise.all([
       fetchQuestions(code, "all"),
       fetchDenominations(code, "all"),
@@ -122,17 +105,14 @@ export function AdminLanding() {
           setOverviewError(message);
         }
       });
-
     return () => {
       cancelled = true;
     };
   }, [code]);
-
   async function submit(event: React.FormEvent) {
     event.preventDefault();
     const trimmed = candidate.trim();
     if (trimmed === "" || busy) return;
-
     setBusy(true);
     setError(null);
     try {
@@ -151,14 +131,12 @@ export function AdminLanding() {
       setBusy(false);
     }
   }
-
   function lock() {
     forgetModCode();
     setQuestions(null);
     setDenominations(null);
     setOverviewError(null);
   }
-
   if (!hydrated) {
     return (
       <div className="flex min-h-screen flex-col bg-paper font-sans text-ink">
@@ -168,7 +146,6 @@ export function AdminLanding() {
       </div>
     );
   }
-
   if (code === null) {
     return (
       <div className="flex min-h-screen flex-col bg-paper font-sans text-ink">
@@ -222,7 +199,6 @@ export function AdminLanding() {
       </div>
     );
   }
-
   const loadedQuestions = questions?.data ?? [];
   const loadedDenominations = denominations?.data ?? [];
   const answerCount = loadedQuestions.reduce((sum, row) => sum + row.option_count, 0);
@@ -237,7 +213,6 @@ export function AdminLanding() {
     (row) => row.quick_answered < row.quick_total,
   ).length;
   const noOptionsCount = loadedQuestions.filter((row) => row.option_count === 0).length;
-
   const queues = [
     {
       href: "/admin/questions?filter=needs-scoring",
@@ -275,7 +250,6 @@ export function AdminLanding() {
       Icon: AlertTriangle,
     },
   ] as const;
-
   return (
     <div className="flex min-h-screen flex-col bg-paper font-sans text-ink">
       <ModHeader unlocked onLock={lock} section="Overview" width="page" />

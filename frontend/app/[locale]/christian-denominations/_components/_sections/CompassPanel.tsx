@@ -1,10 +1,8 @@
 "use client";
-
 import CompassChart from "../../CompassChart";
 import { Heading } from "../../../_components/_Heading";
 import type { CoordinateRow } from "../../../../../lib/api-types";
 import type { FamilyMetaMap } from "../../../../../lib/compass-data";
-
 export function CompassPanel({
   userCoords,
   userTolerance,
@@ -23,10 +21,6 @@ export function CompassPanel({
   activeOnly: boolean;
   coordinateRows: CoordinateRow[] | null;
   familyMeta: FamilyMetaMap;
-  /**
-   * Axes are owned by the results page, not by the chart: the exported report
-   * renders its own copy of the chart and has to be printed with the same pair.
-   */
   xAxis: string;
   yAxis: string;
   onSetXAxis: (key: string) => void;

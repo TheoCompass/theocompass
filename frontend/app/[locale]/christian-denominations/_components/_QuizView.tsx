@@ -1,19 +1,9 @@
 "use client";
-
 import { QuizQuestionView, type QuizQuestionViewProps } from "./_QuizQuestionView";
 import { MAX_MULTI_SELECT } from "../_constants";
-
 export type QuizViewProps = Omit<QuizQuestionViewProps, "maxSelections"> & {
-  /** Whether the transient "Progress saved" pill is visible. */
   showSaveToast: boolean;
 };
-
-/**
- * The question screen: one question, its answer controls, and the save toast.
- * The toast sits just below the sticky header. It used to be bottom-centre,
- * where for 1.6s it covered the last answer's Context link — the one control
- * a reader might be reaching for when they changed their answer.
- */
 export function QuizView({ showSaveToast, ...questionProps }: QuizViewProps) {
   return (
     <>

@@ -1,37 +1,10 @@
-/**
- * theocompass-validator — DeepSeek Harness tool plugin.
- *
- * Registers one tool, `validate_theocompass_csv`, that reads a TheoCompass
- * master export with a strict RFC 4180 reader and checks the integrity rules
- * that tie the exports together (answer/option pairing, question and family
- * references, certainty/tolerance labels, active descriptions, 0-100 axis
- * values).
- *
- * The definition helper comes from `lib/tool.js`, not
- * `@deepseek-ai/dsh-tools`: the harness resolves that module through its own
- * root, which a plugin installed by link does not see, so the plugin carries
- * an API-identical copy. `inject: ['tools']` is the harness contract either
- * way.
- *
- * @module theocompass-validator
- */
-
 import { renderReport } from './lib/report.js';
-import { defineTool } from './lib/tool.js';
+import { defineTool } from '../../shared/tools/define-tool.js';
 import { validateFile } from './lib/validate.js';
-
 export const name = 'theocompass-validator';
 export const inject = ['tools'];
-
-/**
- * Activate the plugin.
- * @param {import('@deepseek-ai/cordis').Context} ctx Harness context.
- * @param {object} config Plugin config (unused).
- * @returns {void}
- */
 export function apply(ctx, config) {
   void config;
-
   ctx.tools.register(
     defineTool({
       name: 'validate_theocompass_csv',

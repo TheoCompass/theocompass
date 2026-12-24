@@ -1,47 +1,68 @@
-/**
- * Roadmap endpoints.
- *
- *   GET    /api/roadmap             every phase with its tasks and status counts
- *   POST   /api/roadmap/unlock      validates the moderator code (no write)
- *   PATCH  /api/roadmap/tasks/:id   changes one task's status (mod only)
- *
- * Content comes from the spreadsheet and is loaded by roadmap_seed.sql; the only
- * writable column is `roadmap_tasks.status`. The moderator code is read from the
- * ADMIN_CODE secret. When the secret is unset only requests on a local host may
- * use the documented "mod" fallback; a deployment that never set the secret
- * answers 503 instead of guessing. It is a speed bump, not authentication, and
- * must not protect anything sensitive.
- */
-
 export const ROADMAP_STATUSES = [
   "not_started",
   "in_progress",
   "implemented_local",
   "implemented_live",
 ] as const;
-
 export type RoadmapStatus = (typeof ROADMAP_STATUSES)[number];
-
 type RoadmapEnv = {
   DB: D1Database;
   ADMIN_CODE?: string;
 };
-
 const STATUS_SET = new Set<string>(ROADMAP_STATUSES);
 const CACHE_TTL_MS = 30_000;
-
 type CachedRoadmap = { payload: string; expiresAt: number };
 let cachedRoadmap: CachedRoadmap | null = null;
-
-/** Drop the in-isolate cache (called after a successful write, and by tests). */
+interface RoadmapPhaseRow {
+  phase_index: number | string;
+  title: string | null;
+  label: string | null;
+  goal: string | null;
+}
+interface RoadmapTaskRow {
+  id: string | number;
+  phase_index: number | string;
+  task_index: number | string;
+  sheet_id: string | null;
+  name: string | null;
+  description: string | null;
+  type: string | null;
+  owner_role: string | null;
+  status: string | null;
+  updated_at: string | null;
+}
+interface RoadmapTask {
+  id: string;
+  displayId: string;
+  index: number;
+  sheetId: string | null;
+  name: string;
+  description: string;
+  type: string | null;
+  role: string | null;
+  status: RoadmapStatus;
+  updatedAt: string | null;
+}
+interface RoadmapPhase {
+  index: number;
+  title: string;
+  label: string;
+  goal: string;
+  counts: Record<RoadmapStatus, number>;
+  tasks: RoadmapTask[];
+}
+interface RoadmapTaskResultRow {
+  phase_index: number | string | null;
+  task_index: number | string | null;
+  status: string | null;
+  updated_at: string | null;
+}
 export function invalidateRoadmapCache(): void {
   cachedRoadmap = null;
 }
-
 export function isRoadmapStatus(value: unknown): value is RoadmapStatus {
   return typeof value === "string" && STATUS_SET.has(value);
 }
-
 function emptyCounts(): Record<RoadmapStatus, number> {
   return {
     not_started: 0,
@@ -50,12 +71,9 @@ function emptyCounts(): Record<RoadmapStatus, number> {
     implemented_live: 0,
   };
 }
-
 function jsonError(error: string, status: number, headers: HeadersInit): Response {
   return new Response(JSON.stringify({ error }), { status, headers });
 }
-
-/** Length-independent comparison so a wrong code cannot be timed character by character. */
 function codesMatch(provided: string, expected: string): boolean {
   if (provided.length !== expected.length) return false;
   let diff = 0;
@@ -64,15 +82,7 @@ function codesMatch(provided: string, expected: string): boolean {
   }
   return diff === 0;
 }
-
-/**
- * The code printed in the README. It is honoured only for requests that
- * arrived on a local host (`wrangler dev`), never for a deployment that forgot
- * to set the secret -- otherwise "no ADMIN_CODE" quietly meant "the code
- * anyone can read in the README", which is not a gate at all.
- */
 const DEV_ADMIN_CODE = "mod";
-
 export function isLocalRequest(request: Request): boolean {
   try {
     const host = new URL(request.url).hostname;
@@ -81,15 +91,6 @@ export function isLocalRequest(request: Request): boolean {
     return false;
   }
 }
-
-/**
- * The developer shortcuts' profile endpoint (`GET /api/dev/profile`).
- *
- * Local `wrangler dev` keeps answering without a code. Any other host must
- * present the access code configured as the DEV_TOOLS_CODE secret; a worker
- * with no secret refuses to guess -- there is deliberately no README fallback
- * on a deployment.
- */
 export function isDevToolsRequest(
   request: Request,
   env: { DEV_TOOLS_CODE?: string }
@@ -100,21 +101,16 @@ export function isDevToolsRequest(
   const provided = request.headers.get("X-Dev-Tools-Code")?.trim();
   return provided ? codesMatch(provided, expected) : false;
 }
-
-/** The accepted code, or null when the worker must refuse to guess. */
 function expectedAdminCode(request: Request, env: { ADMIN_CODE?: string }): string | null {
   const configured = env.ADMIN_CODE?.trim();
   if (configured) return configured;
   return isLocalRequest(request) ? DEV_ADMIN_CODE : null;
 }
-
 export type AdminGateFailure = {
   status: 401 | 503;
   error: string;
   code?: "admin_code_unset";
 };
-
-/** Null when the request may pass, otherwise what to answer with. */
 function adminGateFailure(
   request: Request,
   env: { ADMIN_CODE?: string },
@@ -131,14 +127,11 @@ function adminGateFailure(
   if (codesMatch(provided, expected)) return null;
   return { status: 401, error: "Invalid admin code." };
 }
-
 function adminRefusal(failure: AdminGateFailure, headers: HeadersInit): Response {
   const body: { ok: false; error: string; code?: string } = { ok: false, error: failure.error };
   if (failure.code) body.code = failure.code;
   return new Response(JSON.stringify(body), { status: failure.status, headers });
 }
-
-/** Header guard for the moderator surfaces; null means allowed. */
 export function adminGate(
   request: Request,
   env: { ADMIN_CODE?: string },
@@ -147,8 +140,6 @@ export function adminGate(
   const failure = adminGateFailure(request, env, request.headers.get("x-admin-code") ?? "");
   return failure ? adminRefusal(failure, headers) : null;
 }
-
-/** Body-code guard (unlock and the preview endpoints); null means allowed. */
 export async function adminGateFromBody(
   request: Request,
   env: { ADMIN_CODE?: string },
@@ -163,11 +154,9 @@ export async function adminGateFromBody(
   const failure = adminGateFailure(request, env, code);
   return failure ? adminRefusal(failure, headers) : null;
 }
-
 async function readAdminCode(request: Request): Promise<string> {
   const headerCode = request.headers.get("x-admin-code");
   if (headerCode) return headerCode;
-
   try {
     const body = (await request.json()) as { code?: unknown };
     return typeof body?.code === "string" ? body.code : "";
@@ -175,13 +164,11 @@ async function readAdminCode(request: Request): Promise<string> {
     return "";
   }
 }
-
 export async function handleGetRoadmap(env: RoadmapEnv, headers: HeadersInit): Promise<Response> {
   const now = Date.now();
   if (cachedRoadmap && cachedRoadmap.expiresAt > now) {
     return new Response(cachedRoadmap.payload, { headers });
   }
-
   const [phaseResult, taskResult] = await env.DB.batch([
     env.DB.prepare(
       "SELECT phase_index, title, label, goal FROM roadmap_phases ORDER BY phase_index"
@@ -192,30 +179,24 @@ export async function handleGetRoadmap(env: RoadmapEnv, headers: HeadersInit): P
        ORDER BY phase_index, task_index`
     ),
   ]);
-
-  const phases = (phaseResult.results ?? []).map((row: any) => ({
+  const phases: RoadmapPhase[] = ((phaseResult.results ?? []) as RoadmapPhaseRow[]).map((row) => ({
     index: Number(row.phase_index),
     title: String(row.title ?? ""),
     label: String(row.label ?? ""),
     goal: String(row.goal ?? ""),
     counts: emptyCounts(),
-    tasks: [] as any[],
+    tasks: [],
   }));
-
   const byIndex = new Map<number, (typeof phases)[number]>();
   for (const phase of phases) byIndex.set(phase.index, phase);
-
   const totals = { tasks: 0, byStatus: emptyCounts() };
-
-  for (const row of (taskResult.results ?? []) as any[]) {
+  for (const row of (taskResult.results ?? []) as RoadmapTaskRow[]) {
     const phase = byIndex.get(Number(row.phase_index));
     if (!phase) continue; // orphaned task: ignore rather than invent a phase
-
     const status: RoadmapStatus = isRoadmapStatus(row.status) ? row.status : "not_started";
     phase.counts[status] += 1;
     totals.byStatus[status] += 1;
     totals.tasks += 1;
-
     phase.tasks.push({
       id: String(row.id),
       displayId: `${row.phase_index}.${row.task_index}`,
@@ -229,17 +210,14 @@ export async function handleGetRoadmap(env: RoadmapEnv, headers: HeadersInit): P
       updatedAt: row.updated_at ?? null,
     });
   }
-
   const payload = JSON.stringify({
     status: "success",
     data: { totals, phases },
     updatedAt: new Date().toISOString(),
   });
-
   cachedRoadmap = { payload, expiresAt: now + CACHE_TTL_MS };
   return new Response(payload, { headers });
 }
-
 export async function handleUnlockRoadmap(
   request: Request,
   env: RoadmapEnv,
@@ -249,7 +227,6 @@ export async function handleUnlockRoadmap(
   if (denied) return denied;
   return new Response(JSON.stringify({ status: "success", data: { unlocked: true } }), { headers });
 }
-
 export async function handlePatchRoadmapTask(
   request: Request,
   env: RoadmapEnv,
@@ -258,37 +235,30 @@ export async function handlePatchRoadmapTask(
 ): Promise<Response> {
   const denied = adminGate(request, env, headers);
   if (denied) return denied;
-
   let body: { status?: unknown };
   try {
     body = (await request.json()) as { status?: unknown };
   } catch {
     return jsonError("Expected a JSON body.", 400, headers);
   }
-
   if (!isRoadmapStatus(body?.status)) {
     return jsonError(`status must be one of: ${ROADMAP_STATUSES.join(", ")}`, 400, headers);
   }
-
   const result = await env.DB.prepare(
     "UPDATE roadmap_tasks SET status = ?, updated_at = datetime('now') WHERE id = ?"
   )
     .bind(body.status, taskId)
     .run();
-
   if (!result.meta || result.meta.changes === 0) {
     return jsonError(`No task with id "${taskId}".`, 404, headers);
   }
-
   invalidateRoadmapCache();
-
   const row = await env.DB.prepare(
     `SELECT id, phase_index, task_index, status, updated_at
      FROM roadmap_tasks WHERE id = ?`
   )
     .bind(taskId)
-    .first<any>();
-
+    .first<RoadmapTaskResultRow>();
   return new Response(
     JSON.stringify({
       status: "success",

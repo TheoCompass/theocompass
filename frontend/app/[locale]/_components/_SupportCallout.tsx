@@ -3,13 +3,7 @@ import { ButtonLink } from "./_Button";
 import { cx } from "./_cx";
 import { Heading } from "./_Heading";
 import { Section } from "./_Section";
-
 const KOFI_URL = "https://ko-fi.com/oroq";
-
-/**
- * Reader support, shown where someone has just helped the project (a feedback
- * form) or where they are deciding whether to come back (the landing page).
- */
 export function SupportCallout({
   compact = false,
   className,
@@ -47,7 +41,6 @@ export function SupportCallout({
       </aside>
     );
   }
-
   return (
     <Section id="support" labelledBy="support-heading" className={className}>
       <div className="card flex flex-col gap-5 p-5 md:flex-row md:items-center md:justify-between md:p-7">

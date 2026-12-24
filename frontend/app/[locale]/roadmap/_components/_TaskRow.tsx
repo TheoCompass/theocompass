@@ -1,5 +1,4 @@
 "use client";
-
 import { useTranslations } from "next-intl";
 import { Link } from "../../../../i18n/navigation";
 import {
@@ -10,8 +9,6 @@ import {
 } from "../../../../lib/roadmap";
 import { LATEST_BY_TASK } from "../../../../lib/changelog-tasks.generated";
 import { formatBuildDate } from "../../../../lib/site";
-
-/** The status as a chip: a coloured dot plus the sheet's own wording. */
 export function StatusChip({ status }: { status: RoadmapStatus }) {
   const t = useTranslations("roadmap");
   const meta = ROADMAP_STATUS_META[status];
@@ -24,25 +21,6 @@ export function StatusChip({ status }: { status: RoadmapStatus }) {
     </span>
   );
 }
-
-/**
- * One task.
- *
- * The sheet has four useful columns per task and one of them (the verification
- * note) reads as noise unless it is labelled, so the type becomes a small chip
- * and the check gets a "Verify" label. A reader scanning 62 rows needs the name
- * first and the status second; everything else is supporting detail.
- *
- * When a moderator is unlocked the chip is replaced by a select in the same
- * place, so the list does not reflow as editing is turned on and off.
- *
- * The row is also an anchor: `/changelog` links each `Task: p1-03` trailer to
- * `/roadmap#p1-03`, so `id` has to be the task id and the scroll has to clear
- * the sticky chrome. The "Latest" line closes the loop in the other direction —
- * it names the newest commit that touched this task — and it appears only for
- * tasks a commit has actually named, because an empty line saying "nothing yet"
- * on 60 rows is noise, not information.
- */
 export function TaskRow({
   task,
   editable,
@@ -56,7 +34,6 @@ export function TaskRow({
 }) {
   const t = useTranslations("roadmap");
   const latest = LATEST_BY_TASK[task.id];
-
   return (
     <li
       id={task.id}

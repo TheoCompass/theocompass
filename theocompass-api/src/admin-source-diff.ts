@@ -1,11 +1,3 @@
-// Preview-only provenance diff for the admin import endpoints.
-//
-// A record import can replace every citation attached to the record, but the
-// record diff alone cannot show that. This module compares the stored refs with
-// the submitted set so a dry run can be reviewed before anything is written.
-// It is deliberately read-only: callers append the result to a dry-run payload,
-// and the apply path keeps its existing single-batch behavior.
-
 export interface SourceSnapshot {
   table_name: string;
   row_id: string;
@@ -15,7 +7,6 @@ export interface SourceSnapshot {
   retrieved_at: string | null;
   is_inferred: number;
 }
-
 export interface SourceDiffEntry {
   action: "added" | "removed" | "changed";
   table_name: string;
@@ -24,13 +15,11 @@ export interface SourceDiffEntry {
   before: SourceSnapshot | null;
   after: SourceSnapshot | null;
 }
-
 function textOrNull(value: unknown): string | null {
   if (value === null || value === undefined) return null;
   const text = String(value).trim();
   return text === "" ? null : text;
 }
-
 export function sourceSnapshot(row: Record<string, unknown>): SourceSnapshot {
   return {
     table_name: String(row.table_name ?? ""),
@@ -42,7 +31,6 @@ export function sourceSnapshot(row: Record<string, unknown>): SourceSnapshot {
     is_inferred: row.is_inferred === true || row.is_inferred === 1 || row.is_inferred === "1" ? 1 : 0,
   };
 }
-
 function identity(source: SourceSnapshot): string {
   return [
     source.table_name,
@@ -54,11 +42,9 @@ function identity(source: SourceSnapshot): string {
     String(source.is_inferred ?? 0),
   ].join("\u0000");
 }
-
 function slot(source: SourceSnapshot): string {
   return [source.table_name, source.row_id, source.field_name ?? ""].join("\u0000");
 }
-
 function groupBySlot(sources: readonly SourceSnapshot[]): Map<string, SourceSnapshot[]> {
   const groups = new Map<string, SourceSnapshot[]>();
   for (const source of sources) {
@@ -68,12 +54,6 @@ function groupBySlot(sources: readonly SourceSnapshot[]): Map<string, SourceSnap
   }
   return groups;
 }
-
-/**
- * Compare two citation sets. An entry that keeps table, row and field but
- * changes text, URL or date is reported as one "changed" item rather than an
- * unrelated removal plus addition.
- */
 export function buildSourceDiff(
   before: readonly SourceSnapshot[],
   after: readonly SourceSnapshot[],
@@ -82,7 +62,6 @@ export function buildSourceDiff(
   for (const source of before) beforeByIdentity.set(identity(source), source);
   const afterByIdentity = new Map<string, SourceSnapshot>();
   for (const source of after) afterByIdentity.set(identity(source), source);
-
   const removed: SourceSnapshot[] = [];
   for (const [key, source] of beforeByIdentity) {
     if (!afterByIdentity.has(key)) removed.push(source);
@@ -91,11 +70,9 @@ export function buildSourceDiff(
   for (const [key, source] of afterByIdentity) {
     if (!beforeByIdentity.has(key)) added.push(source);
   }
-
   const removedBySlot = groupBySlot(removed);
   const addedBySlot = groupBySlot(added);
   const result: SourceDiffEntry[] = [];
-
   for (const [key, oldSources] of removedBySlot) {
     const newSources = addedBySlot.get(key) ?? [];
     const paired = Math.min(oldSources.length, newSources.length);
@@ -134,7 +111,6 @@ export function buildSourceDiff(
       });
     }
   }
-
   for (const [key, newSources] of addedBySlot) {
     if (removedBySlot.has(key)) continue;
     for (const source of newSources) {
@@ -148,7 +124,6 @@ export function buildSourceDiff(
       });
     }
   }
-
   return result.sort((left, right) => {
     const row = left.row_id.localeCompare(right.row_id);
     if (row !== 0) return row;

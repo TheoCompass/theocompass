@@ -1,30 +1,10 @@
 #!/usr/bin/env node
-/**
- * Gold-set accuracy evaluator for denomination reviews (v2).
- *
- * Compares a candidate review (saved .theocompass/authoring review JSON, e.g.
- * a pilot run) against hand-reviewed gold fixtures under fixtures/gold.
- * It measures:
- *   - profile field accuracy (denomination:*)
- *   - answer stance accuracy: certainty, tolerance and option_ids per answer
- *   - answer text exact match after normalisation + average token Jaccard
- * A `not_implement` item contributes its `before` value; pending and
- * implemented items contribute their proposed `value`.
- *
- * Usage:
- *   node scripts/eval-gold.mjs [--review <path>] [--gold <dir|file>] [--json] [--min-stance 0.8]
- * Exit code 0 when scored; 1 when the review or gold cannot be read, or when
- * --min-stance is given and stance accuracy is below it.
- */
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-
 const SCRIPT = fileURLToPath(import.meta.url);
 const ROOT = resolve(dirname(SCRIPT), '../../..');
 const GOLD_DIR = join(ROOT, 'plugins/theocompass-authoring/fixtures/gold');
-
-/** Canonical JSON for value comparison (object keys sorted, arrays kept in order). */
 export function canonical(value) {
   if (Array.isArray(value)) return `[${value.map(canonical).join(',')}]`;
   if (value && typeof value === 'object') {
@@ -35,8 +15,6 @@ export function canonical(value) {
   }
   return JSON.stringify(value === undefined ? null : value);
 }
-
-/** Lowercase, fold quotes/punctuation, collapse whitespace. */
 export function normaliseText(value) {
   return String(value ?? '')
     .normalize('NFKC')
@@ -48,8 +26,6 @@ export function normaliseText(value) {
     .replace(/\s+/g, ' ')
     .trim();
 }
-
-/** Jaccard similarity over word sets (0..1). */
 export function tokenSimilarity(a, b) {
   const wa = new Set(normaliseText(a).split(' ').filter(Boolean));
   const wb = new Set(normaliseText(b).split(' ').filter(Boolean));
@@ -58,13 +34,9 @@ export function tokenSimilarity(a, b) {
   for (const w of wa) if (wb.has(w)) shared += 1;
   return shared / (wa.size + wb.size - shared);
 }
-
-/** The value a candidate review actually proposes/lands. */
 export function effectiveValue(item) {
   return item.decision === 'not_implement' ? item.before : item.value;
 }
-
-/** Field category for a target. */
 export function fieldOf(target) {
   if (target.startsWith('denomination:')) return 'profile';
   if (target.startsWith('answer:')) {
@@ -74,8 +46,6 @@ export function fieldOf(target) {
   }
   return 'other';
 }
-
-/** Read all gold fixtures from a directory or a single JSON file. */
 export function loadGold(dirOrFile = GOLD_DIR) {
   const files = [];
   if (existsSync(dirOrFile) && statSync(dirOrFile).isFile()) files.push(dirOrFile);
@@ -97,18 +67,10 @@ export function loadGold(dirOrFile = GOLD_DIR) {
   }
   return golds;
 }
-
-/** Pick the gold fixture matching a review's taskKey. */
 export function findGold(review, golds) {
   const hit = golds.find((g) => g.gold.taskKey === review.taskKey);
   return hit ? hit.gold : null;
 }
-
-/**
- * Score one candidate review against one gold fixture.
- * @param {object} review saved review JSON
- * @param {object} gold gold fixture JSON
- */
 export function scoreReview(review, gold) {
   const goldItems = new Map(gold.items.map((i) => [i.target, i]));
   const candItems = new Map((review.items ?? []).map((i) => [i.target, i]));
@@ -185,9 +147,7 @@ export function scoreReview(review, gold) {
     diffs,
   };
 }
-
 const pct = (x) => (x === null ? 'n/a' : `${(x * 100).toFixed(1)}%`);
-
 export function formatReport(result) {
   const lines = [];
   lines.push(`Gold set: ${result.taskKey}`);
@@ -213,7 +173,6 @@ export function formatReport(result) {
   }
   return lines.join('\n');
 }
-
 function main(argv) {
   const args = { review: join(ROOT, '.theocompass/authoring/denomination-data_quick_DENOM_001.json'), gold: GOLD_DIR, json: false, minStance: null };
   for (let i = 0; i < argv.length; i += 1) {
@@ -255,7 +214,6 @@ function main(argv) {
   }
   return 0;
 }
-
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   process.exitCode = main(process.argv.slice(2));
 }

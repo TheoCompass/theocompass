@@ -1,10 +1,3 @@
-/**
- * In-page jump links for the long moderator editors.
- *
- * The editors are several screens tall; these plain anchors let an operator
- * reach each section without hunting. They are not sticky, so they never cover
- * a field or compete with the sticky moderator header.
- */
 export function EditorJumpNav({
   items,
   label = "On this page",

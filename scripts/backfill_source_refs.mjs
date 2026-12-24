@@ -1,30 +1,13 @@
 #!/usr/bin/env node
-/**
- * Backfill public citations (source_refs) from an already-approved authoring
- * review. Reviews recorded before citations were persisted on apply still carry
- * their sources in the review JSON; this script sends the same rows the apply
- * path would send, and skips any citation the admin API already stores, so it
- * is safe to run more than once.
- *
- * Usage:
- *   node scripts/backfill_source_refs.mjs [--task-key <taskKey>] [--dry-run]
- *
- * The admin base/code come from the same settings as apply (THEOCOMPASS_API_BASE,
- * THEOCOMPASS_ADMIN_CODE; loopback defaults to the local wrangler dev API).
- * Local D1 is the intended target; a non-loopback base is refused unless
- * --remote is passed explicitly.
- */
 import { readReview } from '../plugins/theocompass-authoring/lib/store.js';
 import { sourceRowsFromItems } from '../plugins/theocompass-authoring/lib/apply.js';
 import { createAdminClient, isLocalBaseUrl, resolveAdminConfig } from '../plugins/theocompass-authoring/lib/admin-client.js';
 import { parseTaskKey, taskKeyOf } from '../plugins/theocompass-authoring/lib/checklist.js';
-
 const args = process.argv.slice(2);
 const dryRun = args.includes('--dry-run');
 const allowRemote = args.includes('--remote');
 const keyIndex = args.indexOf('--task-key');
 const rawKey = keyIndex >= 0 ? args[keyIndex + 1] : 'denomination-data:quick:DENOM_001';
-
 const parsed = parseTaskKey(rawKey);
 if (!parsed.ok) {
   console.error(`Invalid --task-key: ${parsed.error}`);
@@ -36,14 +19,12 @@ if (review === null) {
   console.error(`No review exists for "${taskKey}".`);
   process.exit(2);
 }
-
 const approved = (review.items ?? []).filter((item) => item.decision === 'implement');
 const rows = sourceRowsFromItems(review.phase, review.id, approved);
 if (rows.length === 0) {
   console.log(`No citations to backfill on ${taskKey} (${approved.length} approved item(s) checked).`);
   process.exit(0);
 }
-
 const admin = resolveAdminConfig({}, process.env);
 if (!admin.hasAdminCode) {
   console.error('THEOCOMPASS_ADMIN_CODE is not set, so citations cannot be written.');
@@ -56,7 +37,6 @@ if (!isLocalBaseUrl(admin.baseUrl) && !allowRemote) {
   process.exit(2);
 }
 const client = createAdminClient({ baseUrl: admin.baseUrl, adminCode: admin.adminCode });
-
 const stored = new Set();
 const pairs = new Map();
 for (const row of rows) pairs.set(`${row.table_name}\u0000${row.row_id}`, { table: row.table_name, row: row.row_id });
@@ -85,7 +65,6 @@ for (const pair of pairs.values()) {
 const identity = (row) =>
   [row.table_name, row.row_id, row.field_name ?? '', row.citation_text, row.url ?? '', row.is_inferred].join('\u0000');
 const missing = rows.filter((row) => !stored.has(identity(row)));
-
 const counts = {};
 for (const row of rows) {
   const label = `${row.table_name}${row.field_name ? `:${row.field_name}` : ''}`;
@@ -94,12 +73,10 @@ for (const row of rows) {
 const breakdown = Object.entries(counts)
   .map(([label, count]) => `${label}=${count}`)
   .join(', ');
-
 if (dryRun) {
   console.log(`Dry run on ${taskKey}: ${rows.length} citation(s) planned (${breakdown}); ${rows.length - missing.length} already stored, ${missing.length} to POST. Nothing written.`);
   process.exit(0);
 }
-
 let written = 0;
 for (const row of missing) {
   const sent = await client.request('POST', '/api/admin/source-refs', row);

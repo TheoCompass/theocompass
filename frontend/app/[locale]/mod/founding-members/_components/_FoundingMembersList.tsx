@@ -1,5 +1,4 @@
 "use client";
-
 import { useCallback, useEffect, useState } from "react";
 import { Download, RotateCcw } from "lucide-react";
 import {
@@ -15,23 +14,7 @@ import { Button } from "../../../_components/_Button";
 import { CodeGateField, CodeGateSubmit } from "../../../_components/_CodeGate";
 import { SectionIntro } from "../../../_components/_Heading";
 import { ModHeader } from "../../feedback/_components/_ModHeader";
-
-/**
- * The moderator's view of the founding-member signup list.
- *
- * The public forms (`FoundingMembersCard`, on the home page and after a quiz
- * result) write one email per row through the Worker. This page reads the same
- * rows through the admin-gated GET, newest at the bottom, and offers the CSV
- * the Worker also serves at `?format=csv` -- built from the rows already on
- * screen so the download needs no second request. The code is the same tab-wide
- * moderator code the feedback queue and the roadmap use; nothing here edits or
- * deletes a signup.
- */
-
-/** Matches the worker's `Content-Disposition` filename for `?format=csv`. */
 const CSV_FILENAME = "theocompass-founding-members.csv";
-
-/** UTC "YYYY-MM-DD HH:MM:SS" (SQLite's datetime('now')) -> the reader's local time. */
 function formatWhen(value: string): string {
   const iso = /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/.test(value)
     ? `${value.replace(" ", "T")}Z`
@@ -46,20 +29,17 @@ function formatWhen(value: string): string {
     minute: "2-digit",
   });
 }
-
 function sourceLabel(source: string): string {
   if (source === "home") return "Home page";
   if (source === "results") return "Results page";
   return source;
 }
-
 function localeLabel(locale: string | null): string {
   if (!locale) return "—";
   if (locale === "en") return "English";
   if (locale === "zh-Hans") return "简体中文";
   return locale;
 }
-
 function Stat({
   label,
   value,
@@ -77,11 +57,6 @@ function Stat({
     </div>
   );
 }
-
-/**
- * The gate is the same recipe as the feedback queue's: one code field, the
- * header's typography, and the local-dev hint compiled out of production.
- */
 function Gate({
   onSubmit,
   busy,
@@ -92,7 +67,6 @@ function Gate({
   error: string | null;
 }) {
   const [code, setCode] = useState("");
-
   return (
     <main id="main-content" tabIndex={-1} className="mx-auto w-full max-w-md px-5 py-12 md:py-16">
       <SectionIntro
@@ -135,7 +109,6 @@ function Gate({
     </main>
   );
 }
-
 export function FoundingMembersPage() {
   const [code, setCode] = useState<string | null>(null);
   const [list, setList] = useState<FoundingMembersList | null>(null);
@@ -144,7 +117,6 @@ export function FoundingMembersPage() {
   const [gateError, setGateError] = useState<string | null>(null);
   const [error, setError] = useState<{ heading: string; message: string } | null>(null);
   const [query, setQuery] = useState("");
-
   const load = useCallback(async (activeCode: string) => {
     setLoading(true);
     setError(null);
@@ -161,8 +133,6 @@ export function FoundingMembersPage() {
         setGateError("That code is no longer accepted.");
         return;
       }
-      // The API already turned a depleted allowance into a D1LimitError; saying
-      // "could not load the list" would blame the wrong thing entirely.
       setError(
         isD1LimitError(err)
           ? { heading: D1_LIMIT_HEADING, message: d1LimitMessage(err) }
@@ -176,9 +146,6 @@ export function FoundingMembersPage() {
       setLoading(false);
     }
   }, []);
-
-  // A stored code is taken at face value and tried once: the list request is
-  // the check, so a bad code costs one 401 rather than an extra round trip.
   useEffect(() => {
     const stored = readModCode();
     if (stored) {
@@ -186,7 +153,6 @@ export function FoundingMembersPage() {
       void load(stored);
     }
   }, [load]);
-
   const unlock = async (candidate: string) => {
     if (!candidate || gateBusy) return;
     setGateBusy(true);
@@ -212,7 +178,6 @@ export function FoundingMembersPage() {
       setGateBusy(false);
     }
   };
-
   const lock = () => {
     forgetModCode();
     setCode(null);
@@ -220,7 +185,6 @@ export function FoundingMembersPage() {
     setError(null);
     setQuery("");
   };
-
   if (!code) {
     return (
       <div className="min-h-screen bg-paper">
@@ -229,7 +193,6 @@ export function FoundingMembersPage() {
       </div>
     );
   }
-
   const checking = loading && list === null;
   const members = list?.members ?? [];
   const homeCount = members.filter((member) => member.source === "home").length;
@@ -237,7 +200,6 @@ export function FoundingMembersPage() {
   const latest: FoundingMemberRow | null = members.length > 0 ? members[members.length - 1] : null;
   const needle = query.trim().toLowerCase();
   const shown = needle === "" ? members : members.filter((member) => member.email.toLowerCase().includes(needle));
-
   function downloadCsv() {
     if (!list || list.members.length === 0) return;
     const blob = new Blob([foundingMembersCsv(list.members)], {
@@ -252,7 +214,6 @@ export function FoundingMembersPage() {
     anchor.remove();
     URL.revokeObjectURL(url);
   }
-
   return (
     <div className="min-h-screen bg-paper">
       <ModHeader unlocked onLock={lock} />

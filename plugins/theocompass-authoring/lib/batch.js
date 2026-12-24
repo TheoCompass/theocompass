@@ -1,14 +1,3 @@
-/**
- * Pure helpers for parallel authoring batches.
- *
- * A batch groups up to twelve entities of the SAME stage so independent workers
- * can prepare their checklists concurrently. The batch is only a grouping for
- * review, status and pagination: every entity still has its own review file,
- * its own decisions and its own apply call (applied serially, one at a time).
- *
- * @module theocompass-authoring/batch
- */
-
 import {
   DENOMINATION_DEFAULT_SCOPE,
   DENOMINATION_SCOPES,
@@ -19,14 +8,8 @@ import {
   summarize,
   taskKeyOf,
 } from './checklist.js';
-
-/** Hard cap on entities (and therefore workers) in one batch. */
 export const MAX_BATCH_ENTITIES = 12;
-
-/** Hard cap on reviews awaiting the reviewer's decision at any one time. */
 export const MAX_AWAITING_REVIEW = 12;
-
-/** Denomination scopes that write to a row slice; disjoint slices may share a batch. */
 const SCOPE_ROWS = Object.freeze({
   all: ['metadata', 'quick', 'standard-extra', 'deep-extra'],
   metadata: ['metadata'],
@@ -34,16 +17,7 @@ const SCOPE_ROWS = Object.freeze({
   'standard-extra': ['standard-extra'],
   'deep-extra': ['deep-extra'],
 });
-
-/** Batch id grammar. */
 export const BATCH_ID = /^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$/;
-
-/**
- * Validate the entities of a new batch.
- * @param {unknown} phase Stage name.
- * @param {unknown} rawEntities Array of entity ids (strings) or `{ id, scope? }`.
- * @returns {{ok: true, phase: string, entities: object[]} | {ok: false, errors: string[]}}
- */
 export function normalizeBatchEntities(phase, rawEntities) {
   if (typeof phase !== 'string' || !Object.prototype.hasOwnProperty.call(PHASES, phase)) {
     return { ok: false, errors: [`unknown phase "${String(phase)}"; use one of: ${Object.keys(PHASES).join(', ')}.`] };
@@ -96,7 +70,6 @@ export function normalizeBatchEntities(phase, rawEntities) {
     seen.add(taskKey);
     entities.push({ taskKey, phase, id, ...(scope === undefined ? {} : { scope }) });
   });
-  // Two slices of the same denomination may not overlap in one batch.
   if (isDenomination) {
     for (let i = 0; i < entities.length; i++) {
       for (let j = i + 1; j < entities.length; j++) {
@@ -113,16 +86,6 @@ export function normalizeBatchEntities(phase, rawEntities) {
   if (errors.length > 0) return { ok: false, errors };
   return { ok: true, phase, entities };
 }
-
-/**
- * Derive the review status of one batch entity.
- * Successful completion is always derived from the review's decisions, so the
- * status cannot drift from the stored checklist; workers only report queued /
- * running / failed explicitly.
- * @param {object} entity Batch entity `{ taskKey, state?, error? }`.
- * @param {object | null} review Review file, or null.
- * @returns {{status: string, itemCount: number, change: number, keep: number, pending: number, implement: number, not_implement: number, applied: number, awaiting: boolean}}
- */
 export function batchEntryStatus(entity, review) {
   const items = Array.isArray(review?.items) ? review.items : [];
   const s = summarize(items);
@@ -153,8 +116,6 @@ export function batchEntryStatus(entity, review) {
   }
   return { status, ...counts, awaiting: s.pending > 0 };
 }
-
-/** Human explanation of each derived status. */
 export const BATCH_STATUS_LABELS = Object.freeze({
   queued: 'queued — checklist not generated yet',
   running: 'running — worker is generating the checklist',
@@ -165,6 +126,4 @@ export const BATCH_STATUS_LABELS = Object.freeze({
   decided: 'decided — all items rejected / kept, nothing to write',
   failed: 'failed — worker gave up; reported for a fresh retry',
 });
-
-/** All denomination scopes (re-exported for batch descriptions). */
 export { DENOMINATION_DEFAULT_SCOPE, DENOMINATION_SCOPES };

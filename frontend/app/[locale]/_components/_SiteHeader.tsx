@@ -7,36 +7,11 @@ import { cx } from "./_cx";
 import { SITE_NAV } from "../../../lib/site";
 import { Link } from "../../../i18n/navigation";
 import { BrandMark } from "./_BrandMark";
-
-/** Which catalog key names each destination in `SITE_NAV`. */
 const NAV_KEYS: Record<(typeof SITE_NAV)[number]["href"], "nav_denominations" | "nav_roadmap" | "nav_changelog"> = {
   "/denominations": "nav_denominations",
   "/roadmap": "nav_roadmap",
   "/changelog": "nav_changelog",
 };
-
-/**
- * The site's masthead: one 3.5rem band, at every width.
- *
- * There were three headers. The landing page's was a full-bleed row with a
- * wordmark at `text-lg md:text-xl` and its own drawer; `/roadmap`'s was a paper
- * band with a `text-base md:text-lg` wordmark and two moderator buttons; the
- * changelog's was a third copy with a different link on the right. All three
- * said "TheoCompass" at a different size above a page that used a different
- * column width.
- *
- * This is the quiz's `_PageHeader` shape - `chrome-band`, `sticky`, `z-30`,
- * `h-14`, the height the results page's sticky bar and `scroll-margin-top` are
- * already measured against - with the marketing column inside it. The wordmark
- * takes the quiz's own step (`body`, then `heading` from `sm`), so the site name
- * is the same size on the quiz and around it.
- *
- * `section` is the one-word suffix ("Roadmap") shown while the nav is in the
- * drawer, and `actions` is an optional slot for page-level controls. Public
- * pages use the same `page` column and the same three destinations plus the quiz
- * call to action; the wordmark is the way home, so there is no history Back in
- * the primary row. Operator entry lives quietly in the footer.
- */
 export function SiteHeader({
   width = "page",
   section,
@@ -44,17 +19,14 @@ export function SiteHeader({
   nav = true,
   actions,
 }: {
-  /** The page's own column, so the masthead and the body share a left edge. */
   width?: ContainerWidth;
   section?: string;
-  /** Marks the current page in the nav and the drawer. */
   current?: string;
   nav?: boolean;
   actions?: ReactNode;
 }) {
   const t = useTranslations("site_chrome");
   const a11y = useTranslations("a11y");
-
   return (
     <header className="chrome-band sticky top-0 z-30">
       <Container width={width} className="flex h-14 items-center gap-3">

@@ -1,16 +1,5 @@
 "use client";
-
 import { Button } from "../../_components/_Button";
-
-/**
- * The one save control for a long moderator editor.
- *
- * It sticks below the moderator header (whose measured height is published as
- * `--mod-header-height` by `ModHeader`), so the operator can keep both the
- * unsaved state and the save action in view while working down a form several
- * screens tall. It sits at the top of the editor's form, so status and save
- * are on screen before the operator starts scrolling.
- */
 export function EditorSaveBar({
   saving,
   dirty,

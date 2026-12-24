@@ -11,19 +11,7 @@ import { Container } from "../_components/_Container";
 import { SiteHeader } from "../_components/_SiteHeader";
 import { SiteFooter } from "../_components/_SiteFooter";
 import { ChangelogBrowser } from "./_ChangelogBrowser";
-
-/**
- * What changed, and when.
- *
- * The page is a build-time snapshot rather than a feed: `scripts/build_changelog.mjs`
- * reads the Git history into `lib/changelog.generated.ts`. The server renders
- * the masthead, summary and footer; the browser adds search, kind filters,
- * expandable descriptions and paging over the same entries.
- */
-
-// Cloudflare Pages has no Node server; this route must run on the edge.
 export const runtime = "edge";
-
 export const metadata: Metadata = {
   title: "Changelog | TheoCompass",
   description:
@@ -36,7 +24,6 @@ export const metadata: Metadata = {
     type: "website",
   },
 };
-
 export default async function ChangelogPage({
   params,
 }: {
@@ -45,7 +32,6 @@ export default async function ChangelogPage({
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "changelog" });
   const { product, housekeeping } = splitSections(ENTRIES);
-
   return (
     <div className="flex min-h-screen flex-col bg-paper font-sans text-ink">
       <SiteHeader section="Changelog" current="/changelog" />

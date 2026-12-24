@@ -1,22 +1,11 @@
 import { Link } from "../../../i18n/navigation";
 import { ChevronRight } from "lucide-react";
-
-/**
- * The trail back up from a record.
- *
- * A record opened from a filtered list has to be able to return to that list,
- * not to a generic index. The last crumb is the page itself and carries no
- * link; every earlier crumb is a real destination.
- */
-
 export interface Crumb {
   href?: string;
   label: string;
 }
-
 export function Breadcrumbs({ items, className }: { items: Crumb[]; className?: string }) {
   if (items.length === 0) return null;
-
   return (
     <nav aria-label="Breadcrumb" className={className}>
       <ol className="flex min-w-0 flex-wrap items-center gap-1.5 text-control text-ink-soft">

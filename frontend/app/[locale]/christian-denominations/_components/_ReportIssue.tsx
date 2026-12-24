@@ -1,5 +1,4 @@
 "use client";
-
 import {
   useId,
   useRef,
@@ -17,53 +16,19 @@ import { APP_VERSION } from "../../../../lib/site";
 import { modeLabel } from "../_helpers";
 import type { Question } from "../_types";
 import { nextRadioFromKey } from "./_radioKeys";
-
-/**
- * The flag in the question's meta row, and the dialog behind it.
- *
- * Task 0.8. A reader who met a broken question had exactly one option before
- * this: leave the quiz and send an email describing a screen they could no
- * longer see. The flag carries the screen with it -- question id, mode, position,
- * the option they had ticked -- so a report is actionable without a round trip.
- *
- * What it deliberately does not ask for: an email address, a name, or anything
- * that would let a report be traced to a person. One tap on a type chip and
- * "Send" is a complete report; the note is optional. The address on the failure
- * path is the same public contact address the footer already prints, offered
- * only when the POST did not land.
- *
- * The button also remembers (in localStorage, per device) that this question was
- * already reported, so a second visit shows "Reported" instead of inviting the
- * same report again.
- */
-
-/** Where a reader can still write if the API is unreachable. */
 const REPORT_EMAIL = "theocompass.project@gmail.com";
-
 const NOTE_MAX = 500;
-
-/** Local-only memory of what this device already reported. */
 const STORAGE_KEY = "theocompass.reportedQuestions";
-
-/**
- * Last parsed list, keyed on the raw string.
- *
- * `useSyncExternalStore` requires `getSnapshot` to return a stable reference
- * while nothing changed, so the array is cached rather than rebuilt per read.
- */
 let cachedRaw: string | null = null;
 let cachedIds: string[] = [];
 let cachePrimed = false;
-
 const reportedListeners = new Set<() => void>();
-
 const ISSUE_OPTIONS: Array<{ value: IssueType; label: string; hint: string }> = [
   { value: "typo", label: "Typo or wording", hint: "A misspelling, broken grammar, or a sentence that reads wrongly." },
   { value: "bad_options", label: "Wrong options", hint: "An answer is missing, duplicated, or says the wrong thing." },
   { value: "framing", label: "Loaded framing", hint: "The question assumes something unfair or hostile." },
   { value: "other", label: "Something else", hint: "Anything the three above do not cover." },
 ];
-
 function readReported(): string[] {
   let raw: string | null = null;
   try {
@@ -71,9 +36,7 @@ function readReported(): string[] {
   } catch {
     raw = null; // private mode
   }
-
   if (cachePrimed && raw === cachedRaw) return cachedIds;
-
   try {
     const parsed: unknown = raw ? JSON.parse(raw) : [];
     cachedIds = Array.isArray(parsed)
@@ -86,13 +49,6 @@ function readReported(): string[] {
   cachePrimed = true;
   return cachedIds;
 }
-
-/**
- * Subscribers, so `useSyncExternalStore` can re-read the list.
- *
- * The `storage` event covers a second tab; it does not fire in the tab that
- * wrote the value, so `rememberReported` notifies the listeners itself.
- */
 function subscribeReported(onChange: () => void): () => void {
   reportedListeners.add(onChange);
   window.addEventListener("storage", onChange);
@@ -101,19 +57,15 @@ function subscribeReported(onChange: () => void): () => void {
     window.removeEventListener("storage", onChange);
   };
 }
-
 function rememberReported(questionId: string): void {
   try {
     const next = [questionId, ...readReported().filter((id) => id !== questionId)].slice(0, 100);
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
   } catch {
-    // Private mode, or storage full: the badge is a nicety, not the record.
   }
   for (const listener of reportedListeners) listener();
 }
-
 type Phase = "form" | "sending" | "sent" | "failed";
-
 export function ReportIssueButton({
   question,
   selectedAnswerIds,
@@ -121,7 +73,6 @@ export function ReportIssueButton({
   questionIndex,
 }: {
   question: Question;
-  /** The reader's ticks on this question; the first is the primary selection. */
   selectedAnswerIds: string[];
   mode: "quick" | "standard" | "deep";
   questionIndex: number;
@@ -131,21 +82,14 @@ export function ReportIssueButton({
   const [issueType, setIssueType] = useState<IssueType>("typo");
   const [note, setNote] = useState("");
   const [flagId, setFlagId] = useState(() => createClientId());
-
   const noteId = useId();
   const firstOptionRef = useRef<HTMLButtonElement>(null);
-
-  // localStorage does not exist during the server render, so the server snapshot
-  // is always false and the first paint after hydration fills it in.
   const reported = useSyncExternalStore(
     subscribeReported,
     () => readReported().includes(question.id),
     () => false
   );
-
   const startReport = () => {
-    // A finished report starts a new one; a failed one keeps its id, which is
-    // what makes "Try again" idempotent instead of a second row.
     if (phase === "sent") {
       setFlagId(createClientId());
       setIssueType("typo");
@@ -154,12 +98,9 @@ export function ReportIssueButton({
     }
     setOpen(true);
   };
-
   const close = () => setOpen(false);
-
   const submit = async () => {
     setPhase("sending");
-
     const outcome = await reportQuestionIssue({
       flagId,
       questionId: question.id,
@@ -170,18 +111,14 @@ export function ReportIssueButton({
       questionIndex,
       appVersion: APP_VERSION,
     });
-
     if (outcome === "failed") {
       setPhase("failed");
       return;
     }
-
     rememberReported(question.id);
     setPhase("sent");
-    // Only the two anonymous fields: the note never leaves this app.
     trackEvent("question_issue_reported", { question_id: question.id, issue_type: issueType });
   };
-
   const mailtoHref = `mailto:${REPORT_EMAIL}?subject=${encodeURIComponent(
     `Question ${question.id}`
   )}&body=${encodeURIComponent(
@@ -189,7 +126,6 @@ export function ReportIssueButton({
       note.trim() ? `\n${note.trim()}\n` : ""
     }\n(Q${questionIndex + 1}, ${mode} mode)`
   )}`;
-
   return (
     <>
       <IconButton
@@ -262,8 +198,6 @@ export function ReportIssueButton({
     </>
   );
 }
-
-/** The screen the report is about: enough to act on without a round trip. */
 function ReportContext({
   question,
   mode,
@@ -284,7 +218,6 @@ function ReportContext({
     </>
   );
 }
-
 function ReportForm({
   issueType,
   onSelectType,
@@ -306,8 +239,6 @@ function ReportForm({
 }) {
   const selectedIndex = ISSUE_OPTIONS.findIndex((option) => option.value === issueType);
   const tabStopIndex = selectedIndex >= 0 ? selectedIndex : 0;
-
-  /** Arrows/Home/End move the radio and select it, like a native radio group. */
   const moveIssueType = (event: ReactKeyboardEvent<HTMLDivElement>) => {
     const target = nextRadioFromKey(event);
     if (!target) return;
@@ -319,7 +250,6 @@ function ReportForm({
     onSelectType(option.value);
     target.focus();
   };
-
   return (
     <>
       <div

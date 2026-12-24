@@ -1,24 +1,8 @@
 #!/usr/bin/env node
-/**
- * Evidence excerpts (cost round).
- *
- * Splits a researched evidence pack (docs/evidence-packs/<ID>.md) into one compact
- * excerpt per question: the pack's ledger row for that question, only the §4 caution
- * lines that name it, and the §2 sources its evidence points at. A drafter can open
- * the excerpt for the handful of rows that need judgment instead of reading the
- * whole pack (26–54 KB in the pilot).
- *
- * Nothing here decides anything; every word comes from the pack.
- *
- * Usage:
- *   node scripts/evidence-excerpts.mjs DENOM_068 [--out <dir>] [--pack <file>] [--json]
- */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-
 export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
-
 const QID_RE = /\b[A-Z]{2,4}_\d{2}\b/g;
 const URL_RE = /https?:\/\/[^\s<>)\]"'|]+/g;
 const STOP = new Set([
@@ -26,7 +10,6 @@ const STOP = new Set([
   'Testament', 'New', 'Old', 'Also', 'Note', 'See', 'And', 'For', 'With', 'From', 'Official', 'English', 'Text', 'Translation',
   'Online', 'Statement', 'Question', 'Answer', 'Evidence', 'Strength', 'Primary', 'Secondary', 'Retrieved',
 ]);
-
 function headings(lines) {
   const sections = {};
   let cur = null;
@@ -37,26 +20,19 @@ function headings(lines) {
   }
   return sections;
 }
-
-/** Split a markdown table row on unescaped pipes. */
 function rowCells(line) {
   return line.split(/(?<!\\)\|/).slice(1, -1).map((c) => c.trim());
 }
-
 function firstUrl(s) {
   URL_RE.lastIndex = 0;
   const m = s.match(URL_RE);
   return m ? m[0] : null;
 }
-
 function clean(s) {
   return String(s ?? '').replace(/\*\*|__|`/g, '').replace(/\s+/g, ' ').trim();
 }
-
 const STRENGTH_RE = /Strength[^a-z]{0,6}(primary|strong[-_ ]?secondary|secondary|contested|inferred)/i;
 const BACKTICK_STRENGTH_RE = /`(primary|strong_secondary|secondary|contested|inferred)`/;
-
-/** Compact one §2 source line: label · title · URL · strength. */
 function sourceEntry(rawLine) {
   const line = rawLine.trim();
   if (!/https?:\/\//.test(line)) return null;
@@ -75,8 +51,6 @@ function sourceEntry(rawLine) {
   }
   return { raw: line, label, title, urls, strength };
 }
-
-/** Title words (generic) and acronyms (short, all-caps) that can identify a source. */
 function titleTokens(entry) {
   const words = entry.title.replace(/\*/g, ' ').match(/[A-Za-z0-9]+/g) ?? [];
   const acronyms = new Set();
@@ -87,27 +61,18 @@ function titleTokens(entry) {
     .slice(0, 12);
   return { acronyms: [...acronyms], generic };
 }
-
 function escapeRe(s) {
   return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
-
 function containsToken(text, tok) {
   const re = new RegExp(`(?<![A-Za-z0-9])${escapeRe(tok)}(?![A-Za-z0-9])`);
   return re.test(text);
 }
-
 function qidsIn(text) {
   const found = new Set();
   for (const m of text.match(/[A-Z]{2,4}_\d{2}/g) ?? []) found.add(m);
   return found;
 }
-
-/**
- * Parse a researched evidence pack into per-question excerpts.
- * @param {string} markdown
- * @returns {{title:string, questions:Array<{qid:string,question:string,labels:string,answer:string,evidence:string,cautions:string[],sources:string[],markdown:string}>, globalCautions:string[]}}
- */
 export function buildEvidenceExcerpts(markdown) {
   const lines = markdown.split('\n');
   const title = (lines.find((l) => l.startsWith('# ')) ?? '# Evidence pack').replace(/^#\s*/, '').trim();
@@ -115,9 +80,7 @@ export function buildEvidenceExcerpts(markdown) {
   const s2 = sec['2'] ?? [];
   const s3 = sec['3'] ?? [];
   const s4 = sec['4'] ?? [];
-
   const entries = s2.map(sourceEntry).filter(Boolean).map((e) => ({ ...e, ...titleTokens(e) }));
-  // A word that shows up in many source titles ("Catholic", "Council") does not identify a source.
   const df = new Map();
   for (const e of entries) for (const w of new Set(e.generic)) df.set(w, (df.get(w) ?? 0) + 1);
   const maxDf = Math.max(2, Math.ceil(entries.length * 0.3));
@@ -128,8 +91,6 @@ export function buildEvidenceExcerpts(markdown) {
     || e.urls.some((u) => text.includes(u))
     || e.acronyms.some((a) => containsToken(text, a))
     || e.generic.some((w) => containsToken(text, w));
-
-  // §4: one caution unit per bullet/paragraph line; lines that name no question are global.
   const cautionUnits = [];
   for (const raw of s4) {
     const t = raw.trim().replace(/^[-*]\s+/, '');
@@ -138,7 +99,6 @@ export function buildEvidenceExcerpts(markdown) {
     cautionUnits.push({ text: t, ids });
   }
   const globalCautions = cautionUnits.filter((u) => u.ids.size === 0).map((u) => u.text);
-
   const questions = [];
   for (const line of s3) {
     if (!/^\|\s*[A-Z]{2,4}_\d{2}\s*\|/.test(line)) continue;
@@ -172,19 +132,14 @@ export function buildEvidenceExcerpts(markdown) {
     ].join('\n');
     questions.push({ qid, question, labels, answer, evidence, cautions, sources: matched.map(indexLine), markdown: md });
   }
-
-  // Global cautions are shown once, in a shared file the excerpts point to.
   const shared = globalCautions.length
     ? `# Evidence cautions (all questions) — ${title.replace(/^Evidence pack —\s*/, '')}\n\n${globalCautions.map((c) => `- ${c}`).join('\n')}\n`
     : '';
   const sources = entries.length
     ? `# Evidence sources (compact) — ${title.replace(/^Evidence pack —\s*/, '')}\n\nAll ${entries.length} §2 sources as title — URL [strength]. The full descriptions stay in the evidence pack.\n\n${entries.map(indexLine).join('\n')}\n`
     : '';
-
   return { title, questions, globalCautions, shared, sources, sourceCount: entries.length };
 }
-
-/** Write one excerpt per question plus an index and optional shared cautions file. */
 export function writeEvidenceExcerpts(markdown, outDir) {
   const parsed = buildEvidenceExcerpts(markdown);
   mkdirSync(outDir, { recursive: true });
@@ -201,7 +156,6 @@ export function writeEvidenceExcerpts(markdown, outDir) {
   writeFileSync(join(outDir, '_index.md'), `# Evidence excerpts — ${parsed.title.replace(/^Evidence pack —\s*/, '')}\n\nOne file per question: ledger row, only the cautions naming that question, and the §2 sources it points at.\n\n${index.join('\n')}\n`, 'utf8');
   return { dir: outDir, files: parsed.questions.length, bytes, totalMarkdownBytes: markdown.length, questions: parsed.questions, sharedBytes: parsed.shared.length, sourcesBytes: parsed.sources.length };
 }
-
 function main(argv) {
   let id = null;
   let out = null;
@@ -232,5 +186,4 @@ function main(argv) {
   }
   return 0;
 }
-
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) process.exit(main(process.argv.slice(2)));

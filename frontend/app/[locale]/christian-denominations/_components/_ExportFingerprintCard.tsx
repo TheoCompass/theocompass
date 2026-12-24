@@ -1,9 +1,7 @@
 "use client";
-
 import { FINGERPRINT_COLUMNS, AXIS_LABELS } from "../_constants";
 import { axisPosition, formatSigned, modeLabel, railGeometry } from "../_helpers";
 import ExportFrame from "./_ExportFrame";
-
 export interface ExportFingerprintCardProps {
   userCoords: Record<string, number>;
   userTolerance: number;
@@ -12,60 +10,6 @@ export interface ExportFingerprintCardProps {
   questionCount: number;
   onRef: (el: HTMLDivElement | null) => void;
 }
-
-/**
- * One axis, drawn the way the results page draws it.
- *
- * The export used to invent its own chart - a flat rail, a dot on it, and the
- * pole names pressed against the far edges - so the PNG and the panel it was
- * exported from were two different pictures of the same fourteen numbers. This
- * mirrors `FingerprintPanel`'s `AxisRow` element for element: the two poles at
- * `control` in sentence case, both `ink` at 600, pushed out to the two ends of
- * the rail they label; the `.groove .rail-slot` track on `cerulean-200` with the
- * `.rail-reach` riding inside it - the axis's own sweep, teal at the centre line,
- * light blue at 30% of the half-track, blue at 65%, red at the pole, faded
- * between those stops rather than cut into bands - and the knob standing on its
- * end, filled and ringed in the colour the sweep has at that point (mixed by
- * `railSweepColor`, the same stops the gradient runs through), on
- * `.rail-marker`'s contact shadow; then
- * the axis's sentence as a `meta` caption with your score beside it, on the line
- * the panel's chevron also sits on.
- *
- * The two surfaces now agree down to the shadows, which is the point of this
- * paragraph. The rail's layers used to be `background-image`s here and
- * `box-shadow`s there, on the belief that the rasteriser behind this card dropped
- * `box-shadow`. It does not: `lib/export-capture` runs the fork's context
- * renderer at two device pixels per CSS pixel, so these classes print exactly the
- * shadow, the recess and the reach the panel draws, and there is no second set of
- * values to keep in step. That is load-bearing, because at 1:1 the same renderer
- * is what made a downloaded PNG look softer than the page it came from - a 960px
- * frame upscaled by every retina screen that opened it - and on 2.0.2 at
- * `scale: 2` it halved every shadow, which is why the capture was pinned to 1:1
- * for as long as it was. What this card still cannot carry is a transition -
- * nothing here has one, and a saved frame has no time axis to animate on.
- *
- * Left out are the four things that need a pointer or a hover: the chevron, the
- * comparison diamond, the row tint, and the expanded description.
- *
- * The intro carries one sentence and no legend. It used to carry a fill key as
- * well - "the fill steps teal → blue → red as a lean grows" - which named the
- * four stops of a ramp the reader is looking at, on rows that already wear their
- * own step on the knob. A saved image cannot be hovered into explaining itself,
- * but it does not need the picture narrated back to it either.
- *
- * Rows are separated the way the panel separates them: each row opens on the
- * same `.deck-row` falloff - 6% navy across its top edge, spent in 10px, nothing
- * closing it underneath - because the two surfaces are read as one design, and a
- * line the screen does not have is a line the reader has to reconcile. This card
- * drew a 2px `rule-strong` under each axis for years as the print-safe choice;
- * it went the same way as the panel's seam. The falloff lands under the padding
- * and not under the type: 6px of top padding against a 10px gradient, with the
- * poles' caps starting below even that, so no word is drawn on more than about
- * 1% navy and the glyphs themselves sit on white. The card's own `pb-1` foot
- * keeps the last edge off the rounded bottom corners. The padding does not travel
- * with it - seven rows a column have to fit a phone's width here, so a row keeps
- * `px-3 py-1.5` instead of the panel's 16px.
- */
 function AxisRow({
   axis,
   score,
@@ -75,17 +19,9 @@ function AxisRow({
 }) {
   const labels = AXIS_LABELS[axis];
   if (!labels || score === undefined || score === null) return null;
-
   const isInverted = labels.invert === true;
-  // Same mapping as the in-app panel: the dot and the numeral come from one
-  // function, so the PNG cannot drift from the screen.
   const { pct, signed } = axisPosition(score, isInverted);
-  // Bar grows from the centre (neutral) toward the pole you lean to, and the knob
-  // is filled with the band it lands in. Both come from `railGeometry`, the same
-  // call the panel makes, so the saved roll cannot drift from the screen. The
-  // direction is an attribute so the element that animates `left` stays unmirrored.
   const rail = railGeometry(pct);
-
   return (
     <div className="deck-row px-3 py-1.5">
       <div className="flex items-baseline justify-between gap-2">
@@ -137,7 +73,6 @@ function AxisRow({
     </div>
   );
 }
-
 export default function ExportFingerprintCard({
   userCoords,
   userTolerance,
@@ -151,14 +86,12 @@ export default function ExportFingerprintCard({
     tolerance: userTolerance,
     certainty: userCertainty,
   };
-
   const now = new Date();
   const timestamp = now.toLocaleDateString("en-US", {
     year: "numeric",
     month: "long",
     day: "numeric",
   });
-
   return (
     <ExportFrame
       ref={onRef}

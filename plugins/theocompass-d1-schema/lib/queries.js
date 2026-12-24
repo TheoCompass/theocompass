@@ -1,32 +1,5 @@
-/**
- * Read-only audit queries for the TheoCompass D1 schema.
- *
- * Every string in {@link SQL} is a single SELECT statement. `lib/d1.js`
- * checks that, then wraps it as `SELECT * FROM (…) LIMIT 1001` before the
- * request is sent. The query strings are constants; nothing from the model is
- * ever interpolated into SQL.
- *
- * The shape functions convert D1's positional rows into the structured JSON
- * each tool returns.
- *
- * @module theocompass-d1-schema/queries
- */
-
-/** Quick-mode marker used by `questions.include_quick` and `denomination_compass_coordinates.mode`. */
 export const QUICK_MODE = 'quick';
-
 export const SQL = {
-  /**
-   * Active denominations with answer coverage.
-   *
-   * - `answer_count` is every `denomination_answers` row for the denomination.
-   * - `quick_questions_total` is the number of `questions.include_quick = 1`.
-   * - `quick_questions_missing` counts quick questions with no answer row for
-   *   that denomination.
-   * - `quick_answered` is the complement.
-   * - `flagged` is 1 exactly when a denomination has zero answers to quick
-   *   questions (the audit's alert condition).
-   */
   auditDenominations: `
 SELECT
   d.id AS id,
@@ -56,12 +29,6 @@ LEFT JOIN (
 WHERE d.is_active = 1
 ORDER BY d.id
 `.trim(),
-
-  /**
-   * Selected-option rows whose `answer_text` is not among the answer options
-   * for the same question. Fetches 101 rows so the caller can report whether
-   * the audit was truncated at the 100-row cap.
-   */
   auditSelectedOptions: `
 SELECT
   s.denomination_id AS denomination_id,
@@ -77,8 +44,6 @@ WHERE NOT EXISTS (
 ORDER BY s.denomination_id, s.question_id, s.answer_text
 LIMIT 101
 `.trim(),
-
-  /** Dataset version plus row counts for the seven schema tables. */
   datasetSummary: `
 SELECT
   (SELECT value FROM app_meta WHERE key = 'dataset_version') AS dataset_version,
@@ -90,11 +55,6 @@ SELECT
   (SELECT COUNT(*) FROM denomination_selected_options) AS denomination_selected_options,
   (SELECT COUNT(*) FROM denomination_families) AS denomination_families
 `.trim(),
-
-  /**
-   * Active denominations that have no compass coordinates in quick mode.
-   * Uses NOT EXISTS so duplicate coordinate rows cannot hide a denomination.
-   */
   staleDenominations: `
 SELECT
   d.id AS id,
@@ -111,24 +71,13 @@ WHERE d.is_active = 1
 ORDER BY d.id
 `.trim(),
 };
-
-/** Count a D1 value as an integer, defaulting to 0. */
 function asInteger(value) {
   const number = Number(value);
   return Number.isFinite(number) ? Math.trunc(number) : 0;
 }
-
-/** Render a D1 nullable text value as a string. */
 function asString(value) {
   return value === null || value === undefined ? '' : String(value);
 }
-
-/**
- * Shape the denomination audit rows.
- *
- * @param {Record<string, unknown>[]} rows Rows from {@link SQL.auditDenominations}.
- * @returns {{ active_count: number, flagged_count: number, denominations: object[] }} Structured result.
- */
 export function shapeAuditDenominations(rows) {
   const denominations = rows.map((row) => ({
     id: asString(row.id),
@@ -140,23 +89,12 @@ export function shapeAuditDenominations(rows) {
     quick_answered: asInteger(row.quick_answered),
     flagged: asInteger(row.flagged) === 1,
   }));
-
   return {
     active_count: denominations.length,
     flagged_count: denominations.filter((row) => row.flagged).length,
     denominations,
   };
 }
-
-/**
- * Shape the selected-option audit rows, enforcing the 100-row presentation cap.
- *
- * The query returns at most 101 rows, so `truncated` is accurate: it is true
- * when the query's limit was reached, meaning more mismatches may exist.
- *
- * @param {Record<string, unknown>[]} rows Rows from {@link SQL.auditSelectedOptions}.
- * @returns {{ count: number, truncated: boolean, rows: object[] }} Structured result.
- */
 export function shapeAuditSelectedOptions(rows) {
   const truncated = rows.length > 100;
   const visible = rows.slice(0, 100).map((row) => ({
@@ -166,18 +104,10 @@ export function shapeAuditSelectedOptions(rows) {
   }));
   return { count: visible.length, truncated, rows: visible };
 }
-
-/**
- * Shape the single dataset-summary row.
- *
- * @param {Record<string, unknown>[]} rows Rows from {@link SQL.datasetSummary}.
- * @returns {{ dataset_version: string, dataset_version_present: boolean, row_counts: Record<string, number> }} Structured result.
- */
 export function shapeDatasetSummary(rows) {
   const row = rows[0] ?? {};
   const version = row.dataset_version;
   const present = version !== null && version !== undefined && String(version) !== '';
-
   return {
     dataset_version: present ? String(version) : '',
     dataset_version_present: present,
@@ -192,13 +122,6 @@ export function shapeDatasetSummary(rows) {
     },
   };
 }
-
-/**
- * Shape the stale-denomination rows.
- *
- * @param {Record<string, unknown>[]} rows Rows from {@link SQL.staleDenominations}.
- * @returns {{ mode: string, count: number, denominations: object[] }} Structured result.
- */
 export function shapeStaleDenominations(rows) {
   const denominations = rows.map((row) => ({
     id: asString(row.id),

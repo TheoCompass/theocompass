@@ -1,27 +1,15 @@
 "use client";
-
 import { ArrowUpRight, Compass, MoveRight, Zap } from "lucide-react";
 import { Heading } from "../../_components/_Heading";
 import { Link } from "../../../../i18n/navigation";
 import { Button } from "../../_components/_Button";
 import { COMMUNITY } from "../../../../lib/site";
-
 interface ModeSelectCardsProps {
   savedMode: string | null;
   onSelectQuick: () => void;
 }
-
-/**
- * Entry screen for the quiz.
- *
- * Only the Quick quiz is playable, so it gets one clear panel and one action.
- * The two modes that are not built yet are a short "coming next" strip with a
- * roadmap link — not full-weight cards that compete with the only thing a
- * reader can actually start.
- */
 export function ModeSelectCards({ savedMode, onSelectQuick }: ModeSelectCardsProps) {
   const resuming = savedMode === "quick";
-
   return (
     <div className="w-full max-w-xl">
       <section

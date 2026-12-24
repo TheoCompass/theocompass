@@ -1,12 +1,3 @@
-/**
- * Serial apply runner used by tc_authoring_apply and tc_authoring_apply_batch,
- * plus the one-command export refresh after approved writes.
- *
- * Extracted from the tool so a batch can apply entities back-to-back without
- * round-tripping the full review object through the chat after every entity.
- *
- * @module theocompass-authoring/execute
- */
 import {
   DENOMINATION_DEFAULT_SCOPE,
   approvedUnapplied,
@@ -20,13 +11,6 @@ import { missingTargets, planDenomination, planQuestionContent, planQuestionHidd
 import { createAdminClient, isLocalBaseUrl, resolveAdminConfig } from './admin-client.js';
 import { preflightPlan } from './preflight.js';
 import { runExportPipeline } from './pipeline.js';
-
-/**
- * One identity for a source_refs row, as stored (is_inferred 0/1) or planned (0/1).
- * The short description is deliberately not part of identity: it is a note
- * about the citation, not a second citation. A changed note is sent as its
- * own bulk request that updates the stored row in place.
- */
 function sourceIdentity(row) {
   const inferred =
     row?.is_inferred === true || row?.is_inferred === 1 || row?.is_inferred === '1' ? 1 : 0;
@@ -40,16 +24,6 @@ function sourceIdentity(row) {
     String(row?.source_strength ?? (inferred === 1 ? 'inferred' : 'secondary')),
   ].join('\u0000');
 }
-
-/**
- * Citations carried by approved items, minus those the admin API already
- * stores, plus deletion of stored rows for the same answer that the approved
- * items no longer carry. Replacing provenance is therefore idempotent: a
- * retry after a partial failure re-reads what is stored and only sends what
- * is still missing or still stale.
- *
- * @returns {Promise<{ok: true, requests: Array<{method: 'POST'|'DELETE', path: string, body?: object}>} | {ok: false, error: string}>}
- */
 export async function planSourceRequests(client, review, items) {
   const rows = sourceRowsFromItems(review.phase, review.id, items);
   if (rows.length === 0) return { ok: true, requests: [] };
@@ -90,15 +64,9 @@ export async function planSourceRequests(client, review, items) {
     return wanted !== String(storedByKey.get(identity)?.description ?? '');
   });
   const requests = [];
-  // One bulk write per review: the admin API validates every row on its own,
-  // reports the rejected ones and skips citations that are already stored.
   if (pendingRows.length > 0) {
     requests.push({ method: 'POST', path: '/api/admin/source-refs/bulk', body: { refs: pendingRows } });
   }
-  // A sourced answer must not keep the old inferred note alongside its real
-  // source: delete stored rows for the same answer that the approved items
-  // no longer carry. Deletes run after the POSTs so a failed write never
-  // removes provenance before the replacement is stored.
   for (const [pair, refs] of storedByPair) {
     const desired = desiredByPair.get(pair) ?? new Set();
     for (const ref of refs) {
@@ -108,18 +76,12 @@ export async function planSourceRequests(client, review, items) {
   }
   return { ok: true, requests };
 }
-
-/** Number of citation rows a planned source request carries. */
 function sourceCount(requests) {
   return requests.reduce((sum, request) => sum + (Array.isArray(request.body?.refs) ? request.body.refs.length : 1), 0);
 }
-
-/** Shape a planned request the way dry runs report it. */
 function dryRequest(request) {
   return { method: request.method, path: request.path, body: request.body };
 }
-
-/** Send a list of citation POSTs, returning the recorded steps and any failure. */
 async function sendSourceRequests(client, requests) {
   const steps = [];
   for (let i = 0; i < requests.length; i++) {
@@ -130,8 +92,6 @@ async function sendSourceRequests(client, requests) {
   }
   return { steps, failure: null, failedAt: -1 };
 }
-
-/** Failure summary for a citation write that the admin API rejected. */
 function sourceFailure(result, requests, review) {
   const { steps, failure, failedAt } = result;
   const errors =
@@ -154,13 +114,6 @@ function sourceFailure(result, requests, review) {
       ` — the admin API rejected ${requests[failedAt].method} ${requests[failedAt].path} (HTTP ${failure.status}): ${failure.error ?? 'unknown error'}`,
   };
 }
-
-/**
- * Load a review or fail with a clear message.
- * @param {string} cwd Workspace root.
- * @param {unknown} taskKey Task key.
- * @returns {Promise<object>}
- */
 export async function requireReview(cwd, taskKey) {
   const parsed = parseTaskKey(taskKey);
   if (!parsed.ok) throw new Error(parsed.error);
@@ -171,20 +124,6 @@ export async function requireReview(cwd, taskKey) {
   }
   return review;
 }
-
-/**
- * Apply one review's approved, unapplied items. Never throws for rule/omission
- * refusals — those come back as `{ok:false, errors, summary}` so a batch can
- * keep going. Throws only for environment problems (missing review, missing
- * admin code, unreadable admin record).
- *
- * Result: {ok, taskKey, dryRun, applied, appliedAt, errors, request?, response, summary}
- * — no full `review`; a successful write returns the changed keys + timestamp.
- *
- * @param {string} cwd
- * @param {string} taskKey
- * @param {{dryRun?: boolean, pluginConfig?: any, env?: NodeJS.ProcessEnv}} [options]
- */
 export async function applyReview(cwd, taskKey, options = {}) {
   const { dryRun = false, pluginConfig = {}, env = process.env } = options;
   const review = await requireReview(cwd, taskKey);
@@ -195,16 +134,10 @@ export async function applyReview(cwd, taskKey, options = {}) {
         'ask the user to mark items first (tc_authoring_checklist_decide).',
     );
   }
-  // "keep" items approved by the user change nothing in the database: they
-  // only record that the current value stays as it is.
   const keepItems = pending.filter((item) => item.kind === 'keep');
   const changeItems = pending.filter((item) => item.kind !== 'keep');
   const keepKeys = keepItems.map((item) => item.key);
   const refuse = (errors, summary) => ({ ok: false, taskKey: review.taskKey, dryRun, applied: [], appliedAt: null, errors, request: null, response: null, summary });
-
-  // The record is read from the admin API even when every approved item is a
-  // "keep": whether the checklist covers all data in scope is checked against
-  // the live record before anything is marked applied.
   const admin = resolveAdminConfig(pluginConfig, env);
   if (!admin.hasAdminCode) {
     throw new Error(
@@ -214,7 +147,6 @@ export async function applyReview(cwd, taskKey, options = {}) {
     );
   }
   const client = createAdminClient({ baseUrl: admin.baseUrl, adminCode: admin.adminCode });
-
   let record;
   if (review.phase === 'question-content' || review.phase === 'question-hidden') {
     const got = await client.request('GET', `/api/admin/questions/${encodeURIComponent(review.id)}`);
@@ -225,9 +157,6 @@ export async function applyReview(cwd, taskKey, options = {}) {
     if (!got.ok) throw new Error(`Could not read denomination ${review.id}: ${got.error ?? 'unknown error'}`);
     record = got.body.data;
   }
-
-  // A checklist that leaves out a piece of data cannot be trusted as a
-  // complete review, so refuse until the gap is filled in.
   const scopeCheck = normalizeScope(review.scope);
   const scope = scopeCheck.ok ? scopeCheck.scope : DENOMINATION_DEFAULT_SCOPE;
   const omitted = missingTargets(review.phase, record, review.items, scope);
@@ -235,9 +164,6 @@ export async function applyReview(cwd, taskKey, options = {}) {
     const errors = omitted.map((target) => ({ key: '', message: `checklist omits ${target}; list every piece of data in scope before applying.` }));
     return refuse(errors, `Nothing written — the checklist omits ${omitted.length} target(s): ${omitted.join(', ')}`);
   }
-
-  // Citations travel with every approved item, whether its data changed or was
-  // confirmed as is. They are planned now and sent after the plan's own writes.
   const sourcePlan = await planSourceRequests(client, review, pending);
   if (!sourcePlan.ok) {
     return refuse([{ key: '', message: sourcePlan.error }], `Nothing written — ${sourcePlan.error}`);
@@ -248,7 +174,6 @@ export async function applyReview(cwd, taskKey, options = {}) {
   const citationsNote = (recorded, removed) =>
     (recorded > 0 ? ` ${recorded} citation(s) recorded from their sources.` : '') +
     (removed > 0 ? ` ${removed} stale citation(s) removed.` : '');
-
   if (changeItems.length === 0) {
     if (dryRun) {
       return {
@@ -286,7 +211,6 @@ export async function applyReview(cwd, taskKey, options = {}) {
         `Kept ${keepKeys.length} approved item(s) as they are — nothing written.` + citationsNote(citationRows, removedRows),
     };
   }
-
   let plan;
   if (review.phase === 'question-content') {
     plan = planQuestionContent(review.id, record, changeItems);
@@ -295,23 +219,14 @@ export async function applyReview(cwd, taskKey, options = {}) {
   } else {
     plan = planDenomination(review.id, record, changeItems);
   }
-
   if (!plan.ok) {
     return refuse(plan.errors, `Nothing written — ${plan.errors.length} problem(s) in the approved items:\n- ` + plan.errors.map((e) => `${e.key ? e.key + ': ' : ''}${e.message}`).join('\n- '));
   }
-
-  // Deterministic §4 preflight on the state the approved items would produce
-  // (shared/rules/authoring.js). Only findings on the targets being changed
-  // block; unrelated pre-existing data is left alone.
   const preflight = preflightPlan({ phase: review.phase, record, plan, changeItems, allItems: review.items, scope });
   if (preflight.length > 0) {
     const errors = preflight.map((f) => ({ key: f.target, message: `[${f.rule}] ${f.message}` }));
     return refuse(errors, `Nothing written — ${errors.length} rule violation(s) in the approved items:\n- ` + preflight.map((f) => `[${f.rule}] ${f.target}: ${f.message}`).join('\n- '));
   }
-
-  // Plans may need several sequential admin requests (question-hidden saves the
-  // answer-scoring matrix through /scoring and the hidden weights through /hidden).
-  // Citations come last: a citation is never stored without the value it describes.
   const dataRequests = plan.requests ?? [{ method: plan.method, path: plan.path, body: plan.body, applied: plan.applied }];
   const requests = [...dataRequests, ...sourceRequests];
   const request =
@@ -337,7 +252,6 @@ export async function applyReview(cwd, taskKey, options = {}) {
           : ''),
     };
   }
-
   const steps = [];
   let failure = null;
   let failedAt = -1;
@@ -361,7 +275,6 @@ export async function applyReview(cwd, taskKey, options = {}) {
       ` — the admin API rejected ${requests[failedAt].method} ${requests[failedAt].path} (HTTP ${failure.status}): ${failure.error ?? 'unknown error'}`;
     return { ok: false, taskKey: review.taskKey, dryRun: false, applied: [], appliedAt: null, errors, response: { ok: false, steps }, summary };
   }
-
   const appliedAt = new Date().toISOString();
   const keys = new Set(plannedKeys);
   const items = review.items.map((item) => (keys.has(item.key) ? { ...item, appliedAt } : item));
@@ -383,15 +296,6 @@ export async function applyReview(cwd, taskKey, options = {}) {
       ` Next: refresh exports with tc_authoring_export.`,
   };
 }
-
-/**
- * Apply several reviews serially, then refresh the repository exports once
- * (unless dryRun, refreshExports === false, or nothing was written).
- *
- * @param {string} cwd
- * @param {string[]} taskKeys
- * @param {{dryRun?: boolean, refreshExports?: boolean, pluginConfig?: any, env?: NodeJS.ProcessEnv, pipeline?: typeof runExportPipeline}} [options]
- */
 export async function applyReviewsAndRefresh(cwd, taskKeys, options = {}) {
   const { dryRun = false, refreshExports = true, pluginConfig = {}, env = process.env, pipeline = runExportPipeline } = options;
   const results = [];
@@ -420,9 +324,6 @@ export async function applyReviewsAndRefresh(cwd, taskKeys, options = {}) {
   if (refreshExports && !dryRun && wrote) {
     const admin = resolveAdminConfig(pluginConfig, env);
     const local = isLocalBaseUrl(admin.baseUrl);
-    // Exports run against the same D1 the applied writes went to: local D1 for
-    // a loopback admin API, remote otherwise. The D1 binding name is read from
-    // the script itself; only --local is decided here.
     exports = await pipeline(cwd, { local, env });
   }
   const ok = results.every((r) => r.ok) && (exports === null || exports.ok === true);

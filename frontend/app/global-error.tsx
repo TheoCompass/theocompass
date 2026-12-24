@@ -1,10 +1,4 @@
 "use client";
-
-/**
- * Last-resort boundary: catches failures in the root layout itself, where the
- * locale error boundary (and the site's stylesheet) may not have loaded. It
- * therefore renders its own document and uses inline styles only.
- */
 export default function GlobalError({
   error,
   reset,

@@ -1,5 +1,4 @@
 "use client";
-
 import { Check } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useId, useState, type FormEvent } from "react";
@@ -8,37 +7,22 @@ import { Button, cx } from "./_Button";
 import { SHELL_GUTTERS, WIDTHS } from "./_Container";
 import { Heading, SectionIntro } from "./_Heading";
 import { Section } from "./_Section";
-
-/**
- * The founding-member email capture, rendered on the landing page and, for
- * readers who finish the quiz, at the end of the results.
- *
- * The promise is deliberately narrow: early access to the full version and
- * half off the lifetime plan at launch. No price, no date, no account. Success
- * replaces the form (a duplicate address is a success on the API); a failed
- * request keeps the address in the field so a retry costs nothing.
- */
 export type FoundingMembersVariant = "home" | "results";
-
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
 function looksLikeEmail(value: string): boolean {
   return value.length > 0 && value.length <= 254 && EMAIL_PATTERN.test(value);
 }
-
 export function FoundingMembers({ variant }: { variant: FoundingMembersVariant }) {
   const t = useTranslations("founding_members");
   const locale = useLocale();
   const headingId = useId();
   const inputId = useId();
   const errorId = useId();
-
   const [email, setEmail] = useState("");
   const [website, setWebsite] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [success, setSuccess] = useState(false);
   const [error, setError] = useState<"invalid" | "failed" | null>(null);
-
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (submitting) return;
@@ -62,7 +46,6 @@ export function FoundingMembers({ variant }: { variant: FoundingMembersVariant }
     }
     setError("failed");
   }
-
   const body = (
     <div className="grid gap-6 md:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] md:items-center md:gap-10">
       <SectionIntro
@@ -154,7 +137,6 @@ export function FoundingMembers({ variant }: { variant: FoundingMembersVariant }
       </div>
     </div>
   );
-
   if (variant === "results") {
     return (
       <div className={cx("mx-auto w-full", WIDTHS.page, SHELL_GUTTERS)}>
@@ -168,7 +150,6 @@ export function FoundingMembers({ variant }: { variant: FoundingMembersVariant }
       </div>
     );
   }
-
   return (
     <Section id="founding-members" labelledBy={headingId}>
       <div className="card shadow-plate p-5 md:p-8">{body}</div>

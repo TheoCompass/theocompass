@@ -1,35 +1,11 @@
 #!/usr/bin/env node
-/**
- * Metrics for the TheoCompass authoring workflow.
- *
- * Two independent measurements, both read-only and local:
- *
- *   1. Session cost — scans the DeepSeek Harness session logs of this workspace
- *      (~/.dsh/sessions/<workspace>/<session>/session.v4.jsonl.zstd), keeps the
- *      sessions that used the authoring workflow (any `tc_authoring` mention,
- *      which also covers worker sub-sessions), and sums model steps, tokens and
- *      tool calls. Use --exclude to drop the current/implementation session and
- *      --before to pin a cohort.
- *   2. Review load — reads the local review store (.theocompass/authoring) and
- *      classifies every item with the same exception-based rule the checklist
- *      renderer uses: a card only for a judgment score 7-10 or an error-level
- *      deterministic finding; everything else is listed and auto-approved.
- *
- * Usage:
- *   node scripts/authoring-metrics.mjs [--json] [--exclude <substr,...>]
- *        [--before <ISO date>] [--since <ISO date>] [--sessions <dir>] [--reviews <dir>]
- * `--since` keeps only sessions whose last assistant message is at/after that
- * instant, so a pilot window can be measured against the recorded baseline.
- */
 import { execFileSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { flaggedTargets, isCardItem } from '../lib/render.js';
-
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
-
 function parseArgs(argv) {
   const out = { json: false };
   for (let i = 0; i < argv.length; i += 1) {
@@ -44,14 +20,6 @@ function parseArgs(argv) {
   }
   return out;
 }
-
-/**
- * Sum session-log usage for the sessions that used the authoring workflow.
- * @param {{sessions?: string, exclude?: string[], before?: number, since?: number}} options
- * @returns {{ok: boolean, error?: string, sessionsDir: string, sessions: number, steps: number,
- *   tokens: {input: number, output: number, cacheRead: number, total: number},
- *   toolCalls: number, toolCallsByName: Record<string, number>}}
- */
 export function collectSessionMetrics({ sessions, exclude = [], before, since } = {}) {
   const dir = sessions ?? join(homedir(), '.dsh', 'sessions', `--${ROOT.slice(1).replaceAll('/', '-')}--`);
   const result = {
@@ -112,15 +80,6 @@ export function collectSessionMetrics({ sessions, exclude = [], before, since } 
   }
   return result;
 }
-
-/**
- * Classify the review store under the exception-based card rule.
- * @param {{reviews?: string}} options
- * @returns {{ok: boolean, error?: string, reviewsDir: string, files: number, reviews: number,
- *   items: number, cards: number, cardsByReason: {judgment: number, ruleError: number},
- *   listed: number, legacyUnscored: number, decisions: {implement: number, notImplement: number, pending: number},
- *   autoApproved: number}}
- */
 export function collectReviewMetrics({ reviews } = {}) {
   const dir = reviews ?? join(ROOT, '.theocompass', 'authoring');
   const result = {
@@ -167,14 +126,8 @@ export function collectReviewMetrics({ reviews } = {}) {
   }
   return result;
 }
-
 const fmt = (n) => (typeof n === 'number' ? n.toLocaleString('en-US') : String(n));
 const pct = (part, whole) => (whole > 0 ? `${((part / whole) * 100).toFixed(1)}%` : 'n/a');
-
-/**
- * @param {{json?: boolean, sessions?: string, exclude?: string[], before?: number, since?: number, reviews?: string}} options
- * @returns {{sessions: object, reviews: object}}
- */
 export function runMetrics(options = {}) {
   const sessions = collectSessionMetrics(options);
   const reviews = collectReviewMetrics(options);
@@ -208,7 +161,6 @@ export function runMetrics(options = {}) {
   }
   return { sessions, reviews };
 }
-
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   runMetrics(parseArgs(process.argv.slice(2)));
 }

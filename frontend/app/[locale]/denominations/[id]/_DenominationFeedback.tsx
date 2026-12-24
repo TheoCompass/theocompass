@@ -1,28 +1,11 @@
 "use client";
-
 import { useId, useState } from "react";
 import { Check, Copy, Mail, MessageSquare } from "lucide-react";
 import { Button } from "../../_components/_Button";
 import { Dialog } from "../../_components/_Dialog";
 import { SupportCallout } from "../../_components/_SupportCallout";
-
-/**
- * A feedback note about one denomination record, or one answer inside it.
- *
- * The record is public and read-only, so the useful thing a reader can do is
- * say what is wrong or missing and point at the exact place. The dialog carries
- * that context into the email: denomination id, question id and text, the answer,
- * the page URL, and the feedback type the reader selected. No account, no stored
- * copy, no second inbox; the same public contact address the footer already
- * prints is the destination.
- *
- * A mail client is not guaranteed, so the dialog also copies the composed text.
- * That is the fallback, not the primary path.
- */
-
 const CONTACT_EMAIL = "theocompass.project@gmail.com";
 const NOTE_MAX = 500;
-
 export type FeedbackType =
   | "record"
   | "description"
@@ -31,9 +14,7 @@ export type FeedbackType =
   | "wording"
   | "source"
   | "other";
-
 type FeedbackOption = { value: FeedbackType; label: string; hint: string };
-
 const RECORD_OPTIONS: FeedbackOption[] = [
   {
     value: "record",
@@ -56,7 +37,6 @@ const RECORD_OPTIONS: FeedbackOption[] = [
     hint: "Anything the options above do not cover.",
   },
 ];
-
 const ANSWER_OPTIONS: FeedbackOption[] = [
   {
     value: "inaccurate",
@@ -84,13 +64,11 @@ const ANSWER_OPTIONS: FeedbackOption[] = [
     hint: "Anything the options above do not cover.",
   },
 ];
-
 function optionLabel(type: FeedbackType): string {
   const option =
     [...ANSWER_OPTIONS, ...RECORD_OPTIONS].find((candidate) => candidate.value === type);
   return option?.label ?? type;
 }
-
 export function DenominationFeedback({
   denominationId,
   denominationName,
@@ -104,13 +82,10 @@ export function DenominationFeedback({
 }: {
   denominationId: string;
   denominationName: string;
-  /** The question this note is about, when it is about one answer. */
   questionId?: string;
   questionText?: string;
-  /** The selected answers to the question above, for precise context. */
   answerParts?: string[];
   initialField?: FeedbackType;
-  /** A real button in the hero, or an inline text action beside an answer. */
   trigger?: "button" | "link";
   label?: string;
   className?: string;
@@ -125,7 +100,6 @@ export function DenominationFeedback({
   const noteId = useId();
   const options = questionId ? ANSWER_OPTIONS : RECORD_OPTIONS;
   const selectedOption = options.find((option) => option.value === field) ?? options[0]!;
-
   function openDialog() {
     setField(defaultField);
     setNote("");
@@ -134,7 +108,6 @@ export function DenominationFeedback({
     setEmailStarted(false);
     setOpen(true);
   }
-
   function composeText(): string {
     const page = typeof window === "undefined" ? "" : window.location.href;
     return [
@@ -155,19 +128,16 @@ export function DenominationFeedback({
       .filter((line): line is string => line !== null)
       .join("\n");
   }
-
   function mailtoHref(): string {
     const subject = `Feedback on ${denominationName} (${denominationId})`;
     return `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(composeText())}`;
   }
-
   function openEmail() {
     setEmailStarted(true);
     setCopied(false);
     setCopyFailed(false);
     window.location.href = mailtoHref();
   }
-
   async function copyText() {
     setCopyFailed(false);
     try {
@@ -178,9 +148,7 @@ export function DenominationFeedback({
       setCopyFailed(true);
     }
   }
-
   const triggerLabel = label ?? "Feedback";
-
   return (
     <>
       {trigger === "button" ? (

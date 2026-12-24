@@ -1,54 +1,29 @@
 #!/usr/bin/env node
-/**
- * Evidence-pack skeleton generator (v3) and structured-pack parser.
- *
- * Reads the local D1 snapshot (read-only) and writes the mechanical parts of an
- * evidence pack in the structured Markdown-table format:
- *   §2 Source catalogue (ID, Citation, URL, Strength, Authoritative for)
- *   §3 Question ledger (Q, Question, Sources, Inference / basis)
- *
- * That pair of tables is the single source of truth for provenance: a row that
- * names real catalogue source IDs in `Sources` is sourced (never labelled
- * inferred); a row with `—` in `Sources` carries a specific contextual inference
- * basis instead. Nothing here is research; it is a starting sheet.
- *
- * Usage:
- *   node scripts/evidence-pack.mjs DENOM_032 [--out docs/evidence-packs/DENOM_032.md] [--db <sqlite path>]
- */
 import { execFileSync } from 'node:child_process';
 import { existsSync, readdirSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-
 export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
 const STRENGTHS = new Set(['primary', 'strong_secondary', 'secondary', 'contested']);
-
-/** Locate the local miniflare D1 database (read-only). */
 export function findLocalDb(root = ROOT) {
   const base = join(root, 'theocompass-api/.wrangler/state/v3/d1/miniflare-D1DatabaseObject');
   if (!existsSync(base)) return null;
   const hit = readdirSync(base).find((f) => f.endsWith('.sqlite'));
   return hit ? join(base, hit) : null;
 }
-
 function query(db, sql) {
   const out = execFileSync('sqlite3', ['-json', db, sql], { encoding: 'utf8' }).trim();
   return out === '' ? [] : JSON.parse(out);
 }
-
 const esc = (s) => String(s ?? '').replace(/\|/g, '\\|').replace(/\n/g, ' ');
 const unesc = (s) => String(s ?? '').replace(/\\\|/g, '|').trim();
 const plain = (s) => String(s ?? '').replace(/[—–-]/g, '').trim();
-
 function splitRow(line) {
   return line.split(/(?<!\\)\|/).slice(1, -1).map((c) => unesc(c));
 }
-
 function isSeparator(cells) {
   return cells.length > 0 && cells.every((c) => /^:?-{3,}:?$/.test(c.replace(/\s/g, '')));
 }
-
-/** Parse the structured §§2–3 tables of a reviewed evidence pack. */
 export function parseEvidencePack(md) {
   const lines = String(md ?? '').split(/\r?\n/);
   const errors = [];
@@ -67,10 +42,7 @@ export function parseEvidencePack(md) {
   }
   const selfDesc = (sections['1'] ?? []).find((l) => l.startsWith('**Self-description'));
   if (selfDesc) ident['Self-description'] = selfDesc.replace(/^\*\*Self-description[^*]*\*\*\s*/, '').trim();
-
   const tableLines = (key) => (sections[key] ?? []).filter((l) => l.trim().startsWith('|'));
-
-  // §2 Source catalogue
   const catalogue = new Map();
   const catLines = tableLines('2');
   if (catLines.length === 0) {
@@ -103,8 +75,6 @@ export function parseEvidencePack(md) {
       catalogue.set(id, { id, citation, url, strength, authoritativeFor });
     }
   }
-
-  // §3 Question ledger
   const ledger = new Map();
   const ledLines = tableLines('3');
   if (ledLines.length === 0) {
@@ -144,8 +114,6 @@ export function parseEvidencePack(md) {
   }
   return { status: statusLine, ident, catalogue, ledger, errors };
 }
-
-/** Build the structured markdown skeleton for one denomination id. */
 export function buildEvidenceSkeleton(db, id) {
   const rows = query(db, `select id,name,family,founded_year,region_origin,description,est_members_global,is_active from denominations where id='${id.replace(/'/g, "''")}'`);
   if (rows.length === 0) throw new Error(`denomination not found: ${id}`);
@@ -160,7 +128,6 @@ export function buildEvidenceSkeleton(db, id) {
   const refs = query(db, `select row_id, citation_text, url, source_strength, is_inferred from source_refs where table_name='denomination_answers' and row_id like '${id}|%' order by id`);
   const refsBy = {};
   for (const r of refs) (refsBy[r.row_id] ??= []).push(r);
-
   const catalogue = new Map();
   const idFor = (r) => {
     const key = [r.citation_text, r.url ?? '', r.source_strength || 'secondary'].join('\u0000');
@@ -175,7 +142,6 @@ export function buildEvidenceSkeleton(db, id) {
     });
     return sid;
   };
-
   const out = [];
   out.push(`# Evidence pack — ${id} ${d.name}`, '', 'Status: **skeleton** (researcher must fill the source catalogue and every ledger row; Sources and Inference are mutually exclusive).', '', '## 1. Identity card', '');
   out.push(`- **Name:** ${d.name}`, `- **Family:** ${d.family}`, `- **Founded:** ${d.founded_year}`, `- **Region of origin:** ${d.region_origin}`, `- **Estimated members (global):** ${d.est_members_global}`, `- **Active:** ${d.is_active ? 'yes' : 'no'}`, '');
@@ -205,7 +171,6 @@ export function buildEvidenceSkeleton(db, id) {
   out.push('', '## 4. Gaps, cautions and open questions', '', 'TODO: researcher — verify every source and attribution in §2–§3. A row that lists catalogue IDs in Sources is sourced and must not carry an inference basis; a row with — in Sources must carry a specific contextual inference explanation. Inference certainty may be Not Sure, Leaning or Pretty Sure (never Certain); silence is recorded only when silence is itself the most probable stance, with its reason in Inference / basis.', '');
   return { markdown: out.join('\n') + '\n', questions: qs.length, refs: refs.length, denomination: d };
 }
-
 function main(argv) {
   const args = { id: null, out: null, db: null };
   for (let i = 0; i < argv.length; i += 1) {
@@ -230,7 +195,6 @@ function main(argv) {
   console.log(`Wrote ${out}: ${denomination.name} — ${questions} quick questions, ${refs} cited rows.`);
   return 0;
 }
-
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   process.exitCode = main(process.argv.slice(2));
 }

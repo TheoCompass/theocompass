@@ -1,8 +1,6 @@
 "use client";
-
 import TheologicalLabelCloud, { Label } from "../../TheologicalLabelCloud";
 import { Heading } from "../../../_components/_Heading";
-
 export function LabelsPanel({ userLabels }: { userLabels: Label[] }) {
   return (
     <div className="animate-fade-in">

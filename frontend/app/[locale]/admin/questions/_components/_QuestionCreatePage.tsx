@@ -1,5 +1,4 @@
 "use client";
-
 import { useCallback, useEffect, useState } from "react";
 import { Button } from "../../../_components/_Button";
 import { Container } from "../../../_components/_Container";
@@ -10,22 +9,12 @@ import { fetchQuestions } from "../_api";
 import { CODE_REFUSED_MESSAGE, isCodeRefused } from "../../../../../lib/http";
 import { AdminGate } from "../../denominations/_components/_AdminGate";
 import { QuestionEditor } from "./_QuestionEditor";
-
-/**
- * The create form behind the moderator code.
- *
- * The known categories come from the list payload (a DISTINCT over
- * questions.category_code in the worker), so the select can only offer codes
- * validateQuestion will accept. One row is fetched to carry the category set —
- * the list's real page size is capped at 200, so asking for 1 is cheap.
- */
 export function QuestionCreatePage() {
   const code = useModCode();
   const hydrated = useHydrated();
   const [categories, setCategories] = useState<string[] | null>(null);
   const [gateBusy, setGateBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
-
   const load = useCallback(async (adminCode: string) => {
     try {
       const response = await fetchQuestions(adminCode, "all", 1);
@@ -42,9 +31,6 @@ export function QuestionCreatePage() {
       }
     }
   }, []);
-
-  // One load per code: the stored code once hydration finishes, then each unlock.
-  // The effect cleanup drops the gate spinner of a load that was superseded.
   useEffect(() => {
     if (!hydrated || code === null) return;
     let cancelled = false;
@@ -56,24 +42,18 @@ export function QuestionCreatePage() {
       cancelled = true;
     };
   }, [hydrated, code, load]);
-
-  // Still deciding: before hydration, or loading the category list behind the
-  // gate. An unlock in flight keeps the gate up (busy) instead of this splash.
   const booting =
     !hydrated ||
     (code !== null && categories === null && error === null && !gateBusy);
-
   function unlock(nextCode: string) {
     setGateBusy(true);
     rememberModCode(nextCode);
   }
-
   function lock() {
     forgetModCode();
     setCategories(null);
     setError(null);
   }
-
   if (booting) {
     return (
       <main id="main-content" tabIndex={-1} className="mx-auto w-full max-w-md px-5 py-12 md:py-16">
@@ -81,7 +61,6 @@ export function QuestionCreatePage() {
       </main>
     );
   }
-
   if (code === null) {
     return (
       <AdminGate
@@ -93,7 +72,6 @@ export function QuestionCreatePage() {
       />
     );
   }
-
   if (categories === null) {
     return (
       <>
@@ -116,6 +94,5 @@ export function QuestionCreatePage() {
       </>
     );
   }
-
   return <QuestionEditor code={code} initial={null} categories={categories} onLock={lock} />;
 }

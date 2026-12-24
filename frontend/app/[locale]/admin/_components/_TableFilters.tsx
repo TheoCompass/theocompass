@@ -1,24 +1,9 @@
 "use client";
-
-/**
- * The column filter bar shared by the two admin tables.
- *
- * Every filter is a URL query key, so opening a record and coming back lands on
- * exactly the list that was left behind -- the "from" parameter carries the
- * full query string into the editor, and this module is how a list builds and
- * reads those keys. Controls are deliberately generic: the tables know their
- * own columns, this file only knows how a filter looks and behaves.
- */
-
 import type { ReactNode } from "react";
 import { X } from "lucide-react";
-
-/** Read one trimmed filter value out of a query string. */
 export function readFilter(params: URLSearchParams, key: string): string {
   return (params.get(key) ?? "").trim();
 }
-
-/** Return a copy of `params` with one filter set, or removed when empty. */
 export function writeFilter(
   params: URLSearchParams,
   key: string,
@@ -30,11 +15,8 @@ export function writeFilter(
   else next.set(key, trimmed);
   return next;
 }
-
-/** Every table filter sits at the same width and height as the rest of the admin UI. */
 const CONTROL =
   "field mt-1 w-full bg-paper px-2.5 py-1.5 text-control text-ink";
-
 export function FilterInput({
   label,
   value,
@@ -66,7 +48,6 @@ export function FilterInput({
     </div>
   );
 }
-
 export function FilterSelect({
   label,
   value,
@@ -99,8 +80,6 @@ export function FilterSelect({
     </div>
   );
 }
-
-/** The removable summary of what the table is currently filtered to. */
 export function FilterChips({
   chips,
   onRemove,
@@ -109,7 +88,6 @@ export function FilterChips({
   onRemove: (key: string) => void;
 }) {
   if (chips.length === 0) return null;
-
   return (
     <ul className="flex flex-wrap items-center gap-1.5" aria-label="Active filters">
       {chips.map((chip) => (
@@ -129,7 +107,6 @@ export function FilterChips({
     </ul>
   );
 }
-
 export function FilterBar({ children }: { children: ReactNode }) {
   return (
     <div

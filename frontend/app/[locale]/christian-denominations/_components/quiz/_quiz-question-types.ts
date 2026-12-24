@@ -1,0 +1,32 @@
+import type { Answer, Question } from "../../_types";
+export interface QuizQuestionViewProps {
+  currentQuestion: Question;
+  currentQuestionIndex: number;
+  totalQuestions: number;
+  mode: "quick" | "standard" | "deep";
+  displayAnswers: Answer[];
+  selectedAnswers: string[];
+  expandedInfo: string | null;
+  isSilenceSelected: boolean;
+  apatheticSelected: boolean;
+  hostileSelected: boolean;
+  certainty: number;
+  tolerance: number;
+  showCategoryTransition: boolean;
+  transitionCategoryName: string;
+  multiSelectEnabled: boolean;
+  maxSelections: number;
+  noneOfAboveSelected: boolean;
+  onToggleAnswer: (answerId: string) => void;
+  onToggleInfo: (answerId: string) => void;
+  onSelectApathetic: () => void;
+  onSelectHostile: () => void;
+  onSelectNone: () => void;
+  onOpenMultiSelectMode: () => void;
+  onDisableMultiSelect: () => void;
+  onSetCertainty: (val: number) => void;
+  onSetTolerance: (val: number) => void;
+  onNext: () => void;
+  onBack: () => void;
+  onDismissCategoryTransition: () => void;
+}

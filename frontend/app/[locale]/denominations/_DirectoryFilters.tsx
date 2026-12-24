@@ -1,17 +1,7 @@
 "use client";
-
 import { useEffect, useState, type FormEvent } from "react";
 import { ChevronDown } from "lucide-react";
 import { buttonClasses } from "../_components/_Button";
-
-/**
- * The directory's one filter surface.
- *
- * A plain GET form first: every control is a URL parameter, so the result is
- * shareable, reloadable and works with JavaScript switched off. The change
- * handler only adds convenience on top (picking a family or sort re-submits
- * the same form on Enter or change).
- */
 export function DirectoryFilters({
   action,
   query,
@@ -31,16 +21,11 @@ export function DirectoryFilters({
   sort: "name" | "name-desc" | "oldest" | "newest";
   sortLabels: Record<string, string>;
   fromResults: boolean;
-  /** Preserve the phone-sized page (18 cards) across a filter submission. */
   phone: boolean;
 }) {
   const activeCount =
     (query !== "" ? 1 : 0) + (family !== "" ? 1 : 0) + (status !== "all" ? 1 : 0) + (sort !== "name" ? 1 : 0);
   const [open, setOpen] = useState(true);
-
-  // The phone starts with the filters folded away so the first result is close
-  // to the top. Active filters keep the sheet open; from md up the controls are
-  // always visible, with the summary hidden.
   useEffect(() => {
     const desktop = window.matchMedia("(min-width: 48rem)");
     const sync = () => {
@@ -51,11 +36,9 @@ export function DirectoryFilters({
     desktop.addEventListener("change", sync);
     return () => desktop.removeEventListener("change", sync);
   }, [activeCount]);
-
   const submitOnChange = (event: FormEvent<HTMLSelectElement>) => {
     event.currentTarget.form?.requestSubmit();
   };
-
   return (
     <details className="group" open={open} onToggle={(event) => setOpen(event.currentTarget.open)}>
       <summary className="meta flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-2 md:hidden">

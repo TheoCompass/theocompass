@@ -1,5 +1,4 @@
 "use client";
-
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { ChevronDown } from "lucide-react";
@@ -12,8 +11,6 @@ import {
 } from "../../../../lib/roadmap";
 import { TaskRow } from "./_TaskRow";
 import { Heading } from "../../_components/_Heading";
-
-/** A stacked bar of the four statuses, in status order, over a muted track. */
 export function StatusBar({
   counts,
   total,
@@ -27,7 +24,6 @@ export function StatusBar({
   const summary = ROADMAP_STATUS_ORDER.map(
     (status) => `${counts[status]} ${t(`status_${status}`).toLowerCase()}`
   ).join(", ");
-
   return (
     <div
       className={`flex h-1.5 w-full overflow-hidden bg-muted-soft ${className}`}
@@ -46,14 +42,6 @@ export function StatusBar({
     </div>
   );
 }
-
-/**
- * One phase: a header with the goal, a progress bar, and its tasks.
- *
- * The filter is applied here rather than upstream so the phase's own totals
- * stay visible while a status filter is active — filtering to "In progress"
- * should not pretend the other nine tasks do not exist.
- */
 export function PhaseCard({
   phase,
   filter,
@@ -70,18 +58,13 @@ export function PhaseCard({
   const t = useTranslations("roadmap");
   const total = phase.tasks.length;
   const tasks = filter === "all" ? phase.tasks : phase.tasks.filter((task) => task.status === filter);
-  // A phone should be able to scan the whole plan by phase. Start with the
-  // open Beta phase and let the others be expanded on demand; a status filter
-  // or an editor session always shows its rows so nothing is hidden silently.
   const [expanded, setExpanded] = useState(phase.index === 0);
   const forceOpen = editable || filter !== "all";
   const showTasks = forceOpen || expanded;
   if (tasks.length === 0) return null;
-
   const live = phase.counts.implemented_live;
   const pending = phase.counts.implemented_local + phase.counts.in_progress;
   const done = percentOf(live, total);
-
   return (
     <section
       id={`phase-${phase.index}`}

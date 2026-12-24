@@ -17,7 +17,6 @@ Usage:
 Exit status is 0 only when the exporter succeeded and every file it wrote is
 byte-identical to the committed one.
 """
-
 import contextlib
 import importlib.util
 import io
@@ -25,28 +24,20 @@ import os
 import shutil
 import sys
 import tempfile
-
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SCRIPTS = os.path.join(ROOT, 'scripts')
 DATA_DIR = os.path.join(ROOT, 'data')
-
 EXPORTERS = [
     ('export_masters.py', 'masters'),
 ]
-
-
 def load(path):
     spec = importlib.util.spec_from_file_location(os.path.basename(path)[:-3], path)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
-
-
 def read(path):
     with open(path, 'rb') as handle:
         return handle.read()
-
-
 def first_difference(expected, actual):
     expected_lines = expected.decode('utf-8', 'replace').splitlines(True)
     actual_lines = actual.decode('utf-8', 'replace').splitlines(True)
@@ -56,15 +47,12 @@ def first_difference(expected, actual):
     if len(expected_lines) != len(actual_lines):
         return min(len(expected_lines), len(actual_lines)) + 1, '%d lines' % len(expected_lines), '%d lines' % len(actual_lines)
     return None
-
-
 def main(argv):
     data_dir = DATA_DIR
     if '--data-dir' in argv:
         data_dir = argv[argv.index('--data-dir') + 1]
     if not os.path.isdir(data_dir):
         raise SystemExit('data directory not found: %s' % data_dir)
-
     failures = 0
     for script, label in EXPORTERS:
         module = load(os.path.join(SCRIPTS, script))
@@ -76,13 +64,9 @@ def main(argv):
             module.DATA_DIR = workdir
             produced = {}
             original_drift = module.drift
-
             def record_drift(output, before, after):
                 produced[output['name']] = after
                 return original_drift(output, before, after)
-
-            # A clean run deliberately writes nothing. Capture the bytes the
-            # exporter would write instead of relying on the no-op write path.
             module.drift = record_drift
             buffer = io.StringIO()
             try:
@@ -120,7 +104,5 @@ def main(argv):
         print('%d file(s) failed the round-trip' % failures)
         return 1
     return 0
-
-
 if __name__ == '__main__':
     sys.exit(main(sys.argv[1:]))

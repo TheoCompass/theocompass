@@ -1,17 +1,12 @@
 "use client";
-
 import { Heading } from "../../_components/_Heading";
 import { APP_STAGE } from "../../../../lib/site";
 import type { QuizMode } from "../_storage";
 import { ModeSelectCards } from "./_ModeSelectCards";
-
 export interface ModeSelectViewProps {
-  /** The mode of the quiz already in progress, when there is one. */
   savedMode: QuizMode | null;
   onSelectQuick: () => void;
 }
-
-/** First screen of the quiz: the one open mode, stated plainly. */
 export function ModeSelectView({ savedMode, onSelectQuick }: ModeSelectViewProps) {
   return (
     <main

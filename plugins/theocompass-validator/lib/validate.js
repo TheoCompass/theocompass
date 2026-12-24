@@ -1,26 +1,11 @@
-/**
- * The validation pipeline: load the requested master file, find the sibling
- * exports cross-table rules need, run the rules, and shape the tool result.
- *
- * Kept free of Harness imports so it can be tested with plain Node.
- *
- * @module theocompass-validator/validate
- */
-
 import { resolve } from 'node:path';
 import { statSync } from 'node:fs';
 import { detectKind } from './schema.js';
 import { loadTable, resolveReferences } from './table.js';
 import { validateTable } from './rules.js';
 import { summarize } from './report.js';
-
-/** Row reported for problems that belong to the file rather than one record. */
 export const FILE_LEVEL_ROW = 0;
-
-/** Hard cap on returned errors; the summary always reports the real total. */
 export const MAX_ERRORS = 500;
-
-/** Reference tables each dataset kind needs for its cross-table rules. */
 const REQUIRED_REFERENCES = {
   denominations: [
     ['questions', 'questions.id'],
@@ -30,8 +15,6 @@ const REQUIRED_REFERENCES = {
   answer_options: [['answer_scoring', 'answer_scoring.answer_id']],
   answer_scoring: [['answer_options', 'answer_options.id']],
 };
-
-/** Readable reference names for skip messages. */
 const KIND_LABELS = {
   denominations: 'denominations',
   answer_matrix: 'answer matrix',
@@ -41,14 +24,6 @@ const KIND_LABELS = {
   questions: 'questions',
   families: 'families',
 };
-
-/**
- * Validate one file.
- *
- * @param {string} filePath Absolute path or a path relative to the working directory.
- * @param {{cwd?: string}} [options] Base directory for relative paths.
- * @returns {Promise<{ok: boolean, errors: Array<{row: number, column: string, rule: string, message: string}>, summary: string}>} Tool result.
- */
 export async function validateFile(filePath, options = {}) {
   const requested = String(filePath ?? '').trim();
   if (requested === '') {
@@ -58,7 +33,6 @@ export async function validateFile(filePath, options = {}) {
       'empty_file_path',
     );
   }
-
   const base = typeof options.cwd === 'string' && options.cwd !== '' ? options.cwd : process.cwd();
   const absolute = resolve(base, requested);
   let stats;
@@ -74,7 +48,6 @@ export async function validateFile(filePath, options = {}) {
   if (!stats.isFile()) {
     return fileFailure(absolute, `${absolute} is not a file`, 'file_unreadable');
   }
-
   let table;
   try {
     table = loadTable(absolute);
@@ -85,11 +58,9 @@ export async function validateFile(filePath, options = {}) {
       'file_unreadable',
     );
   }
-
   if (table.columnCount === 0) {
     return fileFailure(absolute, `${absolute} has no header row`, 'csv_syntax');
   }
-
   const kind = detectKind(table.labels);
   if (kind === 'unknown') {
     const header = table.labels.slice(0, 10).map((label) => JSON.stringify(label)).join(', ');
@@ -106,12 +77,8 @@ export async function validateFile(filePath, options = {}) {
       summary: `${absolute}: unrecognized table — no rule could be applied.`,
     };
   }
-
-  /** @type {Map<string, object>} */
   const references = new Map();
-  /** @type {Array<{row: number, column: string, rule: string, message: string}>} */
   const errors = [];
-
   const resolved = resolveReferences(absolute, kind);
   const wanted = REQUIRED_REFERENCES[kind] ?? [];
   for (const [referenceKind, label] of wanted) {
@@ -145,10 +112,8 @@ export async function validateFile(filePath, options = {}) {
       });
     }
   }
-
   const result = validateTable({ table, kind, references });
   errors.push(...result.errors);
-
   const sorted = stableSort(errors);
   const truncated = sorted.length > MAX_ERRORS;
   const returned = truncated ? sorted.slice(0, MAX_ERRORS) : sorted;
@@ -161,19 +126,12 @@ export async function validateFile(filePath, options = {}) {
     truncated,
     returned: returned.length,
   });
-
   return {
     ok: sorted.length === 0,
     errors: returned,
     summary,
   };
 }
-
-/**
- * Order errors by line, then column, keeping rule order within a cell.
- * @param {Array<{row: number, column: string}>} errors Errors.
- * @returns {Array<object>} Sorted copy.
- */
 function stableSort(errors) {
   return errors
     .map((error, order) => ({ error, order }))
@@ -186,14 +144,6 @@ function stableSort(errors) {
     })
     .map((entry) => entry.error);
 }
-
-/**
- * Build a file-level failure result.
- * @param {string} path Absolute path (may be empty).
- * @param {string} message Explanation.
- * @param {string} rule Rule id.
- * @returns {{ok: boolean, errors: Array<object>, summary: string}} Result.
- */
 function fileFailure(path, message, rule) {
   return {
     ok: false,

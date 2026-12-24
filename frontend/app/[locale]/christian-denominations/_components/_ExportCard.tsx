@@ -1,5 +1,4 @@
 "use client";
-
 import { forwardRef } from "react";
 import { Lock } from "lucide-react";
 import CompassChart from "../CompassChart";
@@ -15,7 +14,6 @@ import type { CoordinateRow } from "../../../../lib/api-types";
 import type { FamilyMetaMap } from "../../../../lib/compass-data";
 import ExportFrame from "./_ExportFrame";
 import { Heading } from "../../_components/_Heading";
-
 interface ExportCardProps {
   results: DenominationMatch[];
   familyMatches: RankedFamily[];
@@ -27,32 +25,13 @@ interface ExportCardProps {
   displayFamilies: boolean;
   activeOnly: boolean;
   allCoordinates: CoordsMap;
-  /** The landscape, loaded once by the controller and threaded to the chart. */
   coordinateRows: CoordinateRow[] | null;
   familyMeta: FamilyMetaMap;
   timestamp: string;
   questionCount: number;
-  /**
-   * The axes the reader chose on the compass tab. Without them this card's
-   * chart -- a second, off-screen instance -- opened on its own defaults, so
-   * every exported report was printed as Theology x Worship.
-   */
   xAxis: string;
   yAxis: string;
 }
-
-/**
- * One row of a ranked list.
- *
- * The rank disc was a `rounded-full` with a `shadow-sm`, above a `rounded-full`
- * pill of a bar: three circles on a canvas whose every other line is square.
- * It also set the rank numeral in white on the tier colour, which measures
- * 4.17:1 on the top tier's punch red - under AA, for a 10px numeral.
- *
- * So the numeral moved onto the navy plate the rest of the product uses, and
- * the tier colour stayed where it means something: the bar, which is the
- * quantity. The shape goes square so the row reads as a table.
- */
 function RankRow({ rank, name, pct }: { rank: number; name: string; pct: number }) {
   const tier = getTierStyle(pct);
   return (
@@ -73,7 +52,6 @@ function RankRow({ rank, name, pct }: { rank: number; name: string; pct: number 
     </div>
   );
 }
-
 const ExportCard = forwardRef<HTMLDivElement, ExportCardProps>(function ExportCard(
   {
     results,
@@ -94,20 +72,15 @@ const ExportCard = forwardRef<HTMLDivElement, ExportCardProps>(function ExportCa
   },
   ref
 ) {
-  // Reflect the results-page "Active only" filter inside the exported image.
   const exportResults = activeOnly ? filterDenomsByActive(results, allCoordinates) : results;
   const exportFamilies = activeOnly ? filterFamiliesByActive(familyMatches, allCoordinates) : familyMatches;
-
   const topName = displayFamilies
     ? exportFamilies?.[0]?.family ?? "Unknown"
     : exportResults?.[0]?.name ?? "Unknown";
-
   const topScore = displayFamilies
     ? exportFamilies?.[0]?.matchPercentage ?? 0
     : exportResults?.[0]?.matchPercentage ?? 0;
-
   const trophyTier = getTierStyle(topScore);
-
   return (
     <ExportFrame
       ref={ref}
@@ -203,5 +176,4 @@ const ExportCard = forwardRef<HTMLDivElement, ExportCardProps>(function ExportCa
     </ExportFrame>
   );
 });
-
 export default ExportCard;

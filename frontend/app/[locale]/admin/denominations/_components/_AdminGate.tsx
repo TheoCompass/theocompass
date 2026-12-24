@@ -1,17 +1,8 @@
 "use client";
-
 import { useState } from "react";
 import { CodeGateField, CodeGateSubmit } from "../../../_components/_CodeGate";
 import { ModHeader } from "../../../mod/feedback/_components/_ModHeader";
 import { SectionIntro } from "../../../_components/_Heading";
-
-/**
- * The moderator gate, shared by the list and the editor.
- *
- * Same shape as the roadmap and feedback gates: the code unlocks the surface for
- * the session, the worker is still the thing that checks it, and a refused code
- * comes back as `CODE_REFUSED` rather than a generic network error.
- */
 export function AdminGate({
   title,
   lede,
@@ -26,7 +17,6 @@ export function AdminGate({
   error: string | null;
 }) {
   const [code, setCode] = useState("");
-
   return (
     <div className="flex min-h-screen flex-col bg-paper font-sans text-ink">
       <ModHeader unlocked={false} />

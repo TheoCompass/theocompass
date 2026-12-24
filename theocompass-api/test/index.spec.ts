@@ -120,7 +120,7 @@ describe('free-tier D1 quota', () => {
 
 	it('answers a read through the router with the same code', async () => {
 		const response = await dispatchWithDb(
-			new IncomingRequest('https://example.com/api/alignment'),
+			new IncomingRequest('https://example.com/api/families'),
 			throwingDb(READ_LIMIT_MESSAGE)
 		);
 
@@ -134,13 +134,12 @@ describe('free-tier D1 quota', () => {
 
 	it('still reports an ordinary database failure as a 500', async () => {
 		const response = await dispatchWithDb(
-			new IncomingRequest('https://example.com/api/alignment'),
-			throwingDb('D1_ERROR: no such table: pairwise_alignments')
+			new IncomingRequest('https://example.com/api/families'),
+			throwingDb('D1_ERROR: no such table: denomination_families')
 		);
 
 		expect(response.status).toBe(500);
 		expect(await response.json()).toMatchObject({ error: 'Database query failed' });
 	});
 });
-
 

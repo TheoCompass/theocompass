@@ -1,5 +1,4 @@
 "use client";
-
 import { ArrowRight, ChevronDown, GitCompareArrows } from "lucide-react";
 import { Button } from "../../../_components/_Button";
 import { Heading } from "../../../_components/_Heading";
@@ -7,22 +6,6 @@ import { MatchMeter } from "../_MatchMeter";
 import { MetaRow } from "../_MetaRow";
 import { RunnerUpItem } from "./_panelTypes";
 import { formatMatchScore } from "../../_helpers";
-
-/**
- * Everything below the top match, as the fingerprint's deck.
- *
- * A row per tradition, tap to open its description inline. Only one row is open
- * at a time, which keeps the list from turning into the wall of text the previous
- * design produced.
- *
- * It is deliberately the same three things the fingerprint's group cards are —
- * a frame, a caps heading inside it, and rows — because this list and that panel
- * sit one above the other on the page and were built as two species of card: this
- * one had a border under its heading, a `border-b` under every row, a per-row
- * `cerulean-50` band for the front runners and a `border-t` on its opened body,
- * which is four dividers where the fingerprint has none. The band went with the
- * coloured left edge; what states the front runners now is weight.
- */
 export function RunnerUpList({
   items,
   total,
@@ -47,12 +30,10 @@ export function RunnerUpList({
   onCompare: (id: string | null) => void;
   onOpenFingerprint: () => void;
   listLabel: string;
-  /** Collapsed page size, so "Show fewer" can agree with the caller. */
   pageSize: number;
   onOpenRecord: (href: string, label: string) => void;
 }) {
   if (items.length === 0) return null;
-
   return (
     <section className="mt-12" aria-labelledby="runner-ups-heading">
       {/* The fingerprint's group card. The heading is inside the frame so no
@@ -78,15 +59,8 @@ export function RunnerUpList({
             const isOpen = expandedKey === item.key;
             const bodyId = `runner-up-${item.key}`;
             const isCompared = compareDenomId === item.key;
-            // Ranks 2–3 stay visible as "the other likely answers" — past that
-            // the list is reference material and should recede. The emphasis is
-            // weight, not a ground: a front runner is the same row with a firmer
-            // name, where it used to be a row with a band behind it.
             const isFrontRunner = item.rank <= 3;
-            // The list assembles top-down; the cap keeps the tenth row from
-            // waiting nearly half a second to exist.
             const stagger = Math.min(index, 8) * 40;
-
             return (
               <li
                 key={item.key}

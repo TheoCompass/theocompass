@@ -1,5 +1,4 @@
 "use client";
-
 import { useCallback, useEffect, useState } from "react";
 import { Button } from "../../../_components/_Button";
 import { Container } from "../../../_components/_Container";
@@ -10,14 +9,6 @@ import { fetchQuestion, type QuestionRecordView } from "../_api";
 import { CODE_REFUSED_MESSAGE, isCodeRefused } from "../../../../../lib/http";
 import { AdminGate } from "../../denominations/_components/_AdminGate";
 import { QuestionEditor } from "./_QuestionEditor";
-
-/**
- * Loads one question behind the moderator code and hands it to the editor.
- *
- * Same split as the denomination page: the worker owns D1, this page chooses
- * between the gate, a load error and the form, and a 401 locks back to the gate
- * instead of showing a form whose save would fail.
- */
 export function QuestionEditorPage({
   id,
   mode = "edit",
@@ -25,7 +16,6 @@ export function QuestionEditorPage({
 }: {
   id: string;
   mode?: "edit" | "view";
-  /** The filtered list the record was opened from, already validated by the route. */
   backHref?: string;
 }) {
   const code = useModCode();
@@ -34,7 +24,6 @@ export function QuestionEditorPage({
   const [categories, setCategories] = useState<string[]>([]);
   const [gateBusy, setGateBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
-
   const load = useCallback(
     async (adminCode: string) => {
       try {
@@ -55,9 +44,6 @@ export function QuestionEditorPage({
     },
     [id],
   );
-
-  // One load per code: the stored code once hydration finishes, then each unlock.
-  // The effect cleanup drops the gate spinner of a load that was superseded.
   useEffect(() => {
     if (!hydrated || code === null) return;
     let cancelled = false;
@@ -69,24 +55,18 @@ export function QuestionEditorPage({
       cancelled = true;
     };
   }, [hydrated, code, load]);
-
-  // Still deciding: before hydration, or loading the first record behind the
-  // gate. An unlock in flight keeps the gate up (busy) instead of this splash.
   const booting =
     !hydrated ||
     (code !== null && record === null && error === null && !gateBusy);
-
   function unlock(nextCode: string) {
     setGateBusy(true);
     rememberModCode(nextCode);
   }
-
   function lock() {
     forgetModCode();
     setRecord(null);
     setError(null);
   }
-
   if (booting) {
     return (
       <main id="main-content" tabIndex={-1} className="mx-auto w-full max-w-md px-5 py-12 md:py-16">
@@ -94,7 +74,6 @@ export function QuestionEditorPage({
       </main>
     );
   }
-
   if (code === null) {
     return (
       <AdminGate
@@ -106,7 +85,6 @@ export function QuestionEditorPage({
       />
     );
   }
-
   if (record === null) {
     return (
       <>
@@ -129,7 +107,6 @@ export function QuestionEditorPage({
       </>
     );
   }
-
   return (
     <QuestionEditor
       code={code}

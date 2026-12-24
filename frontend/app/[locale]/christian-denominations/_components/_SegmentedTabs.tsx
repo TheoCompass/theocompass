@@ -1,19 +1,9 @@
 "use client";
-
 import { useEffect, useRef } from "react";
-
 export interface TabDef {
   id: string;
   label: string;
 }
-
-/**
- * Section switcher for the results page.
- *
- * Implements the WAI-ARIA tabs pattern with roving focus: arrow keys /
- * Home / End move the selection, and each tab is a real <button> wired to its
- * panel via aria-controls. Horizontally scrollable on narrow screens.
- */
 export function SegmentedTabs({
   tabs,
   active,
@@ -30,17 +20,12 @@ export function SegmentedTabs({
   className?: string;
 }) {
   const listRef = useRef<HTMLDivElement>(null);
-
-  // Keep the selected tab in view. With five sections and a scrolling row, the
-  // last two (Labels, Share) used to sit entirely off-screen on a phone with no
-  // hint that they existed.
   useEffect(() => {
     const el = listRef.current?.querySelector<HTMLButtonElement>(
       `#${idPrefix}-tab-${active}`
     );
     el?.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });
   }, [active, idPrefix]);
-
   const focusTab = (index: number) => {
     const next = tabs[index];
     if (!next) return;
@@ -50,7 +35,6 @@ export function SegmentedTabs({
     );
     el?.focus();
   };
-
   const onKeyDown = (event: React.KeyboardEvent, index: number) => {
     switch (event.key) {
       case "ArrowRight":
@@ -73,7 +57,6 @@ export function SegmentedTabs({
         break;
     }
   };
-
   return (
     <div
       ref={listRef}

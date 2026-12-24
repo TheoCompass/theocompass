@@ -1,23 +1,10 @@
 "use client";
-
 import type { ReactNode, RefObject } from "react";
 import { Lock } from "lucide-react";
 import { cx } from "./_cx";
 import { Button } from "./_Button";
-
-/**
- * The moderator gate, shared by every surface that asks for a code.
- *
- * There were four hand-written copies of the same field: two labels, two
- * autocomplete policies, two button treatments and no busy state on the input.
- * This module owns the policy — one label, one autocomplete, disabled and
- * dimmed while the worker is checking — so a new gate cannot drift.
- */
 export const MODERATOR_CODE_LABEL = "Moderator code";
-
-/** Browser password managers may offer a saved moderator code here. */
 const AUTOCOMPLETE = "current-password";
-
 export function CodeGateField({
   id,
   value,
@@ -32,9 +19,7 @@ export function CodeGateField({
   onChange: (value: string) => void;
   busy: boolean;
   inputRef?: RefObject<HTMLInputElement | null>;
-  /** Classes for the row that holds the input and the submit button. */
   className?: string;
-  /** The submit button. A dialog can leave this out and put it in its footer. */
   children?: ReactNode;
 }) {
   return (
@@ -58,7 +43,6 @@ export function CodeGateField({
     </>
   );
 }
-
 export function CodeGateSubmit({
   busy,
   disabled,
@@ -68,7 +52,6 @@ export function CodeGateSubmit({
 }: {
   busy: boolean;
   disabled?: boolean;
-  /** Associates a footer button with the field's form. */
   form?: string;
   size?: "sm" | "md";
   className?: string;

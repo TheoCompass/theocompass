@@ -1,31 +1,15 @@
 #!/usr/bin/env node
-/**
- * Compact research-worker prompt for the cheapest evidence-pack workflow.
- *
- * The expensive batch-11 run let each worker browse and read pages in dozens of
- * steps. This prompt instead asks one worker to:
- *   1. call the `research` tool once per denomination (depth 2) in ONE step;
- *   2. write all complete packs in ONE step;
- *   3. validate once with onepass.mjs and fix only reported errors.
- *
- * Usage:
- *   node scripts/research-pack.mjs prompt --ids DENOM_033,DENOM_034 --out /tmp/research-A.txt
- */
 import { existsSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { DatabaseSync } from 'node:sqlite';
-
 export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
 const PACK_DIR = join(ROOT, 'docs/evidence-packs');
 const D1_DIR = join(ROOT, 'theocompass-api/.wrangler/state/v3/d1/miniflare-D1DatabaseObject');
-
 function dbPath() {
   if (process.env.THEOCOMPASS_DB) return process.env.THEOCOMPASS_DB;
   const files = readdirSync(D1_DIR).filter((f) => f.endsWith('.sqlite'));
   if (files.length === 0) throw new Error('no local D1 sqlite under ' + D1_DIR);
-  // Miniflare keeps several object files here (some empty); pick the one that
-  // actually holds the schema instead of trusting readdir order.
   for (const f of files) {
     try {
       const db = new DatabaseSync(join(D1_DIR, f), { readOnly: true });
@@ -33,17 +17,14 @@ function dbPath() {
       db.close();
       if (hasSchema) return join(D1_DIR, f);
     } catch {
-      // not a usable database file — try the next one
     }
   }
   throw new Error('no local D1 sqlite file with the questions table under ' + D1_DIR);
 }
-
 function clip(s, n) {
   const t = String(s ?? '').replace(/\s+/g, ' ').trim();
   return t.length <= n ? t : t.slice(0, n - 1).trimEnd() + '…';
 }
-
 const INSTRUCTIONS = [
   '# Task: write REVIEWED evidence packs (cheapest protocol)',
   'You are the researcher. Keep this job under FIVE assistant steps and minimal tokens.',
@@ -87,7 +68,6 @@ const INSTRUCTIONS = [
   '- Do not add §4 or extra prose unless needed; an optional single caveat line is enough.',
   '- Output compact rows (accuracy over volume). Use pipes escaped as \\| inside cells.',
 ].join('\n');
-
 export function buildResearchPrompt(ids) {
   const db = new DatabaseSync(dbPath(), { readOnly: true });
   const questions = db
@@ -113,7 +93,6 @@ export function buildResearchPrompt(ids) {
   const bank = questions.map((q) => `${q.id}: ${q.full_text}`).join('\n');
   return [INSTRUCTIONS, '', '## Question bank (quick scope)', '', bank, '', '## Denominations to research', '', ...blocks, ''].join('\n');
 }
-
 function main() {
   const argv = process.argv.slice(2);
   const arg = (name, def) => {
@@ -133,7 +112,6 @@ function main() {
   } else process.stdout.write(text + '\n');
   return 0;
 }
-
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   process.exitCode = main();
 }

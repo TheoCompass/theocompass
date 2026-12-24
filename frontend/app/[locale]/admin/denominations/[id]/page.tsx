@@ -1,21 +1,10 @@
 import type { Metadata } from "next";
 import { DenominationEditorPage } from "../_components/_DenominationEditorPage";
-
-/**
- * One denomination, editable.
- *
- * The id comes from the path so a record can be linked to directly during the
- * expansion. Everything below the gate is loaded in the browser; the worker
- * keeps the only database connection. ?tab=matrix opens the same record on the
- * matrix view instead of the form; the tab is a URL so it survives a reload.
- */
 export const runtime = "edge";
-
 export const metadata: Metadata = {
   title: "Edit denomination | TheoCompass",
   robots: { index: false, follow: false },
 };
-
 export default async function DenominationRoute({
   params,
   searchParams,

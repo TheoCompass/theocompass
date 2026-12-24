@@ -1,18 +1,4 @@
 #!/usr/bin/env node
-/**
- * Golden eval for the TheoCompass authoring rule engine (shared/rules/authoring.js).
- *
- * Two deterministic suites:
- *   1. Detection — one seeded bad fixture for every authoring rule id; the engine
- *      must report that exact rule id. A rule renamed, dropped or silently
- *      weakened fails the eval.
- *   2. Corpus replay — every review in .theocompass/authoring (when present) is
- *      re-checked with the same per-item engine the plugin runs at save time;
- *      any error-level finding fails.
- *
- * Usage: node scripts/eval-authoring.mjs [--json]
- * Exit code 0 when both suites pass, 1 otherwise.
- */
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -24,7 +10,6 @@ import {
   checkQuestionContentState,
 } from '../../../shared/rules/authoring.js';
 import { AXIS_KEYS } from '../../../shared/rules/labels.js';
-
 const words = (n) => Array.from({ length: n }, (_, i) => `word${i}`).join(' ');
 const item = (target, value) => ({ target, value });
 const axisItem = (value, axis = AXIS_KEYS[0]) => ({ target: `axis:${axis}`, value });
@@ -32,8 +17,6 @@ const scoring = (a, b) => [
   { option_id: 'A1', score: a },
   { option_id: 'A2', score: b },
 ];
-
-/** All authoring rule ids the engine is expected to produce. */
 export const RULE_IDS = [
   'authoring_answer_incomplete',
   'authoring_answer_label_cited',
@@ -64,7 +47,6 @@ export const RULE_IDS = [
   'denomination_question_exists',
   'active_description_empty',
 ];
-
 const baseDenom = {
   denomination: { name: 'X', family: 'Restorationist', description: 'A short description.', is_active: false },
   questions: [{ id: 'Q1', options: [{ id: 'O1' }, { id: 'O2' }] }],
@@ -84,12 +66,6 @@ const baseContent = {
     { id: 'A2', answer_text: 'Another answer', description: 'Another description.', theological_label: 'Label two' },
   ],
 };
-
-/**
- * Seeded bad fixture per rule id. Each thunk returns the findings the engine
- * reports for that one bad input.
- * @type {Record<string, () => Array<{rule: string}>>}
- */
 export const SEEDS = {
   authoring_answer_incomplete: () =>
     checkDenominationState({ ...baseDenom, answers: [denomRow({ certainty: '' })] }),
@@ -164,12 +140,6 @@ export const SEEDS = {
       answers: [],
     }),
 };
-
-/**
- * Run the detection suite: every rule id must be covered by a seed and the
- * seed must produce that rule id.
- * @returns {{ok: boolean, rules: Array<{rule: string, caught: boolean, findings: number}>}}
- */
 export function runDetection() {
   const rules = RULE_IDS.map((rule) => {
     const seed = SEEDS[rule];
@@ -184,11 +154,6 @@ export function runDetection() {
   const ok = rules.every((r) => r.caught);
   return { ok, rules };
 }
-
-/**
- * Replay every locally stored review with the per-item rule engine.
- * @returns {{ok: boolean, present: boolean, reviews: number, items: number, errors: Array<object>, warnings: number}}
- */
 export function runCorpusReplay() {
   const dir = join(dirname(fileURLToPath(import.meta.url)), '..', '..', '..', '.theocompass', 'authoring');
   if (!existsSync(dir)) return { ok: true, present: false, reviews: 0, items: 0, errors: [], warnings: 0 };
@@ -213,11 +178,6 @@ export function runCorpusReplay() {
   }
   return { ok: errors.length === 0, present: true, reviews, items, errors, warnings };
 }
-
-/**
- * @param {{json?: boolean}} options `json: true` prints the machine-readable result.
- * @returns {{ok: boolean, detection: object, corpus: object}}
- */
 export function runEval({ json = false } = {}) {
   const detection = runDetection();
   const corpus = runCorpusReplay();
@@ -244,7 +204,6 @@ export function runEval({ json = false } = {}) {
   }
   return { ok, detection, corpus };
 }
-
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const { ok } = runEval({ json: process.argv.includes('--json') });
   process.exitCode = ok ? 0 : 1;

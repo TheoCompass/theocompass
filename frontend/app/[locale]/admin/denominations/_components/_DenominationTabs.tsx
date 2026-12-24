@@ -1,21 +1,8 @@
 "use client";
-
 import { Link } from "../../../../../i18n/navigation";
 import { cx } from "../../../_components/_cx";
-
 const TAB = "shrink-0 whitespace-nowrap border-b-2 px-2.5 py-3 text-control font-medium transition-colors sm:px-4 sm:py-3.5";
-
 export type DenominationTab = "record" | "matrix";
-
-/**
- * The two views of one denomination.
- *
- * Real links, not a client-side toggle: the matrix view is a filtered page with
- * its own query string, and an author who reloads or shares ?tab=matrix should
- * land on the same view. Each entry navigates to a different page, so there is
- * no tablist or tabpanel here: these are links in a nav landmark, with
- * `aria-current` marking the view that is open.
- */
 export function DenominationTabs({ id, tab }: { id: string; tab: DenominationTab }) {
   const tabs = [
     { id: "record" as const, label: "Record", href: "/admin/denominations/" + id },

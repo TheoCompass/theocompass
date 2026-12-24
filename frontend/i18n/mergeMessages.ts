@@ -1,11 +1,4 @@
-/**
- * English is the fallback for every untranslated key. `next-intl` throws on a
- * missing message, so the request config deep-merges the locale catalog over
- * the English one before anything renders: a half-finished translation shows
- * English for the rest of the screen instead of an error.
- */
 export type MessageTree = { [key: string]: MessageTree | string };
-
 export function mergeMessages(fallback: MessageTree, overrides: MessageTree): MessageTree {
   const merged: MessageTree = { ...fallback };
   for (const [key, value] of Object.entries(overrides)) {

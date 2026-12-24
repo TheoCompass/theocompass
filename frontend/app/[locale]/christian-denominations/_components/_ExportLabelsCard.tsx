@@ -1,5 +1,4 @@
 "use client";
-
 import { useMemo } from "react";
 import { CERTAINTY_TEXT, categoryTints } from "../../../../lib/palette";
 import { TIER_DESCRIPTIONS, TIER_LABELS, tierPlate, tierWeight } from "../_constants";
@@ -8,18 +7,9 @@ import { labelText, uniqueLabels, type Label } from "../TheologicalLabelCloud";
 import { CertaintyMeter } from "./_CertaintyMeter";
 import ExportFrame from "./_ExportFrame";
 import { TierNumeral } from "./_TierNumeral";
-
-/**
- * The quiz stores a label either as a bare object or wrapped one level down in
- * `{ label: {...} }`, and this export is the only place that has to accept
- * both. One small union beats `any[]` at a module boundary.
- */
 type RawLabel = Omit<Partial<Label>, "label"> & {
   label?: string | Partial<Label>;
 };
-
-
-
 export default function ExportLabelsCard({
   userLabels,
   selectedMode,
@@ -31,14 +21,8 @@ export default function ExportLabelsCard({
   questionCount: number;
   onRef: (el: HTMLDivElement | null) => void;
 }) {
-  // Parse the two payload shapes into real labels first, then hand the
-  // deduplication to the same helper the on-screen cloud uses, so this report
-  // and the page can never disagree about how many beliefs the reader has. The
-  // helper keeps the answer the reader was most sure of, which is the one whose
-  // description belongs in the report.
   const labels = useMemo(() => {
     if (!userLabels || userLabels.length === 0) return [] as Label[];
-
     const parsed: Label[] = [];
     for (const raw of userLabels) {
       const wrapped = typeof raw.label === "object" ? raw.label : null;
@@ -53,13 +37,10 @@ export default function ExportLabelsCard({
         desc: wrapped?.desc ?? raw.desc,
       });
     }
-
     return uniqueLabels(parsed).sort(
       (a, b) => b.certainty - a.certainty || labelText(a).localeCompare(labelText(b))
     );
   }, [userLabels]);
-
-  // Group by tolerance tier
   const groups = useMemo(() => {
     const tiered: Label[][] = [[], [], [], [], []];
     for (const l of labels) {
@@ -72,14 +53,12 @@ export default function ExportLabelsCard({
       items: items.sort((a, b) => b.certainty - a.certainty || labelText(a).localeCompare(labelText(b))),
     }));
   }, [labels]);
-
   const now = new Date();
   const timestamp = now.toLocaleDateString("en-US", {
     year: "numeric",
     month: "long",
     day: "numeric",
   });
-
   return (
     <ExportFrame
       ref={onRef}

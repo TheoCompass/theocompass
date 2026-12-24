@@ -1,25 +1,11 @@
 "use client";
-
 import { useState, type ReactNode } from "react";
 import { CircleHelp } from "lucide-react";
 import { Button, IconButton } from "../../_components/_Button";
 import { Dialog } from "../../_components/_Dialog";
 import { Heading } from "../../_components/_Heading";
-
-/**
- * The quiz screen's reference card.
- *
- * The screen used to explain itself in place: a shortcut bar above the first
- * question, a consequence paragraph under the fallback card, and a tolerance
- * description beside the slider. Read together they buried the question. The
- * parts worth keeping wait behind one control in the meta row, where a reader
- * can ask for them without the page volunteering them.
- *
- * Nothing here changes an answer. The dialog is reference, not a step.
- */
 export function QuizHelpButton() {
   const [open, setOpen] = useState(false);
-
   return (
     <>
       <IconButton
@@ -110,7 +96,6 @@ export function QuizHelpButton() {
     </>
   );
 }
-
 function Kbd({ children }: { children: ReactNode }) {
   return (
     <kbd className="meta inline-block rounded-card border border-rule-strong bg-paper-raised px-1 py-0.5">

@@ -2,34 +2,12 @@
 import CookieConsent from 'react-cookie-consent';
 import { useTranslations } from 'next-intl';
 import { notifyConsentChanged } from '../../lib/consent';
-
-/**
- * The consent bar.
- *
- * It was the only surface in the product still styled with literals -
- * `#1d3557` background, `#457b9d` button, `borderRadius: 0.375rem` - so it was
- * also the only one that could drift from the palette without anyone noticing.
- * `disableStyles` hands the whole thing to Tailwind, and the bar now reads as a
- * footer strip: navy ground, hairline top, an accent button in the same caps
- * treatment as every other label.
- *
- * It sits at z-40: above the masthead (z-30) and the drawer inside it, below the
- * dialogs (z-50). It used to be z-60 because the landing page's sticky call to
- * action was at z-40 and stacked a second bar over it on a first visit - that bar
- * is gone, and the ladder is in `docs/DESIGN_SYSTEM.md`.
- *
- * Accept and Decline both write `theocompass-consent`. Analytics
- * (`app/[locale]/Analytics.tsx`) only mounts GA4 once that cookie reads
- * `granted`, so declining leaves the page free of the GA4 script; either
- * action notifies the loader in this tab without a reload.
- */
 export default function ClientLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
   const t = useTranslations('site_chrome');
-
   return (
     <>
       {children}

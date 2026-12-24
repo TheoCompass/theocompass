@@ -1,28 +1,9 @@
 #!/usr/bin/env node
-/**
- * Print the merged, paginated dsh-ui view of an authoring batch as JSON.
- *
- * Usage:
- *   node scripts/render-batch.mjs <batchId> [--out overview.json]
- *   node scripts/render-batch.mjs <batchId> --page N [--out page.json]
- *
- * Without --page the batch overview is printed (one row per entity with its
- * derived status). With --page N one review page is printed: the page holds as
- * many complete entity checklists as fit under the 200-node dsh-ui cap (an
- * entity checklist is never split across pages). Entities whose checklist has
- * no pending items (already decided/applied) are left off the page, so a
- * re-render after a decision only shows what is still open. Each entity's
- * field ids are prefixed e<index>_ (the batch-wide index, stable across
- * re-renders) and the page has one submit action
- * `save_batch_<sanitized batchId>`; pass that action's fields to
- * `tc_authoring_batch_decide`.
- */
 import { writeFile } from 'node:fs/promises';
 import { readBatch, readReview, batchPath } from '../lib/store.js';
 import { buildBatchOverviewSpec, buildBatchPages } from '../lib/render.js';
 import { loadAnswerTexts } from '../lib/answer-text.js';
 import { batchEntryStatus } from '../lib/batch.js';
-
 const args = process.argv.slice(2);
 const batchId = args[0];
 if (!batchId) {
@@ -39,13 +20,11 @@ if (batch === null) {
   console.error(`no batch at ${batchPath(cwd, batchId)} — call tc_authoring_batch_begin first`);
   process.exit(1);
 }
-
 const reviewsByKey = {};
 for (const entity of batch.entities) {
   const review = await readReview(cwd, entity.taskKey);
   if (review !== null) reviewsByKey[entity.taskKey] = review;
 }
-
 let spec;
 if (pageArg !== null) {
   if (!Number.isInteger(pageArg) || pageArg < 1) {
@@ -69,7 +48,6 @@ if (pageArg !== null) {
   }));
   spec = buildBatchOverviewSpec(batch, entries);
 }
-
 const json = JSON.stringify(spec);
 if (outFile) {
   await writeFile(outFile, json, 'utf8');

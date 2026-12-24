@@ -1,15 +1,6 @@
 "use client";
-
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "../../_components/_Button";
-
-/**
- * The page control under an admin table.
- *
- * Lists are capped at 200-250 rows by the worker, so 50 a page is enough to
- * keep a table scannable without hiding anything behind a second request.
- * The page is a URL key, so it survives opening a record and coming back.
- */
 export function AdminPager({
   page,
   pageSize,
@@ -23,7 +14,6 @@ export function AdminPager({
 }) {
   const pages = Math.max(1, Math.ceil(total / pageSize));
   if (total === 0 || pages === 1) return null;
-
   return (
     <nav aria-label="Table pages" className="mt-4 flex items-center justify-between gap-3">
       <p className="meta">

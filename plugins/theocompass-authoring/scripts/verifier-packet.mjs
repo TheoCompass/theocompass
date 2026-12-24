@@ -1,30 +1,12 @@
 #!/usr/bin/env node
-/**
- * Blind verification packets for the authoring workflow (v2).
- *
- * A fresh-context verifier must judge WITHOUT seeing the drafter's reasoning or
- * attention scores. `buildVerifierPacket` produces exactly what such a session
- * may receive: for every carded item its target, label, before → value, its
- * cited evidence, and (for answers) the question context from the cached brief.
- * Rationale, score, comment, decision and auto flags are stripped.
- *
- * Usage:
- *   node scripts/verifier-packet.mjs <review-path|taskKey> [--all] [--out <file>]
- *   node scripts/verifier-packet.mjs <review-path|taskKey> --apply <verdicts.json>
- *
- * Verdict file format:
- *   { "verdicts": [ { "key": "<item key>", "verdict": "implement" | "not_implement", "reason": "..." } ] }
- */
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, isAbsolute, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { execFileSync } from 'node:child_process';
 import { flaggedTargets, isCardItem } from '../lib/render.js';
 import { certaintyCapFor } from '../../../shared/rules/provenance.js';
-
 const SCRIPT = fileURLToPath(import.meta.url);
 const ROOT = resolve(dirname(SCRIPT), '../../..');
-
 export const VERIFIER_INSTRUCTIONS = [
   'You are an independent verifier for TheoCompass authoring data.',
   'You see only the proposed change, the evidence the drafter cited and the question context. You do NOT see the drafter\'s reasoning or attention score.',
@@ -37,8 +19,6 @@ export const VERIFIER_INSTRUCTIONS = [
   '- Profile fields and other items: judge against the cited evidence and the proposal alone.',
   'Return strict JSON: {"verdicts":[{"key":"<item key>","verdict":"implement"|"not_implement","reason":"one short sentence"}]} covering every item exactly once.',
 ].join('\n');
-
-/** Resolve a review file from a path or a taskKey. */
 export function reviewPathFor(root, target) {
   if (existsSync(target)) return target;
   if (isAbsolute(target) && existsSync(target)) return target;
@@ -53,8 +33,6 @@ export function reviewPathFor(root, target) {
   }
   return join(root, '.theocompass/authoring', target);
 }
-
-/** Candidate brief paths for a taskKey (the cached slice, else the full record). */
 export function briefPathFor(root, taskKey) {
   const parts = String(taskKey).split(':');
   const dir = join(root, '.theocompass/authoring/briefs');
@@ -69,7 +47,6 @@ export function briefPathFor(root, taskKey) {
   }
   return [];
 }
-
 function questionContext(brief, questionId) {
   const qs = brief?.record?.questions ?? brief?.questions;
   if (!Array.isArray(qs)) return null;
@@ -83,13 +60,10 @@ function questionContext(brief, questionId) {
       : [],
   };
 }
-
 function answerSourceKey(source) {
   if (!source || typeof source !== 'object') return '';
   return source.url ? `url:${source.url}` : `title:${source.title ?? ''}`;
 }
-
-/** Collect the co-cited sources of every answered question, deduplicated by url/title. */
 function collectAnswerEvidence(items) {
   const byQuestion = new Map();
   for (const item of items) {
@@ -107,13 +81,6 @@ function collectAnswerEvidence(items) {
   }
   return byQuestion;
 }
-
-/**
- * Recorded source strengths from the local D1 snapshot, keyed by citation text.
- * Used only to complete packet evidence whose item sources predate the strength
- * column; a failure (no sqlite3, no local DB) yields an empty map.
- * @returns {Map<string, string>}
- */
 export function loadLocalSourceStrengths(root = ROOT) {
   const base = join(root, 'theocompass-api/.wrangler/state/v3/d1/miniflare-D1DatabaseObject');
   if (!existsSync(base)) return new Map();
@@ -131,13 +98,6 @@ export function loadLocalSourceStrengths(root = ROOT) {
     return new Map();
   }
 }
-
-/**
- * Build the blind packet a fresh verifier session may see.
- * @param {object} review saved review JSON
- * @param {object|null} brief cached brief JSON (optional; adds question context)
- * @param {{all?: boolean}} options all=true includes every item, default only cards
- */
 export function buildVerifierPacket(review, brief = null, options = {}) {
   const flagged = flaggedTargets(review);
   const items = (review.items ?? []).filter((item) => options.all === true || isCardItem(item, flagged));
@@ -176,8 +136,6 @@ export function buildVerifierPacket(review, brief = null, options = {}) {
     }),
   };
 }
-
-/** Normalise a verdicts file/array into a Map key → {verdict, reason}. */
 export function readVerdicts(raw) {
   const list = Array.isArray(raw) ? raw : raw?.verdicts;
   if (!Array.isArray(list)) throw new Error('verdicts must be an array or {verdicts:[...]}');
@@ -192,13 +150,6 @@ export function readVerdicts(raw) {
   }
   return map;
 }
-
-/**
- * Compare verifier verdicts with the review's recorded decisions.
- * @param {{items: Array<{key: string, target: string, label?: string}>}} packet
- * @param {object|Array} verdictsRaw
- * @param {object} review
- */
 export function scoreVerdicts(packet, verdictsRaw, review) {
   const verdicts = readVerdicts(verdictsRaw);
   const byKey = new Map((review.items ?? []).map((i) => [i.key, i]));
@@ -244,9 +195,7 @@ export function scoreVerdicts(packet, verdictsRaw, review) {
     overrides,
   };
 }
-
 const pct = (x) => (x === null ? 'n/a' : `${(x * 100).toFixed(1)}%`);
-
 function main(argv) {
   const args = { target: null, out: null, all: false, apply: null };
   for (let i = 0; i < argv.length; i += 1) {
@@ -300,7 +249,6 @@ function main(argv) {
   console.log(`Wrote blind verifier packet: ${out} (${packet.items.length} items, ${text.length} chars)`);
   return 0;
 }
-
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   process.exitCode = main(process.argv.slice(2));
 }

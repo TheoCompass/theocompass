@@ -1,5 +1,4 @@
 "use client";
-
 import { useCallback, useEffect, useState } from "react";
 import { Breadcrumbs } from "../../../_components/_Breadcrumbs";
 import { Button } from "../../../_components/_Button";
@@ -17,14 +16,6 @@ import { AdminGate } from "./_AdminGate";
 import { DenominationEditor } from "./_DenominationEditor";
 import { DenominationMatrixPage } from "./_DenominationMatrixPage";
 import { DenominationTabs, type DenominationTab } from "./_DenominationTabs";
-
-/**
- * Loads one denomination behind the moderator code and hands it to the editor.
- *
- * The worker is the only thing that reads D1; this page just decides between the
- * gate, a load error and the form. A 401 locks the page back to the gate instead
- * of showing an empty form that would fail on save.
- */
 export function DenominationEditorPage({
   id,
   tab = "record",
@@ -32,7 +23,6 @@ export function DenominationEditorPage({
 }: {
   id: string;
   tab?: DenominationTab;
-  /** The filtered list the record was opened from, already validated by the route. */
   backHref?: string;
 }) {
   const code = useModCode();
@@ -41,7 +31,6 @@ export function DenominationEditorPage({
   const [gateBusy, setGateBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [matrixDirty, setMatrixDirty] = useState(false);
-
   const load = useCallback(
     async (adminCode: string) => {
       try {
@@ -61,9 +50,6 @@ export function DenominationEditorPage({
     },
     [id],
   );
-
-  // One load per code: the stored code once hydration finishes, then each unlock.
-  // The effect cleanup drops the gate spinner of a load that was superseded.
   useEffect(() => {
     if (!hydrated || code === null) return;
     let cancelled = false;
@@ -75,24 +61,18 @@ export function DenominationEditorPage({
       cancelled = true;
     };
   }, [hydrated, code, load]);
-
-  // Still deciding: before hydration, or loading the first record behind the
-  // gate. An unlock in flight keeps the gate up (busy) instead of this splash.
   const booting =
     !hydrated ||
     (code !== null && detail === null && error === null && !gateBusy);
-
   function unlock(nextCode: string) {
     setGateBusy(true);
     rememberModCode(nextCode);
   }
-
   function lock() {
     forgetModCode();
     setDetail(null);
     setError(null);
   }
-
   if (booting) {
     return (
       <main id="main-content" tabIndex={-1} className="mx-auto w-full max-w-md px-5 py-12 md:py-16">
@@ -100,7 +80,6 @@ export function DenominationEditorPage({
       </main>
     );
   }
-
   if (code === null) {
     return (
       <AdminGate
@@ -112,7 +91,6 @@ export function DenominationEditorPage({
       />
     );
   }
-
   if (detail === null) {
     return (
       <>
@@ -135,7 +113,6 @@ export function DenominationEditorPage({
       </>
     );
   }
-
   if (tab === "matrix") {
     return (
       <>
@@ -172,7 +149,6 @@ export function DenominationEditorPage({
       </>
     );
   }
-
   return (
     <DenominationEditor
       detail={detail}

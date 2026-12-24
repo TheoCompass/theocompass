@@ -1,30 +1,8 @@
 "use client";
-
 import { useState } from "react";
 import { ArrowRight, Dices, Target, Terminal, UserCog } from "lucide-react";
 import { Button } from "../../_components/_Button";
 import { DIALOG_BUTTON, Dialog } from "../../_components/_Dialog";
-
-/**
- * The dialogs the quiz opens: leave, restart, developer.
- *
- * "Leave" has two voices. Mid-quiz it is one warning, because progress is
- * already in localStorage and there is nothing to decide. On the results page
- * the same button must offer a choice: keep the finished result for next time,
- * or delete it. That is `backContext`.
- *
- * These were the last screens still wearing the old dialect - `bg-black/50`,
- * `rounded-lg shadow-xl`, a 16px bold sans title, `bg-red-600` for anything
- * destructive, and a purple "Unlock Dev Tools" button with a rocket in it. Red,
- * amber and purple are not in this palette at all; they were Tailwind defaults
- * that had simply never been visited.
- *
- * Structure is unchanged. What changed is that the shape, the focus behaviour
- * and the buttons now come from `_Dialog` (shared, in `app/_components`), the
- * destructive action speaks punch,
- * and the access code is a disclosure instead of a box in the middle of a
- * confirmation dialog, where it read as a required step.
- */
 interface ModalsProps {
   showBackModal: boolean;
   showDevModal: boolean;
@@ -39,44 +17,17 @@ interface ModalsProps {
   onConfirmRestart: () => void;
   onDevDenomFill: (denomId: string) => void;
   onSetDevCode: (code: string) => void;
-  /**
-   * The multi-select disclaimer. Multi-select is opt-in per question, so this is
-   * not a one-time notice: it is the gate a reader passes through every time
-   * they widen a question beyond one answer.
-   */
   showMultiSelectModal: boolean;
   onCloseMultiSelectModal: () => void;
   onConfirmMultiSelect: () => void;
-  /**
-   * Which leave dialog to show: "progress" mid-quiz, "results" once the quiz is
-   * finished and there is a result to keep. On results there is a choice,
-   * because those two exits do different things to localStorage.
-   *
-   * A results screen whose calculation is still running, or which came back
-   * empty, keeps the mid-quiz voice: there is no result for "Save results" to
-   * write or "Don't save" to delete, and the answers themselves are what the
-   * message is about.
-   */
   backContext?: "progress" | "results";
-  /**
-   * Results only: whether the displayed result is actually in this browser's
-   * storage. Saved results get "Delete saved results" / "Leave"; an unsaved
-   * result (a failed write, or a dev shortcut) gets "Leave without saving" /
-   * "Save results and leave" and must not be described as saved.
-   */
   resultsSaved: boolean;
-  /** Results only, saved: keep the stored result and leave for the requested page. */
   onLeaveKeepingResults: () => void;
-  /** Results only, unsaved: write the displayed result, then leave for the requested page. */
   onSaveResultsAndLeave: () => void;
-  /** Results only: delete the stored result (saved) or leave without saving (unsaved). */
   onLeaveDeletingResults: () => void;
-  /** Results only, unsaved: why the last save attempt did not succeed. */
   saveResultsError?: string | null;
   backModalMessage?: string;
 }
-
-/** A row in the developer list: icon, name, one line of consequence. */
 function DevRow({
   icon: Icon,
   title,
@@ -111,7 +62,6 @@ function DevRow({
     </button>
   );
 }
-
 export function Modals({
   showBackModal,
   showDevModal,
@@ -140,7 +90,6 @@ export function Modals({
   const [customDenomId, setCustomDenomId] = useState("DENOM_001");
   const [showCustomIdInput, setShowCustomIdInput] = useState(false);
   const [showAccessCode, setShowAccessCode] = useState(false);
-
   const handleCustomDenomSubmit = () => {
     const trimmed = customDenomId.trim();
     if (trimmed) {
@@ -148,13 +97,11 @@ export function Modals({
       setShowCustomIdInput(false);
     }
   };
-
   const closeRestart = () => {
     onCloseRestartModal();
     onSetDevCode("");
     setShowAccessCode(false);
   };
-
   return (
     <>
       {/* ── Leave ─────────────────────────────────────────────────────── */}
@@ -331,7 +278,6 @@ export function Modals({
                   onKeyDown={(event) => {
                     if (event.key === "Enter") handleCustomDenomSubmit();
                     if (event.key === "Escape") {
-                      // Collapse the field, not the dialog it sits in.
                       event.preventDefault();
                       event.stopPropagation();
                       setShowCustomIdInput(false);

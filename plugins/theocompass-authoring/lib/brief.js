@@ -1,26 +1,9 @@
-/**
- * Compact per-entity authoring brief: everything a worker needs for one
- * review in a single tool result — the in-scope current values, the exact
- * targets it must cover, the checklist item schema and a short digest of the
- * deterministic rules (shared/rules/authoring.js + DATA_AUTHORING_RULES.md).
- *
- * It replaces reading the whole 5,000-word rules document and shelling out to
- * query the admin API for every entity. Reviewer-judgement guidance stays in
- * the digest as bullets; the hard checks are the same functions that reject
- * the save / apply, so the digest cannot drift from them.
- *
- * @module theocompass-authoring/brief
- */
 import { AXIS_KEYS, CERTAINTY_LABELS, TOLERANCE_LABELS } from '../../../shared/rules/labels.js';
 import { AXIS_ROWS } from '../../../shared/rules/scoring.js';
 import { AUTHORING_LIMITS, TECHNICAL_TERMS } from '../../../shared/rules/authoring.js';
 import { expectedTargets, scopeQuestions } from './apply.js';
 import { phaseInfo, taskKeyOf } from './checklist.js';
-
-/** Bump when the digest wording or item contract changes, to invalidate cached briefs. */
 export const BRIEF_DIGEST_VERSION = '2026-12-23.1';
-
-/** Checklist item contract, shared by every phase. */
 export const ITEM_SCHEMA_TEXT =
   'SAVE SPARSELY: call tc_authoring_checklist_save({taskKey, proposals:[...]}) naming ONLY targets you change or that carry evidence/corrections. ' +
   'Each proposal: {target, value? (omit = keep current value; use this to attach citations), rationale? (required when value changes; <=50 words: what was checked and why), ' +
@@ -35,18 +18,13 @@ export const ITEM_SCHEMA_TEXT =
   'CERTAINTY CAPS enforced as authoring_certainty_cap: Certain only with primary or strong_secondary evidence (otherwise max Pretty Sure with secondary or inferred; Leaning with contested only; Not Sure always allowed). An inferred answer is no weaker than Pretty Sure by default — rate the inference itself, not the absence of a quote. A hostile silence (Certain + Opposed) states Certain and needs primary or strong_secondary evidence; an apathetic silence (Not Sure + Discerning) never trips the cap. ' +
   '(Full checklist mode still exists: items[] = {key, target, label, kind, score, before, value, rationale, sources}; before = current value, hidden = {hidden, scoring:[{option_id, score}]}.) ' +
   'Call tc_authoring_context once for the brief, then save with proposals. The platform renders the checklist for the user; never call tc_authoring_apply yourself.';
-
-/** The hard content limits, rendered from the shared constants. */
 const LIMITS = `answer text <= ${AUTHORING_LIMITS.answerTextMaxWords} words (<=${AUTHORING_LIMITS.answerTextPreferredMaxWords} preferred), description <= ${AUTHORING_LIMITS.descriptionMaxWords} words (<=${AUTHORING_LIMITS.descriptionPreferredMaxWords} preferred), label <= ${AUTHORING_LIMITS.labelMaxWords} words (1-2 preferred)`;
-
-/** Axis rows in brief form: canonical key, display label, and the 100/0 poles. */
 const AXES = AXIS_ROWS.map((row) => ({
   key: row.canonical,
   label: row.label,
   score100: row.minLabel,
   score0: row.maxLabel,
 }));
-
 const HIDDEN_SCORING_RULES = [
   'One item per axis: target "axis:<Key>", value {hidden, scoring:[{option_id, score}]} listing every option exactly once; each is a number 0-100 or "N/A".',
   '100 = LEFT pole (axes[].score100), 0 = RIGHT pole (axes[].score0). Reserve 0 and 100 for options that genuinely sit at the poles; do not stretch a moderate set to the extremes.',
@@ -56,7 +34,6 @@ const HIDDEN_SCORING_RULES = [
   'Keep a secondary but real axis at a lower positive weight; drop to "N/A" only when no defensible discrimination is left. Guidance bands: 90-100 very clean spread; 70-89 clear; 50-69 weak; below 50 weak but real. Rate discrimination, not the topic importance.',
   'The rationale (<=50 words) states the order/gap check, lists any tie groups and why they are equal, and why the base weight reflects the remaining distinct levels and spread.',
 ];
-
 const DENOMINATION_RULES = [
   'denomination.family must be one of families[]. founded_year canonical forms only: "c. 1534", "1534–1540" (en dash), "1054; 1204". region_origin 1-4 words. description <=35 words (<=30 preferred); required when is_active is true. est_members_global is null or a single non-negative number and only set for active denominations. is_active is a boolean.',
   `One answer row per question in scope. An answered row (non-empty answer_text or option_ids) carries answer + certainty + tolerance. certainty in ${CERTAINTY_LABELS.join(' / ')}; tolerance in ${TOLERANCE_LABELS.join(' / ')}.`,
@@ -68,13 +45,6 @@ const DENOMINATION_RULES = [
   'Citations belong to the answer. Attach sources to answer:<QID>:answer_text or answer:<QID>:option_ids: {title, url, strength} with an http(s) URL and strength primary | strong_secondary | secondary | contested, or {title, inferred: true} for an inferred basis (title = the specific 10-25 word explanation of WHY the stance was inferred from the body\'s known history, authorities, practices or rejections; no URL; never a bare citation list, "no attestation" or "silence inferred"). A bare rule-document title is a working note, not a citation. EVERY answered row AND every silence row must carry at least one citable source on its answer items; for a silence it explains why the tradition is silent (rule authoring_silence_uncited). Attach citations as evidence-only proposals in the sparse save ({target, sources}) for rows whose value stays unchanged, including silence rows.',
   'Certainty and tolerance are judgments about the answer and are NEVER cited separately: put no sources on answer:<QID>:certainty or answer:<QID>:tolerance items - the plugin rejects a checklist that does and never stores such citations. Cite the statements you relied on on the answer items; explain the check in the rationale (<=50 words).',
 ];
-
-/**
- * Rules digest for one phase, in review order.
- * @param {'question-content'|'question-hidden'|'denomination-data'} phase
- * @param {{includeTechnicalWords?: boolean}} [options]
- * @returns {string[]}
- */
 export function digestFor(phase, { includeTechnicalWords = true } = {}) {
   if (phase === 'question-content') {
     const out = [
@@ -90,13 +60,6 @@ export function digestFor(phase, { includeTechnicalWords = true } = {}) {
   if (phase === 'question-hidden') return HIDDEN_SCORING_RULES;
   return DENOMINATION_RULES;
 }
-
-/**
- * Compact current record for one phase.
- * @param {string} phase
- * @param {any} record Admin GET record (question phases) or data (denomination-data).
- * @param {string} [scope] Denomination scope.
- */
 export function briefRecord(phase, record, scope = 'all') {
   if (phase === 'question-content') {
     return {
@@ -167,11 +130,6 @@ export function briefRecord(phase, record, scope = 'all') {
     }),
   };
 }
-
-/**
- * Build the complete brief for one entity.
- * @param {{phase: string, id: string, scope?: string, record: any, rulesVersion?: string|null, digestVersion?: string}} input
- */
 export function buildBrief({ phase, id, scope, record, rulesVersion = null, digestVersion = BRIEF_DIGEST_VERSION }) {
   const parsedScope = phase === 'denomination-data' ? scope ?? 'all' : undefined;
   const info = phaseInfo(phase);
@@ -186,6 +144,4 @@ export function buildBrief({ phase, id, scope, record, rulesVersion = null, dige
     targets: expectedTargets(phase, record, parsedScope ?? 'all'),
   };
 }
-
-/** Checked-in rules doc whose hash pins the digest to a revision. */
 export const RULES_DOC = 'docs/DATA_AUTHORING_RULES.md';

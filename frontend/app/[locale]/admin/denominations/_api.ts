@@ -1,34 +1,23 @@
-// Admin denomination editor — API client.
-//
-// The worker speaks the CSV validator's language (one `answer_text` cell per
-// question), so these types are the bridge between that shape and the form.
-
 import { ApiError, request as sharedRequest } from "../../../../lib/http.ts";
-
 export interface ValidationSummary {
   ok: boolean;
   error_count: number;
   first_error: string | null;
 }
-
 export interface DenominationError {
   row: number;
   column: string;
   rule: string;
   message: string;
 }
-
-/** Thrown for the worker's 422 so the form can render the same errors the CSV validator does. */
 export class RuleErrors extends Error {
   readonly errors: DenominationError[];
-
   constructor(errors: DenominationError[]) {
     super(errors[0]?.message ?? "That save did not pass validation.");
     this.name = "RuleErrors";
     this.errors = errors;
   }
 }
-
 export interface DenominationSummary {
   id: string;
   name: string;
@@ -39,9 +28,7 @@ export interface DenominationSummary {
   quick_total: number;
   validation: ValidationSummary;
 }
-
 export type DenominationFilter = "all" | "active" | "errors" | "missing_quick";
-
 export interface DenominationList {
   ok: boolean;
   filter: DenominationFilter;
@@ -51,14 +38,12 @@ export interface DenominationList {
   quick_total: number;
   data: DenominationSummary[];
 }
-
 export interface AnswerOptionView {
   id: string;
   answer_text: string;
   theological_label: string | null;
   description: string | null;
 }
-
 export interface QuestionView {
   id: string;
   category_code: string | null;
@@ -67,14 +52,12 @@ export interface QuestionView {
   display_order: { quick: number | null; standard: number | null; deep: number | null };
   options: AnswerOptionView[];
 }
-
 export interface AnswerView {
   question_id: string;
   answer_text: string;
   certainty: string;
   tolerance: string;
 }
-
 export interface DenominationFields {
   id: string;
   name: string;
@@ -85,7 +68,6 @@ export interface DenominationFields {
   is_active: boolean;
   est_members_global: number | null;
 }
-
 export interface DenominationDetail {
   ok: boolean;
   data: {
@@ -100,13 +82,11 @@ export interface DenominationDetail {
     validation: ValidationSummary;
   };
 }
-
 export interface SavedDenomination {
   denomination: DenominationFields;
   answers: AnswerView[];
   validation: ValidationSummary;
 }
-
 export interface SavePayload {
   name: string;
   family: string;
@@ -117,11 +97,6 @@ export interface SavePayload {
   est_members_global: number | null;
   answers: AnswerView[];
 }
-
-/**
- * Runs an admin request through the shared transport and maps the worker's
- * validation findings back to the `RuleErrors` the editor already renders.
- */
 async function request<T>(path: string, code: string, init: RequestInit = {}): Promise<T> {
   try {
     return await sharedRequest<T>(path, init, {
@@ -138,7 +113,6 @@ async function request<T>(path: string, code: string, init: RequestInit = {}): P
     throw error;
   }
 }
-
 export function fetchDenominations(
   code: string,
   filter: DenominationFilter,
@@ -148,11 +122,9 @@ export function fetchDenominations(
     code,
   );
 }
-
 export function fetchDenomination(code: string, id: string): Promise<DenominationDetail> {
   return request<DenominationDetail>(`/api/admin/denominations/${encodeURIComponent(id)}`, code);
 }
-
 export async function saveDenomination(
   code: string,
   id: string,
@@ -170,16 +142,7 @@ export async function saveDenomination(
   );
   return body.data;
 }
-
-/* ---- Slice 5: the denomination matrix ------------------------------------
- *
- * The matrix is a filtered view: the filter travels with every read and every
- * write, so a save can only touch a cell the author was shown. These types
- * mirror the worker payload in admin-denomination-matrix.ts.
- */
-
 export type MatrixFilterMode = "quick" | "standard" | "deep" | "all";
-
 export interface MatrixFilter {
   mode: MatrixFilterMode;
   category: string;
@@ -189,25 +152,21 @@ export interface MatrixFilter {
   name: string;
   denomination: string;
 }
-
 export interface MatrixRow {
   id: string;
   name: string;
   family: string;
   is_active: boolean;
 }
-
 export interface MatrixColumn {
   id: string;
   category_code: string;
   full_text: string;
 }
-
 export interface MatrixOption {
   id: string;
   answer_text: string;
 }
-
 export interface MatrixCell {
   denomination_id: string;
   question_id: string;
@@ -217,7 +176,6 @@ export interface MatrixCell {
   tolerance: string | null;
   matched: boolean;
 }
-
 export interface MatrixWarning {
   denomination_id: string;
   question_id: string;
@@ -225,14 +183,12 @@ export interface MatrixWarning {
   rule: string;
   message: string;
 }
-
 export interface MatrixCellError {
   denomination_id: string;
   question_id: string;
   rule: string;
   message: string;
 }
-
 export interface MatrixPayload {
   ok: boolean;
   filter: MatrixFilter;
@@ -244,7 +200,6 @@ export interface MatrixPayload {
   categories: string[];
   warnings: MatrixWarning[];
 }
-
 export interface MatrixChange {
   denomination_id: string;
   question_id: string;
@@ -252,19 +207,14 @@ export interface MatrixChange {
   certainty: string;
   tolerance: string;
 }
-
-/** Thrown for the matrix 422, whose per-cell errors are not the CSV row/column shape. */
 export class MatrixRuleErrors extends Error {
   readonly errors: MatrixCellError[];
-
   constructor(errors: MatrixCellError[]) {
     super(errors[0]?.message ?? "That save did not pass validation.");
     this.name = "MatrixRuleErrors";
     this.errors = errors;
   }
 }
-
-/** The same filter terms the worker parses, as a query string. */
 export function matrixQuery(filter: MatrixFilter): string {
   const params = new URLSearchParams();
   params.set("mode", filter.mode);
@@ -276,7 +226,6 @@ export function matrixQuery(filter: MatrixFilter): string {
   if (filter.denomination !== "") params.set("denomination", filter.denomination);
   return params.toString();
 }
-
 export function fetchDenominationMatrix(
   code: string,
   filter: MatrixFilter,
@@ -286,8 +235,6 @@ export function fetchDenominationMatrix(
     code,
   );
 }
-
-/** PATCH every changed cell in one request; the worker derives the answer text. */
 export async function saveDenominationMatrix(
   code: string,
   changes: MatrixChange[],

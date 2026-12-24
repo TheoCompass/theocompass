@@ -1,18 +1,3 @@
-/**
- * theocompass-d1-schema — read-only Cloudflare D1 audit tools for TheoCompass.
- *
- * Registers four tools that speak the Cloudflare D1 HTTP API directly:
- * tc_audit_denominations, tc_audit_selected_options, tc_dataset_summary and
- * tc_stale_denominations. The plugin imports neither dsh-d1 nor any other
- * plugin at runtime; `lib/d1.js` contains its own HTTP client.
- *
- * All four tools are strictly read-only: they take no SQL from the model, run
- * fixed SELECT statements, and every statement is wrapped by
- * `SELECT * FROM (…) LIMIT 1001` in `lib/d1.js`.
- *
- * @module theocompass-d1-schema
- */
-
 import { resolveCredentials, resolveDatabaseId } from './lib/config.js';
 import { createD1Client, rowsToObjects } from './lib/d1.js';
 import {
@@ -22,32 +7,17 @@ import {
   shapeDatasetSummary,
   shapeStaleDenominations,
 } from './lib/queries.js';
-
 export const name = 'theocompass-d1-schema';
 export const inject = ['tools'];
-
-/** No tool accepts a parameter: every query is a fixed constant. */
 const NO_PARAMETERS = {
   type: 'object',
   properties: {},
   additionalProperties: false,
 };
-
-/** Read the harness cancellation signal from the second execute() argument. */
 function signalOf(exec) {
   const signal = exec?.signal;
   return signal instanceof AbortSignal ? signal : undefined;
 }
-
-/**
- * Create the per-call query runner.
- *
- * Credentials are read from the environment on every call (never cached), so
- * a token rotation is picked up without reloading the plugin.
- *
- * @param {string} databaseId Validated D1 database UUID.
- * @returns {(innerSql: string, exec: unknown) => Promise<Record<string, unknown>[]>} Runner.
- */
 function makeRunner(databaseId) {
   return async function run(innerSql, exec) {
     const { accountId, token } = resolveCredentials(process.env);
@@ -56,8 +26,6 @@ function makeRunner(databaseId) {
     return rowsToObjects(columns, rows);
   };
 }
-
-/** Schema for tc_audit_denominations. */
 const AUDIT_DENOMINATIONS_SCHEMA = {
   type: 'object',
   additionalProperties: false,
@@ -112,8 +80,6 @@ const AUDIT_DENOMINATIONS_SCHEMA = {
   },
   required: ['active_count', 'flagged_count', 'denominations'],
 };
-
-/** Schema for tc_audit_selected_options. */
 const AUDIT_SELECTED_OPTIONS_SCHEMA = {
   type: 'object',
   additionalProperties: false,
@@ -139,8 +105,6 @@ const AUDIT_SELECTED_OPTIONS_SCHEMA = {
   },
   required: ['count', 'truncated', 'rows'],
 };
-
-/** Schema for tc_dataset_summary. */
 const DATASET_SUMMARY_SCHEMA = {
   type: 'object',
   additionalProperties: false,
@@ -175,8 +139,6 @@ const DATASET_SUMMARY_SCHEMA = {
   },
   required: ['dataset_version', 'dataset_version_present', 'row_counts'],
 };
-
-/** Schema for tc_stale_denominations. */
 const STALE_DENOMINATIONS_SCHEMA = {
   type: 'object',
   additionalProperties: false,
@@ -199,18 +161,8 @@ const STALE_DENOMINATIONS_SCHEMA = {
   },
   required: ['mode', 'count', 'denominations'],
 };
-
-/**
- * Build the four tool definitions for one database.
- *
- * Exported for tests; `apply` registers the result.
- *
- * @param {string} databaseId Validated D1 database UUID.
- * @returns {object[]} Registry-ready tool definitions.
- */
 export function buildTools(databaseId) {
   const run = makeRunner(databaseId);
-
   return [
     {
       name: 'tc_audit_denominations',
@@ -326,18 +278,6 @@ export function buildTools(databaseId) {
     },
   ];
 }
-
-/**
- * Activate the plugin.
- *
- * `config.databaseId` is validated here, so a missing or malformed id fails
- * activation loudly. Credentials stay in the environment and are resolved per
- * call.
- *
- * @param {import('@deepseek-ai/cordis').Context} ctx Harness context.
- * @param {unknown} config Plugin config (`{ databaseId }`).
- * @returns {void}
- */
 export function apply(ctx, config) {
   const databaseId = resolveDatabaseId(config);
   for (const definition of buildTools(databaseId)) ctx.tools.register(definition);

@@ -1,19 +1,9 @@
 import { BookOpen } from "lucide-react";
 import { isInferredSource, sourceDisplay } from "../../../../lib/source-display";
 import type { PublicSource } from "../_api";
-
-/** Only http(s) links become anchors; anything else is printed, so a stray scheme cannot navigate. */
 export function isHttpUrl(url: string): boolean {
   return url.startsWith("http://") || url.startsWith("https://");
 }
-
-/**
- * Inferred bases carry no written source: the rationale is printed in full with
- * one "Inferred" chip instead of a link (the reviewed description when there is
- * one, otherwise the legacy citation_text — see sourceDisplay). Written sources
- * are also printed in full — nothing is clipped behind an ellipsis when the
- * citation is shown or expanded.
- */
 export function SourceAnchor({ source, label }: { source: PublicSource; label?: string }) {
   const { primary, inferred } = sourceDisplay(source);
   if (inferred || !isHttpUrl(source.url)) {
@@ -46,29 +36,16 @@ export function SourceAnchor({ source, label }: { source: PublicSource; label?: 
     </a>
   );
 }
-
-/**
- * The citation for one datum.
- *
- * A datum with no source shows nothing at all — no dash, no "not cited". Every
- * citation — one source or several — folds behind a short summary and expands
- * in place, because printed source text or a long list on every row would bury
- * the answers. An inferred-only citation keeps its "Inferred" chip visible in
- * the summary so the source type is clear before expanding.
- */
 export function Citation({
   sources,
   label,
 }: {
   sources: PublicSource[] | undefined;
-  /** What this citation is for, e.g. "Citation for answer". */
   label: string;
 }) {
   if (!sources || sources.length === 0) return null;
-
   const countLabel = `${sources.length} ${sources.length === 1 ? "source" : "sources"}`;
   const allInferred = sources.every((source) => isInferredSource(source));
-
   return (
     <details className="min-w-0">
       <summary
