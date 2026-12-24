@@ -95,6 +95,86 @@ function applyBlankPolicyToTsv(text) {
   return { text: lines.join(eol) + (trailingNewline ? eol : ''), converted };
 }
 
+function fileText(file) {
+  return Buffer.isBuffer(file) ? file.toString('utf8') : String(file ?? '');
+}
+
+// Mixes the four denomination-data parameters used by builders:
+// answer text (+ its matching answer-scoring matrix), certainty, tolerance and
+// hidden-dimension weights. Non-answer parameters are only swapped where both
+// snapshots have an answer, because a blank/silence cell has no standalone
+// certainty or tolerance to transfer. Other cells follow the answer source as
+// a coherent unit so that silence/blank states stay valid.
+function mixParameterFiles(oldFiles, newFiles, levels) {
+  const names = ['answer', 'certainty', 'tolerance', 'hidden'];
+  for (const name of names) {
+    if (![0, 1].includes(levels?.[name])) throw new Error(`mix level ${name} must be 0 or 1`);
+  }
+  const parseTsv = text => {
+    const clean = text.replace(/^\uFEFF/, '');
+    const eol = clean.includes('\r\n') ? '\r\n' : '\n';
+    const trailingNewline = clean.endsWith('\n');
+    const lines = clean.split(/\r?\n/);
+    if (trailingNewline) lines.pop();
+    return { eol, trailingNewline, header: lines[0].split('\t'), lines, rows: lines.slice(1) };
+  };
+  const oldTsv = parseTsv(fileText(oldFiles[DATA_FILES.doctrines]));
+  const newTsv = parseTsv(fileText(newFiles[DATA_FILES.doctrines]));
+  if (oldTsv.header.length !== newTsv.header.length || oldTsv.header.some((name, i) => name !== newTsv.header[i])) {
+    throw new Error('cannot mix denomination TSVs: old and new headers differ');
+  }
+  const header = newTsv.header;
+  const index = new Map(header.map((name, i) => [name, i]));
+  const idIndex = index.get('Denomination_ID');
+  if (idIndex === undefined) throw new Error('cannot mix denomination TSVs: missing Denomination_ID');
+  const qids = header.filter(name => name.endsWith('_Answer')).map(name => name.slice(0, -'_Answer'.length));
+  const column = (row, name) => {
+    const i = index.get(name);
+    return i === undefined ? '' : String(row[i] ?? '').trim();
+  };
+  const rows = newTsv.rows.map(line => line.split('\t'));
+  const originalNewRows = rows.map(cells => cells.slice());
+  const oldRows = new Map(oldTsv.rows.map(line => line.split('\t')).map(cells => [cells[idIndex], cells]));
+  const stats = { cells: 0, bothAnswered: 0, oneSideAnswered: 0, nonAnswered: 0, bundleCells: 0, answerCellsChanged: 0, certaintyCellsChanged: 0, toleranceCellsChanged: 0 };
+  for (let r = 0; r < rows.length; r++) {
+    const newRow = rows[r];
+    const oldRow = oldRows.get(newRow[idIndex]);
+    if (!oldRow) continue;
+    for (const qid of qids) {
+      stats.cells++;
+      const aCol = index.get(`${qid}_Answer`);
+      const cCol = index.get(`${qid}_Certainty`);
+      const tCol = index.get(`${qid}_Tolerance`);
+      if (aCol === undefined || cCol === undefined || tCol === undefined) continue;
+      const oldAnswered = column(oldRow, `${qid}_Answer`) !== '';
+      const newAnswered = column(newRow, `${qid}_Answer`) !== '';
+      if (oldAnswered && newAnswered) {
+        stats.bothAnswered++;
+        newRow[aCol] = column(levels.answer === 1 ? newRow : oldRow, `${qid}_Answer`);
+        newRow[cCol] = column(levels.certainty === 1 ? originalNewRows[r] : oldRow, `${qid}_Certainty`);
+        newRow[tCol] = column(levels.tolerance === 1 ? originalNewRows[r] : oldRow, `${qid}_Tolerance`);
+      } else {
+        if (oldAnswered || newAnswered) stats.oneSideAnswered++;
+        else stats.nonAnswered++;
+        stats.bundleCells++;
+        const chosenRow = levels.answer === 1 ? newRow : oldRow;
+        newRow[aCol] = column(chosenRow, `${qid}_Answer`);
+        newRow[cCol] = column(chosenRow, `${qid}_Certainty`);
+        newRow[tCol] = column(chosenRow, `${qid}_Tolerance`);
+      }
+      const before = originalNewRows[r];
+      if (column(newRow, `${qid}_Answer`) !== column(before, `${qid}_Answer`)) stats.answerCellsChanged++;
+      if (column(newRow, `${qid}_Certainty`) !== column(before, `${qid}_Certainty`)) stats.certaintyCellsChanged++;
+      if (column(newRow, `${qid}_Tolerance`) !== column(before, `${qid}_Tolerance`)) stats.toleranceCellsChanged++;
+    }
+  }
+  const files = { ...newFiles };
+  files[DATA_FILES.doctrines] = Buffer.from([header.join('\t'), ...rows.map(cells => cells.join('\t'))].join(newTsv.eol) + (newTsv.trailingNewline ? newTsv.eol : ''), 'utf8');
+  files[DATA_FILES.scoring] = levels.answer === 1 ? newFiles[DATA_FILES.scoring] : oldFiles[DATA_FILES.scoring];
+  files[DATA_FILES.hidden] = levels.hidden === 1 ? newFiles[DATA_FILES.hidden] : oldFiles[DATA_FILES.hidden];
+  return { files, stats };
+}
+
 function computeRawStats(snapshot, mode) {
   const qids = qidsForMode(snapshot, mode);
   const stats = {
@@ -371,6 +451,49 @@ function twoFactorEffects(values) {
   };
 }
 
+// N-way factorial effect summary for a balanced full grid. Each factor's main
+// effect averages level 1 minus level 0 over all contexts of the other factors.
+// baselineAlone/candidateUndo are the effect at the all-baseline and
+// all-candidate corners; pairwise interaction is averaged over all other
+// factors' contexts.
+function multiFactorEffects(factorKeys, values) {
+  const k = factorKeys.length;
+  const total = 2 ** k;
+  const codes = Object.keys(values).filter(code => /^[01]+$/.test(code) && code.length === k && Number.isFinite(values[code]));
+  if (codes.length !== total) return null;
+  const baselineCode = '0'.repeat(k), candidateCode = '1'.repeat(k);
+  const flip = (code, i) => `${code.slice(0, i)}${code[i] === '1' ? '0' : '1'}${code.slice(i + 1)}`;
+  const factors = factorKeys.map((key, i) => {
+    const one = codes.filter(code => code[i] === '1');
+    const zero = codes.filter(code => code[i] === '0');
+    const level1Mean = mean(one.map(code => values[code]));
+    const level0Mean = mean(zero.map(code => values[code]));
+    return {
+      key, level0Mean, level1Mean, mainEffect: level1Mean - level0Mean,
+      baselineAlone: values[flip(baselineCode, i)] - values[baselineCode],
+      candidateUndo: values[candidateCode] - values[flip(candidateCode, i)],
+    };
+  });
+  const interactions = [];
+  for (let i = 0; i < k; i++) {
+    for (let j = i + 1; j < k; j++) {
+      const slices = codes.filter(code => code[i] === '0' && code[j] === '0');
+      const effect = mean(slices.map(code => {
+        const both = `${code.slice(0, i)}1${code.slice(i + 1, j)}1${code.slice(j + 1)}`;
+        const onlyI = flip(code, i), onlyJ = flip(code, j);
+        return values[both] - values[onlyI] - values[onlyJ] + values[code];
+      }));
+      interactions.push({ pair: [factorKeys[i], factorKeys[j]], effect });
+    }
+  }
+  interactions.sort((a, b) => Math.abs(b.effect) - Math.abs(a.effect));
+  return {
+    baseline: values[baselineCode], candidate: values[candidateCode],
+    totalDelta: values[candidateCode] - values[baselineCode],
+    factors, interactions,
+  };
+}
+
 function parseMatrixCsv(filePath) {
   const rows = parse(fs.readFileSync(filePath, 'utf8'), { skip_empty_lines: true, relax_column_count: false });
   const ids = rows[0].slice(1);
@@ -595,7 +718,7 @@ function familyMetrics(matrix, familyById, topK = 5) {
 module.exports = {
   DATA_FILES, MODE_COLUMNS, DIM_COLUMNS,
   readSnapshotData, snapshotFromFiles, qidsForMode, cellCategory, applyBlankPolicyToTsv,
-  computeRawStats, diffSnapshots, compareAnswerIds, factorCombinations, twoFactorEffects,
+  mixParameterFiles, computeRawStats, diffSnapshots, compareAnswerIds, factorCombinations, twoFactorEffects, multiFactorEffects,
   parseMatrixCsv, matrixSummary, compareMatrices,
   compareQuestionMeans, extractProfileMaps, compareProfiles, familyMetrics,
   summarizeValues, mean, pearson, round,

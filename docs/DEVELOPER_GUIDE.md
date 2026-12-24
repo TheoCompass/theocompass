@@ -45,6 +45,15 @@ truth. Editing a CSV by hand is overwritten by the next export.
   This runs a 2x2 rebuild (baseline/candidate for each factor) and reports
   single-factor effects, interaction, question-level effects, and dimension
   coordinate effects. Run
+  `node scripts/evaluate_data_changes.js --baseline main --mode quick --mix-parameters --out output/data-evaluation/parameter-mix`
+  for a 2^4 parameter comparison instead: it mixes baseline/candidate answer
+  text + scoring matrix, certainty, tolerance, and hidden-dimension weights
+  across 16 variants and reports average factor effects, single-factor effects
+  from both corners, and pairwise interactions. Certainty/tolerance are swapped
+  only on cells answered in both snapshots; cells answered on one side or
+  neither follow the answer source as a coherent unit. All variants hold
+  question metadata, quiz sequences, and family labels at candidate.
+  Run
   `npm run test:data-eval` for its unit tests.
 * **Step 3:** `python scripts/generate_sql_seed.py` merges the relational data into a massive `seed.sql` file.
 * **Step 4:** From `theocompass-api`, run the existing

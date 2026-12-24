@@ -6,7 +6,8 @@ const require = createRequire(import.meta.url);
 const {
   applyBlankPolicyToTsv, cellCategory, computeRawStats, diffSnapshots,
   matrixSummary, compareMatrices, compareQuestionMeans, compareProfiles, familyMetrics,
-  compareAnswerIds, factorCombinations, twoFactorEffects,
+  compareAnswerIds, factorCombinations, twoFactorEffects, multiFactorEffects,
+  mixParameterFiles, DATA_FILES,
 } = require('./lib/data-eval.js');
 
 const row = (id, q1, q2) => ({
@@ -188,4 +189,56 @@ test('two-factor combinations and effect decomposition use baseline-first coding
   assert.equal(effects.firstMainEffect, 7);
   assert.equal(effects.secondMainEffect, 3);
   assert.equal(twoFactorEffects({ '00': 60, '10': 66, '01': 62 }), null);
+});
+
+test('parameter mixing swaps certainty and tolerance only on commonly answered cells', () => {
+  const header = 'Denomination_ID\tQ1_Answer\tQ1_Certainty\tQ1_Tolerance\tQ2_Answer\tQ2_Certainty\tQ2_Tolerance';
+  const oldFiles = {
+    [DATA_FILES.doctrines]: `${header}\nD1\tOld A\tCertain\tOpposed\t\t\t\n`,
+    [DATA_FILES.scoring]: 'old-matrix',
+    [DATA_FILES.hidden]: 'old-hidden',
+  };
+  const newFiles = {
+    [DATA_FILES.doctrines]: `${header}\nD1\tNew A\tPretty Sure\tCharitable\tYes\tNot Sure\tDiscerning\n`,
+    [DATA_FILES.scoring]: 'new-matrix',
+    [DATA_FILES.hidden]: 'new-hidden',
+  };
+  const mixed = mixParameterFiles(oldFiles, newFiles, { answer: 0, certainty: 1, tolerance: 0, hidden: 1 });
+  assert.equal(mixed.stats.bothAnswered, 1);
+  assert.equal(mixed.stats.oneSideAnswered, 1);
+  assert.equal(mixed.stats.bundleCells, 1);
+  assert.deepEqual(String(mixed.files[DATA_FILES.doctrines]).split('\n')[1].split('\t'), [
+    'D1', 'Old A', 'Pretty Sure', 'Opposed', '', '', '',
+  ]);
+  assert.equal(String(mixed.files[DATA_FILES.scoring]), 'old-matrix');
+  assert.equal(String(mixed.files[DATA_FILES.hidden]), 'new-hidden');
+
+  const newAnswered = mixParameterFiles(oldFiles, newFiles, { answer: 1, certainty: 0, tolerance: 0, hidden: 0 });
+  assert.deepEqual(String(newAnswered.files[DATA_FILES.doctrines]).split('\n')[1].split('\t'), [
+    'D1', 'New A', 'Certain', 'Opposed', 'Yes', 'Not Sure', 'Discerning',
+  ]);
+  assert.equal(String(newAnswered.files[DATA_FILES.scoring]), 'new-matrix');
+  assert.equal(String(newAnswered.files[DATA_FILES.hidden]), 'old-hidden');
+});
+
+test('multi-factor effects average over contexts and report all pairwise interactions', () => {
+  const factors = ['answer', 'certainty', 'tolerance', 'hidden'];
+  const deltas = [6, 2, -1, 0.5];
+  const values = {};
+  for (let mask = 0; mask < 16; mask++) {
+    const code = mask.toString(2).padStart(4, '0');
+    values[code] = 60 + deltas.reduce((sum, delta, i) => sum + delta * Number(code[i]), 0) + Number(code[0]) * Number(code[1]);
+  }
+  const effects = multiFactorEffects(factors, values);
+  assert.equal(effects.baseline, 60);
+  assert.equal(effects.candidate, 60 + 6 + 2 - 1 + 0.5 + 1);
+  assert.equal(effects.factors[0].mainEffect, 6.5);
+  assert.equal(effects.factors[0].baselineAlone, 6);
+  assert.equal(effects.factors[0].candidateUndo, 7);
+  assert.equal(effects.factors[1].mainEffect, 2.5);
+  assert.equal(effects.interactions[0].pair.join(','), 'answer,certainty');
+  assert.equal(effects.interactions[0].effect, 1);
+  assert.equal(effects.interactions.filter(item => Math.abs(item.effect) > 1e-9).length, 1);
+  delete values['0110'];
+  assert.equal(multiFactorEffects(factors, values), null);
 });

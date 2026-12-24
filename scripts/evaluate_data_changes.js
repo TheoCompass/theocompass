@@ -8,11 +8,17 @@ const {
   DATA_FILES, readSnapshotData, applyBlankPolicyToTsv, diffSnapshots, parseMatrixCsv,
   compareMatrices, compareQuestionMeans, compareProfiles, familyMetrics, qidsForMode,
   snapshotFromFiles, compareAnswerIds, factorCombinations, twoFactorEffects,
-  computeRawStats, matrixSummary, extractProfileMaps, mean,
+  multiFactorEffects, mixParameterFiles, computeRawStats, matrixSummary, extractProfileMaps, mean,
 } = require('./lib/data-eval.js');
 
 const REPO = path.resolve(__dirname, '..');
 const DEFAULT_BASELINE = 'main';
+const MIX_FACTORS = [
+  { key: 'answer', label: 'Answer text + scoring matrix' },
+  { key: 'certainty', label: 'Certainty' },
+  { key: 'tolerance', label: 'Tolerance' },
+  { key: 'hidden', label: 'Hidden dimensions' },
+];
 const HELP = `Usage: node scripts/evaluate_data_changes.js [options]
 
 Compare a baseline data snapshot with a candidate snapshot using the current
@@ -38,6 +44,13 @@ Options:
                              --factor denomination=doctrines,scoring,questions,sequences,families
                              --factor hidden=hidden
                              0 = baseline files, 1 = candidate files.
+  --mix-parameters           Run a 2^4 full-factor comparison instead of a
+                             direct diff. It mixes baseline/candidate values for
+                             answer text + scoring matrix, certainty, tolerance
+                             and hidden-dimension weights (16 variants).
+                             Certainty/tolerance are swapped only on cells
+                             answered in both snapshots; other cells follow the
+                             answer source as a coherent unit.
   --keep                     Keep the temporary build directory
   --help                     Show this help
 
@@ -45,10 +58,11 @@ Examples:
   npm run data:evaluate -- --baseline main --mode quick
   npm run data:evaluate -- --baseline main --blank-policy both --out output/data-eval/latest
   npm run data:evaluate -- --baseline main --mode quick --factor denomination=doctrines,scoring,questions,sequences,families --factor hidden=hidden --out output/data-eval/factorial
+  npm run data:evaluate -- --baseline main --mode quick --mix-parameters --out output/data-eval/parameter-mix
 `;
 
 function parseArgs(argv) {
-  const opts = { baseline: DEFAULT_BASELINE, candidate: 'worktree', mode: 'quick', blankPolicy: 'literal', out: null, top: 8, keep: false, help: false, factors: [] };
+  const opts = { baseline: DEFAULT_BASELINE, candidate: 'worktree', mode: 'quick', blankPolicy: 'literal', out: null, top: 8, keep: false, help: false, factors: [], mixParameters: false };
   for (let i = 0; i < argv.length; i++) {
     const arg = argv[i];
     const value = () => {
@@ -64,10 +78,12 @@ function parseArgs(argv) {
     else if (arg === '--out') opts.out = value();
     else if (arg === '--top') { opts.top = Number(value()); if (!Number.isInteger(opts.top) || opts.top < 1) throw new Error('--top must be a positive integer'); }
     else if (arg === '--factor') opts.factors.push(value());
+    else if (arg === '--mix-parameters') opts.mixParameters = true;
     else throw new Error(`unknown option: ${arg}`);
   }
   if (!['literal', 'apathetic', 'both'].includes(opts.blankPolicy)) throw new Error('--blank-policy must be literal, apathetic, or both');
   if (!['quick', 'standard', 'deep', 'all'].includes(opts.mode)) throw new Error('--mode must be quick, standard, deep, or all');
+  if (opts.mixParameters && opts.factors.length) throw new Error('--mix-parameters cannot be combined with --factor');
   return opts;
 }
 function resolveFactorGroups(rawFactors) {
@@ -324,6 +340,113 @@ function buildPolicyResult(policy, oldSide, newSide, modes, top) {
   return result;
 }
 
+function buildParameterMixResult(policy, oldFiles, newFiles, policyRoot, modes) {
+  const combinations = factorCombinations(MIX_FACTORS);
+  const factorKeys = MIX_FACTORS.map(factor => factor.key);
+  const sides = combinations.map(combo => {
+    const levelsByName = Object.fromEntries(MIX_FACTORS.map((factor, i) => [factor.key, combo.levels[i]]));
+    const mixed = mixParameterFiles(oldFiles, newFiles, levelsByName);
+    const side = prepareSide(path.join(policyRoot, `v${combo.code}`), 'variant', mixed.files, policy);
+    return { ...combo, levelsByName, side, mixStats: mixed.stats };
+  });
+  const baseline = sides[0], candidate = sides[sides.length - 1];
+  const result = {
+    policy,
+    converted: { old: baseline.side.converted, new: candidate.side.converted },
+    mixStats: baseline.mixStats,
+    builds: Object.fromEntries(sides.map(side => [side.code, side.side.build])),
+    variantsMeta: sides.map(side => ({ code: side.code, levels: side.levels, dataVersion: side.side.build.dataVersion, warnings: side.side.build.warnings })),
+    modes: {},
+  };
+  for (const mode of modes) {
+    const perVariant = sides.map(side => {
+      const snapshot = readSnapshotData(side.side.dataDir);
+      const profiles = fileJson(side.side.outDir, 'denomination_profiles.json');
+      const questionMeans = fileJson(side.side.outDir, 'question_mean_similarity.json');
+      const matrix = parseMatrixCsv(path.join(side.side.outDir, `pairwise_overall_${mode}.csv`));
+      const qids = qidsForMode(snapshot, mode);
+      const maps = extractProfileMaps(profiles, mode, qids);
+      const dims = Object.fromEntries(Object.entries(maps.dims).map(([dim, values]) => [dim, mean(Object.values(values))]));
+      return {
+        code: side.code, levels: side.levels, side,
+        matrix, familyMap: maps.family,
+        raw: computeRawStats(snapshot, mode),
+        alignment: matrixSummary(matrix),
+        profiles: {
+          dims,
+          certaintyMean: mean(Object.values(maps.certainty)),
+          toleranceMean: mean(Object.values(maps.tolerance)),
+          answeredSum: Object.values(maps.answered).reduce((sum, value) => sum + value, 0),
+        },
+        questions: questionMeans?.[mode] || {},
+        qids,
+      };
+    });
+    const base = perVariant[0];
+    const candidateFamilyMap = perVariant[perVariant.length - 1].familyMap;
+    const baselineFamilyMap = base.familyMap;
+    for (const variant of perVariant) {
+      variant.fam = familyMetrics(variant.matrix, candidateFamilyMap);
+      variant.families = summarizeFamily(variant.fam);
+      variant.familiesBaselineTaxonomy = summarizeFamily(familyMetrics(variant.matrix, baselineFamilyMap));
+      variant.familiesOwnTaxonomy = summarizeFamily(familyMetrics(variant.matrix, variant.familyMap));
+    }
+    for (const variant of perVariant) {
+      const oldNearest = base.fam.nearest, newNearest = variant.fam.nearest;
+      const common = Object.keys(oldNearest).filter(id => newNearest[id]);
+      variant.families.nearestTop1Retention = common.length ? common.filter(id => oldNearest[id] === newNearest[id]).length / common.length : null;
+    }
+    const byCode = getter => Object.fromEntries(perVariant.map(variant => [variant.code, getter(variant)]));
+    const metricDefs = [
+      { key: 'alignmentMean', label: 'Mean alignment', digits: 2, get: v => v.alignment.mean },
+      { key: 'alignmentMedian', label: 'Median alignment', digits: 2, get: v => v.alignment.median },
+      { key: 'alignmentSd', label: 'SD alignment', digits: 2, get: v => v.alignment.sd },
+      { key: 'below50', label: 'Pairs below 50', digits: 0, get: v => v.alignment.below50 },
+      { key: 'above75', label: 'Pairs above 75', digits: 0, get: v => v.alignment.above75 },
+      { key: 'familyGap', label: 'Family within−between gap', digits: 2, get: v => v.families.gap },
+      { key: 'sameFamilyTop1', label: 'Same-family top-1', digits: 1, percent: true, get: v => v.families.top1SameFamilyRate },
+      { key: 'nearestRetention', label: 'Nearest top-1 retention', digits: 1, percent: true, get: v => v.families.nearestTop1Retention },
+      { key: 'certaintyMean', label: 'Certainty mean', digits: 2, get: v => v.profiles.certaintyMean },
+      { key: 'toleranceMean', label: 'Tolerance mean', digits: 2, get: v => v.profiles.toleranceMean },
+      { key: 'answeredSum', label: 'Answered cells', digits: 0, get: v => v.profiles.answeredSum },
+    ];
+    const effects = metricDefs.map(def => ({ key: def.key, label: def.label, digits: def.digits, percent: Boolean(def.percent), ...multiFactorEffects(factorKeys, byCode(def.get)) }));
+    const questionEffects = base.qids.map(qid => {
+      const fx = multiFactorEffects(factorKeys, byCode(v => v.questions[qid]));
+      return fx ? {
+        qid, baseline: fx.baseline, candidate: fx.candidate, totalDelta: fx.totalDelta,
+        main: Object.fromEntries(fx.factors.map(factor => [factor.key, factor.mainEffect])),
+        interactions: fx.interactions,
+      } : null;
+    }).filter(Boolean);
+    const questionDominance = Object.fromEntries([...factorKeys, 'tie'].map(key => [key, 0]));
+    for (const fx of questionEffects) {
+      const ranked = factorKeys.map(key => [key, Math.abs(fx.main[key])]).sort((a, b) => b[1] - a[1]);
+      if (Math.abs(ranked[0][1] - ranked[1][1]) < 1e-9) questionDominance.tie++;
+      else questionDominance[ranked[0][0]]++;
+    }
+    questionEffects.sort((a, b) => Math.max(...factorKeys.map(key => Math.abs(b.main[key]))) - Math.max(...factorKeys.map(key => Math.abs(a.main[key]))));
+    result.modes[mode] = {
+      qids: base.qids,
+      familiesTaxonomy: 'candidate (historical) taxonomy, held fixed across variants',
+      variants: perVariant.map(v => ({
+        code: v.code, levels: v.levels,
+        raw: { answers: v.raw.answers, fullBlanks: v.raw.fullBlanks, apatheticSilences: v.raw.apatheticSilences, hostileSilences: v.raw.hostileSilences, scoringRows: v.raw.scoring.rows },
+        alignment: v.alignment,
+        families: v.families,
+        familiesBaselineTaxonomy: v.familiesBaselineTaxonomy,
+        familiesOwnTaxonomy: v.familiesOwnTaxonomy,
+        profiles: v.profiles,
+        questions: v.questions,
+      })),
+      effects,
+      questionDominance,
+      questionEffects,
+    };
+  }
+  return result;
+}
+
 function fmt(value, digits = 2) {
   if (value === null || value === undefined) return '—';
   if (typeof value === 'number') return Number.isInteger(value) ? String(value) : value.toFixed(digits);
@@ -494,6 +617,94 @@ function formatFactorReport(report, top) {
   return lines.join('\n') + '\n';
 }
 
+function formatParameterMixReport(report, top) {
+  const factors = report.meta.mixFactors;
+  const factorKeys = factors.map(factor => factor.key);
+  const short = { answer: 'A', certainty: 'C', tolerance: 'T', hidden: 'H' };
+  const shortOf = key => short[key] || key;
+  const lines = ['# TheoCompass data comparison — 2^4 parameter mix', ''];
+  lines.push(`- Generated: ${report.meta.generatedAt}`);
+  lines.push(`- Baseline: \`${report.meta.baseline.ref}\` @ \`${report.meta.baseline.sha.slice(0, 10)}\``);
+  lines.push(`- Candidate: \`${report.meta.candidate.ref}\` @ \`${report.meta.candidate.sha.slice(0, 10)}\`${report.meta.candidate.branch ? ` (branch \`${report.meta.candidate.branch}\`)` : ''}${report.meta.candidate.dataDirty ? ' — uncommitted data changes' : ''}`);
+  lines.push(`- Modes: ${report.meta.modes.join(', ')}`);
+  lines.push('- Engine: current working-tree `scripts/build_precomputed.js` in eval-only mode');
+  lines.push('- Design: full 2^4 factorial; 0 = baseline value, 1 = candidate value. All 16 variants are rebuilt from the selected parameter values.', '');
+  lines.push('## Factors', '');
+  for (const factor of factors) {
+    const detail = factor.key === 'answer'
+      ? 'denomination TSV answer text + `Unified Answer Scoring Matrix.csv`, switched together because TSV answers are free-text strings matched against scoring rows'
+      : factor.key === 'hidden'
+        ? '`Hidden Dimensions.csv` (question-by-dimension weights)'
+        : `denomination TSV \`${factor.key}\` labels`;
+    lines.push(`- **${shortOf(factor.key)} — ${factor.label}** (\`${factor.key}\`): ${detail}`);
+  }
+  const firstPolicy = report.parameterMix.policies[0];
+  const stats = firstPolicy.mixStats;
+  lines.push('', 'All question metadata, quiz sequences and family labels are held at candidate; family cohesion is measured with the candidate taxonomy for every variant (baseline-taxonomy and own-taxonomy sensitivity are retained in JSON). Certainty and tolerance are swapped only on denomination×question cells answered in both snapshots. If only one snapshot has an answer, or neither has one, the whole cell (answer + certainty + tolerance) follows the answer level; this keeps blank and silence states coherent instead of inventing labels for an absent answer.', '');
+  lines.push(`Mixing scope across all TSV question columns: ${fmt(stats.cells, 0)} cells; ${fmt(stats.bothAnswered, 0)} answered in both snapshots (C/T independently swappable), ${fmt(stats.bundleCells, 0)} bundled to the answer source (${fmt(stats.oneSideAnswered, 0)} answered on only one side, ${fmt(stats.nonAnswered, 0)} non-answered on both).`, '');
+  formatAnswerIdSection(report, lines);
+  for (const policy of report.parameterMix.policies) {
+    lines.push(`## Results — blank policy: ${policy.policy}`, '');
+    const warningCodes = Object.entries(policy.builds).sort(([a], [b]) => a.localeCompare(b)).filter(([, build]) => build.warnings.length);
+    lines.push(`- Build warnings: ${warningCodes.length ? warningCodes.map(([code, build]) => `\`${code}\` ×${build.warnings.length}`).join(', ') : 'none'}`);
+    const warningMessages = new Map();
+    for (const [code, build] of warningCodes) {
+      for (const warning of build.warnings) {
+        if (!warningMessages.has(warning)) warningMessages.set(warning, []);
+        warningMessages.get(warning).push(code);
+      }
+    }
+    for (const [message, codes] of [...warningMessages.entries()].slice(0, 4)) {
+      lines.push(`  - ${truncate(message, 190)} (variants: ${codes.join(', ')})`);
+    }
+    if (warningMessages.size > 4) lines.push(`  - +${warningMessages.size - 4} more distinct warning messages in JSON`);
+    lines.push(`- Fully blank TSV cells converted to apathetic silence: baseline ${policy.converted.old}, candidate ${policy.converted.new}`, '');
+    for (const [mode, data] of Object.entries(policy.modes)) {
+      lines.push(`### Mode: ${mode}`, '', '#### 16-variant alignment summary', '');
+      lines.push(table(['Code', ...factorKeys.map(shortOf), 'Mean', 'Median', 'SD', '<50', '>75'], data.variants.map(v => [
+        `\`${v.code}\``, ...v.levels, fmt(v.alignment.mean), fmt(v.alignment.median), fmt(v.alignment.sd),
+        fmt(v.alignment.below50, 0), fmt(v.alignment.above75, 0),
+      ])));
+      lines.push('');
+      lines.push(table(['Code', ...factorKeys.map(shortOf), 'Family gap', 'Same-family top-1', 'Nearest retention', 'Certainty', 'Tolerance', 'Answered cells'], data.variants.map(v => [
+        `\`${v.code}\``, ...v.levels, fmt(v.families.gap), pct(v.families.top1SameFamilyRate), pct(v.families.nearestTop1Retention),
+        fmt(v.profiles.certaintyMean), fmt(v.profiles.toleranceMean), fmt(v.profiles.answeredSum, 0),
+      ])));
+      const meanEff = data.effects.find(effect => effect.key === 'alignmentMean');
+      const totalAbs = meanEff.factors.reduce((sum, factor) => sum + Math.abs(factor.mainEffect), 0);
+      lines.push('', '#### Mean-alignment factor effects', '');
+      lines.push('`Avg at 0/1` pools the 8 contexts with that factor at baseline/candidate. `Average effect` = new mean − old mean over all contexts. `Alone` = single switch from all-old baseline, `In full candidate` = all-new minus the variant with only this factor reverted to baseline. `Share` is the absolute average effect divided by the sum of absolute average effects.', '');
+      lines.push(table(['Factor', 'Avg at 0', 'Avg at 1', 'Average effect', 'Alone vs all-old', 'In full candidate', 'Share of |avg effect|'], meanEff.factors.map(factor => [
+        `${shortOf(factor.key)} — ${factors.find(item => item.key === factor.key).label}`,
+        fmt(factor.level0Mean), fmt(factor.level1Mean), signed(factor.mainEffect), signed(factor.baselineAlone), signed(factor.candidateUndo),
+        totalAbs > 0 ? pct(Math.abs(factor.mainEffect) / totalAbs) : '—',
+      ])));
+      const largest = [...meanEff.factors].sort((a, b) => Math.abs(b.mainEffect) - Math.abs(a.mainEffect))[0];
+      lines.push('');
+      lines.push(`All-old → all-new mean alignment: ${fmt(meanEff.baseline)} → ${fmt(meanEff.candidate)} (Δ ${signed(meanEff.totalDelta)}). Largest average effect: **${shortOf(largest.key)} — ${factors.find(item => item.key === largest.key).label}** (${signed(largest.mainEffect)} alignment points; alone from baseline ${signed(largest.baselineAlone)}; in full candidate ${signed(largest.candidateUndo)}).`);
+      lines.push('');
+      lines.push('#### Other metrics — all-old, all-new and average factor effects', '');
+      lines.push(table(['Metric', 'All-old', 'All-new', 'Δ all', ...factorKeys.map(shortOf)], data.effects.map(effect => [
+        effect.label, formatMetric(effect.baseline, effect), formatMetric(effect.candidate, effect), signedMetric(effect.totalDelta, effect),
+        ...factorKeys.map(key => signedMetric(effect.factors.find(factor => factor.key === key).mainEffect, effect)),
+      ])));
+      lines.push('', '#### Pairwise interactions on mean alignment', '');
+      lines.push('Interaction = m11 − m10 − m01 + m00, averaged over the other factors\' contexts. Positive means the two candidate changes reinforce each other.', '');
+      lines.push(table(['Pair', 'Average interaction'], meanEff.interactions.map(interaction => [
+        interaction.pair.map(shortOf).join(' × '), signed(interaction.effect),
+      ])));
+      lines.push('', '#### Question-level main effects', '');
+      const questionRows = data.questionEffects.slice(0, Math.max(8, top));
+      lines.push(table(['Question', ...factorKeys.map(shortOf), 'All-old', 'All-new', 'Δ'], questionRows.map(q => [
+        q.qid, ...factorKeys.map(key => signed(q.main[key])), fmt(q.baseline), fmt(q.candidate), signed(q.totalDelta),
+      ])));
+      lines.push('');
+      lines.push(`Largest absolute average main effect by question: ${factorKeys.map(key => `${shortOf(key)} ${data.questionDominance[key]}`).join(', ')}, ties ${data.questionDominance.tie}. Question means use the builder's question-level output.`, '');
+    }
+  }
+  return lines.join('\n') + '\n';
+}
+
 function main() {
   const opts = parseArgs(process.argv.slice(2));
   if (opts.help) { process.stdout.write(HELP); return; }
@@ -521,7 +732,16 @@ function main() {
   };
   try {
     let markdown;
-    if (factorGroups) {
+    if (opts.mixParameters) {
+      report.meta.mixFactors = MIX_FACTORS;
+      report.parameterMix = { factors: MIX_FACTORS, policies: [] };
+      for (const policy of policies) {
+        const policyRoot = path.join(tempRoot, policy);
+        fs.mkdirSync(policyRoot, { recursive: true });
+        report.parameterMix.policies.push(buildParameterMixResult(policy, oldFiles, newSnapshot.files, policyRoot, modes));
+      }
+      markdown = formatParameterMixReport(report, opts.top);
+    } else if (factorGroups) {
       report.meta.factors = factorGroups;
       report.factorial = { factors: factorGroups, policies: [] };
       for (const policy of policies) {
