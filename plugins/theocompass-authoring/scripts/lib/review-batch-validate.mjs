@@ -242,7 +242,7 @@ export function validateReviewReply(reply, ids, data) {
       if (fixError) continue;
       if (fix && 'why' in fix) final.rationale = why;
       final.sources = finalSources;
-      const silent = final.opts.length === 0, real = finalSources.filter((s) => !s.is_inferred);
+      const silent = final.opts.length === 0;
       if (silent) {
         if (finalSources.length === 0) {
           errors.push(`${where} ${qid}: a silence needs at least one source explaining why the body is silent`);
@@ -253,22 +253,9 @@ export function validateReviewReply(reply, ids, data) {
           errors.push(`${where} ${qid}: silence requires Not Sure+Discerning (apathetic) or Certain+Opposed (hostile), got ${pair}`);
           continue;
         }
-        if (pair === 'Certain+Opposed' && !real.some((s) => s.source_strength === 'primary' || s.source_strength === 'strong_secondary')) {
-          errors.push(`${where} ${qid}: hostile silence (Certain+Opposed) needs a primary or strong_secondary source`);
-          continue;
-        }
-      } else {
-        if (finalSources.length === 0) {
-          errors.push(`${where} ${qid}: an answered row needs at least one source (use ["inferred", description] for an inference)`);
-          continue;
-        }
-        if (final.certainty === 'Certain') {
-          if (real.length === 0) { errors.push(`${where} ${qid}: an inferred answer cannot be Certain`); continue; }
-          if (!real.some((s) => s.source_strength === 'primary' || s.source_strength === 'strong_secondary')) {
-            errors.push(`${where} ${qid}: Certain requires a primary or strong_secondary source`);
-            continue;
-          }
-        }
+      } else if (finalSources.length === 0) {
+        errors.push(`${where} ${qid}: an answered row needs at least one source (use ["inferred", description] for an inference)`);
+        continue;
       }
       final.answer_text = silent ? '' : optionText(question, final.opts);
       const beforeAudit = errors.length;

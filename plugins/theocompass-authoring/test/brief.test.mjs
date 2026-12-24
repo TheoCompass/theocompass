@@ -122,12 +122,12 @@ test('buildBrief: denomination brief respects scope (metadata vs all) and labels
   assert.match(digest, /Not Sure \+ Discerning|Not Sure \+ Discerning/);
   assert.match(digest, /Certain \+ Opposed/);
   assert.match(digest, /split view \(answer drawn from more than one option.*every selected option id.*evidence sources/);
-  assert.match(digest, /Pretty Sure with a credible secondary source or an inferred basis \(rate the inference Not Sure \/ Leaning \/ Pretty Sure; never Certain\); contested secondary sources cap at Leaning/);
+  assert.match(digest, /CERTAINTY AND EVIDENCE STRENGTH ARE INDEPENDENT/);
+  assert.match(digest, /inferred-only evidence at high certainty as a warning, never an automatic rejection/);
   assert.match(digest, /Silence and inference are different things/);
   assert.match(digest, /specific 10-25 word full-sentence explanation of WHY/);
-  assert.match(digest, /Inference limits certainty only, never importance/);
+  assert.match(digest, /Inference does not set certainty or importance by rule/);
   assert.match(digest, /Extremely Accepting \(non-essential\) to Salvation issue \(core dogma\)/);
-  assert.match(digest, /authoring_certainty_cap/);
   assert.match(digest, /strength primary \| strong_secondary \| secondary \| contested/);
   // is_active accepts 1/'1' and normalises to boolean.
   assert.equal(briefRecord('denomination-data', { ...data, denomination: { ...data.denomination, is_active: 1 } }, 'metadata').denomination.is_active, true);

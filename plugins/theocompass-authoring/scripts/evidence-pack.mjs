@@ -168,7 +168,7 @@ export function buildEvidenceSkeleton(db, id) {
     qCells.push(`| ${r.question_id} | ${esc(r.full_text)} | ${sourcesCell} | ${inferenceCell} |`);
   }
   out.push('', '## 3. Question ledger (quick scope)', '', '| Q | Question | Sources | Inference / basis |', '|---|---|---|---|', ...qCells);
-  out.push('', '## 4. Gaps, cautions and open questions', '', 'TODO: researcher — verify every source and attribution in §2–§3. A row that lists catalogue IDs in Sources is sourced and must not carry an inference basis; a row with — in Sources must carry a specific contextual inference explanation. Inference certainty may be Not Sure, Leaning or Pretty Sure (never Certain); silence is recorded only when silence is itself the most probable stance, with its reason in Inference / basis.', '');
+  out.push('', '## 4. Gaps, cautions and open questions', '', 'TODO: researcher — verify every source and attribution in §2–§3. A row that lists catalogue IDs in Sources is sourced and must not carry an inference basis; a row with — in Sources must carry a specific contextual inference explanation. Inference certainty may be Not Sure, Leaning, Pretty Sure or Certain, rated by how strongly the context supports the inference; source strength is a separate axis and never caps certainty. Silence is recorded only when silence is itself the most probable stance, with its reason in Inference / basis.', '');
   return { markdown: out.join('\n') + '\n', questions: qs.length, refs: refs.length, denomination: d };
 }
 function main(argv) {

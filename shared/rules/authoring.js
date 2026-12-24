@@ -19,7 +19,7 @@ export {
   silenceKind,
   answerLabelCitationFindings,
   answerCitationFindings,
-  answerCertaintyCapFindings,
+  answerCertaintyEvidenceFindings,
 } from './authoring-citations.js';
 export function checkAuthoringItems(phase, items) {
   if (phase === 'question-content') {

@@ -108,8 +108,8 @@ export function AddCitationForm({
           </select>
           <p id={`${uid}-strength-hint`} className="mt-1 text-micro text-ink-muted">
             {inferred
-              ? "An inferred basis caps certainty at Leaning."
-              : "Stronger evidence allows higher certainty (§3.3)."}
+              ? "Inferred provenance is recorded separately and does not cap certainty."
+              : "Evidence strength is recorded separately and does not cap certainty (§3.3)."}
           </p>
         </div>
         <div>

@@ -1,6 +1,12 @@
 import { BookOpen } from "lucide-react";
 import { isInferredSource, sourceDisplay } from "../../../../lib/source-display";
 import type { PublicSource } from "../_api";
+const STRENGTH_LABEL: Record<string, string> = {
+  primary: "Primary",
+  strong_secondary: "Strong secondary",
+  secondary: "Secondary",
+  contested: "Contested",
+};
 export function isHttpUrl(url: string): boolean {
   return url.startsWith("http://") || url.startsWith("https://");
 }
@@ -66,9 +72,20 @@ export function Citation({
       <ul className="mt-1 space-y-1 border-l border-rule pl-3">
         {sources.map((source, index) => {
           const { secondary } = sourceDisplay(source);
+          const strength = source.is_inferred
+            ? null
+            : STRENGTH_LABEL[source.source_strength ?? "secondary"] ?? source.source_strength;
           return (
             <li key={`${source.citation_text}-${index}`} className="min-w-0 break-words">
               <SourceAnchor source={source} />
+              {strength !== null ? (
+                <span
+                  className="meta ml-1.5 inline-block shrink-0 rounded-card border border-rule px-1.5 py-[0.05rem] align-baseline text-ink-soft"
+                  title="Evidence strength — independent of certainty"
+                >
+                  {strength}
+                </span>
+              ) : null}
               {secondary !== null ? (
                 <p className="mt-0.5 max-w-prose text-meta leading-snug text-ink-soft">{secondary}</p>
               ) : null}

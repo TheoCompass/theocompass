@@ -130,17 +130,22 @@ rationale (≤ 50 words), unknown or duplicate targets are rejected, and
 passing both `proposals` and `items` is refused. Sparse saves still produce
 the same complete review file for the reviewer and the apply path.
 
-### Evidence strength and certainty caps (v2)
+### Evidence strength and certainty are independent (v2, revised 2026-12-24)
 
 Each written citation carries a `source_strength` (`primary`,
 `strong_secondary`, `secondary`, `contested`, or `inferred` for a flagged
 inference). Written sources saved without a strength default to `secondary`;
-an inferred basis caps at `Pretty Sure`: `Not Sure`, `Leaning` and `Pretty Sure` are allowed according to how strongly the context supports the inference, and `Certain` is rejected. The deterministic
-rule `authoring_certainty_cap` rejects an answer whose certainty is firmer
-than its strongest citation allows (see `docs/DATA_AUTHORING_RULES.md` §3.3)
-at save time and in apply preflight. Legacy citations without a recorded
-strength are not judged until a strength is recorded. Citations are written
-in one bulk call (`POST /api/admin/source-refs/bulk`) per apply.
+an inferred basis is recorded as `inferred`. Certainty is **not** capped by
+evidence strength: an inferred stance may be `Certain` when the contextual case
+is that strong, and a primary source does not force `Certain`. Certainty is
+judged independently as how firmly the denomination holds the stance, while
+`source_strength` records how well it is attested and is shown separately (see
+`docs/DATA_AUTHORING_RULES.md` §3.3). The old `authoring_certainty_cap` error
+rule was removed. `authoring_certainty_inferred_attention` is a non-blocking
+**warning** when an answer with only inferred citations states `Certain`, so
+reviewers can check it; it never rejects a save. Legacy citations without a
+recorded strength are not judged against certainty. Citations are written in
+one bulk call (`POST /api/admin/source-refs/bulk`) per apply.
 
 ### Scoring accuracy bar (`question-hidden`)
 
@@ -352,9 +357,9 @@ touch a real admin API or database.
   containing only carded items (or every item with `--all`): key, target,
   label, `before` → `value`, cited evidence with strength, and the question
   context + options from the cached brief. Certainty items also carry the
-  answer's co-cited evidence and `certainty_cap`; tolerance items carry the
-  co-evidence. Rationale, attention score, comment, decision and auto flags
-  are stripped. See
+  answer's co-cited evidence as context (there is no certainty cap since
+  2026-12-24); tolerance items carry the co-evidence. Rationale, attention
+  score, comment, decision and auto flags are stripped. See
   `docs/AUTHORING_VERIFIER.md` for the workflow and verdict format.
 - **Verdict scoring:** `node scripts/verifier-packet.mjs <taskKey> --apply
   <verdicts.json>` compares the fresh verifier's implement / not_implement

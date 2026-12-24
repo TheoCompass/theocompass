@@ -1,13 +1,13 @@
-// Sparse save protocol + enforced §3.3 certainty caps (v2).
+// Sparse save protocol + independent certainty/evidence warning (v2).
 // A model emits only changed/evidence targets; the server materialises the rest
-// as automatic keeps, and the deterministic gate refuses certainty that its
-// citations cannot support.
+// as automatic keeps. Inferred-only evidence at Certain is a review warning, not
+// a certainty cap or a blocking error.
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
 import { AUTO_KEEP_RATIONALE, briefTargetValue, materializeSparseItems } from '../lib/sparse.js';
-import { answerCertaintyCapFindings } from '../../../shared/rules/authoring.js';
+import { answerCertaintyEvidenceFindings } from '../../../shared/rules/authoring.js';
 
 const brief = {
   phase: 'denomination-data',
@@ -117,7 +117,7 @@ test('briefTargetValue reads profile, answer and missing answer values', () => {
   assert.deepEqual(briefTargetValue('denomination-data', denomBrief.record, 'answer:GOD_02:option_ids'), []);
 });
 
-function capFindings(certainty, sources) {
+function attentionFindings(certainty, sources) {
   const result = materializeSparseItems(brief, [
     {
       target: 'answer:GOD_01:answer_text',
@@ -127,33 +127,30 @@ function capFindings(certainty, sources) {
     { target: 'answer:GOD_01:certainty', value: certainty, rationale: 'Follows from the evidence.' },
   ]);
   assert.equal(result.ok, true);
-  return answerCertaintyCapFindings(result.items);
+  return answerCertaintyEvidenceFindings(result.items);
 }
 
 const written = (strength) => [{ title: 'Source', url: 'https://example.org/source', strength }];
 const inferred = [{ title: 'Inferred', inferred: true }];
 
-test('certainty caps: Certain needs primary or settled scholarship evidence', () => {
-  assert.deepEqual(capFindings('Certain', written('primary')), []);
-  assert.deepEqual(capFindings('Certain', written('strong_secondary')), []);
-  const secondary = capFindings('Certain', written('secondary'));
-  assert.equal(secondary.length, 1);
-  assert.equal(secondary[0].rule, 'authoring_certainty_cap');
-  assert.equal(secondary[0].severity, 'error');
-  assert.equal(secondary[0].target, 'answer:GOD_01:certainty');
-  assert.match(secondary[0].message, /supports at most "Pretty Sure"/);
-  // No strength recorded on an old citation cannot be judged yet.
-  assert.deepEqual(capFindings('Certain', [{ title: 'Legacy', url: 'https://example.org/legacy' }]), []);
+test('Certain with a written source is never capped by its source class', () => {
+  for (const strength of ['primary', 'strong_secondary', 'secondary', 'contested']) {
+    assert.deepEqual(attentionFindings('Certain', written(strength)), [], strength);
+  }
+  // A legacy citation without a recorded strength is not treated as inferred or capped.
+  assert.deepEqual(attentionFindings('Certain', [{ title: 'Legacy', url: 'https://example.org/legacy' }]), []);
 });
 
-test('certainty caps: contested caps at Leaning, inferred caps at Pretty Sure, Not Sure is always allowed', () => {
-  assert.equal(capFindings('Pretty Sure', written('secondary')).length, 0);
-  assert.equal(capFindings('Pretty Sure', written('contested')).length, 1);
-  // An inferred stance can be Not Sure, Leaning or Pretty Sure by how strongly the context supports it — never Certain.
-  assert.equal(capFindings('Pretty Sure', inferred).length, 0);
-  assert.equal(capFindings('Certain', inferred).length, 1);
-  assert.deepEqual(capFindings('Leaning', inferred), []);
-  assert.deepEqual(capFindings('Not Sure', inferred), []);
-  // The strongest cited source sets the cap: primary + contested still allows Certain.
-  assert.deepEqual(capFindings('Certain', [...written('contested'), ...written('primary')]), []);
+test('inferred-only evidence at Certain is a review warning, not a block', () => {
+  const warning = attentionFindings('Certain', inferred);
+  assert.equal(warning.length, 1);
+  assert.equal(warning[0].rule, 'authoring_certainty_inferred_attention');
+  assert.equal(warning[0].severity, 'warning');
+  assert.equal(warning[0].target, 'answer:GOD_01:certainty');
+  assert.match(warning[0].message, /certainty and evidence strength are independent/);
+  // Any lower certainty on inferred-only evidence is clean, and mixed evidence is not flagged.
+  for (const certainty of ['Pretty Sure', 'Leaning', 'Not Sure']) {
+    assert.deepEqual(attentionFindings(certainty, inferred), [], certainty);
+  }
+  assert.deepEqual(attentionFindings('Certain', [...inferred, ...written('secondary')]), []);
 });

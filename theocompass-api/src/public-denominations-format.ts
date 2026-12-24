@@ -12,6 +12,7 @@ export interface SourceRow {
   url: string | null;
   retrieved_at: string | null;
   is_inferred: number | boolean | null;
+  source_strength: string | null;
 }
 export interface PublicSource {
   citation_text: string;
@@ -19,14 +20,17 @@ export interface PublicSource {
   url: string;
   retrieved_at: string;
   is_inferred: boolean;
+  source_strength: string;
 }
 export function publicSource(source: SourceRow): PublicSource {
+  const inferred = source.is_inferred === true || source.is_inferred === 1;
   return {
     citation_text: source.citation_text ?? "",
     description: source.description ?? "",
     url: source.url ?? "",
     retrieved_at: source.retrieved_at ?? "",
-    is_inferred: source.is_inferred === true || source.is_inferred === 1,
+    is_inferred: inferred,
+    source_strength: inferred ? "inferred" : (source.source_strength ?? "secondary"),
   };
 }
 export function sourceKey(tableName: string, rowId: string): string {

@@ -67,21 +67,6 @@ export function sourceStrengthOf(source) {
   const raw = source.source_strength ?? source.strength;
   return isSourceStrength(raw) ? raw : null;
 }
-export function certaintyCapFor(sources) {
-  const rank = { Leaning: 1, 'Pretty Sure': 2, Certain: 3 };
-  let best = null;
-  for (const source of sources ?? []) {
-    if (!isCitableSource(source)) continue;
-    const strength = sourceStrengthOf(source);
-    if (strength === null) continue;
-    let cap;
-    if (strength === 'primary' || strength === 'strong_secondary') cap = 'Certain';
-    else if (strength === 'secondary' || strength === 'inferred') cap = 'Pretty Sure';
-    else cap = 'Leaning';
-    if (best === null || rank[cap] > rank[best]) best = cap;
-  }
-  return best;
-}
 export function validateSourceRef(ref, context) {
   const row = Number.isInteger(context?.row) && context?.row > 0 ? context.row : 1;
   const errors = [];

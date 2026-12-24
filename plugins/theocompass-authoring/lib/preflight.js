@@ -1,5 +1,4 @@
 import {
-  answerCertaintyCapFindings,
   checkDenominationState,
   checkHiddenState,
   checkQuestionContentState,
@@ -60,7 +59,6 @@ export function preflightPlan({ phase, record, plan, changeItems, allItems = [],
       questions,
       families: record?.families ?? null,
     });
-    findings.push(...answerCertaintyCapFindings(allItems));
     const citableSourcesFor = (qid) =>
       allItems
         .filter((it) => {

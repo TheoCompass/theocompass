@@ -4,7 +4,6 @@ import { dirname, isAbsolute, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { execFileSync } from 'node:child_process';
 import { flaggedTargets, isCardItem } from '../lib/render.js';
-import { certaintyCapFor } from '../../../shared/rules/provenance.js';
 const SCRIPT = fileURLToPath(import.meta.url);
 const ROOT = resolve(dirname(SCRIPT), '../../..');
 export const VERIFIER_INSTRUCTIONS = [
@@ -14,7 +13,7 @@ export const VERIFIER_INSTRUCTIONS = [
   'Be sceptical: a citation that does not actually support the claim, a stance stronger than its evidence allows, or an answer text that outruns its sources is a reason to reject.',
   'How to judge each kind of item:',
   '- `answer_text` / `option_ids`: compare the proposed wording or selected option(s) against the cited sources. A split view (several option_ids, possibly including opposite options) is legitimate when the body genuinely teaches both views at once (e.g. different wings or rites) and the cited sources support each selected option; do not reject a selection merely because two selected options contradict each other. Reject when the sources do not support the selection or the text misstates them.',
-  '- `answer:*:certainty`: `certainty_cap` is the strongest certainty the cited evidence can support under the source-strength rules (Certain > Pretty Sure > Leaning > Not Sure). A value at or below the cap is acceptable; reject a value above the cap. Do NOT reject a certainty merely because the item itself has no citation: its evidence is the answer\'s co-cited evidence shown in `evidence`. If `certainty_cap` is null no strength is recorded, so judge whether the certainty is reasonable for the weight and number of sources.',
+  '- `answer:*:certainty`: certainty is how firmly the body holds the answer, independent of source strength. There is no cap: reject a value only if the proposed certainty itself is unreasonable for the stance and the cited evidence shown in `evidence`, not merely because the evidence is inferred or secondary. A value at any level, including Certain, can be right for a well-supported inference. Do NOT reject a certainty merely because the item itself has no citation: its evidence is the answer\'s co-cited evidence.',
   '- `answer:*:tolerance`: tolerance is how much room the stance allows for other views; it is not a citation claim. Its `evidence` is the answer\'s co-cited evidence. Accept the proposed tolerance unless it plainly contradicts the breadth or exclusivity of the selected answer and its evidence.',
   '- Profile fields and other items: judge against the cited evidence and the proposal alone.',
   'Return strict JSON: {"verdicts":[{"key":"<item key>","verdict":"implement"|"not_implement","reason":"one short sentence"}]} covering every item exactly once.',
@@ -127,7 +126,6 @@ export function buildVerifierPacket(review, brief = null, options = {}) {
         value: item.value,
         evidence: own.length > 0 ? own : co,
       };
-      if (field === 'certainty') entry.certainty_cap = certaintyCapFor(entry.evidence);
       if (qid && brief) {
         const question = questionContext(brief, qid);
         if (question) entry.question = question;

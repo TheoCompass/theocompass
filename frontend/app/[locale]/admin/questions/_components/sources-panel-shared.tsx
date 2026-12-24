@@ -99,7 +99,7 @@ function SourceRow({
             data-testid={`admin-source-strength-badge-${source.id}`}
             title={
               source.is_inferred === 1
-                ? "Inferred basis — no written source; certainty is capped at Leaning"
+                ? "Inferred basis — no written source; provenance is separate from certainty"
                 : `Evidence strength: ${SOURCE_STRENGTH_SHORT[strength] ?? strength}`
             }
           >

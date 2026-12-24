@@ -64,11 +64,14 @@ The packet has `taskKey`, `phase`, `scope`, instructions, and `items`:
   `answer_text` / `option_ids` sources, deduplicated). When item sources predate
   the strength column, the CLI completes `strength` from the local D1
   `source_refs` table by citation text.
-- `certainty_cap` (certainty items only): the strongest certainty the attached
-  evidence can support under §3.3 (`Certain` / `Pretty Sure` / `Leaning`, or
-  `null` when no strength is recorded). The verifier accepts a value at or below
-  the cap and rejects one above it; it must not reject a certainty merely
-  because that item has no citation of its own.
+- **No `certainty_cap` (removed 2026-12-24):** certainty and evidence strength
+  are independent under §3.3. The verifier must not reject a certainty merely
+  because its evidence is secondary or inferred, or require a stronger source
+  class to justify `Certain`. It judges whether the stated certainty is
+  reasonable for the stance and the attached evidence, and may flag
+  inferred-only `Certain` as a concern rather than an automatic rejection.
+  Certainty items still carry the answer's co-cited evidence as context, which
+  is not a cap.
 - Tolerance is not a citation claim; the verifier accepts the proposed
   tolerance unless it plainly contradicts the breadth/exclusivity of the
   selected answer and its evidence.
@@ -87,6 +90,7 @@ packet contains none of the stripped fields.
   a scope for a review, ask; do not default to deep or all.
 - Before the pilot: freeze the gold fixtures and record the baseline session
   metrics (`scripts/authoring-metrics.mjs --json`).
+- Historical pilot note: the cap described here was later removed (see above).
 - First blind run on DENOM_001 (2026-12-22): the original packet had no basis
   for certainty/tolerance items, so the verifier rejected all 11 certainty
   items and the one tolerance item as unsourced (agreement 48.1%). The packet

@@ -284,8 +284,8 @@ test('preflight denomination: profile and answer rules on the proposed state', (
     scope: 'all',
   });
   assert.deepEqual(out, []);
-  // The certainty cap applies to a silence too: a hostile silence (Certain +
-  // Opposed) backed only by a secondary source is refused at apply preflight.
+  // Certainty is not capped by evidence strength: a hostile silence (Certain +
+  // Opposed) backed by a secondary source is accepted at apply preflight.
   out = preflightPlan({
     phase: 'denomination-data',
     record: blankRecord,
@@ -299,8 +299,8 @@ test('preflight denomination: profile and answer rules on the proposed state', (
     ],
     scope: 'all',
   });
-  assert.deepEqual(out.map((f) => f.rule), ['authoring_certainty_cap']);
-  // An apathetic silence (Not Sure + Discerning) never trips the cap.
+  assert.deepEqual(out, []);
+  // An apathetic silence (Not Sure + Discerning) follows the same rules.
   out = preflightPlan({
     phase: 'denomination-data',
     record: blankRecord,

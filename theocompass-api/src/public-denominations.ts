@@ -150,7 +150,7 @@ export async function handleGetPublicDenomination(
     loadSelections(env.DB, withIds, denominationId),
     env.DB
       .prepare(
-        "SELECT table_name, row_id, field_name, citation_text, description, url, retrieved_at, is_inferred" +
+        "SELECT table_name, row_id, field_name, citation_text, description, url, retrieved_at, is_inferred, source_strength" +
           " FROM source_refs" +
           " WHERE table_name IN ('denomination_answers', 'denominations', 'questions', 'answer_options')" +
           " ORDER BY id",

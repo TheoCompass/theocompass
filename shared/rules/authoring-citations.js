@@ -1,4 +1,4 @@
-import { CERTAINTY_ORDER, certaintyCapFor, isCitableSource, sourceStrengthOf } from './provenance.js';
+import { isCitableSource, sourceStrengthOf } from './provenance.js';
 import { finding } from './authoring-text.js';
 export function silenceKind(certainty, tolerance) {
   const c = String(certainty ?? '').trim();
@@ -83,22 +83,16 @@ export function answerCitationFindings(items) {
   }
   return out;
 }
-export function answerCertaintyCapFindings(items) {
+export function answerCertaintyEvidenceFindings(items) {
   const list = Array.isArray(items) ? items : [];
   const rows = new Map();
   for (const item of list) {
     const at = answerTarget(item);
     if (at === null) continue;
-    if (!rows.has(at.qid)) rows.set(at.qid, { answered: false, sources: [], certainty: undefined, tolerance: undefined });
+    if (!rows.has(at.qid)) rows.set(at.qid, { sources: [], certainty: undefined });
     const row = rows.get(at.qid);
-    if (at.field === 'answer_text') {
-      if (String(item?.value ?? '').trim() !== '') row.answered = true;
-    } else if (at.field === 'option_ids') {
-      if (Array.isArray(item?.value) && item.value.length > 0) row.answered = true;
-    } else if (at.field === 'certainty') {
+    if (at.field === 'certainty') {
       row.certainty = item?.value;
-    } else if (at.field === 'tolerance') {
-      row.tolerance = item?.value;
     }
     if (ANSWER_EVIDENCE_FIELDS.has(at.field) && Array.isArray(item?.sources)) {
       for (const source of item.sources) if (isCitableSource(source)) row.sources.push(source);
@@ -106,19 +100,14 @@ export function answerCertaintyCapFindings(items) {
   }
   const out = [];
   for (const [qid, row] of rows) {
-    const silent = !row.answered && silenceKind(row.certainty, row.tolerance) !== null;
-    if (!row.answered && !silent) continue;
-    const cap = certaintyCapFor(row.sources);
-    if (cap === null) continue;
-    if (typeof row.certainty !== 'string' || !CERTAINTY_ORDER.includes(row.certainty)) continue;
-    if (CERTAINTY_ORDER.indexOf(row.certainty) >= CERTAINTY_ORDER.indexOf(cap)) continue;
-    const strengths = [...new Set(row.sources.map((source) => sourceStrengthOf(source)))].join(', ');
+    if (row.certainty !== 'Certain' || row.sources.length === 0) continue;
+    if (!row.sources.every((source) => sourceStrengthOf(source) === 'inferred')) continue;
     out.push(
       finding(
-        'authoring_certainty_cap',
+        'authoring_certainty_inferred_attention',
         `answer:${qid}:certainty`,
-        'error',
-        `question ${qid} states certainty "${row.certainty}" but its evidence (${strengths}) supports at most "${cap}"; lower the certainty or cite stronger evidence.`,
+        'warning',
+        `question ${qid} states Certain but all cited evidence is inferred; certainty and evidence strength are independent, so review whether that certainty is warranted.`,
       ),
     );
   }
@@ -126,5 +115,9 @@ export function answerCertaintyCapFindings(items) {
 }
 export function citationFindings(items) {
   const list = Array.isArray(items) ? items : [];
-  return [...answerLabelCitationFindings(list), ...answerCitationFindings(list), ...answerCertaintyCapFindings(list)];
+  return [
+    ...answerLabelCitationFindings(list),
+    ...answerCitationFindings(list),
+    ...answerCertaintyEvidenceFindings(list),
+  ];
 }

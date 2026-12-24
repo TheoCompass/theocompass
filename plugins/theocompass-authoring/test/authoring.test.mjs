@@ -337,39 +337,68 @@ test('denomination citations: every answered row cites its answer, judgment fiel
   assert.equal(isCitableSource({ title: 'Not web', url: 'ftp://example.org/x' }), false);
 });
 
-test('certainty caps cover silences: hostile silence needs strong evidence, apathetic silence never trips the cap', () => {
+test('certainty is not capped by source strength for answered or hostile-silence rows', () => {
   const PRIMARY = { title: 'Denominational constitution', url: 'https://example.org/c', strength: 'primary' };
   const STRONG = { title: 'Settled scholarship', url: 'https://example.org/s', strength: 'strong_secondary' };
   const SECONDARY = { title: 'Credible survey', url: 'https://example.org/v', strength: 'secondary' };
   const CONTESTED = { title: 'Debated account', url: 'https://example.org/d', strength: 'contested' };
   const INFERRED = { title: 'Inferred from early records', inferred: true };
-  const row = (labels, sources = []) =>
+  const row = (labels, sources = [], text = '') =>
     [
-      { target: 'answer:Q1:answer_text', value: '', sources },
+      { target: 'answer:Q1:answer_text', value: text, sources },
       { target: 'answer:Q1:option_ids', value: [], sources: [] },
       { target: 'answer:Q1:certainty', value: labels[0], sources: [] },
       { target: 'answer:Q1:tolerance', value: labels[1], sources: [] },
     ];
-  const capRules = (items) => checkDenominationItems(items).filter((f) => f.rule === 'authoring_certainty_cap');
+  const errors = (items) => checkDenominationItemFindings(items).filter((f) => f.severity === 'error');
   const hostile = ['Certain', 'Opposed'];
   const apathetic = ['Not Sure', 'Discerning'];
 
-  // Hostile silence states Certain (Opposed): only primary or strong_secondary evidence carries it.
-  assert.deepEqual(capRules(row(hostile, [PRIMARY])), []);
-  assert.deepEqual(capRules(row(hostile, [STRONG])), []);
-  for (const weak of [SECONDARY, CONTESTED, INFERRED]) {
-    const found = capRules(row(hostile, [weak]));
-    assert.equal(found.length, 1, JSON.stringify(weak));
-    assert.equal(found[0].target, 'answer:Q1:certainty');
+  // A hostile silence (Certain + Opposed) may rest on any citable source class.
+  for (const source of [PRIMARY, STRONG, SECONDARY, CONTESTED, INFERRED]) {
+    assert.deepEqual(errors(row(hostile, [source])), [], JSON.stringify(source));
   }
-  // A hostile silence with no citation is reported by the citation rule, not by the cap.
-  assert.deepEqual(capRules(row(hostile, [])), []);
-  // Apathetic silence states Not Sure: always within the cap, whatever the source strength.
-  for (const weak of [SECONDARY, CONTESTED, INFERRED, PRIMARY, []]) {
-    assert.deepEqual(capRules(row(apathetic, weak)), [], JSON.stringify(weak));
+  // A hostile silence with no citation is still rejected by the citation rule.
+  assert.deepEqual(errors(row(hostile, [])).map((f) => f.rule), ['authoring_silence_uncited']);
+  // Answered rows may state Certain on any citable source class.
+  for (const source of [PRIMARY, STRONG, SECONDARY, CONTESTED, INFERRED]) {
+    assert.deepEqual(errors(row(['Certain', 'Discerning'], [source], 'Yes')), [], JSON.stringify(source));
   }
-  // Unfinished rows are not judged by the cap.
-  assert.deepEqual(capRules(row(['', ''], [SECONDARY])), []);
+  // Apathetic silence and unfinished rows remain unjudged by any certainty rule.
+  for (const weak of [SECONDARY, CONTESTED, INFERRED, PRIMARY]) {
+    assert.deepEqual(errors(row(apathetic, [weak])), [], JSON.stringify(weak));
+  }
+  assert.deepEqual(errors(row(['', ''], [SECONDARY])), []);
+});
+
+test('Certain with inferred-only evidence is a non-blocking warning', () => {
+  const row = (certainty, source) => [
+    { target: 'answer:Q1:answer_text', value: 'Yes', sources: [source] },
+    { target: 'answer:Q1:option_ids', value: [], sources: [] },
+    { target: 'answer:Q1:certainty', value: certainty, sources: [] },
+    { target: 'answer:Q1:tolerance', value: 'Discerning', sources: [] },
+  ];
+  const inferred = { title: 'Inferred from early records', inferred: true };
+  const primary = { title: 'Denominational constitution', url: 'https://example.org/c', strength: 'primary' };
+  const found = checkDenominationItems(row('Certain', inferred)).filter(
+    (f) => f.rule === 'authoring_certainty_inferred_attention',
+  );
+  assert.equal(found.length, 1);
+  assert.equal(found[0].severity, 'warning');
+  assert.equal(found[0].target, 'answer:Q1:certainty');
+  assert.match(found[0].message, /certainty and evidence strength are independent/);
+  assert.deepEqual(
+    checkDenominationItems(row('Certain', primary)).filter(
+      (f) => f.rule === 'authoring_certainty_inferred_attention',
+    ),
+    [],
+  );
+  assert.deepEqual(
+    checkDenominationItems(row('Pretty Sure', inferred)).filter(
+      (f) => f.rule === 'authoring_certainty_inferred_attention',
+    ),
+    [],
+  );
 });
 
 test('applied authoring corpus is free of error-level rule violations (when the local corpus is present)', () => {

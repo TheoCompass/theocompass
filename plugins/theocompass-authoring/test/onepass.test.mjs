@@ -116,7 +116,7 @@ test('inferredTargets: rows whose answer cites an inferred basis, within scope',
   assert.deepEqual(inferredTargets(db, 'DENOM_001', 'standard', (qid) => known.has(qid)).sort(), ['Q_LAZY', 'Q_STANDARD']);
 });
 
-test('validateReply: inferred certainty may be N, L or P but never C; tolerance spans all five tiers; explanation is specific and 10-25 words', () => {
+test('validateReply: inferred certainty may be N, L, P or C; tolerance spans all five tiers; explanation is specific and 10-25 words', () => {
   const questions = new Map([['Q1', { id: 'Q1', options: [{ id: 'Q1_A01' }, { id: 'Q1_A02' }] }]]);
   const targets = { D: ['Q1'] };
   const good = 'Historians reconstruct their general afterlife framework from their strict adherence to Second Temple Judaism and rejection of Pauline theology';
@@ -126,15 +126,15 @@ test('validateReply: inferred certainty may be N, L or P but never C; tolerance 
     ledger: new Map([['Q1', { qid: 'Q1', question: '?', sources: [], inference: good }]]),
   };
   const run = (row) => validateReply({ D: [row] }, ['D'], targets, questions, 'quick', { D: pack });
-  for (const c of ['N', 'L', 'P']) {
+  for (const c of ['N', 'L', 'P', 'C']) {
     assert.equal(run(['Q1', c, 'D', ['Q1_A01'], 'why the body holds this stance', good]).ok, true, 'certainty ' + c + ' should be allowed');
   }
   for (const t of ['S', 'O', 'D', 'H', 'E']) {
-    for (const c of ['N', 'L', 'P']) {
+    for (const c of ['N', 'L', 'P', 'C']) {
       assert.equal(run(['Q1', c, t, ['Q1_A01'], 'why the body holds this stance', good]).ok, true, `inferred ${c} may carry tolerance ${t}`);
     }
   }
-  assert.equal(run(['Q1', 'C', 'D', ['Q1_A01'], 'why the body holds this stance', good]).ok, false, 'Certain is not allowed for inference');
+  assert.equal(run(['Q1', 'C', 'D', ['Q1_A01'], 'why the body holds this stance', good]).ok, true, 'Certain is allowed for a strong inference');
   assert.ok(run(['Q1', 'P', 'D', ['Q1_A01'], 'w', good]).errors.some((e) => /cannot be Certain/.test(e)) === false);
   assert.equal(run(['Q1', 'L', 'D', ['Q1_A01'], 'w', 'Too short']).ok, false, 'short explanation rejected');
   assert.equal(run(['Q1', 'L', 'D', ['Q1_A01'], 'w', 'No attestation for this question in the researched sources — silence inferred']).ok, false, 'silence-inferred / no attestation wording rejected');
@@ -146,7 +146,7 @@ test('validateReply: inferred certainty may be N, L or P but never C; tolerance 
   assert.ok(tooLong.errors.some((e) => /max 25/.test(e)), 'the rejection names the 25-word limit');
 });
 
-test('validateReply + rowToProposals: pack-listed sources make a row sourced (never inferred); C allowed only with primary/strong_secondary', () => {
+test('validateReply + rowToProposals: pack-listed sources make a row sourced (never inferred); C is allowed with any source class', () => {
   const questions = new Map([['Q1', { id: 'Q1', options: [{ id: 'Q1_A01', answer_text: 'Stance one' }, { id: 'Q1_A02', answer_text: 'Stance two' }] }]]);
   const targets = { D: ['Q1'] };
   const catalogue = new Map([
@@ -167,9 +167,11 @@ test('validateReply + rowToProposals: pack-listed sources make a row sourced (ne
   // A sourced row may not carry an inference basis.
   const withBasis = validateReply({ D: [row.slice(0, 5).concat(['They probably reject images because the demiurge is evil.'])] }, ['D'], targets, questions, 'quick', make(['S1']));
   assert.ok(withBasis.errors.some((e) => /must be "—"/.test(e)));
-  // Secondary-only source cannot be Certain.
+  // Secondary-only source may be Certain: source strength does not cap certainty.
   const sec = validateReply({ D: [row] }, ['D'], targets, questions, 'quick', make(['S2']));
-  assert.ok(sec.errors.some((e) => /Certain requires a primary or strong_secondary/.test(e)));
+  assert.equal(sec.ok, true, sec.errors.join('; '));
+  assert.equal(sec.parsed.D[0].c, 'Certain');
+  assert.deepEqual(sec.parsed.D[0].sourceRefs, [{ id: 'S2', citation: 'A secondary summary', url: 'https://example.org/sec', strength: 'secondary' }]);
   // Inferred row must copy the pack's basis verbatim; a reworded basis is rejected.
   const inf = validateReply({ D: [['Q1', 'L', 'D', ['Q1_A01'], 'w', 'A different paraphrase about rejecting the Creator and its rites and oaths.']] }, ['D'], targets, questions, 'quick', make([]));
   assert.ok(inf.errors.some((e) => /must match the pack/.test(e)));

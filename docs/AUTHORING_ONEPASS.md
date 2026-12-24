@@ -1,12 +1,22 @@
 # One-pass denomination authoring (policy + workflow, 2026-12-22)
 
+> **Policy update (2026-12-24): certainty and evidence strength are independent.**
+> Certainty no longer has a source-class cap. An inferred stance may be `Certain`
+> when the contextual case is that strong, and a primary source does not force
+> `Certain`. `source_strength` remains recorded per citation and is shown
+> separately. `Certain` with inferred-only evidence is a non-blocking review
+> warning, never an error. The cap references in dated sections below describe
+> the earlier policy and are retained as historical records. See
+> `docs/DATA_AUTHORING_RULES.md` §3.3.
+
 ## What this fixes
 
 1. **Never neutral by default.** An unanswered row must not fall back to
    silence/midpoint 50. The policy and rule digest now say: primary source →
    solid secondary source → infer the most probable stance from the
-   denomination's context (certainty at most `Leaning`, inferred citation whose
-   title states the basis). Silence is a positive judgement (question does not
+   denomination's context (certainty rated from how strongly that context
+   supports the inference, inferred citation whose title states the basis).
+   Silence is a positive judgement (question does not
    apply, or the tradition rejects its premise) and still needs an explanation.
    Changed: `docs/DATA_AUTHORING_RULES.md` §3.2–3.3,
    `plugins/theocompass-authoring/lib/brief.js` (`DENOMINATION_RULES`,
@@ -184,17 +194,18 @@ Four follow-up issues reported and fixed:
    `"Inferred: …"` prefixes and trailing "no verified source" hedging were
    removed; the inferred chip already names the provenance. `validateReply`
    rejects explanations over 25 words.
-2. **Inference must not lower importance.** Inference caps certainty only. An
-   inferred answer's tolerance — and therefore its public importance — ranges
-   from `Extremely Accepting` (Non-Essential) through `Charitable` and
-   `Discerning` to `Opposed` and `Salvation issue` (Core Dogma) according to
-   the most probable stance. This is stated explicitly in the one-pass prompt,
-   the authoring digest, the data-authoring rules and the provenance comment;
-   the validator accepts every certainty (N/L/P) with every tolerance (E/H/D/O/S)
-   and a test now exercises all 15 combinations. There was no code cap on
-   inferred tolerance; the current 184 inferred quick rows already span all
-   five tiers (Discerning 93, Opposed 63, Salvation issue 21, Charitable 5,
-   Extremely Accepting 2).
+2. **Inference does not set certainty or importance.** An inferred answer's
+   certainty is rated on the strength of the contextual case (`Not Sure` to
+   `Certain`, under the 2026-12-24 policy that removed source-class caps), and
+   its tolerance — and therefore its public importance — ranges from
+   `Extremely Accepting` (Non-Essential) through `Charitable` and `Discerning`
+   to `Opposed` and `Salvation issue` (Core Dogma) according to the most
+   probable stance. This is stated explicitly in the one-pass prompt, the
+   authoring digest and the data-authoring rules; the validator accepts every
+   certainty with every tolerance and a test exercises all 15 combinations.
+   There was no code cap on inferred tolerance; the current 184 inferred quick
+   rows already span all five tiers (Discerning 93, Opposed 63, Salvation issue
+   21, Charitable 5, Extremely Accepting 2).
 3. **Single sources were not collapsible.** `Citation` now renders a collapsed
    `<details>` summary (`1 source` / `N sources`) for every citation, including
    a single one; expanding prints the complete citation text. An inferred-only
@@ -229,7 +240,7 @@ instead of a separate reply file:
   linger. `execute.js` removes stale source references when an answer's cited
   set shrinks, including answered rows that previously carried inferred refs.
 
-### Batch DENOM_011–DENOM_015 (structured packs)
+### Batch DENOM_011–DENOM_015 (structured packs, historical)
 
 150 quick rows (5 × 30): 123 sourced (163 citations) and 27 inferred across 20
 rows; 0 silences. After apply: source_refs total 1,340; per-denomination refs

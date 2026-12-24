@@ -25,20 +25,23 @@ Build packs for the pilot cohort first (3–5 denominations), then extend.
    when the evidence only partially supports the wording or cuts the other way.
 5. **Gaps and open questions** — questions with no written source yet
    (candidates must be marked unverified), contradictory answers, and anything
-   inferred (always `inferred`, which caps certainty at `Leaning`).
+   inferred (always recorded as `inferred`; certainty is rated separately from
+   evidence strength, and inferred stances may range from `Not Sure` to
+   `Certain`).
 
-## Strength rules (short)
+## Strength rules (short; revised 2026-12-24)
 
-| Source strength | What it means | Max certainty |
-|---|---|---|
-| `primary` | The denomination's own official document, or a primary witness | Certain |
-| `strong_secondary` | Settled academic reference / peer-reviewed mainstream scholarship | Certain |
-| `secondary` | Credible secondary source (default for written citations) | Pretty Sure |
-| `contested` | Debated secondary source | Pretty Sure |
-| `inferred` | No written source; the basis is stated in the citation text and URL is empty | Leaning |
+| Source strength | What it means |
+|---|---|
+| `primary` | The denomination's own official document, or a primary witness |
+| `strong_secondary` | Settled academic reference / peer-reviewed mainstream scholarship |
+| `secondary` | Credible secondary source (default for written citations) |
+| `contested` | Debated secondary source |
+| `inferred` | No written source; the basis is stated in the citation text and URL is empty |
 
-A stance may not be stronger than its **strongest** cited source allows. See
-`docs/DATA_AUTHORING_RULES.md` §3.3.
+Evidence strength is recorded per citation and shown separately; it does not
+cap or raise certainty. Certainty is judged independently as how firmly the
+denomination holds the stance. See `docs/DATA_AUTHORING_RULES.md` §3.3.
 
 ## Seed pack
 
@@ -95,8 +98,8 @@ by the one-pass authoring workflow (`scripts/onepass.mjs`):
 - **§2 Source catalogue** — table `| ID | Citation | URL | Strength | Authoritative for |`. Every written source is one row with an `S#` id, a real URL and a strength label.
 - **§3 Question ledger (quick scope)** — table `| Q | Question | Certainty | Tolerance | Option(s) | Sources | Inference basis |`, one row per quick question.
   - `Certainty` is `Certain`, `Pretty Sure`, `Leaning` or `Not Sure`; `Tolerance` is `Discerning`, `Charitable`, `Extremely Accepting`, `Opposed` or `Salvation issue`. `Option(s)` lists the chosen option id(s) from the question bank.
-  - If `Sources` lists catalogue ids (`S1, S3`), the row is **sourced**: the answer is written from those sources, the inference cell is `—`, and the stored citation carries the real URL with no inferred flag. Confidence may be `Certain` only when a listed source is `primary` or `strong_secondary`; a secondary-only row caps at `Pretty Sure`.
-  - If `Sources` is `—`, the row is **inferred**: there is no direct source for that stance, and the inference cell is a specific 10–25-word explanation of WHY from the body's known authorities, practices or rejections. No source id is attached; the stored citation is an inferred basis (no URL, `is_inferred = 1`). Certainty may be `Not Sure`, `Leaning` or `Pretty Sure`, never `Certain`.
+  - If `Sources` lists catalogue ids (`S1, S3`), the row is **sourced**: the answer is written from those sources, the inference cell is `—`, and the stored citation carries the real URL with no inferred flag. Certainty is judged independently from the strength of the case (a listed source need not be `primary` or `strong_secondary` for `Certain`; a secondary-only row is not capped at `Pretty Sure`).
+  - If `Sources` is `—`, the row is **inferred**: there is no direct source for that stance, and the inference cell is a specific 10–25-word explanation of WHY from the body's known authorities, practices or rejections. No source id is attached; the stored citation is an inferred basis (no URL, `is_inferred = 1`). Certainty may be `Not Sure`, `Leaning`, `Pretty Sure` or `Certain`; an inferred stance may be `Certain` when the contextual case is that strong. `Certain` with inferred-only evidence triggers a non-blocking review warning.
   - A row is never both. Inference is not silence: an inferred row still selects an option.
 - **§5 Additional legacy answers** (when present) — non-quick rows that already existed in the public record (for example `GOD_04` on DENOM_011–015). They document the primary source for those visible answers and are outside the one-pass quick prompt and validator.
 

@@ -45,7 +45,6 @@ export {
   CERTAINTY_ORDER,
   isSourceStrength,
   sourceStrengthOf,
-  certaintyCapFor,
   isCitableSource,
   isHttpUrl,
   isIsoDate,
@@ -55,7 +54,7 @@ export { fail, preview, didYouMean, editDistance } from './text.js';
 export {
   AUTHORING_LIMITS,
   TECHNICAL_TERMS,
-  answerCertaintyCapFindings,
+  answerCertaintyEvidenceFindings,
   checkAuthoringItems,
   checkDenominationItems,
   checkDenominationItemFindings,

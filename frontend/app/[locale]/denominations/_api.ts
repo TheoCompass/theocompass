@@ -6,6 +6,7 @@ export interface PublicSource {
   url: string;
   retrieved_at: string;
   is_inferred?: boolean;
+  source_strength?: string;
 }
 export interface PublicStanceSources {
   answer: PublicSource[];

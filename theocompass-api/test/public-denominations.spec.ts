@@ -197,6 +197,7 @@ describe('GET /api/denominations/:id', () => {
           url: 'https://example.com/bfm',
           retrieved_at: '2026-12-01',
           is_inferred: false,
+          source_strength: 'secondary',
         },
       ],
     });
@@ -300,10 +301,10 @@ describe('GET /api/denominations/:id', () => {
     const denomination = body.denomination as Record<string, any>;
     expect(denomination.record_sources).toEqual({
       description: [
-        { citation_text: 'Inferred from early congregational records', description: '', url: '', retrieved_at: '', is_inferred: true },
+        { citation_text: 'Inferred from early congregational records', description: '', url: '', retrieved_at: '', is_inferred: true, source_strength: 'inferred' },
       ],
       founded_year: [
-        { citation_text: 'Early Baptist records', description: '', url: 'https://example.com/founded', retrieved_at: '2026-12-01', is_inferred: false },
+        { citation_text: 'Early Baptist records', description: '', url: 'https://example.com/founded', retrieved_at: '2026-12-01', is_inferred: false, source_strength: 'secondary' },
       ],
     });
 
@@ -311,12 +312,12 @@ describe('GET /api/denominations/:id', () => {
     const god = stances.find((stance) => stance.question_id === 'GOD_01')!;
     expect(god.answer_option_ids).toEqual(['GOD_01_A01']);
     expect(god.question_sources).toEqual([
-      { citation_text: 'A question wording note', description: '', url: 'https://example.com/question', retrieved_at: '2026-12-01', is_inferred: false },
+      { citation_text: 'A question wording note', description: '', url: 'https://example.com/question', retrieved_at: '2026-12-01', is_inferred: false, source_strength: 'secondary' },
     ]);
     expect(god.option_sources).toEqual({
       GOD_01_A01: [
-        { citation_text: 'A trinitarian confession', description: '', url: 'https://example.com/option', retrieved_at: '2026-12-01', is_inferred: false },
-        { citation_text: 'Inferred from the confession wording', description: '', url: '', retrieved_at: '', is_inferred: true },
+        { citation_text: 'A trinitarian confession', description: '', url: 'https://example.com/option', retrieved_at: '2026-12-01', is_inferred: false, source_strength: 'secondary' },
+        { citation_text: 'Inferred from the confession wording', description: '', url: '', retrieved_at: '', is_inferred: true, source_strength: 'inferred' },
       ],
     });
     // An unchosen option's citations never travel with this denomination.
@@ -386,6 +387,7 @@ describe('GET /api/denominations/:id', () => {
           url: '',
           retrieved_at: '',
           is_inferred: true,
+          source_strength: 'inferred',
         },
       ],
     });
@@ -403,6 +405,7 @@ describe('GET /api/denominations/:id', () => {
           url: 'https://example.com/confession',
           retrieved_at: '2026-12-01',
           is_inferred: false,
+          source_strength: 'secondary',
         },
       ],
     });

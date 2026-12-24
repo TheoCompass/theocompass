@@ -65,17 +65,6 @@ export function validateReply(reply, ids, targets, questionsById, scope, packs =
         if (pair !== 'Not Sure+Discerning' && pair !== 'Certain+Opposed') {
           errors.push(`${where} ${qid}: empty opts requires a silence pair (N+D apathetic or C+O hostile), got ${pair}`);
         }
-        if (pair === 'Certain+Opposed' && !sourceRefs.some((s) => s.strength === 'primary' || s.strength === 'strong_secondary')) {
-          errors.push(`${where} ${qid}: hostile silence (C+O) requires a primary or strong_secondary source assigned by the pack`);
-        }
-      } else {
-        if (CERT[c] === 'Certain') {
-          if (sourceRefs.length === 0) {
-            errors.push(`${where} ${qid}: an inferred row (Sources —) cannot be Certain (got Certain) — use c=P (Pretty Sure), c=L (Leaning) or c=N (Not Sure)`);
-          } else if (!sourceRefs.some((s) => s.strength === 'primary' || s.strength === 'strong_secondary')) {
-            errors.push(`${where} ${qid}: Certain requires a primary or strong_secondary source; the pack assigned only ${sourceRefs.map((s) => s.strength).join(', ')} — use c=P or lower`);
-          }
-        }
       }
       normalized.push({ qid, c: CERT[c], t: TOL[t], opts: opts.map(String), why: w, basis: b, sourceRefs, inference: sourceRefs.length === 0 });
     }

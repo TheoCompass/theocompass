@@ -469,7 +469,7 @@ not from the tradition's name.
   same body actually holds or permits both views (see the split rule above),
   not merely the existence of the other view in its wider tradition.
 
-### 3.3 Sources, inference, certainty caps
+### 3.3 Sources, inference, and independent certainty
 
 - **Citations belong to the answer.** Every answered row must be cited: attach
   at least one citable source to the answer's items
@@ -493,7 +493,8 @@ not from the tradition's name.
   catechism, constitution, minutes, official website.
 - **Secondary sources** — surveys, scholarship. They can validate a stance
   where they agree; where scholarship/surveys are contested, the answer is
-  "debated" and its certainty is capped (below).
+  "debated" and the source is recorded as `contested`. Certainty is judged
+  separately (below).
 - **No limit on the number of sources**: add every reliable source, most
   authoritative first.
 - **Order of evidence: primary → solid secondary → inference.** When no primary
@@ -509,16 +510,19 @@ not from the tradition's name.
   Judaism and their rejection of Pauline theology…". A bare citation list,
   "inferred from context", "no attestation" or "silence inferred" is not an
   explanation. Set certainty by how strongly the context supports the
-  inference: `Not Sure`, `Leaning` or `Pretty Sure` (never `Certain` — see the
-  caps below). Always check that the inference is probably a real fact rather
-  than a stereotype; never record a stereotype. **Silence and inference are
+  inference: `Not Sure`, `Leaning`, `Pretty Sure` or `Certain` — an inference
+  can warrant `Certain` when the contextual case is that strong. Always check
+  that the inference is probably a real fact rather than a stereotype; never
+  record a stereotype. **Silence and inference are
   different things:** a silence leaves the answer blank; an inferred stance
   selects an option and is never labelled a silence.
-  **Inference limits certainty only, never importance.** An inferred answer
-  still carries a tolerance, and it may range across the entire importance
-  spectrum according to the most probable stance: from `Extremely Accepting`
-  (non-essential) through `Charitable` and `Discerning` to `Opposed` and
-  `Salvation issue` (core dogma). Do not default inferred rows to one tier.
+  **Inference does not fix certainty or importance.** Rate certainty by how
+  strongly the context supports the stance, and tolerance by how essential
+  the stance is to the body. An inferred answer still carries a tolerance,
+  and it may range across the entire importance spectrum according to the
+  most probable stance: from `Extremely Accepting` (non-essential) through
+  `Charitable` and `Discerning` to `Opposed` and `Salvation issue` (core
+  dogma). Do not default inferred rows to one tier.
   **A probable inferred stance at low certainty is always better than a neutral
   stance.** A midpoint is not neutral: 50 diverges from denominations at the
   poles and converges to denominations at 50, which is not always true. A
@@ -532,42 +536,35 @@ not from the tradition's name.
   the explanation of why the stance was inferred, URL empty, `is_inferred = 1`). See
   [Implementation requirements](#implementation-requirements).
 
-**Certainty caps:**
+**Evidence strength is not certainty.** Certainty is how firmly the
+denomination holds the answer; source strength records how well we can attest
+it. They are independent axes and neither constrains the other:
 
-| Source situation | Maximum certainty |
-| --- | --- |
-| Primary source (official document) | `Certain` |
-| Strong secondary source where scholarship is settled | `Certain` |
-| Credible secondary sources (not settled/strong) | `Pretty Sure` |
-| Debated/contested secondary sources | `Leaning` |
-| Inferred stance (no written source) | `Pretty Sure` — never `Certain`; use `Not Sure` or `Leaning` when the context is weaker |
+- `source_strength` — `primary`, `strong_secondary`, `secondary`, `contested`
+  or `inferred` — is stored per citation in `source_refs.source_strength`
+  (migration `0014_source_refs_strength.sql`) and shown separately in source
+  lists. Written sources saved without a strength default to `secondary`; an
+  inferred basis is always `inferred`.
+- An inferred stance can be `Certain` when the contextual case is that strong;
+  rate the inference itself from `Not Sure` to `Certain` (`Not Sure` for a thin
+  inference, `Leaning` for a reasonable contextual one, `Pretty Sure` for a
+  strong one, `Certain` only when the context genuinely warrants it). A primary
+  source does not automatically make a stance `Certain`, and a secondary or
+  inferred source never caps it.
+- Certainty and tolerance carry no citations of their own; citations belong to
+  the answer (§3.3). Every answer and every silence still needs citable
+  evidence. Silences follow the same independence: a hostile silence
+  (`Certain` + `Opposed`) needs a citable explanation, not a particular source
+  class; an apathetic silence (`Not Sure` + `Discerning`) follows the same
+  evidence rule.
 
-`Not Sure` remains available for weakly supported cases and is the right label
-for a thin inference. An inferred stance is not automatically `Leaning`: rate
-the inference itself — `Not Sure` when plausible but thin, `Leaning` when a
-reasonable contextual inference, `Pretty Sure` when the body's known
-authorities, practices and rejections strongly imply it. It can never be
-`Certain`, which requires a primary or strong secondary written source.
-Contested secondary sources top out at `Leaning`. The caps are
-judged against the sources recorded on the answer (§3.3); certainty and
-tolerance carry no citations of their own. **Silences are judged by the same
-cap:** a hostile silence states `Certain` (with `Opposed`) and therefore needs
-primary or strong secondary evidence; an apathetic silence states `Not Sure`
-(with `Discerning`) and is always within the cap.
-
-**Enforcement (v2).** The plugin enforces the table deterministically as the
-error rule `authoring_certainty_cap` at save time and in §4 preflight: an
-answer whose stated certainty is firmer than its evidence allows is rejected
-until the certainty is lowered or stronger evidence is cited. The evidence
-strength is stored per citation in `source_refs.source_strength` (migration
-`0014_source_refs_strength.sql`), with the vocabulary `primary`,
-`strong_secondary`, `secondary`, `contested` and `inferred`. Written sources
-saved without a strength default to `secondary`; an inferred basis is always
-`inferred` and caps at `Pretty Sure` (so `Not Sure`, `Leaning` and
-`Pretty Sure` are allowed; `Certain` is rejected). Legacy citations that
-carry no recorded strength are left out of the cap judgement until a strength
-is recorded. The strongest cited source sets the cap; `Not Sure` is always
-allowed.
+**Enforcement (v2, revised 2026-12-24).** The former `authoring_certainty_cap`
+error rule is removed: the plugin no longer caps or raises certainty from
+source strength. Source strength is validated as metadata, and
+`authoring_certainty_inferred_attention` is a non-blocking warning shown when
+an answer with only inferred citations states `Certain`, so reviewers can check
+it without rejecting it. Legacy citations without a recorded strength are not
+judged against certainty.
 
 ---
 
@@ -610,10 +607,12 @@ document:
     `answer:<QID>:certainty` or `answer:<QID>:tolerance` are rejected
     (`authoring_answer_label_cited`). Question-content option items are not
     covered by this rule.
-11. Certainty caps against the source type/flag of the answer's citations,
-    applied to answered rows and to silences (hostile silence = `Certain` +
-    `Opposed` needs primary/strong secondary evidence; apathetic silence =
-    `Not Sure` + `Discerning` is always allowed).
+11. Certainty and evidence strength are independent. No certainty cap or
+    source-class rule may reject an answer. `source_strength` is validated as
+    metadata; `Certain` with inferred-only evidence is a non-blocking review
+    warning, never an error. Hostile silence (`Certain` + `Opposed`) and
+    apathetic silence (`Not Sure` + `Discerning`) both require citable evidence
+    but no particular source class.
 12. Denominations: family must be an existing family; founded-year format;
     region 1–4 words; members only for active denominations; description
     length.
