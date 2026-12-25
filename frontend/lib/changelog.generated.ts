@@ -2951,18 +2951,5 @@ export const ENTRIES: ChangelogEntry[] = [
     "merge": false,
     "housekeeping": false,
     "url": "https://github.com/TheoCompass/theocompass/commit/8bf559633b19ff8fcbd74804e2cc289883854b2c"
-  },
-  {
-    "sha": "4c96cbcb5353baee7470998ae23bb2a9380758df",
-    "short": "4c96cbc",
-    "date": "2026-11-27T18:45:32.000Z",
-    "type": "refine",
-    "scope": "quiz",
-    "subject": "keep fallback answers visible as the list recedes",
-    "lead": "Use a real GOD_01 sample in the tutorial, move Context to a quiet inline link, and keep the full answer list visible and clickable beneath a chosen fallback. Shorten the help and multi-select copy, and update the developer docs to describe the receded state.",
-    "tasks": [],
-    "merge": false,
-    "housekeeping": false,
-    "url": "https://github.com/TheoCompass/theocompass/commit/4c96cbcb5353baee7470998ae23bb2a9380758df"
   }
 ];
