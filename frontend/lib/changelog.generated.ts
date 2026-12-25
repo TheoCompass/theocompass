@@ -11,9 +11,22 @@
 import type { ChangelogEntry } from "./changelog";
 
 /** The newest commit's date: "the changelog is current up to here". */
-export const GENERATED_AT = "2026-12-25T18:01:21.000Z";
+export const GENERATED_AT = "2026-12-25T18:55:27.000Z";
 
 export const ENTRIES: ChangelogEntry[] = [
+  {
+    "sha": "671ef4ad988c288df638c7d7d774447153fb0e66",
+    "short": "671ef4a",
+    "date": "2026-12-25T18:55:27.000Z",
+    "type": "test",
+    "scope": "scoring",
+    "subject": "harden invariants and historical regressions",
+    "lead": "Add deterministic fuzz coverage for implicit scoring invariants and parameterized property tests for ten historical bug classes. Guard non-finite effW/weighted totals so malformed certainty/tolerance inputs return finite match percentages.",
+    "tasks": [],
+    "merge": false,
+    "housekeeping": false,
+    "url": "https://github.com/TheoCompass/theocompass/commit/671ef4ad988c288df638c7d7d774447153fb0e66"
+  },
   {
     "sha": "d5118e7446575be7904a97bb39cccc7fbe8a7258",
     "short": "d5118e7",
