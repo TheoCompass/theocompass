@@ -11,9 +11,22 @@
 import type { ChangelogEntry } from "./changelog";
 
 /** The newest commit's date: "the changelog is current up to here". */
-export const GENERATED_AT = "2026-12-25T19:36:10.000Z";
+export const GENERATED_AT = "2026-12-25T20:11:05.000Z";
 
 export const ENTRIES: ChangelogEntry[] = [
+  {
+    "sha": "24150fbbce30b06f9b3d2bf0511603b0ac16d974",
+    "short": "24150fb",
+    "date": "2026-12-25T20:11:05.000Z",
+    "type": "chore",
+    "scope": null,
+    "subject": "enforce agent-facing rules in code",
+    "lead": "",
+    "tasks": [],
+    "merge": false,
+    "housekeeping": true,
+    "url": "https://github.com/TheoCompass/theocompass/commit/24150fbbce30b06f9b3d2bf0511603b0ac16d974"
+  },
   {
     "sha": "c96eaa203d1d2e2dabbf2e846c1327102272adfa",
     "short": "c96eaa2",
