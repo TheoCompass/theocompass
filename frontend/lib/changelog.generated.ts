@@ -11,9 +11,22 @@
 import type { ChangelogEntry } from "./changelog";
 
 /** The newest commit's date: "the changelog is current up to here". */
-export const GENERATED_AT = "2026-12-25T20:11:05.000Z";
+export const GENERATED_AT = "2026-12-25T20:31:53.000Z";
 
 export const ENTRIES: ChangelogEntry[] = [
+  {
+    "sha": "070af35e7a8b82c23f942328a70eeeb8a98da0e8",
+    "short": "070af35",
+    "date": "2026-12-25T20:31:53.000Z",
+    "type": "chore",
+    "scope": null,
+    "subject": "remove redundant comments and legacy palette aliases",
+    "lead": "",
+    "tasks": [],
+    "merge": false,
+    "housekeeping": true,
+    "url": "https://github.com/TheoCompass/theocompass/commit/070af35e7a8b82c23f942328a70eeeb8a98da0e8"
+  },
   {
     "sha": "24150fbbce30b06f9b3d2bf0511603b0ac16d974",
     "short": "24150fb",
