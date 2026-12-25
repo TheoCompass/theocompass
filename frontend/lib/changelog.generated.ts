@@ -11,9 +11,22 @@
 import type { ChangelogEntry } from "./changelog";
 
 /** The newest commit's date: "the changelog is current up to here". */
-export const GENERATED_AT = "2026-12-25T00:28:32.000Z";
+export const GENERATED_AT = "2026-12-25T13:25:45.000Z";
 
 export const ENTRIES: ChangelogEntry[] = [
+  {
+    "sha": "0b9cf933339a9b4be833553310a676d9eca5d6c6",
+    "short": "0b9cf93",
+    "date": "2026-12-25T13:25:45.000Z",
+    "type": "chore",
+    "scope": null,
+    "subject": "restore repository integrity and zero-defect baseline",
+    "lead": "",
+    "tasks": [],
+    "merge": false,
+    "housekeeping": true,
+    "url": "https://github.com/TheoCompass/theocompass/commit/0b9cf933339a9b4be833553310a676d9eca5d6c6"
+  },
   {
     "sha": "e33f00eee9475ccf5258de511192f929ba135a1f",
     "short": "e33f00e",
