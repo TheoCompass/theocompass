@@ -11,9 +11,22 @@
 import type { ChangelogEntry } from "./changelog";
 
 /** The newest commit's date: "the changelog is current up to here". */
-export const GENERATED_AT = "2026-12-25T23:05:42.000Z";
+export const GENERATED_AT = "2026-12-25T23:09:31.000Z";
 
 export const ENTRIES: ChangelogEntry[] = [
+  {
+    "sha": "34524f5e842a4758fc16035a30696f92d4746deb",
+    "short": "34524f5",
+    "date": "2026-12-25T23:09:31.000Z",
+    "type": "fix",
+    "scope": "changelog",
+    "subject": "keep snapshot commits out of the entry window",
+    "lead": "",
+    "tasks": [],
+    "merge": false,
+    "housekeeping": false,
+    "url": "https://github.com/TheoCompass/theocompass/commit/34524f5e842a4758fc16035a30696f92d4746deb"
+  },
   {
     "sha": "cb58ee7eac3352a147f75da32d420793ad6dfe17",
     "short": "cb58ee7",
@@ -3809,18 +3822,5 @@ export const ENTRIES: ChangelogEntry[] = [
     "merge": false,
     "housekeeping": false,
     "url": "https://github.com/TheoCompass/theocompass/commit/2bafc97139c10ca7dacbc3e16f4a87c0b9494e84"
-  },
-  {
-    "sha": "c62aba8cf6889746fb0d7c99819b33e36f1c6731",
-    "short": "c62aba8",
-    "date": "2026-05-02T22:28:12.000Z",
-    "type": "feat",
-    "scope": "results",
-    "subject": "redesign results dashboard with enhanced cards, collapsible fingerprint, and flipped score axes",
-    "lead": "Overhaul of the quiz results page UI/UX: - Redesign DenominationCard and FamilyCard with tier-based left border accents, numbered rank circles, tier badges, aligned trait tags, and expandable divergence bars - Replace flat fingerprint list with categorized collapsible accordion (Theology, Practice, Posture) featuring gradient tracks, lollipop dots, comparison diamonds, gap indicators, and expandable zoom cards - Add collapsible macro-ring summary with semi-circle arc gauges - Add distinctive-views pills and comparison toggle for top match - Clean up Compass Chart and Label Cloud section wrappers with headers - Update Save/Share card with Ko-fi link and Reddit posting link - Add Ko-fi support link and Retake Quiz button to Support card - Flip fingerprint score axes: score 0 now maps to right pole, score 100 to left pole (was the reverse), for intuitive visual alignment - Fix export card labels: left/right pole labels now match their visual positions correctly",
-    "tasks": [],
-    "merge": false,
-    "housekeeping": false,
-    "url": "https://github.com/TheoCompass/theocompass/commit/c62aba8cf6889746fb0d7c99819b33e36f1c6731"
   }
 ];
