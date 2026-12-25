@@ -11,9 +11,22 @@
 import type { ChangelogEntry } from "./changelog";
 
 /** The newest commit's date: "the changelog is current up to here". */
-export const GENERATED_AT = "2026-12-25T16:50:17.000Z";
+export const GENERATED_AT = "2026-12-25T18:01:21.000Z";
 
 export const ENTRIES: ChangelogEntry[] = [
+  {
+    "sha": "d5118e7446575be7904a97bb39cccc7fbe8a7258",
+    "short": "d5118e7",
+    "date": "2026-12-25T18:01:21.000Z",
+    "type": "feat",
+    "scope": "sources",
+    "subject": "clarify evidence basis labels",
+    "lead": "",
+    "tasks": [],
+    "merge": false,
+    "housekeeping": false,
+    "url": "https://github.com/TheoCompass/theocompass/commit/d5118e7446575be7904a97bb39cccc7fbe8a7258"
+  },
   {
     "sha": "ea9bd505e6cb68f54855fbfbbd8b94d677618e7c",
     "short": "ea9bd50",
