@@ -11,9 +11,22 @@
 import type { ChangelogEntry } from "./changelog";
 
 /** The newest commit's date: "the changelog is current up to here". */
-export const GENERATED_AT = "2026-12-25T18:55:27.000Z";
+export const GENERATED_AT = "2026-12-25T19:05:53.000Z";
 
 export const ENTRIES: ChangelogEntry[] = [
+  {
+    "sha": "2df270fef91ea498a7733c0bfd3c0d8b767cc647",
+    "short": "2df270f",
+    "date": "2026-12-25T19:05:53.000Z",
+    "type": "chore",
+    "scope": "hooks",
+    "subject": "refresh changelog snapshot automatically on commit",
+    "lead": "Track a post-commit hook that regenerates the changelog snapshot and records it as a follow-up chore(changelog) commit, with a pre-push safety net for merge/rebase commits. Add --strict to the generator so the hooks never commit a partial snapshot when GitHub or git history is unavailable.",
+    "tasks": [],
+    "merge": false,
+    "housekeeping": true,
+    "url": "https://github.com/TheoCompass/theocompass/commit/2df270fef91ea498a7733c0bfd3c0d8b767cc647"
+  },
   {
     "sha": "671ef4ad988c288df638c7d7d774447153fb0e66",
     "short": "671ef4a",
