@@ -11,9 +11,11 @@
     "data:check": "python3 scripts/generate_sql_seed.py --check-only && python3 scripts/test_seed_axes.py && python3 scripts/test_roadmap_seed.py",
     "check:admin-guards": "python3 scripts/check_admin_guards.py",
     "check:axis-source": "python3 scripts/check_axis_single_source.py",
+    "check:comments": "node scripts/check_comments.mjs",
     "data:export-check": "python3 scripts/check_export_roundtrip.py",
     "data:evaluate": "node scripts/evaluate_data_changes.js",
     "test:data-eval": "node --test scripts/test-data-eval.test.mjs",
+    "test:comment-hygiene": "node --test scripts/test-comment-hygiene.test.mjs",
     "test:agent-context": "node --test scripts/test-agent-context.test.mjs",
     "check:agent-context": "node --test scripts/test-agent-context.test.mjs",
     "masters:export": "python3 scripts/export_masters.py"

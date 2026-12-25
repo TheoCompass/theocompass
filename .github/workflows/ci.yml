@@ -101,6 +101,8 @@ jobs:
         with:
           node-version: 24
       - run: node --test scripts/test-agent-context.test.mjs
+      - run: npm run test:comment-hygiene
+      - run: npm run check:comments
 
   frontend-build:
     name: Frontend / next build

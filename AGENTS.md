@@ -32,6 +32,17 @@ unsure, it is non-trivial. If the plan grows past it, stop and re-plan.
   independent fresh-session review of only the brief, diff, and acceptance
   criteria; include its findings verbatim. Otherwise mark it `UNVERIFIED`.
 
+## Code comments
+
+Comment the why, not the what. Write a comment only to preserve a non-obvious
+invariant, constraint, historical bug, domain/math detail, or required tool
+directive. Do not add comments that restate the next line, label a section, or
+narrate obvious control flow; use clearer names or structure instead. Never
+delete compiler/lint directives or headers required by tests. Remove references
+to retired routes, scripts, or layouts. Do not impose a numeric comment budget
+or ban words such as TODO, FIXME, or legacy; fixtures and useful history may use
+them. `npm run check:comments` enforces the high-confidence stale-reference cases.
+
 ## Safety and one-way doors
 
 Never weaken the current permission mode, approval policy, or sandbox. Do not
