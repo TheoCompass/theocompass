@@ -486,22 +486,28 @@ not from the tradition's name.
   other views) and share the evidence recorded on the answer. Never attach
   `sources` to `answer:<QID>:certainty` or `answer:<QID>:tolerance`; stored
   citations for a denomination answer use only the `answer` field.
-- **A primary source is required to validate the data.** Every source is
-  treated the same way: primary > secondary > inference + inferred flag.
-  Primary is always preferred.
-- **Primary sources** — official denominational documents: confession,
-  catechism, constitution, minutes, official website.
-- **Secondary sources** — surveys, scholarship. They can validate a stance
-  where they agree; where scholarship/surveys are contested, the answer is
-  "debated" and the source is recorded as `contested`. Certainty is judged
-  separately (below).
+- **Every answer needs an evidence basis.** This records how we know the
+  answer, not how important the belief is; certainty is judged separately
+  (below). Prefer an official denominational document when stating what the
+  body officially teaches; use outside scholarship for historical claims and
+  matters the body itself does not address.
+- **Official denominational document** (`primary`) — confession, catechism,
+  constitution, minutes, official website. It states the body's own position,
+  not an independent verdict on it.
+- **Settled scholarship** (`strong_secondary`) — independent scholarship in
+  broad agreement on the point.
+- **Credible outside source** (`secondary`) — surveys, reference works,
+  reporting, and scholarship. These can validate a stance where they agree;
+  where scholarship or surveys disagree, the answer is "debated" and the
+  source is recorded as **Contested scholarship** (`contested`).
 - **No limit on the number of sources**: add every reliable source, most
-  authoritative first.
-- **Order of evidence: primary → solid secondary → inference.** When no primary
-  source is found, first seek a solid secondary source (settled scholarship,
-  reference works, surveys). If none supports a stance, infer the most probable
-  stance from the denomination's context: family, founding setting, accepted
-  authorities, practices and what it explicitly rejects. Attach an inferred
+  directly relevant first.
+- **Choosing the basis.** For what the body officially teaches, an official
+  document is the direct basis. Otherwise seek settled scholarship, then a
+  credible outside source (reference work, survey, reporting). If none
+  supports a stance, infer the most probable stance from the denomination's
+  context: family, founding setting, accepted authorities, practices and what
+  it explicitly rejects. Attach an inferred
   citation (`{title, inferred: true}`) whose title is a **specific
   explanation of why** the stance is inferred: a concise complete sentence
   (10–25 words) naming the concrete belief, practice, authority or rejection of this
@@ -536,15 +542,18 @@ not from the tradition's name.
   the explanation of why the stance was inferred, URL empty, `is_inferred = 1`). See
   [Implementation requirements](#implementation-requirements).
 
-**Evidence strength is not certainty.** Certainty is how firmly the
-denomination holds the answer; source strength records how well we can attest
-it. They are independent axes and neither constrains the other:
+**Evidence basis is not certainty or importance.** Certainty is how firmly the
+denomination holds the answer; evidence basis records how we know it. They are
+independent axes and neither constrains the other:
 
-- `source_strength` — `primary`, `strong_secondary`, `secondary`, `contested`
-  or `inferred` — is stored per citation in `source_refs.source_strength`
-  (migration `0014_source_refs_strength.sql`) and shown separately in source
-  lists. Written sources saved without a strength default to `secondary`; an
-  inferred basis is always `inferred`.
+- `source_strength` — displayed as **Evidence basis**; stored codes are
+  `primary`, `strong_secondary`, `secondary`, `contested` or `inferred` — is
+  stored per citation in `source_refs.source_strength` (migration
+  `0014_source_refs_strength.sql`) and shown separately in source lists.
+  Display names are **Official document**, **Settled scholarship**,
+  **Credible outside source**, **Contested scholarship**, and **Inferred
+  basis (no written source)**. Written sources saved without a value default
+  to `secondary`; an inferred basis is always `inferred`.
 - An inferred stance can be `Certain` when the contextual case is that strong;
   rate the inference itself from `Not Sure` to `Certain` (`Not Sure` for a thin
   inference, `Leaning` for a reasonable contextual one, `Pretty Sure` for a
@@ -560,7 +569,7 @@ it. They are independent axes and neither constrains the other:
 
 **Enforcement (v2, revised 2026-12-24).** The former `authoring_certainty_cap`
 error rule is removed: the plugin no longer caps or raises certainty from
-source strength. Source strength is validated as metadata, and
+evidence basis. The basis is validated as metadata, and
 `authoring_certainty_inferred_attention` is a non-blocking warning shown when
 an answer with only inferred citations states `Certain`, so reviewers can check
 it without rejecting it. Legacy citations without a recorded strength are not
@@ -607,7 +616,7 @@ document:
     `answer:<QID>:certainty` or `answer:<QID>:tolerance` are rejected
     (`authoring_answer_label_cited`). Question-content option items are not
     covered by this rule.
-11. Certainty and evidence strength are independent. No certainty cap or
+11. Certainty and evidence basis are independent. No certainty cap or
     source-class rule may reject an answer. `source_strength` is validated as
     metadata; `Certain` with inferred-only evidence is a non-blocking review
     warning, never an error. Hostile silence (`Certain` + `Opposed`) and

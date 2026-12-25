@@ -198,7 +198,7 @@ export function SourcesPanel({
     try {
       await updateSourceRef(code, id, { source_strength: value });
       await refresh();
-      setNotice("Source strength updated.");
+      setNotice("Evidence basis updated.");
     } catch (caught: unknown) {
       fail(caught);
     } finally {
@@ -211,6 +211,9 @@ export function SourcesPanel({
         <h3 className="meta">Sources</h3>
         <span className="num text-micro text-ink-muted">{sources.length}</span>
       </div>
+      <p className="mt-1 text-micro text-ink-muted">
+        Evidence basis says how we know this, not how important the belief is.
+      </p>
 
       {loading ? <p className="mt-2 text-meta text-ink-muted">Loading sources…</p> : null}
       {loadError !== null ? (

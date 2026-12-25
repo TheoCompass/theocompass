@@ -49,11 +49,11 @@ export const SOURCE_STRENGTHS = Object.freeze([
   'inferred',
 ]);
 export const SOURCE_STRENGTH_LABELS = Object.freeze({
-  primary: 'Primary (official denominational document)',
-  strong_secondary: 'Strong secondary (scholarship settled)',
-  secondary: 'Credible secondary',
-  contested: 'Contested secondary',
-  inferred: 'Inferred (no written source)',
+  primary: 'Official denominational document',
+  strong_secondary: 'Settled scholarship',
+  secondary: 'Credible outside source',
+  contested: 'Contested scholarship',
+  inferred: 'Inferred basis (no written source)',
 });
 export const CERTAINTY_ORDER = Object.freeze(['Certain', 'Pretty Sure', 'Leaning', 'Not Sure']);
 export function isSourceStrength(value) {

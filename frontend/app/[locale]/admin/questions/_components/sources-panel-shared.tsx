@@ -95,19 +95,21 @@ function SourceRow({
         <p className="flex flex-wrap items-center gap-2 text-control leading-snug text-ink">
           <span>{display.primary}</span>
           <span
-            className="meta rounded-card border border-rule px-1.5 py-0.5 text-ink-muted"
+            className={`meta rounded-card border px-1.5 py-0.5 text-ink-muted ${
+              source.is_inferred === 1 ? "border-dashed border-rule" : "border-rule"
+            }`}
             data-testid={`admin-source-strength-badge-${source.id}`}
             title={
               source.is_inferred === 1
-                ? "Inferred basis — no written source; provenance is separate from certainty"
-                : `Evidence strength: ${SOURCE_STRENGTH_SHORT[strength] ?? strength}`
+                ? "Evidence basis: Inferred basis — no written source; says how we know this, not how important the belief is"
+                : `Evidence basis: ${SOURCE_STRENGTH_SHORT[strength] ?? strength} — how we know this, not how important the belief is`
             }
           >
             {SOURCE_STRENGTH_SHORT[strength] ?? strength}
           </span>
           {source.is_inferred === 1 ? null : (
             <select
-              aria-label={`Evidence strength for ${source.citation_text}`}
+              aria-label={`Evidence basis for ${source.citation_text}`}
               className="field bg-paper px-2 py-0.5 text-micro text-ink"
               value={writtenStrength(source)}
               disabled={updatingStrengthId !== null || deletingId !== null}

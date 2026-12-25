@@ -2,10 +2,10 @@ import { BookOpen } from "lucide-react";
 import { isInferredSource, sourceDisplay } from "../../../../lib/source-display";
 import type { PublicSource } from "../_api";
 const STRENGTH_LABEL: Record<string, string> = {
-  primary: "Primary",
-  strong_secondary: "Strong secondary",
-  secondary: "Secondary",
-  contested: "Contested",
+  primary: "Official document",
+  strong_secondary: "Settled scholarship",
+  secondary: "Credible outside source",
+  contested: "Contested scholarship",
 };
 export function isHttpUrl(url: string): boolean {
   return url.startsWith("http://") || url.startsWith("https://");
@@ -21,10 +21,10 @@ export function SourceAnchor({ source, label }: { source: PublicSource; label?: 
         <span className="min-w-0 break-words">{primary}</span>
         {inferred && (
           <span
-            className="meta shrink-0 rounded-card border border-rule px-1.5 py-[0.05rem] text-ink-soft"
-            title="Inferred — no direct written source; the text is the rationale for the inferred stance"
+            className="meta shrink-0 rounded-card border border-dashed border-rule px-1.5 py-[0.05rem] text-ink-soft"
+            title="Evidence basis: Inferred basis — no written source; the text is the rationale for the inferred stance"
           >
-            Inferred
+            Inferred basis
           </span>
         )}
       </span>
@@ -62,13 +62,16 @@ export function Citation({
         {countLabel}
         {allInferred && (
           <span
-            className="meta shrink-0 rounded-card border border-rule px-1.5 py-[0.05rem] text-ink-soft"
-            title="Inferred — no direct written source; the text explains why this stance was inferred"
+            className="meta shrink-0 rounded-card border border-dashed border-rule px-1.5 py-[0.05rem] text-ink-soft"
+            title="Inferred basis — no written source; the text explains why this stance was inferred"
           >
-            Inferred
+            Inferred basis
           </span>
         )}
       </summary>
+      <p className="mt-1 text-micro text-ink-soft">
+        Evidence basis — how we know this, not how important the belief is.
+      </p>
       <ul className="mt-1 space-y-1 border-l border-rule pl-3">
         {sources.map((source, index) => {
           const { secondary } = sourceDisplay(source);
@@ -81,7 +84,7 @@ export function Citation({
               {strength !== null ? (
                 <span
                   className="meta ml-1.5 inline-block shrink-0 rounded-card border border-rule px-1.5 py-[0.05rem] align-baseline text-ink-soft"
-                  title="Evidence strength — independent of certainty"
+                  title="Evidence basis — how we know this, not how important the belief is; independent of certainty"
                 >
                   {strength}
                 </span>

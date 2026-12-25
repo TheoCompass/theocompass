@@ -85,7 +85,7 @@ export function AddCitationForm({
         </div>
         <div>
           <label className={FIELD_LABEL} htmlFor={`${uid}-strength`}>
-            Evidence strength
+            Evidence basis
           </label>
           <select
             id={`${uid}-strength`}
@@ -97,7 +97,7 @@ export function AddCitationForm({
             onChange={(event) => setStrength(event.target.value as WrittenSourceStrength)}
           >
             {inferred ? (
-              <option value="inferred">Inferred — no written source</option>
+              <option value="inferred">Inferred basis — no written source</option>
             ) : (
               SOURCE_STRENGTH_OPTIONS.map((option) => (
                 <option key={option.value} value={option.value}>
@@ -107,9 +107,8 @@ export function AddCitationForm({
             )}
           </select>
           <p id={`${uid}-strength-hint`} className="mt-1 text-micro text-ink-muted">
-            {inferred
-              ? "Inferred provenance is recorded separately and does not cap certainty."
-              : "Evidence strength is recorded separately and does not cap certainty (§3.3)."}
+            How we know this — not how important the belief is; recorded separately from certainty
+            (§3.3).
           </p>
         </div>
         <div>

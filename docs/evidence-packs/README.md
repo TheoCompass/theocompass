@@ -11,37 +11,39 @@ Build packs for the pilot cohort first (3–5 denominations), then extend.
 
 1. **Identity card** — name, family, founded year, region of origin, estimated
    members, active status, and where the official self-description lives.
-2. **Official / primary sources** — the confessions, catechisms, church
+2. **Official denominational documents** — the confessions, catechisms, church
    constitutions, official websites, or primary historical witnesses that speak
    for this denomination. For each: title, edition/date, URL, retrieval date,
    and what it is authoritative for.
-3. **Secondary sources** — scholarly reference works, with a strength label from
-   the §3.3 vocabulary (`primary`, `strong_secondary`, `secondary`, `contested`,
-   `inferred`). Only written sources with a URL belong in the evidence column.
+3. **Outside scholarship and reference works** — with an evidence basis label
+   from the §3.3 vocabulary (`primary`, `strong_secondary`, `secondary`,
+   `contested`, `inferred`). Only written sources with a URL belong in the
+   evidence column.
 4. **Question ledger** — one row per quick-mode question (30 for `quick`):
    question id and short text, the proposed answer (option id + one-line
    summary), certainty, tolerance, the supporting loci (confession chapter /
-   paragraph / scripture), assessed **source strength**, and a researcher note
+   paragraph / scripture), assessed **evidence basis**, and a researcher note
    when the evidence only partially supports the wording or cuts the other way.
 5. **Gaps and open questions** — questions with no written source yet
    (candidates must be marked unverified), contradictory answers, and anything
    inferred (always recorded as `inferred`; certainty is rated separately from
-   evidence strength, and inferred stances may range from `Not Sure` to
+   evidence basis, and inferred stances may range from `Not Sure` to
    `Certain`).
 
-## Strength rules (short; revised 2026-12-24)
+## Evidence basis rules (short; revised 2026-12-24)
 
-| Source strength | What it means |
-|---|---|
-| `primary` | The denomination's own official document, or a primary witness |
-| `strong_secondary` | Settled academic reference / peer-reviewed mainstream scholarship |
-| `secondary` | Credible secondary source (default for written citations) |
-| `contested` | Debated secondary source |
-| `inferred` | No written source; the basis is stated in the citation text and URL is empty |
+| Stored code | Display name | What it means |
+|---|---|---|
+| `primary` | Official document | The denomination's own official document, or a primary witness |
+| `strong_secondary` | Settled scholarship | Settled academic reference / peer-reviewed mainstream scholarship |
+| `secondary` | Credible outside source | Credible secondary source (default for written citations) |
+| `contested` | Contested scholarship | Debated secondary source |
+| `inferred` | Inferred basis | No written source; the basis is stated in the citation text and URL is empty |
 
-Evidence strength is recorded per citation and shown separately; it does not
-cap or raise certainty. Certainty is judged independently as how firmly the
-denomination holds the stance. See `docs/DATA_AUTHORING_RULES.md` §3.3.
+Evidence basis is recorded per citation and shown separately; it says how we
+know the answer, not how important the belief is, and it does not cap or raise
+certainty. Certainty is judged independently as how firmly the denomination
+holds the stance. See `docs/DATA_AUTHORING_RULES.md` §3.3.
 
 ## Seed pack
 

@@ -22,17 +22,17 @@ export const WRITTEN_SOURCE_STRENGTHS = [
 export type WrittenSourceStrength = (typeof WRITTEN_SOURCE_STRENGTHS)[number];
 export type SourceStrength = WrittenSourceStrength | "inferred";
 export const SOURCE_STRENGTH_SHORT: Record<SourceStrength, string> = {
-  primary: "Primary",
-  strong_secondary: "Strong secondary",
-  secondary: "Secondary",
-  contested: "Contested",
-  inferred: "Inferred",
+  primary: "Official document",
+  strong_secondary: "Settled scholarship",
+  secondary: "Credible outside source",
+  contested: "Contested scholarship",
+  inferred: "Inferred basis",
 };
 export const SOURCE_STRENGTH_OPTIONS: Array<{ value: WrittenSourceStrength; label: string }> = [
-  { value: "primary", label: "Primary — official document" },
-  { value: "strong_secondary", label: "Strong secondary — settled scholarship" },
-  { value: "secondary", label: "Secondary — credible source (default)" },
-  { value: "contested", label: "Contested — debated secondary source" },
+  { value: "primary", label: "Official denominational document" },
+  { value: "strong_secondary", label: "Settled scholarship" },
+  { value: "secondary", label: "Credible outside source (default)" },
+  { value: "contested", label: "Contested scholarship" },
 ];
 export interface SourceRefList {
   ok: boolean;
