@@ -2951,18 +2951,5 @@ export const ENTRIES: ChangelogEntry[] = [
     "merge": false,
     "housekeeping": false,
     "url": "https://github.com/TheoCompass/theocompass/commit/4c96cbcb5353baee7470998ae23bb2a9380758df"
-  },
-  {
-    "sha": "cdee554d60906e1b5984639604a3a76a7830fa88",
-    "short": "cdee554",
-    "date": "2026-11-23T15:48:15.000Z",
-    "type": "refactor",
-    "scope": "feedback",
-    "subject": "ask only for the closest denomination, and read its tradition",
-    "lead": "The card asked two questions about the same match -- which family, then which church inside it -- and coupled them: a family that did not contain the chosen church dropped the church, so a mis-picked family turned an answerable question into an unanswerable one. The second box also only fired for readers whose church was missing, and the denomination question now answers itself for them, so it was collecting a fact the card already held from the people least able to spare a tap.",
-    "tasks": [],
-    "merge": false,
-    "housekeeping": false,
-    "url": "https://github.com/TheoCompass/theocompass/commit/cdee554d60906e1b5984639604a3a76a7830fa88"
   }
 ];
