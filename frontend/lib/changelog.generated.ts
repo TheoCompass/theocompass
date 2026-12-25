@@ -11,9 +11,22 @@
 import type { ChangelogEntry } from "./changelog";
 
 /** The newest commit's date: "the changelog is current up to here". */
-export const GENERATED_AT = "2026-12-25T21:47:51.000Z";
+export const GENERATED_AT = "2026-12-25T23:01:02.000Z";
 
 export const ENTRIES: ChangelogEntry[] = [
+  {
+    "sha": "bd4f848d7deeb4652f6c85dc01c0ad3a5ffd4fb2",
+    "short": "bd4f848",
+    "date": "2026-12-25T23:01:02.000Z",
+    "type": "feat",
+    "scope": null,
+    "subject": "email founding-member updates from the moderator page",
+    "lead": "Adds admin-only campaign creation and batched delivery through the BROADCAST_EMAIL Cloudflare Email Sending binding, per-recipient tracking with retry, and one-click unsubscribe links. The moderator page gains a composer with confirmation, progress, history and failure details.",
+    "tasks": [],
+    "merge": false,
+    "housekeeping": false,
+    "url": "https://github.com/TheoCompass/theocompass/commit/bd4f848d7deeb4652f6c85dc01c0ad3a5ffd4fb2"
+  },
   {
     "sha": "1ad63ea435592a7bd7e50a18a488a420c7281f27",
     "short": "1ad63ea",

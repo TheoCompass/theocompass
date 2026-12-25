@@ -8,9 +8,9 @@
 import type { LatestCommit } from "./changelog";
 
 export const CHANGELOG_SUMMARY = {
-  "last7d": 80,
-  "last30d": 211,
-  "latest": "2026-12-25T21:47:51.000Z"
+  "last7d": 76,
+  "last30d": 212,
+  "latest": "2026-12-25T23:01:02.000Z"
 };
 
 export const LATEST_BY_TASK: Partial<Record<string, LatestCommit>> = {};
