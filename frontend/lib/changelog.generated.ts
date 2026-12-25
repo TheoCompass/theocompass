@@ -11,9 +11,22 @@
 import type { ChangelogEntry } from "./changelog";
 
 /** The newest commit's date: "the changelog is current up to here". */
-export const GENERATED_AT = "2026-12-25T14:03:36.000Z";
+export const GENERATED_AT = "2026-12-25T14:05:34.000Z";
 
 export const ENTRIES: ChangelogEntry[] = [
+  {
+    "sha": "0277fcaeae420b0379fdb80f876747029351ee06",
+    "short": "0277fca",
+    "date": "2026-12-25T14:05:34.000Z",
+    "type": "ci",
+    "scope": null,
+    "subject": "overlap pandas install with fixture generation",
+    "lead": "",
+    "tasks": [],
+    "merge": false,
+    "housekeeping": true,
+    "url": "https://github.com/TheoCompass/theocompass/commit/0277fcaeae420b0379fdb80f876747029351ee06"
+  },
   {
     "sha": "157189b09b60d247f31c38374bf341c19231714a",
     "short": "157189b",
