@@ -5,7 +5,7 @@
   "id": "DENOM_001",
   "title": "Gold standard — DENOM_001 quick scope (profile, 30 answers, stances)",
   "status": "reviewed-gold",
-  "provenance": "Derived from the applied quick review of DENOM_001 after the source audit docs/audits/2026-12-22-denom001-source-audit.md (commit 81464fe + follow-up citation cleanup in v2 commit 5b2a1c1). Every item was reviewed item by item; all 127 decisions were implement.",
+  "provenance": "Derived from the applied quick review of DENOM_001 after the source audit docs/audits/audit-artifacts.tar.gz (member audits/2026-12-22-denom001-source-audit.md) (commit 81464fe + follow-up citation cleanup in v2 commit 5b2a1c1). Every item was reviewed item by item; all 127 decisions were implement.",
   "frozenAt": "2026-12-22",
   "items": [
     {

@@ -2,7 +2,7 @@
 
 Date: 2026-12-24
 Status: pilot complete; findings informed the full review. Final labels were applied to local D1 and the master TSV in commit `a88ba52`.
-Artifacts: `pilot_summary.json` (machine-readable), `_generated_tables.md`, `ratings/`. Review packets were not retained; regenerate them with `python3 scripts/certainty_review_pilot_packets.py`.
+Artifacts: `pilot_summary.json` (machine-readable), `_generated_tables.md`, `ratings_certainty.jsonl`, and `ratings_evidence.jsonl` — all inside `../audit-artifacts.tar.gz` (extraction instructions in [docs/README.md](../../README.md#audit-artifacts)). Rubrics: [Certainty](../rubrics/RUBRIC_CERTAINTY.md) and [Evidence](../rubrics/RUBRIC_EVIDENCE.md). Review packets were not retained; regenerate them with `python3 scripts/certainty_review_pilot_packets.py`.
 
 ## What was tested
 

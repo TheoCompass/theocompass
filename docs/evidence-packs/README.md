@@ -46,7 +46,7 @@ denomination holds the stance. See `docs/DATA_AUTHORING_RULES.md` §3.3.
 ## Seed pack
 
 - [DENOM_001 — The Apostolic Church (Early Church)](DENOM_001.md): built from
-  `docs/audits/2026-12-22-denom001-source-audit.md` after source verification
+  `docs/audits/audit-artifacts.tar.gz` (member `audits/2026-12-22-denom001-source-audit.md`) after source verification
   and the citation cleanup applied on 2026-12-22. Status: **audited sample**.
 
 ## Pilot cohort (quick scope, researched 2026-12-22)
@@ -64,7 +64,7 @@ These packs are a **source ledger for review, not corrections**: answers,
 certainty and tolerance columns were left unchanged. Each pack's §4 lists the
 wording that outruns or conflicts with the official sources. The cross-cutting
 findings (composite answer cells, over-strong certainty, misapplied loci) are
-summarised in `docs/AUTHORING_PILOT.md`.
+summarised in `docs/AUTHORING_GUIDE.md#pilot-report`.
 
 After batch 13, 44 denominations have packs (DENOM_001–040 plus the four
 remaining pilot packs 068, 102, 144 and 153); the remaining 190 still need
@@ -124,4 +124,4 @@ workers and all passed the one-pass `save --dry-run` validator.
 - **§5 Additional legacy answers** documents the two non-quick rows per
   denomination (`CHR_13`, `GOD_04`); they were outside quick scope and left
   unchanged.
-- Batch report: `docs/AUTHORING_BATCH_11.md`.
+- Batch report: `docs/AUTHORING_HISTORY.md#batch-11`.

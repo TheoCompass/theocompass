@@ -360,7 +360,7 @@ touch a real admin API or database.
   answer's co-cited evidence as context (there is no certainty cap since
   2026-12-24); tolerance items carry the co-evidence. Rationale, attention
   score, comment, decision and auto flags are stripped. See
-  `docs/AUTHORING_VERIFIER.md` for the workflow and verdict format.
+  `docs/AUTHORING_GUIDE.md#verifier` for the workflow and verdict format.
 - **Verdict scoring:** `node scripts/verifier-packet.mjs <taskKey> --apply
   <verdicts.json>` compares the fresh verifier's implement / not_implement
   verdicts with the recorded review decisions and prints agreement and every
@@ -375,7 +375,7 @@ touch a real admin API or database.
 Tests: `test/gold.test.mjs` covers the gold fixture, scoring and the blind
 verification packet/verdict scoring.
 
-Docs: `docs/AUTHORING_VERIFIER.md` documents the cap-aware packet semantics and the first blind run finding.
+Docs: `docs/AUTHORING_GUIDE.md#verifier` records the historic cap-aware packet semantics and the first blind-run finding.
 
 ## Cost round: per-question evidence excerpts
 

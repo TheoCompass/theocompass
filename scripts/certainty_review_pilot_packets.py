@@ -18,6 +18,8 @@ import json
 import sqlite3
 from pathlib import Path
 
+from certainty_review_archive import ensure_review_docs, load_ratings
+
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_DB = (
@@ -25,7 +27,7 @@ DEFAULT_DB = (
     / "theocompass-api/.wrangler/state/v3/d1/miniflare-D1DatabaseObject"
     / "a4b154f275a5cc440041f7e1f696fc3cc7d291d84640eec28d1fdd356ab1cab4.sqlite"
 )
-DEFAULT_OUT = ROOT / "docs/audits/2026-12-24-certainty-review-pilot"
+DEFAULT_OUT = ensure_review_docs() / "audits/2026-12-24-certainty-review-pilot"
 
 PILOT_IDS = [
     "DENOM_190",
@@ -193,7 +195,7 @@ def evidence_packet(denom_id: str, profile: dict, items: list[dict]) -> str:
         "",
         "**Role:** Evidence Assessor · **Reviewer label:** `r1` · **Pilot v1 · 2026-12-24**",
         "",
-        "Read `RUBRIC_EVIDENCE.md` before rating. Judge only whether the recorded",
+        "Read `docs/audits/rubrics/RUBRIC_EVIDENCE.md` (relative to the repo root) before rating. Judge only whether the recorded",
         "citations support the recorded answer. Do not rate certainty or tolerance.",
         "Do not read other packets, ratings, D1, the TSV masters, or the web.",
         "",
@@ -231,7 +233,7 @@ def certainty_packet(
         "",
         "**Role:** Certainty Reviewer · **Reviewer label:** `r1` · **Pilot v1 · 2026-12-24**",
         "",
-        "Read `RUBRIC_CERTAINTY.md` before rating. Rate only how firmly the",
+        "Read `docs/audits/rubrics/RUBRIC_CERTAINTY.md` (relative to the repo root) before rating. Rate only how firmly the",
         "denomination holds the recorded answer. Do not rate tolerance. Blank-answer",
         "rows are excluded; do not add them. Do not read other packets, ratings, D1,",
         "the TSV masters, or the web.",

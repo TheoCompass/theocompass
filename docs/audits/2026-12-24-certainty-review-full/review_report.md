@@ -2,13 +2,13 @@
 
 **Status: final labels applied to local D1 and the master TSV in commit `a88ba52`.** Precomputed outputs and the SQL seed were regenerated locally; nothing was pushed or deployed.
 
-This review asks two separate questions for every quick-mode answer: how strong is the cited support behind it, and how firmly does the denomination itself hold the position. It covers all **230 denominations × 30 questions**. The full machine tables and per-denomination breakdown are in [`_generated_tables.md`](_generated_tables.md), and the structured results are in [`review_summary.json`](review_summary.json).
+This review asks two separate questions for every quick-mode answer: how strong is the cited support behind it, and how firmly does the denomination itself hold the position. It covers all **230 denominations × 30 questions**. The full machine tables and per-denomination breakdown (`_generated_tables.md`) and the structured results (`review_summary.json`) are inside the audit archive (see Artifacts below).
 
 ## Scope and method
 
 - **Evidence quality (0–4)** was rated for all **6,900** quick-mode rows by one independent rater per denomination. **Certainty** was rated on the four-label scale (`Not Sure`, `Leaning`, `Pretty Sure`, `Certain`) for the **6,876** answered rows; the **24 blank/silence rows** were excluded from certainty scoring and scored only for evidence quality.
 - Raters were blinded to the stored certainty label, evidence source-strength metadata, and inference flag. Each rater read only the shared rubric and its own denomination packet. Rationale and flags were recorded for every item.
-- **30 denominations (13.0%)** were independently rated a second time (r1 vs r2) to estimate reliability. The set is 20 randomly stratified across evidence-mean quartiles plus 10 targeted low-evidence/inferred-heavy cases (seed `20261224`); see [`r2_selection.json`](r2_selection.json).
+- **30 denominations (13.0%)** were independently rated a second time (r1 vs r2) to estimate reliability. The set is 20 randomly stratified across evidence-mean quartiles plus 10 targeted low-evidence/inferred-heavy cases (seed `20261224`); see `r2_selection.json` (in the audit archive).
 - All 460 r1 files and 60 r2 files parsed and matched the packet item counts. The analyzer reported **0 validation warnings** after canonicalizing 14 raw `partial_supports` spellings to `partially_supports`; no grades or labels were altered.
 
 ## Reliability on the double-rated subset
@@ -121,11 +121,18 @@ Some of these swings are very large for a change that is supposed to isolate cer
 
 ## Artifacts
 
+This report and the two canonical rubrics are live in `docs/audits/`. Every other
+artifact listed here is preserved byte-for-byte in
+[`docs/audits/audit-artifacts.tar.gz`](../audit-artifacts.tar.gz); extract it with
+`tar -xzf docs/audits/audit-artifacts.tar.gz -C docs` (see
+[docs/README.md](../../README.md#audit-artifacts)). Paths below are the paths
+after extraction.
+
 - `docs/audits/2026-12-24-certainty-review-full/review_summary.json` — structured metrics and full per-denomination stats.
 - `docs/audits/2026-12-24-certainty-review-full/_generated_tables.md` — generated tables and 230-row breakdown.
 - `docs/audits/2026-12-24-certainty-review-full/r2_selection.json` — deterministic double-rating selection.
-- `docs/audits/2026-12-24-certainty-review-full/ratings/{evidence,certainty}/DENOM_xxx__r{1,2}.json` — raw ratings and rationales.
-- `docs/audits/2026-12-24-certainty-review-full/{RUBRIC_EVIDENCE,RUBRIC_CERTAINTY}.md` — exact rubrics.
+- `docs/audits/2026-12-24-certainty-review-full/ratings_certainty.jsonl` and `ratings_evidence.jsonl` — all raw ratings and rationales, one record per line as `{"file":"ratings/<role>/<DENOM>__rN.json","rating":{…}}`; the `file` field preserves the original logical filename and `rating` is the unchanged rating object.
+- [Certainty Reviewer rubric](../rubrics/RUBRIC_CERTAINTY.md) and [Evidence Assessor rubric](../rubrics/RUBRIC_EVIDENCE.md) — exact shared rubrics.
 - `docs/audits/2026-12-24-certainty-review-full/final_labels_all230.csv` — applied quick-mode certainty labels for all 230 denominations (2,818 changed from old; 6,876 answered rows).
 - `docs/audits/2026-12-24-certainty-review-full/final_summary_all230.json` — summary of the applied labels.
 - `scripts/certainty_review_full_packets.py`, `scripts/certainty_review_full_select_double.py`, `scripts/certainty_review_full_analysis.py` — reproducible helpers.

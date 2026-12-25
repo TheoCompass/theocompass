@@ -16,13 +16,15 @@ import sqlite3
 from collections import Counter, defaultdict
 from pathlib import Path
 
+from certainty_review_archive import ensure_review_docs, load_ratings
+
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_DB = (
     ROOT
     / "theocompass-api/.wrangler/state/v3/d1/miniflare-D1DatabaseObject"
     / "a4b154f275a5cc440041f7e1f696fc3cc7d291d84640eec28d1fdd356ab1cab4.sqlite"
 )
-DEFAULT_OUT = ROOT / "docs/audits/2026-12-24-certainty-review-pilot"
+DEFAULT_OUT = ensure_review_docs() / "audits/2026-12-24-certainty-review-pilot"
 
 CERT_LABELS = ["Not Sure", "Leaning", "Pretty Sure", "Certain"]
 CERT_VALUES = {label: i for i, label in enumerate(CERT_LABELS)}
@@ -143,10 +145,12 @@ def load_rating(
     expected_qids: list[str],
     warnings: list[str],
 ) -> dict:
-    path = out / "ratings" / role / f"{denom_id}__{reviewer}.json"
-    if not path.exists():
-        raise SystemExit(f"Missing rating: {path}")
-    obj = json.loads(path.read_text(encoding="utf-8"))
+    filename = f"{denom_id}__{reviewer}.json"
+    ratings = load_ratings(out, role)
+    if filename not in ratings:
+        raise SystemExit(f"Missing rating: {out / f'ratings_{role}.jsonl'} ({filename})")
+    obj = ratings[filename]
+    path = out / "ratings" / role / filename
     where = f"{role}/{denom_id}/{reviewer}"
     if obj.get("role") != role:
         warnings.append(f"{where}: role={obj.get('role')!r}")

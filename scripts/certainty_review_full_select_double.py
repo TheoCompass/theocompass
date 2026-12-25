@@ -21,13 +21,15 @@ import sqlite3
 from collections import defaultdict
 from pathlib import Path
 
+from certainty_review_archive import ensure_review_docs, load_ratings
+
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_DB = (
     ROOT
     / "theocompass-api/.wrangler/state/v3/d1/miniflare-D1DatabaseObject"
     / "a4b154f275a5cc440041f7e1f696fc3cc7d291d84640eec28d1fdd356ab1cab4.sqlite"
 )
-DEFAULT_OUT = ROOT / "docs/audits/2026-12-24-certainty-review-full"
+DEFAULT_OUT = ensure_review_docs() / "audits/2026-12-24-certainty-review-full"
 SEED = 20261224
 
 
@@ -46,11 +48,14 @@ def main() -> None:
     # Per-denomination r1 evidence facts.
     mean_by_id: dict[str, float] = {}
     low_by_id: dict[str, int] = {}
+    evidence_ratings = load_ratings(args.out, "evidence")
     for d in ids:
-        path = args.out / "ratings/evidence" / f"{d}__r1.json"
-        if not path.exists():
-            raise SystemExit(f"Missing r1 evidence rating: {path}")
-        items = json.loads(path.read_text(encoding="utf-8"))["items"]
+        filename = f"{d}__r1.json"
+        if filename not in evidence_ratings:
+            raise SystemExit(
+                f"Missing r1 evidence rating: {args.out / 'ratings_evidence.jsonl'} ({filename})"
+            )
+        items = evidence_ratings[filename]["items"]
         grades = [int(item["evidence_grade"]) for item in items]
         mean_by_id[d] = sum(grades) / len(grades)
         low_by_id[d] = sum(g <= 1 for g in grades)
