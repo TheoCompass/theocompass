@@ -2990,18 +2990,5 @@ export const ENTRIES: ChangelogEntry[] = [
     "merge": false,
     "housekeeping": false,
     "url": "https://github.com/TheoCompass/theocompass/commit/ae542fc22b28f616e37e507f3c20067d7bef16f3"
-  },
-  {
-    "sha": "a85288141c4d2efd1b4eb3a0e1f557a60e14dbf2",
-    "short": "a852881",
-    "date": "2026-11-21T23:20:05.000Z",
-    "type": "fix",
-    "scope": "roadmap",
-    "subject": "bump updated_at only when a seed row's content changed",
-    "lead": "The upsert set `updated_at = datetime('now')` on every run, so re-syncing the spreadsheet re-dated all ~60 tasks and overwrote the timestamp a moderator PATCH had just written — \"safe to re-run\" was not true for anyone reading the date. Each statement now watches the columns it is allowed to write and leaves the date alone when none of them differ; `IS NOT` is null-safe, so a task whose owner_role is NULL on both sides does not count as a change forever.",
-    "tasks": [],
-    "merge": false,
-    "housekeeping": false,
-    "url": "https://github.com/TheoCompass/theocompass/commit/a85288141c4d2efd1b4eb3a0e1f557a60e14dbf2"
   }
 ];
