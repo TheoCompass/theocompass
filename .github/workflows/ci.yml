@@ -149,13 +149,16 @@ jobs:
         run: npm ci --prefer-offline --no-audit --no-fund
       - working-directory: .
         run: npm ci --prefix scripts --prefer-offline --no-audit --no-fund
-      - run: python3 -m pip install -r ../requirements.txt
-      - name: Build precomputed summaries
+      - name: Install pandas and build seed inputs
         working-directory: .
-        run: THEOCOMPASS_EVAL_ONLY=1 node scripts/build_precomputed.js
-      - name: Generate SQL seed
-        working-directory: .
-        run: python3 scripts/generate_sql_seed.py
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m pip install -r requirements.txt &
+          pip_pid=$!
+          THEOCOMPASS_EVAL_ONLY=1 node scripts/build_precomputed.js
+          wait "$pip_pid"
+          python3 scripts/generate_sql_seed.py
       - run: npm test
 
   plugin-tests:
@@ -176,10 +179,16 @@ jobs:
           python-version: "3.12"
           cache: pip
           cache-dependency-path: requirements.txt
-      - run: python3 -m pip install -r requirements.txt
       - run: npm ci --prefix scripts --prefer-offline --no-audit --no-fund
-      - run: THEOCOMPASS_EVAL_ONLY=1 node scripts/build_precomputed.js
-      - run: python3 scripts/generate_sql_seed.py
+      - name: Install pandas and build seed inputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m pip install -r requirements.txt &
+          pip_pid=$!
+          THEOCOMPASS_EVAL_ONLY=1 node scripts/build_precomputed.js
+          wait "$pip_pid"
+          python3 scripts/generate_sql_seed.py
       - name: Build local D1 fixture for plugin tests
         run: |
           python3 - <<'PY'
@@ -223,7 +232,6 @@ jobs:
           python-version: "3.12"
           cache: pip
           cache-dependency-path: requirements.txt
-      - run: python3 -m pip install -r requirements.txt
       - run: npm ci --prefix scripts --no-audit --no-fund
       - uses: actions/cache@v4
         id: worker-deps
@@ -232,9 +240,14 @@ jobs:
           key: ${{ runner.os }}-node24-worker-modules-${{ hashFiles('theocompass-api/package-lock.json') }}
       - if: steps.worker-deps.outputs.cache-hit != 'true'
         run: npm ci --prefix theocompass-api --prefer-offline --no-audit --no-fund
-      - name: Build precomputed summaries and generated seed inputs
+      - name: Install pandas and build generated seed inputs
+        shell: bash
         run: |
+          set -euo pipefail
+          python3 -m pip install -r requirements.txt &
+          pip_pid=$!
           THEOCOMPASS_EVAL_ONLY=1 node scripts/build_precomputed.js
+          wait "$pip_pid"
           python3 scripts/generate_sql_seed.py
           python3 scripts/generate_roadmap_seed.py
       - name: Initialise local D1 for the export round-trip check
