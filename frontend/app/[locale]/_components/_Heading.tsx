@@ -68,14 +68,19 @@ export function SectionIntro({
     <div className={className}>
       <div className="flex flex-wrap items-baseline justify-between gap-x-4">
         <div className="min-w-0">
-          {eyebrow && <p className="meta text-cerulean-800">{eyebrow}</p>}
-          <Heading level={level} size={size} id={id} className={eyebrow ? "mt-1" : undefined}>
+          {eyebrow && (
+            <p className="meta flex items-center gap-2 text-cerulean-800">
+              <span aria-hidden="true" className="h-px w-4 shrink-0 bg-accent" />
+              {eyebrow}
+            </p>
+          )}
+          <Heading level={level} size={size} id={id} className={eyebrow ? "mt-1.5 text-balance" : "text-balance"}>
             {title}
           </Heading>
         </div>
         {trailing && <p className="meta">{trailing}</p>}
       </div>
-      {lede && <p className={cx("mt-2 text-body leading-relaxed text-ink-soft", ledeClassName)}>{lede}</p>}
+      {lede && <p className={cx("mt-2.5 max-w-[62ch] text-body leading-relaxed text-ink-soft", ledeClassName)}>{lede}</p>}
     </div>
   );
 }

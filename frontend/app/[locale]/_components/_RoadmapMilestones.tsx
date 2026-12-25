@@ -44,8 +44,9 @@ export function RoadmapMilestones() {
     return { tasks: tasks.length, started, live };
   };
   return (
-    <Section id="roadmap">
+    <Section id="roadmap" width="reading">
       <SectionIntro
+        className="editorial-head"
         title="Roadmap"
         lede="Beta first, then the full standard mode, then the deep end. The nine phases behind these three milestones are on the roadmap page, task by task."
       />

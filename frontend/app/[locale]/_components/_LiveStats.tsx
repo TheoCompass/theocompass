@@ -20,7 +20,7 @@ export function LiveStats() {
   const { status, data, retry } = useAsyncResource(loadQuizStats);
   if (status === "loading") {
     return (
-      <AsyncLoading label="Loading collective results" className="mx-auto mt-10 max-w-3xl">
+      <AsyncLoading label="Loading collective results" className="mt-10">
         <div className="card shadow-plate p-5 md:p-7">
           <SkeletonBlock className="h-3 w-28" />
           <SkeletonBlock className="mt-2 h-7 w-3/4 max-w-md" />
@@ -42,7 +42,7 @@ export function LiveStats() {
   }
   if (status === "error") {
     return (
-      <div className="mx-auto mt-10 max-w-3xl">
+      <div className="mt-10">
         <AsyncError message="Collective results are unavailable right now." onRetry={retry} />
       </div>
     );
@@ -71,7 +71,7 @@ export function LiveStatsPanel({ stats }: { stats: QuizStats }) {
   const detailed = total >= BREAKDOWN_RUNS;
   const early = total < EARLY_RUNS;
   return (
-    <div className="reveal-static mx-auto mt-10 max-w-3xl">
+    <div className="reveal-static mt-10">
       <section
         id="collective-results"
         aria-labelledby="collective-results-title"

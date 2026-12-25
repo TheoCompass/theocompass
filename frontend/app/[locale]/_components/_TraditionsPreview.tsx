@@ -3,7 +3,7 @@ import { Link } from "../../../i18n/navigation";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { fetchPublicFamilies, type PublicFamily } from "../../../lib/public-api";
 import { Section } from "./_Section";
-import { SectionIntro } from "./_Heading";
+import { Heading, SectionIntro } from "./_Heading";
 import { AsyncError, AsyncLoading, SkeletonBlock, useAsyncResource } from "./_AsyncState";
 function membersLabel(value: number): string {
   if (value >= 1_000_000_000) return `${(value / 1_000_000_000).toFixed(1).replace(/\.0$/, "")}B`;
@@ -24,20 +24,21 @@ export function TraditionsPreview() {
     )
     .slice(0, 8);
   return (
-    <Section id="traditions">
+    <Section id="traditions" width="reading">
       <SectionIntro
+        className="editorial-head"
         eyebrow="The traditions"
         title="Discover traditions"
         lede="Eight families to start with, from across the Christian story."
       />
 
       {status === "loading" && (
-        <AsyncLoading label="Loading the traditions" className="mt-6">
-          <ul className="grid gap-3 sm:grid-cols-2">
+        <AsyncLoading label="Loading the traditions" className="mt-7">
+          <ul className="grid border-b border-rule md:grid-cols-2 md:gap-x-10">
             {Array.from({ length: 8 }, (_, index) => (
               <li
                 key={index}
-                className="card flex items-start justify-between gap-3 p-4 shadow-plate"
+                className="flex items-center gap-3 border-t border-rule px-2 py-6"
               >
                 <span className="min-w-0 flex-1">
                   <SkeletonBlock className="h-4 w-1/2" />
@@ -51,18 +52,21 @@ export function TraditionsPreview() {
       )}
 
       {status === "ready" && shown.length > 0 && (
-        <ul className="mt-6 grid gap-3 sm:grid-cols-2">
-          {shown.map((family) => (
+        <ul className="mt-7 grid border-b border-rule md:grid-cols-2 md:gap-x-10">
+          {shown.map((family, index) => (
             <li key={family.family}>
               <Link
                 href={`/denominations?family=${encodeURIComponent(family.family)}`}
-                className="card lift group flex h-full items-start justify-between gap-3 p-4 shadow-plate hover:bg-paper"
+                className="catalog-row group grid grid-cols-[2.75rem_minmax(0,1fr)_auto] items-baseline gap-3 border-t border-rule px-2 py-4 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-cerulean-600 md:py-5"
               >
+                <span className="editorial-folio num text-heading" aria-hidden="true">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
                 <span className="min-w-0">
-                  <span className="block text-control font-medium break-words text-ink">
+                  <Heading level={3} size="sub" className="text-ink break-words">
                     {family.family}
-                  </span>
-                  <span className="num mt-0.5 block text-meta text-ink-muted">
+                  </Heading>
+                  <span className="num mt-1.5 block text-meta text-ink-muted">
                     {family.approx_members !== null && (
                       <span title={family.approx_members.toLocaleString("en")}>
                         ≈ {membersLabel(family.approx_members)} members ·{" "}
@@ -73,7 +77,7 @@ export function TraditionsPreview() {
                 </span>
                 <ArrowUpRight
                   aria-hidden
-                  className="h-4 w-4 shrink-0 text-ink-muted transition-colors group-hover:text-ink"
+                  className="h-4 w-4 shrink-0 self-center text-ink-muted transition-colors group-hover:text-cerulean-700"
                   strokeWidth={1.75}
                 />
               </Link>
@@ -83,20 +87,20 @@ export function TraditionsPreview() {
       )}
 
       {status === "ready" && shown.length === 0 && (
-        <p className="meta mt-6" role="status">
+        <p className="meta mt-7 border-t border-rule pt-6" role="status">
           No traditions are listed yet.
         </p>
       )}
 
       {status === "error" && (
         <AsyncError
-          className="mt-6"
+          className="mt-7"
           message="The family list is not reachable right now."
           onRetry={retry}
         />
       )}
 
-      <div className="mt-4 flex flex-wrap items-center gap-3">
+      <div className="mt-5 flex flex-wrap items-center gap-3">
         <Link
           href="/denominations"
           className="inline-flex min-h-[44px] items-center gap-1.5 text-control font-medium text-cerulean-900 underline decoration-cerulean-300 underline-offset-2 transition-colors hover:decoration-cerulean-900"

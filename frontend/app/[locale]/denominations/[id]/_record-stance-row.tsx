@@ -42,8 +42,8 @@ export function StanceRow({ stance, showCategory, denominationId, denominationNa
     answerParts: shownAnswerParts, trigger: "link" as const,
   };
   return (
-    <li className="rounded-card border border-rule bg-paper-raised p-4 shadow-plate sm:p-5">
-      <div className="grid gap-4 lg:grid-cols-[minmax(0,0.78fr)_minmax(0,1.22fr)] lg:gap-10">
+    <li className="border-t border-rule py-6 first:border-t-0 first:pt-4 last:pb-5">
+      <div className="grid gap-4 lg:grid-cols-[minmax(0,0.72fr)_minmax(0,1.28fr)] lg:gap-10">
         <div className="min-w-0">
           {showCategory && (
             <p className="meta flex items-center gap-1.5">
@@ -74,15 +74,15 @@ export function StanceRow({ stance, showCategory, denominationId, denominationNa
               <p className="mt-1 max-w-[62ch] text-control leading-relaxed text-ink-muted">Treated as neutral in the match: midpoint 50 on every axis, certainty 0, importance 2.</p>
             </>
           ) : shownAnswerParts.length > 1 ? (
-            <ul className="mt-1 max-w-[62ch] list-disc space-y-1.5 pl-5 text-body font-semibold leading-relaxed text-ink marker:text-ink-muted">
+            <ul className="mt-2 max-w-[62ch] list-disc space-y-1.5 pl-5 text-body font-semibold leading-relaxed text-ink marker:text-ink-muted">
               {shownAnswerParts.map((part, index) => <li key={`${index}-${part}`}>{part}</li>)}
             </ul>
           ) : (
-            <p className="mt-1 max-w-[62ch] text-body font-semibold leading-relaxed text-ink">{shownAnswerParts[0] ?? stance.answer_text}</p>
+            <p className="mt-2 max-w-[62ch] text-body font-semibold leading-relaxed text-ink">{shownAnswerParts[0] ?? stance.answer_text}</p>
           )}
           {!blank && labelled.length > 0 && <StanceLabel entries={labelled} />}
           {(!blank || silenceTone !== null) && (
-            <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-rule pt-2.5">
+            <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-rule pt-3">
               {stance.certainty !== "" && (
                 <span className="flex items-center gap-1.5">
                   <span className="meta">Certainty</span>

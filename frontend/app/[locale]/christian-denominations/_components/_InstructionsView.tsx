@@ -75,148 +75,146 @@ export function InstructionsView({
   return (
     <main
       id="main-content"
-      className="mx-auto flex w-full max-w-[56rem] flex-grow flex-col px-4 py-6 md:px-8 md:py-10 animate-fade-in"
+      className="mx-auto flex w-full max-w-[64rem] flex-grow flex-col px-5 py-8 animate-fade-in md:px-8 md:py-12"
     >
-      <div className="card shadow-plate px-4 py-6 sm:px-8 sm:py-8">
-        <Heading level={1} size="heading" className="text-ink">
-          How to take the quiz
-        </Heading>
-        <p className="mt-3 max-w-[60ch] text-body leading-relaxed text-ink-soft">
-          TheoCompass measures not just{" "}
-          <em className="not-italic font-semibold">what</em> you believe, but{" "}
-          <em className="not-italic font-semibold">how</em> you hold it.
-        </p>
+      <div className="grid gap-8 lg:grid-cols-[minmax(0,0.72fr)_minmax(0,1.28fr)] lg:items-start lg:gap-12">
+        <header className="editorial-head lg:sticky lg:top-24">
+          <Heading level={1} size="heading" className="text-balance text-ink">
+            How to take the quiz
+          </Heading>
+          <p className="mt-3 max-w-[60ch] text-body leading-relaxed text-ink-soft">
+            TheoCompass measures not just{" "}
+            <em className="not-italic font-semibold text-ink">what</em> you believe, but{" "}
+            <em className="not-italic font-semibold text-ink">how</em> you hold it.
+          </p>
 
-        {/* Progress, not navigation: jumping past the demo would defeat it. */}
-        <div className="mt-5 flex items-center gap-1.5" aria-hidden="true">
-          {Array.from({ length: totalSteps }).map((_, i) => (
-            <span
-              key={i}
-              className={`h-[3px] transition-all ${
-                i === tutorialStep ? "w-6 bg-accent" : "w-3 bg-rule-strong"
-              }`}
-            />
-          ))}
-        </div>
-
-        <div
-          key={tutorialStep}
-          className="well mt-4 min-h-40 animate-fade-in-up p-4"
-        >
-          <div className="mb-3 flex items-center gap-2">
-            <span className="num flex h-6 min-w-6 items-center justify-center rounded-card bg-accent px-1 text-meta font-semibold text-white">
-              {tutorialStep + 1}
-            </span>
-            <Heading level={2} size="sub">
-              {steps[tutorialStep].title}
-            </Heading>
+          {/* Progress, not navigation: jumping past the demo would defeat it. */}
+          <div className="mt-7 flex items-center gap-1.5" aria-hidden="true">
+            {Array.from({ length: totalSteps }).map((_, i) => (
+              <span
+                key={i}
+                className={`h-[3px] rounded-full transition-all duration-300 ${
+                  i === tutorialStep ? "w-8 bg-accent" : "w-4 bg-rule-strong"
+                }`}
+              />
+            ))}
           </div>
-          {steps[tutorialStep].content}
-        </div>
-
-        <div className="mt-4 grid grid-cols-[1fr_auto_1fr] items-center gap-2">
-          {tutorialStep > 0 ? (
-            <Button
-              variant="ghost"
-              size="sm"
-              icon={ChevronLeft}
-              className="justify-self-start"
-              onClick={() => goToTutorialStep(tutorialStep - 1)}
-            >
-              Back
-            </Button>
-          ) : (
-            <span aria-hidden="true" />
-          )}
-          <span className="meta num justify-self-center">
+          <p className="meta num mt-3">
             Step {tutorialStep + 1} of {totalSteps}
-          </span>
-          {!isLastStep ? (
-            <Button
-              variant="primary"
-              size="sm"
-              icon={ArrowRight}
-              iconPosition="end"
-              className="justify-self-end"
-              onClick={() => goToTutorialStep(tutorialStep + 1)}
-            >
-              Next
-            </Button>
-          ) : (
-            <Button
-              variant="primary"
-              size="sm"
-              icon={ArrowRight}
-              iconPosition="end"
-              className="justify-self-end"
-              onClick={onStartQuiz}
-              disabled={!canStart}
-              loading={isLoading}
-            >
-              Start quiz
-            </Button>
-          )}
-        </div>
+          </p>
+        </header>
 
-        {/* The only early exit; it confirms in place rather than opening a dialog. */}
-        {!isLastStep && (
-          <div className="mt-3">
-            {showSkipConfirm ? (
-              <div className="well p-3">
-                <p className="text-body font-semibold text-ink">
-                  Skip the walkthrough and start with the questions?
-                </p>
-                <div className="mt-2 flex flex-wrap gap-2">
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    onClick={() => setShowSkipConfirm(false)}
-                  >
-                    Keep reading
-                  </Button>
-                  <Button
-                    variant="primary"
-                    size="sm"
-                    onClick={onStartQuiz}
-                    disabled={!canStart}
-                  >
-                    Start quiz
-                  </Button>
-                </div>
-              </div>
-            ) : (
+        <div className="min-w-0">
+          <div
+            key={tutorialStep}
+            className="editorial-panel min-h-40 animate-fade-in-up p-4 sm:p-6"
+          >
+            <div className="mb-4 flex items-center gap-3 border-b border-rule pb-4">
+              <span className="num flex h-7 min-w-7 items-center justify-center rounded-card bg-ink px-1 text-meta font-semibold text-paper">
+                {String(tutorialStep + 1).padStart(2, "0")}
+              </span>
+              <Heading level={2} size="sub" className="text-ink">
+                {steps[tutorialStep].title}
+              </Heading>
+            </div>
+            {steps[tutorialStep].content}
+          </div>
+
+          <div className="mt-5 grid grid-cols-[1fr_auto_1fr] items-center gap-3">
+            {tutorialStep > 0 ? (
               <Button
                 variant="ghost"
-                size="sm"
-                onClick={() => setShowSkipConfirm(true)}
+                icon={ChevronLeft}
+                className="justify-self-start"
+                onClick={() => goToTutorialStep(tutorialStep - 1)}
               >
-                Skip tutorial
+                Back
+              </Button>
+            ) : (
+              <span aria-hidden="true" />
+            )}
+            <span aria-hidden="true" />
+            {!isLastStep ? (
+              <Button
+                variant="primary"
+                icon={ArrowRight}
+                iconPosition="end"
+                className="justify-self-end"
+                onClick={() => goToTutorialStep(tutorialStep + 1)}
+              >
+                Next
+              </Button>
+            ) : (
+              <Button
+                variant="primary"
+                icon={ArrowRight}
+                iconPosition="end"
+                className="justify-self-end"
+                onClick={onStartQuiz}
+                disabled={!canStart}
+                loading={isLoading}
+              >
+                Start quiz
               </Button>
             )}
           </div>
-        )}
 
-        {error && (
-          <div
-            ref={errorRef}
-            role="alert"
-            tabIndex={-1}
-            className="mt-4 flex flex-wrap items-start justify-between gap-x-4 gap-y-2 rounded-card border border-punch-300 bg-punch-soft p-4 text-body text-punch-ink focus:outline-none"
-          >
-            <span className="min-w-0 flex-1">{error}</span>
-            <Button
-              variant="ghost"
-              tone="danger"
-              size="sm"
-              onClick={() => {
-                setShowSkipConfirm(false);
-                onRetry();
-              }}
+          {/* The only early exit; it confirms in place rather than opening a dialog. */}
+          {!isLastStep && (
+            <div className="mt-3 border-t border-rule pt-3">
+              {showSkipConfirm ? (
+                <div className="p-1">
+                  <p className="text-body font-semibold text-ink">
+                    Skip the walkthrough and start with the questions?
+                  </p>
+                  <div className="mt-2 flex flex-wrap gap-2">
+                    <Button
+                      variant="ghost"
+                      onClick={() => setShowSkipConfirm(false)}
+                    >
+                      Keep reading
+                    </Button>
+                    <Button
+                      variant="primary"
+                      onClick={onStartQuiz}
+                      disabled={!canStart}
+                    >
+                      Start quiz
+                    </Button>
+                  </div>
+                </div>
+              ) : (
+                <Button
+                  variant="ghost"
+                  onClick={() => setShowSkipConfirm(true)}
+                >
+                  Skip tutorial
+                </Button>
+              )}
+            </div>
+          )}
+
+          {error && (
+            <div
+              ref={errorRef}
+              role="alert"
+              tabIndex={-1}
+              className="mt-4 flex flex-wrap items-start justify-between gap-x-4 gap-y-2 rounded-card border border-punch-300 bg-punch-soft p-4 text-body text-punch-ink focus:outline-none"
             >
-              Try Again
-            </Button>
-          </div>
-        )}
+              <span className="min-w-0 flex-1">{error}</span>
+              <Button
+                variant="ghost"
+                tone="danger"
+                onClick={() => {
+                  setShowSkipConfirm(false);
+                  onRetry();
+                }}
+              >
+                Try Again
+              </Button>
+            </div>
+          )}
+        </div>
       </div>
     </main>
   );

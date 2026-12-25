@@ -45,11 +45,11 @@ export function LabelPill({
         aria-label={`${actualLabelText}. ${[categoryName, certaintyWord, tierName]
           .filter(Boolean)
           .join(", ")}.`}
-        className={`lift inline-flex min-h-[44px] max-w-full flex-wrap items-center gap-x-2 gap-y-1 rounded-card border-2 px-2 py-1 text-left text-control font-medium leading-tight text-ink motion-reduce:transition-none md:min-h-0 ${
-          isExpandedLabel ? "shadow-lift" : "shadow-plate"
-        } ${isQuiet ? "opacity-80" : "opacity-100"}`}
+        className={`inline-flex min-h-[44px] max-w-full flex-wrap items-center gap-x-2 gap-y-1 rounded-card border px-2.5 py-1 text-left text-control font-medium leading-tight text-ink transition-[background-color,border-color,opacity] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cerulean-600 md:min-h-0 ${
+          isQuiet ? "opacity-70" : "opacity-100"
+        }`}
         style={{
-          borderColor: tints.hue,
+          borderColor: isExpandedLabel ? "var(--color-ink)" : tints.hue,
           backgroundColor: isHoveredLabel || isExpandedLabel ? tints.hoverWash : tints.wash,
         }}
       >
@@ -69,8 +69,7 @@ export function LabelPill({
       {/* Full-row inspector: inherits the chip's topic hue. */}
       {isExpandedLabel && (
         <div
-          className="mt-1.5 animate-fade-in overflow-hidden rounded-card border"
-          style={{ borderColor: tints.hue, backgroundColor: tints.wash }}
+          className="mt-1.5 animate-fade-in overflow-hidden rounded-card border border-rule bg-paper-raised"
         >
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 border-b border-rule px-3 py-2">
             <span className="flex items-center gap-1.5 text-meta font-semibold text-ink">
@@ -92,8 +91,8 @@ export function LabelPill({
               {categoryName}
             </span>
           </div>
-          <div className="space-y-1 px-3 py-2">
-            <p className="text-meta leading-snug text-ink-muted">
+          <div className="space-y-2 px-4 py-3">
+            <p className="text-meta leading-snug text-ink-soft">
               {TIER_DESCRIPTIONS[tolerance]}
             </p>
             {labelObj.desc ? (

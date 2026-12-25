@@ -1,5 +1,5 @@
 "use client";
-import { useMemo, type RefObject } from "react";
+import { useEffect, useMemo, type RefObject } from "react";
 import type { DenominationMatch } from "../_types";
 import type { Label } from "../TheologicalLabelCloud";
 import type { QuizMode } from "../_storage";
@@ -108,6 +108,9 @@ export function ResultsView({
   exportLabelsRef,
   exportFingerprintRef,
 }: ResultsViewProps) {
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+  }, []);
   const feedbackEnabled = results.length > 0 && !isCalculating && !calcError;
   const feedbackFamilies = useMemo(
     () => (activeOnly ? filterFamiliesByActive(familyMatches, allCoordinates) : familyMatches),

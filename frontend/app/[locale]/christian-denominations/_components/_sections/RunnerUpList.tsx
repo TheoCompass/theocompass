@@ -36,25 +36,18 @@ export function RunnerUpList({
   if (items.length === 0) return null;
   return (
     <section className="mt-12" aria-labelledby="runner-ups-heading">
-      {/* The fingerprint's group card. The heading is inside the frame so no
-          row's tint can reach its top corners, and `pb-2` keeps 8px of white
-          under the last row — which is what makes an `overflow-hidden` on the
-          card unnecessary and keeps every row's focus ring whole. */}
-      <div className="card shadow-plate">
-        {/* h3, not h2: this list is a sub-block of the match above it, and the
-            other four tabs' panels are h2 at 28px. Same level with an 11px
-            caption was the one place the outline and the picture disagreed. */}
+      <div className="editorial-panel overflow-hidden">
         <Heading
           level={3}
-          size="label"
+          size="sub"
           id="runner-ups-heading"
-          className="flex items-baseline justify-between gap-3 border-b border-rule px-3.5 py-2.5"
+          className="flex items-baseline justify-between gap-3 border-b border-rule px-5 py-4 sm:px-6"
         >
           <span>Other close {listLabel}</span>
-          <span className="num">{total} ranked</span>
+          <span className="meta num font-normal text-ink-muted">{total} ranked</span>
         </Heading>
 
-        <ul className="pb-2">
+        <ul>
           {items.map((item, index) => {
             const isOpen = expandedKey === item.key;
             const bodyId = `runner-up-${item.key}`;
@@ -64,24 +57,20 @@ export function RunnerUpList({
             return (
               <li
                 key={item.key}
-                className={`deck-row transition-colors ${
-                  isOpen ? "bg-cerulean-100/70" : "hover:bg-cerulean-100/70"
+                className={`border-t border-rule transition-colors first:border-t-0 ${
+                  isOpen ? "bg-cerulean-50" : "hover:bg-cerulean-50"
                 } animate-fade-in`}
                 style={{ animationDelay: `${stagger}ms` }}
               >
-                {/* The row owns the ground and the edge: one tint for hover and
-                    for open, and the `.deck-row` falloff from the row above —
-                    the pair the fingerprint's rows already use. The `group` went
-                    with the band; nothing here reads `group-*`. */}
                 <button
                   type="button"
                   aria-expanded={isOpen}
                   aria-controls={isOpen ? bodyId : undefined}
                   onClick={() => onToggle(item.key)}
-                  className="block w-full px-3.5 py-2.5 text-left"
+                  className="block w-full px-5 py-4 text-left focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-cerulean-600 sm:px-6"
                 >
-                  <span className="flex items-center gap-2">
-                    <span className="meta num w-4 shrink-0 text-right">
+                  <span className="flex items-center gap-3">
+                    <span className="editorial-folio w-5 shrink-0 text-control">
                       {String(item.rank).padStart(2, "0")}
                     </span>
 
@@ -115,12 +104,6 @@ export function RunnerUpList({
                     />
                   </span>
 
-                  {/* Same bar under every rank. Scanning down the list, the bar
-                      lengths say "these three are effectively tied" before any
-                      number is read. It starts on the row's own padding edge and
-                      runs the row's width, the way the fingerprint's rail does:
-                      the indent it carried was a second left edge, and the
-                      opened body was a third. */}
                   <span className="mt-1.5 block">
                     <MatchMeter
                       score={item.score}
@@ -131,12 +114,8 @@ export function RunnerUpList({
                   </span>
                 </button>
 
-                {/* No top rule, no top padding and no second ground: the row's
-                    `py-2.5` is the 10px between the bar and the first sentence,
-                    and the row's tint is the surface. This is the fingerprint's
-                    opened body, class for class. */}
                 {isOpen && (
-                  <div id={bodyId} className="px-3.5 pb-4">
+                  <div id={bodyId} className="px-5 pb-5 sm:px-6">
                     <p className="max-w-[65ch] text-body leading-relaxed text-ink-soft">
                       {item.description || "No description available for this tradition."}
                     </p>
@@ -158,6 +137,7 @@ export function RunnerUpList({
                         icon={ArrowRight}
                         iconPosition="end"
                         elevated={false}
+                        className="min-h-[44px]"
                         onClick={() =>
                           onOpenRecord(
                             item.kind === "family"
@@ -174,6 +154,7 @@ export function RunnerUpList({
                           variant="secondary"
                           size="sm"
                           icon={GitCompareArrows}
+                          className="min-h-[44px]"
                           onClick={() => {
                             onCompare(isCompared ? null : item.key);
                             onOpenFingerprint();

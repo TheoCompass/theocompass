@@ -29,7 +29,7 @@ export function LabelCloudFilters({
   labelMap,
 }: LabelCloudFiltersProps) {
   return (
-    <div className="card shadow-plate p-4 md:p-6 sm:p-8 space-y-4">
+    <div className="editorial-panel space-y-4 p-4 sm:p-6 md:p-8">
       <div className="flex flex-col sm:flex-row gap-4 justify-between items-start sm:items-center">
         <div>
           <p className="text-body text-ink-muted">
@@ -40,7 +40,7 @@ export function LabelCloudFilters({
         <div
           role="group"
           aria-label="Group labels by"
-          className="flex shrink-0 gap-1 rounded-card border border-rule bg-muted-soft p-1"
+          className="flex shrink-0 gap-1 rounded-card border border-rule bg-paper p-1"
         >
           {VIEW_MODES.map((mode) => {
             const isActive = mode.id === viewMode;
@@ -52,7 +52,7 @@ export function LabelCloudFilters({
                 onClick={() => onSetViewMode(mode.id)}
                 className={`min-h-[44px] rounded-card px-3 py-1.5 text-control font-medium transition ${
                   isActive
-                    ? "bg-paper-raised text-ink shadow-plate"
+                    ? "bg-ink text-paper"
                     : "text-ink-muted hover:bg-paper-raised/70 hover:text-ink"
                 }`}
               >
@@ -74,7 +74,7 @@ export function LabelCloudFilters({
               value={searchQuery}
               onChange={(e) => onSetSearchQuery(e.target.value)}
               placeholder="Search labels…"
-              className="field w-full bg-paper py-2 pl-9 pr-11 text-control text-ink placeholder:text-ink-muted"
+              className="field min-h-[44px] w-full bg-paper py-2 pl-9 pr-11 text-control text-ink placeholder:text-ink-muted"
             />
             {searchQuery && (
               <button
@@ -103,7 +103,7 @@ export function LabelCloudFilters({
                     key={cat}
                     onClick={() => onToggleCategory(cat)}
                     aria-pressed={isActive}
-                    className="inline-flex min-h-[44px] items-center gap-1.5 rounded-card border-2 px-2 py-0.5 text-meta font-medium text-ink transition-colors md:min-h-0"
+                    className="inline-flex min-h-[44px] items-center gap-1.5 rounded-card border px-2.5 py-1 text-meta font-medium text-ink transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cerulean-600 md:min-h-0"
                     style={{
                       borderColor: tints.hue,
                       backgroundColor: isActive ? tints.hoverWash : tints.wash,

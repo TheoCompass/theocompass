@@ -106,7 +106,7 @@ export default async function DenominationPage({ params, searchParams }: Denomin
             { label: displayName },
           ]}
         />
-        <header className="mt-4 border-b border-rule pb-6">
+        <header className="mt-4 border-t-2 border-b border-rule pb-6 pt-4">
           <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-3">
             <Heading level={1} size="heading" className="min-w-0 break-words">{displayName}</Heading>
           </div>

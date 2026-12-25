@@ -84,17 +84,39 @@ export default function CompassChart({ userCoords, userTolerance, userCertainty 
         setSelectedFamilies(prev => prev.includes(familyName) ? prev.filter(f => f !== familyName) : [...prev, familyName]);
     };
     if (loading) {
-        return <div className="p-10 text-center text-ink-muted animate-pulse">Loading Theological Landscape...</div>;
+        return (
+            <div
+                role="status"
+                aria-live="polite"
+                className={`editorial-panel p-4 md:p-6 ${embedded || isExport ? "" : "mt-8"}`}
+            >
+                <div className="flex items-start justify-between gap-4">
+                    <div className="space-y-2.5">
+                        <div className="skeleton-bar h-7 w-48 max-w-full" />
+                        <div className="skeleton-bar h-2.5 w-32 max-w-full" />
+                    </div>
+                    <div className="skeleton-bar h-11 w-36 max-w-[40%]" />
+                </div>
+                <div className="mt-6 skeleton-block h-[18rem] w-full sm:h-[22rem] md:h-[26rem]" />
+                <span className="sr-only">Loading Theological Landscape...</span>
+            </div>
+        );
     }
     if (rawMapData.length === 0) {
         return (
-            <div className="p-10 text-center text-ink-muted">
-                Could not load the theological landscape. Please check your connection and try again.
+            <div
+                role="alert"
+                className={`editorial-panel p-6 md:p-10 ${embedded || isExport ? "" : "mt-8"}`}
+            >
+                <p className="meta editorial-kicker text-ink-muted">Compass unavailable</p>
+                <p className="mt-4 max-w-[52ch] text-body leading-relaxed text-ink-soft">
+                    Could not load the theological landscape. Please check your connection and try again.
+                </p>
             </div>
         );
     }
     return (
-        <div className={`card ${isExport ? "p-6" : "p-4 md:p-6"} ${embedded ? "" : "mt-8"}`}>
+        <div className={`editorial-panel ${isExport ? "p-6" : "p-4 md:p-6"} ${embedded ? "" : "mt-8"}`}>
             <CompassChartHeader
                 embedded={embedded} isExport={isExport} viewMode={viewMode} onChangeViewMode={changeViewMode}
                 isMobile={isMobile} showList={showList} onToggleList={() => setShowList((open) => !open)}
@@ -108,7 +130,7 @@ export default function CompassChart({ userCoords, userTolerance, userCertainty 
             ) : (
                 <div className={isExport
                     ? 'well chart-grid relative w-full overflow-hidden'
-                    : 'chart-grid relative mx-auto h-[18rem] w-full max-w-[54rem] overflow-hidden rounded-t-card border border-rule bg-paper sm:h-[22rem] md:h-[26rem]'}>
+                    : 'chart-grid relative mx-auto h-[18rem] w-full max-w-[54rem] overflow-hidden border-y border-rule bg-paper sm:h-[22rem] md:h-[26rem]'}>
                     <ResponsiveContainer width="100%" height={isExport ? 440 : '100%'}>
                         <ScatterChart
                             margin={compact ? { top: 14, right: 8, bottom: 14, left: 8 } : { top: 22, right: 16, bottom: 16, left: 16 }}

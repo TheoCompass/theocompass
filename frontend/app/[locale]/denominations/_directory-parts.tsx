@@ -48,24 +48,24 @@ export function ActiveFilterChips({ state, href }: { state: DirectoryHrefState; 
 }
 export function DirectoryCard({ denomination, fromResults }: { denomination: PublicDenominationSummary; fromResults: boolean }) {
   return (
-    <li className="min-w-0">
+    <li className="min-w-0 border-b border-rule">
       <Link
         href={`/denominations/${encodeURIComponent(denomination.id)}${fromResults ? "?from=results" : ""}`}
-        className="card lift group flex h-full min-w-0 flex-col p-4 shadow-plate hover:bg-paper"
+        className="catalog-row group flex h-full min-w-0 flex-col px-2 py-5 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-cerulean-600"
       >
         <div className="flex min-w-0 items-center gap-2">
           <span className="meta caps min-w-0 flex-1 whitespace-normal break-words leading-tight">
             {denomination.family === "" ? "Tradition" : denomination.family}
           </span>
-          <ArrowUpRight aria-hidden className="ml-auto h-4 w-4 shrink-0 text-ink-muted transition-colors group-hover:text-ink" strokeWidth={1.75} />
+          <ArrowUpRight aria-hidden className="ml-auto h-4 w-4 shrink-0 text-ink-muted transition-colors group-hover:text-cerulean-700" strokeWidth={1.75} />
         </div>
-        <Heading level={2} size="sub" className="mt-2 break-words text-ink">
+        <Heading level={2} size="heading" className="mt-2.5 break-words text-ink">
           {denomination.name === "" ? denomination.id : denomination.name}
         </Heading>
         {denomination.short_description !== "" && (
-          <p className="mt-1 text-control leading-relaxed text-ink-soft">{denomination.short_description}</p>
+          <p className="mt-2.5 max-w-[62ch] text-control leading-relaxed text-ink-soft">{denomination.short_description}</p>
         )}
-        <div className="mt-auto flex min-w-0 flex-wrap items-center justify-between gap-x-3 gap-y-1 border-t border-rule pt-3">
+        <div className="mt-auto flex min-w-0 flex-wrap items-center justify-between gap-x-3 gap-y-1 pt-4">
           <span className="meta min-w-0 whitespace-normal break-words">{metaLine(denomination)}</span>
           {denomination.is_active === 0 && <span className="meta shrink-0">Historic</span>}
         </div>
@@ -75,7 +75,7 @@ export function DirectoryCard({ denomination, fromResults }: { denomination: Pub
 }
 export function DirectoryEmpty({ activeFilters, clearHref }: { activeFilters: boolean; clearHref: string }) {
   return (
-    <div className="well mt-6 p-8 text-center">
+    <div className="mt-6 border-y border-rule px-6 py-12 text-center">
       <SearchX aria-hidden className="mx-auto h-6 w-6 text-ink-muted" strokeWidth={1.5} />
       <p className="mt-2 text-body leading-relaxed text-ink-soft">
         {activeFilters ? "No tradition matches those filters." : "No traditions have been published yet."}

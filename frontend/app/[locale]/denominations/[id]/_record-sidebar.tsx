@@ -11,7 +11,7 @@ export function RecordSidebar({ denomination, groups, fromResults }: {
   const familyHref = denomination.family ? `/denominations?family=${encodeURIComponent(denomination.family)}${fromResults ? "&from=results" : ""}` : "/denominations";
   return (
     <aside>
-      <div className="card p-4 shadow-plate lg:sticky lg:top-20">
+      <div className="editorial-panel p-4 lg:sticky lg:top-24">
         <p className="meta caps">The record</p>
         <dl className="mt-2 space-y-2 text-control">
           <div>

@@ -53,7 +53,7 @@ export function StanceGroups({ denomination, groups, view }: {
                     <span className="num shrink-0 text-meta text-ink-muted">{countLabel(group.count, "answer", "answers")}</span>
                     <ChevronDown aria-hidden className="mt-0.5 h-4 w-4 shrink-0 text-ink-muted transition-transform group-open:rotate-180" strokeWidth={1.75} />
                   </summary>
-                  <ul className="space-y-3 rounded-b-card border-t border-rule bg-muted-soft p-3 sm:p-4">
+                  <ul className="rounded-b-card border-t border-rule bg-paper px-4 sm:px-5">
                     {group.stances.map((stance) => (
                       <StanceRow
                         key={stance.question_id}

@@ -19,7 +19,13 @@ const TONE = {
     rule: "text-cerulean-300/40",
   },
 } as const;
-export function HeroStats({ tone = "default" }: { tone?: keyof typeof TONE }) {
+export function HeroStats({
+  tone = "default",
+  align = "center",
+}: {
+  tone?: keyof typeof TONE;
+  align?: "center" | "start";
+}) {
   const [stats, setStats] = useState<QuizStats | null>(null);
   useEffect(() => {
     let cancelled = false;
@@ -35,13 +41,14 @@ export function HeroStats({ tone = "default" }: { tone?: keyof typeof TONE }) {
   }, []);
   const figures = stats && stats.totalQuizzes >= MIN_QUIZZES ? collectiveFigures(stats) : [];
   const t = TONE[tone];
+  const alignment = align === "start" ? "justify-start text-left" : "justify-center text-center";
   return (
-    <div className="mt-4 flex min-h-9 w-full items-center justify-center sm:min-h-5">
+    <div className={`mt-4 flex min-h-9 w-full items-center sm:min-h-5 ${alignment}`}>
       {figures.length > 0 && (
         <a
           href="#collective-results"
           onClick={openCollectiveResults}
-          className="flex animate-fade-in-up flex-wrap items-baseline justify-center gap-x-2 gap-y-1"
+          className={`flex animate-fade-in-up flex-wrap items-baseline gap-x-2 gap-y-1 ${alignment}`}
           style={{ animationFillMode: "both" }}
         >
           {figures.map((figure, index) => (

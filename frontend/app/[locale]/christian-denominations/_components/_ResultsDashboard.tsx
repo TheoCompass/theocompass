@@ -171,9 +171,30 @@ export function ResultsDashboard({
   if (isCalculating) {
     return (
       <Shell width="reading">
-        <div className="flex flex-col items-center justify-center gap-4 py-24" aria-live="polite">
-          <div className="h-8 w-8 animate-spin rounded-full border-2 border-rule border-t-accent" />
-          <p className="text-body text-ink-soft">Calculating alignment…</p>
+        <div role="status" aria-live="polite" className="py-10 md:py-16">
+          <p className="meta editorial-kicker text-ink-soft">Calculating alignment…</p>
+          <div
+            aria-hidden="true"
+            className="editorial-panel mt-5 p-5 md:p-8"
+          >
+            <div className="flex items-center gap-5">
+              <div className="skeleton-bar h-20 w-20 shrink-0" />
+              <div className="min-w-0 flex-1 space-y-3">
+                <div className="skeleton-bar h-2.5 w-24 max-w-full" />
+                <div className="skeleton-bar h-7 w-3/4 max-w-full" />
+                <div className="skeleton-bar h-2.5 w-1/2 max-w-full" />
+              </div>
+            </div>
+            <div className="mt-7 grid grid-cols-2 gap-4 border-t border-rule pt-5 sm:grid-cols-4">
+              {[0, 1, 2, 3].map((i) => (
+                <div key={i} className="space-y-2.5">
+                  <div className="skeleton-bar h-2 w-16 max-w-full" />
+                  <div className="skeleton-bar h-4 w-24 max-w-full" />
+                </div>
+              ))}
+            </div>
+          </div>
+          <div className="mt-4 skeleton-block h-28 w-full" />
         </div>
       </Shell>
     );
@@ -183,7 +204,7 @@ export function ResultsDashboard({
       <Shell width="reading">
         <div
           role="alert"
-          className="mx-auto mt-16 max-w-xl rounded-card border border-punch-500/40 bg-punch-50 p-6"
+          className="mx-auto mt-16 max-w-xl rounded-card border border-punch-500/40 bg-punch-50 p-6 md:p-8"
         >
           <Heading level={1} size="heading">{calcError.heading}</Heading>
           <p className="mt-2 text-body leading-relaxed text-ink-soft">{calcError.message}</p>
@@ -202,13 +223,13 @@ export function ResultsDashboard({
       {/* The results view's one h1; screen-reader only because the sticky band is the visible top. */}
       <h1 className="sr-only">Your theological alignment results</h1>
 
-      <div className="chrome-band sticky top-14 z-20 -mx-5 px-5 md:-mx-8 md:px-8 lg:-mx-10 lg:px-10">
-        <div className="flex items-center justify-between gap-4 py-3">
+      <div className="editorial-band sticky top-14 z-20 -mx-5 px-5 md:-mx-8 md:px-8 lg:-mx-10 lg:px-10">
+        <div className="flex items-center justify-between gap-4 py-4">
           <div className="min-w-0 flex-1">
             <div className="meta text-ink-soft">Your closest match</div>
             <div className="flex items-baseline gap-2">
               <span
-                className="line-clamp-2 break-words text-control font-semibold leading-snug text-ink sm:line-clamp-1 sm:truncate"
+                className="font-display line-clamp-2 break-words text-heading font-semibold leading-snug text-ink sm:line-clamp-1 sm:truncate"
                 title={selection?.name ?? undefined}
               >
                 {selection?.name ?? "No matches yet"}
@@ -227,7 +248,7 @@ export function ResultsDashboard({
             disabled={download.busy}
             aria-label={download.label}
             title={download.label}
-            className="min-w-[44px] shrink-0 px-0 sm:px-3"
+            className="min-h-[44px] min-w-[44px] shrink-0 px-0 sm:px-3"
           >
             <span className="hidden sm:inline">
               {download.busy ? "Generating…" : download.label}

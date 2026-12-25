@@ -49,6 +49,7 @@ export function FoundingMembers({ variant }: { variant: FoundingMembersVariant }
   const body = (
     <div className="grid gap-6 md:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] md:items-center md:gap-10">
       <SectionIntro
+        className="editorial-head"
         id={headingId}
         eyebrow={t("eyebrow")}
         title={t("title")}
@@ -151,7 +152,7 @@ export function FoundingMembers({ variant }: { variant: FoundingMembersVariant }
     );
   }
   return (
-    <Section id="founding-members" labelledBy={headingId}>
+    <Section id="founding-members" labelledBy={headingId} width="reading">
       <div className="card shadow-plate p-5 md:p-8">{body}</div>
     </Section>
   );

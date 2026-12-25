@@ -77,10 +77,9 @@ export default async function Home({
         />
         <div aria-hidden="true" className="grain pointer-events-none absolute inset-0 z-0" />
 
-        <Container
-          width="article"
-          className="relative z-10 flex flex-col items-center py-14 text-center md:py-24"
-        >
+        <Container width="page" className="relative z-10 py-14 md:py-20 lg:py-28">
+          <div className="grid items-end gap-12 lg:grid-cols-12 lg:gap-8">
+          <div className="flex flex-col items-start lg:col-span-8">
           {/* Punch on navy: a 20% fill reads as a lit label instead of a chip.
               The ping is killed by the global reduced-motion guard. */}
           <span
@@ -96,7 +95,7 @@ export default async function Home({
 
           <Heading
             level={1}
-            className="animate-fade-in-up text-balance text-paper"
+            className="max-w-4xl animate-fade-in-up text-balance text-paper"
             style={{ animationDelay: "70ms", animationFillMode: "both" }}
           >
             {t.rich("hero_title", {
@@ -105,7 +104,7 @@ export default async function Home({
           </Heading>
 
           <p
-            className="mx-auto mt-5 max-w-xl animate-fade-in-up text-body leading-relaxed text-cerulean-100"
+            className="mt-6 max-w-2xl animate-fade-in-up text-body leading-relaxed text-cerulean-100"
             style={{ animationDelay: "140ms", animationFillMode: "both" }}
           >
             {t.rich("hero_lead", {
@@ -117,10 +116,10 @@ export default async function Home({
             })}
           </p>
 
-          <HeroStats tone="inverse" />
+          <HeroStats tone="inverse" align="start" />
 
           <div
-            className="mt-8 flex w-full animate-fade-in-up flex-col items-center gap-3 sm:w-auto sm:flex-row"
+            className="mt-9 flex w-full animate-fade-in-up flex-col items-stretch gap-3 sm:w-auto sm:flex-row sm:items-center"
             style={{ animationDelay: "220ms", animationFillMode: "both" }}
           >
             <QuizEntryButton tone="inverse" className="w-full px-6 sm:w-auto">
@@ -137,34 +136,63 @@ export default async function Home({
               {t("what_comes_next")}
             </ButtonLink>
           </div>
+          </div>
+
+          <aside
+            aria-label={t("beta_card_eyebrow")}
+            className="hidden border-l border-cerulean-300/35 pl-7 lg:col-span-3 lg:col-start-10 lg:block"
+          >
+            <p className="meta text-cerulean-200">{t("beta_card_eyebrow")}</p>
+            <dl className="mt-5 space-y-5">
+              <div className="border-b border-cerulean-300/25 pb-4">
+                <dt className="num font-display text-heading font-semibold leading-none text-cerulean-300">
+                  {FINGERPRINT_AXIS_COUNT}
+                </dt>
+                <dd className="meta mt-2 text-cerulean-200">{t("fact_dimensions")}</dd>
+              </div>
+              <div className="border-b border-cerulean-300/25 pb-4">
+                <dt className="num font-display text-heading font-semibold leading-none text-paper">
+                  {t("fact_questions_count")}
+                </dt>
+                <dd className="meta mt-2 text-cerulean-200">{t("fact_questions")}</dd>
+              </div>
+              <div>
+                <dt className="num font-display text-heading font-semibold leading-none text-paper">
+                  {DENOMINATION_COUNT}
+                </dt>
+                <dd className="meta mt-2 text-cerulean-200">{t("fact_traditions")}</dd>
+              </div>
+            </dl>
+          </aside>
+          </div>
         </Container>
         </div>
 
       {/* 3. The one live product - a single card, not a pitch deck */}
-      <Section id="products">
-        <div className="card shadow-plate reveal-static p-5 md:p-8">
+      <Section id="products" width="reading">
+        <div className="editorial-panel reveal-static p-5 md:p-9">
           <SectionIntro
             eyebrow={t("beta_card_eyebrow")}
             title={t("beta_card_title")}
             lede={t("beta_card_lede", { count: DENOMINATION_COUNT })}
           />
 
-          <dl className="mt-5 flex flex-wrap gap-x-6 gap-y-2 border-t border-rule pt-4 text-meta">
-            <div className="flex items-baseline gap-1.5">
-              <dt className="text-ink-muted">{t("fact_dimensions")}</dt>
-              <dd className="num font-semibold text-ink">{FINGERPRINT_AXIS_COUNT}</dd>
+          <dl className="mt-7 grid grid-cols-2 gap-x-6 gap-y-5 border-t border-rule pt-5 sm:grid-cols-3 lg:grid-cols-5">
+            <div className="flex flex-col">
+              <dt className="meta">{t("fact_dimensions")}</dt>
+              <dd className="num order-first text-control font-semibold text-ink">{FINGERPRINT_AXIS_COUNT}</dd>
             </div>
-            <div className="flex items-baseline gap-1.5">
-              <dt className="text-ink-muted">{t("fact_questions")}</dt>
-              <dd className="num font-semibold text-ink">{t("fact_questions_range")}</dd>
+            <div className="flex flex-col">
+              <dt className="meta">{t("fact_questions")}</dt>
+              <dd className="num order-first text-control font-semibold text-ink">{t("fact_questions_count")}</dd>
             </div>
-            <div className="flex items-baseline gap-1.5">
-              <dt className="text-ink-muted">{t("fact_traditions")}</dt>
-              <dd className="num font-semibold text-ink">{DENOMINATION_COUNT}</dd>
+            <div className="flex flex-col">
+              <dt className="meta">{t("fact_traditions")}</dt>
+              <dd className="num order-first text-control font-semibold text-ink">{DENOMINATION_COUNT}</dd>
             </div>
-            <div className="flex items-baseline gap-1.5">
-              <dt className="text-ink-muted">{t("account_needed")}</dt>
-              <dd className="font-semibold text-ink">{t("fact_no")}</dd>
+            <div className="flex flex-col">
+              <dt className="meta">{t("account_needed")}</dt>
+              <dd className="order-first text-control font-semibold text-ink">{t("fact_no")}</dd>
             </div>
             {/* The build date is a fact about the product like the rest of this
                 row, and the most trust-relevant one: it is the claim "we keep
@@ -176,9 +204,9 @@ export default async function Home({
                 It was the one figure in the row about the process rather than
                 the product, and it turned a list of facts into a dashboard; the
                 history is one click away and dated at its source. */}
-            <div className="flex items-baseline gap-1.5">
-              <dt className="text-ink-muted">{t("fact_updated")}</dt>
-              <dd className="num font-semibold text-ink">
+            <div className="col-span-2 flex flex-col sm:col-span-1">
+              <dt className="meta">{t("fact_updated")}</dt>
+              <dd className="num order-first text-control font-semibold text-ink">
                 <Link
                   href="/changelog"
                   className="underline decoration-rule-strong underline-offset-2 hover:decoration-ink"

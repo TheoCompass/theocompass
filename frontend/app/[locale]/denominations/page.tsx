@@ -62,6 +62,7 @@ export default async function DenominationsPage({ params: routeParams, searchPar
             </Link>
           )}
           <SectionIntro
+            className="editorial-head"
             level={1}
             size="heading"
             eyebrow="The traditions"
@@ -78,7 +79,7 @@ export default async function DenominationsPage({ params: routeParams, searchPar
       </section>
       <Container as="main" id="main-content" width="page" className="flex-1 pb-12 pt-8">
         {error === null && (
-          <section aria-labelledby="tradition-filters-title" className="well p-3 md:p-4">
+          <section aria-labelledby="tradition-filters-title" className="border-y border-rule py-3 md:py-4">
             <h2 id="tradition-filters-title" className="meta caps mb-3 max-md:sr-only">Find a tradition</h2>
             <DirectoryFilters
               action={formAction}
@@ -112,7 +113,7 @@ export default async function DenominationsPage({ params: routeParams, searchPar
             />
           )}
           {error === null && pageRows.length > 0 && (
-            <ol className="mt-4 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+            <ol className="mt-4 grid border-t border-rule lg:grid-cols-2 lg:gap-x-10">
               {pageRows.map((denomination) => (
                 <DirectoryCard key={denomination.id} denomination={denomination} fromResults={fromResults} />
               ))}

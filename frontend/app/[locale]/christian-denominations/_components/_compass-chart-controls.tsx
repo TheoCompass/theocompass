@@ -38,7 +38,7 @@ export function CompassChartHeader({
     onSetXAxis,
 }: CompassChartHeaderProps) {
     return (
-        <div className={`flex justify-between mb-6 gap-4 border-b border-rule pb-6 ${isExport ? "flex-row items-center" : "flex-col md:flex-row items-start md:items-center"}`}>
+        <div className={`flex justify-between gap-4 border-b border-rule pb-5 ${isExport ? "flex-row items-center" : "mb-5 flex-col items-start md:flex-row md:items-center"}`}>
             <div>
                 {/* The panel owns the title when embedded. */}
                 <div className={`flex flex-wrap items-center gap-2 md:gap-4${embedded ? "" : " mb-2"}`}>
@@ -80,13 +80,13 @@ export function CompassChartHeader({
                 <div className="flex w-full flex-col gap-2 md:w-auto">
                     <label className="flex flex-col items-start gap-1 md:flex-row md:items-center md:gap-2">
                         <span className="meta whitespace-nowrap md:w-12 md:shrink-0">Y-axis</span>
-                        <select className="field w-full bg-paper-raised px-2 py-1.5 text-control text-ink md:w-64" value={yAxis} onChange={(e) => onSetYAxis(e.target.value)}>
+                        <select className="field min-h-[44px] w-full bg-paper px-2 py-1.5 text-control text-ink md:w-80" value={yAxis} onChange={(e) => onSetYAxis(e.target.value)}>
                             {AXIS_OPTIONS.map(opt => <option key={opt.key} value={opt.key}>{opt.label}</option>)}
                         </select>
                     </label>
                     <label className="flex flex-col items-start gap-1 md:flex-row md:items-center md:gap-2">
                         <span className="meta whitespace-nowrap md:w-12 md:shrink-0">X-axis</span>
-                        <select className="field w-full bg-paper-raised px-2 py-1.5 text-control text-ink md:w-64" value={xAxis} onChange={(e) => onSetXAxis(e.target.value)}>
+                        <select className="field min-h-[44px] w-full bg-paper px-2 py-1.5 text-control text-ink md:w-80" value={xAxis} onChange={(e) => onSetXAxis(e.target.value)}>
                             {AXIS_OPTIONS.map(opt => <option key={opt.key} value={opt.key}>{opt.label}</option>)}
                         </select>
                     </label>

@@ -32,8 +32,8 @@ function EmptyLabels({
   onClearAllFilters: () => void;
 }) {
   return (
-    <div className="card shadow-plate p-8 text-center sm:p-12">
-      <p className="text-ink-muted font-medium">No labels match your current filters.</p>
+    <div className="rounded-card border border-dashed border-rule-strong bg-paper-raised px-6 py-12 text-center sm:py-16">
+      <p className="text-body font-medium text-ink-soft">No labels match your current filters.</p>
       {hasActiveFilters && (
         <button onClick={onClearAllFilters} className="mt-2 inline-flex min-h-[44px] items-center text-control text-accent hover:text-accent font-medium">
           Clear all filters
@@ -62,7 +62,7 @@ function ImportanceGroups({
           key={group.tolerance}
           className={`overflow-hidden rounded-card border border-rule ${tierPlate(group.tolerance)} ${tierWeight(group.tolerance).rail}`}
         >
-          <div className="border-b border-rule bg-white/75 px-3 py-2.5 sm:px-5 sm:py-3">
+          <div className="border-b border-rule bg-paper-raised/75 px-3 py-2.5 sm:px-5 sm:py-3">
             <div className="flex items-center gap-2">
               <TierNumeral tolerance={group.tolerance} />
               <span className="text-control font-semibold text-ink">{group.title}</span>
@@ -117,11 +117,11 @@ function TopicGroups({
       {groups.map((group) => {
         const isExpanded = !collapsedGroups.has(group.title);
         return (
-          <div key={group.id} className="card shadow-plate overflow-hidden">
+          <div key={group.id} className="overflow-hidden rounded-card border border-rule bg-paper-raised">
             <button
               onClick={() => onToggleGroup(group.title)}
               aria-expanded={isExpanded}
-              className="flex w-full items-center justify-between px-3 py-2.5 text-left transition-colors hover:bg-paper sm:px-5 sm:py-3.5"
+              className="flex min-h-[44px] w-full items-center justify-between px-3 py-2.5 text-left transition-colors hover:bg-cerulean-50 sm:px-5 sm:py-3.5"
             >
               <div className="flex items-center gap-2">
                 <span

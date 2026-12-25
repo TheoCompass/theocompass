@@ -33,7 +33,7 @@ export function MatchesPanel({
 }) {
   if (!selection) {
     return (
-      <div className="card shadow-plate p-5 sm:p-6">
+      <div className="editorial-panel p-5 sm:p-8">
         <Heading level={2} className="text-ink">Nothing to show</Heading>
         <p className="mt-1.5 text-body text-ink-soft">
           No {listLabel} matched the current filter. Turn off the active-only
@@ -47,13 +47,13 @@ export function MatchesPanel({
   const summary = getAlignmentSummary(selection.dimCoords, userCoords);
   const membersInFamily = selection.membersInFamily ?? [];
   return (
-    <article className="card shadow-lift animate-fade-in overflow-hidden">
+    <article className="editorial-panel animate-fade-in overflow-hidden">
       {/* The outcome, and nothing else: name, score, band. Closest match used to
           carry its own fingerprint, compass link and axes summary, which pushed
           rank 2 below the fold on a phone and made #1 look certain when the
           gap to #2 is often noise. Details live one tap down. */}
-      <div className="px-4 py-4 sm:px-8 sm:py-6">
-        <div className="flex items-start gap-2.5 sm:gap-4">
+      <div className="px-5 py-6 sm:px-8 sm:py-8">
+        <div className="flex items-start gap-3 sm:gap-5">
           {/* Desktop-only. On a phone this plate said "rank 1" a second time —
               the meta line below already closes on `#1 of {total}` — and it cost
               the name 32px of the 193px the column had at 375px. That is what
@@ -63,7 +63,7 @@ export function MatchesPanel({
               ring, the arc being a later sibling. A flex item is blockified, so
               `sm:block` restores the display this span already had; nothing
               about the desktop row changes. */}
-          <span className="num mt-1 hidden shrink-0 rounded-card bg-ink px-1.5 py-1 text-meta font-semibold leading-none text-paper sm:block">
+          <span className="editorial-folio mt-1 hidden shrink-0 text-heading sm:block">
             #{String(rank).padStart(2, "0")}
           </span>
 
@@ -108,14 +108,6 @@ export function MatchesPanel({
               </span>
             </div>
 
-            <div className="mt-2.5">
-              <MatchMeter
-                score={selection.score}
-                showNumber={false}
-                size="md"
-                delay={120}
-              />
-            </div>
           </div>
 
           {/* On a phone the arc shrank out of existence; it is now rendered at a
@@ -134,12 +126,12 @@ export function MatchesPanel({
           />
         </div>
 
-        <p className="mt-3 text-body leading-relaxed text-ink-soft">
+        <p className="mt-4 max-w-[68ch] text-body leading-relaxed text-ink-soft">
           {selection.description}
         </p>
 
         <MetaRow
-          className="mt-2"
+          className="mt-3"
           items={[
             selection.founded ? `Founded ${selection.founded}` : null,
             selection.origin ? `Origin ${selection.origin}` : null,
@@ -147,7 +139,7 @@ export function MatchesPanel({
           ]}
         />
 
-        <div className="mt-3">
+        <div className="mt-4">
           <Button
             type="button"
             variant="secondary"
@@ -155,6 +147,7 @@ export function MatchesPanel({
             icon={ArrowRight}
             iconPosition="end"
             elevated={false}
+            className="min-h-[44px]"
             onClick={() =>
               onOpenRecord(
                 isFamily
@@ -169,16 +162,10 @@ export function MatchesPanel({
         </div>
       </div>
 
-      {/* `open:` on the `<details>`, so the summary and its body are one surface
-          while it is open. The body used to sit on `paper-raised` under a tinted
-          summary, so the block darkened, stopped, and resumed below a hairline —
-          which is the shape the fingerprint's rows lost two passes ago. The
-          summary carries no `.deck-row`: that gradient is the deck's frame
-          falling onto its first row, and over a body this small and tinted it
-          read as a shadow lying across the word "Details" and across the
-          buttons under it rather than as an edge. */}
-      <details className="group transition-colors open:bg-cerulean-100/70">
-        <summary className="meta flex min-h-[44px] list-none items-center justify-between gap-3 px-4 py-2.5 hover:bg-cerulean-100/70 sm:px-8">
+      {/* A hairline separates the disclosure from the result summary without
+          nesting a second surface inside the plate. */}
+      <details className="group border-t border-rule transition-colors">
+        <summary className="meta flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-3 px-5 py-3 transition-colors hover:bg-cerulean-50 sm:px-8">
           <span>Details</span>
           <ChevronDown
             aria-hidden="true"
@@ -187,12 +174,9 @@ export function MatchesPanel({
           />
         </summary>
 
-        {/* No top padding: the summary's 10px is the gap, exactly as the
-            fingerprint's opened body has none. No `.deck-row` either — the band
-            it paints across the top edge landed immediately above the button
-            row, where it looked like a shadow under the header rather than like
-            the seam between two blocks. */}
-        <div className="px-4 pb-4 sm:px-8">
+        {/* The open disclosure shares the plate; spacing alone separates body
+            from summary. */}
+        <div className="px-5 pb-6 pt-3 sm:px-8">
           {summary.total > 0 && summary.widestAxis && summary.widestLeft && summary.widestRight && (
             <p className="text-body leading-relaxed text-ink-soft">
               Largest gap:{" "}
@@ -202,14 +186,12 @@ export function MatchesPanel({
             </p>
           )}
 
-          {/* The primary gives up its plate: this card already stands on
-              `shadow-lift`, and a second shadow a pixel below the first read as
-              a smudge under the fill on the tinted body rather than as height.
-              The fill and the 1px `:active` press still carry the control. */}
+          {/* Flat controls keep the primary action legible inside the plate. */}
           <div className="mt-3 flex flex-wrap items-center gap-2">
             <Button
               size="sm"
               elevated={false}
+              className="min-h-[44px]"
               icon={ArrowRight}
               iconPosition="end"
               onClick={() => {
@@ -221,7 +203,7 @@ export function MatchesPanel({
             >
               {isFamily ? "See all 14 axes" : "Compare side by side"}
             </Button>
-            <Button variant="secondary" size="sm" onClick={onOpenCompass}>
+            <Button variant="secondary" size="sm" className="min-h-[44px]" onClick={onOpenCompass}>
               Find it on the compass
             </Button>
             <Link
@@ -232,11 +214,8 @@ export function MatchesPanel({
             </Link>
           </div>
 
-          {/* A `meta` label over an ordinary row, not a box: the bordered
-              `cerulean-50` panel inside the tinted body was a second ground, and
-              it made the closest denomination look unlike the five rows under
-              it, which answer the same question at more resolution. What
-              separates it now is weight — `text-ink` and `font-medium`. */}
+          {/* Weight alone distinguishes the closest tradition from the rows
+              below it; a nested box would compete with the score arc. */}
           {isFamily && selection.closestDenom && (
             <div className="mt-4">
               <div className="meta">Closest specific denomination</div>

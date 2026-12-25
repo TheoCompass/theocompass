@@ -238,9 +238,9 @@ export function QuizQuestionView({
 
       {/* ── Progress: one thin rule, not 30 dots ──────────────────────── */}
       <div className="flex items-center gap-4">
-        <div className="h-[2px] flex-1 bg-rule" role="presentation">
+        <div className="quiz-progress-track h-1 flex-1" role="presentation">
           <div
-            className="h-full bg-ink transition-[width] duration-300 ease-out"
+            className="quiz-progress-fill h-full"
             style={{ width: `${Math.max(progress, 2)}%` }}
           />
         </div>
@@ -353,7 +353,7 @@ export function QuizQuestionView({
         <p ref={followUpStatusRef} role="status" className="sr-only" />
 
         {/* ── Nav: after the stance controls (sticky on small screens) ── */}
-        <div className="sticky bottom-0 z-20 -mx-5 mt-12 flex items-center justify-between gap-4 border-t border-rule bg-paper/95 px-5 py-3 backdrop-blur-sm md:-mx-8 md:px-8 lg:-mx-10 lg:px-10">
+        <div className="float-up sticky bottom-0 z-20 -mx-5 mt-12 flex items-center justify-between gap-4 border-t border-rule bg-paper/95 px-5 py-3 backdrop-blur-sm md:-mx-8 md:px-8 lg:-mx-10 lg:px-10">
           {currentQuestionIndex > 0 ? (
             <div className="flex min-w-0 items-center gap-3">
               <Button variant="ghost" icon={ChevronLeft} onClick={onBack}>

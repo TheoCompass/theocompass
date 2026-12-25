@@ -42,7 +42,7 @@ export function SupportCallout({
     );
   }
   return (
-    <Section id="support" labelledBy="support-heading" className={className}>
+    <Section id="support" labelledBy="support-heading" width="reading" className={className}>
       <div className="card flex flex-col gap-5 p-5 md:flex-row md:items-center md:justify-between md:p-7">
         <div className="flex items-start gap-3">
           <span
