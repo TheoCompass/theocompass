@@ -9,6 +9,7 @@ const args = new Set(process.argv.slice(2));
 const CHECK = args.has("--check");
 const OFFLINE = args.has("--offline");
 const QUIET = args.has("--quiet");
+const STRICT = args.has("--strict");
 function log(message) {
   if (!QUIET) console.log(message);
 }
@@ -72,14 +73,33 @@ export const LATEST_BY_TASK: Partial<Record<string, LatestCommit>> = ${JSON.stri
 `;
 }
 async function main() {
-  const { entries, unresolved } = await collectEntries({ offline: OFFLINE, log, warn });
+  let incomplete = false;
+  const collectWarn = (message) => {
+    if (
+      message.includes("keeping the API side empty") ||
+      message.includes("using the API alone") ||
+      message.includes("could not complete shallow git history")
+    ) {
+      incomplete = true;
+    }
+    warn(message);
+  };
+  const { entries, unresolved } = await collectEntries({
+    offline: OFFLINE,
+    log,
+    warn: collectWarn,
+  });
+  if (STRICT && incomplete) {
+    warn("strict mode: a commit source was unavailable; snapshot left untouched");
+    return 1;
+  }
   if (entries.length === 0) {
     warn(
-      CHECK
+      CHECK || STRICT
         ? "no commits found; cannot verify the snapshot (is this a shallow clone?)"
         : "no commits found; leaving the snapshot untouched"
     );
-    return CHECK ? 1 : 0;
+    return CHECK || STRICT ? 1 : 0;
   }
   const product = entries.filter((entry) => !entry.housekeeping).length;
   const linked = entries.filter((entry) => entry.tasks.length > 0).length;
@@ -113,6 +133,6 @@ main().then(
   (code) => process.exit(code),
   (error) => {
     warn(`unexpected failure: ${error.stack ?? error.message}; snapshot left untouched`);
-    process.exit(0);
+    process.exit(STRICT ? 1 : 0);
   }
 );

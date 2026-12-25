@@ -1,0 +1,39 @@
+#!/bin/sh
+# Keep the generated changelog snapshot in step with every local commit.
+# The snapshot includes HEAD's SHA, so it cannot be produced before the commit
+# exists; refresh it here and record it as a follow-up snapshot commit.
+set -u
+
+[ "${THEOCOMPASS_SKIP_CHANGELOG_HOOK:-0}" = "1" ] && exit 0
+repo="$(git rev-parse --show-toplevel 2>/dev/null)" || exit 0
+cd "$repo" || exit 0
+
+# Detached HEADs and in-progress history rewrites stay under the user's control.
+git symbolic-ref -q HEAD >/dev/null 2>&1 || exit 0
+for marker in rebase-merge rebase-apply MERGE_HEAD CHERRY_PICK_HEAD REVERT_HEAD; do
+  [ -e "$(git rev-parse --git-path "$marker")" ] && exit 0
+done
+
+paths="frontend/lib/changelog.generated.ts frontend/lib/changelog-tasks.generated.ts"
+
+if ! output="$(node scripts/build_changelog.mjs --quiet --strict 2>&1)"; then
+  printf '%s\n' "$output" >&2
+  printf '%s\n' "post-commit: changelog snapshot was not refreshed (API or git history unavailable)." >&2
+  printf '%s\n' "post-commit: run 'node scripts/build_changelog.mjs' before pushing." >&2
+  exit 0
+fi
+[ -n "$output" ] && printf '%s\n' "$output" >&2
+
+if git diff --quiet HEAD -- $paths; then
+  exit 0
+fi
+
+git add -- $paths || {
+  printf '%s\n' "post-commit: could not stage the refreshed changelog snapshot." >&2
+  exit 0
+}
+if ! THEOCOMPASS_SKIP_CHANGELOG_HOOK=1 git commit --only --no-verify \
+  -m "chore(changelog): refresh snapshot" -- $paths >/dev/null; then
+  printf '%s\n' "post-commit: failed to commit the refreshed changelog snapshot." >&2
+fi
+exit 0

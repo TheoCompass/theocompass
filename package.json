@@ -3,6 +3,7 @@
   "private": true,
   "description": "Root scripts for the TheoCompass data pipeline.",
   "scripts": {
+    "hooks:install": "sh scripts/install_git_hooks.sh",
     "scoring:export": "python3 scripts/export_scoring_csv.py",
     "questions:export": "python3 scripts/export_masters.py --file questions --file hidden",
     "denominations:export": "python3 scripts/export_masters.py --file denominations --file families",

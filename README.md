@@ -288,9 +288,13 @@ message is the release note — write it for a reader, not for the diff:
   (`Tasks: 1.3, p2-07`); both the task id and the sheet's numbering resolve. The changelog
   then links the commit to `/roadmap#p1-03`, and that task grows a "Latest" line pointing
   back. The list of ids is in `data/roadmap.json` (or the roadmap sheet).
-- After a push, `cd frontend && npm run changelog` in the same commit that changes behaviour.
-  The page rebuilds from `git log` on Pages regardless, but committing the refreshed
-  `lib/changelog*.generated.ts` keeps the snapshot reviewable in the diff.
+- Run `npm run hooks:install` once per clone to enable the tracked hooks in `.githooks`.
+  Every `git commit` then refreshes `frontend/lib/changelog*.generated.ts` and records it as
+  a follow-up `chore(changelog): refresh snapshot` commit; push both commits as usual. If
+  the GitHub API or git history is unavailable the hook warns and leaves the snapshot
+  untouched, so run `cd frontend && npm run changelog` before pushing. The pre-push hook
+  is a safety net for merge/rebase commits: if it refreshes the snapshot it commits it and
+  stops once so you can push again.
 - When a week's work is worth announcing, `node scripts/reddit_digest.mjs` drafts the
   r/TheoCompass post from those same entries — `--open` copies the body and opens the submit
   form, `--mark-posted <url>` records it. It never posts by itself; the selection rules and the

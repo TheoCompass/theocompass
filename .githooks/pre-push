@@ -1,0 +1,35 @@
+#!/bin/sh
+# Safety net for commits created by merges or rebases, where post-commit may
+# not run. Refresh a stale snapshot, commit it, and ask for one more push.
+set -u
+
+[ "${THEOCOMPASS_SKIP_CHANGELOG_HOOK:-0}" = "1" ] && exit 0
+repo="$(git rev-parse --show-toplevel 2>/dev/null)" || exit 0
+cd "$repo" || exit 0
+git symbolic-ref -q HEAD >/dev/null 2>&1 || exit 0
+
+paths="frontend/lib/changelog.generated.ts frontend/lib/changelog-tasks.generated.ts"
+
+if node scripts/build_changelog.mjs --quiet --check >/dev/null 2>&1; then
+  exit 0
+fi
+if ! output="$(node scripts/build_changelog.mjs --quiet --strict 2>&1)"; then
+  [ -n "$output" ] && printf '%s\n' "$output" >&2
+  printf '%s\n' "pre-push: could not refresh changelog snapshot; run 'node scripts/build_changelog.mjs' before pushing." >&2
+  exit 0
+fi
+[ -n "$output" ] && printf '%s\n' "$output" >&2
+if git diff --quiet HEAD -- $paths; then
+  exit 0
+fi
+git add -- $paths || {
+  printf '%s\n' "pre-push: could not stage the refreshed changelog snapshot." >&2
+  exit 0
+}
+if THEOCOMPASS_SKIP_CHANGELOG_HOOK=1 git commit --only --no-verify \
+  -m "chore(changelog): refresh snapshot" -- $paths >/dev/null; then
+  printf '%s\n' "pre-push: refreshed changelog snapshot in a new commit; run 'git push' again to include it." >&2
+  exit 1
+fi
+printf '%s\n' "pre-push: failed to commit refreshed changelog snapshot; pushing without it." >&2
+exit 0
