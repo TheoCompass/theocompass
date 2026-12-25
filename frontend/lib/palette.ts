@@ -68,13 +68,13 @@ export function shadeHex(hex: string, t: number): string {
   return mixHex(hex, PALETTE.navy, t);
 }
 export const GROUP_BASE: Record<string, string> = {
-  Catholic: "#b56576",                        /* rose       */
-  "Orthodox & High Church": "#8e7ab5",         /* violet     */
-  "Magisterial Protestant": "#5b7fb5",         /* periwinkle */
-  "Esoteric & Progressive": "#4f9d9b",         /* teal       */
-  "Ancient, Dualist & Restorationist": "#6b9a58", /* green    */
-  Charismatic: "#cf7a45",                      /* coral      */
-  "Evangelical & Primitivist": "#c8963e",      /* ochre      */
+  "Apostolic & Patristic": "#c8963e",               /* ochre      */
+  "Eastern Christianity": "#8e7ab5",                /* violet     */
+  "Roman Catholicism & Western Medieval": "#b56576", /* rose      */
+  "Reformation & Protestant": "#5b7fb5",            /* periwinkle */
+  "Modern Renewal & Restorationist": "#cf7a45",     /* coral      */
+  "New Religious & Esoteric Movements": "#4f9d9b",  /* teal       */
+  "Independent & Global Movements": "#6b9a58",      /* green      */
 };
 export const FALLBACK_GROUP_BASE = "#556a7e";
 export const HUE_BASE: Record<string, string> = {
@@ -106,7 +106,7 @@ export function categoryTints(category: string | undefined): {
 export const CERTAINTY_TEXT = ["Not Sure", "Leaning", "Pretty Sure", "Certain"] as const;
 export const CERTAINTY_SLOTS = 3;
 export const CERTAINTY_MARK = CERULEAN[600];
-const FAMILY_VARIATION = [0, -0.14, 0.12, -0.22, 0.2, 0.08];
+const FAMILY_VARIATION = [0, -0.14, 0.12, -0.22, 0.2, 0.08, -0.32, 0.3, -0.06];
 export function familyColor(group: string | null, index: number): string {
   const base = (group && GROUP_BASE[group]) || FALLBACK_GROUP_BASE;
   const amount = FAMILY_VARIATION[index % FAMILY_VARIATION.length];

@@ -7,78 +7,96 @@ import {
 } from "./palette";
 export const FAMILY_GROUPS: { category: string; families: string[] }[] = [
   {
-    category: "Catholic",
+    category: "Apostolic & Patristic",
     families: [
-      "Roman Catholicism (Latin Core)",
-      "High-Church New Movements",
-      "Traditionalist Catholicism",
-    ],
-  },
-  {
-    category: "Orthodox & High Church",
-    families: [
-      "Eastern & Oriental Orthodoxy",
-      "Anglo-Catholic & High Church",
-      "Independent & Liberal Catholicism",
-      "Old Calendar & Traditionalist Orthodox",
-      "Early Schisms & Strict Observance",
-    ],
-  },
-  {
-    category: "Magisterial Protestant",
-    families: [
-      "Confessional Lutheranism",
-      "Confessional Reformed & Presbyterian",
-      "Mainline & Historic Protestantism",
-      "Wesleyan & Holiness Movements",
-    ],
-  },
-  {
-    category: "Esoteric & Progressive",
-    families: [
-      "Gnosticism & Esoteric Antiquity",
-      "Progressive Christianity & Universalism",
-    ],
-  },
-  {
-    category: "Ancient, Dualist & Restorationist",
-    families: [
-      "Historical Dualism",
+      "Apostolic & Pre-Nicene Christianity",
       "Early Jewish Christianity",
-      "Apostolic & Early Christianity",
-      "Modern Restorationist Movements",
+      "Ancient Gnostic Sects",
+      "Early Nontrinitarian Movements",
+      "Early Schismatic, Rigorist & Ascetic Movements",
+      "Dualist Churches (Marcionite-Cathar Lineage)",
+      "Nicene & Imperial Church (325-451)",
     ],
   },
   {
-    category: "Charismatic",
-    families: ["Oneness Pentecostalism", "Pentecostal & Charismatic"],
-  },
-  {
-    category: "Evangelical & Primitivist",
+    category: "Eastern Christianity",
     families: [
-      "Sabbatarian & Adventist Movements",
-      "Independent Evangelicalism",
-      "Conservative Baptist & Calvinist",
-      "Restorationist (Stone-Campbell)",
-      "Anabaptist",
-      "Anti-Sacerdotal Primitivist",
+      "Eastern Orthodox Churches",
+      "Oriental Orthodox Churches",
+      "Church of the East (Assyrian)",
+      "Eastern Catholic Churches",
+      "Mar Thoma Syrian Church",
     ],
   },
-];
-const UNGROUPED_FAMILIES = [
-  "Early Nontrinitarians & Adoptionists",
-  "Independent Sacramental & Autocephalous",
-  "Pre-Reformation Dissenters",
-  "Unitarian & Hebrew Roots",
+  {
+    category: "Roman Catholicism & Western Medieval",
+    families: [
+      "Roman Catholic Church (Latin Rite)",
+      "Traditionalist Catholic Movements",
+      "Celtic Christianity (Historic)",
+      "Independent Catholic & Orthodox Churches",
+      "Proto-Reformation & Medieval Dissenters",
+    ],
+  },
+  {
+    category: "Reformation & Protestant",
+    families: [
+      "Russian Spiritual Christian & Sectarian Movements",
+      "Lutheranism",
+      "Reformed & Presbyterian Churches",
+      "Anglicanism",
+      "Anabaptism",
+      "Baptist Churches",
+      "Quakerism (Religious Society of Friends)",
+      "Methodism & Wesleyan-Holiness",
+    ],
+  },
+  {
+    category: "Modern Renewal & Restorationist",
+    families: [
+      "Pentecostalism & Charismatic Churches",
+      "Oneness Pentecostalism",
+      "Restorationist (Stone-Campbell)",
+      "Plymouth Brethren",
+      "Seventh-day Adventism",
+      "Latter-day Saints (Mormonism)",
+      "Modern Evangelical & Independent Churches",
+      "Progressive & Post-Evangelical Movements",
+    ],
+  },
+  {
+    category: "New Religious & Esoteric Movements",
+    families: [
+      "Jehovah's Witnesses",
+      "Christadelphians",
+      "Christian Science",
+      "Swedenborgianism (New Church)",
+      "Christian-Derived New Religious Movements",
+      "Israelite Identity Movements",
+      "Modern Esoteric & New Thought Movements",
+      "Messianic Judaism",
+      "Shakers (United Society of Believers)",
+    ],
+  },
+  {
+    category: "Independent & Global Movements",
+    families: [
+      "African Independent Churches",
+      "New Apostolic Church",
+      "Spiritual Baptists (Shouter Baptists)",
+      "Unitarianism & Universalism",
+      "Three-Self Patriotic Movement",
+    ],
+  },
 ];
 export const GROUP_COLORS: Record<string, string> = {
-  Catholic: GROUP_BASE.Catholic,
-  "Orthodox & High Church": GROUP_BASE["Orthodox & High Church"],
-  "Magisterial Protestant": GROUP_BASE["Magisterial Protestant"],
-  "Esoteric & Progressive": GROUP_BASE["Esoteric & Progressive"],
-  "Ancient, Dualist & Restorationist": GROUP_BASE["Ancient, Dualist & Restorationist"],
-  Charismatic: GROUP_BASE.Charismatic,
-  "Evangelical & Primitivist": GROUP_BASE["Evangelical & Primitivist"],
+  "Apostolic & Patristic": GROUP_BASE["Apostolic & Patristic"],
+  "Eastern Christianity": GROUP_BASE["Eastern Christianity"],
+  "Roman Catholicism & Western Medieval": GROUP_BASE["Roman Catholicism & Western Medieval"],
+  "Reformation & Protestant": GROUP_BASE["Reformation & Protestant"],
+  "Modern Renewal & Restorationist": GROUP_BASE["Modern Renewal & Restorationist"],
+  "New Religious & Esoteric Movements": GROUP_BASE["New Religious & Esoteric Movements"],
+  "Independent & Global Movements": GROUP_BASE["Independent & Global Movements"],
 };
 function buildFamilyColors(): Record<string, string> {
   const colors: Record<string, string> = {};
@@ -86,9 +104,6 @@ function buildFamilyColors(): Record<string, string> {
     group.families.forEach((family, index) => {
       colors[family] = familyColor(group.category, index);
     });
-  });
-  UNGROUPED_FAMILIES.forEach((family, index) => {
-    colors[family] = familyColor(null, index + 1);
   });
   return colors;
 }

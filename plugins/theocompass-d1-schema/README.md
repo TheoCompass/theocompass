@@ -77,7 +77,7 @@ missing variable.
     "denominations": 230,
     "denomination_answers": 7260,
     "denomination_selected_options": 7260,
-    "denomination_families": 30
+    "denomination_families": 47
   }
 }
 ```
@@ -92,7 +92,7 @@ missing variable.
     {
       "id": "DENOM_032",
       "name": "Roman Catholic Church (Latin Rite)",
-      "family": "Roman Catholicism (Latin Core)",
+      "family": "Roman Catholicism & Western Medieval",
       "answer_count": 32,
       "quick_questions_total": 30,
       "quick_questions_missing": 0,

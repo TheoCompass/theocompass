@@ -327,11 +327,14 @@ The answers are what a denomination actually **holds**; what it merely
 
 ### 3.1 Denomination profile
 
-- **Family** — must be one of the existing families. Do not create new
-  families (and no new denominations are being added for the long run). Right
-  now families follow the t-SNE clustering; grouping by traditional origin is a
-  later, larger change. For now pick the existing family closest to the
-  tradition's actual origin.
+- **Family** — must be one of the existing 47 families. A family is a
+  historical lineage or recognised stream (a common founding movement, schism,
+  council or revival), not an answer-profile cluster and not a communion label.
+  Pick the family the tradition descends from, even after it has left the
+  parent communion (Old Believers stay in the Orthodox stream, SSPX in the
+  Roman Catholic stream). Families may contain internal divergence. Do not
+  create, rename or merge families without source evidence and reviewer
+  approval; never derive a family from statistical clustering.
 - **Founded date** (`founded_year`) — if the founding date is unclear or there
   is no consensus, a range or multiple dates is allowed. Canonical forms:
   `c. 1534`, `1534–1540`, `1054; 1204`.
