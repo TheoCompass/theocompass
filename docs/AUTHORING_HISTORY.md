@@ -325,7 +325,7 @@ quick citations now carries a 15–25-word description.
 
 ## Method
 
-- Upgraded `docs/evidence-packs/DENOM_001`–`004` from the old prose ledger to
+- Upgraded `docs/evidence-packs/DENOM_001.md` through `DENOM_004.md` from the old prose ledger to
   the structured §2 catalogue / §3 ledger format generated from local D1,
   then added S93 (`2 Thessalonians 1:9`, NRSVUE) to the 002 catalogue.
 - Generated a 120-row prompt, reviewed all four packs, and produced

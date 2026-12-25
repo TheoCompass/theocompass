@@ -107,7 +107,7 @@ the 9 denominations are answered (0 silences remain there). Backup:
   evidence (family, founding setting, authorities, practices). It removes the
   silence/neutral bias, but it is not "100× accuracy" and has not been
   blind-verified; the review cards remain the quality gate, and spot-checking
-  with the independent verifier (`scripts/verifier-packet.mjs`) is still the
+  with the independent verifier (`plugins/theocompass-authoring/scripts/verifier-packet.mjs`) is still the
   recommended next step before applying.
 
 ## Checks
@@ -119,7 +119,7 @@ the 9 denominations are answered (0 silences remain there). Backup:
 
 ## Next checks for the new workflow
 
-1. **Independent inference audit (accuracy).** Run `scripts/verifier-packet.mjs`
+1. **Independent inference audit (accuracy).** Run `plugins/theocompass-authoring/scripts/verifier-packet.mjs`
    on a stratified sample of the 170 inferred rows (e.g. 10 per denomination,
    or 30–50 rows spread across families) in a fresh context with the
    verifier prompt only — it must not see our chosen option or rationale. Ask:
@@ -130,10 +130,10 @@ the 9 denominations are answered (0 silences remain there). Backup:
    certainty, option concentration per question (how often the modal option is
    chosen), and how the 167 former midpoint-50 (silence) rows moved. This shows
    whether removing silence improved differentiation rather than collapsing
-   everyone to the modal answer. `scripts/eval-gold.mjs` / `eval-authoring.mjs`
+   everyone to the modal answer. `plugins/theocompass-authoring/scripts/eval-gold.mjs` / `eval-authoring.mjs`
    are the existing harnesses for gold-set and replay checks.
 3. **Pipeline health.** Re-run the plugin tests, check the regenerated TSV and
-   `data/precomputed`/seed output (`tc_authoring_export` already silent-passed),
+   `precomputed/`/seed output (`tc_authoring_export` already silent-passed),
    and optionally start the local admin UI to confirm the 9 reviews show as
    applied. Known pre-existing failure: DENOM_001 quick `CHR_19` is 19 words
    (cap 15) and was not touched by this change.
@@ -281,7 +281,7 @@ per step (research + pack writing was 85% of worker time; cache reads were
 ~98% of all tokens). Two changes target the dominant costs without weakening
 the pack-as-source-of-truth or validation:
 
-1. **Bounded pack researcher** — `scripts/research-pack.mjs` builds a
+1. **Bounded pack researcher** — `plugins/theocompass-authoring/scripts/research-pack.mjs` builds a
    ≤5-step worker prompt: one `research` call per denomination (`depth: 2`) in
    the first step, all complete packs written in the next step, one validation
    run with `onepass.mjs prompt --mode full`, then DONE. No page-by-page
@@ -529,7 +529,7 @@ and applied everything through the admin API + export pipeline on local D1
 - `node --test --test-reporter=tap test/*.test.mjs` → 112 tests, 110 pass, 2 fail
   (the 2 are the pre-existing CHR_19/15-word baseline failures on the applied
   corpus; +3 new tests this round: evidence-pack generator ×2, verifier cap ×1).
-- `node scripts/verifier-packet.mjs denomination-data:quick:DENOM_001 [--apply]`
+- `node plugins/theocompass-authoring/scripts/verifier-packet.mjs denomination-data:quick:DENOM_001 [--apply]`
 - `python3` ledger lint: 6 packs × 30 rows, all rows 6 pipe-delimited columns,
   0 `**no citation**`; TODO rows: 032 0, 068 2 (+1 partial), 102 1, 144 2 (+1 partial), 153 1.
 - Pilot: `tc_authoring_checklist_decide` per taskKey → `verifier-packet.mjs <taskKey> --apply /tmp/verdicts-<ID>.json`
@@ -669,7 +669,7 @@ Full details: [the one-pass authoring guide](./AUTHORING_GUIDE.md#onepass).
   as a fallback when evidence is missing; order is primary → solid secondary
   → inferred probable stance (`Leaning` + inferred citation stating the
   basis). Silence remains only a justified positive judgement.
-- Workflow: `scripts/onepass.mjs prompt|save` (single tool-less subagent, one
+- Workflow: `plugins/theocompass-authoring/scripts/onepass.mjs prompt|save` (single tool-less subagent, one
   JSON reply, deterministic validation + sparse proposals). Rework targets =
   lazy silences ∪ legacy dirty answered rows (overlong / concatenated /
   uncited); untouched answered rows keep their stored citations.
@@ -777,7 +777,7 @@ packet contains none of the stripped fields.
   `deep` (65 extra) — never all 125 questions at once. If the user does not name
   a scope for a review, ask; do not default to deep or all.
 - Before the pilot: freeze the gold fixtures and record the baseline session
-  metrics (`scripts/authoring-metrics.mjs --json`).
+  metrics (`plugins/theocompass-authoring/scripts/authoring-metrics.mjs --json`).
 - Historical pilot note: the cap described here was later removed (see above).
 - First blind run on DENOM_001 (2026-12-22): the original packet had no basis
   for certainty/tolerance items, so the verifier rejected all 11 certainty
@@ -785,8 +785,8 @@ packet contains none of the stripped fields.
   was then changed to attach the answer's co-evidence and `certainty_cap`; see
   the re-run numbers in the pilot report.
 - During the pilot window: author only the named gold denominations via the v2
-  plugin, then score with `scripts/eval-gold.mjs --review <saved review>` and
-  measure cost with `scripts/authoring-metrics.mjs --since <pilot start ISO>`.
+  plugin, then score with `plugins/theocompass-authoring/scripts/eval-gold.mjs --review <saved review>` and
+  measure cost with `plugins/theocompass-authoring/scripts/authoring-metrics.mjs --since <pilot start ISO>`.
 - Gate: the pilot must clear the agreed improvement bar (≥10× on cost or the
   measured target) before more automation is built; otherwise re-plan.
 

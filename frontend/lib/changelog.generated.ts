@@ -11,9 +11,113 @@
 import type { ChangelogEntry } from "./changelog";
 
 /** The newest commit's date: "the changelog is current up to here". */
-export const GENERATED_AT = "2026-12-24T14:02:02.000Z";
+export const GENERATED_AT = "2026-12-25T00:28:32.000Z";
 
 export const ENTRIES: ChangelogEntry[] = [
+  {
+    "sha": "e33f00eee9475ccf5258de511192f929ba135a1f",
+    "short": "e33f00e",
+    "date": "2026-12-25T00:28:32.000Z",
+    "type": "docs",
+    "scope": null,
+    "subject": "consolidate guides and archive review artifacts",
+    "lead": "Merge authoring docs and batch reports, add a master docs index, deduplicate rubrics, and move raw ratings/traces into a lossless audit archive. Update certainty-review scripts and references to read from the archive.",
+    "tasks": [],
+    "merge": false,
+    "housekeeping": false,
+    "url": "https://github.com/TheoCompass/theocompass/commit/e33f00eee9475ccf5258de511192f929ba135a1f"
+  },
+  {
+    "sha": "6c998c839a8f125dacadcbcc3f5da8e427492eda",
+    "short": "6c998c8",
+    "date": "2026-12-24T22:50:23.000Z",
+    "type": "docs",
+    "scope": null,
+    "subject": "retain certainty review audit package",
+    "lead": "",
+    "tasks": [],
+    "merge": false,
+    "housekeeping": false,
+    "url": "https://github.com/TheoCompass/theocompass/commit/6c998c839a8f125dacadcbcc3f5da8e427492eda"
+  },
+  {
+    "sha": "a88ba527bf0db0911eb061ad76d13ca2b3db68fa",
+    "short": "a88ba52",
+    "date": "2026-12-24T22:34:44.000Z",
+    "type": "data",
+    "scope": null,
+    "subject": "apply adjudicated quick certainty labels",
+    "lead": "",
+    "tasks": [],
+    "merge": false,
+    "housekeeping": false,
+    "url": "https://github.com/TheoCompass/theocompass/commit/a88ba527bf0db0911eb061ad76d13ca2b3db68fa"
+  },
+  {
+    "sha": "50e3d59fc8e61655e9e292f4792651ecf0a3b0bb",
+    "short": "50e3d59",
+    "date": "2026-12-24T17:42:45.000Z",
+    "type": "change",
+    "scope": null,
+    "subject": "Decouple certainty from evidence strength",
+    "lead": "",
+    "tasks": [],
+    "merge": false,
+    "housekeeping": false,
+    "url": "https://github.com/TheoCompass/theocompass/commit/50e3d59fc8e61655e9e292f4792651ecf0a3b0bb"
+  },
+  {
+    "sha": "a70199ccdd6a5990be307942b9293a7f9f4d2fc4",
+    "short": "a70199c",
+    "date": "2026-12-24T17:07:58.000Z",
+    "type": "feat",
+    "scope": null,
+    "subject": "add parameter-mix ablation to data evaluator",
+    "lead": "",
+    "tasks": [],
+    "merge": false,
+    "housekeeping": false,
+    "url": "https://github.com/TheoCompass/theocompass/commit/a70199ccdd6a5990be307942b9293a7f9f4d2fc4"
+  },
+  {
+    "sha": "2855c8c10ac04fc2d49b5b6ccdd4c8e745f487e7",
+    "short": "2855c8c",
+    "date": "2026-12-24T16:44:05.000Z",
+    "type": "feat",
+    "scope": null,
+    "subject": "add factor ablation and Answer_ID diff to data evaluator",
+    "lead": "",
+    "tasks": [],
+    "merge": false,
+    "housekeeping": false,
+    "url": "https://github.com/TheoCompass/theocompass/commit/2855c8c10ac04fc2d49b5b6ccdd4c8e745f487e7"
+  },
+  {
+    "sha": "bc8d41aded92b330cc661aa30ced56005a7805e0",
+    "short": "bc8d41a",
+    "date": "2026-12-24T16:12:24.000Z",
+    "type": "feat",
+    "scope": null,
+    "subject": "add data change evaluator",
+    "lead": "",
+    "tasks": [],
+    "merge": false,
+    "housekeeping": false,
+    "url": "https://github.com/TheoCompass/theocompass/commit/bc8d41aded92b330cc661aa30ced56005a7805e0"
+  },
+  {
+    "sha": "b2083ae33836c59bdcc64ed552cbc52119f52833",
+    "short": "b2083ae",
+    "date": "2026-12-24T14:47:50.000Z",
+    "type": "refactor",
+    "scope": null,
+    "subject": "simplify codebase and split oversized modules",
+    "lead": "Delete verified dead routes, assets, legacy files and duplicate tool helpers; split over 450-line modules into focused pieces; preserve behavior and reduce hand-written lines by 20.11%.",
+    "tasks": [],
+    "merge": false,
+    "housekeeping": false,
+    "url": "https://github.com/TheoCompass/theocompass/commit/b2083ae33836c59bdcc64ed552cbc52119f52833"
+  },
   {
     "sha": "91f7e4aec08b67af0768e8fe3aef91d26221faca",
     "short": "91f7e4a",

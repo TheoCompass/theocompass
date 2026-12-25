@@ -1,6 +1,6 @@
 # The design system
 
-The rules the app is built from, in one place. `frontend/app/globals.css` is the
+The rules the app is built from, in one place. `frontend/app/[locale]/globals.css` is the
 implementation; this is the part an implementation cannot say out loud — which
 step to use, which recipe to reach for, and what is deliberately outside the
 system.
@@ -825,4 +825,3 @@ previous pass claimed more than it had done: collapsing `rounded-md` and
 It never *added* a corner, so roughly forty boxes — the quiz's first screen
 included — still had four square corners, and the token check could not see them
 because a missing class is not a wrong one.
-

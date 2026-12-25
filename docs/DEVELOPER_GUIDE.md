@@ -32,7 +32,7 @@ truth. Editing a CSV by hand is overwritten by the next export.
   reason.
 * **Step 2:** `node scripts/build_precomputed.js` runs heavy mathematical models to format distance arrays, and writes `denomination_profiles.json`.
   Before merging a data change, compare the candidate worktree with the
-  baseline using `npm run data:evaluate -- --baseline main --candidate worktree --blank-policy both --out output/data-evaluation/latest`.
+  baseline using `npm run data:evaluate -- --baseline main --candidate worktree --blank-policy both --out output/data-eval/latest`.
   The evaluator builds isolated snapshots, reports raw answer/silence/coverage
   changes, hidden-dimension and scoring-matrix shifts, alignment deltas,
   answer-ID catalogue/selection changes, dimension and family-separation
@@ -41,11 +41,11 @@ truth. Editing a CSV by hand is overwritten by the next export.
   file groups, pass two `--factor name=key1,key2,...` flags (they must
   partition all six data keys); for example, compare the denomination bundle
   against hidden-dimension weights:
-  `npm run data:evaluate -- --baseline main --mode quick --factor denomination=doctrines,scoring,questions,sequences,families --factor hidden=hidden --out output/data-evaluation/factorial`.
+  `npm run data:evaluate -- --baseline main --mode quick --factor denomination=doctrines,scoring,questions,sequences,families --factor hidden=hidden --out output/data-eval/factorial`.
   This runs a 2x2 rebuild (baseline/candidate for each factor) and reports
   single-factor effects, interaction, question-level effects, and dimension
   coordinate effects. Run
-  `node scripts/evaluate_data_changes.js --baseline main --mode quick --mix-parameters --out output/data-evaluation/parameter-mix`
+  `node scripts/evaluate_data_changes.js --baseline main --mode quick --mix-parameters --out output/data-eval/parameter-mix`
   for a 2^4 parameter comparison instead: it mixes baseline/candidate answer
   text + scoring matrix, certainty, tolerance, and hidden-dimension weights
   across 16 variants and reports average factor effects, single-factor effects
@@ -223,7 +223,7 @@ null-safe `CASE` (`name IS NOT excluded.name OR …`) on every upsert, with
 is a true no-op and a sync can no longer overwrite the timestamp a moderator's
 PATCH just wrote.
 
-**Tables** (`migrations/0002_roadmap.sql`): `roadmap_phases` (one row per phase)
+**Tables** (`theocompass-api/migrations/0002_roadmap.sql`): `roadmap_phases` (one row per phase)
 and `roadmap_tasks` (`id` = `p3-04`, `phase_index` + `task_index` render as `3.4`,
 `status` constrained to the four values below). Neither table is dropped by
 `reset.sql`, so `npm run data:sync-*` leaves statuses alone.
@@ -276,7 +276,7 @@ render the feedback card, because that is how the form gets inspected without
 answering a whole quiz — a rating submitted from such a run is stored like any
 other and can be set to `hidden` in `/mod/feedback`.
 
-`frontend/app/_components/_LiveStats.tsx` fetches `/api/stats` once per page view
+`frontend/app/[locale]/_components/_LiveStats.tsx` fetches `/api/stats` once per page view
 and renders nothing below 10 runs or if the request fails, so the landing page
 never waits on it and never shows a "0 quizzes taken" badge. The request is
 memoised in `frontend/lib/quiz-stats.ts`, because two components now quote the
@@ -358,7 +358,7 @@ frontend deploy that lands before the API still renders the older summary.
 `GET /api/stats` is cached for 60s per isolate and 5 minutes at the edge; a
 recorded event invalidates the isolate cache.
 
-Migration `migrations/0003_quiz_stats.sql` adds the outcome columns and the unique
+Migration `theocompass-api/migrations/0003_quiz_stats.sql` adds the outcome columns and the unique
 session index to the `quiz_events` table created in `0001`.
 
 **Tests.** `cd theocompass-api && npm test` runs everything. The D1-backed specs
@@ -485,7 +485,7 @@ npx wrangler d1 execute theocompass-db --remote \
   --command "SELECT id, question_id, issue_type, note, created_at FROM issue_reports WHERE status = 'open' ORDER BY created_at DESC LIMIT 50"
 ```
 
-Migration `migrations/0004_issue_reports.sql` extends the `issue_reports` table
+Migration `theocompass-api/migrations/0004_issue_reports.sql` extends the `issue_reports` table
 created in `0001` with `flag_id`, `status`, `mode`, `question_index`,
 `app_version`, `notified_at` and `updated_at`, plus the flag/created/question/
 status indexes. `reset.sql` clears reference rows only (it never drops a table), so a
@@ -507,7 +507,7 @@ the same `X-Admin-Code` as the roadmap editor and the report queue.
 They now ask *how the quiz felt overall*, which is a different measurement, so
 rows carry `feedback.rating_metric` (`'experience'` for everything the handler
 writes, `'fit'` for the rows that predate the change — labelled by
-`migrations/0006_feedback_rating_metric.sql`). Only `'experience'` rows feed the
+`theocompass-api/migrations/0006_feedback_rating_metric.sql`). Only `'experience'` rows feed the
 published `total`, `averageRating` and `ratingHistogram`; the match question
 never changed its meaning, so `accurateYes` / `accurateNo` still span every judged
 row, reset or no reset — though the published top-1 figure no longer divides them
@@ -529,7 +529,7 @@ It is now a position the reader can give without translating anything: **the
 closest denomination's place in the full results list** (`match_rank_pos`,
 whatever family it belongs to), with `0` — "none of these are close" — as the
 escape hatch. That is a judgement about the list, not a skip.
-`migrations/0007_feedback_match_rank.sql` adds it (along with `family_rank`) and
+`theocompass-api/migrations/0007_feedback_match_rank.sql` adds it (along with `family_rank`) and
 indexes it. Integers rather than a text enum on purpose: a place is a number, so
 nothing in the schema depends on how long the list is, and a longer card needs no
 migration at all.
@@ -678,7 +678,7 @@ figure then read as "the match is right for 58% of readers" while measuring "58%
 of readers who happen to have a church".
 
 So the card asks the answerable question first: **how close is the top match to
-where you actually are?** `migrations/0008_feedback_fit_stance.sql` adds a
+where you actually are?** `theocompass-api/migrations/0008_feedback_fit_stance.sql` adds a
 nullable `fit_stance` text column with four values — `fit`, `close`, `off`,
 `exploring` — validated by `parseStance()` in `src/feedback.ts` rather than by a
 `CHECK`, the same bargain 0005–0007 make (an unknown value is dropped to `NULL`
@@ -901,7 +901,7 @@ answered it. On any database holding pre-0007 answers it is also smaller than
 naming a position. Neither figure is wrong; the panel prints the level with its own
 count instead of implying one total. No comment, no row, no id ever leaves the
 table through the public endpoint: `/api/stats` returns counts, an average and
-histograms. The landing panel (`frontend/app/_components/_LiveStats.tsx`) prints the
+histograms. The landing panel (`frontend/app/[locale]/_components/_LiveStats.tsx`) prints the
 tile under **What readers said** when *either* figure has ten answers:
 `total >= MIN_FEEDBACK` (10) for the average and histogram, else the legacy
 `accurateYes + accurateNo` pair (kept so a pre-0008 database still gets its tile and
@@ -1027,7 +1027,7 @@ curl -s -X PATCH -H 'X-Admin-Code: mod' -H 'Content-Type: application/json' \
   -d '{"status":"reviewed"}' http://localhost:8787/api/feedback/42
 ```
 
-**The moderator page.** `/mod/feedback` (`frontend/app/mod/feedback/`) is the
+**The moderator page.** `/mod/feedback` (`frontend/app/[locale]/mod/feedback/`) is the
 same queue with one tri-state control per row, and the default view is the rows
 that carry a note. It shares the roadmap's code through `frontend/lib/mod-code.ts`
 — one `sessionStorage` key, so unlocking either page unlocks the other and Lock
@@ -1117,7 +1117,7 @@ backfill, the two indexes); the stale `match_rank` column can stay, since nothin
 reads it. Then clear and re-seed the demo rows as above. Remote never applied the
 draft version, so `db:migrate-remote` needs none of this.
 
-Migration `migrations/0005_feedback.sql` adds `session_id`, `answered_count`,
+Migration `theocompass-api/migrations/0005_feedback.sql` adds `session_id`, `answered_count`,
 `top_match_name`, `app_version` and `status` to the table created in `0001`,
 plus the unique session index and the created/rating indexes.
 `0006_feedback_rating_metric.sql` adds `rating_metric` (`NOT NULL DEFAULT
@@ -1254,7 +1254,7 @@ statically-built HTML and the hydrated client cannot disagree.
 
 The changelog is not a document. It is a view of the Git history: there is no
 file anyone edits to publish a release note, and no second copy of the truth to
-fall out of date. `frontend/app/changelog/page.tsx` is a server component that
+fall out of date. `frontend/app/[locale]/changelog/page.tsx` is a server component that
 renders `frontend/lib/changelog.generated.ts`, so the HTML a crawler gets is the
 HTML a reader gets, and the page is prerendered as static content beside the
 landing page, the quiz and the roadmap.

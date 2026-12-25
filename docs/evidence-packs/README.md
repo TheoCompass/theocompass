@@ -92,8 +92,8 @@ inference), so these packs are **not evidence-complete** for those rows.
 ## Structured single-source-of-truth packs (DENOM_011–DENOM_015, 2026-12-22)
 
 The quick-scope packs for `DENOM_011`–`DENOM_015` use a stricter machine-readable
-format, parsed by `scripts/evidence-pack.mjs` (`parseEvidencePack`) and required
-by the one-pass authoring workflow (`scripts/onepass.mjs`):
+format, parsed by `plugins/theocompass-authoring/scripts/evidence-pack.mjs` (`parseEvidencePack`) and required
+by the one-pass authoring workflow (`plugins/theocompass-authoring/scripts/onepass.mjs`):
 
 - **§2 Source catalogue** — table `| ID | Citation | URL | Strength | Authoritative for |`. Every written source is one row with an `S#` id, a real URL and a strength label.
 - **§3 Question ledger (quick scope)** — table `| Q | Question | Certainty | Tolerance | Option(s) | Sources | Inference basis |`, one row per quick question.
