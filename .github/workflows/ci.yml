@@ -133,6 +133,11 @@ jobs:
           node-version: 24
           cache: npm
           cache-dependency-path: theocompass-api/package-lock.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
       - uses: actions/cache@v4
         id: deps
         with:
@@ -140,17 +145,45 @@ jobs:
           key: ${{ runner.os }}-node24-worker-modules-${{ hashFiles('theocompass-api/package-lock.json') }}
       - if: steps.deps.outputs.cache-hit != 'true'
         run: npm ci --prefer-offline --no-audit --no-fund
+      - run: python3 -m pip install -r ../requirements.txt
+      - run: THEOCOMPASS_EVAL_ONLY=1 node ../scripts/build_precomputed.js
+      - run: python3 ../scripts/generate_sql_seed.py
       - run: npm test
 
   plugin-tests:
     name: Plugins / tests
     runs-on: ubuntu-latest
     timeout-minutes: 2
+    env:
+      THEOCOMPASS_DB: ${{ github.workspace }}/.ci/plugin-theocompass.sqlite
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 24
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - run: python3 -m pip install -r requirements.txt
+      - run: THEOCOMPASS_EVAL_ONLY=1 node scripts/build_precomputed.js
+      - run: python3 scripts/generate_sql_seed.py
+      - name: Build local D1 fixture for plugin tests
+        run: |
+          python3 - <<'PY'
+          import glob, os, sqlite3
+          out = os.environ['THEOCOMPASS_DB']
+          os.makedirs(os.path.dirname(out), exist_ok=True)
+          if os.path.exists(out):
+              os.remove(out)
+          db = sqlite3.connect(out)
+          for path in sorted(glob.glob('theocompass-api/migrations/*.sql')):
+              db.executescript(open(path, encoding='utf-8').read())
+          db.executescript(open('theocompass-api/seed.sql', encoding='utf-8').read())
+          db.commit()
+          db.close()
+          PY
       - name: Run node --test for each plugin
         shell: bash
         run: |
@@ -171,7 +204,9 @@ jobs:
         with:
           node-version: 24
           cache: npm
-          cache-dependency-path: scripts/package-lock.json
+          cache-dependency-path: |
+            scripts/package-lock.json
+            theocompass-api/package-lock.json
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -179,6 +214,18 @@ jobs:
           cache-dependency-path: requirements.txt
       - run: python3 -m pip install -r requirements.txt
       - run: npm ci --prefix scripts --no-audit --no-fund
+      - run: npm ci --prefix theocompass-api --prefer-offline --no-audit --no-fund
+      - name: Build precomputed summaries and generated seed inputs
+        run: |
+          THEOCOMPASS_EVAL_ONLY=1 node scripts/build_precomputed.js
+          python3 scripts/generate_sql_seed.py
+          python3 scripts/generate_roadmap_seed.py
+      - name: Initialise local D1 for the export round-trip check
+        working-directory: theocompass-api
+        run: |
+          npx wrangler d1 migrations apply theocompass-db --local
+          npx wrangler d1 execute theocompass-db --local --file=./seed.sql --yes
+          npx wrangler d1 execute theocompass-db --local --file=./roadmap_seed.sql --yes
       - run: npm run data:check
       - run: npm run data:export-check
       - run: npm run check:admin-guards
