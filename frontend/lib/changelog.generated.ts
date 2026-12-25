@@ -11,9 +11,22 @@
 import type { ChangelogEntry } from "./changelog";
 
 /** The newest commit's date: "the changelog is current up to here". */
-export const GENERATED_AT = "2026-12-25T19:05:53.000Z";
+export const GENERATED_AT = "2026-12-25T19:36:10.000Z";
 
 export const ENTRIES: ChangelogEntry[] = [
+  {
+    "sha": "c96eaa203d1d2e2dabbf2e846c1327102272adfa",
+    "short": "c96eaa2",
+    "date": "2026-12-25T19:36:10.000Z",
+    "type": "feat",
+    "scope": "families",
+    "subject": "migrate to 47 source-based historical families",
+    "lead": "",
+    "tasks": [],
+    "merge": false,
+    "housekeeping": false,
+    "url": "https://github.com/TheoCompass/theocompass/commit/c96eaa203d1d2e2dabbf2e846c1327102272adfa"
+  },
   {
     "sha": "2df270fef91ea498a7733c0bfd3c0d8b767cc647",
     "short": "2df270f",
