@@ -285,7 +285,7 @@ export function scoreDenominations(
     const denomStats = denom.perQuestion || {};
     for (const [qid, uData] of userProfile.entries()) {
       const outcome = scoreQuestion(uData, denomStats[qid] || {});
-      if (outcome) {
+      if (outcome && Number.isFinite(outcome.effW)) {
         weightedSum += outcome.score * outcome.effW;
         totalWeight += outcome.effW;
       }
@@ -296,7 +296,7 @@ export function scoreDenominations(
       name: meta.name || meta.denominationname || "Unknown Denomination",
       family: meta.family || "Unknown",
       matchPercentage:
-        totalWeight > 0
+        totalWeight > 0 && Number.isFinite(weightedSum) && Number.isFinite(totalWeight)
           ? Number(calibrateMatchPercentage(weightedSum / totalWeight).toFixed(2))
           : 0,
       description:
