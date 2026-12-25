@@ -11,9 +11,22 @@
 import type { ChangelogEntry } from "./changelog";
 
 /** The newest commit's date: "the changelog is current up to here". */
-export const GENERATED_AT = "2026-12-25T13:58:19.000Z";
+export const GENERATED_AT = "2026-12-25T14:03:36.000Z";
 
 export const ENTRIES: ChangelogEntry[] = [
+  {
+    "sha": "157189b09b60d247f31c38374bf341c19231714a",
+    "short": "157189b",
+    "date": "2026-12-25T14:03:36.000Z",
+    "type": "ci",
+    "scope": null,
+    "subject": "fix clean-run deps and speed up local D1 setup",
+    "lead": "",
+    "tasks": [],
+    "merge": false,
+    "housekeeping": true,
+    "url": "https://github.com/TheoCompass/theocompass/commit/157189b09b60d247f31c38374bf341c19231714a"
+  },
   {
     "sha": "486f227392c1ce67023cffe7c2b344de2401bec7",
     "short": "486f227",
