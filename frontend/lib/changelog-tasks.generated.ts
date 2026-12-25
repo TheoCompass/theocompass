@@ -9,7 +9,7 @@ import type { LatestCommit } from "./changelog";
 
 export const CHANGELOG_SUMMARY = {
   "last7d": 75,
-  "last30d": 211,
+  "last30d": 212,
   "latest": "2026-12-25T23:05:42.000Z"
 };
 

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { toEntry, HOUSEKEEPING_TYPES, isNoiseMergeCommit } from "./lib/changelog-commits.mjs";
+import { toEntry, HOUSEKEEPING_TYPES, isNoiseMergeCommit, selectWindow } from "./lib/changelog-commits.mjs";
 
 const SHA = "0123456789abcdef0123456789abcdef01234567";
 const DATE = "2026-01-01T00:00:00.000Z";
@@ -103,4 +103,23 @@ test("the conventional prefix is split into type, scope and subject", () => {
   assert.equal(entry.type, "fix");
   assert.equal(entry.scope, "export");
   assert.equal(entry.subject, "keep the sheet spelling");
+});
+
+test("snapshot commits never consume the changelog window", () => {
+  const day = (n) => new Date(Date.UTC(2026, 0, n)).toISOString();
+  const real = (sha, date, subject = "feat: a change") => ({ sha, date, subject, body: "", parents: [] });
+  const shas = (commits) => commits.map((c) => c.sha);
+  const base = [real("a".repeat(40), day(1)), real("b".repeat(40), day(2))];
+  const snapshot = real("c".repeat(40), day(3), "chore(changelog): refresh snapshot");
+
+  assert.deepEqual(shas(selectWindow([...base, snapshot], 2)), shas(selectWindow(base, 2)));
+  assert.deepEqual(
+    shas(
+      selectWindow(
+        [real("d".repeat(40), "2026-01-03T00:30:00+01:00"), real("e".repeat(40), "2026-01-02T23:45:00Z")],
+        2,
+      ),
+    ),
+    ["e".repeat(40), "d".repeat(40)],
+  );
 });

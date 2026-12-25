@@ -7,12 +7,17 @@ export const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 export const REPO = "TheoCompass/theocompass";
 export const BRANCH = "main";
 const GIT_DEPTH = 300;
-const MAX_API_PAGES = 3;
+const FETCH_DEPTH = GIT_DEPTH + 100;
+const MAX_API_PAGES = Math.ceil(FETCH_DEPTH / 100);
 const API_PAGE_SIZE = 100;
 export const HOUSEKEEPING_TYPES = new Set(["chore", "ci", "build"]);
 const NOISE_MERGE = /^Merge (pull request|branch|remote-tracking|chore)/i;
 const isSnapshotCommit = (entry) =>
   entry.type === "chore" && (entry.scope ?? "").toLowerCase() === "changelog";
+const isSnapshotSubject = (subject) => {
+  const parsed = CONVENTIONAL.exec(String(subject ?? "").trim());
+  return !!parsed && parsed[1].toLowerCase() === "chore" && (parsed[2] ?? "").trim().toLowerCase() === "changelog";
+};
 export const isNoiseMergeCommit = (entry) =>
   entry.type === "merge" && entry.housekeeping;
 export const CONVENTIONAL = /^([A-Za-z]+)(?:\(([^)]+)\))?!?:\s+(.+)$/;
@@ -209,6 +214,18 @@ export function compare(left, right) {
   if (left.date !== right.date) return left.date < right.date ? 1 : -1;
   return left.sha < right.sha ? 1 : -1;
 }
+const instant = (commit) => {
+  const parsed = Date.parse(commit.date);
+  return Number.isNaN(parsed) ? 0 : parsed;
+};
+// Snapshot commits must not consume window slots: otherwise every refresh
+// pushes the oldest entry out and the fresh snapshot is stale on the next run.
+export function selectWindow(commits, size = GIT_DEPTH) {
+  return [...commits]
+    .filter((commit) => !isSnapshotSubject(commit.subject))
+    .sort((left, right) => instant(right) - instant(left) || (left.sha < right.sha ? 1 : -1))
+    .slice(0, size);
+}
 export async function collectEntries({
   offline = false,
   label = "changelog",
@@ -229,11 +246,11 @@ export async function collectEntries({
       warn(`${error.message} — keeping the API side empty`);
     }
   }
-  const local = readGitLog({ root, warn });
+  const local = readGitLog({ root, depth: FETCH_DEPTH, warn });
   for (const commit of local) bySha.set(commit.sha, commit);
   log(`${label}: ${local.length} commits from git log`);
   const unresolved = new Set();
-  const entries = [...bySha.values()]
+  const entries = selectWindow([...bySha.values()])
     .map((commit) => toEntry(commit, tasks, unresolved))
     .filter((entry) => !isSnapshotCommit(entry) && !isNoiseMergeCommit(entry));
   entries.sort(compare);
