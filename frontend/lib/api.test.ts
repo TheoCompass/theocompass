@@ -11,7 +11,12 @@ import {
   fetchQuizStats,
   fetchRoadmap,
   foundingMembersCsv,
+  createMailCampaign,
+  fetchMailCampaign,
+  fetchMailCampaigns,
   joinFoundingMembers,
+  retryMailCampaign,
+  sendMailCampaignBatch,
   recordQuizCompletion,
   reportQuestionIssue,
   setFeedbackStatus,
@@ -480,4 +485,94 @@ test("foundingMembersCsv writes the worker's columns with RFC 4180 quoting", () 
       '"odd,""quoted""@example.com",results,,2026-12-16 11:30:00\r\n'
   );
   assert.equal(foundingMembersCsv([]), "email,source,locale,created_at\r\n");
+});
+
+const mailCampaign = {
+  id: 7,
+  subject: "Sources are here",
+  body: "Hello friends",
+  createdAt: "2026-12-25 20:00:00",
+  completedAt: null,
+  total: 57,
+  sent: 20,
+  failed: 1,
+  pending: 34,
+  sending: 0,
+  unsubscribed: 0,
+  remaining: 34,
+  status: "active",
+};
+
+test("mail campaign calls send the admin code and validate the responses", async () => {
+  setApiUrl("https://api.example.test");
+  calls = [];
+
+  stub(() =>
+    json({
+      ok: true,
+      configured: true,
+      from: "TheoCompass <updates@theocompass.com>",
+      replyTo: "theocompass.project@gmail.com",
+      batchSize: 20,
+      campaigns: [mailCampaign],
+    })
+  );
+  const list = await fetchMailCampaigns("mod-code");
+  assert.equal(calls[0].url, "https://api.example.test/api/mail/campaigns");
+  assert.equal(new Headers(calls[0].init.headers).get("X-Admin-Code"), "mod-code");
+  assert.equal(list.configured, true);
+  assert.equal(list.campaigns[0].remaining, 34);
+
+  stub(() => json({ ok: true, configured: true, from: "x", replyTo: "y", batchSize: 20 }));
+  await assert.rejects(fetchMailCampaigns("mod-code"), isMalformed);
+  stub(() => json({ error: "nope" }, 401));
+  await assert.rejects(fetchMailCampaigns("bad"), isCodeRefused);
+
+  stub(() => json({ ok: true, campaign: mailCampaign }, 201));
+  const created = await createMailCampaign("mod-code", { subject: "Sources are here", body: "Hello friends" });
+  assert.equal(calls.at(-1)?.url, "https://api.example.test/api/mail/campaigns");
+  assert.equal(calls.at(-1)?.init.method, "POST");
+  assert.deepEqual(JSON.parse(String(calls.at(-1)?.init.body)), { subject: "Sources are here", body: "Hello friends" });
+  assert.equal(new Headers(calls.at(-1)?.init.headers).get("X-Admin-Code"), "mod-code");
+  assert.equal(created.id, 7);
+
+  stub(() => json({ ok: false, campaign: mailCampaign }));
+  await assert.rejects(createMailCampaign("mod-code", { subject: "a", body: "b" }), isMalformed);
+
+  stub(() =>
+    json({
+      ok: true,
+      done: false,
+      batch: { attempted: 20, sent: 19, failed: 1 },
+      campaign: { ...mailCampaign, sent: 39 },
+    })
+  );
+  const batch = await sendMailCampaignBatch("mod-code", 7, 20);
+  assert.equal(calls.at(-1)?.url, "https://api.example.test/api/mail/campaigns/7/send");
+  assert.deepEqual(JSON.parse(String(calls.at(-1)?.init.body)), { limit: 20 });
+  assert.equal(batch.done, false);
+  assert.equal(batch.batch.failed, 1);
+  assert.equal(batch.campaign.sent, 39);
+
+  stub(() => json({ ok: true, done: false, batch: { attempted: 20 }, campaign: mailCampaign }));
+  await assert.rejects(sendMailCampaignBatch("mod-code", 7), isMalformed);
+
+  stub(() => json({ ok: true, retried: 1, campaign: { ...mailCampaign, failed: 0, pending: 35, remaining: 35 } }));
+  const retried = await retryMailCampaign("mod-code", 7);
+  assert.equal(calls.at(-1)?.url, "https://api.example.test/api/mail/campaigns/7/retry");
+  assert.equal(calls.at(-1)?.init.method, "POST");
+  assert.equal(retried.failed, 0);
+
+  stub(() =>
+    json({
+      ok: true,
+      campaign: mailCampaign,
+      failures: [{ email: "ada@example.com", error: "mailbox unavailable", attempts: 1, updatedAt: "2026-12-25 20:01:00" }],
+    })
+  );
+  const detail = await fetchMailCampaign("mod-code", 7);
+  assert.equal(calls.at(-1)?.url, "https://api.example.test/api/mail/campaigns/7");
+  assert.equal(detail.failures[0].error, "mailbox unavailable");
+  stub(() => json({ ok: true, campaign: mailCampaign, failures: [{ email: "ada@example.com" }] }));
+  await assert.rejects(fetchMailCampaign("mod-code", 7), isMalformed);
 });

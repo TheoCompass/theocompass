@@ -4,6 +4,7 @@ import { getDataVersion } from "./data-version";
 import { d1QuotaResponse, d1QuotaScope } from "./d1-errors";
 import { handleGetFeedback, handlePatchFeedback, handlePostFeedback } from "./feedback";
 import { handleGetFoundingMembers, handlePostFoundingMember } from "./founding-members";
+import { handleMailRoutes, handleUnsubscribe } from "./founding-members-mail";
 import { jsonError, methodNotAllowed } from "./http";
 import { handleGetIssueReports, handlePatchIssueReport, handlePostIssueReport } from "./issue-reports";
 import {
@@ -131,6 +132,11 @@ export async function handlePublicRoutes(
   url: URL,
   corsHeaders: Record<string, string>,
 ): Promise<Response | null> {
+  const mailResponse = await handleMailRoutes(request, env, corsHeaders, url);
+  if (mailResponse) return mailResponse;
+  if (url.pathname === "/unsubscribe") {
+    return await handleUnsubscribe(request, env, url);
+  }
   if (url.pathname === "/api/coordinates") {
     const mode = url.searchParams.get("mode") || "quick";
     const { results } = await env.DB.prepare(`

@@ -31,10 +31,21 @@ export {
   joinFoundingMembers,
   fetchFoundingMembers,
   foundingMembersCsv,
+  fetchMailCampaigns,
+  createMailCampaign,
+  sendMailCampaignBatch,
+  retryMailCampaign,
+  fetchMailCampaign,
 } from "./api-founding.ts";
 export type {
   FoundingMemberSource,
   FoundingMemberSignup,
   FoundingMemberRow,
   FoundingMembersList,
+  MailCampaignStatus,
+  MailCampaign,
+  MailCampaigns,
+  MailCampaignFailure,
+  MailCampaignDetail,
+  MailCampaignBatch,
 } from "./api-founding.ts";

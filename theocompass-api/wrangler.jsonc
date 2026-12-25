@@ -42,6 +42,15 @@
 		{
 			"name": "FLAG_EMAIL",
 			"destination_address": "theocompass.project@gmail.com"
+		},
+		// Founding-member updates (POST /api/mail/campaigns -> /send). No
+		// destination_address: recipients are the founders' own inboxes, so this
+		// needs Workers Paid and theocompass.com onboarded under
+		// Compute -> Email Service -> Email Sending. Sender is pinned here; the
+		// code default is "TheoCompass <updates@theocompass.com>".
+		{
+			"name": "BROADCAST_EMAIL",
+			"allowed_sender_addresses": ["updates@theocompass.com"]
 		}
 	],
 

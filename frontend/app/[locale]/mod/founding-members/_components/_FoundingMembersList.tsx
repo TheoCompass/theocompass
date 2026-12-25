@@ -14,6 +14,7 @@ import { Button } from "../../../_components/_Button";
 import { CodeGateField, CodeGateSubmit } from "../../../_components/_CodeGate";
 import { SectionIntro } from "../../../_components/_Heading";
 import { ModHeader } from "../../feedback/_components/_ModHeader";
+import { EmailFoundingMembers } from "./_EmailFoundingMembers";
 const CSV_FILENAME = "theocompass-founding-members.csv";
 function formatWhen(value: string): string {
   const iso = /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/.test(value)
@@ -278,6 +279,8 @@ export function FoundingMembersPage() {
               <Stat label="From the results page" value={resultsCount} qualifier="results-page signup card" />
             </section>
 
+            <EmailFoundingMembers code={code ?? ""} memberCount={list.total} />
+
             <div className="mt-6 flex flex-wrap items-end justify-between gap-3">
               <div className="w-full sm:max-w-xs">
                 <label className="meta block" htmlFor="founding-member-filter">
@@ -349,8 +352,8 @@ export function FoundingMembersPage() {
 
             <p className="mt-4 text-meta leading-relaxed text-ink-muted">
               Times are shown in this computer&rsquo;s time zone. Signups are never joined to quiz
-              results, and only the email address is kept for writing to people — export the CSV
-              to bring the list into an email provider.
+              results, and only the email address is kept for writing to people — send updates with
+              the composer above, or export the CSV as a backup.
             </p>
           </>
         ) : null}
