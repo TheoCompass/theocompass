@@ -2951,44 +2951,5 @@ export const ENTRIES: ChangelogEntry[] = [
     "merge": false,
     "housekeeping": false,
     "url": "https://github.com/TheoCompass/theocompass/commit/cdee554d60906e1b5984639604a3a76a7830fa88"
-  },
-  {
-    "sha": "72b98ff458895d3f01058dd37968536faac0023c",
-    "short": "72b98ff",
-    "date": "2026-11-23T10:23:35.000Z",
-    "type": "feat",
-    "scope": "feedback",
-    "subject": "publish where their own church sat, and count only \"exactly right\"",
-    "lead": "The card now asks the reader to name their own family and their own church from the lists the results page prints, and `/api/stats` publishes where those two answers landed as a distribution instead of four buckets: the landing panel draws a cumulative curve from it, with the median, the interquartile range and the share past a round place. The top-1 figure stops dividing the pooled yes/no -- only `fit` (\"exactly right\") counts as a hit, `close` and `off` are the denominator, and the sentence that prints the percentage prints the near-miss share beside it.",
-    "tasks": [],
-    "merge": false,
-    "housekeeping": false,
-    "url": "https://github.com/TheoCompass/theocompass/commit/72b98ff458895d3f01058dd37968536faac0023c"
-  },
-  {
-    "sha": "d773eb4d9690b0e114a2984267569edc667f11f6",
-    "short": "d773eb4",
-    "date": "2026-11-22T19:35:54.000Z",
-    "type": "fix",
-    "scope": "quiz",
-    "subject": "ask before leaving the results from any link on the page",
-    "lead": "Only the header's buttons asked: the footer's Changelog, Share's \"See what's planned\" and the feedback card's \"see what changed\" were plain links, so one click could drop the report with no chance to keep it. The results container now intercepts the click in the capture phase -- before Next's Link starts a navigation of its own -- and opens the leave dialog, remembering the destination so \"Save results\" lands on the link that was clicked instead of on the home page, which is what the header asks for.",
-    "tasks": [],
-    "merge": false,
-    "housekeeping": false,
-    "url": "https://github.com/TheoCompass/theocompass/commit/d773eb4d9690b0e114a2984267569edc667f11f6"
-  },
-  {
-    "sha": "ae542fc22b28f616e37e507f3c20067d7bef16f3",
-    "short": "ae542fc",
-    "date": "2026-11-21T23:22:43.000Z",
-    "type": "fix",
-    "scope": "changelog",
-    "subject": "quote one bullet when a body opens with a list",
-    "lead": "Thirty commit bodies on main open with `- `, and the extractor quoted the opening paragraph verbatim, so twenty-one entries published a run-on of every bullet -- up to 993 characters, most of it after the first sentence. When the opening paragraph is a list, the lead is now its first item with the marker stripped; prose bodies are quoted exactly as before, and the nineteen empty leads all belong to commits that have no body at all. The digest reads the same field, so its bullets shorten with the page.",
-    "tasks": [],
-    "merge": false,
-    "housekeeping": false,
-    "url": "https://github.com/TheoCompass/theocompass/commit/ae542fc22b28f616e37e507f3c20067d7bef16f3"
   }
 ];
