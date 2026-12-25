@@ -11,9 +11,22 @@
 import type { ChangelogEntry } from "./changelog";
 
 /** The newest commit's date: "the changelog is current up to here". */
-export const GENERATED_AT = "2026-12-25T23:01:02.000Z";
+export const GENERATED_AT = "2026-12-25T23:05:42.000Z";
 
 export const ENTRIES: ChangelogEntry[] = [
+  {
+    "sha": "cb58ee7eac3352a147f75da32d420793ad6dfe17",
+    "short": "cb58ee7",
+    "date": "2026-12-25T23:05:42.000Z",
+    "type": "chore",
+    "scope": null,
+    "subject": "trigger frontend redeploy",
+    "lead": "",
+    "tasks": [],
+    "merge": false,
+    "housekeeping": true,
+    "url": "https://github.com/TheoCompass/theocompass/commit/cb58ee7eac3352a147f75da32d420793ad6dfe17"
+  },
   {
     "sha": "bd4f848d7deeb4652f6c85dc01c0ad3a5ffd4fb2",
     "short": "bd4f848",
