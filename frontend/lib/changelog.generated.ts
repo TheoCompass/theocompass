@@ -11,9 +11,22 @@
 import type { ChangelogEntry } from "./changelog";
 
 /** The newest commit's date: "the changelog is current up to here". */
-export const GENERATED_AT = "2026-12-25T20:36:41.000Z";
+export const GENERATED_AT = "2026-12-25T21:47:51.000Z";
 
 export const ENTRIES: ChangelogEntry[] = [
+  {
+    "sha": "1ad63ea435592a7bd7e50a18a488a420c7281f27",
+    "short": "1ad63ea",
+    "date": "2026-12-25T21:47:51.000Z",
+    "type": "feat",
+    "scope": "ui",
+    "subject": "elevate editorial hierarchy and results storytelling",
+    "lead": "",
+    "tasks": [],
+    "merge": false,
+    "housekeeping": false,
+    "url": "https://github.com/TheoCompass/theocompass/commit/1ad63ea435592a7bd7e50a18a488a420c7281f27"
+  },
   {
     "sha": "ecb4ba8e0522a8680c912f90255635bf4cc80609",
     "short": "ecb4ba8",
