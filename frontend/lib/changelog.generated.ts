@@ -11,9 +11,22 @@
 import type { ChangelogEntry } from "./changelog";
 
 /** The newest commit's date: "the changelog is current up to here". */
-export const GENERATED_AT = "2026-12-25T20:31:53.000Z";
+export const GENERATED_AT = "2026-12-25T20:36:41.000Z";
 
 export const ENTRIES: ChangelogEntry[] = [
+  {
+    "sha": "ecb4ba8e0522a8680c912f90255635bf4cc80609",
+    "short": "ecb4ba8",
+    "date": "2026-12-25T20:36:41.000Z",
+    "type": "chore",
+    "scope": null,
+    "subject": "add code-comment policy and stale-reference guard",
+    "lead": "",
+    "tasks": [],
+    "merge": false,
+    "housekeeping": true,
+    "url": "https://github.com/TheoCompass/theocompass/commit/ecb4ba8e0522a8680c912f90255635bf4cc80609"
+  },
   {
     "sha": "070af35e7a8b82c23f942328a70eeeb8a98da0e8",
     "short": "070af35",
