@@ -1,4 +1,5 @@
 import { phaseInfo } from './checklist.js';
+import { SCORE_CARD_MIN } from './checklist-rules.js';
 import { AXIS_OPTIONS } from '../../../shared/rules/scoring.js';
 import { checkAuthoringItems } from '../../../shared/rules/authoring.js';
 export const san = (key) => String(key).replace(/[^A-Za-z0-9]+/g, '_');
@@ -28,7 +29,7 @@ export function cardReason(item, flagged) {
   const global = flagged && typeof flagged.get === 'function' ? flagged.get('*') ?? [] : [];
   const findings = own.length > 0 ? own : global;
   if (findings.length > 0) return `flagged by ${findings[0].rule ?? 'rule'}`;
-  if (Number.isInteger(item?.score) && item.score >= 7) return `attention ${item.score}/10`;
+  if (Number.isInteger(item?.score) && item.score >= SCORE_CARD_MIN) return `attention ${item.score}/10`;
   return null;
 }
 export const isCardItem = (item, flagged) => cardReason(item, flagged) !== null;
@@ -50,7 +51,7 @@ export function autoApproveClean(phase, items, { decidedKeys = [], note = '' } =
 }
 export const band = (score) => {
   if (!Number.isInteger(score)) return 'unscored';
-  if (score >= 7) return 'read closely and decide';
+  if (score >= SCORE_CARD_MIN) return 'read closely and decide';
   if (score >= 4) return 'quick check';
   return 'low attention (listed unless a rule error flags it)';
 };
@@ -139,7 +140,7 @@ export function buildChecklistSpec(review, { answerTexts = new Map(), idPrefix =
   for (const item of all) {
     if (item.kind === 'keep') counts.keep += 1;
     else counts.change += 1;
-    if (Number.isInteger(item.score) && item.score >= 7) counts.high += 1;
+    if (Number.isInteger(item.score) && item.score >= SCORE_CARD_MIN) counts.high += 1;
     const reason = reasons.get(item);
     if (typeof reason === 'string' && reason.startsWith('flagged by')) counts.flagged += 1;
   }

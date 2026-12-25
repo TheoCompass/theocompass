@@ -1,6 +1,6 @@
 import { isDeepStrictEqual } from 'node:util';
 import { SOURCE_STRENGTHS, isValidSourceDescription } from '../../../shared/rules/provenance.js';
-import { COMMENT_MAX, RATIONALE_MAX_WORDS, SCORE_MAX, SCORE_MIN, rationaleWords } from './checklist-rules.js';
+import { COMMENT_MAX, RATIONALE_MAX_WORDS, SCORE_CARD_MIN, SCORE_MAX, SCORE_MIN, rationaleWords } from './checklist-rules.js';
 export function normalizeItem(raw, index) {
   const where = `items[${index}]`;
   if (raw === null || typeof raw !== 'object' || Array.isArray(raw)) {
@@ -240,7 +240,7 @@ export function scoreBuckets(items) {
   const out = { low: 0, medium: 0, high: 0, unscored: 0 };
   for (const item of items) {
     if (!Number.isInteger(item.score)) out.unscored += 1;
-    else if (item.score >= 7) out.high += 1;
+    else if (item.score >= SCORE_CARD_MIN) out.high += 1;
     else if (item.score >= 4) out.medium += 1;
     else out.low += 1;
   }

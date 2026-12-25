@@ -14,6 +14,8 @@
     "data:export-check": "python3 scripts/check_export_roundtrip.py",
     "data:evaluate": "node scripts/evaluate_data_changes.js",
     "test:data-eval": "node --test scripts/test-data-eval.test.mjs",
+    "test:agent-context": "node --test scripts/test-agent-context.test.mjs",
+    "check:agent-context": "node --test scripts/test-agent-context.test.mjs",
     "masters:export": "python3 scripts/export_masters.py"
   }
 }

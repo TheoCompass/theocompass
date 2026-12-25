@@ -91,6 +91,17 @@ jobs:
           node-version: 24
       - run: node scripts/check_design_tokens.mjs
 
+  agent-context:
+    name: Agent context / rules
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node --test scripts/test-agent-context.test.mjs
+
   frontend-build:
     name: Frontend / next build
     runs-on: ubuntu-latest

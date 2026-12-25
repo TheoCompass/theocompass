@@ -43,6 +43,7 @@ export const DENOMINATION_DEFAULT_SCOPE = 'all';
 export const COMMENT_MAX = 2000;
 export const SCORE_MIN = 0;
 export const SCORE_MAX = 10;
+export const SCORE_CARD_MIN = 7;
 export const RATIONALE_MAX_WORDS = 50;
 export function rationaleWords(text) {
   return String(text ?? '').trim().split(/\s+/).filter(Boolean).length;

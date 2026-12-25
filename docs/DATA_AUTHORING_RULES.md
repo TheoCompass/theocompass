@@ -2,15 +2,15 @@
 
 Reference for authoring and reviewing TheoCompass admin data: questions and
 answer options, hidden-dimension scoring, answer-option axis scoring,
-denominations, denomination answers, and sources. The future authoring and
-validation plugin is built against this file.
+denominations, denomination answers, and sources. The authoring plugin and
+shared rules implement the deterministic checks; this file uses backticks for
+identifiers that the context guard checks against code.
 
 **Order of work.** Review and correct every piece of data in **quick** mode
 first; standard and deep come after.
 
-**Status.** These are the agreed rules. Where the current code does not yet
-implement a rule, it is listed under [Implementation requirements](#implementation-requirements)
-at the end. This document is the source of truth; the code follows it.
+**Status.** These are the agreed rules. Known gaps between the rules and the
+current code are kept in [Implementation notes](#implementation-notes).
 
 ---
 
@@ -62,11 +62,12 @@ that is obviously right scores low, a `change` that alters meaning or rests
 on a contested source scores high. Every item needs a score; a checklist
 without scores is rejected.
 
-Items scored **0–3 are skimmable and are never shown as checklist cards**:
+Items scored **below 7 are skimmable and are never shown as checklist cards**:
 the renderer places them in one plain list (no Implement / Not implement
-control, no comment box) and they count as `Implement` unless the overall
-note asks for a closer look or a different decision. Only items scored 4–10
-are rendered as review cards.
+control, no comment box) and they count as `Implement` unless a hard rule
+error targets the item or the overall note asks for a closer look or a
+different decision. Only items scored **7–10** — or flagged by a hard rule
+error — are rendered as review cards.
 
 **Every rationale is at most 50 words.** Say compactly what was checked and
 why the value is right or changed; put the detail in the value's evidence and
@@ -104,8 +105,8 @@ changing its decision. Comments and decisions travel with the item.
 | Field | Rule | Length |
 | --- | --- | --- |
 | Question wording (`questions.full_text`) | Clear and simple. Fits every answer. Answerable by any Christian tradition without knowing one's denomination. Not double-barrelled, not leading. | — |
-| Answer wording (`answer_options.answer_text`) | Clear and simple, one very short sentence, accurate, no technical words. Answers the question. | ≤ 15 words; **< 10 preferred** |
-| Description (`answer_options.description`) | Clear and simple, one or a few sentences, accurate, no technical words. Describes the stance and gives the essential details about the answer. | ≤ 35 words; **20–30 ideal** |
+| Answer wording (`answer_options.answer_text`) | Clear and simple, one very short sentence, accurate, no technical words. Answers the question. | ≤ 15 words; **≤ 10 preferred** |
+| Description (`answer_options.description`) | Clear and simple, one or a few sentences, accurate, no technical words. Describes the stance and gives the essential details about the answer. | ≤ 35 words; **≤ 30 preferred** (20–30 ideal) |
 | Label (`answer_options.theological_label`) | Specific to the answer, accurate. Technical words are encouraged here — this is the only field where they belong. | ≤ 4 words; **1–2 preferred** |
 
 - Go beyond the preferred range only when it adds essential information or
@@ -540,10 +541,8 @@ not from the tradition's name.
   but never use silence, a blank row or a midpoint as a fallback for missing
   evidence. Never treat an answer as neutral.
 - **Inferred flag** — every inferred stance must be flagged so the reviewer
-  can filter it. This requires a new `is_inferred` column on `source_refs`
-  (inference with no written source: a provenance row whose citation text is
-  the explanation of why the stance was inferred, URL empty, `is_inferred = 1`). See
-  [Implementation requirements](#implementation-requirements).
+  can filter it. Inferred sources use the `source_refs.is_inferred` column:
+  the citation text is the explanation, URL empty, `is_inferred = 1`.
 
 **Evidence basis is not certainty or importance.** Certainty is how firmly the
 denomination holds the answer; evidence basis records how we know it. They are
@@ -570,7 +569,7 @@ independent axes and neither constrains the other:
   class; an apathetic silence (`Not Sure` + `Discerning`) follows the same
   evidence rule.
 
-**Enforcement (v2, revised 2026-12-24).** The former `authoring_certainty_cap`
+**Enforcement (v2, revised 2026-12-24).** The former certainty-cap
 error rule is removed: the plugin no longer caps or raises certainty from
 evidence basis. The basis is validated as metadata, and
 `authoring_certainty_inferred_attention` is a non-blocking warning shown when
@@ -582,10 +581,9 @@ judged against certainty.
 
 ## 4. What the plugin should enforce
 
-Automatic checks the future plugin is expected to make, directly from this
-document:
+Automatic checks implemented by `shared/rules` and the authoring plugin:
 
-1. Word counts: answers ≤ 15 (warn above the preferred < 10), descriptions
+1. Word counts: answers ≤ 15 (warn above the preferred 10), descriptions
    ≤ 35 (warn above 30), labels ≤ 4. Exceptions require essential information
    or significant accuracy — reviewer judgement.
 2. Option count ≥ 2 (existing validator rule); no upper cap.
@@ -638,51 +636,14 @@ than a stereotype, and the relevance rating itself.
 
 ---
 
-## Implementation requirements
+## Implementation notes
 
-Code/data changes this rulebook implies. Until they land, the rules describe
-the target state and the plugin must not assume the engine already behaves
-this way.
-
-1. **Hidden-dimension threshold — engines done.** The Worker
-   (`theocompass-api/src/index.ts`) and the precompute
-   (`scripts/build_precomputed.js`) now count any weight above 0 and skip
-   `N/A`/NULL (and 0). `N/A` should still load as `null` rather than `0`
-   (item 2). The external `Methodology v2.0 simplified.docx` references
-   (`> 50` at Steps 2, 7, III.3, IV) still need updating when that document
-   is next edited.
-2. **Clean up hidden-dimension data** after the threshold is gone: the
-   committed master has 164 zero cells and 4 values in 1–49 (all four in
-   `CHR_01`: `social_cons_lib` 30, `div_hum_agency` 20, `literal_crit` 20,
-   `intellect_exper` 40); each is reviewed and becomes `N/A` unless it has a
-   clear rationale. N/A must load as `null`, not `0` (precompute currently does
-   `Number(value) || 0`).
-3. **Silence storage and plumbing — done (local D1 backfilled).** The admin
-   save/import handlers keep a blank-answer row whose labels form a canonical
-   silence pair (and its sources); `validateDenomination` accepts only
-   (Not Sure + Discerning) or (Certain + Opposed) for a blank answer;
-   `scripts/generate_sql_seed.py` seeds those rows into `denomination_answers`
-   (no selection rows); `scripts/build_precomputed.js` writes a silence entry
-   (posture apathetic or hostile, carrying the stored C/T); the Worker honours
-   the stored posture and C/T instead of forcing answer-less denominations to
-   apathetic C=0/T=2. The admin editor offers a first-class silence choice.
-   The 37 valid committed legacy judgement-only cells were backfilled; the 2
-   (Certain + Salvation issue) cells are flagged as invalid, not invented.
-4. **`source_refs.is_inferred`** column plus admin/API/export support, so
-   inferred provenance can be flagged and filtered.
-    **Citations attach to the answer items of answers and silences — enforced.** `denomination_answers`
-   citations accept `field_name = 'answer'` only (admin API rejects
-   `certainty`/`tolerance`); the plugin stores sources from
-   `answer_text`/`option_ids` items only; checklist save and apply reject an
-   answered row without a citable source and any source on a
-   `certainty`/`tolerance` item; the public payload exposes
-   `sources.answer` only.
-5. **`est_members_global` as a range**: D1, the admin API (`numberOrNull`
-   today) and the editor currently accept a single number only; support a
-   range so the rule in §3.1 can be entered.
-6. **Already correct, no change needed**: the 0–100 direction in the quiz
-   (`axisPosition`, `invert` only on certainty); tolerance/certainty label sets
-   and their mappings; the hidden-dimensions coverage (quick only for now).
+The hidden-weight threshold (any positive value counts), silence storage and
+plumbing, `source_refs.is_inferred`, and answer-only citation validation are
+implemented and covered by the context guard. Known gaps: `est_members_global`
+still accepts a single number only, and committed zero/low hidden cells still
+need the data cleanup described in the audit report. The 0–100 direction and
+the certainty/tolerance label sets are already correct.
 
 ---
 
