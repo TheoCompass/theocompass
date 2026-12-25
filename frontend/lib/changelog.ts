@@ -30,8 +30,8 @@ export interface ChangelogTypeMeta {
 export const CHANGELOG_TYPE_META: Record<string, ChangelogTypeMeta> = {
   feat: { label: "Added", chip: "bg-punch-50 text-punch-ink" },
   fix: { label: "Fixed", chip: "bg-cerulean-50 text-cerulean-800" },
-  perf: { label: "Faster", chip: "bg-sage-soft text-ink-soft" },
-  docs: { label: "Docs", chip: "bg-sage-soft text-ink-soft" },
+  perf: { label: "Faster", chip: "bg-tier-1-soft text-ink-soft" },
+  docs: { label: "Docs", chip: "bg-tier-1-soft text-ink-soft" },
   refactor: { label: "Refactor", chip: "bg-muted-soft text-ink-muted" },
   merge: { label: "Merged", chip: "bg-muted-soft text-ink-muted" },
   chore: { label: "Housekeeping", chip: "bg-muted-soft text-ink-muted" },

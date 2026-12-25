@@ -138,7 +138,7 @@ export function ReportIssueButton({
         size="sm"
         aria-haspopup="dialog"
         onClick={startReport}
-        className={reported ? "text-sage" : undefined}
+        className={reported ? "text-tier-1" : undefined}
       />
 
       <Dialog

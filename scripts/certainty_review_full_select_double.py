@@ -45,7 +45,6 @@ def main() -> None:
     if len(ids) != 230:
         raise SystemExit(f"Expected 230 denominations, found {len(ids)}")
 
-    # Per-denomination r1 evidence facts.
     mean_by_id: dict[str, float] = {}
     low_by_id: dict[str, int] = {}
     evidence_ratings = load_ratings(args.out, "evidence")
@@ -60,7 +59,6 @@ def main() -> None:
         mean_by_id[d] = sum(grades) / len(grades)
         low_by_id[d] = sum(g <= 1 for g in grades)
 
-    # Inferred-only count per denomination (all recorded answer citations inferred).
     inferred_flags: dict[str, list[bool]] = defaultdict(list)
     db = sqlite3.connect(f"file:{args.db}?mode=ro", uri=True)
     db.row_factory = sqlite3.Row

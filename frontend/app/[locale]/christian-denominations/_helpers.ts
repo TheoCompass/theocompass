@@ -115,7 +115,7 @@ export function getGapStyle(gap: number): {
   return { label: "Polar Opposites", hex: "#7a0a14", tone: "divergent" };
 }
 const TIER_STYLES = [
-  { badge: "Near Perfect Match",  bg: "bg-sage-soft",    barColor: "bg-tier-1",    borderColor: "border-tier-1/40",    textColor: "text-sage" },
+  { badge: "Near Perfect Match",  bg: "bg-tier-1-soft",  barColor: "bg-tier-1",    borderColor: "border-tier-1/40",    textColor: "text-tier-1" },
   { badge: "Strong Affinity",     bg: "bg-tier-2/10",    barColor: "bg-tier-2",    borderColor: "border-tier-2/40",    textColor: "text-tier-2" },
   { badge: "Significant Overlap", bg: "bg-cerulean-50",  barColor: "bg-tier-3",    borderColor: "border-tier-3/40",    textColor: "text-cerulean-800" },
   { badge: "Moderate Resonance",  bg: "bg-tier-4/10",    barColor: "bg-tier-4",    borderColor: "border-tier-4/40",    textColor: "text-tier-4" },

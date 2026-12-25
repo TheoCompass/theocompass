@@ -126,7 +126,6 @@ export function ResultsView({
       : null;
   return (
     <>
-        {/* HIDDEN EXPORT CARDS */}
         <ExportCard
           ref={exportRef}
           results={results}

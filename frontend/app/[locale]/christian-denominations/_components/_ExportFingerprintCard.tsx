@@ -100,7 +100,6 @@ export default function ExportFingerprintCard({
       questionCount={questionCount}
       timestamp={timestamp}
     >
-      {/* ─── INTRO ─── */}
       <div className="chart-grid border-b border-rule bg-paper-raised px-10 py-6 text-center">
         <p className="meta">Your 14-axis theological fingerprint</p>
         <p className="mx-auto mt-2 max-w-xl text-body leading-relaxed text-ink-soft">

@@ -114,7 +114,6 @@ const ExportCard = forwardRef<HTMLDivElement, ExportCardProps>(function ExportCa
         </p>
       </div>
 
-      {/* ─── RANKED ─── */}
       <div className="border-b border-rule bg-paper-raised px-10 py-7">
         <div className="grid grid-cols-2 gap-8">
           <div>
@@ -156,7 +155,6 @@ const ExportCard = forwardRef<HTMLDivElement, ExportCardProps>(function ExportCa
         </div>
       </div>
 
-      {/* ─── COMPASS CHART ─── */}
       <div className="bg-paper-raised border-b border-rule px-8 py-6">
         <CompassChart
           userCoords={userCoords}

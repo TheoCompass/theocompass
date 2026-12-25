@@ -275,7 +275,6 @@ export function QuizQuestionView({
         key={currentQuestion.id}
         className="flex flex-grow flex-col animate-fade-in"
       >
-        {/* Section-change banner */}
         {showCategoryTransition && (
           <div
             className={`mt-4 flex items-center justify-between gap-4 overflow-hidden rounded-card border border-rule border-l-4 p-4 ${colors.border} ${colors.bg}`}
@@ -300,7 +299,6 @@ export function QuizQuestionView({
         )}
 
         <div className="mt-8 lg:grid lg:grid-cols-[minmax(0,1fr)_19rem] lg:items-start lg:gap-8">
-          {/* ── Question + answers ─────────────────────────────────── */}
           <div className="min-w-0">
             <Heading
               level={1}
@@ -321,7 +319,6 @@ export function QuizQuestionView({
             {relevanceSection}
           </div>
 
-          {/* ── Conviction rail (desktop sticky / mobile inline) ─────── */}
           {showConviction && (
             <aside
               id="conviction-panel"

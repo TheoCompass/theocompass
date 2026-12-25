@@ -50,9 +50,6 @@ const REGIMES = [
   { key: 'high', label: 'High (90%)', percent: 90 },
 ];
 
-// ---------------------------------------------------------------------------
-// CLI / utilities
-// ---------------------------------------------------------------------------
 function parseArgs(argv) {
   const out = { samples: 1000, outPath: DEFAULT_OUT, write: true, json: false };
   for (let i = 0; i < argv.length; i++) {
@@ -118,9 +115,6 @@ function pearson(xs, ys) {
   return dx > 0 && dy > 0 ? num / Math.sqrt(dx * dy) : 0;
 }
 
-// ---------------------------------------------------------------------------
-// Random-answer generation
-// ---------------------------------------------------------------------------
 /**
  * single: per scored question, choose one option uniformly; C uniform {0..3},
  *         T uniform {0..4}; mirrors the quiz dev tool's "Random answers" fill.
@@ -152,9 +146,6 @@ function generateNoiseProfiles(questions, count, seed, model) {
   }));
 }
 
-// ---------------------------------------------------------------------------
-// Native (real) baseline
-// ---------------------------------------------------------------------------
 function analyzeReal(questions, nativeProfiles) {
   const rawMatrix = scoreMatrix(nativeProfiles, nativeProfiles, questions, DEFAULT_PARAMS, { calibrated: false });
   const matrix = scoreMatrix(nativeProfiles, nativeProfiles, questions, DEFAULT_PARAMS);
@@ -190,9 +181,6 @@ function analyzeReal(questions, nativeProfiles) {
   };
 }
 
-// ---------------------------------------------------------------------------
-// Random-noise scoring
-// ---------------------------------------------------------------------------
 function analyzeNoise(questions, nativeProfiles, samples, mode) {
   const n = nativeProfiles.length;
   const out = {};
@@ -231,9 +219,6 @@ function analyzeNoise(questions, nativeProfiles, samples, mode) {
   return out;
 }
 
-// ---------------------------------------------------------------------------
-// Feature association with noise performance
-// ---------------------------------------------------------------------------
 function analyzeFeatures(questions, nativeProfiles, noise) {
   const active = questions.filter((qm) => qm.dims.length > 0 && qm.answerMap.size > 0);
   const features = nativeProfiles.map((profile, idx) => {
@@ -296,9 +281,6 @@ function analyzeFeatures(questions, nativeProfiles, noise) {
   };
 }
 
-// ---------------------------------------------------------------------------
-// Uniform-slider misses and counterfactuals
-// ---------------------------------------------------------------------------
 function multiSplitCount(profile, questions) {
   let count = 0;
   for (let i = 0; i < questions.length; i++) {
@@ -374,9 +356,6 @@ function analyzeSliders(theoData, questions, nativeProfiles, nativeTop1) {
   return out;
 }
 
-// ---------------------------------------------------------------------------
-// Rank-preserving rescaling
-// ---------------------------------------------------------------------------
 function buildRescaling(real, noise, model = 'single') {
   const m = noise[model].rawStats.median;
   const fitP = Math.log(0.5) / Math.log(m / 100);
@@ -401,9 +380,6 @@ function buildRescaling(real, noise, model = 'single') {
   };
 }
 
-// ---------------------------------------------------------------------------
-// Markdown report
-// ---------------------------------------------------------------------------
 function renderReport(ctx) {
   const lines = [];
   const p = (s = '') => lines.push(s);

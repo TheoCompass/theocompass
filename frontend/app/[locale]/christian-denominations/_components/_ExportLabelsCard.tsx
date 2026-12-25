@@ -67,7 +67,6 @@ export default function ExportLabelsCard({
       questionCount={questionCount}
       timestamp={timestamp}
     >
-      {/* ─── HERO ─── */}
       <div className="chart-grid border-b border-rule bg-paper-raised px-10 py-8 text-center">
         <p className="meta">Your theological labels</p>
         <p className="mx-auto mt-2 max-w-xl text-body leading-relaxed text-ink-soft">
@@ -86,7 +85,6 @@ export default function ExportLabelsCard({
         </div>
       </div>
 
-      {/* ─── LABELS BY TIER ─── */}
       <div className="bg-paper-raised border-b border-rule px-8 py-8">
         <div className="space-y-3">
           {groups.filter((group) => group.items.length > 0).map((group) => (

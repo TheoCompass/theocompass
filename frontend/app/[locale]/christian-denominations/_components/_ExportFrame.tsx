@@ -21,7 +21,6 @@ const ExportFrame = forwardRef<HTMLDivElement, ExportFrameProps>(function Export
       className="pointer-events-none fixed left-0 top-0 h-0 w-0 overflow-hidden"
     >
       <div ref={ref} className="w-[960px] overflow-hidden bg-paper-raised font-sans text-ink">
-        {/* ─── MASTHEAD ─── */}
         <header className="chrome-band px-10 py-5">
           <div className="flex items-center justify-between gap-6">
             <div className="flex items-center gap-3">

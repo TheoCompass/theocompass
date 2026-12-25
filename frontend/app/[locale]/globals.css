@@ -76,7 +76,6 @@
   --color-cerulean-800: #2c5175;
   --color-cerulean-900: #1d3557; /* Oxford Navy (palette) */
 
-  /* ─── Punch ramp ──────────────────────────────────────────────────────── */
   --color-punch-50: #fdeced;
   --color-punch-100: #fad2d5;
   --color-punch-300: #f08a92;
@@ -84,37 +83,11 @@
   --color-punch-700: #c1121f;
   --color-punch-900: #8c0d17;
 
-  /* ─── Compatibility aliases ─────────────────────────────────────────────
-     Components still reference the old blue, warm, brass and sage names. They
-     now resolve inside the new palette instead of Tailwind's defaults, so
-     nothing renders off-palette while the sweep is in progress.            */
-  --color-blue-50: #f2f8f7;
-  --color-blue-100: #e0eeed;
-  --color-blue-200: #c6e2e0;
-  --color-blue-300: #a8dadc;
-  --color-blue-400: #7fb3bd;
-  --color-blue-500: #5d95a8;
-  --color-blue-600: #457b9d;
-  --color-blue-800: #2c5175;
-  --color-blue-900: #1d3557;
-
-  --color-warm: #c1121f;         /* divergence / "apart" */
-  --color-warm-soft: #fdeced;
-  --color-brass: #e63946;        /* the award tier */
-  --color-brass-soft: #fdeced;
-  --color-sage: #2f7a76;         /* teal accent for "aligned" marks */
-  --color-sage-soft: #e4f1ef;
-
-  /* ─── Legacy brand tokens ─────────────────────────────────────────────── */
-  --color-brand-primary: #457b9d;
-  --color-brand-accent: #e63946;
-  --color-brand-dark: #1d3557;
-  --color-brand-light: #f1faee;
-
   /* ─── Match tier — "closer match is distinguishable" ────────────────────
      Red is reserved for errors and destructive actions. The top match uses
      the same teal as other "aligned" marks, so a strong match reads positive. */
   --color-tier-1: #2f7a76;       /* 90+ */
+  --color-tier-1-soft: #e4f1ef;
   --color-tier-2: #1f7a5f;       /* 75–89 */
   --color-tier-3: #457b9d;       /* 60–74 */
   --color-tier-4: #7d5ba6;       /* 40–59 */
@@ -133,7 +106,6 @@
   --color-cat-eth: #cf7a45;   /* coral       */
   --color-cat-met: #556a7e;   /* slate       */
 
-  /* ─── Typography ──────────────────────────────────────────────────────── */
   /* Six steps, and no seventh. Hierarchy comes from weight, case and colour —
      not from inventing a size.
 
@@ -339,7 +311,7 @@
   }
 
   ::selection {
-    background-color: var(--color-brass-soft);
+    background-color: var(--color-punch-50);
     color: var(--color-ink);
   }
 
@@ -408,7 +380,6 @@
 }
 
 @layer utilities {
-  /* ─── Structural primitives ──────────────────────────────────────────── */
   .card {
     background-color: var(--color-paper-raised);
     border: 1px solid var(--color-rule);

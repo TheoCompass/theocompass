@@ -60,27 +60,22 @@ function field(value) {
   return /[",\n\r]/.test(text) ? `"${text.replaceAll('"', '""')}"` : text;
 }
 
-/** Build CSV text from a header and rows. */
 function csv(header, rows, delimiter = ',') {
   return `${[header, ...rows].map((row) => row.map(field).join(delimiter)).join('\n')}\n`;
 }
 
-/** Axis value row, overriding named axes. */
 function axes(overrides = {}) {
   return AXES.map((axis) => String(overrides[axis] ?? 50));
 }
 
-/** One answer-matrix row. */
 function matrixRow(answerId, questionId, answer, overrides = {}) {
   return [answerId, questionId, answer, ...axes(overrides)];
 }
 
-/** Header for an answer table with all score axes. */
 function matrixHeader() {
   return ['Answer_ID', 'Question_ID', 'Answer', ...AXES];
 }
 
-/** Header for a denominations matrix over the given question ids. */
 function denominationHeader(questionIds) {
   return [
     'Denomination_ID',
@@ -97,7 +92,6 @@ function denominationHeader(questionIds) {
   ];
 }
 
-/** One denomination row for the given question ids. */
 function denominationRow(id, name, family, active, description, answers, judgements = {}) {
   const cells = [id, name, family, 1900, '20th', 'Europe', active, 1000, description, 'Founder'];
   for (const questionId of Object.keys(answers)) {
@@ -111,7 +105,6 @@ function denominationRow(id, name, family, active, description, answers, judgeme
   return cells;
 }
 
-/** Write the reference files a denominations fixture needs. */
 function writeDenominationRefs(root, { questionIds, answersByQuestion, families, activeQuestions }) {
   write(
     join(root, 'questions.csv'),

@@ -50,9 +50,9 @@ export const ROADMAP_STATUS_META: Record<RoadmapStatus, RoadmapStatusMeta> = {
   },
   implemented_local: {
     label: "Implemented locally",
-    chip: "bg-sage-soft text-ink-soft",
-    dot: "bg-sage",
-    bar: "bg-sage",
+    chip: "bg-tier-1-soft text-ink-soft",
+    dot: "bg-tier-1",
+    bar: "bg-tier-1",
   },
   implemented_live: {
     label: "Implemented live",

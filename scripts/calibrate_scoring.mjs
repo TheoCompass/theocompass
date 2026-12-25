@@ -35,9 +35,6 @@ const ROOT = path.resolve(__dirname, '..');
 const require = createRequire(import.meta.url);
 const { buildTheoDataFromCSVs } = require('./lib/precomputed-data.js');
 
-// ---------------------------------------------------------------------------
-// CLI
-// ---------------------------------------------------------------------------
 function parseArgs(argv) {
   const out = { mode: 'deep', write: true, json: false, outPath: null };
   for (let i = 0; i < argv.length; i++) {
@@ -208,9 +205,6 @@ export function questionSim(qm, ea, eb, impA, impB, baseWeight, P) {
   return combined === null ? null : combined;
 }
 
-// ---------------------------------------------------------------------------
-// Data loading & profile construction
-// ---------------------------------------------------------------------------
 export function loadData() {
   const dataDir = process.env.THEOCOMPASS_DATA_DIR || path.join(ROOT, 'data');
   const origLog = console.log;
@@ -288,9 +282,6 @@ export function buildProfiles(theoData, questions, regimePercent) {
   }));
 }
 
-// ---------------------------------------------------------------------------
-// Matrix scoring
-// ---------------------------------------------------------------------------
 /**
  * Score every synthetic user (rows) against every stored denomination (columns).
  * The live API is role-dependent (nested split drag is asymmetric), so the full
@@ -340,9 +331,6 @@ export function scoreMatrix(
   return out;
 }
 
-// ---------------------------------------------------------------------------
-// Statistics & ranking helpers
-// ---------------------------------------------------------------------------
 export function stableOrder(row) {
   return Array.from({ length: row.length }, (_, i) => i).sort((a, b) => {
     const av = Number.isNaN(row[a]) ? -Infinity : row[a];
@@ -442,9 +430,6 @@ function flatten(matrix) {
   return out;
 }
 
-// ---------------------------------------------------------------------------
-// Drift check against the committed offline precomputed matrices
-// ---------------------------------------------------------------------------
 function readPrecomputedMatrix(filePath) {
   const lines = fs.readFileSync(filePath, 'utf8').trim().split(/\r?\n/);
   const header = lines[0].split(',').slice(1);
@@ -545,9 +530,6 @@ function validateApiFixtures(theoData, questions, profiles, matrix) {
   return { compared, maxAbsDiff, mismatches };
 }
 
-// ---------------------------------------------------------------------------
-// Benchmark 1 — self-play identity recovery
-// ---------------------------------------------------------------------------
 function selfPlayBenchmark(theoData, questions, nativeProfiles, nativeMatrix, P) {
   const denoms = theoData.denominations;
   const N = denoms.length;
@@ -625,9 +607,6 @@ function selfPlayBenchmark(theoData, questions, nativeProfiles, nativeMatrix, P)
   return out;
 }
 
-// ---------------------------------------------------------------------------
-// Benchmark 2 — leave-one-question-out jackknife
-// ---------------------------------------------------------------------------
 function looBenchmark(userProfiles, dbProfiles, questions, P, theoData) {
   const N = userProfiles.length;
   const M = dbProfiles.length;
@@ -727,9 +706,6 @@ function looBenchmark(userProfiles, dbProfiles, questions, P, theoData) {
   };
 }
 
-// ---------------------------------------------------------------------------
-// Benchmark 3 — hyperparameter sweep
-// ---------------------------------------------------------------------------
 function sweepBenchmark(nativeProfiles, questions, theoData, baselineMatrix, P) {
   const baselineFlat = flatten(baselineMatrix);
   const baseStats = distribution(baselineFlat);
@@ -791,9 +767,6 @@ function sweepBenchmark(nativeProfiles, questions, theoData, baselineMatrix, P) 
   return { baseline: baseStats, rows, deltas };
 }
 
-// ---------------------------------------------------------------------------
-// Benchmark 4 — distribution & dynamic range
-// ---------------------------------------------------------------------------
 function distributionBenchmark(nativeMatrix, N) {
   const all = [];
   const offDiagonal = [];
@@ -856,9 +829,6 @@ function distributionBenchmark(nativeMatrix, N) {
   };
 }
 
-// ---------------------------------------------------------------------------
-// Report rendering
-// ---------------------------------------------------------------------------
 const fmt = (v, digits = 2) => (Number.isFinite(v) ? v.toFixed(digits) : 'n/a');
 const fmtPct = (v, digits = 1) => (Number.isFinite(v) ? `${v.toFixed(digits)}%` : 'n/a');
 const fmtSigned = (v, digits = 2) => (Number.isFinite(v) ? `${v >= 0 ? '+' : ''}${v.toFixed(digits)}` : 'n/a');
@@ -1071,9 +1041,6 @@ function renderReport({ generatedAt, gitBranch, dataVersion, mode, questionCount
   return lines.join('\n');
 }
 
-// ---------------------------------------------------------------------------
-// Main
-// ---------------------------------------------------------------------------
 export function gitBranch() {
   try {
     const head = fs.readFileSync(path.join(ROOT, '.git', 'HEAD'), 'utf8').trim();

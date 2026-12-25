@@ -104,7 +104,6 @@ export function Modals({
   };
   return (
     <>
-      {/* ── Leave ─────────────────────────────────────────────────────── */}
       {backContext === "results" ? (
         <Dialog
           open={showBackModal}
@@ -228,7 +227,6 @@ export function Modals({
         </p>
       </Dialog>
 
-      {/* ── Developer tools ───────────────────────────────────────────── */}
       <Dialog
         open={showDevModal}
         onClose={onCloseDevModal}
@@ -305,7 +303,6 @@ export function Modals({
         </div>
       </Dialog>
 
-      {/* ── Restart ───────────────────────────────────────────────────── */}
       <Dialog
         open={showRestartModal}
         onClose={closeRestart}

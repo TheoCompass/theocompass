@@ -86,7 +86,6 @@ export function FingerprintPanel({
         )}
       </div>
 
-      {/* Comparison, summarised across all axes. */}
       {compareStats && compareDenom && (
         <div
           key={compareDenom.name}

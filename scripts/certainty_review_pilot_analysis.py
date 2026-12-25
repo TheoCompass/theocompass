@@ -45,7 +45,6 @@ def main() -> None:
     silent_rows = data["silent_rows"]
 
 
-    # Coverage / distribution summaries.
     def counter(items: list[dict], role: str, key: str) -> dict:
         return dict(sorted(Counter(it[key] for it in items).items()))
 
@@ -72,7 +71,6 @@ def main() -> None:
         [CERT_VALUES[x["certainty"]] for x in ce_double_r2],
     )
 
-    # Old vs proposed certainty.
     old_values = [CERT_VALUES[r["old_certainty"]] for r in decided_rows]
     new_values = [CERT_VALUES[r["certainty"]["certainty"]] for r in decided_rows]
     transition = {
@@ -105,7 +103,6 @@ def main() -> None:
         "transition": transition,
     }
 
-    # Evidence vs certainty associations (answered rows only).
     grades = [float(r["evidence"]["evidence_grade"]) for r in decided_rows]
     old_vals_float = [float(x) for x in old_values]
     new_vals_float = [float(x) for x in new_values]
@@ -157,7 +154,6 @@ def main() -> None:
         ],
     }
 
-    # Basis-type totals.
     basis = {}
     for bt in ("written_only", "mixed", "inferred_only", "none"):
         subset = [r for r in rows if r["basis_type"] == bt]
@@ -175,7 +171,6 @@ def main() -> None:
             ),
         }
 
-    # Per-denomination table.
     per_denom = []
     for d in denom_ids:
         all_rows = [r for r in rows if r["denom_id"] == d]
@@ -235,7 +230,6 @@ def main() -> None:
                 )
         per_denom.append(rec)
 
-    # Aggregate signal lists.
     evidence_flag_counts = Counter(
         flag for r in rows for flag in r["evidence"].get("flags", [])
     )

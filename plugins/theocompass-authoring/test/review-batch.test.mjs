@@ -306,7 +306,6 @@ test('storedSourcesCompatible: accepts untouched, applied and interrupted source
   assert.equal(storedSourcesCompatible(replaced, [source(1, S1), source(2, S2), source(3, S2)]), false);
 });
 
-/* ---------------------------------------------------- absent rows (legacy gaps) */
 
 function reviewData() {
   const options = [

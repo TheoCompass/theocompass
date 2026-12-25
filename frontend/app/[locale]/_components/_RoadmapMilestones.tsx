@@ -13,17 +13,17 @@ import { Section } from "./_Section";
 import { ButtonLink } from "./_Button";
 import { AsyncError, AsyncLoading, SkeletonBlock, useAsyncResource } from "./_AsyncState";
 const MARKER: Record<MilestoneState, string> = {
-  live: "border-sage bg-paper text-sage ring-2 ring-sage/25",
+  live: "border-tier-1 bg-paper text-tier-1 ring-2 ring-tier-1/25",
   next: "border-cerulean-600 bg-paper text-cerulean-800",
   later: "border-rule-strong bg-paper text-ink-muted",
 };
 const PILL: Record<MilestoneState, string> = {
-  live: "bg-sage text-paper",
+  live: "bg-tier-1 text-paper",
   next: "bg-cerulean-50 text-cerulean-800",
   later: "bg-muted-soft text-ink-muted",
 };
 const BULLET: Record<MilestoneState, string> = {
-  live: "bg-sage/60",
+  live: "bg-tier-1/60",
   next: "bg-cerulean-600/60",
   later: "bg-rule-strong",
 };
@@ -131,7 +131,7 @@ function MilestoneItem({
         >
           {index + 1}
         </span>
-        <span className={`mt-1 w-0.5 flex-1 ${state === "live" ? "bg-sage/30" : "bg-rule"}`} />
+        <span className={`mt-1 w-0.5 flex-1 ${state === "live" ? "bg-tier-1/30" : "bg-rule"}`} />
       </div>
 
       <div className="md:pt-0.5">
