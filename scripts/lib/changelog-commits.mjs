@@ -18,6 +18,25 @@ export const isNoiseMergeCommit = (entry) =>
 export const CONVENTIONAL = /^([A-Za-z]+)(?:\(([^)]+)\))?!?:\s+(.+)$/;
 const TASK_TRAILER = /^Tasks?:\s*(.+)$/i;
 const DROPPED_TRAILER = /^(Co-authored-by|Signed-off-by):/i;
+function ensureFullHistory({ root = ROOT, warn = () => {} } = {}) {
+  try {
+    const shallow = execFileSync("git", ["rev-parse", "--is-shallow-repository"], {
+      cwd: root,
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", "ignore"],
+    }).trim();
+    if (shallow !== "true") return;
+    warn("shallow clone detected; fetching history for changelog verification");
+    execFileSync("git", ["fetch", "--unshallow", "--quiet"], {
+      cwd: root,
+      stdio: ["ignore", "ignore", "ignore"],
+      env: { ...process.env, GIT_TERMINAL_PROMPT: "0" },
+      timeout: 60_000,
+    });
+  } catch (error) {
+    warn(`could not complete shallow git history (${error.code ?? error.message}); using available history`);
+  }
+}
 export function loadTasks(root = ROOT, warn = () => {}) {
   const byId = new Map();
   const bySheetId = new Map();
@@ -48,6 +67,7 @@ export function loadTasks(root = ROOT, warn = () => {}) {
   return { byId, bySheetId };
 }
 export function readGitLog({ root = ROOT, depth = GIT_DEPTH, warn = () => {} } = {}) {
+  ensureFullHistory({ root, warn });
   const format = "%H%x1f%cI%x1f%P%x1f%s%x1f%b%x1e";
   let raw;
   try {
