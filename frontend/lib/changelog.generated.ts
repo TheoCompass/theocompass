@@ -2977,18 +2977,5 @@ export const ENTRIES: ChangelogEntry[] = [
     "merge": false,
     "housekeeping": false,
     "url": "https://github.com/TheoCompass/theocompass/commit/d773eb4d9690b0e114a2984267569edc667f11f6"
-  },
-  {
-    "sha": "ae542fc22b28f616e37e507f3c20067d7bef16f3",
-    "short": "ae542fc",
-    "date": "2026-11-21T23:22:43.000Z",
-    "type": "fix",
-    "scope": "changelog",
-    "subject": "quote one bullet when a body opens with a list",
-    "lead": "Thirty commit bodies on main open with `- `, and the extractor quoted the opening paragraph verbatim, so twenty-one entries published a run-on of every bullet -- up to 993 characters, most of it after the first sentence. When the opening paragraph is a list, the lead is now its first item with the marker stripped; prose bodies are quoted exactly as before, and the nineteen empty leads all belong to commits that have no body at all. The digest reads the same field, so its bullets shorten with the page.",
-    "tasks": [],
-    "merge": false,
-    "housekeeping": false,
-    "url": "https://github.com/TheoCompass/theocompass/commit/ae542fc22b28f616e37e507f3c20067d7bef16f3"
   }
 ];
