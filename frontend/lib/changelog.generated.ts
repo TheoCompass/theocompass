@@ -11,9 +11,22 @@
 import type { ChangelogEntry } from "./changelog";
 
 /** The newest commit's date: "the changelog is current up to here". */
-export const GENERATED_AT = "2026-12-25T14:05:34.000Z";
+export const GENERATED_AT = "2026-12-25T14:14:36.000Z";
 
 export const ENTRIES: ChangelogEntry[] = [
+  {
+    "sha": "40069783d65dc8f470700d3e43578d38adb99d60",
+    "short": "4006978",
+    "date": "2026-12-25T14:14:36.000Z",
+    "type": "fix",
+    "scope": "changelog",
+    "subject": "unshallow clone before verifying snapshot",
+    "lead": "",
+    "tasks": [],
+    "merge": false,
+    "housekeeping": false,
+    "url": "https://github.com/TheoCompass/theocompass/commit/40069783d65dc8f470700d3e43578d38adb99d60"
+  },
   {
     "sha": "0277fcaeae420b0379fdb80f876747029351ee06",
     "short": "0277fca",
