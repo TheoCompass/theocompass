@@ -2964,18 +2964,5 @@ export const ENTRIES: ChangelogEntry[] = [
     "merge": false,
     "housekeeping": false,
     "url": "https://github.com/TheoCompass/theocompass/commit/72b98ff458895d3f01058dd37968536faac0023c"
-  },
-  {
-    "sha": "d773eb4d9690b0e114a2984267569edc667f11f6",
-    "short": "d773eb4",
-    "date": "2026-11-22T19:35:54.000Z",
-    "type": "fix",
-    "scope": "quiz",
-    "subject": "ask before leaving the results from any link on the page",
-    "lead": "Only the header's buttons asked: the footer's Changelog, Share's \"See what's planned\" and the feedback card's \"see what changed\" were plain links, so one click could drop the report with no chance to keep it. The results container now intercepts the click in the capture phase -- before Next's Link starts a navigation of its own -- and opens the leave dialog, remembering the destination so \"Save results\" lands on the link that was clicked instead of on the home page, which is what the header asks for.",
-    "tasks": [],
-    "merge": false,
-    "housekeeping": false,
-    "url": "https://github.com/TheoCompass/theocompass/commit/d773eb4d9690b0e114a2984267569edc667f11f6"
   }
 ];
