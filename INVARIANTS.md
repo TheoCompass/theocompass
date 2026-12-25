@@ -5,6 +5,7 @@ change. A conflict between a task brief and this file is a stop condition.
 
 - N/A is stored as NULL in the database and rendered as N/A in exports; never 0.
 - `shared/rules` is the only rule implementation; consumers do not copy rules.
+- Final displayed match percentages (`matches[].matchPercentage`, `familyMatches`, and precomputed `pairwise_overall_*` values) must pass through the shared `calibrateMatchPercentage` helper (`SCORE_CALIBRATION_EXPONENT = 2.1`, `shared/rules/match-calibration.js`). Axis coordinates, certainty/tolerance scores, and per-question distances stay uncalibrated; family matches average member-calibrated percentages and are not calibrated twice.
 - Migrations live in `theocompass-api/migrations/`, not the repository root.
 - Branch/PR: short-lived branches off `main` (`feat/`, `fix/`, `chore/`), merged via `--no-ff`; no direct pushes to `main`.
 - The generated changelog snapshot must match the Git history being shipped.

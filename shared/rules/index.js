@@ -13,6 +13,10 @@ export {
 } from './answers.js';
 export { answerScoringPairingError, answerOptionsPairingError } from './pairing.js';
 export {
+  SCORE_CALIBRATION_EXPONENT,
+  calibrateMatchPercentage,
+} from './match-calibration.js';
+export {
   MODE_FLAGS,
   filledAxisCount,
   isScoringFilled,

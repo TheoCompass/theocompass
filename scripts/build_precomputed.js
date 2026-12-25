@@ -11,6 +11,7 @@ const {
   toleranceImportance,
   toleranceScore,
 } = require(path.join(ROOT, 'shared', 'rules', 'axis-scores.js'));
+const { calibrateMatchPercentage } = require(path.join(ROOT, 'shared', 'rules', 'match-calibration.js'));
 const { buildTheoDataFromCSVs, computeDataVersion } = require(path.join(__dirname, 'lib', 'precomputed-data.js'));
 const { buildFamilyProfiles } = require(path.join(__dirname, 'lib', 'precomputed-families.js'));
 const { writeOverallMatrixCsv, writeSummaryCsv, writePairwiseJson } = require(path.join(__dirname, 'lib', 'precomputed-output.js'));
@@ -154,7 +155,9 @@ function computePairTotalSimilarity(profileA, profileB, activeQids = null) {
     weightedSum += qSim * effW;
     totalWeight += effW;
   }
-  return totalWeight > 0 ? Math.round((weightedSum / totalWeight) * 1000) / 1000 : null;
+  return totalWeight > 0
+    ? Math.round(calibrateMatchPercentage(weightedSum / totalWeight) * 1000) / 1000
+    : null;
 }
 function computeDimCoords(profileAnswers, activeQids = null) {
   const coords = {};

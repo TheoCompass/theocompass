@@ -1,3 +1,5 @@
+import { calibrateMatchPercentage } from "../../shared/rules/match-calibration.js";
+
 export type CalculatedRow = Record<string, unknown>;
 export interface ProfileDimension {
   values: (number | null | undefined)[];
@@ -293,7 +295,10 @@ export function scoreDenominations(
       id: denomId,
       name: meta.name || meta.denominationname || "Unknown Denomination",
       family: meta.family || "Unknown",
-      matchPercentage: totalWeight > 0 ? Number((weightedSum / totalWeight).toFixed(2)) : 0,
+      matchPercentage:
+        totalWeight > 0
+          ? Number(calibrateMatchPercentage(weightedSum / totalWeight).toFixed(2))
+          : 0,
       description:
         meta.description || meta.shortdescription || "No description available for this tradition.",
       foundedyear: meta.founded || meta.foundedyear || "",

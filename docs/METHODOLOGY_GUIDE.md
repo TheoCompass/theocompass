@@ -60,7 +60,21 @@ When a user finishes the quiz, we calculate their "distance" from every denomina
 4.  **Schism Drag (Split Views).** A tradition can be a "divided house" in two directions, and both drags use the same factor `F = ((4 - T) / 4) * (C / 3)`, where the score becomes `best - (best - mean) * F`:
     *   *Denomination-side:* if a denomination officially holds multiple acceptable views on a topic (e.g., Anglicans on the Eucharist), the algorithm calculates the distance to *all* accepted views, takes the best match, but applies a schism penalty proportional to how certain and intolerant the **denomination** is.
     *   *User-side (multi-select):* if the **user** affirmed several options, the same calculation runs per affirmed option, takes the best of them, and applies a drag proportional to how certain and intolerant the **user** is. A certain, exclusive user who ticks two opposing options ends up exactly on the mean of the two; an uncertain or fully tolerant user keeps their best match untouched. That is the whole point: holding two incompatible positions with conviction is a weaker identity than holding one, but a tolerant reader is allowed to see truth on both sides. The quiz therefore treats this as an exception, not a feature: multi-select is opt-in per question, capped at three options, and the disclaimer tells the reader that a wide selection is read as a spread rather than a position.
-5.  **Final Blend:** All questions are weighted by a "Priority Score" and summed together to create a final 0-100% similarity match.
+5.  **Final Blend:** All questions are weighted by a "Priority Score" and summed together to create a raw 0-100% similarity score.
+
+### 5.1 Final-Output Calibration (p = 2.1)
+
+The raw blended score is mapped to the displayed match percentage with a single monotonic power curve:
+
+```text
+calibrateMatchPercentage(s) = 100 × (clamp(s, 0, 100) / 100)^2.1
+```
+
+`SCORE_CALIBRATION_EXPONENT = 2.1` and `calibrateMatchPercentage()` live once in `shared/rules/match-calibration.js`; the API, precompute builder, and diagnostics all import that helper. The curve anchors `0 → 0` and `100 → 100`, is strictly increasing on `(0, 100]`, and therefore preserves every full-precision rank order (Spearman ρ = 1.0 across all 230 profiles). Rounding displayed percentages to two decimal places can merge near-equal scores into ties but never reverses their order. It is applied **only** to final match percentage outputs (`matches[].matchPercentage`, `familyMatches` through its member percentages, and `precomputed/pairwise_overall_*.csv`). Axis coordinates, certainty/tolerance scores, per-question similarities, and the per-question detail matrices stay raw.
+
+**Rationale:** before calibration, uniformly random valid answer sets produced a #1 match median of ~72% (single-pick) and ~75–76% (multi-select), compressing unrelated profiles into the same high band as genuinely aligned ones. With `p = 2.1`, the 1,000-profile random-noise #1 median is 50.31% in quick and 49.72% in deep, while all 230 real rank orders and self-play identities are unchanged. See `docs/audits/scoring-boundary-diagnostic.md` and `docs/audits/scoring-calibration-audit.md`.
+
+**Mode scope:** quick is the production-ready mode. Deep and standard are still experimental sequences and are included only for extended diagnostics.
 
 ## 6. How the API Uses This
 When you build the `POST /api/calculate` endpoint, you will:

@@ -1,6 +1,15 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { createRequire } from 'node:module';
+import {
+  DEFAULT_PARAMS,
+  buildProfiles,
+  buildQuestionModel,
+  loadData,
+  scoreMatrix,
+  spearman,
+} from './calibrate_scoring.mjs';
+import { calibrateMatchPercentage } from '../shared/rules/match-calibration.js';
 
 const require = createRequire(import.meta.url);
 const {
@@ -241,4 +250,33 @@ test('multi-factor effects average over contexts and report all pairwise interac
   assert.equal(effects.interactions.filter(item => Math.abs(item.effect) > 1e-9).length, 1);
   delete values['0110'];
   assert.equal(multiFactorEffects(factors, values), null);
+});
+
+test('power calibration preserves rank order across all 230 quick-mode denominations', () => {
+  const data = loadData();
+  const questions = buildQuestionModel(data, 'quick');
+  const profiles = buildProfiles(data, questions, null);
+  assert.equal(profiles.length, 230);
+  // Compare at full precision: the live/output pipeline rounds to 2 decimal
+  // places after calibrating, which can collapse near-equal scores into ties.
+  const raw = scoreMatrix(profiles, profiles, questions, DEFAULT_PARAMS, {
+    calibrated: false,
+    rounded: false,
+  });
+  const calibrated = scoreMatrix(profiles, profiles, questions, DEFAULT_PARAMS, {
+    rounded: false,
+  });
+  assert.equal(raw.length, 230);
+  assert.equal(raw[0].length, 230);
+  for (let i = 0; i < 230; i++) {
+    const rawRow = Array.from(raw[i]);
+    const calibratedRow = Array.from(calibrated[i]);
+    assert.equal(spearman(rawRow, calibratedRow), 1, `rank order changed for row ${i}`);
+    for (let j = 0; j < rawRow.length; j++) {
+      assert.ok(
+        Math.abs(calibratedRow[j] - calibrateMatchPercentage(rawRow[j])) < 1e-12,
+        `calibrated score mismatch at [${i}][${j}]`
+      );
+    }
+  }
 });

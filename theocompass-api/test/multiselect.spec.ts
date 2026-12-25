@@ -1,6 +1,10 @@
 import { env, createExecutionContext, waitOnExecutionContext } from 'cloudflare:test';
 import { describe, it, expect, beforeAll } from 'vitest';
 import worker from '../src/index';
+import {
+  SCORE_CALIBRATION_EXPONENT,
+  calibrateMatchPercentage,
+} from '../../shared/rules/match-calibration.js';
 
 const IncomingRequest = Request<unknown, IncomingRequestCfProperties>;
 
@@ -332,6 +336,38 @@ describe('single selection keeps its pre-multi-select score', () => {
   });
 });
 
+describe('final-output power calibration', () => {
+  it('maps the fixture raw score through calibrateMatchPercentage without touching coordinates', async () => {
+    const res = await calculate(legacyAnswer('A1'));
+    // One answered question, C=2/T=2 on both sides against D1 gives raw
+    // 79.8633585; 100 * (raw / 100)^2.1 rounded to 2 dp is 62.36.
+    expect(scoreOf(res, 'D1')).toBe(62.36);
+    expect(scoreOf(res, 'D1')).toBe(
+      Number(calibrateMatchPercentage(79.8633585041352).toFixed(2))
+    );
+    // D2's raw score is 74.8291981 (theology and supernatural disagreement);
+    // the same power curve maps it to 54.39.
+    expect(scoreOf(res, 'D2')).toBe(54.39);
+    expect(scoreOf(res, 'D2')).toBe(
+      Number(calibrateMatchPercentage(74.82919813016899).toFixed(2))
+    );
+    // Calibration is output-only: the fingerprinted axis coordinates stay raw.
+    expect(res.userDimCoords.theolconslib).toBe(100);
+    expect(res.userDimCoords.supernat).toBe(20);
+  });
+
+  it('builds familyMatches from already-calibrated member percentages, not a second calibration', async () => {
+    const res = await calculate(legacyAnswer('A1'));
+    const d1 = scoreOf(res, 'D1');
+    const d2 = scoreOf(res, 'D2');
+    const famA = res.familyMatches.find((row) => row.family === 'FamA');
+    expect(famA).toBeDefined();
+    expect(famA!.matchPercentage).toBe(Number(((d1 + d2) / 2).toFixed(2)));
+    expect(famA!.matchPercentage).toBeGreaterThan(0);
+    expect(famA!.matchPercentage).toBeLessThanOrEqual(100);
+  });
+});
+
 describe('several affirmed options are dragged toward their own mean', () => {
   it('takes the mean of the selections for a certain, exclusive user', async () => {
     const singleA1 = scoreOf(await calculate(legacyAnswer('A1', 3, 0)), 'D1');
@@ -339,8 +375,12 @@ describe('several affirmed options are dragged toward their own mean', () => {
     const both = scoreOf(await calculate(multiAnswer(['A1', 'A2'], 3, 0)), 'D1');
 
     // The denomination has one view, so F_B = 0 and the only drag left is
-    // F_A = 1: best - (best - mean) = the plain mean of the two selections.
-    expect(both).toBeCloseTo((singleA1 + singleA2) / 2, 1);
+    // F_A = 1: best - (best - mean) = the plain mean of the two raw
+    // selections. The API displays calibrated percentages, so invert the
+    // strictly monotonic power curve before comparing the raw drag result.
+    const rawPct = (pct: number) =>
+      100 * Math.pow(pct / 100, 1 / SCORE_CALIBRATION_EXPONENT);
+    expect(rawPct(both)).toBeCloseTo((rawPct(singleA1) + rawPct(singleA2)) / 2, 1);
     expect(both).toBeLessThan(Math.max(singleA1, singleA2));
   });
 

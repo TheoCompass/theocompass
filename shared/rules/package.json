@@ -12,6 +12,7 @@
     "./axes": "./axes.js",
     "./families": "./families.js",
     "./pairing": "./pairing.js",
+    "./match-calibration": "./match-calibration.js",
     "./questions": "./questions.js",
     "./scoring": "./scoring.js",
     "./provenance": "./provenance.js",

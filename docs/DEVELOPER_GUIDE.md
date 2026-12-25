@@ -30,7 +30,7 @@ truth. Editing a CSV by hand is overwritten by the next export.
   overwritten by the next export. The legacy Google Sheets workflow (edit
   master sheets and export/overwrite CSVs in `data/`) is retired for this
   reason.
-* **Step 2:** `node scripts/build_precomputed.js` runs heavy mathematical models to format distance arrays, and writes `denomination_profiles.json`.
+* **Step 2:** `node scripts/build_precomputed.js` runs heavy mathematical models to format distance arrays, and writes `denomination_profiles.json`. Final `pairwise_overall_*.csv` / `pairwise_alignment.json.overall` values go through the shared `calibrateMatchPercentage` helper (`p = 2.1`); per-question `byQuestion` similarities remain raw.
   Before merging a data change, compare the candidate worktree with the
   baseline using `npm run data:evaluate -- --baseline main --candidate worktree --blank-policy both --out output/data-eval/latest`.
   The evaluator builds isolated snapshots, reports raw answer/silence/coverage
@@ -76,7 +76,7 @@ The Worker (`theocompass-api/src/index.ts`) connects the Next.js frontend to D1 
 * `GET /api/questions?mode=quick`: Dynamically fetches the quiz questions and nested answers based on the selected mode.
 * `GET /api/coordinates`: Serves the precomputed dimensional data for the frontend chart visualizations.
 * `GET /api/dev/profile?id=DENOM_XXX`: Pulls a specific denomination's answers directly from D1 (used for dev testing). Localhost answers it without a code; a deployment requires the `X-Dev-Tools-Code` header to match the Worker's `DEV_TOOLS_CODE` secret and answers 404 otherwise (see §7).
-* `POST /api/calculate`: **The Core Engine.** Receives the user's answers, fetches the mathematical baselines for the 230 denominations directly from **KV Memory**, pulls the user scoring math from D1, runs the 12-dimensional Euclidean distance algorithm (applying Posture Amplifiers and Schism Drag), and returns the Top 10 matches with formatted 14-axis coordinates (12 survey dimensions + Tolerance + Certainty) and theological labels.
+* `POST /api/calculate`: **The Core Engine.** Receives the user's answers, fetches the mathematical baselines for the 230 denominations directly from **KV Memory**, pulls the user scoring math from D1, runs the 12-dimensional Euclidean distance algorithm (applying Posture Amplifiers and Schism Drag), calibrates the final match percentage, and returns the Top 10 matches with formatted 14-axis coordinates (12 survey dimensions + Tolerance + Certainty) and theological labels.
 * `GET /api/roadmap` · `POST /api/roadmap/unlock` · `PATCH /api/roadmap/tasks/:id`: The full build plan and its moderator-only status editing (see §9).
 * `POST /api/quiz/events` · `GET /api/stats`: Anonymous quiz completion counts for the landing page (see §10).
 * `POST /api/issue-reports` · `GET /api/issue-reports` · `PATCH /api/issue-reports/:id`: The in-quiz "report an issue" flag, its triage queue and the maintainer notification (see §11).
@@ -133,6 +133,9 @@ Each `UserResponse` sends:
 * `silenceSource: "answer-none" | "rail"` — **UI provenance only; the Worker never reads it.** It distinguishes the list's "None of the above" row from either fallback card, which share one calculation but are different answers on screen. Both fallback cards use `"rail"`; `silenceType` (`apathetic` / `hostile`) tells them apart. Legacy saves omit it and are treated as `"rail"`.
 
 The engine scores every affirmed option against every accepted view and applies the same Schism Drag twice: once across a denomination's branches, then across the user's own selections with `F = ((4 - T) / 4) * (C / 3)`, so a certain, exclusive reader who ticks several options is scored against all of them while an uncertain or tolerant one keeps best-match credit. A silenced question ignores `answerIds` entirely but must still count in the weighted average — it is scored as one neutral slot (`50` on every axis), never dropped.
+
+### Final-output calibration
+After the weighted raw score is computed, the API converts it to the displayed match percentage with `calibrateMatchPercentage(raw) = 100 * (clamp(raw, 0, 100) / 100) ** SCORE_CALIBRATION_EXPONENT`, where `SCORE_CALIBRATION_EXPONENT = 2.1` is defined once in `shared/rules/match-calibration.js`. The helper is the single source of truth for the API (`calculate-engine.ts`), the offline precompute builder (`scripts/build_precomputed.js`), and the scoring diagnostics (`scripts/calibrate_scoring.mjs`, `scripts/scoring_boundary_diagnostic.mjs`). It is strictly increasing, so the full-precision 230-denomination rank order is unchanged (Spearman ρ = 1.0; output rounding to two decimals may create display ties but cannot reverse order), while random-noise #1 matches move from ~72% raw to ~50%. It applies **only** to final match percentages; user and denomination axis coordinates, certainty/tolerance scores, and per-question distances are not transformed. Family matches average their members' already-calibrated percentages and are not calibrated a second time. Quick is the production-ready mode; deep and standard are experimental. Rationale and measured before/after distributions are in `docs/audits/scoring-boundary-diagnostic.md` and `docs/audits/scoring-calibration-audit.md`.
 
 ### The tutorial (`currentView === "instructions"`)
 The four steps are defined inline in `_QuizController.tsx` (`totalSteps` is derived from `steps.length`), and every demo renders the real quiz control rather than a picture of one:
@@ -374,7 +377,10 @@ pure aggregation (`resolveAnswerIds`, `scoredViewIds`, `schismFactor`,
 `applySplitDrag`) and `test/multiselect.spec.ts` runs the real `/api/calculate`
 handler against D1 + KV shims, pinning single-selection parity, the per-selection
 and cross-selection schism drag, and the rule that a silenced question still
-counts as one neutral slot.
+counts as one neutral slot. Calibration is covered by
+`shared/rules/match-calibration.test.js` (exponent pin, boundary exactness,
+monotonicity and 230-value rank-order/Spearman invariance), the live API
+regression tests, and `scripts/calibrate_scoring.mjs`.
 
 ## 11. In-quiz Issue Reports
 
