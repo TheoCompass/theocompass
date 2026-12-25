@@ -11,9 +11,22 @@
 import type { ChangelogEntry } from "./changelog";
 
 /** The newest commit's date: "the changelog is current up to here". */
-export const GENERATED_AT = "2026-12-25T13:52:38.000Z";
+export const GENERATED_AT = "2026-12-25T13:58:19.000Z";
 
 export const ENTRIES: ChangelogEntry[] = [
+  {
+    "sha": "486f227392c1ce67023cffe7c2b344de2401bec7",
+    "short": "486f227",
+    "date": "2026-12-25T13:58:19.000Z",
+    "type": "ci",
+    "scope": null,
+    "subject": "generate seed and D1 fixtures in clean jobs",
+    "lead": "",
+    "tasks": [],
+    "merge": false,
+    "housekeeping": true,
+    "url": "https://github.com/TheoCompass/theocompass/commit/486f227392c1ce67023cffe7c2b344de2401bec7"
+  },
   {
     "sha": "6271d155014df13ca3a148d4cb82fb0d5eb2ced2",
     "short": "6271d15",
