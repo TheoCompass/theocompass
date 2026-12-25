@@ -11,9 +11,22 @@
 import type { ChangelogEntry } from "./changelog";
 
 /** The newest commit's date: "the changelog is current up to here". */
-export const GENERATED_AT = "2026-12-25T14:14:36.000Z";
+export const GENERATED_AT = "2026-12-25T16:50:17.000Z";
 
 export const ENTRIES: ChangelogEntry[] = [
+  {
+    "sha": "ea9bd505e6cb68f54855fbfbbd8b94d677618e7c",
+    "short": "ea9bd50",
+    "date": "2026-12-25T16:50:17.000Z",
+    "type": "feat",
+    "scope": "scoring",
+    "subject": "calibrate displayed match percentages with power curve",
+    "lead": "",
+    "tasks": [],
+    "merge": false,
+    "housekeeping": false,
+    "url": "https://github.com/TheoCompass/theocompass/commit/ea9bd505e6cb68f54855fbfbbd8b94d677618e7c"
+  },
   {
     "sha": "40069783d65dc8f470700d3e43578d38adb99d60",
     "short": "4006978",
