@@ -303,6 +303,17 @@ describe('GET /api/denominations/:id', () => {
       description: [
         { citation_text: 'Inferred from early congregational records', description: '', url: '', retrieved_at: '', is_inferred: true, source_strength: 'inferred' },
       ],
+      family: [
+        {
+          citation_text: 'Wikipedia, "Early Christianity"',
+          description:
+            'The original Jerusalem community and apostolic missions, the shared root of all later Catholic, Orthodox and Oriental traditions.',
+          url: 'https://en.wikipedia.org/wiki/Early_Christianity',
+          retrieved_at: '2026-12-26',
+          is_inferred: false,
+          source_strength: 'secondary',
+        },
+      ],
       founded_year: [
         { citation_text: 'Early Baptist records', description: '', url: 'https://example.com/founded', retrieved_at: '2026-12-01', is_inferred: false, source_strength: 'secondary' },
       ],
