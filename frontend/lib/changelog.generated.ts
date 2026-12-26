@@ -11,9 +11,22 @@
 import type { ChangelogEntry } from "./changelog";
 
 /** The newest commit's date: "the changelog is current up to here". */
-export const GENERATED_AT = "2026-12-25T23:09:31.000Z";
+export const GENERATED_AT = "2026-12-26T12:30:45.000Z";
 
 export const ENTRIES: ChangelogEntry[] = [
+  {
+    "sha": "839af1cde810b99a9fba3537c9e3fdcea1bcfbd2",
+    "short": "839af1c",
+    "date": "2026-12-26T12:30:45.000Z",
+    "type": "feat",
+    "scope": "denominations",
+    "subject": "sourced family rationales for all 230 churches",
+    "lead": "Move the Vineyard Movement to Pentecostalism & Charismatic Churches; keep Calvary Chapel in Modern Evangelical & Independent Churches.",
+    "tasks": [],
+    "merge": false,
+    "housekeeping": false,
+    "url": "https://github.com/TheoCompass/theocompass/commit/839af1cde810b99a9fba3537c9e3fdcea1bcfbd2"
+  },
   {
     "sha": "34524f5e842a4758fc16035a30696f92d4746deb",
     "short": "34524f5",
@@ -3809,18 +3822,5 @@ export const ENTRIES: ChangelogEntry[] = [
     "merge": false,
     "housekeeping": false,
     "url": "https://github.com/TheoCompass/theocompass/commit/2c957a0026d3caed54ddf99e4d3af0f1aceb0327"
-  },
-  {
-    "sha": "2bafc97139c10ca7dacbc3e16f4a87c0b9494e84",
-    "short": "2bafc97",
-    "date": "2026-05-03T18:45:42.000Z",
-    "type": "feat",
-    "scope": "landing",
-    "subject": "refresh home page for v2.0 open beta launch",
-    "lead": "Hero: change badge to \"Open Beta is Live\" (amber), update copy with 230+ stat",
-    "tasks": [],
-    "merge": false,
-    "housekeeping": false,
-    "url": "https://github.com/TheoCompass/theocompass/commit/2bafc97139c10ca7dacbc3e16f4a87c0b9494e84"
   }
 ];
