@@ -11,9 +11,22 @@
 import type { ChangelogEntry } from "./changelog";
 
 /** The newest commit's date: "the changelog is current up to here". */
-export const GENERATED_AT = "2026-12-26T13:01:01.000Z";
+export const GENERATED_AT = "2026-12-26T15:54:47.000Z";
 
 export const ENTRIES: ChangelogEntry[] = [
+  {
+    "sha": "8a871168d56225eeda3d43ce607468e308b898de",
+    "short": "8a87116",
+    "date": "2026-12-26T15:54:47.000Z",
+    "type": "feat",
+    "scope": "authoring",
+    "subject": "add generation mode for questions, scoring, and denominations",
+    "lead": "",
+    "tasks": [],
+    "merge": false,
+    "housekeeping": false,
+    "url": "https://github.com/TheoCompass/theocompass/commit/8a871168d56225eeda3d43ce607468e308b898de"
+  },
   {
     "sha": "8d52df09f2262003c9e9b01d551a6220b91cedc3",
     "short": "8d52df0",
@@ -3809,18 +3822,5 @@ export const ENTRIES: ChangelogEntry[] = [
     "merge": false,
     "housekeeping": false,
     "url": "https://github.com/TheoCompass/theocompass/commit/cf13058eade72445cd533c8a50512c45396996db"
-  },
-  {
-    "sha": "64b188888af77d37e12c4ae05da962b37a7cbd1e",
-    "short": "64b1888",
-    "date": "2026-05-04T18:33:22.000Z",
-    "type": "change",
-    "scope": null,
-    "subject": "UX overhaul : global.css update animations",
-    "lead": "Added CSS animation keyframes: checkmark-bounce, slide-down-in, glow-pulse, scale-in-out, and pulse-slow",
-    "tasks": [],
-    "merge": false,
-    "housekeeping": false,
-    "url": "https://github.com/TheoCompass/theocompass/commit/64b188888af77d37e12c4ae05da962b37a7cbd1e"
   }
 ];
