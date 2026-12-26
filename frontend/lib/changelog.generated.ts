@@ -3809,18 +3809,5 @@ export const ENTRIES: ChangelogEntry[] = [
     "merge": false,
     "housekeeping": false,
     "url": "https://github.com/TheoCompass/theocompass/commit/3e75f8ca258770ec5b8c3361d70045efeebe74c0"
-  },
-  {
-    "sha": "bca6c4910e1c5f976068088bbbbe43f1359b5640",
-    "short": "bca6c49",
-    "date": "2026-05-07T21:10:07.000Z",
-    "type": "change",
-    "scope": null,
-    "subject": "Fix dev auto-fill result persistence and overhaul tier styling with gradient progress bars",
-    "lead": "Fixed `handleDevAutoFill` in `app/christian-denominations/page.tsx` to save calculation results (including `familyMatches`) to `localStorage`, ensuring the \"top match\" hero card correctly displays denomination family information when restoring results after refresh",
-    "tasks": [],
-    "merge": false,
-    "housekeeping": false,
-    "url": "https://github.com/TheoCompass/theocompass/commit/bca6c4910e1c5f976068088bbbbe43f1359b5640"
   }
 ];
