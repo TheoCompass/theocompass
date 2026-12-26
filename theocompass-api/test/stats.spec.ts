@@ -88,13 +88,15 @@ const event = {
 };
 
 type SeedEvent = {
-	sessionId: string;
-	createdAt?: string;
-	topFamily?: string | null;
-	topMatchName?: string | null;
-	topMatchScore?: number | null;
-	userTolerance?: number | null;
-	userCertainty?: number | null;
+  sessionId: string;
+  createdAt?: string;
+  topFamily?: string | null;
+  topMatchName?: string | null;
+  topMatchScore?: number | null;
+  userTolerance?: number | null;
+  userCertainty?: number | null;
+  /** Defaults to the current test data version; pass null for a pre-column row. */
+  dataVersion?: string | null;
 };
 
 /** Direct insert so a test can backdate rows and leave optional columns empty. */
@@ -103,7 +105,7 @@ async function seedEvent(seed: SeedEvent): Promise<void> {
 		`INSERT INTO quiz_events
 		   (session_id, mode, top_family, top_match_id, top_match_name, top_match_score,
 		    answered_count, user_tolerance, user_certainty, data_version, created_at)
-		 VALUES (?, 'quick', ?, ?, ?, ?, 10, ?, ?, 'test', COALESCE(?, datetime('now')))`
+		 VALUES (?, 'quick', ?, ?, ?, ?, 10, ?, ?, ?, COALESCE(?, datetime('now')))`
 	)
 		.bind(
 			seed.sessionId,
@@ -113,6 +115,7 @@ async function seedEvent(seed: SeedEvent): Promise<void> {
 			seed.topMatchScore ?? null,
 			seed.userTolerance ?? null,
 			seed.userCertainty ?? null,
+			seed.dataVersion === undefined ? 'test' : seed.dataVersion,
 			seed.createdAt ?? null
 		)
 		.run();
@@ -123,8 +126,11 @@ function daysAgo(days: number): string {
 	return new Date(Date.now() - days * 86_400_000).toISOString().slice(0, 19).replace('T', ' ');
 }
 
-beforeEach(() => {
+beforeEach(async () => {
 	invalidateStatsCache();
+	await env.DB.prepare(
+		"INSERT OR REPLACE INTO app_meta (key, value) VALUES ('dataset_version', 'test')"
+	).run();
 });
 
 describe('GET /api/stats', () => {
@@ -237,6 +243,94 @@ describe('aggregate breakdowns', () => {
 		expect(data.scoreSample).toBe(1);
 		expect(data.medianTopMatch).toBe(70);
 		expect(data.scoreHistogram[14]).toBe(1); // 70 / 5
+	});
+
+	it('scopes closeness and family shares to the current data version, keeping lifetime totals', async () => {
+		await seedEvent({
+			sessionId: 'version-old-0001',
+			createdAt: daysAgo(2),
+			topFamily: 'Old family',
+			topMatchName: 'Old Match',
+			topMatchScore: 10,
+			userTolerance: 20,
+			userCertainty: 30,
+			dataVersion: 'older',
+		});
+		await seedEvent({
+			sessionId: 'version-null-001',
+			createdAt: daysAgo(1),
+			topFamily: 'Null family',
+			topMatchName: 'Null Match',
+			topMatchScore: 20,
+			userTolerance: 40,
+			userCertainty: 50,
+			dataVersion: null,
+		});
+		await seedEvent({
+			sessionId: 'version-current-1',
+			topFamily: 'Current family',
+			topMatchName: 'Current Match',
+			topMatchScore: 80,
+			userTolerance: 60,
+			userCertainty: 70,
+		});
+
+		const data = await getStats();
+		expect(data.totalQuizzes).toBe(3);
+		expect(data.today).toBe(1);
+		expect(data.last7Days).toBe(3);
+		expect(data.daily).toHaveLength(14);
+		expect(data.daily.reduce((sum: number, day: { count: number }) => sum + day.count, 0)).toBe(3);
+		expect(data.byMode).toMatchObject({ quick: 3, standard: 0, deep: 0 });
+		expect(data.posture).toEqual({ tolerance: 40, certainty: 50, sample: 3 });
+
+		expect(data.scoreSample).toBe(1);
+		expect(data.matchSample).toBe(1);
+		expect(data.familySample).toBe(1);
+		expect(data.distinctFamilies).toBe(1);
+		expect(data.avgTopMatch).toBe(80);
+		expect(data.medianTopMatch).toBe(80);
+		expect(data.scoreHistogram).toEqual(new Array(20).fill(0).map((_, index) => (index === 16 ? 1 : 0)));
+		expect(data.topMatches).toEqual([{ name: 'Current Match', count: 1 }]);
+		expect(data.topFamilies).toEqual([{ name: 'Current family', count: 1 }]);
+	});
+
+	it('switches the scoped breakdown when the dataset version changes without a restart', async () => {
+		await seedEvent({
+			sessionId: 'version-v1-00001',
+			topFamily: 'Alpha',
+			topMatchName: 'Alpha Match',
+			topMatchScore: 70,
+			dataVersion: 'v1',
+		});
+		await seedEvent({
+			sessionId: 'version-v2-00001',
+			topFamily: 'Beta',
+			topMatchName: 'Beta Match',
+			topMatchScore: 90,
+			dataVersion: 'v2',
+		});
+
+		await env.DB.prepare(
+			"INSERT OR REPLACE INTO app_meta (key, value) VALUES ('dataset_version', 'v1')"
+		).run();
+		const first = await getStats();
+		expect(first.totalQuizzes).toBe(2);
+		expect(first.scoreSample).toBe(1);
+		expect(first.medianTopMatch).toBe(70);
+		expect(first.topFamilies).toEqual([{ name: 'Alpha', count: 1 }]);
+		expect(first.topMatches).toEqual([{ name: 'Alpha Match', count: 1 }]);
+
+		// No cache invalidation call: a data sync only rewrites app_meta.
+		await env.DB.prepare(
+			"INSERT OR REPLACE INTO app_meta (key, value) VALUES ('dataset_version', 'v2')"
+		).run();
+		const second = await getStats();
+		expect(second.totalQuizzes).toBe(2);
+		expect(second.scoreSample).toBe(1);
+		expect(second.medianTopMatch).toBe(90);
+		expect(second.topFamilies).toEqual([{ name: 'Beta', count: 1 }]);
+		expect(second.topMatches).toEqual([{ name: 'Beta Match', count: 1 }]);
 	});
 });
 

@@ -267,7 +267,7 @@ export async function handlePublicRoutes(
     return await handlePostQuizEvent(request, env, corsHeaders, await getDataVersion(env));
   }
   if (request.method === "GET" && url.pathname === "/api/stats") {
-    return await handleGetStats(env, corsHeaders);
+    return await handleGetStats(env, corsHeaders, await getDataVersion(env));
   }
   if (request.method === "POST" && url.pathname === "/api/issue-reports") {
     return await handlePostIssueReport(

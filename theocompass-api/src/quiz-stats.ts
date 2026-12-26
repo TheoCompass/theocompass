@@ -22,7 +22,7 @@ import {
 export type { RankTally } from "./quiz-stats-aggregate";
 type StatsEnv = { DB: D1Database };
 const CACHE_TTL_MS = 60_000;
-let cachedStats: { payload: string; expiresAt: number } | null = null;
+let cachedStats: { payload: string; expiresAt: number; dataVersion: string } | null = null;
 export function invalidateStatsCache(): void {
   cachedStats = null;
 }
@@ -70,9 +70,17 @@ export async function handlePostQuizEvent(
     { headers },
   );
 }
-export async function handleGetStats(env: StatsEnv, headers: HeadersInit): Promise<Response> {
+export async function handleGetStats(
+  env: StatsEnv,
+  headers: HeadersInit,
+  dataVersion: string,
+): Promise<Response> {
   const now = Date.now();
-  if (cachedStats && cachedStats.expiresAt > now) {
+  if (
+    cachedStats &&
+    cachedStats.expiresAt > now &&
+    cachedStats.dataVersion === dataVersion
+  ) {
     return new Response(cachedStats.payload, {
       headers: { ...headers, "Cache-Control": "public, max-age=300" },
     });
@@ -101,17 +109,18 @@ export async function handleGetStats(env: StatsEnv, headers: HeadersInit): Promi
     env.DB.prepare("SELECT mode AS key, COUNT(*) AS count FROM quiz_events GROUP BY mode"),
     env.DB.prepare(
       `SELECT top_family AS key, COUNT(*) AS count FROM quiz_events
-       WHERE top_family IS NOT NULL AND top_family <> ''
+       WHERE data_version = ? AND top_family IS NOT NULL AND top_family <> ''
        GROUP BY top_family ORDER BY count DESC, top_family ASC LIMIT 5`,
-    ),
+    ).bind(dataVersion),
     env.DB.prepare(
       `SELECT top_match_name AS key, COUNT(*) AS count FROM quiz_events
-       WHERE top_match_name IS NOT NULL AND top_match_name <> ''
+       WHERE data_version = ? AND top_match_name IS NOT NULL AND top_match_name <> ''
        GROUP BY top_match_name ORDER BY count DESC, top_match_name ASC LIMIT 5`,
-    ),
+    ).bind(dataVersion),
     env.DB.prepare(
-      "SELECT AVG(top_match_score) AS average FROM quiz_events WHERE top_match_score IS NOT NULL",
-    ),
+      `SELECT AVG(top_match_score) AS average FROM quiz_events
+       WHERE data_version = ? AND top_match_score IS NOT NULL`,
+    ).bind(dataVersion),
     env.DB.prepare(
       `SELECT date(created_at) AS day, COUNT(*) AS count FROM quiz_events
        WHERE date(created_at) >= date('now', '-13 days')
@@ -121,32 +130,32 @@ export async function handleGetStats(env: StatsEnv, headers: HeadersInit): Promi
       `SELECT MIN(19, MAX(0, CAST(top_match_score / 5 AS INTEGER))) AS bucket,
               COUNT(*) AS count
        FROM quiz_events
-       WHERE top_match_score IS NOT NULL
+       WHERE data_version = ? AND top_match_score IS NOT NULL
        GROUP BY bucket ORDER BY bucket ASC`,
-    ),
+    ).bind(dataVersion),
     env.DB.prepare(
       `SELECT
          (SELECT COUNT(*) FROM quiz_events
-           WHERE top_family IS NOT NULL AND top_family <> '') AS family_sample,
+           WHERE data_version = ? AND top_family IS NOT NULL AND top_family <> '') AS family_sample,
          (SELECT COUNT(*) FROM quiz_events
-           WHERE top_match_name IS NOT NULL AND top_match_name <> '') AS match_sample,
+           WHERE data_version = ? AND top_match_name IS NOT NULL AND top_match_name <> '') AS match_sample,
          (SELECT COUNT(*) FROM quiz_events
-           WHERE top_match_score IS NOT NULL) AS score_sample,
+           WHERE data_version = ? AND top_match_score IS NOT NULL) AS score_sample,
          (SELECT COUNT(DISTINCT top_family) FROM quiz_events
-           WHERE top_family IS NOT NULL AND top_family <> '') AS distinct_families`,
-    ),
+           WHERE data_version = ? AND top_family IS NOT NULL AND top_family <> '') AS distinct_families`,
+    ).bind(dataVersion, dataVersion, dataVersion, dataVersion),
     env.DB.prepare(
       `WITH ranked AS (
          SELECT top_match_score AS score,
                 ROW_NUMBER() OVER (ORDER BY top_match_score) AS rn,
                 COUNT(*) OVER () AS n
          FROM quiz_events
-         WHERE top_match_score IS NOT NULL
+         WHERE data_version = ? AND top_match_score IS NOT NULL
        )
        SELECT AVG(score) AS median
        FROM ranked
        WHERE rn IN ((n + 1) / 2, (n + 2) / 2)`,
-    ),
+    ).bind(dataVersion),
     env.DB.prepare(
       `SELECT AVG(user_tolerance) AS tolerance,
               AVG(user_certainty) AS certainty,
@@ -222,7 +231,7 @@ export async function handleGetStats(env: StatsEnv, headers: HeadersInit): Promi
     },
     updatedAt: new Date().toISOString(),
   });
-  cachedStats = { payload, expiresAt: now + CACHE_TTL_MS };
+  cachedStats = { payload, expiresAt: now + CACHE_TTL_MS, dataVersion };
   return new Response(payload, {
     headers: { ...headers, "Cache-Control": "public, max-age=300" },
   });

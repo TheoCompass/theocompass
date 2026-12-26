@@ -4,8 +4,8 @@ import {
   type FeedbackStance,
   type QuizStats,
   type RankTally,
-} from "./api";
-import { formatDay } from "./roadmap";
+} from "./api.ts";
+import { formatDay } from "./roadmap.ts";
 export const MIN_FEEDBACK = 10;
 export const MIN_QUIZZES = 10;
 export const BREAKDOWN_RUNS = 50;
@@ -42,6 +42,12 @@ export type TopOneMatch = {
   closePercent: number;
   judged: number;
 };
+export function hasCurrentCloseness(stats: QuizStats): boolean {
+  return (stats.scoreSample ?? 0) >= BREAKDOWN_RUNS;
+}
+export function hasCurrentFamilyShares(stats: QuizStats): boolean {
+  return (stats.familySample ?? 0) >= BREAKDOWN_RUNS;
+}
 export function topOneMatch(feedback: QuizStats["feedback"]): TopOneMatch | null {
   if (!feedback?.stanceCounts) return null;
   const judged = comparedCount(feedback);
@@ -126,7 +132,8 @@ export function collectiveFigures(stats: QuizStats): CollectiveFigure[] {
   const since = formatDay(stats.trackingSince);
   const median = typeof stats.medianTopMatch === "number" ? stats.medianTopMatch : null;
   const mean = typeof stats.avgTopMatch === "number" ? stats.avgTopMatch : null;
-  const closeness = stats.totalQuizzes >= BREAKDOWN_RUNS ? median ?? mean : null;
+  const closeness =
+    stats.totalQuizzes >= BREAKDOWN_RUNS && hasCurrentCloseness(stats) ? median ?? mean : null;
   const sample = stats.scoreSample ?? 0;
   const rating = stats.feedback?.averageRating ?? null;
   const ratings = stats.feedback?.total ?? 0;
