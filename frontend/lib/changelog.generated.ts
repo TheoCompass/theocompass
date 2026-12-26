@@ -3796,18 +3796,5 @@ export const ENTRIES: ChangelogEntry[] = [
     "merge": false,
     "housekeeping": false,
     "url": "https://github.com/TheoCompass/theocompass/commit/1b9935948555c42957fe8c83778bad7628c7db69"
-  },
-  {
-    "sha": "00ce0d8573a3fe73405983fbb32fa176e9808fb8",
-    "short": "00ce0d8",
-    "date": "2026-05-12T20:51:59.000Z",
-    "type": "refactor",
-    "scope": "cd",
-    "subject": "extract quiz views, controller & leaf components from monolithic page",
-    "lead": "Split the 3,000+ line page.tsx into a layered component architecture:",
-    "tasks": [],
-    "merge": false,
-    "housekeeping": false,
-    "url": "https://github.com/TheoCompass/theocompass/commit/00ce0d8573a3fe73405983fbb32fa176e9808fb8"
   }
 ];
