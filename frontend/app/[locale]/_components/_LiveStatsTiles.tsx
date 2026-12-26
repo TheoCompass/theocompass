@@ -2,11 +2,13 @@
 import type { QuizStats } from "../../../lib/api";
 import { FALLBACK_GROUP_BASE } from "../../../lib/palette";
 import {
+  BREAKDOWN_RUNS,
   MIN_FEEDBACK,
   MIN_JUDGED,
   comparedCount,
   formatCount,
   formatScore,
+  hasCurrentFamilyShares,
   hasFeedbackFigures,
   topOneMatch,
 } from "../../../lib/quiz-stats";
@@ -84,9 +86,10 @@ export function VolumeTile({
   );
 }
 export function FamiliesTile({ stats }: { stats: QuizStats }) {
-  const families = stats.topFamilies ?? [];
-  const hasSample = typeof stats.familySample === "number" && stats.familySample > 0;
+  const enoughSample = hasCurrentFamilyShares(stats);
+  const families = enoughSample ? stats.topFamilies ?? [] : [];
   const sample = stats.familySample ?? 0;
+  const hasSample = enoughSample && sample > 0;
   const topTotal = families.reduce((sum, family) => sum + family.count, 0);
   const other = hasSample ? Math.max(0, sample - topTotal) : 0;
   const rows = [
@@ -105,7 +108,9 @@ export function FamiliesTile({ stats }: { stats: QuizStats }) {
       <Heading level={3} size="label">Where results land</Heading>
       <p className="mt-1 text-meta text-ink-muted">Share by tradition family</p>
 
-      {rows.length === 0 ? (
+      {!enoughSample ? (
+        <p className="mt-4 text-meta text-ink-soft">Family shares are updating.</p>
+      ) : rows.length === 0 ? (
         <p className="mt-4 text-meta text-ink-soft">Family shares are updating.</p>
       ) : (
         <ul className="mt-3 space-y-2.5">
@@ -144,7 +149,12 @@ export function FamiliesTile({ stats }: { stats: QuizStats }) {
       )}
 
       <p className="mt-auto pt-3 text-micro leading-relaxed text-ink-muted">
-        {hasSample ? (
+        {!enoughSample ? (
+          <>
+            <span className="num font-semibold text-ink">{formatCount(sample)}</span> of{" "}
+            {BREAKDOWN_RUNS} runs with a family on the current data.
+          </>
+        ) : hasSample ? (
           <>
             Share of {formatCount(sample)} runs with a family
             {typeof stats.distinctFamilies === "number"

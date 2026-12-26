@@ -35,9 +35,9 @@ export function UnlockPanel({ total, className }: { total: number; className?: s
 export function MethodDetails({ stats }: { stats: QuizStats }) {
   const counts: Array<{ label: string; value: number | undefined }> = [
     { label: "Completed runs", value: stats.totalQuizzes },
-    { label: "With a score", value: stats.scoreSample },
-    { label: "With a named match", value: stats.matchSample },
-    { label: "Distinct families", value: stats.distinctFamilies },
+    { label: "Scored on current data", value: stats.scoreSample },
+    { label: "Named matches on current data", value: stats.matchSample },
+    { label: "Families on current data", value: stats.distinctFamilies },
   ];
   const available = counts.filter(
     (item): item is { label: string; value: number } => typeof item.value === "number",
@@ -76,8 +76,14 @@ export function MethodDetails({ stats }: { stats: QuizStats }) {
             sliders.
           </li>
           <li>
-            Detailed breakdowns appear at {BREAKDOWN_RUNS} runs; the early-data label clears at{" "}
-            {EARLY_RUNS}.
+            Closest-match scores and family shares count only runs on the current data version, so
+            a data update starts those two tiles over. Completed runs, daily counts, posture and
+            feedback keep their full history.
+          </li>
+          <li>
+            Detailed breakdowns appear at {BREAKDOWN_RUNS} lifetime runs; closeness and family
+            shares then wait for {BREAKDOWN_RUNS} runs on the current data. The early-data label
+            clears at {EARLY_RUNS}.
           </li>
         </ul>
       </div>

@@ -348,7 +348,10 @@ average, its five-bar histogram and the top-1 line — see below), closeness
 (median/mean closest match and the five-tier distribution),
 family shares (top five families plus an explicit "Other families" remainder), and
 posture (tolerance/certainty averages, taken only over runs that answered both
-sliders). Every percentage names its own denominator.
+sliders). Every percentage names its own denominator. Closeness and family
+shares are scoped to the current `app_meta.dataset_version`: until 50 runs on
+that version exist, those two tiles show their updating state and a progress
+count even when lifetime totals have already cleared the 50-run gate.
 
 `GET /api/stats` keeps the original summary fields and adds `medianTopMatch`,
 `daily[14]` (zero-filled UTC days), `scoreHistogram[20]` (5-point buckets),
@@ -358,8 +361,19 @@ window (today plus the six before), so it always equals the last seven bars of
 `daily`. All new `QuizStats` fields are optional in `frontend/lib/api.ts`, so a
 frontend deploy that lands before the API still renders the older summary.
 
+Closeness fields (`avgTopMatch`, `medianTopMatch`, `scoreHistogram`,
+`scoreSample`, `topMatches`, `matchSample`) and family fields (`topFamilies`,
+`familySample`, `distinctFamilies`) aggregate only rows whose `data_version`
+equals the current dataset version. Lifetime totals (`totalQuizzes`, `today`,
+`last7Days`, `byMode`, `daily`), posture and feedback keep all runs. A data
+update therefore starts those two sections from zero without deleting old rows
+or changing the lifetime denominators.
+
 `GET /api/stats` is cached for 60s per isolate and 5 minutes at the edge; a
-recorded event invalidates the isolate cache.
+recorded event invalidates the isolate cache, and a dataset-version change
+recomputes instead of serving the previous version's payload. `getDataVersion()`
+reads `app_meta` per call with no isolate cache, so a data sync is visible on the
+next request.
 
 Migration `theocompass-api/migrations/0003_quiz_stats.sql` adds the outcome columns and the unique
 session index to the `quiz_events` table created in `0001`.
@@ -370,7 +384,8 @@ session index to the `quiz_events` table created in `0001`.
 suite always tests the schema that gets deployed. `stats.spec.ts` covers the
 bucket boundaries (0, 4.9, 5, 89.9, 90, 95, 100), the median for odd and even
 counts, UTC day zero-fill/`last7Days`, and the separate denominators behind the
-closeness, family and posture figures.
+closeness, family and posture figures, plus version-scoped breakdowns and live
+dataset-version switching.
 
 Multi-select scoring has its own pair: `test/split-scores.spec.ts` unit-tests the
 pure aggregation (`resolveAnswerIds`, `scoredViewIds`, `schismFactor`,
