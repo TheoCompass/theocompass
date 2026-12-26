@@ -167,8 +167,8 @@ DENOM_165,United Pentecostal Church International (UPCI),Oneness Pentecostalism,
 DENOM_166,Pentecostal Assemblies of the World,Oneness Pentecostalism,FAM_126,Oneness Pentecostalism,high,
 DENOM_167,Assemblies of God (World Fellowship),Pentecostal & Charismatic,FAM_125,Pentecostalism & Charismatic Churches,high,
 DENOM_168,The Apostolic Church (UK/Wales),Pentecostal & Charismatic,FAM_125,Pentecostalism & Charismatic Churches,high,
-DENOM_169,Vineyard Movement,Independent Evangelicalism,FAM_137,Modern Evangelical & Independent Churches,medium,"Vineyard: charismatic evangelical movement out of the Jesus Movement/Calvary Chapel; placed in Modern Evangelical, not Pentecostal."
-DENOM_170,Calvary Chapel,Independent Evangelicalism,FAM_137,Modern Evangelical & Independent Churches,medium,"Calvary Chapel: independent evangelical, Jesus Movement; placed in Modern Evangelical, not Pentecostal."
+DENOM_169,Vineyard Movement,Independent Evangelicalism,FAM_125,Pentecostalism & Charismatic Churches,medium,"Reclassified 2026-12-26: neo-charismatic Third Wave movement rooted in the charismatic renewal and historic evangelicalism (Wikipedia, ""Vineyard Movement""); charismatics belong to Pentecostalism & Charismatic Churches. Calvary Chapel stays FAM_137."
+DENOM_170,Calvary Chapel,Independent Evangelicalism,FAM_137,Modern Evangelical & Independent Churches,medium,"Kept 2026-12-26: independent evangelical fellowship from the Jesus Movement; separated from Pentecostalism and does not practise Pentecostal worship (Wikipedia, ""Calvary Chapel Association"")."
 DENOM_171,Universal Church of the Kingdom of God,Pentecostal & Charismatic,FAM_125,Pentecostalism & Charismatic Churches,high,
 DENOM_172,Redeemed Christian Church of God,Pentecostal & Charismatic,FAM_125,Pentecostalism & Charismatic Churches,high,
 DENOM_173,Living Faith Church Worldwide,Pentecostal & Charismatic,FAM_125,Pentecostalism & Charismatic Churches,high,

@@ -107,8 +107,7 @@ export function AddCitationForm({
             )}
           </select>
           <p id={`${uid}-strength-hint`} className="mt-1 text-micro text-ink-muted">
-            How we know this — not how important the belief is; recorded separately from certainty
-            (§3.3).
+            Recorded separately from certainty (§3.3).
           </p>
         </div>
         <div>

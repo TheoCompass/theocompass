@@ -101,8 +101,8 @@ function SourceRow({
             data-testid={`admin-source-strength-badge-${source.id}`}
             title={
               source.is_inferred === 1
-                ? "Evidence basis: Inferred basis — no written source; says how we know this, not how important the belief is"
-                : `Evidence basis: ${SOURCE_STRENGTH_SHORT[strength] ?? strength} — how we know this, not how important the belief is`
+                ? "Inferred basis — no written source"
+                : `${SOURCE_STRENGTH_SHORT[strength] ?? strength} — independent of certainty`
             }
           >
             {SOURCE_STRENGTH_SHORT[strength] ?? strength}

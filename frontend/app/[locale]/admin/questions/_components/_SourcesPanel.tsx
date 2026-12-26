@@ -211,10 +211,6 @@ export function SourcesPanel({
         <h3 className="meta">Sources</h3>
         <span className="num text-micro text-ink-muted">{sources.length}</span>
       </div>
-      <p className="mt-1 text-micro text-ink-muted">
-        Evidence basis says how we know this, not how important the belief is.
-      </p>
-
       {loading ? <p className="mt-2 text-meta text-ink-muted">Loading sources…</p> : null}
       {loadError !== null ? (
         <p role="alert" className="mt-2 text-meta leading-snug font-medium text-punch-ink">

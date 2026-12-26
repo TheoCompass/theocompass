@@ -156,8 +156,8 @@ Parent stream: FAM_120 -> revival · Anchor: 1738 Aldersgate; 1784 American Meth
 Definition: Wesleyan, Methodist and Holiness churches and movements.  
 Sources: ODCC 'Methodism', 'Holiness movement'
 
-**FAM_125 · Pentecostalism & Charismatic Churches** — 13 members  
-Parent stream: Wesleyan-Holiness / Restorationist -> Pentecostal revival · Anchor: 1901 Topeka; 1906 Azusa Street; 1914 Assemblies of God  
+**FAM_125 · Pentecostalism & Charismatic Churches** — 14 members  
+Parent stream: Wesleyan-Holiness / Restorationist -> Pentecostal revival · Anchor: 1901 Topeka; 1906 Azusa Street; 1914 Assemblies of God; 1982 Vineyard Movement  
 Definition: Pentecostal and charismatic churches, including neo-charismatic and healing movements.  
 Sources: ODCC 'Pentecostalism'; Synan, The Holiness-Pentecostal Tradition
 
@@ -218,8 +218,8 @@ Parent stream: Catholic Apostolic (Irvingite) movement · Anchor: 1830s Irvingit
 Definition: The New Apostolic Church.  
 Sources: ODCC 'Irvingites'; NAC histories
 
-**FAM_137 · Modern Evangelical & Independent Churches** — 11 members  
-Parent stream: 19th-20th c. Anglo-American evangelicalism · Anchor: 19th-c revivalism; 1887 C&MA; 1974 Vineyard; seeker-sensitive 1975  
+**FAM_137 · Modern Evangelical & Independent Churches** — 10 members  
+Parent stream: 19th-20th c. Anglo-American evangelicalism · Anchor: 19th-c revivalism; 1887 C&MA; seeker-sensitive 1975  
 Definition: Post-denominational and independent evangelical churches, revivalist networks and movements.  
 Sources: Noll, The Rise of Evangelicalism; individual histories
 
@@ -303,8 +303,8 @@ All 41 non-high rows. **medium** = judgement call, recorded and confirmed. The 1
 | DENOM_137 | Schwarzenau Brethren | Anabaptism | medium | Schwarzenau Brethren: Anabaptist-Pietist descendant (1708); kept in Anabaptist lineage. |
 | DENOM_138 | Bruderhof Communities | Anabaptism | medium | Bruderhof: Hutterite-derived communal movement (1920); kept in Anabaptist lineage. |
 | DENOM_150 | Spiritual Baptists | Spiritual Baptists (Shouter Baptists) | medium | Decided: kept as its own family. Afro-Caribbean religion rooted in 19th-c Baptist missions but with its own mourning rituals, spirit possession and clergy ranks; not a Baptist body by doctrine or polity, and not Pentecostal. |
-| DENOM_169 | Vineyard Movement | Modern Evangelical & Independent Churches | medium | Vineyard: charismatic evangelical movement out of the Jesus Movement/Calvary Chapel; placed in Modern Evangelical, not Pentecostal. |
-| DENOM_170 | Calvary Chapel | Modern Evangelical & Independent Churches | medium | Calvary Chapel: independent evangelical, Jesus Movement; placed in Modern Evangelical, not Pentecostal. |
+| DENOM_169 | Vineyard Movement | Pentecostalism & Charismatic Churches | medium | Reclassified 2026-12-26: neo-charismatic Third Wave movement rooted in the charismatic renewal and historic evangelicalism (Wikipedia, "Vineyard Movement"); charismatics belong to Pentecostalism & Charismatic Churches. Calvary Chapel stays FAM_137. |
+| DENOM_170 | Calvary Chapel | Modern Evangelical & Independent Churches | medium | Kept 2026-12-26: independent evangelical fellowship from the Jesus Movement; separated from Pentecostalism and does not practise Pentecostal worship (Wikipedia, "Calvary Chapel Association"). |
 | DENOM_176 | Zion Christian Church (ZCC) | African Independent Churches | medium | Zion Christian Church (1924): African Independent Church; moved from Restorationist bucket. |
 | DENOM_177 | Kimbanguist Church | African Independent Churches | medium | Kimbanguist Church (1921): African Independent Church; moved from Restorationist bucket. |
 | DENOM_178 | Church of God with Signs Following | Pentecostalism & Charismatic Churches | medium | Church of God with Signs Following: snake-handling Pentecostal movement; kept in Pentecostal lineage. |

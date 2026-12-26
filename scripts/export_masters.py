@@ -169,7 +169,7 @@ def main(argv=None):
     parser.add_argument('--file', action='append', default=[], metavar='NAME',
                         help='export only this master (repeatable)')
     args = parser.parse_args(argv)
-    C.DATA_DIR = DATA_DIR
+    C.DATA_DIR = globals().get('DATA_DIR', C.DATA_DIR)
     try:
         selected = []
         for requested in args.file:
