@@ -1,6 +1,7 @@
 import { ALLOWED_LABELS, AXIS_KEYS } from '../../../shared/rules/labels.js';
 import { selectedOptionText } from '../../../shared/rules/index.js';
 import { silenceKind } from '../../../shared/rules/authoring.js';
+import { isNewOptionId, optionPlaceholderOrder, scopeQuestions } from './mode.js';
 const HIDDEN_NA = 'N/A';
 const reject = (errors, key, message) => errors.push({ key, message });
 function questionPath(id) {
@@ -19,16 +20,80 @@ function groupBy(items) {
 }
 export function planQuestionContent(id, record, items) {
   const errors = [];
-  const options = (Array.isArray(record?.options) ? record.options : []).map((option) => ({
+  const existing = Array.isArray(record?.options) ? record.options : [];
+  const generating = existing.length === 0;
+  const applied = [];
+  let fullText = null;
+  const allowedFields = ['answer_text', 'description', 'theological_label'];
+  if (generating) {
+    const generated = new Map();
+    const touched = new Set();
+    for (const item of items) {
+      if (item.target === 'question:text') {
+        if (typeof item.value !== 'string' || item.value.trim() === '') {
+          errors.push({ key: item.key, message: 'value for question:text must be a non-empty string.' });
+          continue;
+        }
+        fullText = item.value.trim();
+        applied.push(item);
+        continue;
+      }
+      const [head, optionId, field] = item.target.split(':');
+      if (head !== 'option' || !optionId || !field || !allowedFields.includes(field)) {
+        errors.push({ key: item.key, message: `unsupported target "${item.target}" for question content.` });
+        continue;
+      }
+      if (!isNewOptionId(optionId)) {
+        errors.push({
+          key: item.key,
+          message: `option ${optionId} is not on question ${id}; a new question with no options yet addresses generated options as option:new1..newN:<field>.`,
+        });
+        continue;
+      }
+      if (typeof item.value !== 'string') {
+        errors.push({ key: item.key, message: `value for ${item.target} must be a string.` });
+        continue;
+      }
+      const value = item.value.trim();
+      if (field !== 'description' && value === '') {
+        errors.push({ key: item.key, message: `value for ${item.target} must not be empty.` });
+        continue;
+      }
+      if (!generated.has(optionId)) generated.set(optionId, { id: optionId, answer_text: '', description: '', theological_label: '' });
+      generated.get(optionId)[field] = value;
+      touched.add(optionId);
+      applied.push(item);
+    }
+    if (errors.length > 0) return { ok: false, errors };
+    const ids = [...generated.keys()].sort((a, b) => optionPlaceholderOrder(a) - optionPlaceholderOrder(b));
+    if (ids.length < 2) {
+      return {
+        ok: false,
+        errors: [{ key: '', message: `a question needs at least 2 options; got ${ids.length} generated option(s).` }],
+      };
+    }
+    for (const optionId of ids) {
+      const option = generated.get(optionId);
+      for (const field of allowedFields) {
+        if (!touched.has(optionId) || option[field] === undefined || (field !== 'description' && option[field] === '')) {
+          return { ok: false, errors: [{ key: '', message: `generated option ${optionId} is missing a value for ${field}.` }] };
+        }
+      }
+    }
+    const options = ids.map((optionId) => {
+      const option = generated.get(optionId);
+      return { id: '', answer_text: option.answer_text, description: option.description, theological_label: option.theological_label };
+    });
+    const body = fullText === null ? { options } : { full_text: fullText, options };
+    return { ok: true, method: 'PATCH', path: questionPath(id), body, applied, generatedOptionIds: ids };
+  }
+  const options = existing.map((option) => ({
     id: option.id,
     answer_text: option.answer_text ?? '',
     theological_label: option.theological_label ?? '',
     description: option.description ?? '',
   }));
   const byId = new Map(options.map((option) => [option.id, option]));
-  const applied = [];
-  const allowedFields = ['answer_text', 'description', 'theological_label'];
-  let fullText = null;
   for (const item of items) {
     if (item.target === 'question:text') {
       if (typeof item.value !== 'string' || item.value.trim() === '') {
@@ -79,9 +144,10 @@ function axisValue(raw) {
 export function planQuestionHidden(id, record, items) {
   const errors = [];
   const current = record?.hidden_dimensions ?? null;
+  const hasHiddenRow = current !== null && typeof current === 'object';
   const axes = {};
   for (const axis of AXIS_KEYS) {
-    const value = current && typeof current === 'object' ? current[axis] : null;
+    const value = hasHiddenRow ? current[axis] : null;
     axes[axis] = value === null || value === undefined ? HIDDEN_NA : value;
   }
   const canonical = new Map(AXIS_KEYS.map((axis) => [axis.toLowerCase(), axis]));
@@ -90,7 +156,7 @@ export function planQuestionHidden(id, record, items) {
   for (const option of Array.isArray(record?.options) ? record.options : []) {
     options[option.id] = {};
     for (const axis of AXIS_KEYS) {
-      const value = option?.scoring && typeof option.scoring === 'object' ? option.scoring[axis] : null;
+      const value = hasHiddenRow && option?.scoring && typeof option.scoring === 'object' ? option.scoring[axis] : null;
       options[option.id][axis] = value === null || value === undefined ? HIDDEN_NA : value;
     }
   }
@@ -148,24 +214,9 @@ export function planQuestionHidden(id, record, items) {
   requests.push({ method: 'PATCH', path: `${questionPath(id)}/hidden`, body: { axes }, applied });
   return { ok: true, requests, applied };
 }
+export { scopeQuestions };
 export const PROFILE_FIELDS = ['name', 'family', 'founded_year', 'region_origin', 'description', 'est_members_global', 'is_active'];
 export const ANSWER_FIELDS = ['answer_text', 'certainty', 'tolerance', 'option_ids'];
-export function scopeQuestions(questions, scope = 'all') {
-  const list = Array.isArray(questions) ? questions : [];
-  const modesOf = (question) => question?.modes ?? {};
-  switch (scope) {
-    case 'quick':
-      return list.filter((question) => modesOf(question).quick === true);
-    case 'standard-extra':
-      return list.filter((question) => modesOf(question).standard === true && modesOf(question).quick !== true);
-    case 'deep-extra':
-      return list.filter(
-        (question) => modesOf(question).deep === true && modesOf(question).standard !== true && modesOf(question).quick !== true,
-      );
-    default:
-      return [...list];
-  }
-}
 export function planDenomination(id, data, items) {
   const errors = [];
   const body = {};

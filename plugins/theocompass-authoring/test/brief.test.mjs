@@ -94,8 +94,8 @@ test('buildBrief: denomination brief respects scope (metadata vs all) and labels
     },
     families: ['Restorationist', 'Catholic'],
     questions: [
-      { id: 'GOD_01', full_text: 'Q1', modes: { quick: true, standard: true, deep: true }, options: [{ id: 'A1', answer_text: 'God is one being', theological_label: 'Unitarian' }] },
-      { id: 'BIB_01', full_text: 'Q2', modes: { quick: false, standard: true, deep: true }, options: [{ id: 'B1', answer_text: 'Bible is reliable' }] },
+      { id: 'GOD_01', full_text: 'Q1', modes: { quick: true, standard: true, deep: true }, options: [{ id: 'A1', answer_text: 'God is one being', theological_label: 'Unitarian' }, { id: 'A2', answer_text: 'God is three persons', theological_label: 'Trinitarian' }] },
+      { id: 'BIB_01', full_text: 'Q2', modes: { quick: false, standard: true, deep: true }, options: [{ id: 'B1', answer_text: 'Bible is reliable' }, { id: 'B2', answer_text: 'Bible is fallible' }] },
     ],
     answers: [{ question_id: 'GOD_01', answer_text: 'God is one being', certainty: 'Certain', tolerance: 'Discerning', option_ids: ['A1'] }],
   };
@@ -218,7 +218,7 @@ test('tc_authoring_context: denomination-data requires an explicit mode and quic
       data: {
         denomination: { name: 'Apostolic Church', family: 'Restorationist', founded_year: 33, region_origin: 'Jerusalem', description: 'Old description', est_members_global: null, is_active: false },
         families: ['Restorationist'],
-        questions: [{ id: 'GOD_01', modes: { quick: true }, options: [{ id: 'A1', answer_text: 'God is one being', theological_label: 'Unitarian' }] }],
+        questions: [{ id: 'GOD_01', modes: { quick: true }, options: [{ id: 'A1', answer_text: 'God is one being', theological_label: 'Unitarian' }, { id: 'A2', answer_text: 'God is three persons', theological_label: 'Trinitarian' }] }],
         answers: [],
       },
     });

@@ -1,4 +1,13 @@
 import { COMMENT_MAX, applyDecisions, normalizeItems, parseTaskKey } from './checklist.js';
+import {
+  GENERATION_BEGIN_DESC,
+  GENERATION_DECIDE_DESC,
+  GENERATION_SAVE_DESC,
+  cachedBriefUsable,
+  checklistMode,
+  generationGaps,
+  reviewModeOf,
+} from './mode.js';
 import { beginReview, readBriefCache, writeReview } from './store.js';
 import { requireReview } from './execute.js';
 import { BRIEF_DIGEST_VERSION, ITEM_SCHEMA_TEXT } from './brief.js';
@@ -10,13 +19,14 @@ export const reviewTools = [
   {
     name: 'tc_authoring_begin',
     description:
-      'Start or resume the single-entity, single-stage TheoCompass authoring review. The phase is one of ' +
+      'Start or resume the single-entity, single-stage TheoCompass authoring workflow (review existing data or generate missing data). The phase is one of ' +
       PHASE_NAMES.join(', ') +
       ' (always worked in that order, one question or denomination at a time). Creates the review file for exactly this phase + id ' +
       '(plus scope for denomination-data), ' +
       'or returns the existing review with its items and decisions intact (never resets a review). ' +
       'For denomination-data an explicit scope is REQUIRED — one slice at a time: "metadata" (7 profile fields), "quick" (30Q), "standard" (30Q, the questions standard adds beyond quick) or "deep" (65Q, the questions deep adds beyond standard). ' +
       'If the user has not named a scope, ask them; never default and never review all 125 questions at once. Aliases "standard-extra"/"deep-extra" are accepted; "all" is legacy read-only. ' +
+      GENERATION_BEGIN_DESC +
       'Call this first; then record only changed or evidence-carrying targets with tc_authoring_checklist_save proposals (sparse save).',
     parameters: {
       phase: { type: 'string', description: `One of: ${PHASE_NAMES.join(', ')}.`, required: true },
@@ -52,7 +62,7 @@ export const reviewTools = [
         id: review.id,
         ...(review.scope === undefined ? {} : { scope: review.scope }),
         review,
-        summary: `${created ? 'Created' : 'Resumed'} review ${review.taskKey}.\n${describeReview(review)}\nStage rules: ${review.ruleSection}`,
+        summary: `${created ? 'Created' : 'Resumed'} review ${review.taskKey}.\n${describeReview(review)}\nStage rules: ${review.ruleSection}\nMode: ${review.mode ?? 'derived by tc_authoring_context when it reads the record (review or generate)'}.`,
       };
     },
   },
@@ -63,6 +73,7 @@ export const reviewTools = [
       'Omitted targets in sparse mode auto-keep; a proposal without `value` keeps the current value and can attach citations. Changes need a rationale (≤50 words); every item needs an integer score 0-10 where 7-10 (or a hard rule error) becomes a review card, and lower scores stay listed and auto-approve unless the overall note says otherwise. ' +
       'For question-hidden, submit exactly 12 items, one per axis, each pairing the hidden weight with every option\'s scoring (see docs/DATA_AUTHORING_RULES.md §2.2-2.4). ' +
       'For denomination answers, cite answer_text/option_ids items with http(s) URLs or inferred titles; every answered or silence row needs a citable source, and certainty/tolerance take no citations. ' +
+      GENERATION_SAVE_DESC +
       'The user decides Implement/Not implement via tc_authoring_checklist_decide; re-saving preserves unchanged decisions and comments. ' +
       TARGET_GRAMMAR,
     parameters: {
@@ -97,15 +108,11 @@ export const reviewTools = [
       }
       let rawItems = args.items;
       let sparseCount = null;
+      let modeBrief = null;
+      const cached = await readBriefCache(cwd, existing.taskKey);
+      const cachedUsable = cachedBriefUsable(cached, existing, BRIEF_DIGEST_VERSION, ITEM_SCHEMA_TEXT);
       if (hasProposals) {
-        const cached = await readBriefCache(cwd, existing.taskKey);
-        const cacheValid =
-          cached !== null &&
-          cached.digestVersion === BRIEF_DIGEST_VERSION &&
-          cached.schema === ITEM_SCHEMA_TEXT &&
-          cached.scope === (existing.scope ?? 'all') &&
-          cached.phase === existing.phase;
-        if (!cacheValid) {
+        if (!cachedUsable) {
           throw new Error(
             'Checklist not saved: sparse proposals need the current cached brief for this review. Call tc_authoring_context first (same phase, id and scope), then re-send the proposals.',
           );
@@ -114,6 +121,9 @@ export const reviewTools = [
         if (!materialized.ok) throw new Error(`Checklist not saved:\n- ${materialized.errors.join('\n- ')}`);
         rawItems = materialized.items;
         sparseCount = materialized.proposed;
+        modeBrief = cached;
+      } else if (cachedUsable) {
+        modeBrief = cached;
       }
       const normalized = normalizeItems(rawItems);
       if (!normalized.ok) throw new Error(`Checklist not saved:\n- ${normalized.errors.join('\n- ')}`);
@@ -144,7 +154,24 @@ export const reviewTools = [
             : { decision: 'pending', appliedAt: null }),
         };
       });
-      const review = await writeReview(cwd, { ...existing, items });
+      const { effectiveMode, generationPhase } = checklistMode(existing.phase, normalized.items, modeBrief, existing.mode);
+      if (generationPhase && effectiveMode === 'generate') {
+        const gaps = generationGaps(existing.phase, normalized.items);
+        if (gaps.length > 0) {
+          throw new Error(`Checklist not saved — generation is incomplete:\n- ` + gaps.join('\n- '));
+        }
+      }
+      const modeFields = modeBrief
+        ? {
+            mode: effectiveMode,
+            ...(Array.isArray(modeBrief.blockedQuestions) && modeBrief.blockedQuestions.length > 0
+              ? { blocked_questions: modeBrief.blockedQuestions }
+              : {}),
+          }
+        : effectiveMode === 'generate'
+          ? { mode: 'generate' }
+          : {};
+      const review = await writeReview(cwd, { ...existing, ...modeFields, items });
       const warningText = warnings.length > 0 ? `\nWarnings (non-blocking):\n- ` + warnings.map((f) => `[${f.rule}] ${f.target}: ${f.message}`).join('\n- ') : '';
       const modeText = sparseCount === null ? '' : ` (${sparseCount} proposal(s), ${review.items.length - sparseCount} auto-kept)`;
       return {
@@ -181,8 +208,9 @@ export const reviewTools = [
       '(or "pending" to reset), or -> {decision?: "implement"|"not_implement"|"pending", comment?: "..."} to also store the reviewer comment ' +
       'for that item (a comment alone leaves the decision unchanged). A top-level "note" stores the reviewer overall comment on the checklist. ' +
       'Keys that were not sent keep their current decision and comment. Call this whenever the user submits the interactive checklist, ' +
-      'then report the resulting counts and apply only when the user is done deciding. ' +
-      'Exception-based review: after decisions are applied, pending deterministic-clean items that were not explicitly decided in this call and are not carded (score >= 7, or targeted by a deterministic rule error) are automatically recorded as implement (auto: true) — unless the resulting overall note is non-empty, in which case listed items stay pending so the note can be handled.',
+      'then report the counts and apply once the user has decided. ' +
+      'Exception-based review: after decisions are applied, pending deterministic-clean items that were not explicitly decided in this call and are not carded (score >= 7, or targeted by a deterministic rule error) are automatically recorded as implement (auto: true) — unless the resulting overall note is non-empty, in which case listed items stay pending so the note can be handled. ' +
+      GENERATION_DECIDE_DESC,
     parameters: {
       taskKey: { type: 'string', description: 'Task key, e.g. "question-content:GOD_01" or "denomination-data:quick:DENOM_001".', required: true },
       decisions: {
@@ -211,7 +239,7 @@ export const reviewTools = [
         if (trimmed.length > COMMENT_MAX) throw new Error(`note is longer than ${COMMENT_MAX} characters.`);
         note = trimmed;
       }
-      const auto = autoApproveClean(review.phase, result.items, { decidedKeys: Object.keys(args.decisions ?? {}), note });
+      const auto = autoApproveClean(review.phase, result.items, { decidedKeys: Object.keys(args.decisions ?? {}), note, mode: reviewModeOf(review) });
       const next = await writeReview(cwd, { ...review, ...(note === undefined ? {} : { note }), items: auto.items });
       const autoText =
         auto.autoApproved.length > 0

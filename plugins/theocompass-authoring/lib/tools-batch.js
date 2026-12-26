@@ -2,12 +2,14 @@ import { COMMENT_MAX, DENOMINATION_SCOPES, applyDecisions, summarize } from './c
 import { beginReview, listReviews, readBatch, readReview, writeBatch, writeReview } from './store.js';
 import { BATCH_STATUS_LABELS, MAX_AWAITING_REVIEW, MAX_BATCH_ENTITIES, normalizeBatchEntities } from './batch.js';
 import { autoApproveClean, san } from './render.js';
+import { reviewModeOf } from './mode.js';
 import { BATCH_OUTPUT, PHASE_NAMES, describeBatch, describeReview, objectOutput, parseDecisionField, requireBatch, viewBatch, workspaceOf } from './tool-support.js';
 export const batchTools = [
   {
     name: 'tc_authoring_batch_begin',
     description:
       'Start a parallel authoring batch: up to ' + MAX_BATCH_ENTITIES + ' entities of ONE stage (question-content, question-hidden or denomination-data), one independent worker per entity. ' +
+      'As with single reviews, each entity\'s mode (review or generate) is derived from its own stored record when its worker calls tc_authoring_context — never passed by the caller. ' +
       'Creates (or resumes) one review skeleton per entity and never resets an existing review. Rules enforced here: same phase only; duplicate task keys rejected; denomination slices of the same denomination must be disjoint (' +
       Object.keys(DENOMINATION_SCOPES).join(', ') +
       '); at most ' + MAX_BATCH_ENTITIES + ' entities per batch; at most ' + MAX_AWAITING_REVIEW + ' reviews may await the reviewer\'s decision at a time (pending reviews outside this batch + new entities). ' +
@@ -137,6 +139,7 @@ export const batchTools = [
       'Routes each entity\'s fields to its own review and stores decisions/comments/notes separately per entity; blank decision fields are ignored; unknown or malformed values abort with nothing written. ' +
       'A submission covers every entity on the merged page, so entities that contributed no field values at all (listed-only checklists) are still recorded: their listed deterministic-clean items are taken as Implement when their overall note is empty, while carded items stay pending. ' +
       'Exception-based review: listed deterministic-clean items have no controls and are automatically recorded as implement (auto: true) for every entity whose resulting overall note is empty, unless the item was explicitly decided in this submission; a non-empty overall note leaves that entity\'s listed items pending for follow-up. Carded items (score 7-10 or targeted by a deterministic rule error) keep their decision. ' +
+      'Generation auto-approval policy: question-content and question-hidden generation entities auto-approve nothing (every generated item stays pending for an explicit Implement); denomination-data generation entities follow the same auto-approve rule as reviews. ' +
       'This only records the reviewer\'s decisions; apply every approved review serially in one call with tc_authoring_apply_batch.',
     parameters: {
       batchId: { type: 'string', description: 'Batch id returned by tc_authoring_batch_begin.', required: true },
@@ -229,7 +232,7 @@ export const batchTools = [
           continue;
         }
         const effectiveNote = note === undefined ? review.note ?? '' : note;
-        const auto = autoApproveClean(review.phase, applied.items, { decidedKeys: Object.keys(decisions), note: effectiveNote });
+        const auto = autoApproveClean(review.phase, applied.items, { decidedKeys: Object.keys(decisions), note: effectiveNote, mode: reviewModeOf(review) });
         writes.push({ entity, review, items: auto.items, note, autoApproved: auto.autoApproved, autoPaused: auto.autoApproved.length === 0 && String(effectiveNote).trim() !== '' });
       }
       if (errors.length > 0) throw new Error(`Decisions not recorded:\n- ${errors.join('\n- ')}`);

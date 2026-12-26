@@ -1,6 +1,7 @@
 import { AXIS_KEYS } from '../../../shared/rules/labels.js';
 import { isCitableSource, sourceStrengthOf } from '../../../shared/rules/index.js';
-import { ANSWER_FIELDS, PROFILE_FIELDS, scopeQuestions } from './apply-plans.js';
+import { ANSWER_FIELDS, PROFILE_FIELDS } from './apply-plans.js';
+import { OPTION_FIELDS, isAnswerableQuestion, isNewOptionId, placeholderOptionIdsFromItems, scopeQuestions } from './mode.js';
 const CITABLE_RECORD_FIELDS = new Set([
   'name',
   'family',
@@ -14,7 +15,7 @@ function answerSourceField(sub) {
   if (sub === 'answer_text' || sub === 'option_ids') return 'answer';
   return null;
 }
-export function sourceRowsFromItems(phase, id, items) {
+export function sourceRowsFromItems(phase, id, items, optionIdMap = null) {
   const rows = [];
   const seen = new Set();
   const push = (table_name, row_id, field_name, raw) => {
@@ -48,7 +49,9 @@ export function sourceRowsFromItems(phase, id, items) {
         }
         const [head, optionId, field] = target.split(':');
         if (head === 'option' && optionId && ['answer_text', 'description', 'theological_label'].includes(field)) {
-          push('answer_options', optionId, field, source);
+          const resolved = isNewOptionId(optionId) ? optionIdMap?.get(optionId) : optionId;
+          if (!resolved) continue;
+          push('answer_options', resolved, field, source);
         }
       } else if (phase === 'question-hidden') {
         const [head, axis] = target.split(':');
@@ -74,10 +77,16 @@ export function sourceRowsFromItems(phase, id, items) {
   }
   return rows;
 }
-export function expectedTargets(phase, record, scope = 'all') {
+export function expectedTargets(phase, record, scope = 'all', items = []) {
   if (phase === 'question-content') {
     const expected = ['question:text'];
     const options = Array.isArray(record?.options) ? record.options : [];
+    if (options.length === 0) {
+      for (const placeholder of placeholderOptionIdsFromItems(items)) {
+        for (const field of OPTION_FIELDS) expected.push(`option:${placeholder}:${field}`);
+      }
+      return expected;
+    }
     for (const option of options) {
       for (const field of ['answer_text', 'description', 'theological_label']) {
         expected.push(`option:${option.id}:${field}`);
@@ -94,7 +103,11 @@ export function expectedTargets(phase, record, scope = 'all') {
       for (const field of PROFILE_FIELDS) expected.push(`denomination:${field}`);
     }
     if (scope !== 'metadata') {
+      const answered = new Set(
+        (Array.isArray(record?.answers) ? record.answers : []).map((answer) => answer?.question_id).filter(Boolean),
+      );
       for (const question of scopeQuestions(record?.questions, scope)) {
+        if (!answered.has(question.id) && !isAnswerableQuestion(question)) continue;
         for (const field of ANSWER_FIELDS) expected.push(`answer:${question.id}:${field}`);
       }
     }
@@ -103,8 +116,9 @@ export function expectedTargets(phase, record, scope = 'all') {
   return [];
 }
 export function missingTargets(phase, record, items, scope = 'all') {
-  const present = new Set((Array.isArray(items) ? items : []).map((item) => String(item.target).trim().toLowerCase()));
-  return expectedTargets(phase, record, scope).filter((target) => !present.has(target.toLowerCase()));
+  const list = Array.isArray(items) ? items : [];
+  const present = new Set(list.map((item) => String(item.target).trim().toLowerCase()));
+  return expectedTargets(phase, record, scope, list).filter((target) => !present.has(target.toLowerCase()));
 }
 export function targetsByHead(items) {
   return groupBy(items);

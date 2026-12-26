@@ -195,7 +195,7 @@ test('denomination: text answer clears option_ids; conflict with option_ids is r
 });
 
 test('denomination scopes slice question sets by nested mode flags', () => {
-  const q = (id, modes) => ({ id, modes });
+  const q = (id, modes) => ({ id, modes, options: [{ id: `${id}_A` }, { id: `${id}_B` }] });
   const questions = [
     q('Q_QUICK', { quick: true, standard: true, deep: true }),
     q('Q_STD', { quick: false, standard: true, deep: true }),

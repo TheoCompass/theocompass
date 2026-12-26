@@ -2,6 +2,7 @@ import { phaseInfo } from './checklist.js';
 import { SCORE_CARD_MIN } from './checklist-rules.js';
 import { AXIS_OPTIONS } from '../../../shared/rules/scoring.js';
 import { checkAuthoringItems } from '../../../shared/rules/authoring.js';
+import { looksGenerated, reviewModeOf } from './mode.js';
 export const san = (key) => String(key).replace(/[^A-Za-z0-9]+/g, '_');
 export function flaggedTargets(review) {
   const items = Array.isArray(review?.items) ? review.items : [];
@@ -34,8 +35,10 @@ export function cardReason(item, flagged) {
 }
 export const isCardItem = (item, flagged) => cardReason(item, flagged) !== null;
 export const isAutoItem = (item, flagged) => cardReason(item, flagged) === null;
-export function autoApproveClean(phase, items, { decidedKeys = [], note = '' } = {}) {
+export function autoApproveClean(phase, items, { decidedKeys = [], note = '', mode = null } = {}) {
   const list = Array.isArray(items) ? items : [];
+  const effectiveMode = mode ?? (looksGenerated(list) ? 'generate' : 'review');
+  if (phase !== 'denomination-data' && effectiveMode === 'generate') return { items: list, autoApproved: [] };
   if (typeof note === 'string' && note.trim() !== '') return { items: list, autoApproved: [] };
   const flagged = flaggedTargets({ phase, items: list });
   const decided = new Set(decidedKeys);
@@ -132,8 +135,11 @@ const scoringTable = (valueList, beforeList, isChange, answerTexts) => {
 export function buildChecklistSpec(review, { answerTexts = new Map(), idPrefix = '', submit = true } = {}) {
   const info = phaseInfo(review.phase);
   const all = Array.isArray(review.items) ? review.items : [];
+  const mode = reviewModeOf(review);
+  const forceCards = mode === 'generate' && review.phase !== 'denomination-data';
   const flagged = flaggedTargets(review);
-  const reasons = new Map(all.map((item) => [item, cardReason(item, flagged)]));
+  const reasonOf = (item) => cardReason(item, flagged) ?? (forceCards ? 'generated item — confirm or reject' : null);
+  const reasons = new Map(all.map((item) => [item, reasonOf(item)]));
   const skim = all.filter((item) => reasons.get(item) === null);
   const carded = all.filter((item) => reasons.get(item) !== null);
   const counts = { change: 0, keep: 0, high: 0, flagged: 0 };
@@ -151,18 +157,36 @@ export function buildChecklistSpec(review, { answerTexts = new Map(), idPrefix =
     content:
       `${all.length} pieces of data: ${counts.change} ${counts.change === 1 ? 'CHANGE' : 'CHANGEs'} (proposed changes) and ` +
       `${counts.keep} unchanged (KEEP). ${carded.length} ${carded.length === 1 ? 'item is' : 'items are'} shown as cards for review ` +
-      `(${counts.high} judgment ${counts.high === 1 ? 'item' : 'items'} scored 7-10, ${counts.flagged} flagged by a rule error); ` +
-      `${skim.length} ${skim.length === 1 ? 'other item is' : 'other items are'} shown only as a plain list (no checklist controls) and taken as Implement when you submit.`,
+      `(${counts.high} judgment ${counts.high === 1 ? 'item' : 'items'} scored 7-10, ${counts.flagged} flagged by a rule error)` +
+      (forceCards
+        ? `; every generated item needs your explicit Implement — nothing is auto-approved and there is no plain list.`
+        : `; ${skim.length} ${skim.length === 1 ? 'other item is' : 'other items are'} shown only as a plain list (no checklist controls) and taken as Implement when you submit.`),
   });
+  if (mode === 'generate') {
+    items.push({
+      type: 'text',
+      size: 'muted',
+      content:
+        'Generation checklist: these items create new data rather than edit an existing value. ' +
+        (review.phase === 'denomination-data'
+          ? 'Listed deterministic-clean items auto-approve as Implement when you submit (unless carded or you add an overall note).'
+          : 'Nothing is auto-approved: every generated item needs your explicit Implement on its card.'),
+    });
+  }
   items.push({
     type: 'text',
     size: 'muted',
-    content:
-      'Review score /10: 7-10 read closely and decide (card) · below 7 deterministic-clean (plain list) — unless a deterministic rule error flags the item, which always makes it a card. ' +
-      'Soft warnings (e.g. preferred length) and unscored legacy items never open a card. ' +
-      'On a card: Implement = accept the proposal (KEEP: keep as is), Not implement = reject it; a comment can stand alone. ' +
-      'Listed items are recorded as Implement unless your overall note asks for details or a different decision — the checklist is only for reviewing, ' +
-      'and nothing is written to the database until you ask me to apply.',
+    content: forceCards
+      ? 'Generation checklist: every generated item is shown as a card regardless of score, because nothing is auto-approved. ' +
+        'On a card: Implement = accept the generated value, Not implement = reject it; a comment can stand alone. ' +
+        'Nothing is written to the database until you ask me to apply.'
+      : 'Review score /10: 7-10 read closely and decide (card) · below 7 deterministic-clean (plain list) — unless a deterministic rule error flags the item, which always makes it a card. ' +
+        'Soft warnings (e.g. preferred length) and unscored legacy items never open a card. ' +
+        'On a card: Implement = accept the proposal (KEEP: keep as is), Not implement = reject it; a comment can stand alone. ' +
+        (mode === 'generate'
+          ? 'Listed deterministic-clean items are recorded as Implement when you submit unless the overall note asks for details or a different decision. '
+          : 'Listed items are recorded as Implement unless your overall note asks for details or a different decision. ') +
+        'The checklist is only for reviewing, and nothing is written to the database until you ask me to apply.',
   });
   if (skim.length > 0) {
     items.push({
@@ -177,7 +201,12 @@ export function buildChecklistSpec(review, { answerTexts = new Map(), idPrefix =
   for (const item of carded) {
     const kind = item.kind === 'keep' ? 'KEEP' : 'CHANGE';
     const reason = reasons.get(item);
-    const why = typeof reason === 'string' && reason.startsWith('flagged by') ? ` · ${reason}` : '';
+    const why =
+      typeof reason === 'string' && reason.startsWith('flagged by')
+        ? ` · ${reason}`
+        : reason === 'generated item — confirm or reject'
+          ? ' · generated data, not auto-approved'
+          : '';
     const score = Number.isInteger(item.score) ? `${item.score}/10 — ${band(item.score)}${why}` : `unscored${why}`;
     const scoring = String(item.target ?? '').startsWith('scoring:');
     const axis = isAxisValue(item.value);

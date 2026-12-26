@@ -128,6 +128,7 @@ bytes. Line count is newline-terminated lines as reported by `wc -l`.
 | `plugins/theocompass-authoring/lib/checklist-rules.js` | 5609 | 133 | 5642 | 134 |
 | `plugins/theocompass-authoring/lib/checklist.js` | 76 | 2 | 76 | 2 |
 | `plugins/theocompass-authoring/lib/execute.js` | 15618 | 342 | 15618 | 342 |
+| `plugins/theocompass-authoring/lib/mode.js` | — | — | 14381 | 238 |
 | `plugins/theocompass-authoring/lib/pipeline.js` | 5080 | 118 | 5080 | 118 |
 | `plugins/theocompass-authoring/lib/preflight.js` | 6501 | 135 | 6501 | 135 |
 | `plugins/theocompass-authoring/lib/render-batch.js` | 4868 | 119 | 4868 | 119 |

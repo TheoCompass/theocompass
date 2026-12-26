@@ -1,9 +1,26 @@
 import { createAdminClient, isLocalBaseUrl, resolveAdminConfig } from './admin-client.js';
-import { beginReview, readBriefCache, writeBriefCache } from './store.js';
+import { beginReview, bindReviewMode, readBriefCache, writeBriefCache } from './store.js';
+import { deriveMode } from './mode.js';
 import { applyReview, applyReviewsAndRefresh } from './execute.js';
 import { BRIEF_DIGEST_VERSION, ITEM_SCHEMA_TEXT, buildBrief } from './brief.js';
 import { runExportPipeline } from './pipeline.js';
 import { PHASE_NAMES, objectOutput, parseReviewArgs, requireBatch, workspaceOf } from './tool-support.js';
+async function fetchDenominationRoster(client) {
+  const roster = [];
+  let offset = 0;
+  for (let page = 0; page < 20; page++) {
+    const got = await client.request('GET', `/api/admin/denominations?filter=all&limit=250&offset=${offset}`);
+    if (!got.ok) {
+      throw new Error(`Could not read the 230-denomination roster needed to check answer coverage: ${got.error ?? 'unknown error'}`);
+    }
+    const rows = Array.isArray(got.body?.data) ? got.body.data : [];
+    for (const row of rows) roster.push({ id: row.id, name: row.name ?? '', family: row.family ?? '' });
+    const total = Number(got.body?.total ?? 0);
+    offset += rows.length;
+    if (rows.length === 0 || offset >= total) break;
+  }
+  return roster;
+}
 export function applyTools(pluginConfig) {
   return [
   {
@@ -12,6 +29,7 @@ export function applyTools(pluginConfig) {
       'Write the items the user marked "implement" (and not yet applied) to the TheoCompass admin API and mark them applied. ' +
       'Only approved items are sent; "pending" and "not_implement" items are never written. Supports question-content, question-hidden and denomination-data targets. ' +
       'For denomination-data the checklist must cover the review scope (profile only, quick, standard-extra, deep-extra, or all); applying refuses while any target in scope is missing. ' +
+      'Generation works the same way: question-content generation sends the approved options with empty ids (the server assigns the real ids) and maps citations for option:new1..newN placeholders onto the created options; question-hidden generation writes the approved axis scoring and hidden weights; denomination-data generation writes the new answer rows. ' +
       'Needs the admin API base (plugin config baseUrl, THEOCOMPASS_API_BASE, or default local http://127.0.0.1:8787) and, for a deployed API, ' +
       'THEOCOMPASS_ADMIN_CODE in the workspace environment; loopback URLs fall back to the local wrangler dev code when the variable is unset. ' +
       'Set dryRun true to build the request body without sending it. This tool does not refresh exports: after a successful single apply call ' +
@@ -42,8 +60,10 @@ export function applyTools(pluginConfig) {
     name: 'tc_authoring_context',
     description:
       'One-call authoring brief for one entity (question-content, question-hidden or denomination-data): creates or resumes its review, ' +
+      'derives the mode from the stored record — review when the data exists, generate when it does not (question-content: no options yet; question-hidden: no hidden-dimension scoring yet; denomination-data: per question without an answer row, reported as generate or mixed) — ' +
       'then returns the in-scope current values, the exact target list to cover, the checklist item contract and a digest of the deterministic authoring rules — ' +
       'everything needed to draft the checklist, without reading the rules document or querying the admin API by shell. ' +
+      'For question-content generation the brief also loads the 230-denomination roster into record.denominations and the digest states the coverage rule (avoid underfitting and overfitting; every denomination needs a matching option). ' +
       'The record is read from the admin API (same base/code as tc_authoring_apply) and cached per review until the digest changes or refresh is true. ' +
       'For denomination-data an explicit scope is REQUIRED: "metadata" (7 profile fields), "quick" (30Q), "standard" (30Q) or "deep" (65Q) — ask the user which slice; never default, never review all 125 at once. ' +
       'After reading the brief, call tc_authoring_checklist_save with sparse `proposals` (only changed or evidence-carrying targets); never call tc_authoring_apply from a worker.',
@@ -63,6 +83,8 @@ export function applyTools(pluginConfig) {
         phase: { type: 'string', required: true },
         title: { type: 'string', required: true },
         scope: { type: 'string', required: true },
+        mode: { type: 'string', required: true },
+        blocked_questions: { type: 'array', items: { type: 'string' } },
         rules: { type: 'object', required: true },
         digest: { type: 'array', required: true, items: { type: 'string' } },
         record: { type: 'object', required: true },
@@ -84,7 +106,9 @@ export function applyTools(pluginConfig) {
         args.refresh !== true &&
         cached.digestVersion === BRIEF_DIGEST_VERSION &&
         cached.schema === ITEM_SCHEMA_TEXT &&
-        cached.scope === (scope ?? 'all');
+        cached.scope === (scope ?? 'all') &&
+        cached.phase === args.phase &&
+        (cached.mode === 'review' || cached.mode === 'generate' || cached.mode === 'mixed');
       let brief;
       let fromCache = false;
       if (cacheValid) {
@@ -109,7 +133,13 @@ export function applyTools(pluginConfig) {
           if (!got.ok) throw new Error(`Could not read question ${id}: ${got.error ?? 'unknown error'}`);
           record = got.body.record;
         }
-        const built = buildBrief({ phase: args.phase, id, scope, record });
+        const derived = deriveMode(args.phase, record, scope ?? 'all');
+        if (!derived.ok) throw new Error(`Cannot author ${args.phase} ${id}: ${derived.error}`);
+        let denominations = null;
+        if (args.phase === 'question-content' && derived.mode === 'generate') {
+          denominations = await fetchDenominationRoster(client);
+        }
+        const built = buildBrief({ phase: args.phase, id, scope, record, mode: derived.mode, denominations });
         brief = await writeBriefCache(cwd, key, {
           ...built,
           digestVersion: BRIEF_DIGEST_VERSION,
@@ -117,10 +147,42 @@ export function applyTools(pluginConfig) {
           scope: built.scope,
         });
       }
+      await bindReviewMode(cwd, key, {
+        mode: brief.mode,
+        blockedQuestions: Array.isArray(brief.blockedQuestions) ? brief.blockedQuestions : [],
+      });
+      const blocked = Array.isArray(brief.blockedQuestions) ? brief.blockedQuestions : [];
+      const blockedOnly =
+        args.phase === 'denomination-data' &&
+        brief.mode !== 'review' &&
+        (brief.generateQuestionCount ?? 0) === 0 &&
+        blocked.length > 0;
+      const modeLine =
+        brief.mode === 'generate'
+          ? blockedOnly
+            ? 'Mode: GENERATE (blocked) — nothing in this slice can be generated yet: every unanswered question in scope has fewer than 2 answer options (listed below). Generate and apply question-content and question-hidden for them first.'
+            : `Mode: GENERATE — this ${args.phase === 'denomination-data' ? 'denomination slice' : 'entity'} has no stored data in scope yet; create every piece.` +
+              (args.phase === 'denomination-data'
+                ? ' Listed deterministic-clean items auto-approve as Implement when submitted (unless carded or an overall note is added).'
+                : ' Nothing is auto-approved: every generated item stays pending until you mark it Implement.')
+          : brief.mode === 'mixed'
+            ? `Mode: MIXED — ${brief.reviewQuestionCount} answered question(s) are reviewed and ${brief.generateQuestionCount} unanswered question(s) are generated in this slice` +
+              (blockedOnly ? '; every remaining unanswered question is blocked on fewer than 2 answer options (listed below), so only the answered questions are authored now' : '') +
+              '; deterministic-clean listed items follow the usual review auto-approval rule unless an overall note is added.'
+            : 'Mode: REVIEW — the stored data already exists; review it item by item.';
+      const generationLine =
+        args.phase === 'question-content' && brief.mode === 'generate'
+          ? 'Generated options: address them as option:new1..newN:<answer_text|description|theological_label> with consecutive ids new1..newN (at least 2 complete options), each a proposal with value, rationale and sources; the server assigns the real option ids on apply.'
+          : '';
       const summary = [
         `${created ? 'Created' : 'Resumed'} review ${key} — ${brief.title}${fromCache ? ' (cached brief)' : ''}.`,
+        modeLine,
+        ...(blocked.length > 0
+          ? [`Not answerable yet (fewer than 2 answer options; generate question-content and question-hidden first): ${blocked.join(', ')}`]
+          : []),
         ...brief.digest.map((line) => `- ${line}`),
         `Targets (${brief.targets.length}) — cover each exactly once: ${brief.targets.join(', ')}`,
+        ...(generationLine ? [generationLine] : []),
         ITEM_SCHEMA_TEXT,
       ].join('\n');
       return {
@@ -130,6 +192,8 @@ export function applyTools(pluginConfig) {
         phase: brief.phase,
         title: brief.title,
         scope: brief.scope,
+        mode: brief.mode,
+        ...(blocked.length > 0 ? { blocked_questions: blocked } : {}),
         rules: brief.rules,
         digest: brief.digest,
         record: brief.record,

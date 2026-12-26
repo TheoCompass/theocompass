@@ -1,4 +1,4 @@
-import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
+import { mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { DENOMINATION_DEFAULT_SCOPE, DENOMINATION_SCOPES, PHASES, taskKeyOf } from './checklist.js';
 import { BATCH_ID } from './batch.js';
@@ -58,6 +58,23 @@ export async function beginReview(cwd, phase, id, scope) {
     items: [],
   };
   return { review: await writeReview(cwd, review), created: true };
+}
+export async function bindReviewMode(cwd, taskKey, { mode, blockedQuestions } = {}) {
+  if (mode !== 'review' && mode !== 'generate' && mode !== 'mixed') return null;
+  const review = await readReview(cwd, taskKey);
+  if (review === null) return null;
+  const blocked = Array.isArray(blockedQuestions) ? blockedQuestions : [];
+  const sameBlocked = JSON.stringify(Array.isArray(review.blocked_questions) ? review.blocked_questions : []) === JSON.stringify(blocked);
+  if (review.mode === mode && sameBlocked) return review;
+  const next = { ...review, mode, ...(blocked.length > 0 ? { blocked_questions: blocked } : {}) };
+  if (blocked.length === 0) delete next.blocked_questions;
+  return writeReview(cwd, next);
+}
+export function briefCachePath(cwd, taskKey) {
+  return join(briefsDir(cwd), `${taskKey.replace(/[^A-Za-z0-9_-]+/g, '_')}.json`);
+}
+export async function deleteBriefCache(cwd, taskKey) {
+  await rm(briefCachePath(cwd, taskKey), { force: true });
 }
 export function briefsDir(cwd) {
   return join(reviewsDir(cwd), 'briefs');

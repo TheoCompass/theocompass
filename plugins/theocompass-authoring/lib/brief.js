@@ -3,7 +3,16 @@ import { AXIS_ROWS } from '../../../shared/rules/scoring.js';
 import { AUTHORING_LIMITS, TECHNICAL_TERMS } from '../../../shared/rules/authoring.js';
 import { expectedTargets, scopeQuestions } from './apply.js';
 import { phaseInfo, taskKeyOf } from './checklist.js';
-export const BRIEF_DIGEST_VERSION = '2026-12-24.1';
+import {
+  CONTENT_GENERATION_RULES,
+  HIDDEN_SCORING_RULES,
+  DENOMINATION_GENERATION_RULES,
+  SCORING_GENERATION_RULES,
+  deriveMode,
+  generationTargets,
+  OPTION_FIELDS,
+} from './mode.js';
+export const BRIEF_DIGEST_VERSION = '2026-12-26.1';
 export const ITEM_SCHEMA_TEXT =
   'SAVE SPARSELY: call tc_authoring_checklist_save({taskKey, proposals:[...]}) naming ONLY targets you change or that carry evidence. ' +
   'Each proposal: {target, value? (omit = keep current; used to attach citations), rationale? (required when value changes; <=50 words: what was checked and why), ' +
@@ -23,15 +32,6 @@ const AXES = AXIS_ROWS.map((row) => ({
   score100: row.minLabel,
   score0: row.maxLabel,
 }));
-const HIDDEN_SCORING_RULES = [
-  'One item per axis: target "axis:<Key>", value {hidden, scoring:[{option_id, score}]} listing every option exactly once; each is a number 0-100 or "N/A".',
-  '100 = LEFT pole (axes[].score100), 0 = RIGHT pole (axes[].score0). Reserve 0 and 100 for options that genuinely sit at the poles; do not stretch a moderate set to the extremes.',
-  "Score the option's operative claim in its full description, not its label or tone; score each axis independently. Check the order (closer to LEFT scores higher), then every adjacent gap against the real step between those options. Ties are allowed only when options genuinely hold the same stance; uncertainty or approximate spacing is never a reason to tie.",
-  'All options tied on an axis -> drop it: hidden "N/A" and every option score "N/A". Any other tie pattern keeps the axis; on a dropped axis every cell and the hidden weight are "N/A" (never 0).',
-  'Hidden weight = relevance/discrimination weight judged ONCE from the distinct values that remain and their spread (levels, range, gaps). Genuine ties lower it only through fewer distinct levels / narrower spread - no separate penalty, formula or discount. Any positive weight counts, including below 50; 0 is never a valid hidden weight.',
-  'Keep a secondary but real axis at a lower positive weight; drop to "N/A" only when no defensible discrimination is left. Guidance bands: 90-100 very clean spread; 70-89 clear; 50-69 weak; below 50 weak but real. Rate discrimination, not the topic importance.',
-  'The rationale (<=50 words) states the order/gap check, lists any tie groups and why they are equal, and why the base weight reflects the remaining distinct levels and spread.',
-];
 const DENOMINATION_RULES = [
   'denomination.family must be one of families[]. founded_year canonical forms only: "c. 1534", "1534–1540" (en dash), "1054; 1204". region_origin 1-4 words. description <=35 words (<=30 preferred); required when is_active is true. est_members_global is null or a single non-negative number and only set for active denominations. is_active is a boolean.',
   `One answer row per question in scope. An answered row (non-empty answer_text or option_ids) carries answer + certainty + tolerance. certainty in ${CERTAINTY_LABELS.join(' / ')}; tolerance in ${TOLERANCE_LABELS.join(' / ')}.`,
@@ -43,37 +43,57 @@ const DENOMINATION_RULES = [
   'Citations belong to the answer. Attach sources to answer:<QID>:answer_text or answer:<QID>:option_ids: {title, url, strength} with an http(s) URL and strength primary | strong_secondary | secondary | contested, or {title, inferred: true} for an inferred basis (title = the specific 10-25 word explanation of WHY the stance was inferred from the body\'s known history, authorities, practices or rejections; no URL; never a bare citation list, "no attestation" or "silence inferred"). A bare rule-document title is a working note, not a citation. EVERY answered row AND every silence row must carry at least one citable source on its answer items; for a silence it explains why the tradition is silent (rule authoring_silence_uncited). Attach citations as evidence-only proposals in the sparse save ({target, sources}) for rows whose value stays unchanged, including silence rows.',
   'Certainty and tolerance are judgments about the answer and are NEVER cited separately: put no sources on answer:<QID>:certainty or answer:<QID>:tolerance items - the plugin rejects a checklist that does and never stores such citations. Cite the statements you relied on on the answer items; explain the check in the rationale (<=50 words).',
 ];
-export function digestFor(phase, { includeTechnicalWords = true } = {}) {
+export function digestFor(phase, { includeTechnicalWords = true, mode = 'review', blockedQuestions = [] } = {}) {
+  const generating = mode === 'generate' || mode === 'mixed';
   if (phase === 'question-content') {
-    const out = [
-      `Limits: ${LIMITS}. At least ${AUTHORING_LIMITS.optionMinCount} options; keep the option ids and count exactly as in record.`,
+    const out = [];
+    if (generating) out.push(...CONTENT_GENERATION_RULES);
+    out.push(
+      `Limits: ${LIMITS}. At least ${AUTHORING_LIMITS.optionMinCount} options;`,
+      generating
+        ? 'the generated options are addressed by placeholder ids new1..newN and the server assigns the real ids on apply.'
+        : 'keep the option ids and count exactly as in record.',
+    );
+    out.push(
       'Question wording, option answer texts and descriptions use plain language: technical theological words are rejected there (labels are exempt and may name the tradition). Keep the current wording when it already passes; use "change" only for a real improvement.',
-    ];
+    );
     if (includeTechnicalWords) {
       out.push(`Banned technical words (question/answer/description): ${TECHNICAL_TERMS.join(', ')}. If in doubt, rephrase plainly.`);
     }
     out.push('Reviewer judgment stays with you: option exclusivity and coverage, clarity for a general reader, whether wording is accurate.');
     return out;
   }
-  if (phase === 'question-hidden') return HIDDEN_SCORING_RULES;
-  return DENOMINATION_RULES;
+  if (phase === 'question-hidden') {
+    return generating ? [...SCORING_GENERATION_RULES, ...HIDDEN_SCORING_RULES] : HIDDEN_SCORING_RULES;
+  }
+  return [...(generating ? DENOMINATION_GENERATION_RULES(Array.isArray(blockedQuestions) ? blockedQuestions : []) : []), ...DENOMINATION_RULES];
 }
-export function briefRecord(phase, record, scope = 'all') {
+export function briefRecord(phase, record, scope = 'all', extras = {}) {
   if (phase === 'question-content') {
-    return {
+    const options = Array.isArray(record?.options) ? record.options : [];
+    const base = {
       id: record?.id ?? '',
       full_text: record?.full_text ?? '',
       category_code: record?.category_code ?? '',
-      options: (Array.isArray(record?.options) ? record.options : []).map((option) => ({
+      options: options.map((option) => ({
         id: option.id,
         answer_text: option.answer_text ?? '',
         theological_label: option.theological_label ?? '',
         description: option.description ?? '',
       })),
     };
+    if (options.length === 0) {
+      return {
+        ...base,
+        denominations: Array.isArray(extras.denominations) ? extras.denominations : [],
+        placeholder_ids: OPTION_FIELDS,
+      };
+    }
+    return base;
   }
   if (phase === 'question-hidden') {
     const hidden = record?.hidden_dimensions && typeof record.hidden_dimensions === 'object' ? record.hidden_dimensions : {};
+    const hasHiddenRow = record?.hidden_dimensions !== null && record?.hidden_dimensions !== undefined && typeof record.hidden_dimensions === 'object';
     const axisValue = (raw) => (raw === null || raw === undefined || raw === '' ? 'N/A' : raw);
     return {
       id: record?.id ?? '',
@@ -85,7 +105,10 @@ export function briefRecord(phase, record, scope = 'all') {
         theological_label: option.theological_label ?? '',
         description: option.description ?? '',
         scoring: Object.fromEntries(
-          AXIS_KEYS.map((axis) => [axis, axisValue(option?.scoring && typeof option.scoring === 'object' ? option.scoring[axis] : null)]),
+          AXIS_KEYS.map((axis) => [
+            axis,
+            axisValue(hasHiddenRow && option?.scoring && typeof option.scoring === 'object' ? option.scoring[axis] : null),
+          ]),
         ),
       })),
       hidden_dimensions: Object.fromEntries(
@@ -128,18 +151,41 @@ export function briefRecord(phase, record, scope = 'all') {
     }),
   };
 }
-export function buildBrief({ phase, id, scope, record, rulesVersion = null, digestVersion = BRIEF_DIGEST_VERSION }) {
+export function buildBrief({
+  phase,
+  id,
+  scope,
+  record,
+  rulesVersion = null,
+  digestVersion = BRIEF_DIGEST_VERSION,
+  mode = null,
+  denominations = null,
+}) {
   const parsedScope = phase === 'denomination-data' ? scope ?? 'all' : undefined;
   const info = phaseInfo(phase);
+  const derived = deriveMode(phase, record, parsedScope ?? 'all');
+  const effectiveMode = mode ?? (derived.ok ? derived.mode : 'review');
+  const blockedQuestions = derived.ok && Array.isArray(derived.blockedQuestions) ? derived.blockedQuestions : [];
+  const extras = {};
+  if (effectiveMode === 'generate' && phase === 'question-content' && Array.isArray(denominations)) {
+    extras.denominations = denominations;
+  }
+  const targets = expectedTargets(phase, record, parsedScope ?? 'all');
   return {
     taskKey: taskKeyOf(phase, id, parsedScope),
     phase,
     title: info ? info.title : phase,
     scope: parsedScope ?? 'all',
+    mode: effectiveMode,
     rules: { version: rulesVersion, digestVersion, section: info ? info.ruleSection : 'docs/DATA_AUTHORING_RULES.md' },
-    digest: digestFor(phase),
-    record: briefRecord(phase, record, parsedScope ?? 'all'),
-    targets: expectedTargets(phase, record, parsedScope ?? 'all'),
+    digest: digestFor(phase, { mode: effectiveMode, blockedQuestions }),
+    record: briefRecord(phase, record, parsedScope ?? 'all', extras),
+    targets,
+    generation_targets: generationTargets(phase, record, parsedScope ?? 'all', targets, effectiveMode),
+    ...(blockedQuestions.length > 0 ? { blockedQuestions } : {}),
+    ...(derived.ok && phase === 'denomination-data'
+      ? { reviewQuestionCount: derived.reviewQuestionCount ?? 0, generateQuestionCount: derived.generateQuestionCount ?? 0 }
+      : {}),
   };
 }
 export const RULES_DOC = 'docs/DATA_AUTHORING_RULES.md';

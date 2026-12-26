@@ -26,6 +26,77 @@ question until phase 1 is settled. Several entities may be worked on in
 parallel (see below), but each one keeps its own checklist and its own
 review; entities are never merged into a single checklist.
 
+### Review vs generate: derived from the data, never passed
+
+The mode is a property of the stored record, not a tool argument. Every tool
+and every worker keeps the same signature; `tc_authoring_context` reads the
+record from the admin API, derives the mode, writes it into the review file
+(`mode`), and returns it (`mode` plus a `Mode:` line in the summary). A later
+worker resuming the same task key gets the same derived mode.
+
+| Phase | `generate` when | `review` when |
+|-------|-----------------|---------------|
+| `question-content` | the question has no options yet | the question already has options |
+| `question-hidden` | the question has options but no hidden-dimension scoring row and no real option scores | the hidden-dimension row and the full option scoring matrix exist |
+| `denomination-data` | per question: no answer row yet and the question has at least 2 options (`generate` briefly — see below) | the answer row exists |
+
+A `denomination-data` slice can contain both answered and unanswered
+questions, so its slice mode is `generate` (none answered), `review` (all
+answered) or `mixed`. Unanswered questions that have fewer than 2 options are
+**not answerable yet**: they are excluded from the targets, listed in
+`blocked_questions` (in the brief, the review file and the context reply) and
+call `question-content` / `question-hidden` for them first. Partially scored
+data (hidden row without full option scoring, or one option scored but not the
+other) is neither clean review nor clean generation and is rejected with an
+error naming the question.
+
+What changes in **generate** mode:
+
+- **Question content**: the brief carries the full denomination roster in
+  `record.denominations` (all 230 rows, read from `/api/admin/denominations`
+  in pages) and the digest adds the coverage rule: the generated options must
+  cover the whole Christian landscape without **underfitting** (an option so
+  broad it swallows distinct views) or **overfitting** (an option so specific
+  it matches one body only). The options do not exist yet, so the worker
+  declares them as consecutive placeholders `option:new1..newN:<field>` (all
+  three fields `answer_text`, `description`, `theological_label` per option,
+  at least 2, typically 4–12) alongside the mandatory `question:text`.
+  Nothing is auto-kept (`question:text` is a `keep` only when the wording is
+  unchanged) and every proposal must carry `value` and `rationale`; sources
+  are recommended for the generated answers. On apply the placeholder ids map
+  in order onto the ids the server assigns to the empty-id option entries in
+  the PATCH body (the same PATCH also creates their zeroed scoring rows).
+- **Hidden scoring**: all 12 axes must be proposed with `value:
+  { hidden, scoring: [{ option_id, score }, ...] }` covering all 12 axes ×
+  every option (`N/A` where the axis is dropped for every cell). Apply sends
+  the normal scoring and hidden PATCHes.
+- **Denomination data**: each unanswered answerable question becomes four
+  generated pieces (`answer_text`, `option_ids` or `answer_text`, `certainty`,
+  `tolerance`) with evidence sources; answered questions in the same slice are
+  reviewed as usual. Apply writes the full `answers` array as before.
+- **Auto-approval**: `question-content` and `question-hidden` generation never
+  auto-approve deterministic-clean listed items — nothing is a plain list
+  entry, every generated piece stays pending until the reviewer explicitly
+  marks it **Implement** (a generation is not "existing data that already
+  passes"). `denomination-data` generation keeps the review rule (clean listed
+  items auto-approve when the overall note is empty). An explicitly decided
+  item always keeps the reviewer's decision.
+- **Citations for new options**: citations cannot be stored before the option
+  exists. The apply sends the data PATCH first, reads the created option ids
+  from the response, maps them in order to the placeholder targets, then
+  writes the citations (`source_refs` with `table_name=answer_options`,
+  `row_id=<real option id>`, `field_name=<field>`). `dryRun: true` reports how
+  many citations would be recorded on the new options without sending
+  anything. If the citation step fails after the data write, the error says
+  the data were already written (re-running apply resumes the sources only).
+- **After apply** the review's `mode` becomes `review` and the cached brief
+  is dropped, so the next context call re-reads the now-existing data.
+
+Parallel batches need no mode argument either: each entity's worker derives
+its own mode from its record when calling `tc_authoring_context`; the batch
+status board and `tc_authoring_batch_get` entries show the derived `mode`
+(`review`, `generate` or `mixed`) next to each entity's status.
+
 ### Parallel batches
 
 When the user asks far-reaching work (e.g. "review the hidden scoring for
@@ -174,9 +245,9 @@ why the remaining levels and spread justify the base. Full rule:
 | `tc_authoring_begin` | Start (or resume) the checklist for `{ phase, id, scope }`; `scope` is required for a new `denomination-data` review (one of `metadata`, `quick`, `standard`, `deep`). Never resets an existing review. |
 | `tc_authoring_checklist_save` | Preferred: sparse `proposals` (`[{ target, value?, rationale?, sources?, score?, label? }]`) — the server expands unchanged targets into automatic keeps from the cached brief. Complete `items` is still accepted: `key`, `target`, `label`, `kind` (`change` \| `keep`), `score` (0–10 review-attention score, higher = closer read), `before`, `value`, `rationale` (≤ 50 words), `sources` (`{ title, url, strength }` or `{ title, inferred: true }`). New items start as `pending`; for an item whose target, before and value are unchanged, the reviewer's decision and comment are kept. A changed proposal resets its decision but keeps the comment. |
 | `tc_authoring_checklist_get` | Read the current checklist and its decisions. |
-| `tc_authoring_checklist_decide` | Record the reviewer's decisions and comments: `{ key: "implement" \| "not_implement" \| "pending" \| { decision?, comment? } }`, plus optional top-level `note` for the whole checklist. A comment alone leaves the decision unchanged. After applying the submitted decisions, pending listed items that are not carded and were not explicitly decided are auto-approved as `implement` (`auto: true`) unless the overall note is non-empty. |
-| `tc_authoring_context` | One-call brief for one entity: creates/resumes its review, then returns in-scope current values, the exact target list, the item contract and the deterministic rules digest from the admin API record (cached per review; `refresh: true` re-reads). |
-| `tc_authoring_apply` | Send **only approved, unapplied** items of one review to the admin API. `dryRun: true` builds the request body without sending it. Does not run exports; follow with `tc_authoring_export` or use `tc_authoring_apply_batch`. |
+| `tc_authoring_checklist_decide` | Record the reviewer's decisions and comments: `{ key: "implement" \| "not_implement" \| "pending" \| { decision?, comment? } }`, plus optional top-level `note` for the whole checklist. A comment alone leaves the decision unchanged. After applying the submitted decisions, pending listed items that are not carded and were not explicitly decided are auto-approved as `implement` (`auto: true`) unless the overall note is non-empty — except in `question-content` / `question-hidden` **generate** mode, where nothing is auto-approved (every generated item needs an explicit Implement); `denomination-data` generation keeps the review rule. |
+| `tc_authoring_context` | One-call brief for one entity: creates/resumes its review, derives and stores its `mode` (review / generate / mixed) from the admin API record, then returns in-scope current values, the exact target list (or `generation_targets`), `mode`, `blocked_questions` and the deterministic rules digest (cached per review; `refresh: true` re-reads). For `question-content` generation it also returns the 230-denomination roster in `record.denominations`. |
+| `tc_authoring_apply` | Send **only approved, unapplied** items of one review to the admin API. `dryRun: true` builds the request body without sending it. In generation mode it creates options (empty-id entries), scoring, hidden weights or answer rows, maps placeholder option ids onto the created real ids, and then records citations on those new rows. Does not run exports; follow with `tc_authoring_export` or use `tc_authoring_apply_batch`. |
 | `tc_authoring_apply_batch` | Apply several approved reviews serially in one call: `{ taskKeys }` or `{ batchId }`, optional `dryRun`, `refreshExports`. Per-entity guards are the same as `tc_authoring_apply`; after at least one write the export pipeline runs once. |
 | `tc_authoring_export` | Refresh repository exports (masters → precomputed → SQL seed) once; `--local` masters export for a loopback admin API base, remote D1 otherwise. Never deploys. |
 | `tc_authoring_batch_begin` | Start/resume a parallel batch: `{ phase, entities }`, up to 12 same-stage entities, queue cap 12 awaiting reviews. Returns `batchId`, entries and page plan. |
@@ -213,8 +284,10 @@ is no suggestion cap:
   (value = current value, short rationale, sources optional); pieces that
   should change are `change` items with current → proposed, rationale and
   sources.
-- **generate**: every piece is a `change` item with a freshly generated
-  value, rationale and sources.
+- **generate**: every new piece is a `change` item with a freshly generated
+  value, rationale and sources (only the existing question wording can be a
+  `keep` when unchanged). Generated options use `option:new1..newN:<field>`
+  placeholders (see "Review vs generate" above).
 
 The checklist is a chat card rendered from the saved review JSON by
 `scripts/render-checklist.mjs` (the pure builder is `lib/render.js`). Review

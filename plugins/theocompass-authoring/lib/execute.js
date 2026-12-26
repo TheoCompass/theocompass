@@ -6,11 +6,12 @@ import {
   summarize,
   taskKeyOf,
 } from './checklist.js';
-import { readReview, writeReview } from './store.js';
+import { deleteBriefCache, readReview, writeReview } from './store.js';
 import { missingTargets, planDenomination, planQuestionContent, planQuestionHidden, sourceRowsFromItems } from './apply.js';
 import { createAdminClient, isLocalBaseUrl, resolveAdminConfig } from './admin-client.js';
 import { preflightPlan } from './preflight.js';
 import { runExportPipeline } from './pipeline.js';
+import { isNewOptionId } from './mode.js';
 function sourceIdentity(row) {
   const inferred =
     row?.is_inferred === true || row?.is_inferred === 1 || row?.is_inferred === '1' ? 1 : 0;
@@ -124,6 +125,15 @@ export async function requireReview(cwd, taskKey) {
   }
   return review;
 }
+async function finalizeApplied(cwd, review, itemKeys) {
+  const appliedAt = new Date().toISOString();
+  const keys = new Set(itemKeys);
+  const items = review.items.map((item) => (keys.has(item.key) ? { ...item, appliedAt } : item));
+  const { pending_sources: _pendingSources, ...rest } = review;
+  await writeReview(cwd, { ...rest, mode: 'review', items });
+  await deleteBriefCache(cwd, review.taskKey);
+  return appliedAt;
+}
 export async function applyReview(cwd, taskKey, options = {}) {
   const { dryRun = false, pluginConfig = {}, env = process.env } = options;
   const review = await requireReview(cwd, taskKey);
@@ -147,6 +157,81 @@ export async function applyReview(cwd, taskKey, options = {}) {
     );
   }
   const client = createAdminClient({ baseUrl: admin.baseUrl, adminCode: admin.adminCode });
+  const pendingState = review.pending_sources;
+  if (pendingState && Array.isArray(pendingState.items)) {
+    const recordedKeys = Array.isArray(pendingState.applied) ? pendingState.applied : [];
+    const recordedSet = new Set(recordedKeys);
+    const pendingKeys = new Set(pending.map((item) => item.key));
+    const changed =
+      recordedSet.size !== pendingKeys.size ||
+      [...pendingKeys].some((key) => !recordedSet.has(key)) ||
+      pendingState.items.some((entry) => !pendingKeys.has(entry.itemKey));
+    if (changed) {
+      return refuse(
+        [{ key: '', message: 'generated data was already written and its citations are pending; the approved items changed since then' }],
+        'Nothing written — the generated data from the earlier apply is already saved and citations are still pending, but the approved items changed. Mark the same items Implement again to finish the pending citations, or inspect the record before doing anything else.',
+      );
+    }
+    const byKey = new Map(review.items.map((item) => [item.key, item]));
+    const items = pendingState.items
+      .filter((entry) => byKey.has(entry.itemKey))
+      .map((entry) => ({ ...byKey.get(entry.itemKey), target: entry.target }));
+    const plan = await planSourceRequests(client, review, items);
+    if (!plan.ok) {
+      return refuse(
+        [{ key: '', message: plan.error }],
+        `Citations still pending — the generated data is already written, but its current citations could not be read: ${plan.error}. Re-run tc_authoring_apply to retry.`,
+      );
+    }
+    const posts = sourceCount(plan.requests.filter((request) => request.method === 'POST'));
+    const deletes = plan.requests.filter((request) => request.method === 'DELETE').length;
+    if (dryRun) {
+      return {
+        ok: true,
+        taskKey: review.taskKey,
+        dryRun: true,
+        applied: recordedKeys,
+        appliedAt: null,
+        errors: [],
+        request: plan.requests.length === 0 ? null : plan.requests.map(dryRequest),
+        response: null,
+        summary:
+          `Dry run: the generated data was already written; citations are still pending — would record ${posts} citation(s)` +
+          (deletes > 0 ? ` and remove ${deletes} stale citation(s)` : '') + '.',
+      };
+    }
+    const sent = await sendSourceRequests(client, plan.requests);
+    if (sent.failure !== null) {
+      const fail = sent.failure;
+      const failed = plan.requests[sent.failedAt];
+      const errors = fail.errors && fail.errors.length > 0 ? fail.errors : [{ key: '', message: fail.error ?? 'admin API rejected the citation' }];
+      return {
+        ok: false,
+        taskKey: review.taskKey,
+        dryRun: false,
+        applied: [],
+        appliedAt: null,
+        errors,
+        response: { ok: false, steps: sent.steps },
+        summary:
+          `Citations still pending — the generated data for ${review.phase} ${review.id} is already written, but the admin API rejected ${failed.method} ${failed.path} (HTTP ${fail.status}): ${fail.error ?? 'unknown error'}. Nothing new was marked applied; re-run tc_authoring_apply to retry the missing citations.`,
+      };
+    }
+    const appliedAt = await finalizeApplied(cwd, review, recordedKeys);
+    return {
+      ok: true,
+      taskKey: review.taskKey,
+      dryRun: false,
+      applied: recordedKeys,
+      appliedAt,
+      errors: [],
+      response: { ok: true, steps: sent.steps },
+      summary:
+        `Citations recorded — the generated data for ${review.phase} ${review.id} was already written by the earlier apply; recorded ${posts} citation(s) from their sources` +
+        (deletes > 0 ? ` and removed ${deletes} stale citation(s)` : '') +
+        `. Marked ${recordedKeys.length} item(s) applied. Next: refresh exports with tc_authoring_export.`,
+    };
+  }
   let record;
   if (review.phase === 'question-content' || review.phase === 'question-hidden') {
     const got = await client.request('GET', `/api/admin/questions/${encodeURIComponent(review.id)}`);
@@ -164,7 +249,13 @@ export async function applyReview(cwd, taskKey, options = {}) {
     const errors = omitted.map((target) => ({ key: '', message: `checklist omits ${target}; list every piece of data in scope before applying.` }));
     return refuse(errors, `Nothing written — the checklist omits ${omitted.length} target(s): ${omitted.join(', ')}`);
   }
-  const sourcePlan = await planSourceRequests(client, review, pending);
+  const newOptionTarget = (item) => {
+    const [head, optionId] = String(item.target).split(':');
+    return head === 'option' && isNewOptionId(optionId);
+  };
+  const immediateSourceItems = pending.filter((item) => !newOptionTarget(item));
+  const deferredSourceItems = pending.filter(newOptionTarget);
+  const sourcePlan = await planSourceRequests(client, review, immediateSourceItems);
   if (!sourcePlan.ok) {
     return refuse([{ key: '', message: sourcePlan.error }], `Nothing written — ${sourcePlan.error}`);
   }
@@ -212,13 +303,19 @@ export async function applyReview(cwd, taskKey, options = {}) {
     };
   }
   let plan;
-  if (review.phase === 'question-content') {
-    plan = planQuestionContent(review.id, record, changeItems);
-  } else if (review.phase === 'question-hidden') {
-    plan = planQuestionHidden(review.id, record, changeItems);
-  } else {
-    plan = planDenomination(review.id, record, changeItems);
+  let planError = null;
+  try {
+    if (review.phase === 'question-content') {
+      plan = planQuestionContent(review.id, record, changeItems);
+    } else if (review.phase === 'question-hidden') {
+      plan = planQuestionHidden(review.id, record, changeItems);
+    } else {
+      plan = planDenomination(review.id, record, changeItems);
+    }
+  } catch (error) {
+    planError = error;
   }
+  if (planError !== null) throw planError;
   if (!plan.ok) {
     return refuse(plan.errors, `Nothing written — ${plan.errors.length} problem(s) in the approved items:\n- ` + plan.errors.map((e) => `${e.key ? e.key + ': ' : ''}${e.message}`).join('\n- '));
   }
@@ -228,6 +325,10 @@ export async function applyReview(cwd, taskKey, options = {}) {
     return refuse(errors, `Nothing written — ${errors.length} rule violation(s) in the approved items:\n- ` + preflight.map((f) => `[${f.rule}] ${f.target}: ${f.message}`).join('\n- '));
   }
   const dataRequests = plan.requests ?? [{ method: plan.method, path: plan.path, body: plan.body, applied: plan.applied }];
+  const identityMap = new Map((plan.generatedOptionIds ?? []).map((placeholder) => [placeholder, placeholder]));
+  const deferredRows = deferredSourceItems.length > 0
+    ? sourceRowsFromItems(review.phase, review.id, deferredSourceItems, identityMap).length
+    : 0;
   const requests = [...dataRequests, ...sourceRequests];
   const request =
     requests.length === 1
@@ -249,41 +350,146 @@ export async function applyReview(cwd, taskKey, options = {}) {
         ` with ${plan.applied.length} approved change(s) and keep ${keepKeys.length} as is.` +
         (citationRows > 0 || removedRows > 0
           ? ` Would record ${citationRows} citation(s) and remove ${removedRows} stale citation(s).`
+          : '') +
+        (deferredRows > 0
+          ? ` Would record ${deferredRows} citation(s) on the newly generated options once the server assigns their ids.`
           : ''),
     };
   }
+  const hasDeferred = deferredSourceItems.length > 0;
   const steps = [];
   let failure = null;
   let failedAt = -1;
-  for (let i = 0; i < requests.length; i++) {
-    const step = requests[i];
+  let failedRequest = null;
+  let responseRecord = null;
+  let pendingAfterData = null;
+  const initialRequests = hasDeferred ? dataRequests : requests;
+  for (let i = 0; i < initialRequests.length; i++) {
+    const step = initialRequests[i];
     const sent = await client.request(step.method, step.path, step.body);
     steps.push({ method: step.method, path: step.path, ok: sent.ok === true, status: sent.status ?? null });
     if (!sent.ok) {
       failure = sent;
       failedAt = i;
+      failedRequest = step;
       break;
     }
+    if (Array.isArray(plan.generatedOptionIds) && Array.isArray(sent.body?.record?.options)) responseRecord = sent.body.record;
   }
+  let deferredRequests = [];
+  let citationFailure = false;
+  if (failure === null && hasDeferred) {
+    const originalIds = new Set((Array.isArray(record?.options) ? record.options : []).map((option) => option.id));
+    const createdFrom = (source) =>
+      (Array.isArray(source?.options) ? source.options : []).map((option) => option.id).filter((optionId) => !originalIds.has(optionId));
+    let createdIds = createdFrom(responseRecord);
+    if (createdIds.length < (plan.generatedOptionIds ?? []).length) {
+      const reread = await client.request('GET', `/api/admin/questions/${encodeURIComponent(review.id)}`);
+      if (reread.ok) createdIds = createdFrom(reread.body?.record);
+    }
+    const idMap = new Map();
+    (plan.generatedOptionIds ?? []).forEach((placeholder, index) => {
+      if (createdIds[index] !== undefined) idMap.set(placeholder, createdIds[index]);
+    });
+    const mapped = pending.map((item) => {
+      const [head, optionId, field] = String(item.target).split(':');
+      if (head !== 'option' || !isNewOptionId(optionId)) return item;
+      const realId = idMap.get(optionId);
+      return realId === undefined ? item : { ...item, target: `option:${realId}:${field}` };
+    });
+    const unresolved = mapped.filter((item) => {
+      const [head, optionId] = String(item.target).split(':');
+      return head === 'option' && isNewOptionId(optionId);
+    });
+    const writtenNote =
+      `The generated data for ${review.phase} ${review.id} was written (${steps.filter((s) => s.ok).map((s) => `${s.method} ${s.path}`).join(', ')}), but`;
+    if (unresolved.length > 0) {
+      return {
+        ok: false,
+        taskKey: review.taskKey,
+        dryRun: false,
+        applied: [],
+        appliedAt: null,
+        errors: [{ key: '', message: 'the admin API did not expose ids for the generated options, so their citations could not be attached' }],
+        response: { ok: false, steps },
+        summary: `${writtenNote} the admin API did not expose ids for the generated options (${unresolved.map((i) => i.key).join(', ')}), so their citations could not be attached. Nothing is marked applied; inspect the saved record before retrying.`,
+      };
+    }
+    pendingAfterData = { applied: plannedKeys, items: mapped.map((item) => ({ itemKey: item.key, target: item.target })) };
+    try {
+      await writeReview(cwd, { ...review, pending_sources: pendingAfterData });
+    } catch (error) {
+      return {
+        ok: false,
+        taskKey: review.taskKey,
+        dryRun: false,
+        applied: [],
+        appliedAt: null,
+        errors: [{ key: '', message: `generated data was written, but the pending citation state could not be saved: ${error?.message ?? error}` }],
+        response: { ok: false, steps },
+        summary: `${writtenNote} its pending citation state could not be saved (${error?.message ?? error}), so citations remain unrecorded. Nothing is marked applied; inspect the saved record before retrying.`,
+      };
+    }
+    const sourcePlan = await planSourceRequests(client, review, mapped);
+    if (!sourcePlan.ok) {
+      return {
+        ok: false,
+        taskKey: review.taskKey,
+        dryRun: false,
+        applied: [],
+        appliedAt: null,
+        errors: [{ key: '', message: sourcePlan.error }],
+        response: { ok: false, steps },
+        summary: `${writtenNote} its citations could not be planned: ${sourcePlan.error}. Nothing is marked applied; re-run tc_authoring_apply to retry the missing citations.`,
+      };
+    }
+    deferredRequests = sourcePlan.requests;
+    for (const step of deferredRequests) {
+      const sent = await client.request(step.method, step.path, step.body);
+      steps.push({ method: step.method, path: step.path, ok: sent.ok === true, status: sent.status ?? null });
+      if (!sent.ok) {
+        failure = sent;
+        failedAt = steps.length - 1;
+        failedRequest = step;
+        citationFailure = true;
+        break;
+      }
+    }
+  }
+  const deferredCitationRows = sourceCount(deferredRequests.filter((r) => r.method === 'POST'));
   if (failure !== null) {
     const errors = failure.errors && failure.errors.length > 0 ? failure.errors : [{ key: '', message: failure.error ?? 'admin API rejected the request' }];
+    if (citationFailure && pendingAfterData !== null) {
+      const pendingKeysText = pendingAfterData.items.map((entry) => entry.itemKey).join(', ');
+      return {
+        ok: false,
+        taskKey: review.taskKey,
+        dryRun: false,
+        applied: [],
+        appliedAt: null,
+        errors,
+        response: { ok: false, steps },
+        summary:
+          `The generated data for ${review.phase} ${review.id} was written, but citations are still pending — the admin API rejected ${failedRequest.method} ${failedRequest.path} (HTTP ${failure.status}): ${failure.error ?? 'unknown error'}. Nothing is marked applied; re-run tc_authoring_apply to retry the missing citations (${pendingKeysText}).`,
+      };
+    }
     const accepted = steps.filter((s) => s.ok).map((s) => `${s.method} ${s.path}`).join(', ');
+    const totalRequests = requests.length + deferredRequests.length;
     const summary =
-      (failedAt === 0 && requests.length === 1
+      (failedAt === 0 && totalRequests === 1
         ? 'Nothing applied'
-        : `Stopped at request ${failedAt + 1} of ${requests.length}; ${accepted ? `accepted before the failure: ${accepted} — those writes may already be saved; retrying is safe (idempotent PATCH)` : 'nothing was written'}`) +
-      ` — the admin API rejected ${requests[failedAt].method} ${requests[failedAt].path} (HTTP ${failure.status}): ${failure.error ?? 'unknown error'}`;
+        : `Stopped at request ${failedAt + 1} of ${totalRequests}; ${accepted ? `accepted before the failure: ${accepted} — those writes may already be saved; retrying is safe (idempotent PATCH)` : 'nothing was written'}`) +
+      ` — the admin API rejected ${failedRequest.method} ${failedRequest.path} (HTTP ${failure.status}): ${failure.error ?? 'unknown error'}`;
     return { ok: false, taskKey: review.taskKey, dryRun: false, applied: [], appliedAt: null, errors, response: { ok: false, steps }, summary };
   }
-  const appliedAt = new Date().toISOString();
-  const keys = new Set(plannedKeys);
-  const items = review.items.map((item) => (keys.has(item.key) ? { ...item, appliedAt } : item));
-  await writeReview(cwd, { ...review, items });
+  const appliedAt = await finalizeApplied(cwd, review, plannedKeys);
+  const totalCitations = hasDeferred ? deferredCitationRows : citationRows;
+  const totalRemoved = hasDeferred ? deferredRequests.filter((r) => r.method === 'DELETE').length : removedRows;
   return {
     ok: true,
     taskKey: review.taskKey,
     dryRun: false,
-    applied: [...keys],
+    applied: plannedKeys,
     appliedAt,
     errors: [],
     response: { ok: true, steps },
@@ -291,8 +497,8 @@ export async function applyReview(cwd, taskKey, options = {}) {
       `Applied ${plan.applied.length} approved change(s) to ${review.phase} ${review.id} through the admin API` +
       (keepKeys.length > 0 ? ` and kept ${keepKeys.length} item(s) as they are` : '') +
       `.` +
-      (citationRows > 0 ? ` ${citationRows} citation(s) recorded from their sources.` : '') +
-      (removedRows > 0 ? ` ${removedRows} stale citation(s) removed.` : '') +
+      (totalCitations > 0 ? ` ${totalCitations} citation(s) recorded from their sources.` : '') +
+      (totalRemoved > 0 ? ` ${totalRemoved} stale citation(s) removed.` : '') +
       ` Next: refresh exports with tc_authoring_export.`,
   };
 }

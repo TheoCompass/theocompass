@@ -15,9 +15,13 @@ export function preflightPlan({ phase, record, plan, changeItems, allItems = [],
   let relevant = (f) => f.target === 'options' || changed.has(String(f.target).toLowerCase());
   if (phase === 'question-content') {
     const body = plan.body ?? {};
+    const generated = Array.isArray(plan.generatedOptionIds) ? plan.generatedOptionIds : [];
     findings = checkQuestionContentState({
       full_text: body.full_text ?? record?.full_text ?? '',
-      options: Array.isArray(body.options) ? body.options : [],
+      options: (Array.isArray(body.options) ? body.options : []).map((option, index) => ({
+        ...option,
+        id: generated[index] ?? option.id,
+      })),
     });
   } else if (phase === 'question-hidden') {
     const requests = Array.isArray(plan.requests) ? plan.requests : [];

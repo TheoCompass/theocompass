@@ -30,6 +30,8 @@ export const REVIEW_SCHEMA = {
     entity: { type: 'string', required: true },
     id: { type: 'string', required: true },
     scope: { type: 'string' },
+    mode: { type: 'string' },
+    blocked_questions: { type: 'array', items: { type: 'string' } },
     title: { type: 'string', required: true },
     ruleSection: { type: 'string', required: true },
     createdAt: { type: 'string', required: true },
@@ -40,7 +42,7 @@ export const REVIEW_SCHEMA = {
 };
 export const PHASE_NAMES = Object.keys(PHASES);
 export const TARGET_GRAMMAR =
-  'Targets: question-content -> question:text or option:<OPTION_ID>:answer_text|description|theological_label; ' +
+  'Targets: question-content -> question:text or option:<OPTION_ID>:answer_text|description|theological_label (generation, question without options: declare options as consecutive option:new1..newN:answer_text|description|theological_label, at least 2 options with all three fields each); ' +
   'question-hidden -> axis:<AxisKey> — ONE item per axis (12 items per question), value {hidden: 0-100 or "N/A", scoring: [{option_id, score}] for every option, 0-100 or "N/A"}; the dimension weight and that axis\'s answer scoring are reviewed, shown and decided together; ' +
   'denomination-data -> denomination:name|family|founded_year|region_origin|description|est_members_global|is_active or ' +
   'answer:<QUESTION_ID>:answer_text|certainty|tolerance|option_ids.';
@@ -64,7 +66,8 @@ export function describeReview(review) {
   const s = summarize(review.items);
   const b = scoreBuckets(review.items);
   return [
-    `${review.taskKey} — ${review.title}`,
+    `${review.taskKey} — ${review.title}${typeof review.mode === 'string' ? ` [mode: ${review.mode}]` : ''}`,
+    ...(Array.isArray(review.blocked_questions) && review.blocked_questions.length > 0 ? [`blocked (not answerable yet — finish question-content and question-hidden first): ${review.blocked_questions.join(', ')}`] : []),
     `items: ${review.items.length} (change ${s.change}, keep ${s.keep}; implement ${s.implement}, not_implement ${s.not_implement}, pending ${s.pending}, applied ${s.applied}; commented ${commentedCount(review.items)})`,
     `attention (score /10, higher = closer read): high(7-10) ${b.high}, medium(4-6) ${b.medium}, low(0-3) ${b.low}${b.unscored ? `, unscored ${b.unscored}` : ''}`,
     ...(typeof review.note === 'string' && review.note.trim() !== '' ? [`reviewer note: ${review.note}`] : []),
@@ -97,6 +100,10 @@ export async function viewBatch(cwd, batch) {
       phase: entity.phase,
       id: entity.id,
       ...(entity.scope === undefined ? {} : { scope: entity.scope }),
+      ...(typeof review?.mode === 'string' ? { mode: review.mode } : {}),
+      ...(Array.isArray(review?.blocked_questions) && review.blocked_questions.length > 0
+        ? { blocked_questions: review.blocked_questions }
+        : {}),
       ...status,
       ...(typeof entity.error === 'string' && entity.error !== '' ? { error: entity.error } : {}),
     });
@@ -113,7 +120,7 @@ export async function viewBatch(cwd, batch) {
 export function describeBatch(batch, view) {
   const lines = [
     `Batch ${batch.id} — ${batch.phase} — ${batch.entities.length} entit${batch.entities.length === 1 ? 'y' : 'ies'} (max ${MAX_AWAITING_REVIEW} workers / ${MAX_AWAITING_REVIEW} awaiting review).`,
-    ...view.entries.map((entry) => `- ${entry.taskKey}: ${entry.status} (${entry.itemCount} items; decided ${entry.implement + entry.not_implement}, pending ${entry.pending}, applied ${entry.applied})${entry.error ? ` — ${entry.error}` : ''}`),
+    ...view.entries.map((entry) => `- ${entry.taskKey}: ${entry.status}${entry.mode ? ` [${entry.mode}]` : ''} (${entry.itemCount} items; decided ${entry.implement + entry.not_implement}, pending ${entry.pending}, applied ${entry.applied})${entry.error ? ` — ${entry.error}` : ''}`),
   ];
   if (view.pageError) lines.push(`Page plan problem: ${view.pageError}`);
   else if (view.pages.length > 0) lines.push(`Review pages: ${view.pages.map((p) => `page ${p.page}: ${p.taskKeys.join(', ')}`).join(' | ')}`);

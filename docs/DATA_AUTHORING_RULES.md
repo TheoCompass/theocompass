@@ -33,17 +33,44 @@ fit under the dsh-ui node cap, and at most 4 checklists may await the
 reviewer's decision at once. Applying stays serial: one entity at a time,
 after the reviewer implements its items.
 
-Each request is either **review** or **generate**:
+Each request is either **review** or **generate**; the mode is derived from
+the stored data, never chosen by the caller:
 
-- **review** — check the existing data against these rules. The checklist
-  lists **every piece of data in scope**, nothing omitted: one item per piece.
-  A piece that already passes is a `keep` item (value = current value, and a
-  short rationale such as "fits: 8 words, plain, accurate"; sources
-  optional). A piece that should change is a `change` item with
-  current → proposed, rationale and sources.
-- **generate** — write every piece of data in scope freshly. The checklist
-  lists **every piece**, each a `change` item with value, rationale and
-  sources. There is no "keep as is" shortcut and no suggestion cap.
+| Stage | generate when | review when |
+| --- | --- | --- |
+| 1. question content | no answer options yet | options exist |
+| 2. hidden + answer scoring | options exist, no hidden row or real option scores | hidden row and full scoring matrix exist |
+| 3. denomination data | per question: no answer row yet and at least 2 options | the answer row exists |
+
+A denomination slice is `generate` (none answered), `review` (all answered)
+or `mixed`. An unanswered question with fewer than 2 options is blocked, not
+generated. Partial scoring is rejected.
+
+- **review** — check existing data. The checklist lists **every piece of
+  data in scope**: a passing piece is a `keep` item (current value, short
+  rationale, optional sources); one that should change is a `change` item
+  with current → proposed, rationale and sources.
+- **generate** — write every new piece of data freshly: each is a `change`
+  item with value, rationale and sources. Only the existing question wording
+  may be kept. No "keep as is" shortcut for generated data, no suggestion cap.
+
+**Coverage check (question content).** Before writing answers, descriptions
+and labels, look at **all 230 denominations** (`record.denominations` from
+`tc_authoring_context`) family by family. Every Christian body or distinct
+stance the question divides must have an answer option it can honestly
+select. Avoid **underfitting** (an option so broad that bodies disagreeing on
+the point are forced onto it — split out the distinct positions the roster
+holds) and **overfitting** (an option so narrow only one body could select
+it — generalize to the shared stance and keep the specific name only in the
+theological label). These are the review clarity and accuracy rules applied
+before the data exists. The roster is a coverage lens only; it never assigns
+a denomination to an answer.
+
+**Generation order and data.** Stage 2 generates the full scoring matrix
+(all 12 axes per option, hidden weights) once options exist. Stage 3
+generates new denomination rows with certainty, tolerance, importance and
+sources, exactly like reviewed rows. Both may be batched by stage, one entity
+per worker.
 
 There is no cap on the number of checklist items: completeness beats brevity.
 
@@ -628,7 +655,20 @@ Automatic checks implemented by `shared/rules` and the authoring plugin:
     length.
 13. Checklist completeness: review and generate checklists list every in-scope
     piece (keep items included) with rationale and, for changes, sources;
-    applying refuses to write if a target is missing.
+    applying refuses to write if a target is missing. In generation mode every
+    new-data target must be proposed with a value (question content:
+    `question:text` plus consecutive `option:new1..newN:<field>` placeholders
+    covering all three fields of at least 2 options; hidden scoring: all 12
+    axes; denomination data: all four fields of every unanswered answerable
+    question).
+14. Generation approval: `question-content` and `question-hidden` generation
+    never auto-approve deterministic-clean listed items — every generated
+    item needs an explicit Implement (or Not implement). `denomination-data`
+    generation keeps the review auto-approval rule. Mutation errors never
+    auto-approve.
+15. The mode is derived from the stored record (table above) by the authoring
+    context, never passed by the caller; `question-content` generation first
+    loads the 230-denomination roster so the coverage check above can be made.
 
 Reviewer judgement stays for: clarity/simplicity of wording, whether options
 are mutually exclusive and exhaustive, whether an inference is a fact rather
