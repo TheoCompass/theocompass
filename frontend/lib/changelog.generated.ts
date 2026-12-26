@@ -11,9 +11,22 @@
 import type { ChangelogEntry } from "./changelog";
 
 /** The newest commit's date: "the changelog is current up to here". */
-export const GENERATED_AT = "2026-12-26T15:54:47.000Z";
+export const GENERATED_AT = "2026-12-26T17:05:10.000Z";
 
 export const ENTRIES: ChangelogEntry[] = [
+  {
+    "sha": "b3c32065cdcd8a587cd01843a5488de5785b0ce7",
+    "short": "b3c3206",
+    "date": "2026-12-26T17:05:10.000Z",
+    "type": "feat",
+    "scope": "data",
+    "subject": "separate enforced-apostasy from doctrinal separatism (CHR_19)",
+    "lead": "Add the Enforced-Apostasy Separation option (A08) to CHR_19: separation is justified only when a church imposes heresy, requires complicity in sin, or expels the faithful, not merely when it teaches or tolerates significant error. Reword A03 so 'officially' moves to A08, where imposition belongs, and score A08 against the hidden axes.",
+    "tasks": [],
+    "merge": false,
+    "housekeeping": false,
+    "url": "https://github.com/TheoCompass/theocompass/commit/b3c32065cdcd8a587cd01843a5488de5785b0ce7"
+  },
   {
     "sha": "8a871168d56225eeda3d43ce607468e308b898de",
     "short": "8a87116",
@@ -3809,18 +3822,5 @@ export const ENTRIES: ChangelogEntry[] = [
     "merge": false,
     "housekeeping": false,
     "url": "https://github.com/TheoCompass/theocompass/commit/bca6c4910e1c5f976068088bbbbe43f1359b5640"
-  },
-  {
-    "sha": "cf13058eade72445cd533c8a50512c45396996db",
-    "short": "cf13058",
-    "date": "2026-05-05T21:33:34.000Z",
-    "type": "change",
-    "scope": null,
-    "subject": "Polish quiz UI — fix silence toggle, improve category transitions, update tolerance gradient, sync tutorial with quiz",
-    "lead": "This batch of polish addresses four key UX areas in the Christian Denominations quiz (app/christian-denominations/page.tsx):",
-    "tasks": [],
-    "merge": false,
-    "housekeeping": false,
-    "url": "https://github.com/TheoCompass/theocompass/commit/cf13058eade72445cd533c8a50512c45396996db"
   }
 ];
