@@ -11,9 +11,22 @@
 import type { ChangelogEntry } from "./changelog";
 
 /** The newest commit's date: "the changelog is current up to here". */
-export const GENERATED_AT = "2026-12-26T17:05:10.000Z";
+export const GENERATED_AT = "2026-12-26T17:29:41.000Z";
 
 export const ENTRIES: ChangelogEntry[] = [
+  {
+    "sha": "3e6b584b8cfc2ddefdba520713b35df681133dc5",
+    "short": "3e6b584",
+    "date": "2026-12-26T17:29:41.000Z",
+    "type": "fix",
+    "scope": "stats",
+    "subject": "base closeness on the current data version",
+    "lead": "A data update left \"How close\" and \"Where results land\" blending old runs, since quiz_events keeps every run and only new rows carry the new data_version. Those two sections now count only runs on the current dataset version and wait for 50 such runs while showing progress; lifetime volume, posture and feedback keep their history. The API reads the dataset version per request and keys its stats cache to it, so a data sync takes effect on the next request without a redeploy.",
+    "tasks": [],
+    "merge": false,
+    "housekeeping": false,
+    "url": "https://github.com/TheoCompass/theocompass/commit/3e6b584b8cfc2ddefdba520713b35df681133dc5"
+  },
   {
     "sha": "b3c32065cdcd8a587cd01843a5488de5785b0ce7",
     "short": "b3c3206",
@@ -3796,18 +3809,5 @@ export const ENTRIES: ChangelogEntry[] = [
     "merge": false,
     "housekeeping": false,
     "url": "https://github.com/TheoCompass/theocompass/commit/00ce0d8573a3fe73405983fbb32fa176e9808fb8"
-  },
-  {
-    "sha": "3e75f8ca258770ec5b8c3361d70045efeebe74c0",
-    "short": "3e75f8c",
-    "date": "2026-05-08T09:52:40.000Z",
-    "type": "feat",
-    "scope": null,
-    "subject": "database-driven denomination comparison, fingerprint cleanup, and zoom card improvements",
-    "lead": "Remove fingerprint category macro ring (Theology/Practice/Posture summary bar) as it was unintuitive and added unnecessary complexity.",
-    "tasks": [],
-    "merge": false,
-    "housekeeping": false,
-    "url": "https://github.com/TheoCompass/theocompass/commit/3e75f8ca258770ec5b8c3361d70045efeebe74c0"
   }
 ];
