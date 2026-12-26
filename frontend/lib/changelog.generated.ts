@@ -11,9 +11,22 @@
 import type { ChangelogEntry } from "./changelog";
 
 /** The newest commit's date: "the changelog is current up to here". */
-export const GENERATED_AT = "2026-12-26T12:30:45.000Z";
+export const GENERATED_AT = "2026-12-26T13:01:01.000Z";
 
 export const ENTRIES: ChangelogEntry[] = [
+  {
+    "sha": "8d52df09f2262003c9e9b01d551a6220b91cedc3",
+    "short": "8d52df0",
+    "date": "2026-12-26T13:01:01.000Z",
+    "type": "test",
+    "scope": "api",
+    "subject": "expect family citation in record_sources",
+    "lead": "Migration 0019 gives DENOM_001 a written family source with a rationale, so GET /api/denominations/:id now returns it alongside description and founded_year.",
+    "tasks": [],
+    "merge": false,
+    "housekeeping": false,
+    "url": "https://github.com/TheoCompass/theocompass/commit/8d52df09f2262003c9e9b01d551a6220b91cedc3"
+  },
   {
     "sha": "839af1cde810b99a9fba3537c9e3fdcea1bcfbd2",
     "short": "839af1c",
@@ -3809,18 +3822,5 @@ export const ENTRIES: ChangelogEntry[] = [
     "merge": false,
     "housekeeping": false,
     "url": "https://github.com/TheoCompass/theocompass/commit/64b188888af77d37e12c4ae05da962b37a7cbd1e"
-  },
-  {
-    "sha": "2c957a0026d3caed54ddf99e4d3af0f1aceb0327",
-    "short": "2c957a0",
-    "date": "2026-05-04T18:27:25.000Z",
-    "type": "change",
-    "scope": null,
-    "subject": "UX overhaul: enhanced quiz experience with gradient controls, silence cards, category colors, and polished interactions",
-    "lead": "• Made silence options (\"Apathetic\" / \"Hostile\") full answer-style cards with icons (🤷/✋), checkmark animations, and hover states instead of small text buttons • Redesigned certainty & tolerance sliders with gradient tracks, custom thumb styling (hover:scale-110, shadow), tick marks, and value badges • Assigned 9 distinct category colors (indigo, emerald, sky, rose, violet, teal, amber, fuchsia, cyan) with colored pill badges and accent dots • Added mode selection cards with gradient backgrounds, decorative overlays, icons (⚡/🧭/🔬), clock estimates, and \"Best for first-timers\" badges • Replaced \"Restart\" text button with circular ↻ icon that rotates 180° on hover • Swapped (i) info circles for \"Learn more\" rounded pills with pulse animation on the first question • Added animated glow-pulse + scale effect to \"See Results\" button on final question • Implemented keyboard shortcuts (1-4 select, Enter confirm, S/H silence) with persistent hint bar and KBD-style badges • Added smooth slide-in/out question transitions, category transition banners, and question navigation dot indicators • Created auto-save toast notification with scale-in/out animation",
-    "tasks": [],
-    "merge": false,
-    "housekeeping": false,
-    "url": "https://github.com/TheoCompass/theocompass/commit/2c957a0026d3caed54ddf99e4d3af0f1aceb0327"
   }
 ];
