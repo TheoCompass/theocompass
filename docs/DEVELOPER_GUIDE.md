@@ -941,7 +941,7 @@ The tile is the histogram, not a curve. `/api/stats` still publishes the
 as closest — and `matchRankCurve()` in `frontend/lib/quiz-stats.ts` still turns
 it into a step ECDF: a rule at 50% labelled with the median, a shaded band
 `% past #n`, an axis that ends at the deepest pick. The helper still works and
-is still tested; its former `_RankCurve.tsx` component was removed.
+is still tested;
 It was drawn beside the histogram until the density pass, where it cost the band
 twice its height for a shape most readers had to be told how to read — and the
 place a reader's own match holds is already on the results page, next to that
